@@ -1,0 +1,46 @@
+# Rokkun
+
+> Applied AI engineering for growing enterprises and tech startups: AI strategy, data, AI in production, digital twins and AI-first software.
+
+Rokkun is based in Bengaluru, India. Contact: hello@rokkun.io.
+
+## Start here
+
+- [Home](https://www.rokkun.io/): Rokkun: AI transformation and applied AI engineering for growing enterprises.
+
+## For enterprises: AI transformation
+
+- [AI strategy](https://www.rokkun.io/ai-transformation/ai-strategy): Find where AI pays back first and build the plan to get there.
+- [Prepare your data and systems](https://www.rokkun.io/ai-transformation/prepare-your-data-and-systems): Get your data and systems ready so AI can run on them.
+- [Put AI to work](https://www.rokkun.io/ai-transformation/put-ai-to-work): Put AI into real work: assistants, agents and automation that people use every day.
+- [Run and scale](https://www.rokkun.io/ai-transformation/run-and-scale): Keep AI working and keep the return growing once it is live.
+- [Private and sovereign AI](https://www.rokkun.io/ai-transformation/private-and-sovereign-ai): AI that keeps company data inside your own cloud or your own walls.
+
+## For enterprises: digital twins
+
+- [Digital twins for physical assets](https://www.rokkun.io/digital-twins/physical-assets): A live model of a critical machine that predicts wear and suggests maintenance.
+- [Digital twins for operations](https://www.rokkun.io/digital-twins/operations): A live model of a production line to test scheduling and capacity decisions first.
+
+## For enterprises: AI-first software
+
+- [Build AI-first software](https://www.rokkun.io/ai-first-software/build): New AI-first products, designed and built around what AI can do.
+- [Modernise existing systems](https://www.rokkun.io/ai-first-software/modernise): Modernise older systems so they stop holding AI back.
+
+## For tech startups
+
+- [AI engineering](https://www.rokkun.io/tech-startups/ai-engineering): AI features that customers can rely on, built, tested and run by senior engineers.
+- [Product and software engineering](https://www.rokkun.io/tech-startups/product-and-software-engineering): Products built end to end, including UI and UX engineering.
+- [Data engineering](https://www.rokkun.io/tech-startups/data-engineering): Data your product can run on: pipelines, models and quality checks.
+- [DevOps and cloud engineering](https://www.rokkun.io/tech-startups/devops-and-cloud-engineering): Ship reliably at scale with cloud and delivery engineering.
+- [QA engineering](https://www.rokkun.io/tech-startups/qa-engineering): Confidence in every release through test engineering.
+- [Cybersecurity and AI security](https://www.rokkun.io/tech-startups/cybersecurity-and-ai-security): Pass customer security reviews and secure AI features.
+- [Forward deployment engineering](https://www.rokkun.io/tech-startups/forward-deployment-engineering): Engineers who deploy your product at your customers.
+- [Build remote teams](https://www.rokkun.io/tech-startups/remote-engineering-teams): Senior remote engineers who join your team fast.
+
+## About Rokkun
+
+- [Our story](https://www.rokkun.io/about/our-story): Who Rokkun is: an applied AI engineering studio in Bengaluru.
+- [How we work](https://www.rokkun.io/about/how-we-work): What it is like to work with Rokkun, week by week.
+- [Trust and security](https://www.rokkun.io/about/trust-and-security): How Rokkun keeps client data and systems safe.
+- [Life at Rokkun](https://www.rokkun.io/about/life-at-rokkun): What the team is like day to day.
+- [Careers](https://www.rokkun.io/careers): Open roles and how hiring works at Rokkun.

@@ -1,0 +1,30 @@
+@media (min-width:981px){
+
+/* case study (page 3): a pilot record with quiet placeholders until a real case is approved */
+#proof .pr3-head{max-width:720px;margin-bottom:40px}
+#proof .pr3{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);padding:0;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
+#proof .pr3-m{padding:36px 40px}
+#proof .pr3-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:20px;border-bottom:1px solid rgba(23,44,80,.08)}
+#proof .pr3-h em{margin-left:auto;font:500 13px/1 Inter,Arial,sans-serif;font-style:normal;color:#56627A}
+#proof .ph{display:inline-block;height:10px;border-radius:3px;background:repeating-linear-gradient(90deg,#E3E8F0 0 6px,transparent 6px 9px)}
+#proof .ph.w1{width:120px}#proof .ph.w2{width:90px}#proof .ph.w3{width:70px}
+#proof .ph-t{color:#9AA4B6;background-image:linear-gradient(90deg,#D3DAE6 50%,transparent 0);background-size:6px 1px;background-repeat:repeat-x;background-position:0 100%;padding-bottom:2px}
+#proof .pr3-t{margin:24px 0 0;font:500 28px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.6px}
+#proof .pr3-s{position:relative;list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#proof .pr3-s::before,#proof .pr3-s::after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;border-radius:2px}
+#proof .pr3-s::before{background:rgba(23,44,80,.08)}
+#proof .pr3-s::after{background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+#proof .pr3.in .pr3-s::after{transform:none}
+#proof .pr3-s li{position:relative;padding-top:24px;font:400 15px/1.5 Inter,Arial,sans-serif}
+#proof .pr3-s li::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #C5CDDB}
+#proof .pr3-s small{display:block;margin-bottom:6px;font:600 13px/1 Inter,Arial,sans-serif;color:#143DB2}
+#proof .pr3-r{display:flex;flex-direction:column;padding:36px 32px;background:#F7F8FB;border-left:1px solid rgba(23,44,80,.08)}
+#proof .pr3-r>div{padding:16px 0;border-bottom:1px solid rgba(23,44,80,.08)}
+#proof .pr3-r>div:first-child{padding-top:0}
+#proof .pr3-r small{display:block;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
+#proof .ph-n{display:block;margin-top:8px;font:500 44px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-1.2px;color:#C5CDDB}
+#proof .pr3-q{margin:auto 0 0;padding-top:20px;font:400 16px/1.55 Inter,Arial,sans-serif;font-style:italic}
+#proof .pr3-l{margin:24px 0 0}
+@media(max-width:980px){#proof .pr3{grid-template-columns:1fr}#proof .pr3-r{border-left:0;border-top:1px solid rgba(23,44,80,.08)}}
+
+}

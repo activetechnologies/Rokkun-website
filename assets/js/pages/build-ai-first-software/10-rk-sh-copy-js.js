@@ -1,0 +1,6 @@
+(function(){var C={"signs": {"h": "Software you couldn't justify is now worth building.", "i": "Custom tools used to cost too much, so you paid per seat for products you barely used. AI has changed the economics."}, "ready": {"i": "It shapes how your software is built and designed. Even without AI features today, adding them later is a feature, not a rebuild."}, "ai": {"h": "Writing code is easy. Knowing what fails is not.", "i": "The risk is what happens when it breaks. In 19 years we've learned how to prevent failures and recover fast."}};function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function run(){Object.keys(C).forEach(function(id){var s=document.getElementById(id);if(!s)return;var x=C[id];var h=s.querySelector('h2');var hd=h&&h.closest('.head,.qhead');var p=hd&&hd.lastElementChild&&hd.lastElementChild.tagName==='P'?hd.lastElementChild:null;
+if(x.h&&h){h.innerHTML='<span class="sh-dr">'+esc(x.h)+'</span>'}
+if(x.i&&p){var a=p.querySelector('a');p.innerHTML='<span class="sh-dr">'+esc(x.i)+'</span>'}
+if(x.n&&p){p.insertAdjacentHTML('beforeend','<span class="sh-note"><span class="sh-dr">'+esc(x.n)+'</span></span>')}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();

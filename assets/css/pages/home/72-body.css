@@ -1,0 +1,10 @@
+main section[id]{scroll-margin-top:72px}
+/* phones: 20px side spacing, matching the stage pages (29 Nov 2026) */
+@media (max-width:640px){
+ .wrap{padding-left:20px!important;padding-right:20px!important}
+ .lg-mq,.pl-grid,.wk-list.hs,.wk-fig.hs,.il-list,.il-stats.hs,.ix-list.hs,.sv-cols.hs{margin-left:-20px!important;margin-right:-20px!important}
+ .pl-grid,.wk-list.hs,.wk-fig.hs,.il-list,.il-stats.hs,.ix-list.hs,.sv-cols.hs{padding-left:20px!important;padding-right:20px!important;scroll-padding-left:20px}
+}
+@media (max-width:640px){html body #industries.il .il-list{margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important;scroll-padding-left:20px}}
+@media (max-width:640px){html body #mm.mm{padding-left:20px!important;padding-right:20px!important}}
+@media (max-width:1023px){.mm-btn{background:#fff!important;border:1px solid rgba(23,44,80,.18)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}

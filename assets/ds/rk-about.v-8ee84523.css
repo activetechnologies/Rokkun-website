@@ -1,0 +1,109 @@
+/* Rokkun About kit (21 Dec 2026): the shared theme for every About page
+   (Our story, How we work, Life at Rokkun, Careers, Trust and security).
+   Load after ds/rokkun-ds.css, ds/rk-nav-css.css and ds/rk-foot.css, and before the page's own stylesheet.
+   Shared here: base, colours, bands, kicker pill, headings, section head, text-only hero, text link, tag,
+   soft card, round control, closing band frame, FAQ spacing. Everything else on a page is that page's own.
+   Rules and the register of what each page uses: /mnt/project-files/about-kit/README.md */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-padding-top:72px}
+body{margin:0;font:400 16px/1.6 Inter,Arial,sans-serif;color:#4A5872;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:#D6E2FE;color:#172C50}
+h1,h2,h3,h4{font-family:"Space Grotesk",Arial,sans-serif;color:#172C50;margin:0}
+p{margin:0}
+button{font:inherit}
+:focus-visible{outline:2px solid #386AF8;outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root{--paper:#F7F4EE;--grey:#F2F4F7;--tint:#F7F8FB;--navy:#172C50;--E:cubic-bezier(.22,1,.36,1);
+ /* soft colours for feature panels: use one per panel, never as a whole band */
+ --ab-peach:#FBE1BD;--ab-aqua:#CDEDF0;--ab-sky:#D5E1FE;--ab-mint:#D9F0DC;
+ --ab-r-card:24px;--ab-r-in:16px;--ab-shadow:0 1px 2px rgba(23,44,80,.04),0 12px 32px rgba(23,44,80,.06)}
+.ab-w{max-width:1240px;margin:0 auto;padding:0 40px}
+.ab-band{position:relative;padding:112px 0;scroll-margin-top:72px}
+.ab-paper{background:var(--grey)}
+.ab-dark{background:var(--navy);color:#C9D3E6}
+.ab-dark h2,.ab-dark h3{color:#fff}
+.ab-k{display:block;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
+.ab-h2{margin-top:16px;font:500 56px/1.02 "Space Grotesk",Arial,sans-serif;letter-spacing:-2px;text-wrap:balance}
+.ab-intro{margin-top:20px;max-width:560px;font-size:18px;line-height:1.6}
+.ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:end;gap:24px 64px;margin-bottom:56px}
+.ab-head .ab-intro{margin-top:0}
+.ab-hero{position:relative;min-height:100vh;min-height:100svh;padding:120px 0 72px;background:var(--paper);display:flex;align-items:center;overflow:hidden}
+.ab-hero .ab-w{position:relative;width:100%}
+.ab-hb{margin-top:36px}
+.ab-hero h1{margin-top:24px;max-width:1000px;font:450 clamp(48px,min(7.4vw,12vh),112px)/.98 "Space Grotesk",Arial,sans-serif;letter-spacing:-.05em;color:#172C50;text-wrap:balance}
+.ab-hero h1 span{white-space:nowrap}
+@keyframes crgrow{to{transform:none}}
+.ab-hero .ab-lead{margin-top:28px;max-width:600px;font:400 clamp(19px,2.7vh,22px)/1.55 Inter,Arial,sans-serif;color:#4A5872;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.ab-note{font-size:13px;line-height:1.5;color:#56627A}
+.ab-lk{display:inline-flex;gap:6px;align-items:baseline;padding:0;border:0;background:none;font:500 15px Inter,Arial,sans-serif;color:#143DB2;text-decoration:none;cursor:pointer}
+.ab-lk span{background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size .4s var(--E)}
+.ab-lk:hover span,.ab-lk:focus-visible span{background-size:100% 1.5px}
+.ab-lk b{font-weight:500;transition:transform .25s var(--E)}
+.ab-lk:hover b{transform:translateX(4px)}
+.ab-tag{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1);font:500 13px Inter,Arial,sans-serif;color:#172C50}
+.ab-close{position:relative;overflow:hidden;padding:128px 0;background:var(--grey);text-align:center}
+.ab-close canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ab-close .ab-w{position:relative;z-index:1;max-width:820px}
+.ab-close h2{margin-top:20px;font:500 56px/1.02 "Space Grotesk",Arial,sans-serif;letter-spacing:-2px;text-wrap:balance}
+.ab-close .ab-intro{margin:20px auto 0}
+.ab-close .btn{margin-top:32px}
+.ab-close .ab-note{margin-top:16px}
+.rk-faq .wrap{max-width:1240px;padding:0 40px}
+@media (max-width:640px){
+ .rk-faq .wrap{padding:0 20px}
+}
+.rk-faq.sec{padding:112px 0}
+@media (prefers-reduced-motion:reduce){
+}
+@media (max-width:980px){
+ .ab-band,.rk-faq.sec{padding:72px 0}
+ .ab-h2,.ab-close h2{font-size:40px;letter-spacing:-1.2px}
+ .ab-hero{padding:96px 0 56px}
+ .ab-head{grid-template-columns:1fr;gap:16px}
+ .ab-hero h1{font-size:min(9vw,72px)}
+ .ab-close{padding:88px 0}
+}
+@media (max-width:640px){
+ .ab-w{padding:0 20px}
+ .ab-band,.rk-faq.sec{padding:64px 0}
+ .ab-h2,.ab-close h2{font-size:34px;letter-spacing:-1px}
+ .ab-intro{font-size:17px}
+ .ab-head{margin-bottom:32px}
+ .ab-hero{padding:88px 0 calc(8svh + 24px)}
+ .ab-hero h1{font-size:min(11.5vw,46px)}
+ .ab-hb .btn{white-space:nowrap}
+ .ab-hero h1 span{white-space:normal}
+ .ab-close{padding:72px 0}
+ .ab-close .btn{width:100%;justify-content:space-between}
+}
+/* ---- shared small pieces ---- */
+@keyframes crpulse{50%{box-shadow:0 0 0 6px rgba(56,106,248,0)}}
+.ab-card{border-radius:var(--ab-r-card);background:#fff;box-shadow:var(--ab-shadow)}
+.ab-paper .ab-card.flat,.ab-card.flat{box-shadow:none}
+.ab-soft{border-radius:var(--ab-r-card);background:var(--tint)}
+.ab-rb{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F7;cursor:pointer;transition:background .25s var(--E)}
+.ab-paper .ab-rb{background:#fff}
+.ab-rb svg{width:16px;height:16px;stroke:#172C50;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ab-rb:hover:not(:disabled){background:#172C50}
+.ab-rb:hover:not(:disabled) svg{stroke:#fff}
+.ab-rb:disabled{opacity:.4;cursor:default}
+.ab-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ab-row>.ab-lbl{margin-right:4px;font:500 13px Inter,Arial,sans-serif;color:#56627A}
+
+/* ---- About FAQ (21 Dec 2026): the standard FAQ list on a white band, warm surfaces instead of grey,
+   and no 'right fit' card. Markup: section.sec.rk-faq.ab-faq > .wrap.fq-grid > .fq-left (kicker, .ab-h2, .fq-intro, a.ab-lk.fq-ask) + .fq-list ---- */
+.rk-faq.ab-faq{background:#fff}
+.rk-faq.ab-faq .fq-intro{margin-top:20px;font-size:18px;line-height:1.6;max-width:360px}
+.rk-faq.ab-faq .fq-ask{margin-top:28px;min-height:36px;align-items:center}
+.rk-faq.ab-faq:not(.grey) .fq-b:hover,.rk-faq.ab-faq:not(.grey) .fq-i.open .fq-b,.rk-faq.ab-faq:not(.grey) .fq-a>div{background:var(--tint)}
+.rk-faq.ab-faq:not(.grey) .fq-c{background:var(--grey);box-shadow:none}
+.rk-faq.ab-faq:not(.grey) .fq-b:hover .fq-c,.rk-faq.ab-faq:not(.grey) .fq-i.open .fq-c{background:#172C50}
+.rk-faq.ab-faq .fq-a .lk{color:#143DB2}
+@media (max-width:640px){.rk-faq.ab-faq .fq-intro{font-size:17px}}
+
+/* company pages (Our story, How we work, Trust and security): alternate bands use the lighter warm tone */
+.ab-paper.soft{background:var(--grey)}
+
+/* hero text standard (21 Dec 2026, same as /mnt/project-files/hero-sky/rk-hero-text.css): headline Space Grotesk 450 navy with no underline; lead Inter 400, 22px desktop, 18.5px at 980px and below. Load Space Grotesk as wght@300..700 */
+@media (max-width:980px){.ab-hero .ab-lead{font-size:18.5px}}

@@ -1,0 +1,38 @@
+/* remote-teams: the mobile layout. Section order is the page order. */
+import Top from './mobile/Top';
+import Problem from './mobile/Problem';
+import Offer from './mobile/Offer';
+import Build from './mobile/Build';
+import Team from './mobile/Team';
+import Hours from './mobile/Hours';
+import Feature from './mobile/Feature';
+import Cases from './mobile/Cases';
+import Rokkun from './mobile/Rokkun';
+import Faq from './mobile/Faq';
+import Contact from './mobile/Contact';
+import Dk from './mobile/Dk';
+import Sh from './mobile/Sh';
+
+export function MobilePart0() {
+  return (
+    <>
+      <main className="m" id="m">
+      <Top />
+      <Problem />
+      <Offer />
+      <Build />
+      <Team />
+      <Hours />
+      <Feature />
+      <Cases />
+      <Rokkun />
+      <Faq />
+      <Contact />
+    </main>
+      <Dk />
+      <Sh />
+    </>
+  );
+}
+
+export const parts = [MobilePart0];

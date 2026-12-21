@@ -1,0 +1,11 @@
+(function(){var PG='product-engineering';var s=document.querySelector('section.sky');if(!s)return;var wrap=s.querySelector('.wrap');
+var HD={p2:{h:'Three offerings. Data and systems AI can rely on.'},p4:{h:'Take AI from one team to many, safely.',i:'Scaling AI breaks in three places: trust, reach and running it well. Each offering fixes one.'},p5:{h:'Enterprise, web and mobile apps, AI built in.'},p6:{i:'For web and mobile apps, cloud and data platforms. Every modernisation includes a UX and UI redesign.'}};
+var hd=HD[PG];if(hd){var H=s.querySelector('.head h2,.qhead h2'),I=s.querySelector('.head>p,.qhead>p');if(hd.h&&H)H.innerHTML='<span class="dr">'+hd.h+'</span>';if(hd.i&&I)I.innerHTML='<span class="dr">'+hd.i+'</span>'}
+var LAB={'Build AI-first software':'New apps or portals?','Modernise existing systems':'Replacing a system?','Prepare your data and systems':'Data not ready yet?'};
+function lk(t,h){return '<a href="'+(h||'#top')+'" class="lk"><span>'+t+'</span> <b aria-hidden="true">→</b></a>'}
+var bs=wrap.querySelector('.bstrip');
+if(PG==='p1'&&!bs){bs=document.createElement('div');bs.className='bstrip';bs.innerHTML='<p class="bs-vn"><span class="dr"><b>Not sure where you stand?</b> The two-minute self-check points you to the right way to start.</span></p><p class="bs-l"><span class="dr">Eight questions, two minutes</span>'+lk('Take the self-check','#ways')+'</p><p class="bs-l"><span>Next stage</span>'+lk('Prepare your data and systems','/ai-transformation/prepare-your-data-and-systems')+'</p>';wrap.appendChild(bs)}
+if(PG==='p4'){var ws=wrap.querySelector('.wd-size');if(ws)ws.remove();var vn=bs&&bs.querySelector('.bs-vn');if(vn)vn.innerHTML='<b>Sized to where you are.</b> Most clients start with the registry, tracing and approval limits, and add the rest as more teams come on.'}
+if(bs){[].slice.call(bs.querySelectorAll('.bs-l')).forEach(function(p){var as=p.querySelectorAll('a.lk');var hasLab=p.querySelector(':scope>span');if(hasLab&&as.length===1)return;
+var frag=document.createDocumentFragment();[].forEach.call(as,function(a){var t=a.querySelector('span').textContent.trim();var np=document.createElement('p');np.className='bs-l';var sp=document.createElement('span');sp.textContent=LAB[t]||'';np.appendChild(sp);np.appendChild(a);frag.appendChild(np)});p.replaceWith(frag)})}
+})();

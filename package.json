@@ -1,0 +1,51 @@
+{
+  "name": "rokkun-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prebuild": "tsx tools/build/prepare.ts",
+    "build": "next build",
+    "postbuild": "tsx tools/build/postbuild.ts",
+    "dev": "tsx tools/build/prepare.ts && next dev",
+    "start": "npx serve out -l 4173",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && npm run lint:css",
+    "check:rules": "tsx tools/checks/check-rules.ts",
+    "check:links": "tsx tools/checks/check-links.ts",
+    "check:seo": "tsx tools/checks/check-seo.ts",
+    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "test:visual": "playwright test tests/visual.spec.ts",
+    "test:lighthouse": "lhci autorun",
+    "check": "npm run typecheck && npm run lint && npm run check:rules && npm run build && npm run check:links && npm run check:seo",
+    "lint:css": "tsx tools/checks/stylelint-baseline.ts",
+    "test:site": "playwright test tests/site.spec.ts",
+    "test:a11y:baseline": "UPDATE_A11Y=1 playwright test tests/a11y.spec.ts && tsx tools/checks/merge-a11y-baseline.ts"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "parse5": "^8.1.1",
+    "postcss": "^8.5.35",
+    "serve": "^14.2.8",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

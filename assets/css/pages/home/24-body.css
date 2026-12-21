@@ -1,0 +1,10 @@
+/* Light footer in the site theme */
+footer.ft{background:#F2F4F7!important;color:#4A5872!important;border-top:1px solid rgba(23,44,80,.08)}
+footer.ft .ft-tag{color:#172C50!important;font-weight:500}
+footer.ft .ft-mail{color:#172C50!important;border-bottom:0!important;font-weight:500}
+footer.ft .ft-iso span{color:#4A5872!important;border-color:rgba(23,44,80,.15)!important;background:#FFFFFF}
+footer.ft ul a{color:#4A5872!important;opacity:1!important}
+footer.ft ul a:hover{color:#172C50!important}
+footer.ft .ft-bottom{border-top-color:rgba(23,44,80,.1)!important;color:#6B7790!important}
+footer.ft .ft-bottom a{color:#6B7790!important}
+footer.ft .ft-bottom a:hover{color:#172C50!important}

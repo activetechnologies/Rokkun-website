@@ -1,0 +1,18 @@
+@media (min-width:981px){
+
+/* where to start: compact (30 Nov) */
+#ways .h2{font-size:clamp(30px,3.4vw,40px)}
+#ways .head p[data-rv]:not(.eb){margin-top:10px!important;font-size:16px!important}
+#ways .scbtn{padding:12px 14px!important}
+#waysList{margin-top:28px!important}
+.w-sit{padding:14px 22px 14px}
+.w-l{margin-bottom:4px;font-size:12px}
+.w-sit p{font:500 15px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.w-op{padding:16px 22px 0}
+#waysList .nm{font-size:20px;letter-spacing:-.3px}
+.w-d{margin-top:6px;padding:0 22px;font-size:14px;line-height:1.55}
+.w-ft{padding:14px 22px 18px}
+#waysList .lk{font-size:14px}
+@media (max-width:640px){.w-sit,.w-op,.w-ft{padding-left:18px;padding-right:18px}.w-d{padding:0 18px}}
+
+}

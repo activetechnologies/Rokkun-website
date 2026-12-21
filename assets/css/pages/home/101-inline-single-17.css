@@ -1,0 +1,47 @@
+/* Industries refresh */
+#industries .h2,#insights .h2{font-weight:500;letter-spacing:-1.3px;text-wrap:balance}
+#industries .il-head{margin-bottom:48px}
+#industries .il-panel{border:0;border-radius:0;background:none;overflow:visible;gap:48px;grid-template-columns:1.05fr .95fr}
+#industries .il-list{padding:0}
+#industries .il-slider{width:2px;border-radius:2px;background:linear-gradient(180deg,#F5B97A,#386AF8)}
+#industries .il-row{padding:20px 12px 20px 28px;border-bottom:1px solid rgba(23,44,80,.08)}
+#industries .il-row:first-of-type{border-top:1px solid rgba(23,44,80,.08)}
+#industries .il-row:hover{background:none}
+#industries .il-row:hover .il-name{color:#172C50}
+#industries .il-name{font-weight:500;font-size:28px;letter-spacing:-.6px;color:#A3ADBF}
+#industries .il-no{color:#A3ADBF;font-weight:500;font-family:'Space Grotesk',Arial,sans-serif;font-size:13px}
+#industries .il-row.on .il-name{color:#172C50}
+#industries .il-row.on .il-no{color:#143DB2}
+#industries .il-more p,#industries .il-more em{margin-left:40px}
+#industries .il-visual{--ta:#FFF4E6;--tb:#FFD3A0;border-radius:28px;background:radial-gradient(80% 70% at 85% 10%,var(--tb) 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,var(--ta) 0%,#FFFFFF 100%);
+ border:1px solid rgba(23,44,80,.06);box-shadow:0 18px 44px rgba(23,44,80,.07);transition:background .6s;align-self:stretch}
+#industries .il-caption{color:#172C50;letter-spacing:2.2px}
+#industries .il-flow{border-top-color:rgba(23,44,80,.1);background:rgba(255,255,255,.6);border-radius:14px;padding:4px 16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9)}
+#industries .il-flow span.n{border-bottom-color:rgba(23,44,80,.08)}
+#industries .il-flow span.n:last-of-type{border-bottom:0}
+#industries .il-flow span.n::before{left:0}
+#industries .il-res{margin-top:56px}
+#industries .il-stats{border-top-color:rgba(23,44,80,.1);border-bottom:1px solid rgba(23,44,80,.1)}
+#industries .il-stats article{padding:28px;transition:background .25s;cursor:default}
+#industries .il-stats article + article{border-left-color:rgba(23,44,80,.1)}
+#industries .il-stat{color:#4A5872;font-weight:500;transition:color .25s}
+#industries .il-stats p{color:#6B7790;transition:color .25s}
+#industries .il-stats article:hover{background:rgba(242,245,254,.8)}
+#industries .il-stats article:hover .il-stat{color:#143DB2}
+#industries .il-stats article:hover p{color:#172C50}
+/* Insights refresh */
+#insights .is-head .sub{margin-top:14px}
+#insights .is-grid{gap:18px;margin-top:44px}
+#insights .is-card{border:1px solid rgba(23,44,80,.07);border-radius:22px;background:#FFFFFF;box-shadow:0 1px 2px rgba(23,44,80,.03)}
+#insights .is-card:hover{transform:translateY(-4px)!important;box-shadow:0 18px 40px rgba(23,44,80,.09)!important;border-color:rgba(23,44,80,.07)!important}
+#insights .is-cov{height:150px!important;border-bottom:0!important;margin:8px 8px 0;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,var(--ca,#EEF3FE) 0%,var(--cb,#D3DFFC) 100%)!important}
+#insights .is-cov svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#insights .is-card:hover .is-cov svg{transform:translateY(-6px) scale(1.04)}
+#insights .is-card[data-t="Strategy"]{--ca:#FFF4E6;--cb:#FFD3A0}
+#insights .is-card[data-t="Engineering"]{--ca:#F4F3FE;--cb:#CBC7FA}
+#insights .is-card[data-t="Operations"]{--ca:#EEF3FE;--cb:#C9D8FC}
+#insights .is-card[data-t="Governance"]{--ca:#FCF1EF;--cb:#EEDCE6}
+#insights .is-body{padding:18px 18px 20px}
+#insights .is-title{font-weight:600;font-size:17.5px}
+#insights .is-go{color:#6B7790}
+#insights .is-card:hover .is-go{color:#172C50}

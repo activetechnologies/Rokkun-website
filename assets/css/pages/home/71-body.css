@@ -1,0 +1,8 @@
+/* keep the header (and its close button) pinned while the menu is open, at any scroll position */
+@media(max-width:1023px){
+ html.mm-open body header.nav{position:fixed!important;top:0!important;left:0;right:0;z-index:100!important;transform:none!important}
+ html.mm-open body .mm{z-index:95!important}
+ html.mm-open body main{padding-top:72px}
+ html.mm-open body .hx{margin-top:-72px!important}
+ html body .mm-nav{margin-top:8px}
+}

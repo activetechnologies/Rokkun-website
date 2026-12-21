@@ -1,0 +1,6 @@
+(()=>{const M={"Models tested on your cases and an accuracy, speed and cost report":["Models tested on your cases", "Accuracy, speed and cost report"],"Agents running in your workflow, approval steps at your limits and tests for every path":["Agents running in your workflow", "Approval steps at your limits", "Tests for every path"],"A production setup in your cloud, a release pipeline with test gates, and rollback and recovery runbooks":["Production setup in your cloud", "Release pipeline with test gates", "Rollback and recovery runbooks"],"Integrations AI can read from and write to, tested on live data":["Read and write integrations","Tested on live data"]};
+const art=x=>x.replace(/^(a|an|the)\s+/i,'').replace(/^./,c=>c.toUpperCase());
+function chips(){document.querySelectorAll('#acList .ac-o .y:not(.yc)').forEach(y=>{const b=y.querySelector('b');if(!b)return;const t=y.textContent.replace(b.textContent,'').trim();
+ let parts=M[t];if(!parts){parts=t.split(', ');const l=parts.pop();const i=l.lastIndexOf(' and ');parts=i>0?[...parts,l.slice(0,i),l.slice(i+5)]:[...parts,l]}
+ y.classList.add('yc');y.innerHTML='<b>You get</b><div class="yl">'+parts.map(x=>'<em>'+art(x.trim())+'</em>').join('')+'</div>'})}
+chips();const L=document.getElementById('acList');L&&new MutationObserver(chips).observe(L,{childList:true,subtree:true});})();

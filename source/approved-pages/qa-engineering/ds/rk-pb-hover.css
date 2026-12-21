@@ -1,0 +1,8 @@
+
+/* evidence strip: same hover as every fact and stat cell (Why Rokkun) */
+html body .pb-ev>.stat,html body #signs .qproof-s{padding:16px 20px!important;margin:0 -20px!important;border-radius:4px;transition:background .25s cubic-bezier(.22,1,.36,1)}
+html body .pb-ev>.stat>b,html body #signs .qproof-s>b{color:#4A5872!important;font-weight:500!important;transition:color .25s cubic-bezier(.22,1,.36,1)}
+html body .pb-ev>.stat>p,html body #signs .qproof-s>p{color:#56627A!important;transition:color .25s cubic-bezier(.22,1,.36,1)}
+html body .pb-ev>.stat:hover,html body #signs .qproof-s:hover{background:rgba(255,255,255,.75)!important}
+html body .pb-ev>.stat:hover>b,html body .pb-ev>.stat:hover>p,html body #signs .qproof-s:hover>b,html body #signs .qproof-s:hover>p{color:#172C50!important}
+html body .pb-ev{padding:12px 0!important}

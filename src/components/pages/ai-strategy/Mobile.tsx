@@ -1,0 +1,34 @@
+/* ai-strategy: the mobile layout. Section order is the page order. */
+import Top from './mobile/Top';
+import Gap from './mobile/Gap';
+import Start from './mobile/Start';
+import How from './mobile/How';
+import Offer from './mobile/Offer';
+import Outcomes from './mobile/Outcomes';
+import Rokkun from './mobile/Rokkun';
+import Faq from './mobile/Faq';
+import Contact from './mobile/Contact';
+import Dk from './mobile/Dk';
+import Sh from './mobile/Sh';
+
+export function MobilePart0() {
+  return (
+    <>
+      <main className="m" id="m">
+      <Top />
+      <Gap />
+      <Start />
+      <How />
+      <Offer />
+      <Outcomes />
+      <Rokkun />
+      <Faq />
+      <Contact />
+    </main>
+      <Dk />
+      <Sh />
+    </>
+  );
+}
+
+export const parts = [MobilePart0];

@@ -1,0 +1,19 @@
+@media (min-width:981px){
+
+/* Lower risk: flat white band like every other section (9 Dec 2026) */
+#ai{background:#fff!important;color:var(--body)!important}
+#ai .eb{color:var(--acc)!important}
+#ai .h2,#ai h2{color:var(--ink)!important}
+#ai .qhead>p{color:var(--body)!important}
+#ai .qt{background:#fff!important;border:1px solid rgba(23,44,80,.08)!important;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)!important}
+#ai .qt-r>span{color:#6B7790!important;border-top-color:rgba(23,44,80,.07)!important;background:transparent}
+#ai .qt-r [role=rowheader]{color:var(--ink)!important}
+#ai .qt-hd>span{color:#56627A!important}
+#ai .qt-r .qk{background:#EDF2FF!important;color:var(--ink)!important}
+#ai .qt-hd .qk{color:#143DB2!important;box-shadow:inset 0 3px 0 #386AF8!important}
+#ai .qt-r:not(.qt-hd):hover>span{background:#F7F8FB!important}
+#ai .qt-r:not(.qt-hd):hover>.qk{background:#E3EBFF!important}
+#ai .qpull{color:var(--ink)!important}
+@media (max-width:860px){#ai .qt{background:none!important;border:0!important;box-shadow:none!important}#ai .qt-r{background:#fff!important;border:1px solid rgba(23,44,80,.1)!important}#ai .qt-r>span::before{color:#56627A!important}#ai .qt-r .qk::before{color:#143DB2!important}}
+
+}

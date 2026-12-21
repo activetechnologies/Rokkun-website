@@ -1,0 +1,30 @@
+/* private-and-sovereign-ai: the desktop layout. Section order is the page order. */
+import Top from './desktop/Top';
+import Pnav from './desktop/Pnav';
+import Value from './desktop/Value';
+import Levels from './desktop/Levels';
+import Journey from './desktop/Journey';
+import Offer from './desktop/Offer';
+import Lyzr from './desktop/Lyzr';
+import Rokkun from './desktop/Rokkun';
+import Faq from './desktop/Faq';
+import Contact from './desktop/Contact';
+
+export function DesktopPart0() {
+  return (
+    <>
+      <Top />
+      <Pnav />
+      <Value />
+      <Levels />
+      <Journey />
+      <Offer />
+      <Lyzr />
+      <Rokkun />
+      <Faq />
+      <Contact />
+    </>
+  );
+}
+
+export const parts = [DesktopPart0];

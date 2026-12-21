@@ -1,0 +1,16 @@
+/* One text-link hover site-wide: gradient underline draws in from the left, arrow nudges right */
+header.nav ul a:not(.btn),#edge .wk-cta .link,.ix-all,.sv-link,.ix-cta,.hx-rating .r2 b,footer.ft a{
+ text-decoration:none!important;border-bottom:0!important;
+ background-image:var(--line-h)!important;background-repeat:no-repeat!important;background-position:0 100%!important;background-size:0% 1.5px!important;
+ padding-bottom:2px!important;transition:background-size .4s cubic-bezier(.2,.7,.2,1),color .25s!important}
+header.nav ul a:not(.btn):hover,#edge .wk-cta .link:hover,.ix-all:hover,.sv-link:hover,.ix-feat:hover .ix-cta,.hx-rating:hover .r2 b,footer.ft a:hover{background-size:100% 1.5px!important}
+#edge .wk-cta .link,.ix-all,.sv-link,.ix-cta{display:inline-flex!important;align-items:center;gap:8px}
+.ix-all i,.sv-link i,.ix-cta i{transition:transform .3s cubic-bezier(.2,.7,.2,1)!important}
+.ix-all:hover i,.sv-link:hover i,.ix-feat:hover .ix-cta i{transform:translateX(4px)!important}
+footer.ft a:hover{color:#172C50!important;opacity:1!important}
+
+/* links with an arrow: underline the words only */
+#edge .wk-cta .link,.ix-all,.sv-link,.ix-cta{background-image:none!important;padding-bottom:0!important}
+.lt{background-image:var(--line-h);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;padding-bottom:2px;transition:background-size .4s cubic-bezier(.2,.7,.2,1)}
+#edge .wk-cta .link:hover .lt,.ix-all:hover .lt,.sv-link:hover .lt,.ix-feat:hover .ix-cta .lt{background-size:100% 1.5px}
+#edge .wk-cta .link i{font-style:normal;color:#386AF8;transition:transform .3s cubic-bezier(.2,.7,.2,1)}#edge .wk-cta .link:hover i{transform:translateX(4px)}

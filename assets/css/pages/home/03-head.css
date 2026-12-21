@@ -1,0 +1,35 @@
+/* backgrounds carry the colour; inner panels stay plain */
+#capabilities.sk{position:relative;overflow:clip}
+#capabilities.sk:before,#industries:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+#capabilities.sk:before{background:radial-gradient(40% 22% at 4% 22%,rgba(255,207,150,.95) 0%,rgba(255,207,150,0) 70%),radial-gradient(42% 26% at 98% 48%,rgba(160,190,253,.95) 0%,rgba(160,190,253,0) 70%),radial-gradient(40% 22% at 10% 80%,rgba(200,192,250,.95) 0%,rgba(200,192,250,0) 70%),linear-gradient(180deg,#FFFFFF 0%,#F3F5F8 30%,#F3F5F8 75%,#FFFFFF 100%)}
+#capabilities .wrap{position:relative;z-index:1}
+#capabilities .sk-card{background:#FFFFFF!important;border:1px solid rgba(23,44,80,.08)}
+#capabilities .sk-r{background:#F7F8FB;border:1px solid rgba(23,44,80,.06);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+#capabilities .sk-o button:hover{background:#FFFFFF}
+/* P&L cards plain */
+#outcome .h2{font-weight:500;letter-spacing:-1.3px}#outcome .of-warm .of-front,#outcome .of-lav .of-front,#outcome .of-blue .of-front{background:#FFFFFF!important}
+#outcome .of-warm .of-back,#outcome .of-lav .of-back,#outcome .of-blue .of-back{background:#FFFFFF!important}
+/* Insights covers plain */
+#insights .is-cov{background:#F4F6FA!important}
+#industries .il-visual{background:#FFFFFF!important;min-height:0!important;padding:36px 36px 32px!important}#industries .il-art{height:150px!important}
+/* Industries grid (kept for the saved inner-page layout) */
+#industries{position:relative;overflow:clip}
+#industries:before{background:radial-gradient(40% 40% at 96% 12%,rgba(160,190,253,.95) 0%,rgba(160,190,253,0) 70%),radial-gradient(40% 40% at 2% 70%,rgba(255,207,150,.95) 0%,rgba(255,207,150,0) 70%),radial-gradient(34% 30% at 55% 100%,rgba(200,192,250,.95) 0%,rgba(200,192,250,0) 70%),linear-gradient(180deg,#FFFFFF 0%,#F3F5F8 25%,#F3F5F8 80%,#FFFFFF 100%)}
+#industries .wrap{position:relative;z-index:1}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(23,44,80,.1)}
+.ig-cell{padding:32px 30px 30px;border-bottom:1px solid rgba(23,44,80,.1);border-right:1px solid rgba(23,44,80,.1);transition:background .3s;display:flex;flex-direction:column}
+.ig-cell:nth-child(3n){border-right:0}
+.ig-cell:hover{background:#FFFFFF}
+.ig-art{height:96px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:22px}
+.ig-art svg{height:100%!important;width:auto!important;max-width:none!important;margin:0!important;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ig-cell:hover .ig-art svg{transform:translateY(-4px)}
+.ig-top{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.ig-no{font:500 13px/1 'Space Grotesk',Arial,sans-serif;color:#143DB2}
+.ig-name{font:500 26px/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.6px;color:#172C50;margin:0}
+.ig-d{font-size:15px;line-height:1.6;color:#4A5872;margin:0 0 16px}
+.ig-flow{list-style:none;margin:0 0 16px;padding:0;counter-reset:f;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6B7790}
+.ig-flow li{counter-increment:f;display:flex;gap:10px}
+.ig-flow li:before{content:"0" counter(f);font:500 11px/1.7 'Space Grotesk',Arial,sans-serif;color:#A3ADBF;flex:none}
+.ig-w{margin:auto 0 0;padding-top:14px;border-top:1px dashed rgba(23,44,80,.14);font-size:13px;line-height:1.5;color:#143DB2}
+@media(max-width:980px){.ig-grid{grid-template-columns:1fr}.ig-cell{border-right:0}.ig-cell:nth-child(3n){border-right:0}}

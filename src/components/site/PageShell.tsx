@@ -1,0 +1,85 @@
+/**
+ * Every page renders through this shell: head (title, description, robots, canonical, social card, structured data),
+ * the page's own assets in their approved order, the shared header and footer, and the layout loader.
+ *
+ * Layouts: pages with a separate phone and tablet build keep both layouts in <template> elements.
+ * The loader picks one by screen width (desktop from 981px, phone and tablet below) and runs only that layout's scripts;
+ * crossing 981px reloads. This is the approved merge method (what-we-do/merge/merge.py), kept unchanged.
+ */
+import Head from 'next/head';
+import type { ReactNode } from 'react';
+import type { BodyItem, HeadItem, PagePlan } from './plan-types';
+import type { PageMeta } from '@/content/types';
+import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
+import JsonLd from './JsonLd';
+import { asset } from '@/lib/assets';
+import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
+import { routeById } from '@/config/routes';
+
+type Parts = (() => ReactNode)[];
+
+const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),v=mq.matches?'m':'d';document.documentElement.classList.add('v-'+v);
+var t=document.getElementById('rk-v'+v);t.parentNode.insertBefore(t.content.cloneNode(true),t);
+mq.addEventListener('change',function(){location.reload()});
+return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
+var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src?'<script'+id+' src="'+src+'"><\\/script>':'<script'+id+'>'+s.textContent+'<\\/script>')}}})();`;
+
+function headItem(it: HeadItem, i: number) {
+  switch (it.kind) {
+    case 'css': return <link key={i} rel="stylesheet" href={asset(it.src)} media={it.media} id={it.id} />;
+    case 'ext-css': return <link key={i} rel="stylesheet" href={it.href} media={it.media} />;
+    case 'preconnect': return <link key={i} rel="preconnect" href={it.href} crossOrigin={it.crossOrigin ? '' : undefined} />;
+    case 'js': return <script key={i} src={asset(it.src)} id={it.id} type={it.gate ? `text/rk-${it.gate}` : undefined} />;
+    case 'ext-js': return <script key={i} src={it.src} />;
+  }
+}
+
+export default function PageShell({ routeId, meta, plan, desktop, mobile, single }: {
+  routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; single?: Parts;
+}) {
+  const route = routeById(routeId);
+  const url = SITE_URL + route.path;
+  const description = meta.description || route.summary;
+  const body = (it: BodyItem, i: number): ReactNode => {
+    switch (it.kind) {
+      case 'header': return <SiteHeader key={i} fixed={it.fixed} />;
+      case 'footer': return <SiteFooter key={i} />;
+      case 'layout': {
+        const parts = it.variant === 'desktop' ? desktop : mobile;
+        return <template key={i} id={it.variant === 'desktop' ? 'rk-vd' : 'rk-vm'}>{parts?.map((P, k) => <P key={k} />)}</template>;
+      }
+      case 'loader': return <script key={i} id="rk-view" dangerouslySetInnerHTML={{ __html: LOADER }} />;
+      case 'run': return <script key={i} dangerouslySetInnerHTML={{ __html: 'RKV.run()' }} />;
+      case 'content': { const P = single?.[it.part]; return P ? <P key={i} /> : null; }
+      default: return headItem(it, i);
+    }
+  };
+  return (
+    <>
+      <Head>
+        <title>{meta.title}</title>
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#F7F6F2" />
+        {IS_PRODUCTION
+          ? <meta name="robots" content="index, follow" />
+          : <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />}
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Rokkun" />
+        <meta property="og:title" content={meta.title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        {plan.head.map(headItem)}
+      </Head>
+      <JsonLd route={route} description={description} title={meta.title} />
+      {plan.body.map(body)}
+      <script src={asset('js/site/site.js')} />
+      {!IS_PRODUCTION && <script src={asset('js/site/open-facts.js')} defer />}
+      {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
+    </>
+  );
+}

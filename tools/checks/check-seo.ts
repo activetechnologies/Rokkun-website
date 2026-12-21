@@ -1,0 +1,67 @@
+/**
+ * SEO and go-live check on the exported site (out/). Fails the build when a page is missing what search engines and
+ * AI crawlers need, or when staging could be indexed.
+ *   Every page: one <title> (10 to 70 characters), a description (50+, noted above 160), exactly one <h1> in each layout,
+ *   lang="en", a canonical URL on the production domain, valid JSON-LD, Open Graph title and URL.
+ *   Staging (SITE_ENV not production): every page noindex, robots.txt disallows everything, X-Robots-Tag header set.
+ *   Production: no noindex, robots.txt allows crawling and names the sitemap.
+ *   sitemap.xml lists every live route and nothing else; llms.txt exists.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { routes } from '../../src/config/routes';
+
+const OUT = path.resolve(import.meta.dirname, '../../out');
+const PROD = process.env.SITE_ENV === 'production';
+const SITE = (process.env.SITE_URL ?? 'https://www.rokkun.io').replace(/\/$/, '');
+const errors: string[] = [];
+const err = (m: string) => errors.push(m);
+const warnings: string[] = [];
+const read = (f: string) => (fs.existsSync(path.join(OUT, f)) ? fs.readFileSync(path.join(OUT, f), 'utf8') : null);
+const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+for (const r of routes.filter((x) => x.status !== 'system')) {
+  const file = r.path === '/' ? 'index.html' : r.path.slice(1) + '.html';
+  const html = read(file);
+  if (!html) { err(`${r.path}: page not exported (${file})`); continue; }
+  const title = decode(html.match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? '');
+  const desc = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+  if (title.length < 10 || title.length > 70) err(`${r.path}: title is ${title.length} characters (10 to 70): "${title}"`);
+  if (desc.length < 50) err(`${r.path}: description is ${desc.length} characters (at least 50)`);
+  if (desc.length > 160) warnings.push(`${r.path}: description is ${desc.length} characters; search results cut it near 160`);
+  if (!/<html lang="en"/.test(html)) err(`${r.path}: missing lang="en"`);
+  const canon = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+  if (canon !== SITE + r.path && !(r.path === '/' && canon === SITE + '/')) err(`${r.path}: canonical is ${canon}`);
+  if (!/property="og:title"/.test(html) || !/property="og:url"/.test(html)) err(`${r.path}: Open Graph tags missing`);
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+  if (!PROD && !noindex) err(`${r.path}: staging page is indexable (no noindex)`);
+  if (PROD && noindex) err(`${r.path}: production page has noindex`);
+  // one h1 per layout: count outside templates, and inside each template
+  const tpl = [...html.matchAll(/<template id="rk-v[dm]">([\s\S]*?)<\/template>/g)].map((m) => m[1]);
+  const outside = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  const h1 = (s: string) => (s.match(/<h1[\s>]/g) ?? []).length;
+  const counts = tpl.length ? tpl.map((t) => h1(t) + h1(outside)) : [h1(outside)];
+  if (counts.some((c) => c !== 1)) err(`${r.path}: expected one <h1> per layout, found ${counts.join(' / ')}`);
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch { err(`${r.path}: JSON-LD does not parse`); }
+  }
+  if (!/application\/ld\+json/.test(html)) err(`${r.path}: no structured data`);
+}
+
+const robots = read('robots.txt') ?? '';
+if (!PROD && !/User-agent: \*\s*\nDisallow: \/\s*$/m.test(robots)) err('robots.txt: staging must disallow all crawling');
+if (PROD && (/Disallow: \/\s*$/m.test(robots) || !/Sitemap:/.test(robots))) err('robots.txt: production must allow crawling and name the sitemap');
+const headers = read('_headers') ?? '';
+if (!PROD && !/X-Robots-Tag: noindex/.test(headers)) err('_headers: staging must send X-Robots-Tag: noindex');
+const sitemap = read('sitemap.xml') ?? '';
+const locs = new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]));
+for (const r of routes) {
+  const u = SITE + (r.path === '/' ? '/' : r.path);
+  if (r.status === 'live' && !locs.has(u)) err(`sitemap.xml: missing ${u}`);
+  if (r.status !== 'live' && locs.has(u)) err(`sitemap.xml: lists ${r.status} route ${u}`);
+}
+if (!read('llms.txt')) err('llms.txt missing');
+
+if (warnings.length) console.warn(`SEO notes (not failures):\n` + warnings.map((w) => '  ' + w).join('\n'));
+if (errors.length) { console.error(`SEO check: ${errors.length} problem(s)\n` + errors.map((e) => '  ' + e).join('\n')); process.exit(1); }
+console.log(`seo: OK (${routes.length} routes, ${PROD ? 'production' : 'staging, noindex everywhere'})`);

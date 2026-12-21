@@ -1,0 +1,241 @@
+{
+ "at": "2026-12-21T18:23:44.853Z",
+ "report": {
+  "home": {
+   "strings": 132,
+   "groups": 9,
+   "layouts": 0,
+   "parts": 1,
+   "head": 15,
+   "body": 77
+  },
+  "ai-strategy": {
+   "strings": 374,
+   "groups": 19,
+   "layouts": 2,
+   "parts": 0,
+   "head": 18,
+   "body": 55
+  },
+  "data-and-systems": {
+   "strings": 409,
+   "groups": 15,
+   "layouts": 2,
+   "parts": 0,
+   "head": 17,
+   "body": 61
+  },
+  "put-ai-to-work": {
+   "strings": 447,
+   "groups": 18,
+   "layouts": 2,
+   "parts": 0,
+   "head": 21,
+   "body": 60
+  },
+  "run-and-scale": {
+   "strings": 375,
+   "groups": 13,
+   "layouts": 0,
+   "parts": 1,
+   "head": 13,
+   "body": 39
+  },
+  "private-and-sovereign-ai": {
+   "strings": 389,
+   "groups": 11,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "digital-twin-physical-assets": {
+   "strings": 775,
+   "groups": 14,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "digital-twin-operations": {
+   "strings": 552,
+   "groups": 13,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "build-ai-first-software": {
+   "strings": 270,
+   "groups": 14,
+   "layouts": 0,
+   "parts": 1,
+   "head": 14,
+   "body": 37
+  },
+  "modernise-existing-systems": {
+   "strings": 316,
+   "groups": 12,
+   "layouts": 0,
+   "parts": 1,
+   "head": 14,
+   "body": 36
+  },
+  "ai-engineering": {
+   "strings": 503,
+   "groups": 12,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "product-engineering": {
+   "strings": 647,
+   "groups": 14,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "data-engineering": {
+   "strings": 397,
+   "groups": 13,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "devops-cloud-engineering": {
+   "strings": 388,
+   "groups": 13,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "qa-engineering": {
+   "strings": 396,
+   "groups": 13,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "cybersecurity-ai-security": {
+   "strings": 515,
+   "groups": 15,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "forward-deployment-engineering": {
+   "strings": 413,
+   "groups": 13,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "remote-teams": {
+   "strings": 429,
+   "groups": 13,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 57
+  },
+  "our-story": {
+   "strings": 189,
+   "groups": 10,
+   "layouts": 0,
+   "parts": 1,
+   "head": 7,
+   "body": 9
+  },
+  "how-we-work": {
+   "strings": 380,
+   "groups": 14,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 45
+  },
+  "trust-and-security": {
+   "strings": 220,
+   "groups": 7,
+   "layouts": 0,
+   "parts": 1,
+   "head": 7,
+   "body": 10
+  },
+  "life-at-rokkun": {
+   "strings": 166,
+   "groups": 9,
+   "layouts": 0,
+   "parts": 1,
+   "head": 7,
+   "body": 11
+  },
+  "careers": {
+   "strings": 66,
+   "groups": 8,
+   "layouts": 0,
+   "parts": 1,
+   "head": 7,
+   "body": 11
+  }
+ },
+ "ds": {
+  "ds/rk-emph.css": "618afda1",
+  "ds/rk-nav.js": "9f7d4b11",
+  "ds/btn-hover-6f4a.css": "6856a8d5",
+  "ds/btn-hover-6f4a.js": "a6e32e1f",
+  "ds/rk-emph.js": "7aae9947",
+  "ds/rk-accordion.css": "a95a112c",
+  "ds/rk-nav-css.css": "39d8e60b",
+  "ds/rk-faq.css": "9da3da9e",
+  "ds/rk-why.css": "4233c6d1",
+  "ds/rk-marks.css": "dfea471a",
+  "ds/rk-stage.css": "9138e8f6",
+  "ds/rk-hero.css": "cc3a1bea",
+  "ds/rk-why.js": "f0ce2995",
+  "ds/cx-tabs.css": "d7edcd82",
+  "ds/cx-tabs.js": "b87e4190",
+  "ds/lp-std.css": "38ef0e36",
+  "ds/rk-wwd-type.css": "1b0a1bf4",
+  "ds/rk-wwd-space.css": "ffdc5179",
+  "ds/rk-wwd-space-2.css": "91e20461",
+  "ds/rk-wwd-ux.css": "f58c431f",
+  "ds/rk-wwd-ux.js": "205026b7",
+  "ds/rk-wwd-foot.css": "77d47b0c",
+  "ds/rk-wwd-foot.js": "8a3cc555",
+  "ds/rk-wwd-example.css": "856d7179",
+  "ds/rk-wwd-example.js": "ea6f7065",
+  "ds/rk-wwd-mob.css": "1494400a",
+  "ds/rk-wwd-mob.js": "c0b2158d",
+  "ds/rk-wwd-head.css": "33589510",
+  "ds/rk-sh-std.css": "1e9ab1bf",
+  "ds/rk-pb.css": "ef21033f",
+  "ds/rk-pb-hover.css": "1c71bd24",
+  "ds/rk-pb-cells.css": "268d2b35",
+  "ds/rk-hero.js": "f5d6d286",
+  "ds/rk-hero-sky.css": "be84baeb",
+  "ds/rk-wwd-example.v-341a0bf5.css": "341a0bf5",
+  "ds/rk-sh-copy.css": "1772cff0",
+  "ds/rk-wwd-mob.v-15d684e1.css": "15d684e1",
+  "ds/rk-hero.v-e469077e.css": "e469077e",
+  "ds/rk-pb.v-62f3afc4.css": "62f3afc4",
+  "ds/rk-hero.v-4dfd87c0.js": "4dfd87c0",
+  "ds/rk-pend.css": "26085627",
+  "ds/rk-pb-cells56.css": "f9afd99d",
+  "ds/rk-case-count.js": "88e6848f",
+  "ds/rokkun-ds.css": "7172d1f1",
+  "ds/rk-foot.css": "e70a5e73",
+  "ds/rk-about.css": "08966298",
+  "ds/rokkun-ds.js": "16167048",
+  "ds/rk-about.js": "1ca74c52",
+  "ds/rk-hero-sky.v-47296398.css": "47296398",
+  "ds/rk-about.v-8ee84523.css": "8ee84523"
+ }
+}

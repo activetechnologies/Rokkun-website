@@ -1,0 +1,9 @@
+/* Industries is the one colour moment: Why Rokkun background goes quiet */
+#edge.wk::before{display:none!important}
+/* header: slimmer, frosted when scrolled, hairline only */
+html body header.nav{height:72px!important;transition:background-color .25s cubic-bezier(0.22,1,0.36,1),border-color .25s cubic-bezier(0.22,1,0.36,1)!important}
+html body header.nav .wrap{height:72px!important}
+html body header.nav.scrolled{background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom-color:rgba(23,44,80,.08)!important}
+html body header.nav ul{gap:28px!important}
+html body header.nav ul a:not(.btn){font-size:15px!important;font-weight:500!important;color:#172C50!important}
+html body .hx{margin-top:-72px!important;padding-top:72px!important}

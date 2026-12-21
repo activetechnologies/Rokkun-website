@@ -1,0 +1,27 @@
+.of{background:#172C50;color:#C9D3E6;padding:88px 0}
+.of .h2{color:#FFFFFF;max-width:760px;margin:0}
+.of .sub{color:#C9D3E6;margin:18px 0 0;max-width:640px}
+.of-top{margin-bottom:48px}
+.of-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.of-card{all:unset;box-sizing:border-box;display:block;cursor:pointer;perspective:1200px;height:430px;border-radius:24px}
+.of-card:focus-visible{outline:2px solid #A9BFFB;outline-offset:4px}
+.of-inner{position:relative;display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.of-card[aria-expanded="true"] .of-inner{transform:rotateY(180deg)}
+.of-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:28px;display:flex;flex-direction:column;box-sizing:border-box}
+.of-front{background:#FFFFFF;color:#172C50}
+.of-back{background:#22386A;color:#FFFFFF;transform:rotateY(180deg);justify-content:center}
+.of-art{height:170px;background:#F2F5FE;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:auto;overflow:hidden}
+.of-art svg{height:100%;width:auto;max-width:100%}
+.of-num{font:600 84px/1 Space Grotesk,Arial,sans-serif;letter-spacing:-2px;color:#172C50;margin-top:22px;white-space:nowrap}
+.of-figure{display:flex;align-items:baseline;white-space:nowrap;margin-top:22px}
+.of-figure .of-num{margin-top:0}
+.of-big{font:600 26px/1.25 Space Grotesk,Arial,sans-serif;color:#172C50;letter-spacing:-.4px;margin-top:auto;padding-top:22px}
+.of-suffix{font:600 40px Space Grotesk,Arial,sans-serif;color:#143DB2;margin-left:4px;white-space:nowrap}
+.of-word{font-size:56px;letter-spacing:-1px}
+.of-title{font:600 19px/1.35 Space Grotesk,Arial,sans-serif;color:#172C50;margin-top:12px}
+.of-hint{margin-top:auto;padding-top:14px;font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#6B7790}
+.of-kicker{font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#A9BFFB;margin-bottom:18px}
+.of-body{font:600 26px/1.35 Space Grotesk,Arial,sans-serif;color:#FFFFFF;letter-spacing:-.3px}
+.of-back .of-hint{color:#A9BFFB}
+@media (max-width:900px){.of-grid{grid-template-columns:1fr}.of-card{height:440px}}
+@media (prefers-reduced-motion:reduce){.of-inner{transition:none}}

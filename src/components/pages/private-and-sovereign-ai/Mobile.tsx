@@ -1,0 +1,34 @@
+/* private-and-sovereign-ai: the mobile layout. Section order is the page order. */
+import Top from './mobile/Top';
+import Value from './mobile/Value';
+import Levels from './mobile/Levels';
+import Journey from './mobile/Journey';
+import Offer from './mobile/Offer';
+import Lyzr from './mobile/Lyzr';
+import Rokkun from './mobile/Rokkun';
+import Faq from './mobile/Faq';
+import Contact from './mobile/Contact';
+import Dk from './mobile/Dk';
+import Sh from './mobile/Sh';
+
+export function MobilePart0() {
+  return (
+    <>
+      <main className="m" id="m">
+      <Top />
+      <Value />
+      <Levels />
+      <Journey />
+      <Offer />
+      <Lyzr />
+      <Rokkun />
+      <Faq />
+      <Contact />
+    </main>
+      <Dk />
+      <Sh />
+    </>
+  );
+}
+
+export const parts = [MobilePart0];

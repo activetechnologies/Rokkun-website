@@ -1,0 +1,4 @@
+@media (min-width:981px){
+/* hero: no glass pattern, as on other inner pages (30 Nov) */
+#top svg.glass{display:none!important}
+}

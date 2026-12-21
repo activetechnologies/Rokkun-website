@@ -1,0 +1,110 @@
+# Rokkun website: guide for AI agents and developers
+
+This is the production website of Rokkun (rokkun.io). It is a static site: Next.js (Pages Router) renders every page
+to plain HTML at build time, and no React runs in the browser. Each page's behaviour comes from its own small
+scripts, kept exactly as approved. Read this file before changing anything.
+
+## Ground rules
+
+1. **Words live in content files, never in components.** Page words: `src/content/pages/<page-id>.ts`.
+   Menu: `src/content/site/navigation.ts`. Footer: `src/content/site/footer.ts`. Company facts, contact details and
+   unconfirmed facts: `src/content/site/company.ts`. Holding pages: `src/content/site/placeholders.ts`.
+   Desktop and phone layouts read the same content file, so one change shows on every screen size.
+2. **Every internal link uses a route.** Routes are in `src/config/routes.ts`; link with `href('<route-id>', 'hash')`
+   from `src/lib/href.ts`. Never write a path or an `.html` name by hand. `npm run check:links` fails on any broken
+   link or anchor, including links inside the menu script.
+3. **Follow the Rokkun UI rules** (skills `rokkun-website-ui-rules`, `rokkun-site-navigation`, `rokkun-why-rokkun-block`,
+   `rokkun-what-we-build-block`, `rokkun-onicx-stack-graphic`). Colours, fonts, smallest text size, easing and spacing
+   are checked by `npm run check:rules`.
+4. **Shared pieces change once, for every page.** Shared files are in `assets/ds/` (design system pieces, FAQ, Why
+   Rokkun, hero, What we build). The menu is generated: change `src/content/site/navigation.ts` or
+   `tools/nav/prototype.html`, never `assets/ds/rk-nav.js`. The footer is `src/components/site/SiteFooter.tsx`.
+5. **Staging must never be indexed.** Builds are staging unless `SITE_ENV=production`: every page gets
+   `noindex`, robots.txt disallows everything and `_headers` sends `X-Robots-Tag: noindex`. Do not change this.
+6. **Keep the approved look.** If a change alters a page on purpose, update the visual pictures in the same commit
+   (`npm run test:visual -- --update-snapshots`) and say so in the pull request.
+7. Never commit secrets. The site has none: it needs no API keys.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `src/config/routes.ts` | Every page: id, address, title, group, status (`live`, `placeholder`, `system`), old names |
+| `src/content/pages/<id>.ts` | All words of a page, grouped by section |
+| `src/components/pages/<id>/` | The page's sections: `desktop/`, `mobile/` (phone and tablet) or `single/` (one layout) |
+| `src/components/pages/<id>/plan.ts` | The page's CSS and scripts in their approved order (order matters: do not sort) |
+| `src/components/site/` | Page shell (head, SEO, structured data, layout loader), header, footer, holding pages |
+| `src/pages/` | One file per address; each renders `PageShell` |
+| `assets/ds/` | Shared design-system CSS and JS |
+| `assets/css/pages/<id>/`, `assets/js/pages/<id>/` | A page's own CSS and scripts |
+| `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
+| `public/images/pages/<id>/` | Page images |
+| `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt |
+| `tools/checks/` | Link, SEO, design-rules and Stylelint checks with their baselines |
+| `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
+| `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |
+| `source/approved-pages/` | Snapshots of the approved artifacts (record only; do not edit) |
+
+## How a page works
+
+Pages with separate desktop and phone builds keep both layouts in `<template id="rk-vd">` (desktop, 981px and up) and
+`<template id="rk-vm">` (phone and tablet). A small loader in `PageShell` puts the right one in place for the screen
+width and runs only that layout's scripts (`type="text/rk-d"` / `text/rk-m` in the plan). Crossing 981px reloads the
+page. This is the approved merge method; keep it.
+
+Every page file sets `export const config = { unstable_runtimeJS: false }` so no React is shipped. Components must
+therefore be pure markup: no state, no effects, no event handlers. Behaviour goes in the page's scripts.
+
+## Common tasks
+
+- **Change words**: edit the content file. Keys are named from the text they first held; the key does not need to
+  match the new words.
+- **Change a section's layout**: edit its component under `src/components/pages/<id>/` and the page CSS in
+  `assets/css/pages/<id>/`. Check desktop and phone.
+- **Add a menu item or page link**: add the route in `routes.ts` (status `placeholder` until designed), then link it
+  in `navigation.ts` or `footer.ts`.
+- **Confirm an open fact** (founding year, job openings): update `company.ts` and set `open: false`. A production
+  build fails while any fact is open; staging marks open facts in review mode.
+- **Fix a review batch**: see docs/REVIEW.md.
+
+## Adding a page
+
+Build and approve the page as an artifact first (as every page so far). Then:
+
+1. Add the route in `src/config/routes.ts` with `sourceArtifact`.
+2. Save the artifact's files in `source/approved-pages/<id>/` (index.html, ds/, images).
+3. Run `npx tsx tools/import/import-pages.ts source/approved-pages <id>`. It writes the content file, components,
+   plan and page file, and reuses shared ds files (a different version of a shared file is kept as
+   `<name>.v-<hash>`).
+4. **Never re-run the importer for a page that has been edited here**: it overwrites the page's files.
+
+## Checks (all run in CI, `.github/workflows/ci.yml`)
+
+```
+npm run check          # types, ESLint + Stylelint, design rules, build, links, SEO
+npm run test:site      # every page: no script errors, right layout, one h1, no sideways scroll, menus, review tool
+npm run test:a11y      # axe-core, WCAG 2.2 AA, desktop and phone
+npm run test:visual    # first screen of every page, desktop and phone
+npm run test:lighthouse
+```
+
+Approved pages came in with known issues (contrast, some ARIA, off-palette colours, text under 12px). They are
+recorded as baselines (`tools/checks/baselines/`, `tests/baselines/a11y.json`) so checks fail only on **new**
+problems. When you fix old ones, refresh the baseline: `npm run check:rules -- --update`,
+`npm run lint:css -- --update`, `npm run test:a11y:baseline`. Never add to a baseline to make a new problem pass.
+
+Browser tests use Google Chrome at `/usr/bin/google-chrome` (set `CHROME_PATH` elsewhere).
+
+## Hosting
+
+Cloudflare Pages builds every push (`npm run build`, output `out`). `main` is staging (`SITE_ENV=staging`); every
+branch gets a preview address. Go-live is a separate production project or environment with
+`SITE_ENV=production`, after the open facts are confirmed and the privacy and terms pages have real text.
+
+## Go-live checklist
+
+- [ ] Open facts confirmed in `company.ts` (production build fails until they are)
+- [ ] Privacy policy and terms text in place (`src/content/site/placeholders.ts` today)
+- [ ] Case studies, white papers and industries pages designed, or their links removed
+- [ ] Production project with `SITE_ENV=production` and the rokkun.io domain
+- [ ] `npm run check:seo` with `SITE_ENV=production` passes

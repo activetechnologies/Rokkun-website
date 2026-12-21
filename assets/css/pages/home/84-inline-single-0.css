@@ -1,0 +1,37 @@
+.hx{position:relative;min-height:760px;display:flex;flex-direction:column;overflow:hidden;background:#F2F5FE}
+.hx-bg{position:absolute;inset:0;background:radial-gradient(50% 70% at 0% 75%,#CDEFF3 0%,transparent 70%),radial-gradient(40% 50% at 28% 5%,#FFF3E2 0%,transparent 70%),radial-gradient(45% 60% at 55% 0%,#BFD5FF 0%,transparent 72%),radial-gradient(55% 75% at 98% 15%,#7FA6FB 0%,transparent 72%),radial-gradient(35% 45% at 75% 70%,#CCDDFF 0%,transparent 75%),linear-gradient(180deg,#F7F6F2 0%,#EEF2FA 100%)}
+.hx-glass{position:absolute;inset:0;width:100%;height:100%}
+.gc{transform:translateY(120px);opacity:0;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity 1s;transition-delay:calc(var(--d)*90ms)}
+.hx.on .gc{transform:translateY(calc(var(--py,0px)*var(--p)/10));opacity:1}
+.hx.on.moving .gc{transition:transform .6s ease-out}
+
+
+
+
+
+.hx-main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 56px}
+.hx-main .hx h1{font:500 62px/1.05 'Space Grotesk',Arial,sans-serif;letter-spacing:-2px;color:#172C50;margin:0 0 56px;max-width:900px}
+.hx h1 span{color:#143DB2}
+.hx-row{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:40px;align-items:center;padding-top:28px;border-top:1px solid rgba(23,44,80,.12)}
+.hx-row p{margin:0;font-size:18px;line-height:1.6;color:#4A5872}
+.hx-row p b{color:#172C50;font-weight:600}
+.hx-arrow{width:28px;height:28px;color:#172C50}
+.hx-cta{justify-self:end;text-align:right}.hx-rating{display:inline-flex;flex-direction:column;align-items:flex-end;gap:6px;text-decoration:none;color:#4A5872}.hx-rating .r1{font:500 22px/1 'Space Grotesk',Arial,sans-serif;color:#4A5872}.hx-rating .r1 b{font-weight:600;color:#172C50}.hx-rating .stars{color:#EF4335;letter-spacing:2px;font-size:20px;margin-left:6px}.hx-rating .r2{font-size:15px}.hx-rating .r2 b{color:#172C50;font-weight:600}.hx-rating:hover .r2 b{text-decoration:underline}
+.hx-btn{display:inline-flex;align-items:center;gap:10px;background:#386AF8;color:#FFF;text-decoration:none;font:600 16px Inter,Arial,sans-serif;padding:15px 24px;border-radius:10px;transition:background .2s}
+.hx-btn:hover{background:#2F5DE6}
+.hx-cta small{display:block;margin-top:12px;font:600 11.5px/1 Inter,Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#6B7790}
+/* logos */
+.lg{background:linear-gradient(180deg,#F2F4F8 0%,#FFFFFF 100%);padding:72px 0 24px}
+.lg-label{text-align:center;font:600 13px/1 Inter,Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#4A5872;margin:0 0 36px}
+.lg-label i{font-style:normal;color:#386AF8;margin:0 6px}
+.lg-grid{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #E3E7EF}
+.lg-cell{height:108px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #E3E7EF;border-right:1px solid #E3E7EF;padding:0 16px;text-align:center;transition:background .25s}
+.lg-cell:nth-child(6n){border-right:0}
+.lg-cell span{font:600 17px/1.2 'Space Grotesk',Arial,sans-serif;color:#6B7790;letter-spacing:-.2px;filter:grayscale(1);transition:color .25s}
+.lg-cell:hover{background:#FFFFFF}.lg-cell:hover span{color:#172C50}
+
+@media(max-width:900px){.hx{min-height:680px}.hx h1{font-size:40px;letter-spacing:-1.2px;margin-bottom:32px}
+ .hx-row{grid-template-columns:1fr;gap:14px}.hx-arrow{transform:rotate(90deg)}.hx-cta{justify-self:start;text-align:left}.hx-rating{align-items:flex-start}
+ .lg-grid{grid-template-columns:repeat(2,1fr)}.lg-cell:nth-child(6n){border-right:1px solid #E3E7EF}.lg-cell:nth-child(2n){border-right:0}}
+@media(prefers-reduced-motion:reduce){.gc{transition:none;transform:none;opacity:1}}
+.nav{background:transparent;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}.nav.scrolled{background:#FFFFFF;border-bottom-color:#E3E7EF}.hx{margin-top:-77px;padding:77px 0 0!important}.hx-main{width:100%}.hx-main .wrap{width:100%;box-sizing:border-box}.hx h1{font-weight:500!important;font-size:62px!important;letter-spacing:-2px!important}@media(max-width:900px){.hx h1{font-size:40px!important;letter-spacing:-1.2px!important}}

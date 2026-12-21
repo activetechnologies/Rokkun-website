@@ -1,0 +1,21 @@
+/* Run it together in the AI-first pattern */
+#run .rm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:56px!important;margin-top:44px}
+#run .rm-m{display:block!important;position:relative;border-left:2px solid rgba(23,44,80,.08)}
+#run .rm-m button{all:unset;box-sizing:border-box;position:relative;display:flex!important;gap:18px;width:100%;text-align:left;cursor:pointer;border-bottom:1px solid rgba(23,44,80,.08);padding:22px 0 22px 24px!important;border-radius:0;transition:background .25s}
+#run .rm-m button:hover{background:#F7F8FB}
+#run .rm-m button::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+#run .rm-m button[aria-selected="true"]::before{transform:scaleY(1)}
+#run .rm-m button[aria-selected="true"]{box-shadow:none;border-color:rgba(23,44,80,.08)}
+#run .rm-m .n{flex:none;font:500 13px Inter,Arial,sans-serif;color:#143DB2;padding-top:7px}
+#run .rm-m b{display:block;font:500 26px/1.2 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.5px;color:#8590A4;transition:color .25s,transform .25s cubic-bezier(.22,1,.36,1)}
+#run .rm-m button:hover b,#run .rm-m button[aria-selected="true"] b{color:#172C50;transform:translateX(6px)}
+#run .rm-m small{display:block!important;font-size:15px;line-height:1.55;color:#4A5872;max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .4s cubic-bezier(.22,1,.36,1),opacity .3s,margin .4s}
+#run .rm-m button[aria-selected="true"] small{max-height:100px;opacity:1;margin-top:8px}
+#run .rm-card{background:#fff;border-radius:20px;border:1px solid rgba(23,44,80,.08);box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);overflow:hidden}
+#run .rm-st{padding:28px;background:#F7F8FB}
+#run .rm-card .rm-g{border-radius:12px;box-shadow:0 12px 32px rgba(23,44,80,.12);padding:4px 20px 8px!important;background:#fff}
+#run .rm-k{margin:0;padding:14px 24px 16px;font:400 14px/1.5 Inter,Arial,sans-serif;color:#4A5872;display:flex;gap:16px}
+#run .rm-k span{display:inline-flex;align-items:center;gap:6px}
+#run .rm-k i{width:10px;height:10px;border-radius:50%;background:#386AF8}
+#run .rm-k i.y{background:#172C50}
+@media(max-width:980px){#run .rm{grid-template-columns:1fr!important;gap:32px!important}#run .rm-m b{font-size:21px!important}#run .rm-m button{padding:18px 0 18px 18px!important;gap:12px;text-align:left!important}#run .rm-st{padding:16px}}

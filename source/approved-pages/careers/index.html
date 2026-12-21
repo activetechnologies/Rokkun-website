@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F6F2">
+<title>Careers at Rokkun</title>
+<meta name="claude:search" content="Preview of the Rokkun careers page: open roles in AI, product, data, cloud, design and delivery in Bengaluru. Visitors paste or upload a CV to see which roles fit, with matched skills and gaps, filter the job board, open a role and apply. Also covers why engineers join, the five-step hiring process, how people grow and candidate FAQs. A jobs board with a smart CV matcher.">
+<meta name="description" content="Careers at Rokkun: open roles in AI, product, data, cloud, design and delivery in Bengaluru, an in-browser role matcher for your CV, and how we hire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" id="rokkun-ds" href="ds/rokkun-ds.css">
+<link rel="stylesheet" id="rk-nav-css" href="ds/rk-nav-css.css">
+<link rel="stylesheet" id="rk-foot" href="ds/rk-foot.css">
+<link rel="stylesheet" id="rk-about" href="ds/rk-about.css">
+<link rel="stylesheet" id="careers" href="careers.css">
+</head>
+<body>
+<header class="rk-hd rk-fixed" id="rk-hd"></header>
+<main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C894"/><stop offset=".5" stop-color="#7FD0D8"/><stop offset="1" stop-color="#386AF8"/></linearGradient></defs></svg>
+
+<section class="ab-hero" id="top">
+ <div class="ab-w">
+  <div>
+   <span class="ab-k live">Hiring in Bengaluru</span>
+   <h1>Build AI people <span>rely on every day.</span></h1>
+   <p class="ab-lead">Join the engineers who build and run AI and software for startups and growing companies.</p>
+   <div class="ab-hb"><a href="#roles" class="btn"><span class="btn-lb">See open roles</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="ab-band" id="roles">
+ <div class="ab-w">
+  <div class="cr-rh">
+   <div data-rv><span class="ab-k">Open roles</span><h2 class="ab-h2">Find the role that fits your work.</h2>
+    <p class="ab-intro">Every role works on real client products, with senior engineers beside you. Paste your CV or describe your work, and we sort the openings by your fit.</p></div>
+   <div class="cr-con" id="match" data-rv>
+   <div class="cr-con-h"><b>Find your fit</b><span>Runs on this page</span></div>
+   <div class="cr-con-b">
+    <label class="cr-ql" for="crTa">Paste your CV or describe your work</label>
+    <textarea class="cr-ta" id="crTa" placeholder="For example: 6 years as a Python engineer. Built a RAG assistant on Pinecone and OpenAI for support tickets, deployed on AWS. I want to work more on agents."></textarea>
+    <div class="cr-try" aria-label="Try an example"><button type="button" data-t="4 years as a Python backend developer (Django, FastAPI, PostgreSQL) on AWS. Built a small RAG chatbot with LangChain and OpenAI as a side project. I want to work on AI agents.">Python dev moving into AI</button><button type="button" data-t="7 years building web products with React, TypeScript, Next.js and Node.js. REST and GraphQL APIs, Postgres, CI/CD with GitHub Actions. Led a team of four.">Senior React engineer</button><button type="button" data-t="Final-year computer science student. Python and Java, a computer vision project with PyTorch and OpenCV, and an internship building a Flutter app.">Final-year student</button></div>
+    <div class="cr-con-a">
+     <button type="button" class="btn" id="crGo"><span class="btn-lb">Match me to roles</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button>
+     <label class="cr-up"><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11V3M4.5 6.5L8 3l3.5 3.5M3 13h10"/></svg><span id="crFileL">Upload your CV</span><input type="file" id="crFile" accept=".pdf,.txt,.md,text/plain,application/pdf" aria-label="Upload your CV as PDF or text"></label>
+    </div>
+   </div>
+   <div class="cr-res" id="crRes" aria-live="polite"></div>
+   <p class="cr-con-f">Nothing is sent or saved until you apply.</p>
+  </div>
+  </div>
+  <div class="cr-tools">
+   <div class="cr-pills" id="crPills" role="group" aria-label="Team"></div>
+   <div class="cr-fs">
+    <label class="vh" for="crQ">Search roles</label><input class="cr-in" id="crQ" type="search" placeholder="Search roles">
+    <div class="cr-dd" id="crDd">
+     <button type="button" class="cr-dd-b" id="crLvB" aria-haspopup="listbox" aria-expanded="false" aria-controls="crLvL"><span class="vh">Level: </span><span id="crLvT">All levels</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+     <ul class="cr-dd-l" id="crLvL" role="listbox" aria-label="Level" tabindex="-1" hidden>
+      <li role="option" id="crLvO0" data-v="all" aria-selected="true">All levels</li>
+      <li role="option" id="crLvO1" data-v="graduate" aria-selected="false">Graduate</li>
+      <li role="option" id="crLvO2" data-v="mid" aria-selected="false">Mid</li>
+      <li role="option" id="crLvO3" data-v="senior" aria-selected="false">Senior</li>
+      <li role="option" id="crLvO4" data-v="lead" aria-selected="false">Lead</li>
+     </ul>
+     <select id="crLv" hidden aria-hidden="true" tabindex="-1"><option value="all">All levels</option><option value="graduate">Graduate</option><option value="mid">Mid</option><option value="senior">Senior</option><option value="lead">Lead</option></select>
+    </div>
+    <p class="cr-cnt" id="crCnt" aria-live="polite"></p>
+   </div>
+  </div>
+  <ul class="cr-grid" id="crGrid"></ul>
+ </div>
+</section>
+
+<section class="ab-band ab-paper" id="join">
+ <div class="ab-w">
+  <div class="ab-head" data-rv><div><span class="ab-k">Benefits</span><h2 class="ab-h2">What you get when you join Rokkun.</h2></div>
+   <p class="ab-intro">Care for you and your family, time and money to learn, and work that people around the world use.</p></div>
+  <div class="cr-pn" id="crPn" data-rv></div>
+ </div>
+</section>
+
+<section class="ab-band" id="hire">
+ <div class="ab-w">
+  <div class="ab-head" data-rv><div><span class="ab-k">How we hire</span><h2 class="ab-h2">Five steps, real problems, no puzzles.</h2></div>
+   <p class="ab-intro">You meet the engineers you would work with at every step, and you know what each step is for and how to prepare.</p></div>
+  <div class="cr-hp" id="crHp" data-rv>
+   <div class="cr-hp-map" id="crHpMap" role="tablist" aria-label="Hiring steps">
+    <svg class="cr-hp-ln" aria-hidden="true" focusable="false"><defs><linearGradient id="crHpG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#F2C894"/><stop offset=".5" stop-color="#7FD0D8"/><stop offset="1" stop-color="#386AF8"/></linearGradient></defs><path class="bg"/><path class="fg" pathLength="4"/></svg>
+    <span class="cr-hp-you" id="crHpYou" aria-hidden="true">You</span>
+   </div>
+   <div class="cr-hp-card" id="crHpCard"></div>
+  </div>
+  <div class="cr-hp-foot" data-rv><span>Our promise</span><span class="ab-tag">We aim to finish within three weeks</span><span class="ab-tag">You hear where you stand after every step</span></div>
+ </div>
+</section>
+
+<section class="ab-band ab-paper" id="grow">
+ <div class="ab-w">
+  <div class="ab-head" data-rv><div><span class="ab-k">Your first year</span><h2 class="ab-h2">Learn by building, next to people who have done it.</h2></div>
+   <p class="ab-intro">You learn fastest on real work, beside senior engineers, with time set aside to explore.</p></div>
+  <div class="cr-fy s0" id="crFy" data-rv>
+   <div class="cr-fy-l">
+    <div class="cr-fy-now" aria-live="polite"><p class="cr-fy-when" id="crFyW">Week 1</p><h3 id="crFyT">Settle in</h3><p class="cr-fy-d" id="crFyD">You meet your team, get set up and ship something small.</p></div>
+    <div class="cr-fy-sl">
+     <input type="range" id="crFyR" min="0" max="3" step="1" value="0" aria-label="Point in your first year">
+     <div class="cr-fy-tk" id="crFyTk"></div>
+     <p class="ab-note">Drag the slider, or tap a point, to move through the year.</p>
+    </div>
+   </div>
+   <div class="cr-fy-r">
+    <div class="cr-fy-h"><p>What you will have done</p><p class="cr-fy-c"><b id="crFyN">3</b> of 12</p></div>
+    <ol class="cr-fy-li" id="crFyLi"></ol>
+   </div>
+  </div>
+  <div class="cr-yfoot">
+   <div class="cr-progs"><span>Along the way</span><span class="ab-tag">AI builders programme</span><span class="ab-tag">Quarterly research lab</span><span class="ab-tag">Peer review on every change</span><span class="ab-tag">Work across industries</span></div>
+   <a class="ab-lk" href="life-at-rokkun.html"><span>See life at Rokkun</span> <b aria-hidden="true">&rarr;</b></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec rk-faq ab-faq" id="faq">
+ <div class="wrap fq-grid">
+  <div class="fq-left" data-rv>
+   <span class="ab-k">Questions candidates ask</span><h2 class="ab-h2">Before you apply.</h2>
+   <p class="fq-intro">Straight answers to what candidates ask before they apply.</p>
+   <a class="ab-lk fq-ask" href="mailto:hello@rokkun.io?subject=Careers%20question"><span>Still have a question? Email hello@rokkun.io</span> <b aria-hidden="true">&rarr;</b></a>
+  </div>
+  <div class="fq-list" id="faqList"></div>
+ </div>
+</section>
+
+<section class="ab-close" id="contact">
+ <canvas id="crCv" aria-hidden="true"></canvas>
+ <div class="ab-w" data-rv>
+  <span class="ab-k">Your next step</span>
+  <h2>No role that fits yet? Tell us what you would build.</h2>
+  <p class="ab-intro">Send a short note and your CV. An engineer reads every application, and we reach out when a role fits.</p>
+  <a href="#apply" class="btn" data-apply><span class="btn-lb">Send your profile</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+  <p class="ab-note">Five minutes. Your details are used only for hiring at Rokkun.</p>
+ </div>
+</section>
+</main>
+
+<div class="cr-dw" id="crDw" aria-hidden="true">
+ <div class="cr-dw-s"></div>
+ <div class="cr-dw-p" role="dialog" aria-modal="true" aria-labelledby="crDwT">
+  <div class="cr-dw-h"><div><span class="cr-tm" id="crDwEb"></span><h3 id="crDwT"></h3></div><button type="button" class="cr-x" id="crX" aria-label="Close"></button></div>
+  <div class="cr-dw-b" id="crDwB"></div>
+ </div>
+</div>
+
+<footer class="fz ga"><div class="fz-guides" aria-hidden="true"></div><div class="fz-pat" aria-hidden="true"><svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice"><polygon points="-40,328 160,270 160,520 -40,520" fill="#FFFFFF" fill-opacity="0.13" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="-40,328 160,270 160,275 -40,332" fill="#FFFFFF" fill-opacity="0.70"></polygon><polygon points="120,367 300,315 300,520 120,520" fill="#FFFFFF" fill-opacity="0.15" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="120,367 300,315 300,320 120,372" fill="#FFFFFF" fill-opacity="0.70"></polygon><polygon points="300,294 520,230 520,520 300,520" fill="#FFFFFF" fill-opacity="0.18" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="300,294 520,230 520,235 300,298" fill="#FFFFFF" fill-opacity="0.70"></polygon><polygon points="500,399 670,350 670,520 500,520" fill="#FFFFFF" fill-opacity="0.22" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="500,399 670,350 670,355 500,404" fill="#FFFFFF" fill-opacity="0.70"></polygon><polygon points="640,259 880,190 880,520 640,520" fill="#FFFFFF" fill-opacity="0.25" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="640,259 880,190 880,195 640,264" fill="#FFFFFF" fill-opacity="0.70"></polygon><polygon points="860,350 1050,295 1050,520 860,520" fill="#FFFFFF" fill-opacity="0.28" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="860,350 1050,295 1050,300 860,355" fill="#FFFFFF" fill-opacity="0.70"></polygon><polygon points="1020,226 1250,160 1250,520 1020,520" fill="#FFFFFF" fill-opacity="0.32" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="1020,226 1250,160 1250,165 1020,232" fill="#FFFFFF" fill-opacity="0.70"></polygon><polygon points="1220,310 1430,250 1430,520 1220,520" fill="#FFFFFF" fill-opacity="0.35" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="1220,310 1430,250 1430,255 1220,316" fill="#FFFFFF" fill-opacity="0.70"></polygon><polygon points="1360,178 1560,120 1560,520 1360,520" fill="#FFFFFF" fill-opacity="0.38" stroke="#386AF8" stroke-opacity=".10"></polygon><polygon points="1360,178 1560,120 1560,125 1360,182" fill="#FFFFFF" fill-opacity="0.70"></polygon></svg></div><div class="wrap">
+  <div class="ga-top">
+    <div class="ga-brand">
+      <a class="ga-logo" href="home.html#hx" aria-label="Rokkun home"><svg class="fz-logo" viewBox="43.6 37.2 128.52 30.10" aria-label="Rokkun"><path d="M89.988 59.509 86.104 54.15H83.171V59.509H80.671V44.825H87.121C88.324 44.825 89.344 45.034 90.178 45.453C91.013 45.873 91.638 46.432 92.051 47.133C92.463 47.836 92.671 48.621 92.671 49.487C92.671 50.501 92.373 51.422 91.779 52.248C91.185 53.076 90.271 53.638 89.037 53.937L93.075 59.509ZM83.171 51.75H87.121C88.13 51.75 88.892 51.545 89.404 51.137C89.914 50.728 90.171 50.178 90.171 49.487C90.171 48.78 89.92 48.225 89.415 47.825C88.91 47.425 88.147 47.225 87.121 47.225H83.171Z" fill="#172c50"/><path d="M102.255 59.861C100.778 59.861 99.43 59.526 98.218 58.856C97.004 58.186 96.055 57.262 95.367 56.086C94.68 54.91 94.337 53.603 94.337 52.168C94.337 50.734 94.68 49.429 95.367 48.251C96.055 47.075 97.004 46.151 98.218 45.481C99.432 44.811 100.778 44.474 102.255 44.474C104.492 44.474 106.366 45.21 107.879 46.682C109.39 48.154 110.147 49.983 110.147 52.166C110.147 54.349 109.39 56.179 107.879 57.651C106.368 59.123 104.494 59.859 102.255 59.859V59.861M102.255 57.469C103.773 57.469 105.035 56.962 106.044 55.949C107.054 54.936 107.559 53.675 107.559 52.166C107.559 50.657 107.054 49.396 106.044 48.383C105.035 47.37 103.773 46.864 102.255 46.864C100.738 46.864 99.459 47.37 98.446 48.383C97.432 49.396 96.924 50.657 96.924 52.166C96.924 53.675 97.432 54.936 98.446 55.949C99.459 56.962 100.73 57.469 102.255 57.469" fill="#172c50"/><path d="M122.111 59.509 116.78 53.603 114.862 55.629V59.509H112.36V44.825H114.862V51.997L121.759 44.825H125.227L118.559 51.759L125.426 59.509H122.111Z" fill="#172c50"/><path d="M136.994 59.509 131.663 53.603 129.745 55.629V59.509H127.243V44.825H129.745V51.997L136.642 44.825H140.11L133.442 51.759L140.309 59.509H136.994Z" fill="#172c50"/><path d="M153.471 58.166C152.242 59.296 150.616 59.861 148.587 59.861C146.558 59.861 144.93 59.296 143.703 58.166C142.476 57.037 141.862 55.542 141.862 53.686V44.825H144.363V53.349C144.363 54.587 144.75 55.584 145.523 56.338C146.296 57.093 147.316 57.471 148.587 57.471C149.857 57.471 150.877 57.093 151.651 56.338C152.424 55.584 152.808 54.587 152.808 53.349V44.825H155.31V53.686C155.31 55.542 154.695 57.035 153.469 58.166H153.471" fill="#172c50"/><path d="M158.009 59.509V44.825H165.914C169.519 44.825 172.061 46.87 172.061 51.182V59.509H169.561V51.486C169.561 48.7 168.019 47.225 165.384 47.225H160.509V59.509Z" fill="#172c50"/><path d="M73.983 52.239 C73.983 53.224 73.886 54.199 73.692 55.165 C73.497 56.131 73.210 57.069 72.829 57.979 C72.448 58.889 71.981 59.753 71.427 60.572 C70.874 61.391 70.246 62.149 69.542 62.845 C68.838 63.542 68.072 64.163 67.244 64.711 C66.416 65.258 65.542 65.720 64.622 66.097 C63.702 66.474 62.754 66.758 61.778 66.951 C60.801 67.143 59.815 67.239 58.819 67.239 C57.824 67.239 56.837 67.143 55.861 66.951 C54.884 66.758 53.936 66.474 53.016 66.097 C52.096 65.720 51.222 65.258 50.395 64.711 C49.567 64.163 48.801 63.542 48.097 62.845 C47.393 62.149 46.764 61.391 46.211 60.572 C45.658 59.753 45.191 58.889 44.810 57.979 C44.429 57.069 44.141 56.131 43.947 55.165 C43.752 54.199 43.655 53.224 43.655 52.239 C43.655 51.254 43.752 50.278 43.947 49.312 C44.141 48.346 44.429 47.408 44.810 46.498 C45.191 45.589 45.658 44.724 46.211 43.905 C46.764 43.086 47.393 42.328 48.097 41.632 C48.801 40.936 49.567 40.314 50.395 39.767 C51.222 39.219 52.096 38.757 53.016 38.380 C53.936 38.004 54.884 37.719 55.861 37.527 C56.837 37.335 57.824 37.239 58.819 37.239 C59.815 37.239 60.801 37.335 61.778 37.527 C62.754 37.719 63.702 38.004 64.622 38.380 C65.542 38.757 66.416 39.219 67.244 39.767 C68.072 40.314 68.838 40.936 69.542 41.632 C70.246 42.328 70.874 43.086 71.427 43.905 C71.981 44.724 72.448 45.589 72.829 46.498 C73.210 47.408 73.497 48.346 73.692 49.312 C73.886 50.278 73.983 51.254 73.983 52.239" fill="#386af8"/><path d="M65.266 59.493H57.626V53.264H51.35V45.727H53.783V50.86H60.058V57.086H65.266V59.493" fill="#ffffff"/><path d="M65.266 53.789H62.836V48.131H57.116V45.727H65.266V53.789" fill="#ffffff"/></svg></a>
+      <p class="ga-tag">Global AI engineering, built in Bengaluru.</p>
+      <div class="ga-social">
+        <a href="https://www.linkedin.com/company/rokkun" target="_blank" rel="noopener" aria-label="Rokkun on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"></path></svg></a>
+        <a href="mailto:hello@rokkun.io" aria-label="Email Rokkun"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 6.5h17v11h-17z"></path><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 7 8.5 6.5L20.5 7"></path></svg></a>
+        <a href="https://wa.me/919845833443" target="_blank" rel="noopener" aria-label="WhatsApp Rokkun"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.5 19.5l1.1-3.6A7.9 7.9 0 1 1 8.4 18.6z"></path></svg></a>
+      </div>
+      <form class="ga-sub" onsubmit="return false"><label class="vh" for="gaSub">Email for insights</label><input id="gaSub" type="email" placeholder="Subscribe to insights"><button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"></path></svg></button></form>
+    </div>
+    <nav class="ga-col" aria-label="Explore"><h4 role="button" tabindex="0">Explore</h4><a href="home.html#capabilities">Offerings</a><a href="home.html#edge">Why Rokkun</a><a href="home.html#industries-we-know">Industries</a><a href="home.html#insights">Insights</a></nav>
+    <nav class="ga-col" aria-label="Company"><h4 role="button" tabindex="0">Company</h4><a href="home.html#startups">For tech startups</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="#contact">Contact</a></nav>
+    <div class="ga-col"><h4 role="button" tabindex="0">Get in touch</h4><a href="mailto:hello@rokkun.io">hello@rokkun.io</a><a href="tel:+919845833443">+91 98458 33443</a><a href="https://www.linkedin.com/company/rokkun" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="ga-bottom">
+    <div class="ga-copy"><span>2027 © Rokkun Systems Private Limited. All rights reserved.</span></div>
+    <div><span class="ga-k">Legal</span><span class="ga-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></span></div>
+    <div><span class="ga-k">Office</span><span>Bengaluru, India</span></div>
+  </div>
+</div></footer>
+<script src="ds/rokkun-ds.js"></script>
+<script src="careers-data.js"></script>
+<script src="careers.js"></script>
+<script id="rk-about-js" src="ds/rk-about.js"></script>
+<script id="rk-nav-js" src="ds/rk-nav.js"></script>
+<link rel="stylesheet" id="btn-hover-6f4a" href="ds/btn-hover-6f4a.css"><script id="btn-hover-6f4a-js" src="ds/btn-hover-6f4a.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#crTa,#crQ,#crLv').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

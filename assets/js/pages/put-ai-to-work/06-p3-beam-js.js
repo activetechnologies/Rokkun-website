@@ -1,0 +1,44 @@
+(function(){
+var FL=[{"t": "Customer onboarding", "s": [["Read ID and documents", "t-doc", "Document AI", ""], ["Check policy and sanctions", "t-rules", "Business rules", ""], ["Score the risk", "t-ml", "Machine learning", ""], ["Request missing details", "t-llm", "Language model", ""], ["Investigate a flagged application", "t-agent", "Agent", "Compliance approves"]]}, {"t": "Quality inspection", "s": [["Inspect the part", "t-doc", "Computer vision", ""], ["Compare with tolerances", "t-rules", "Business rules", ""], ["Predict line drift", "t-ml", "Machine learning", ""], ["Write the shift summary", "t-llm", "Language model", ""], ["Trace a root cause across logs", "t-agent", "Agent", "Engineer approves"]]}, {"t": "Referral intake", "s": [["Read the referral", "t-doc", "Document AI", ""], ["Check eligibility", "t-rules", "Business rules", ""], ["Score the urgency", "t-ml", "Machine learning", ""], ["Draft the patient message", "t-llm", "Language model", ""], ["Book across scheduling systems", "t-agent", "Agent", "Staff approve"]]}, {"t": "Invoice matching", "s": [["Read the invoice", "t-doc", "Document AI", ""], ["Match it to the purchase order", "t-rules", "Business rules", ""], ["Flag an unusual amount", "t-ml", "Machine learning", ""], ["Draft a query to the supplier", "t-llm", "Language model", ""], ["Resolve a mismatch across systems", "t-agent", "Agent", "Staff approve"]]}];
+function go0(){var w=document.getElementById('bmd');if(!w)return;var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,N=$('#bmdn'),P=$('#bmdp'),tb=$$('#flow .bmd-t'),of=$('#bmdof'),pz=$('#bmdpz'),ft=$('#bmdf');
+ var PSN='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="2.5"/><path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3"/><path d="M10.8 11.6l1.3 1.3 2.4-2.6"/></svg>';
+ var IC={doc:'<path d="M5 2.5h6.2L15 6.3v11.2H5z"/><path d="M11 2.5v4h4M7.5 10.5h5M7.5 13.5h3.5"/>',cv:'<path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/>',rules:'<path d="M3 5.5l1.5 1.5 2.6-2.8M10 5.8h7M3 13l1.5 1.5 2.6-2.8M10 13.3h7"/>',ml:'<path d="M2.5 17h15"/><path d="M3 14l4-4.5 3.4 2.7L16.5 5"/><circle cx="16.5" cy="5" r="1.2"/>',llm:'<path d="M3 4h14v9H10l-4 3.2V13H3z"/><path d="M6.5 7.6h7M6.5 10h4.5"/>',agent:'<circle cx="10" cy="10" r="7"/><path d="M13 7l-1.8 4.2L7 13l1.8-4.2z"/>'};
+ var SH={'Document AI':'Document AI','Computer vision':'Vision','Business rules':'Rules','Machine learning':'ML','Language model':'LLM','Agent':'Agent'};
+ var ID=['APP-4822','Part 18-204','REF-2219','INV-90311'];
+ var OUT=[['Passport and utility bill read. Nine fields captured, each with its evidence.','Name checked against sanctions lists. A close match is flagged.','Risk score 0.31, against a threshold your team sets.','Message drafted asking for a recent payslip.','Looks into the flagged name across sources and writes up what it found.'],
+  ['Scratch found on the surface, 2.1 mm. The image is kept as evidence.','2.1 mm is above the 1.5 mm limit, so the part is set aside.','Drift on line 3 likely within 40 minutes. Maintenance is told.','Shift summary written from 2,940 inspections.','Checks machine logs and recent changes to find the cause.'],
+  ['Referral letter read. Patient, reason and referring doctor captured.','Within scheme rules and the catchment area, so eligible.','Urgency scored high. Routed to the two-week list.','Message drafted in plain language, with what happens next.','Finds a slot across two clinic systems and holds it.'],
+  ['Invoice read. Supplier, lines and totals captured with evidence.','Matched to PO 4471. One line differs by 12 units.','Amount is well above this supplier\'s usual. Flagged.','Query drafted to the supplier about the 12 units.','Checks the PO, goods receipt and emails to settle the gap.']];
+ var wk=0,k=0,play=!RM,vis=false,tm=0,an=null,segs=[],L=[];
+ function key(s){return s[2]==='Computer vision'?'cv':s[1].slice(2)}
+ function render(){var f=FL[wk];$('#bmdid').textContent=ID[wk];$('#bmdt').textContent=f.t;
+  N.innerHTML='<svg class="bmd-l" aria-hidden="true"><defs><linearGradient id="bmdg" gradientUnits="userSpaceOnUse" x1="0" x2="600" y1="0" y2="0"><stop offset="0" stop-color="#F2C894"/><stop offset=".5" stop-color="#7FD0D8"/><stop offset="1" stop-color="#386AF8"/></linearGradient></defs><g class="g0"></g><g class="g1"></g><path class="bmd-bp" stroke="url(#bmdg)"/></svg>'+
+   f.s.map(function(s,i){return '<button type="button" class="bmd-d'+(i%2?' lo':'')+(s[3]?' ag':'')+'" data-i="'+i+'" aria-label="Step '+(i+1)+': '+s[0]+'"><span class="bmd-i"><svg viewBox="0 0 20 20">'+IC[key(s)]+'</svg></span><span class="bmd-lb"><i class="'+s[1]+'"></i>'+(SH[s[2]]||s[2])+'</span></button>'}).join('');
+  P.innerHTML=f.s.map(function(s,i){return '<div class="bmd-s" data-i="'+i+'"><p class="bmd-k"><i class="'+s[1]+'"></i>Step 0'+(i+1)+' · '+s[2]+'</p><h3>'+s[0]+'</h3><p class="bmd-o">'+OUT[wk][i]+'</p>'+(s[3]?'<p class="bmd-a">'+PSN+s[3]+'</p>':'')+'</div>'}).join('');
+  var na=f.s.filter(function(s){return !s[3]}).length;ft.innerHTML='<b>'+na+' of 5 steps use no agent.</b> The agent step has a person approving.';
+  $$('.bmd-d',N).forEach(function(d){d.addEventListener('click',function(){stop();go(+d.dataset.i,true)})});
+  geo();set(0)}
+ function geo(){var sv=$('svg.bmd-l',N);if(!sv)return;var r=N.getBoundingClientRect(),pts=$$('.bmd-i',N).map(function(e){var b=e.getBoundingClientRect();return [b.left-r.left+b.width/2,b.top-r.top+b.height/2,b.width/2]});
+  $('#bmdg',N).setAttribute('x2',r.width);var d=[];for(var i=0;i<4;i++){var a=pts[i],c=pts[i+1],dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,x1=a[0]+ux*(a[2]+6),y1=a[1]+uy*(a[2]+6),x2=c[0]-ux*(c[2]+6),y2=c[1]-uy*(c[2]+6),mx=(x1+x2)/2,my=(y1+y2)/2,bend=(i%2?-1:1)*16;
+   d.push('M'+x1.toFixed(1)+' '+y1.toFixed(1)+'Q'+(mx-uy*bend).toFixed(1)+' '+(my+ux*bend).toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1))}
+  segs=d;$('.g0',sv).innerHTML=d.map(function(p){return '<path class="bmd-bs" d="'+p+'"/>'}).join('');$('.g1',sv).innerHTML=d.map(function(p){return '<path class="bmd-bd" d="'+p+'"/>'}).join('');
+  L=$$('.g1 path',sv).map(function(p){return p.getTotalLength()});paint()}
+ function paint(){$$('.g1 path',N).forEach(function(p,i){var l=L[i];p.style.strokeDasharray=l;p.style.strokeDashoffset=i<k?0:l})}
+ function set(i){k=i;$$('.bmd-d',N).forEach(function(d,j){d.classList.toggle('on',j===i);d.classList.toggle('dn',j<i)});$$('.bmd-s',P).forEach(function(c,j){c.classList.toggle('on',j===i)});of.textContent=(i+1)+' of 5';$$('i',tb[wk]).forEach(function(q,j){q.classList.toggle('on',j===i);q.classList.toggle('dn',j<i)});tb.forEach(function(t,n){if(n!==wk)$$('i',t).forEach(function(q){q.className=q.className.replace(/ ?(on|dn)\b/g,'')})});paint()}
+ function beam(i,cb){var bp=$('.bmd-bp',N);if(an){an.cancel();an=null}if(RM||!bp.animate){cb();return}bp.setAttribute('d',segs[i]);var l=L[i],sg=Math.min(40,l*.4);bp.style.strokeDasharray=sg+' '+(l+sg);
+  an=bp.animate([{strokeDashoffset:sg},{strokeDashoffset:-l}],{duration:820,easing:'cubic-bezier(.45,0,.25,1)'});an.onfinish=function(){bp.style.strokeDashoffset=sg;an=null;cb()}}
+ function go(i,now){clearTimeout(tm);if(!now&&i===k+1){beam(k,function(){set(i);sched()})}else{if(an){an.cancel();an=null}set(i);sched()}}
+ function sched(){clearTimeout(tm);if(!play||!vis)return;tm=setTimeout(function(){if(k<4)go(k+1);else{set(0);sched()}},k===4?3600:2600)}
+ var PZ=pz.innerHTML,PL='<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.4v9.2a.6.6 0 0 0 .9.5l7.2-4.6a.6.6 0 0 0 0-1L5.9 2.9a.6.6 0 0 0-.9.5z"/></svg>';
+ function stop(){play=false;pz.setAttribute('aria-label','Play');pz.innerHTML=PL;clearTimeout(tm)}
+ pz.addEventListener('click',function(){if(play)stop();else{play=true;pz.setAttribute('aria-label','Pause');pz.innerHTML=PZ;sched()}});
+ $$('.bmd-cb[data-d]',w).forEach(function(b){b.addEventListener('click',function(){stop();go((k+(+b.dataset.d)+5)%5,true)})});
+ w.addEventListener('mouseenter',function(){clearTimeout(tm)});w.addEventListener('mouseleave',function(){sched()});
+ function pick(j){wk=j;tb.forEach(function(b,i){b.setAttribute('aria-selected',i===j)});render();sched()}
+ tb.forEach(function(b,j){b.addEventListener('click',function(){pick(j)});b.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();var n=(j+d+4)%4;pick(n);tb[n].focus()})});
+ if(RM)stop();render();
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)sched();else clearTimeout(tm)},{threshold:.35}).observe(N);
+ addEventListener('resize',function(){clearTimeout(w._rt);w._rt=setTimeout(geo,150)});
+ document.fonts&&document.fonts.ready.then(geo)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go0);else go0()})();

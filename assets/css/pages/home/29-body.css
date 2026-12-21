@@ -1,0 +1,4 @@
+.wk-ct{padding:18px 28px!important;border-radius:14px}
+.wk-ct+.wk-ct{padding-left:28px!important;margin-left:12px}
+.wk-ct+.wk-ct:before{left:-18px;top:16px;bottom:16px}
+.wk-cert{gap:24px!important}

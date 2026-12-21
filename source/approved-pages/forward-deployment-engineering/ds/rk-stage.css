@@ -1,0 +1,13 @@
+/* rk-stage: one sample stage (proposal 9 Dec 2026). On a white band a sample sits on a flat #F7F8FB stage; on a grey band it is a white card with no stage. No gradients or pale-blue tints behind samples. */
+.ql-art{background:#F7F8FB!important}
+#method .mviz,#offer .oviz,#outcomes .media{background:#F7F8FB!important}
+.hp-r,.ac-offs{background:#F7F8FB!important}
+.mx-v,.tw-d,.sc-g,.dc-a{background:#F7F8FB!important}
+/* one switcher: segmented control (grey group, navy selected) */
+#flow .wf-tabs{display:inline-flex!important;flex-wrap:wrap;gap:2px!important;padding:4px;border-radius:8px;background:#F2F4F7;border:1px solid rgba(23,44,80,.08)}
+#flow .wf-t{border:0!important;background:transparent;padding:8px 14px!important}
+#flow .wf-t[aria-selected="true"]{background:#172C50!important}
+#outcomes .roles [role=tablist]{align-items:center}
+#outcomes #roleBtns{display:inline-flex!important;gap:2px;padding:4px;border-radius:8px;background:#fff;border:1px solid rgba(23,44,80,.08)}
+#outcomes #roleBtns .pill{border:0!important;background:transparent;border-radius:4px!important;padding:8px 14px!important}
+#outcomes #roleBtns .pill[aria-selected="true"]{background:#172C50!important;color:#fff!important}

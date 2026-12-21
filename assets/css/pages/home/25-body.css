@@ -1,0 +1,12 @@
+#edge .wk-statsrow{padding-bottom:28px!important}
+.wk-cert{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr 1fr;gap:0;align-items:stretch;padding-bottom:96px}
+.wk-cl{font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#6B7790;align-self:center;padding-right:36px}
+.wk-ct{display:flex;align-items:center;gap:18px;padding:18px 28px;border-left:1px solid rgba(23,44,80,.1);transition:background .25s}
+.wk-ct:hover{background:rgba(255,255,255,.75)}
+.wk-logo{flex:none;width:64px;height:64px;border-radius:50%;background:#FFFFFF;border:1px solid rgba(23,44,80,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 10px/1 Inter,Arial,sans-serif;letter-spacing:1px;color:#6B7790}
+.wk-logo b{font:600 14px/1.1 'Space Grotesk',Arial,sans-serif;color:#172C50;letter-spacing:0}
+.wk-logo img{width:100%;height:100%;object-fit:contain}.wk-logo.wk-img{width:96px;height:72px;border-radius:12px;padding:8px 10px;box-sizing:border-box}
+.wk-ct b{display:block;font:500 17px/1.2 'Space Grotesk',Arial,sans-serif;color:#4A5872;transition:color .25s}
+.wk-ct span{font-size:13.5px;color:#6B7790;transition:color .25s}
+.wk-ct:hover b,.wk-ct:hover span{color:#172C50}
+@media(max-width:980px){.wk-cert{grid-template-columns:1fr;padding-bottom:64px}.wk-cl{padding:0 0 12px}.wk-ct{border-left:0;border-top:1px solid rgba(23,44,80,.1);padding:16px 0}}

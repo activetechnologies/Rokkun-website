@@ -1,0 +1,2 @@
+section#insights.ix{background-color:#F2F4F7!important;background-image:linear-gradient(rgba(23,44,80,.06),rgba(23,44,80,.06)),linear-gradient(rgba(23,44,80,.06),rgba(23,44,80,.06))!important;background-size:1px 100%,1px 100%!important;background-repeat:no-repeat!important;background-position:calc(50% - var(--gx) - 36px) 0,calc(50% + var(--gx) + 36px) 0!important}
+@media(max-width:1240px){section#insights.ix{background-image:none!important}}

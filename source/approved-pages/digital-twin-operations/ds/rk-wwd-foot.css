@@ -1,0 +1,17 @@
+
+/* footer variants: f1 label column, f2 you get + tech chips, f3 you get + quiet built-with line */
+html body section.sky[class*=" ft-"] .lp .lp-g{display:block!important;padding-top:0!important;border-top:0!important;margin-top:24px!important}
+html body section.sky[class*=" ft-"] .lp .lp-s+.lp-g{margin-top:24px!important}
+html body section.sky.ft-1 .lp .lp-g>div{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(23,44,80,.08)}
+html body section.sky.ft-1 .lp .lp-g>div:last-child{border-bottom:1px solid rgba(23,44,80,.08)}
+html body section.sky.ft-1 .lp .lp-g .lp-k{margin:0!important}
+html body section.sky.ft-2 .lp .lp-g>div+div,html body section.sky.ft-3 .lp .lp-g>div+div{margin-top:20px}
+html body section.sky.ft-2 .lp .lp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+html body section.sky.ft-2 .lp .lp-chips span{font:500 13px/1 Inter,Arial,sans-serif;color:#4A5872;background:#F2F4F7;border-radius:4px;padding:7px 9px;transition:background .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+html body section.sky.ft-2 .lp .lp-chips span:hover{background:#E9EFFE;color:#172C50}
+html body section.sky.ft-3 .lp .lp-g>div:first-child{padding:16px 0 0;border-top:1px solid rgba(23,44,80,.1)}
+html body section.sky.ft-3 .lp .lp-g>div+div{display:flex;gap:8px;align-items:baseline;margin-top:12px}
+html body section.sky.ft-3 .lp .lp-g>div+div .lp-k{margin:0!important;white-space:nowrap}
+html body section.sky.ft-3 .lp .lp-g>div+div .lp-v{font-size:14px!important;color:#6B7790!important}
+html body section.sky.ft-2 .lp .lp-g>div:first-child{padding-top:16px;border-top:1px solid rgba(23,44,80,.1)}
+@media(max-width:640px){html body section.sky.ft-1 .lp .lp-g>div{grid-template-columns:1fr;gap:4px}}

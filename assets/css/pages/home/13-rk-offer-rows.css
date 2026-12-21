@@ -1,0 +1,2 @@
+/* offering rows: every row the same height, last row closed off with the same hairline */
+html body #acList .ac-o > button{min-height:72px}

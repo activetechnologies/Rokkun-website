@@ -1,0 +1,6 @@
+/* Calm backgrounds: gradient only in the hero and the Why Rokkun statement band */
+#outcome:before,#capabilities.sk:before,#industries:before,#startups.sv:before{display:none!important}
+#outcome,#industries,#startups.sv{background:#FFFFFF!important}
+#capabilities.sk,#insights.ix{background:#F4F6F9!important}
+.lg{background:#FFFFFF!important}
+#insights .ix-feat{background:#FFFFFF;border-color:rgba(23,44,80,.07)}

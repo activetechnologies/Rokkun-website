@@ -1,0 +1,6 @@
+@media(max-width:1023px){
+ html body .mm{justify-content:flex-start!important}
+ html body .mm::before{display:none}
+ html body .mm-nav{margin-top:16px}
+ html body .mm-foot{margin-top:auto}
+}

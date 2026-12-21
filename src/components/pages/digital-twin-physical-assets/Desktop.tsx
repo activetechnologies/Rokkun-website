@@ -1,0 +1,36 @@
+/* digital-twin-physical-assets: the desktop layout. Section order is the page order. */
+import Top from './desktop/Top';
+import Pnav from './desktop/Pnav';
+import Signs from './desktop/Signs';
+import Twin from './desktop/Twin';
+import Value from './desktop/Value';
+import Offer from './desktop/Offer';
+import Hood from './desktop/Hood';
+import Size from './desktop/Size';
+import Uses from './desktop/Uses';
+import Run from './desktop/Run';
+import Rokkun from './desktop/Rokkun';
+import Faq from './desktop/Faq';
+import Contact from './desktop/Contact';
+
+export function DesktopPart0() {
+  return (
+    <>
+      <Top />
+      <Pnav />
+      <Signs />
+      <Twin />
+      <Value />
+      <Offer />
+      <Hood />
+      <Size />
+      <Uses />
+      <Run />
+      <Rokkun />
+      <Faq />
+      <Contact />
+    </>
+  );
+}
+
+export const parts = [DesktopPart0];

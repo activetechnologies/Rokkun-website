@@ -1,0 +1,17 @@
+/* why now: same card as page 6 */
+.mg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(23,44,80,.12)}
+.mg4 .qc{display:flex;flex-direction:column;padding:28px 24px 28px!important;border-left:1px solid rgba(23,44,80,.1)}
+.mg4 .qc:first-child{border-left:0;padding-left:20px!important}
+.mg4 .qc h3{margin-bottom:10px}
+.mg4 .mt{margin:0 0 20px!important;display:block!important;font-size:15px;line-height:1.55;color:var(--body)}
+.mg4 .mfit{margin-top:auto!important;display:block!important;padding-top:14px;border-top:1px solid rgba(23,44,80,.08)}
+.mg4 .mfit span{display:block;font:500 12px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
+.mg4 .mfit b{font:500 15px Inter,Arial,sans-serif;color:var(--ink)}
+.mg4.mg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.qproof-s b{white-space:nowrap}
+@media (max-width:980px){.mg4.mg3{grid-template-columns:1fr}.mg4.mg3 .qc{padding:24px 0!important;border-left:0!important;border-bottom:1px solid rgba(23,44,80,.1)}.mg4.mg3 .qc:last-child{border-bottom:0}}
+.pcase-ph+.pcase-ph{margin-top:8px}
+
+.mtag{font:500 11px/1 Inter,Arial,sans-serif;font-style:normal;color:#fff;background:var(--ink);border-radius:4px;padding:4px 8px;margin:0;align-self:center}
+.qsteps small{min-height:20px}
+.qsteps li:not(:first-child){padding-top:28px}

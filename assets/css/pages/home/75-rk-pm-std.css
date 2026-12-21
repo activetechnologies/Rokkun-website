@@ -1,0 +1,5 @@
+/* plus/minus: same drawn icon as inner-page FAQ (.fq-c): 12px x 1.6px lines, plus rotates to minus */
+html body .ac-plus,html body .sz-cp{position:relative;font-size:0!important;line-height:0!important}
+html body .ac-plus::before,html body .ac-plus::after,html body .sz-cp::before,html body .sz-cp::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;margin:-.8px 0 0 -6px;background:currentColor;border-radius:1px;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+html body .ac-plus::after,html body .sz-cp::after{transform:rotate(90deg)}
+html body .ac-item.open .ac-plus::after,html body .sz-caps.open .sz-cp::after{transform:rotate(0)}
