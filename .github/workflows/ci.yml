@@ -1,11 +1,16 @@
-# Every push and pull request: build the site and run every check. Any failure blocks the merge.
-# Cloudflare Pages builds and hosts the site itself (preview URL per branch); this workflow only checks it.
+# Checks, sized to save GitHub Actions minutes (private repos: 2,000 free minutes a month).
+#   Every push to main and every pull request: the quick checks (about 2 minutes).
+#   Pull requests, and on demand (Actions > CI > Run workflow): also the browser tests (about 8 minutes).
+# Changes to docs or Markdown only do not run anything. Cloudflare builds and hosts the site itself.
 name: CI
 
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
   pull_request:
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -39,12 +44,16 @@ jobs:
       - name: SEO check
         run: npm run check:seo
       - name: Behaviour on every page
+        if: github.event_name != 'push'
         run: npm run test:site
       - name: Accessibility (WCAG 2.2 AA)
+        if: github.event_name != 'push'
         run: npm run test:a11y
       - name: Visual regression
+        if: github.event_name != 'push'
         run: npm run test:visual
       - name: Lighthouse
+        if: github.event_name != 'push'
         run: npm run test:lighthouse
       - name: Keep reports
         if: failure()
