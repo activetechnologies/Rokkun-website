@@ -10,7 +10,7 @@ const api = async (page: Page, read: object | null, send: { status: number; body
   await page.route('**/api/enquiry', (r) => { sent.push(r.request().postDataJSON()); return r.fulfill({ status: send.status, json: send.body }); });
   return sent;
 };
-/** Step 1: choose a need, which opens the message box. */
+/** Choose a need, which opens the message box. */
 const open = async (page: Page, need = 'Something else') => {
   await page.goto('/contact');
   await page.click(`#ctNeeds button:has-text("${need}")`);
@@ -23,11 +23,11 @@ const toDetails = async (page: Page, text = TEXT) => {
 };
 
 test('an enquiry is read by the server, corrected and sent', async ({ page }) => {
-  const sent = await api(page, { kind: 'enquiry', need: 'AI', industry: 'Healthcare', timing: 'By March', summary: 'You want patient calls answered after hours.', question: 'How many calls a night?' }, { status: 200, body: { sent: true } });
+  const sent = await api(page, { kind: 'enquiry', need: 'AI', industry: 'Healthcare', timing: 'By March', summary: 'You want patient calls answered after hours.', question: 'How many calls a night?', answers: ['Under 20', '20 to 100'] }, { status: 200, body: { sent: true } });
   await toDetails(page);
   await expect(page.locator('#ctSum')).toHaveText('You want patient calls answered after hours.');
   await page.locator('#ctGot2 [data-k=timing] button').click();
-  await page.fill('#ctA', 'About forty');
+  await page.click('#ctAs button:has-text("20 to 100")');
   await page.click('#ctSend');
   await expect(page.locator('#ctErr2')).not.toBeEmpty(); // name missing
   expect(sent).toHaveLength(0);
@@ -35,7 +35,7 @@ test('an enquiry is read by the server, corrected and sent', async ({ page }) =>
   await page.fill('#ctEmail', 'priya@example.com');
   await page.click('#ctSend');
   await expect(page.locator('#ctS3')).toContainText('Priya');
-  expect(sent[0]).toMatchObject({ message: TEXT, need: 'AI', industry: 'Healthcare', timing: '', answer: 'About forty', name: 'Priya Rao', email: 'priya@example.com' });
+  expect(sent[0]).toMatchObject({ message: TEXT, need: 'AI', industry: 'Healthcare', timing: '', answer: '20 to 100', name: 'Priya Rao', email: 'priya@example.com' });
 });
 
 test('without the server the page still understands, and says plainly when sending fails', async ({ page }) => {
@@ -85,10 +85,12 @@ for (const text of ['We need to hire three senior engineers for our team in Janu
   });
 }
 
-test('the first step tailors the question, and goes back; a job goes straight to Careers', async ({ page }) => {
+test('each need asks its own question and can be changed; a job goes straight to Careers', async ({ page }) => {
   await open(page, 'Add engineers');
   await expect(page.locator('#ctMsgL')).toHaveText('Which engineers do you need?');
-  await page.click('#ctBack');
+  await page.click('#ctNeeds button:has-text("Build a product")');
+  await expect(page.locator('#ctMsgL')).toHaveText('What do you want to build?');
+  await page.reload();
   await page.click('#ctNeeds button:has-text("Apply for a job")');
   await page.waitForURL(/\/careers/);
 });
@@ -131,4 +133,25 @@ test.describe('server', () => {
     expect(mails).toHaveLength(0);
     expect((await post({ message: TEXT }, {}, {}, '/api/enquiry/read')).status).toBe(503);
   });
+});
+
+test('on a phone, choosing an office shows its card and moves the map', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/contact');
+  await page.locator('#ctTabs').scrollIntoViewIfNeeded();
+  const cards = page.locator('#ctOfs .ct-of');
+  await expect(cards.nth(0)).toBeVisible();
+  await expect(cards.nth(1)).toBeHidden();
+  const place = () => page.locator('#ctWorld').evaluate((e) => (e as HTMLElement).style.transform);
+  const before = await place();
+  await page.locator('#ctTabs button').nth(1).click();
+  await expect(cards.nth(1)).toBeVisible();
+  await expect(cards.nth(1)).toContainText('160 City Road');
+  await expect(cards.nth(0)).toBeHidden();
+  expect(await place()).not.toBe(before);
+  // the land is drawn, even though a small phone only ever shows part of the map
+  await expect.poll(() => page.locator('#ctMap').evaluate((e) => {
+    const c = e as HTMLCanvasElement;
+    return c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0);
+  })).toBe(true);
 });

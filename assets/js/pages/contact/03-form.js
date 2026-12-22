@@ -1,4 +1,4 @@
-/* Contact form, three steps: tap what you need, answer one question about it, leave your details.
+/* Contact form, two steps: tap what you need and answer one question about it, then leave your details.
    1. While the visitor types, rules in the browser find the industry and timing and tick them off under the box. Nothing is sent.
    2. Continue asks /api/enquiry/read for a better reading (Claude, on the server). If that is unavailable, the rules' reading stays.
    3. The visitor corrects it, adds a name and an email address, and /api/enquiry sends it to Rokkun's inbox.
@@ -8,7 +8,7 @@
 'use strict';
 var $=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var data=JSON.parse($('#ctData').textContent),F=data.form,L=F.labels;
-var s0=$('#ctS0'),s1=$('#ctS1'),s2=$('#ctS2'),s3=$('#ctS3'),msg=$('#ctMsg'),got=$('#ctGot'),got2=$('#ctGot2'),job=$('#ctJob'),next=$('#ctNext'),err1=$('#ctErr1'),err2=$('#ctErr2'),send=$('#ctSend');
+var s1=$('#ctS1'),ask=$('#ctAsk'),needs=[].slice.call($('#ctNeeds').children),s2=$('#ctS2'),s3=$('#ctS3'),msg=$('#ctMsg'),got=$('#ctGot'),got2=$('#ctGot2'),job=$('#ctJob'),next=$('#ctNext'),err1=$('#ctErr1'),err2=$('#ctErr2'),send=$('#ctSend');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function rx(p,f){return new RegExp(p,f||'i')}
 function fill(t,o){return t.replace(/\{(\w+)\}/g,function(m,k){return o[k]})}
@@ -29,7 +29,7 @@ function isJob(){return !st.jobOff&&(now.job||st.fileJob)}
 /* details to mention, ticked off as they are found */
 function strip(o){[].forEach.call(got.querySelectorAll('[data-k]'),function(c){var v=o[c.dataset.k]||'';c.classList.toggle('on',!!v);c.lastElementChild.textContent=v||L[c.dataset.k]});
  var n=$('#ctFn');n.textContent=st.file?st.file.name:n.dataset.t;$('#ctFx').hidden=!st.file}
-/* step 3: the same details as tags the visitor can remove */
+/* step 2: the same details as tags the visitor can remove */
 function chips(o){got2.textContent='';[['need',o.need],['industry',o.industry],['timing',o.timing],['file',st.file&&st.file.name]].forEach(function(w){if(!w[1]||st.off[w[0]])return;
   var c=el('span','ct-chip'),x=el('button','ct-x');c.dataset.k=w[0];c.appendChild(el('small',null,L[w[0]]));c.appendChild(el('b',null,w[1]));
   x.type='button';x.setAttribute('aria-label',L.remove+' '+L[w[0]].toLowerCase()+': '+w[1]);x.addEventListener('click',function(){if(w[0]==='file')noFile();else st.off[w[0]]=1;chips(brief())});c.appendChild(x);got2.appendChild(c)})}
@@ -42,9 +42,9 @@ function refresh(){var t=msg.value;now=read(t);st.ai=null;fit();strip(brief());
 var tmr;msg.addEventListener('input',function(){err1.textContent='';fit();clearTimeout(tmr);tmr=setTimeout(refresh,180)});
 msg.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();s1.requestSubmit()}});
 $('#ctJobNo').addEventListener('click',function(){st.jobOff=true;refresh();msg.focus()});
-/* step 1: a need opens its own question; a job goes to Careers */
-[].forEach.call($('#ctNeeds').children,function(b,i){b.addEventListener('click',function(){var n=F.needs[i];if(n.job){location.href=F.careers+'#roles';return}
- [].forEach.call($('#ctNeeds').children,function(x){x.setAttribute('aria-pressed',x===b)});pick=n;$('#ctMsgL').textContent=n.q;msg.placeholder=n.eg;err1.textContent='';refresh();show(s1);fit();msg.focus({preventScroll:true})})});
+/* a need opens its own question on the same screen, and the choices shrink to a row; a job goes to Careers */
+needs.forEach(function(b,i){b.addEventListener('click',function(){var n=F.needs[i];if(n.job){location.href=F.careers+'#roles';return}
+ needs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});pick=n;$('#ctMsgL').textContent=n.q;msg.placeholder=n.eg;err1.textContent='';if(ask.hidden){ask.hidden=false;show(s1)}else rise($('#ctMsgL'));refresh();msg.focus({preventScroll:true})})});
 
 /* ---------- file: a CV goes to Careers, anything else travels with the enquiry ---------- */
 function pdfText(f){return import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(function(p){p.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
@@ -59,8 +59,8 @@ $('#ctFile').addEventListener('change',function(e){take(e.target.files[0]);e.tar
 var card=$('#ctCard');['dragover','dragleave','drop'].forEach(function(n){card.addEventListener(n,function(e){if(s1.hidden||!e.dataTransfer||[].indexOf.call(e.dataTransfer.types,'Files')<0)return;e.preventDefault();card.classList.toggle('drop',n==='dragover');if(n==='drop')take(e.dataTransfer.files[0])})});
 
 /* ---------- steps ---------- */
-function show(x){[s0,s1,s2,s3].forEach(function(s){s.hidden=s!==x});var n=[s0,s1,s2,s3].indexOf(x)+1;$('#ctNo').textContent=n>3?L.done:fill(L.step,{n:n});card.dataset.step=n;$('#ctBack').hidden=n<2||n>3;
- if(!RM)x.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'});
+function rise(x){if(!RM)x.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'})}
+function show(x){[s1,s2,s3].forEach(function(s){s.hidden=s!==x});card.dataset.step=x!==s1?3:ask.hidden?1:2;$('#ctBack').hidden=x!==s2;rise(x);
  var b=card.getBoundingClientRect();if(b.top<64||b.top>innerHeight*.4)scrollTo({top:Math.max(0,scrollY+b.top-96),behavior:RM?'auto':'smooth'})}
 function busy(btn,txt){var l=btn.querySelector('.btn-lb'),o=l.textContent;l.textContent=txt;btn.setAttribute('aria-disabled','true');st.busy=true;return function(){l.textContent=o;btn.removeAttribute('aria-disabled');st.busy=false}}
 function post(url,body,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
@@ -73,10 +73,13 @@ s1.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;cl
  (t.length<12?Promise.reject():post('/api/enquiry/read',{message:(pick.need?pick.label+'. ':'')+t},9000)).then(function(a){if(a.kind==='job'&&!st.jobOff){toCareers();return}st.ai=a;two(a)}).catch(function(){two(null)}).finally(done)});
 function two(a){st.off={};$('#ctQuote').textContent=msg.value.trim();var b=brief();chips(b);
  $('#ctSum').textContent=a&&a.summary?a.summary:(b.need||b.industry||b.timing)?'':F.nothing;$('#ctSum').hidden=!$('#ctSum').textContent;
- var q=(a&&a.question)||'',w=$('.ct-q');w.hidden=!q;$('#ctQ').textContent=q;$('#ctA').value='';err2.textContent='';show(s2);$('#ctName').focus({preventScroll:true})}
+ var q=(a&&a.question)||'',w=$('.ct-q');w.hidden=!q;$('#ctQ').textContent=q;$('#ctA').value='';$('#ctSumL').textContent=a&&a.summary?F.summaryAi:F.summary;answers(q&&a.answers||[]);err2.textContent='';show(s2);($('#ctAs button')||$('#ctName')).focus({preventScroll:true})}
+/* the question's likely answers, to tap; the visitor can also type their own */
+function answers(l){var w=$('#ctAs'),i=$('#ctA');w.textContent='';l.forEach(function(t){var b=el('button','ct-an',t);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){i.value=i.value===t?'':t;mark()});w.appendChild(b)});
+ function mark(){[].forEach.call(w.children,function(b){b.setAttribute('aria-pressed',b.textContent===i.value)})}i.oninput=mark}
 function edit(){show(s1);fit();msg.focus({preventScroll:true})}
 $('#ctEdit').addEventListener('click',edit);
-$('#ctBack').addEventListener('click',function(){if(!s2.hidden){edit();return}show(s0);($('#ctNeeds [aria-pressed=true]')||$('#ctNeeds').firstElementChild).focus({preventScroll:true})});
+$('#ctBack').addEventListener('click',edit);
 
 function b64(f){return new Promise(function(y,n){var r=new FileReader();r.onload=function(){y(String(r.result).split(',')[1]||'')};r.onerror=n;r.readAsDataURL(f)})}
 s2.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;var v=function(id){return $(id).value.trim()};
@@ -89,7 +92,7 @@ s2.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;va
   file:d?{name:st.file.name,data:d}:null},30000)})
  .then(function(r){ok(me,r.preview)}).catch(function(x){err2.textContent=fill(x&&x.status===429?F.slow:F.failed,{phone:F.phone})}).finally(done)});
 function ok(me,pre){me.name=me.name.split(/\s+/)[0];s3.textContent='';s3.appendChild(el('h2',null,fill(pre?F.preview:F.sent,me)));s3.appendChild(el('p',null,fill(pre?F.previewText:F.sentText,me)));
- var a=el('button','ab-lk');a.type='button';a.appendChild(el('span',null,F.another));a.addEventListener('click',function(){s1.reset();s2.reset();st.file=null;st.fileText='';st.fileJob=st.jobOff=false;refresh();show(s0)});s3.appendChild(a);
+ var a=el('button','ab-lk');a.type='button';a.appendChild(el('span',null,F.another));a.addEventListener('click',function(){s1.reset();s2.reset();st.file=null;st.fileText='';st.fileJob=st.jobOff=false;needs.forEach(function(x){x.removeAttribute('aria-pressed')});refresh();ask.hidden=true;show(s1);needs[0].focus({preventScroll:true})});s3.appendChild(a);
  show(s3);s3.focus({preventScroll:true})}
 
 refresh();

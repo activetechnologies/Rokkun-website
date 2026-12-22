@@ -22,7 +22,6 @@ export const content = {
       removeFile: 'Remove the file',
       next: 'Continue',
       toCareers: 'Continue to Careers',
-      summary: 'Summary of your enquiry',
       edit: 'Edit message',
       send: 'Send enquiry',
       privacyNote: 'We use your details only to reply to this enquiry.',
@@ -43,22 +42,26 @@ export const content = {
       day: 'Day',
       night: 'Night',
       map: 'View on map',
+      choose: 'Choose an office',
+      same: 'Same time as you',
+      ahead: '{t} ahead of you',
+      behind: '{t} behind you',
     },
   },
 } as const satisfies PageContent;
 
 /** Offices. `lines` stays empty until the address is confirmed (open fact). `at` is latitude and longitude for the map; with no city it marks the country. */
 export const offices = [
-  { id: 'in', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', zone: '', hq: true, at: [12.9, 77.6] },
-  { id: 'uk', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', zone: '', hq: false, at: [51.5, -0.1] },
-  { id: 'us', country: 'United States', city: '', lines: [] as string[], tz: 'America/New_York', zone: 'Eastern time', hq: false, at: [39, -97] },
+  { id: 'in', short: 'India', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', zone: '', hq: true, at: [12.9, 77.6] },
+  { id: 'uk', short: 'UK', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', zone: '', hq: false, at: [51.5, -0.1] },
+  { id: 'us', short: 'US', country: 'United States', city: '', lines: [] as string[], tz: 'America/New_York', zone: 'Eastern time', hq: false, at: [39, -97] },
 ];
 
 /** Words and rules the page's script uses. */
 export const form = {
   careers: '/careers',
   phone: company.contactPhoneDisplay,
-  /** Step 1. Choosing one opens step 2 with its own question. `need` is what the enquiry email calls it; `job` goes to Careers. */
+  /** Choosing one opens the message box below with its own question. `need` is what the enquiry email calls it; `job` goes to Careers. */
   needs: [
     { label: 'Use AI in our business', text: 'Agents, automation, AI strategy', need: 'AI', q: 'What would you like AI to do?', eg: 'For example: our team enters 400 supplier invoices a week by hand. We want to automate this by March.' },
     { label: 'Build a product', text: 'New software or an AI product', need: 'New product', q: 'What do you want to build?', eg: 'For example: a mobile app that lets patients book and pay for clinic visits. We need a first version this year.' },
@@ -67,10 +70,13 @@ export const form = {
     { label: 'Something else', text: 'Data, cloud, testing, security', need: '', q: 'How can we help?', eg: 'For example: we need a security review before a customer audit in April.' },
     { label: 'Apply for a job', text: 'See open roles in Careers', need: '', q: '', eg: '', job: true },
   ],
-  labels: { need: 'Area', industry: 'Industry', timing: 'Timing', file: 'File', remove: 'Remove', step: 'Step {n} of 3', done: 'Complete' },
+  labels: { need: 'Area', industry: 'Industry', timing: 'Timing', file: 'File', remove: 'Remove' },
   tooShort: 'Add a little more detail so we can pass this to the right specialist.',
   reading: 'Reviewing',
   nothing: 'We will review your message as you wrote it.',
+  summary: 'Summary of your enquiry',
+  summaryAi: 'Summary by our AI',
+  orType: 'Or type your answer',
   optional: 'Optional',
   sending: 'Sending',
   missing: { name: 'Enter your name.', email: 'Enter a valid email address.' },

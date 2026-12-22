@@ -21,45 +21,49 @@ export default function Hero() {
           <div className="ct-top">
             <button type="button" className="ct-back" id="ctBack" hidden><i aria-hidden="true">←</i>{c.back}</button>
             <b>{c.card}</b>
-            <span id="ctNo" aria-live="polite">{L.step.replace('{n}', '1')}</span>
           </div>
-          <div className="ct-s" id="ctS0">
+          <form className="ct-s" id="ctS1" noValidate>
             <h2 className="ct-h" id="ctH0">{c.start}</h2>
             <div className="ct-needs" id="ctNeeds" role="group" aria-labelledby="ctH0">
-              {form.needs.map((n) => <button key={n.label} type="button"><b>{n.label}</b><span>{n.text}</span></button>)}
+              {form.needs.map((n) => <button key={n.label} type="button" data-job={n.job ? '' : undefined}><b>{n.label}</b><span>{n.text}</span></button>)}
             </div>
-          </div>
-          <form className="ct-s" id="ctS1" noValidate hidden>
-            <label className="ct-h" id="ctMsgL" htmlFor="ctMsg">{form.needs[4].q}</label>
-            <textarea className="ct-in" id="ctMsg" name="message" rows={6} maxLength={4000} placeholder={form.needs[4].eg} defaultValue="" aria-describedby="ctErr1" />
-            <div className="ct-got" id="ctGot">
-              <span>{c.hint}</span>
-              {(['industry', 'timing'] as const).map((k) => <p key={k} data-k={k}><i aria-hidden="true" /><b>{L[k]}</b></p>)}
-            </div>
-            <div className="ct-job" id="ctJob" role="status" hidden>
-              <b>{c.jobTitle}</b>
-              <p>{c.jobText}</p>
-              <button type="button" className="ab-lk" id="ctJobNo"><span>{c.jobNo}</span></button>
-            </div>
-            <p className="ct-err" id="ctErr1" role="alert" />
-            <div className="ct-bar">
-              <div className="ct-fw">
-                <label className="ct-file">
-                  <svg viewBox="0 0 16 16" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 7.5L8 12.5a3.2 3.2 0 0 1-4.5-4.5l5.2-5.2a2.1 2.1 0 0 1 3 3L6.6 11a1 1 0 0 1-1.5-1.5L9.6 5" /></svg>
-                  <span id="ctFn" data-t={c.attach}>{c.attach}</span>
-                  <input type="file" id="ctFile" accept=".pdf,.doc,.docx,.txt" />
-                </label>
-                <button type="button" className="ct-x" id="ctFx" aria-label={c.removeFile} hidden />
+            <div id="ctAsk" hidden>
+              <label className="ct-h" id="ctMsgL" htmlFor="ctMsg">{form.needs[4].q}</label>
+              <textarea className="ct-in" id="ctMsg" name="message" rows={6} maxLength={4000} placeholder={form.needs[4].eg} defaultValue="" aria-describedby="ctErr1" />
+              <div className="ct-got" id="ctGot">
+                <span>{c.hint}</span>
+                {(['industry', 'timing'] as const).map((k) => <p key={k} data-k={k}><i aria-hidden="true" /><b>{L[k]}</b></p>)}
               </div>
-              <button type="submit" className="btn" id="ctNext" data-a={c.next} data-b={c.toCareers}><span className="btn-lb">{c.next}</span><Arrow /></button>
+              <div className="ct-job" id="ctJob" role="status" hidden>
+                <b>{c.jobTitle}</b>
+                <p>{c.jobText}</p>
+                <button type="button" className="ab-lk" id="ctJobNo"><span>{c.jobNo}</span></button>
+              </div>
+              <p className="ct-err" id="ctErr1" role="alert" />
+              <div className="ct-bar">
+                <div className="ct-fw">
+                  <label className="ct-file">
+                    <svg viewBox="0 0 16 16" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 7.5L8 12.5a3.2 3.2 0 0 1-4.5-4.5l5.2-5.2a2.1 2.1 0 0 1 3 3L6.6 11a1 1 0 0 1-1.5-1.5L9.6 5" /></svg>
+                    <span id="ctFn" data-t={c.attach}>{c.attach}</span>
+                    <input type="file" id="ctFile" accept=".pdf,.doc,.docx,.txt" />
+                  </label>
+                  <button type="button" className="ct-x" id="ctFx" aria-label={c.removeFile} hidden />
+                </div>
+                <button type="submit" className="btn" id="ctNext" data-a={c.next} data-b={c.toCareers}><span className="btn-lb">{c.next}</span><Arrow /></button>
+              </div>
             </div>
           </form>
           <form className="ct-s" id="ctS2" noValidate hidden>
             <div className="ct-br">
-              <div className="ct-bh"><span>{c.summary}</span><button type="button" className="ab-lk" id="ctEdit"><span>{c.edit}</span></button></div>
+              <div className="ct-bh"><span id="ctSumL">{form.summary}</span><button type="button" className="ab-lk" id="ctEdit"><span>{c.edit}</span></button></div>
               <p className="ct-sum" id="ctSum" />
               <blockquote className="ct-sum" id="ctQuote" />
               <div className="ct-chips" id="ctGot2" />
+              <div className="ct-q ct-f">
+                <label htmlFor="ctA" id="ctQ" />
+                <div className="ct-chips" id="ctAs" role="group" aria-labelledby="ctQ" />
+                <input className="ct-in" id="ctA" name="answer" maxLength={400} placeholder={form.orType} />
+              </div>
             </div>
             <h2 className="ct-h">{c.details}</h2>
             <div className="ct-fs">
@@ -68,7 +72,6 @@ export default function Hero() {
               <div className="ct-f"><label htmlFor="ctCo">{c.company}</label><input className="ct-in" id="ctCo" name="company" autoComplete="organization" maxLength={120} placeholder={form.optional} /></div>
               <div className="ct-f"><label htmlFor="ctTel">{c.tel}</label><input className="ct-in" id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={form.optional} /></div>
             </div>
-            <div className="ct-q ct-f"><label htmlFor="ctA" id="ctQ" /><input className="ct-in" id="ctA" name="answer" maxLength={400} placeholder={form.optional} /></div>
             <input className="ct-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <p className="ct-err" id="ctErr2" role="alert" />
             <div className="ct-bar">

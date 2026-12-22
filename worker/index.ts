@@ -1,6 +1,6 @@
 /**
  * The contact form's server side. Everything else on the site is a static file that Cloudflare serves without this Worker.
- *   POST /api/enquiry/read  reads a message with Claude and returns the need, industry, timing, a summary and one question
+ *   POST /api/enquiry/read  reads a message with Claude and returns the need, industry, timing, a summary and one question with likely answers
  *   POST /api/enquiry       emails the enquiry to Rokkun
  * Secrets and settings live in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
@@ -43,6 +43,7 @@ need, industry: the closest option, or "" when the message does not say.
 timing: when they want it, in a few of their own words, or "".
 summary: one plain sentence to the visitor, starting with "You", under 25 words, using only facts in the message. No praise, no promises, no prices.
 question: the one short question whose answer would most help a specialist prepare, under 15 words. Never ask for a name, contact details or a budget. "" if nothing useful is missing.
+answers: three or four likely answers to that question, each one to four words, different from each other. Empty when there is no question.
 Write in the language of the message; in British English when it is English.`;
 
 const schema = {
@@ -54,8 +55,9 @@ const schema = {
     timing: { type: 'string' },
     summary: { type: 'string' },
     question: { type: 'string' },
+    answers: { type: 'array', items: { type: 'string' } },
   },
-  required: ['kind', 'need', 'industry', 'timing', 'summary', 'question'],
+  required: ['kind', 'need', 'industry', 'timing', 'summary', 'question', 'answers'],
   additionalProperties: false,
 } as const;
 
@@ -82,6 +84,7 @@ async function read(body: Record<string, unknown>, env: Env) {
       timing: line(o.timing, 60),
       summary: line(o.summary, 240),
       question: line(o.question, 160),
+      answers: o.question ? o.answers.map((a) => line(a, 40)).filter(Boolean).slice(0, 4) : [],
     });
   } catch (e) {
     console.error('read failed', e instanceof Anthropic.APIError ? e.status : 'error');

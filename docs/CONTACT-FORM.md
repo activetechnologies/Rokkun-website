@@ -4,7 +4,7 @@
 
 | Step | Address | What it does | Without it |
 |---|---|---|---|
-| Read | `POST /api/enquiry/read` | Claude reads the message and returns the need, industry, timing, a one-line summary and one question. Nothing is stored by the site. | The page uses its own rules (`form` in `src/content/pages/contact.ts`). Visitors see no error. |
+| Read | `POST /api/enquiry/read` | Claude reads the message and returns the need, industry, timing, a one-line summary and one question with answers to tap. Nothing is stored by the site. | The page uses its own rules (`form` in `src/content/pages/contact.ts`). Visitors see no error. |
 | Send | `POST /api/enquiry` | Checks the form and emails it to Rokkun, with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
 
 Job seekers are recognised from their words or their file and go to Careers with what they wrote. That text stays in their browser tab.

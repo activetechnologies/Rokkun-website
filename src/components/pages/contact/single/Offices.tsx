@@ -1,4 +1,5 @@
-/* contact · section "offices": the three offices on a dot map, with addresses and local times below. */
+/* contact · section "offices": the three offices on a dot map, with addresses and local times below.
+   On phones the map is larger than the screen: choosing an office glides the map to it and shows its card. */
 import { content, offices } from '@/content/pages/contact';
 import { company } from '@/content/site/company';
 
@@ -18,16 +19,19 @@ export default function Offices() {
           </div>
           <p className="ab-intro">{c.lead}</p>
         </div>
+        <div className="ct-tabs" id="ctTabs" role="group" aria-label={c.choose}>
+          {offices.map((o) => <button key={o.id} type="button" aria-pressed={o.hq}>{o.short}</button>)}
+        </div>
         <div className="ab-soft ct-map" aria-hidden="true">
-          <div>
+          <div id="ctWorld">
             <canvas id="ctMap" />
             {offices.map((o) => <span key={o.id} className={o.hq ? 'ct-pin hq' : 'ct-pin'} style={place(o.at)}><b>{o.city || o.country}<time data-tz={o.tz} /></b></span>)}
-            <p className="ct-key"><i />{c.day}<i />{c.night}</p>
           </div>
+          <p className="ct-key"><i />{c.day}<i />{c.night}</p>
         </div>
-        <ul className="ct-ofs" data-st="">
+        <ul className="ct-ofs" id="ctOfs" data-same={c.same} data-ahead={c.ahead} data-behind={c.behind}>
           {offices.map((o) => (
-            <li key={o.id} className="ct-of" data-tz={o.tz}>
+            <li key={o.id} className={o.hq ? 'ct-of on' : 'ct-of'} data-tz={o.tz}>
               <div className="ct-oh">
                 <div>
                   <p className="ct-oc">{o.hq ? `${o.country} · ${c.hq}` : o.city ? o.country : o.zone}</p>
@@ -38,6 +42,7 @@ export default function Offices() {
                   <time data-tz={o.tz} />
                 </div>
               </div>
+              <p className="ct-df" />
               <address className="ct-ad">{o.lines.map((l) => <span key={l}>{l}</span>)}</address>
               {o.hq && <a className="ab-lk ct-ph" href={`tel:${company.contactPhone}`}><span>{company.contactPhoneDisplay}</span></a>}
               {o.lines.length > 0 && <a className="ab-lk" href={map(o.lines)} target="_blank" rel="noopener"><span>{c.map}</span><b aria-hidden="true">→</b><span className="vh"> ({o.city})</span></a>}
