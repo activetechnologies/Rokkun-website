@@ -1,12 +1,11 @@
-/* ISO hover: same as logo and fact cells */
-.wk-cert{gap:20px!important}
-.wk-ct{padding:10px 16px!important;border-radius:12px;transition:background .25s!important;cursor:default}
-.wk-ct+.wk-ct{padding-left:16px!important;border-left:0!important;position:relative;margin-left:8px}
-.wk-ct+.wk-ct:before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:1px;background:rgba(23,44,80,.12)}
-.wk-ct:hover{background:rgba(255,255,255,.75)!important}
-.wk-ct b{color:#4A5872!important;transition:color .25s}
-.wk-ct span{transition:color .25s}
-.wk-ct:hover b,.wk-ct:hover span{color:#172C50!important}
-.wk-logo.wk-img img{filter:grayscale(.35) opacity(.85);transition:filter .25s}
-.wk-ct:hover .wk-logo.wk-img img{filter:none}
-@media(max-width:980px){.wk-ct+.wk-ct{margin-left:0}.wk-ct+.wk-ct:before{display:none}}
+/* compact certification row */
+.wk-cert{display:flex!important;align-items:center;gap:32px;padding-top:4px;padding-bottom:88px!important}
+.wk-cl{padding-right:0!important}
+.wk-ct{border-left:0!important;padding:0!important;gap:12px!important;background:none!important}
+.wk-ct:hover{background:none!important}
+.wk-logo.wk-img{width:auto!important;height:44px!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}
+.wk-logo.wk-img img{height:44px;width:auto}
+.wk-ct b{font-size:15px!important;color:#172C50!important}
+.wk-ct span{font-size:13px!important}
+.wk-ct+.wk-ct{padding-left:32px!important;border-left:1px solid rgba(23,44,80,.12)!important}
+@media(max-width:980px){.wk-cert{flex-wrap:wrap;gap:18px}.wk-ct+.wk-ct{padding-left:0!important;border-left:0!important}}

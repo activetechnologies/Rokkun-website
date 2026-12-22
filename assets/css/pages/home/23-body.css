@@ -1,8 +1,0 @@
-#industries .il-visual{padding:14px!important;justify-content:flex-start!important;position:relative}
-#industries .il-art{height:clamp(300px,34vw,380px)!important;width:100%;border-radius:16px;overflow:hidden;position:relative}
-#industries .il-art svg{width:100%!important;height:100%!important;max-width:none!important;display:block}
-#industries .il-art::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,rgba(14,23,38,0),rgba(14,23,38,.45));pointer-events:none}
-#industries .il-caption{position:absolute;left:38px;top:calc(14px + clamp(300px,34vw,380px) - 46px);margin:0!important;color:#FFFFFF!important;font:500 22px/1 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.3px!important;text-transform:none!important;z-index:2}
-#industries .il-flow{margin:20px 10px 8px!important;max-width:none!important;width:calc(100% - 20px)!important;align-self:stretch;background:none!important;border:0!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#industries .il-flow span.n{border-bottom-color:rgba(23,44,80,.08)!important}
-#industries .il-visual{align-items:stretch!important}

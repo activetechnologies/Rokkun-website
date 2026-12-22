@@ -1,7 +1,0 @@
-@media(max-width:980px){
- html body #edge .wk-fig.hs>.wk-fc{flex-basis:40%!important;border:1px solid rgba(23,44,80,.1)!important;border-radius:12px;background:#FFFFFF;padding:20px!important}
- html body #edge .wk-fig.hs{margin-top:32px!important}
- html body #insights .ix-col{display:contents!important}
- html body #insights .ix-list{order:0} html body #insights .ix-feat{order:1} html body #insights .ix-all{order:2;margin-top:0!important}
-}
-@media(max-width:599px){ html body #edge .wk-fig.hs>.wk-fc{flex-basis:56%!important} }

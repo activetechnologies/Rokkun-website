@@ -2,12 +2,12 @@
  "at": "2026-12-21T18:23:44.853Z",
  "report": {
   "home": {
-   "strings": 132,
+   "strings": 190,
    "groups": 9,
    "layouts": 0,
    "parts": 1,
-   "head": 15,
-   "body": 77
+   "head": 16,
+   "body": 78
   },
   "ai-strategy": {
    "strings": 374,
@@ -237,5 +237,6 @@
   "ds/rk-about.js": "1ca74c52",
   "ds/rk-hero-sky.v-47296398.css": "47296398",
   "ds/rk-about.v-8ee84523.css": "8ee84523"
- }
+ },
+ "home-reimport": "2026-12-22T02:49:38.663Z"
 }

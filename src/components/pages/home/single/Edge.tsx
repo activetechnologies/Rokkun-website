@@ -99,6 +99,160 @@ export default function Edge() {
           </article>{" "}
         </div>{" "}
       </div>{" "}
+      <div className="wrap hm-m hmw" id="hmWhy">{" "}
+        <div className="rcp" id="rcp">{" "}
+          <div className="rcp-clip">
+            <div className="rcp-p">{" "}
+              <div className="rcp-h">
+                <span>{c.edge.whyLeadersChooseUs}
+                </span>
+                <span>{c.edge.itemised}
+                </span>
+              </div>{" "}
+              <ul className="rcp-i">{" "}
+                <li>
+                  <i className="ck">
+                    <svg viewBox="0 0 12 12">
+                      <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+                    </svg>
+                  </i>
+                  <div>
+                    <b>{c.edge.problemFramingBeforeProblem}
+                    </b>
+                    <span>{c.edge.weAgreeWhereThe}
+                    </span>
+                  </div>
+                </li>{" "}
+                <li>
+                  <i className="ck">
+                    <svg viewBox="0 0 12 12">
+                      <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+                    </svg>
+                  </i>
+                  <div>
+                    <b>{c.edge.secureByDefaultSovereign}
+                    </b>
+                    <span>{c.edge.yourDataNeverTrains}
+                    </span>
+                  </div>
+                </li>{" "}
+                <li>
+                  <i className="ck">
+                    <svg viewBox="0 0 12 12">
+                      <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+                    </svg>
+                  </i>
+                  <div>
+                    <b>{c.edge.engineeringUnderTheHood}
+                    </b>
+                    <span>{c.edge.theRightArchitectureStack}
+                    </span>
+                  </div>
+                </li>{" "}
+                <li>
+                  <i className="ck">
+                    <svg viewBox="0 0 12 12">
+                      <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+                    </svg>
+                  </i>
+                  <div>
+                    <b>{c.edge.accountableForTheOutcome}
+                    </b>
+                    <span>{c.edge.successIsMeasuredBy}
+                    </span>
+                  </div>
+                </li>{" "}
+              </ul>{" "}
+              <div className="trk" id="trk">{" "}
+                <p className="trk-h">
+                  <span>{c.edge.trackRecord}
+                  </span>
+                  <b>{c.edge.theRecordBehindIt}
+                  </b>
+                </p>{" "}
+                <div className="trk-g">{" "}
+                  <div>
+                    <b>
+                      <span data-od="">{c.edge.s19}
+                      </span>
+                      <em>{c.edge.yrs}
+                      </em>
+                    </b>
+                    <span>{c.edge.softwareAndDataEngineering}
+                    </span>
+                  </div>{" "}
+                  <div>
+                    <b>
+                      <span data-od="">{c.edge.s100}
+                      </span>
+                      <em>{"+"}
+                      </em>
+                    </b>
+                    <span>{c.edge.engineers40InAI}
+                    </span>
+                  </div>{" "}
+                  <div>
+                    <b>
+                      <span data-od="">{c.edge.s37}
+                      </span>
+                      <em>{c.edge.mo}
+                      </em>
+                    </b>
+                    <span>{c.edge.averageEngagement}
+                    </span>
+                  </div>{" "}
+                  <div>
+                    <b>
+                      <span data-od="">{c.edge.s92}
+                      </span>
+                      <em>{c.edge.s10}
+                      </em>
+                    </b>
+                    <span>{c.edge.ratedByOurClients}
+                    </span>
+                  </div>{" "}
+                </div>{" "}
+                <div className="trk-iso">
+                  <b>{c.edge.iSO900127001}
+                  </b>
+                  <span>{c.edge.certifiedForQualityAnd}
+                  </span>
+                </div>{" "}
+              </div>{" "}
+              <div className="rcp-t">
+                <span>{c.edge.accountableFor}
+                </span>
+                <b>{c.edge.yourOutcome}
+                </b>
+              </div>{" "}
+            </div>
+            <i className="rcp-z" aria-hidden="true" />
+          </div>{" "}
+        </div>{" "}
+        <div className="hmw-bq">{" "}
+          <p className="hmw-call">{c.edge.boutiqueDepthEnterpriseDiscipline}
+          </p>{" "}
+          <p className="hmw-bt">{c.edge.largeEnoughToCarry}
+          </p>{" "}
+          <div className="wk-cta">
+            <a className="btn" href="#contact">
+              <span className="b-t btn-lb">{c.hx.discussYourProject}
+              </span>
+              <span className="b-ar" aria-hidden="true">
+                <svg viewBox="0 0 16 16">
+                  <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </a>
+            <a className="link" href="#capabilities">
+              <span className="lt">{c.edge.seeHowWeWork}
+              </span>{" "}
+              <i aria-hidden="true">{"→"}
+              </i>
+            </a>
+          </div>{" "}
+        </div>{" "}
+      </div>{" "}
       <div className="wrap wk-statsrow">{" "}
         <div className="wk-fig">{" "}
           <div className="wk-fc">
@@ -114,7 +268,7 @@ export default function Edge() {
             </span>
           </div>{" "}
           <div className="wk-fc">
-            <b>{c.edge.s100}
+            <b>{c.edge.s1002}
             </b>
             <span>{c.edge.engineers}
             </span>

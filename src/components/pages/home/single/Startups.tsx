@@ -7,7 +7,7 @@ const c = content.sections;
 export default function Startups() {
   return (
     <section id="startups" className="sz" aria-labelledby="sz-h">{" "}
-      <link rel="stylesheet" href={asset("css/pages/home/97-inline-single-13.css")} />{" "}
+      <link rel="stylesheet" href={asset("css/pages/home/99-inline-single-13.css")} />{" "}
       <div className="sz-w">{" "}
         <div className="sz-hd">{" "}
           <div>
@@ -177,6 +177,20 @@ export default function Startups() {
             </div>{" "}
           </div>{" "}
         </div>{" "}
+        <div className="hm-m szm-pf">
+          <div>
+            <b>{c.startups.s5Days}
+            </b>
+            <span>{c.startups.fromSignedContractTo}
+            </span>
+          </div>
+          <div>
+            <b>{c.startups.seriesD}
+            </b>
+            <span>{c.startups.bayAreaFoundersFrom}
+            </span>
+          </div>
+        </div>{" "}
         <div className="sz-foot">
           <span>{c.startups.trustedByBayArea}{" "}
             <b>{c.startups.fromBootstrappedBuildersTo}
@@ -188,7 +202,7 @@ export default function Startups() {
           </span>
         </div>{" "}
       </div>{" "}
-      <script src={asset("js/pages/home/98-inline-single-14.js")} />{" "}
+      <script src={asset("js/pages/home/100-inline-single-14.js")} />{" "}
     </section>
   );
 }

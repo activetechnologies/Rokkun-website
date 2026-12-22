@@ -1,4 +1,6 @@
-/* One bold call-to-action style site-wide: flat navy, Rokkun blue on hover */
-a.btn,.nx-btn{background:#172C50!important;color:#FFFFFF!important;font-weight:600!important;border:0!important;border-radius:10px!important;box-shadow:none!important;transition:background .2s ease!important}
-a.btn:hover,.nx-btn:hover{background:#386AF8!important}
-a.btn:focus-visible,.nx-btn:focus-visible{outline:3px solid rgba(56,106,248,.35);outline-offset:3px}
+/* One line-animation style site-wide: 2px, peach -> lavender -> Rokkun blue */
+:root{--line-h:linear-gradient(90deg,#F2C894 0%,#7FD0D8 45%,#386AF8 100%);--line-v:linear-gradient(180deg,#F2C894 0%,#7FD0D8 45%,#386AF8 100%)}
+#edge .wk-rail i{background:var(--line-v)!important;width:2px!important}
+#industries .il-slider{width:2px!important;background:var(--line-v)!important;border-radius:2px!important}
+.ix-row a:before{height:2px!important;bottom:-1px!important;background:var(--line-h)!important;border-radius:2px}
+#startups .sv-col:before{height:2px!important;background:var(--line-h)!important}

@@ -3,6 +3,6 @@ import { asset } from '@/lib/assets';
 
 export default function Style8() {
   return (
-    <link rel="stylesheet" href={asset("css/pages/home/88-inline-single-4.css")} />
+    <link rel="stylesheet" href={asset("css/pages/home/90-inline-single-4.css")} />
   );
 }

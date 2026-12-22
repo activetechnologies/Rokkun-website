@@ -1,6 +1,0 @@
-/* One line-animation style site-wide: 2px, peach -> lavender -> Rokkun blue */
-:root{--line-h:linear-gradient(90deg,#F2C894 0%,#7FD0D8 45%,#386AF8 100%);--line-v:linear-gradient(180deg,#F2C894 0%,#7FD0D8 45%,#386AF8 100%)}
-#edge .wk-rail i{background:var(--line-v)!important;width:2px!important}
-#industries .il-slider{width:2px!important;background:var(--line-v)!important;border-radius:2px!important}
-.ix-row a:before{height:2px!important;bottom:-1px!important;background:var(--line-h)!important;border-radius:2px}
-#startups .sv-col:before{height:2px!important;background:var(--line-h)!important}

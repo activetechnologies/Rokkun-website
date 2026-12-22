@@ -3,6 +3,6 @@ import { asset } from '@/lib/assets';
 
 export default function Script15() {
   return (
-    <script src={asset("js/pages/home/96-inline-single-12.js")} />
+    <script src={asset("js/pages/home/98-inline-single-12.js")} />
   );
 }

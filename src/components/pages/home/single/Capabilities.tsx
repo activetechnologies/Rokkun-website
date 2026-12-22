@@ -19,7 +19,7 @@ export default function Capabilities() {
           </p>{" "}
         </div>{" "}
         <div className="ac" id="acList" />{" "}
-        <link rel="stylesheet" href={asset("css/pages/home/90-inline-single-6.css")} />{" "}
+        <link rel="stylesheet" href={asset("css/pages/home/92-inline-single-6.css")} />{" "}
         <div className="ey-ind" id="industries-we-know">
           <span>{c.capabilities.industriesWeKnowWell}
           </span>
@@ -54,8 +54,8 @@ export default function Capabilities() {
             </b>
           </span>
         </div>{" "}
-        <script src={asset("js/pages/home/91-inline-single-7.js")} />{" "}
-        <script src={asset("js/pages/home/92-inline-single-8.js")} />{" "}
+        <script src={asset("js/pages/home/93-inline-single-7.js")} />{" "}
+        <script src={asset("js/pages/home/94-inline-single-8.js")} />{" "}
       </div>
     </section>
   );

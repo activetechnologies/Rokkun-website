@@ -7,7 +7,7 @@ const c = content.sections;
 export default function Results() {
   return (
     <section id="results" className="tm" aria-labelledby="tm-h">{" "}
-      <link rel="stylesheet" href={asset("css/pages/home/102-inline-single-18.css")} />{" "}
+      <link rel="stylesheet" href={asset("css/pages/home/104-inline-single-18.css")} />{" "}
       <div className="tm-w">{" "}
         <div className="ta-hd">
           <div>
@@ -51,7 +51,7 @@ export default function Results() {
           </a>
         </div>{" "}
       </div>{" "}
-      <script src={asset("js/pages/home/103-inline-single-19.js")} />{" "}
+      <script src={asset("js/pages/home/105-inline-single-19.js")} />{" "}
     </section>
   );
 }

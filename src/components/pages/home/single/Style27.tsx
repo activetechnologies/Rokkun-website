@@ -3,6 +3,6 @@ import { asset } from '@/lib/assets';
 
 export default function Style27() {
   return (
-    <link rel="stylesheet" href={asset("css/pages/home/104-inline-single-20.css")} />
+    <link rel="stylesheet" href={asset("css/pages/home/106-inline-single-20.css")} />
   );
 }

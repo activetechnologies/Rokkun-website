@@ -1,11 +1,21 @@
-/* compact certification row */
-.wk-cert{display:flex!important;align-items:center;gap:32px;padding-top:4px;padding-bottom:88px!important}
-.wk-cl{padding-right:0!important}
-.wk-ct{border-left:0!important;padding:0!important;gap:12px!important;background:none!important}
-.wk-ct:hover{background:none!important}
-.wk-logo.wk-img{width:auto!important;height:44px!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}
-.wk-logo.wk-img img{height:44px;width:auto}
-.wk-ct b{font-size:15px!important;color:#172C50!important}
-.wk-ct span{font-size:13px!important}
-.wk-ct+.wk-ct{padding-left:32px!important;border-left:1px solid rgba(23,44,80,.12)!important}
-@media(max-width:980px){.wk-cert{flex-wrap:wrap;gap:18px}.wk-ct+.wk-ct{padding-left:0!important;border-left:0!important}}
+footer.fz{position:relative;background:#172C50;color:#C9D3E6;padding:64px 0 0}
+footer.fz::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07)),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07));background-size:1px 100%,1px 100%;background-repeat:no-repeat;background-position:calc(50% - var(--gx) - 36px) 0,calc(50% + var(--gx) + 36px) 0}
+footer.fz>.wrap{display:block!important;position:relative;z-index:1}
+.fz-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:56px}
+.fz-logo{width:140px;height:auto;display:block}
+.fz-logo path[fill="#172c50"],.fz-logo path[fill="#172C50"]{fill:#FFFFFF}
+.fz-brand p{margin:18px 0 0;font:500 17px/1.45 'Space Grotesk',Arial,sans-serif;color:#FFFFFF;max-width:260px}
+.fz-col{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.fz-col h4{margin:4px 0 6px;font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#8FA3C9}
+.fz-col a{font-size:15px;color:#E4EAF5;text-decoration:none;background-image:var(--line-h);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;padding-bottom:2px;transition:background-size .4s cubic-bezier(.2,.7,.2,1),color .25s}
+.fz-col a:hover{color:#FFFFFF;background-size:100% 1.5px}
+.fz-li{display:inline-flex!important;align-items:center;gap:8px}
+.fz-li svg{width:16px;height:16px}
+.fz-li:hover{background-size:0 0!important}
+.fz-li:hover span{background-image:var(--line-h);background-repeat:no-repeat;background-position:0 100%;background-size:100% 1.5px}
+.fz-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#8FA3C9}
+.fz-legal{display:flex;gap:24px}
+.fz-legal a{color:#8FA3C9;text-decoration:none;transition:color .25s}
+.fz-legal a:hover{color:#FFFFFF}
+@media(max-width:980px){.fz-top{grid-template-columns:1fr 1fr;gap:32px}.fz-brand{grid-column:1/-1}}
+@media(max-width:1240px){footer.fz::after{display:none}}

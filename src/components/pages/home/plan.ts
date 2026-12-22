@@ -63,6 +63,10 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/home/13-rk-offer-rows.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/home/14-rk-hm-mob.css"
     }
   ],
   "body": [
@@ -79,11 +83,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/home/14-body-script.js"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/home/15-body.css"
+      "src": "js/pages/home/15-body-script.js"
     },
     {
       "kind": "css",
@@ -102,20 +102,20 @@ export const plan: PagePlan = {
       "src": "css/pages/home/19-body.css"
     },
     {
-      "kind": "js",
-      "src": "js/pages/home/20-body-script.js"
-    },
-    {
       "kind": "css",
-      "src": "css/pages/home/21-body.css"
+      "src": "css/pages/home/20-body.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/home/22-body-script.js"
+      "src": "js/pages/home/21-body-script.js"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/23-body.css"
+      "src": "css/pages/home/22-body.css"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/home/23-body-script.js"
     },
     {
       "kind": "css",
@@ -242,24 +242,24 @@ export const plan: PagePlan = {
       "src": "css/pages/home/54-body.css"
     },
     {
-      "kind": "js",
-      "src": "js/pages/home/55-body-script.js"
+      "kind": "css",
+      "src": "css/pages/home/55-body.css"
     },
     {
-      "kind": "css",
-      "src": "css/pages/home/56-body.css"
+      "kind": "js",
+      "src": "js/pages/home/56-body-script.js"
     },
     {
       "kind": "css",
       "src": "css/pages/home/57-body.css"
     },
     {
-      "kind": "js",
-      "src": "js/pages/home/58-body-script.js"
+      "kind": "css",
+      "src": "css/pages/home/58-body.css"
     },
     {
-      "kind": "css",
-      "src": "css/pages/home/59-body.css"
+      "kind": "js",
+      "src": "js/pages/home/59-body-script.js"
     },
     {
       "kind": "css",
@@ -282,12 +282,12 @@ export const plan: PagePlan = {
       "src": "css/pages/home/64-body.css"
     },
     {
-      "kind": "js",
-      "src": "js/pages/home/65-body-script.js"
+      "kind": "css",
+      "src": "css/pages/home/65-body.css"
     },
     {
-      "kind": "css",
-      "src": "css/pages/home/66-body.css"
+      "kind": "js",
+      "src": "js/pages/home/66-body-script.js"
     },
     {
       "kind": "css",
@@ -314,6 +314,10 @@ export const plan: PagePlan = {
       "src": "css/pages/home/72-body.css"
     },
     {
+      "kind": "css",
+      "src": "css/pages/home/73-body.css"
+    },
+    {
       "kind": "js",
       "src": "ds/rk-nav.js",
       "id": "rk-nav-js"
@@ -335,47 +339,52 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/home/73-body.css"
+      "src": "css/pages/home/74-body.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/74-rk-hover-std.css"
+      "src": "css/pages/home/75-rk-hover-std.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/75-rk-pm-std.css"
+      "src": "css/pages/home/76-rk-pm-std.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/76-sz-yt-v2.css"
+      "src": "css/pages/home/77-sz-yt-v2.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/home/77-body-script.js"
+      "src": "js/pages/home/78-body-script.js"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/78-rk-grid-std.css"
+      "src": "css/pages/home/79-rk-grid-std.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/79-rk-pm-sm.css"
+      "src": "css/pages/home/80-rk-pm-sm.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/80-wk-why-v2.css"
+      "src": "css/pages/home/81-wk-why-v2.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/81-rk-audit-fix.css"
+      "src": "css/pages/home/82-rk-audit-fix.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/82-rk-round2.css"
+      "src": "css/pages/home/83-rk-round2.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/home/83-rk-linelen-home.css"
+      "src": "css/pages/home/84-rk-linelen-home.css"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/home/85-rk-hm-mob-js.js",
+      "id": "rk-hm-mob-js"
     }
   ]
 };

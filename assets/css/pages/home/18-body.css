@@ -1,2 +1,9 @@
-section#insights.ix{background-color:#F2F4F7!important;background-image:linear-gradient(rgba(23,44,80,.06),rgba(23,44,80,.06)),linear-gradient(rgba(23,44,80,.06),rgba(23,44,80,.06))!important;background-size:1px 100%,1px 100%!important;background-repeat:no-repeat!important;background-position:calc(50% - var(--gx) - 36px) 0,calc(50% + var(--gx) + 36px) 0!important}
-@media(max-width:1240px){section#insights.ix{background-image:none!important}}
+/* Column guides run through the whole page, including the hero, Why Rokkun, closing band and footer */
+#edge.wk::after,footer.ft::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background-image:linear-gradient(var(--gc),var(--gc)),linear-gradient(var(--gc),var(--gc));background-size:1px 100%,1px 100%;background-repeat:no-repeat;
+ background-position:calc(50% - var(--gx) - 36px) 0,calc(50% + var(--gx) + 36px) 0}
+#edge.wk{--gc:rgba(23,44,80,.07)}
+footer.ft{--gc:rgba(23,44,80,.06);position:relative}
+.hx .nav,.hx .hx-main{position:relative;z-index:2}
+#contact.nx .wrap,footer.ft .wrap{position:relative;z-index:1}
+@media(max-width:1240px){#edge.wk::after,footer.ft::after{display:none}}
