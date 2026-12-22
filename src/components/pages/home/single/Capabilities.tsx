@@ -12,14 +12,13 @@ export default function Capabilities() {
         <div className="sk-head">{" "}
           <div className="eyebrow">{c.capabilities.aITransformationForEnterprises}
           </div>{" "}
-          <h2 className="sk-h2 mv-ph">{c.capabilities.fromFirstAIUse}{" "}
+          <h2 className="sk-h2">{c.capabilities.fromFirstAIUse}{" "}
             <span style={{ "whiteSpace": "nowrap" }}>{c.capabilities.aIFirst}
             </span>{" "}{c.capabilities.enterprise}
           </h2>{" "}
-          <h2 className="sk-h2 mv-dk">{c.capabilities.moveHeadline}</h2>{" "}
           <p className="sk-sub mv-ph">{c.capabilities.mostAIEffortsStop}
           </p>{" "}
-          <p className="sk-sub mv-dk">{c.capabilities.moveIntro}
+          <p className="sk-sub mv-dk"><b>{c.capabilities.moveLead}</b>{" "}{c.capabilities.moveIntro}
           </p>{" "}
           <p className="mv-dk mv-how">
             <a className="mv-k" href={href('how-we-work', 'move')}>
@@ -75,13 +74,10 @@ export default function Capabilities() {
               <p className="mv-m">{c.capabilities.movePriceLabel}</p>
               <p className="mv-q">{c.capabilities.movePriceTitle}</p>
             </div>
-            <div>
-              <p className="mv-d">{c.capabilities.movePriceText}</p>
-              <a className="mv-k" href={href('how-we-work', 'obp')}>
+            <a className="mv-k" href={href('how-we-work', 'obp')}>
                 <span>{c.capabilities.movePriceLink}</span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
               </a>
-            </div>
           </div>
         </div>
         <script src={asset("js/pages/home/move-rows.js")} />{" "}
