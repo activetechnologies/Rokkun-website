@@ -39,9 +39,8 @@
 .mv-k:hover svg{transform:translateX(4px)}
 .mv-k:focus-visible{outline:2px solid #386AF8;outline-offset:3px}
 .mv-how{margin:16px 0 0}
-.mv-r{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:24px 32px 24px 104px;background:#F7F8FB;border-top:1px solid rgba(23,44,80,.08)}
-.mv-r .mv-m{margin:0 0 4px}
-.mv-r .mv-q{margin:0}
+.mv-r{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:20px 32px 20px 104px;background:#F7F8FB;border-top:1px solid rgba(23,44,80,.08)}
+.mv-r p{margin:0;font:500 16px/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px;color:#172C50}
 .mv-r .mv-k{flex:none;margin:0}
 #capabilities .sk-sub.mv-dk b{color:#172C50;font-weight:500}
 .mv-m{margin:0 0 12px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}

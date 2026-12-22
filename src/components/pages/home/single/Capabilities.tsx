@@ -70,10 +70,7 @@ export default function Capabilities() {
             </div>
           ))}
           <div className="mv-r">
-            <div>
-              <p className="mv-m">{c.capabilities.movePriceLabel}</p>
-              <p className="mv-q">{c.capabilities.movePriceTitle}</p>
-            </div>
+            <p>{c.capabilities.movePriceTitle}</p>
             <a className="mv-k" href={href('how-we-work', 'obp')}>
                 <span>{c.capabilities.movePriceLink}</span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>

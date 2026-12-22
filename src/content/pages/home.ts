@@ -52,7 +52,6 @@ export const content = {
       moveIntro: "We find the right use cases, get your data ready, build AI into the tools your teams use and keep it running. You approve each step before the next begins.",
       moveHow: "How Rokkun MOVE works",
       moveYouDecide: "You decide",
-      movePriceLabel: "Outcome-based pricing",
       movePriceTitle: "Pay for AI agents by the value they deliver.",
       movePriceLink: "How outcome-based pricing works",
       moveYouGet: "You get",
