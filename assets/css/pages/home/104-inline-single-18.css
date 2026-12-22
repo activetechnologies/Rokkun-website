@@ -51,5 +51,5 @@
 @media(max-width:640px){.ta-q{font-size:22px}.ta-r b{font-size:40px}.ta-tabs{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin:36px -20px 0;padding:0 20px}.ta-tabs::-webkit-scrollbar{display:none}.ta-t{flex:0 0 46%;scroll-snap-align:start}.ta-t:hover b{transform:none}.ta-hd .ta-pz{display:none}}
 @media(prefers-reduced-motion:reduce){.ta-q .w,.ta-by,.ta-r p,.ta-r:before{transition:none}}
 
-/* desktop tabs on the type scale: 13px label, 16px name, resting grey that reads on the grey band */
-@media(min-width:981px){.ta-t small{font-size:13px;color:#56627A}.ta-t b{font-size:16px;color:#56627A}.ta-t.on small{color:#143DB2}.ta-t.on b,.ta-t:hover b{color:#172C50}}
+/* tabs on the type scale: 13px label, 16px name, resting grey that reads on the grey band */
+.ta-t small{font-size:13px;color:#56627A}.ta-t b{font-size:16px;color:#56627A}.ta-t.on small{color:#143DB2}.ta-t.on b,.ta-t:hover b{color:#172C50}

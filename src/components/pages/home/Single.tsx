@@ -13,7 +13,6 @@ import Script9 from './single/Script9';
 import SecSep2 from './single/SecSep2';
 import Capabilities from './single/Capabilities';
 import Style12 from './single/Style12';
-import Script13 from './single/Script13';
 import Style14 from './single/Style14';
 import Script15 from './single/Script15';
 import SecSep3 from './single/SecSep3';
@@ -51,7 +50,6 @@ export function SinglePart0() {
       <SecSep2 />
       <Capabilities />
       <Style12 />
-      <Script13 />
       <Style14 />
       <Script15 />
       <SecSep3 />

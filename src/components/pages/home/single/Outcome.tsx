@@ -1,9 +1,6 @@
 /* home · single · section "outcome". Words live in src/content/pages/home.ts. */
 import { content } from '@/content/pages/home';
 import { asset } from '@/lib/assets';
-import SvgGraphicbf097ef2 from '@/components/graphics/SvgGraphicbf097ef2';
-import SvgGraphic4f7dfbba from '@/components/graphics/SvgGraphic4f7dfbba';
-import SvgGraphic87bcb0d4 from '@/components/graphics/SvgGraphic87bcb0d4';
 
 const c = content.sections;
 
@@ -31,9 +28,6 @@ export default function Outcome() {
                   </span>
                   <span className="pl-flip" aria-hidden="true">{"↻"}
                   </span>
-                </span>
-                <span className="pl-art">
-                  <SvgGraphicbf097ef2 />
                 </span>
                 <span className="pl-h">{c.outcome.builtToTheHighest}
                 </span>
@@ -65,9 +59,6 @@ export default function Outcome() {
                   <span className="pl-flip" aria-hidden="true">{"↻"}
                   </span>
                 </span>
-                <span className="pl-art">
-                  <SvgGraphic4f7dfbba />
-                </span>
                 <span className="pl-h">{c.outcome.returnYouCanMeasure}
                 </span>
                 <span className="pl-s">{c.outcome.successMeasuresAgreedUp}
@@ -97,9 +88,6 @@ export default function Outcome() {
                   </span>
                   <span className="pl-flip" aria-hidden="true">{"↻"}
                   </span>
-                </span>
-                <span className="pl-art">
-                  <SvgGraphic87bcb0d4 />
                 </span>
                 <span className="pl-h">{c.outcome.partnersForTheLong}
                 </span>

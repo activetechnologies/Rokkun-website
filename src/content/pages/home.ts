@@ -47,7 +47,6 @@ export const content = {
       fromFirstAIUse: "From first AI use case to an",
       aIFirst: "AI-first",
       enterprise: "enterprise.",
-      mostAIEffortsStop: "Most AI efforts stop at choosing a model and deploying an agent. The return comes from everything around them: data engineering, systems integration, DevOps, security, and operations that keep improving it.",
       moveLead: "We put AI to work in your business, and prove it pays.",
       moveIntro: "We find the right use cases, get your data ready, build AI into the tools your teams use and keep it running. You approve each step before the next begins.",
       moveHow: "How Rokkun MOVE works",
@@ -231,7 +230,7 @@ export const content = {
   },
 } as const satisfies PageContent;
 
-/** The four Rokkun MOVE rows in "AI transformation for enterprises" (desktop). */
+/** The four Rokkun MOVE rows in "AI transformation for enterprises". */
 export const moveSteps = [
   {
     letter: "M", title: "AI Strategy", gain: "Know which AI projects are worth paying for", time: "4 to 6 weeks", route: "ai-strategy",

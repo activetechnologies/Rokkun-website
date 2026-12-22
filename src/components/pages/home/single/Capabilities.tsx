@@ -16,21 +16,17 @@ export default function Capabilities() {
             <span style={{ "whiteSpace": "nowrap" }}>{c.capabilities.aIFirst}
             </span>{" "}{c.capabilities.enterprise}
           </h2>{" "}
-          <p className="sk-sub mv-ph">{c.capabilities.mostAIEffortsStop}
+          <p className="sk-sub mv-in"><b>{c.capabilities.moveLead}</b>{" "}{c.capabilities.moveIntro}
           </p>{" "}
-          <p className="sk-sub mv-dk"><b>{c.capabilities.moveLead}</b>{" "}{c.capabilities.moveIntro}
-          </p>{" "}
-          <p className="mv-dk mv-how">
+          <p className="mv-how">
             <a className="mv-k" href={href('how-we-work', 'move')}>
               <span>{c.capabilities.moveHow}</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </a>
           </p>{" "}
         </div>{" "}
-        {/* Phone and tablet: the original rows, filled by 96-inline-single-10.js. Desktop: the Rokkun MOVE rows below. */}
-        <div className="ac mv-ph" id="acList" />{" "}
         <link rel="stylesheet" href={asset("css/pages/home/move-rows.css")} />
-        <div className="mv mv-dk" id="mvRows">
+        <div className="mv" id="mvRows">
           {moveSteps.map((s, i) => (
             <div className={i === 0 ? 'mv-i open' : 'mv-i'} key={s.letter}>
               <h3 className="mv-h">
@@ -70,7 +66,7 @@ export default function Capabilities() {
             </div>
           ))}
         </div>
-        <div className="mv-r mv-dk">
+        <div className="mv-r">
           <div className="mv-ra">
             <h3>{c.capabilities.movePriceTitle}</h3>
             <a className="mv-k" href={href('how-we-work', 'obp')}>
@@ -120,8 +116,6 @@ export default function Capabilities() {
             </b>
           </span>
         </div>{" "}
-        <script src={asset("js/pages/home/93-inline-single-7.js")} />{" "}
-        <script src={asset("js/pages/home/94-inline-single-8.js")} />{" "}
       </div>
     </section>
   );
