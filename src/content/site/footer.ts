@@ -27,7 +27,7 @@ export const footer = {
         { label: 'For tech startups', route: 'home', hash: 'startups' },
         { label: 'About', route: 'our-story' },
         { label: 'Careers', route: 'careers' },
-        { label: 'Contact', hash: 'contact' },
+        { label: 'Contact', route: 'contact' },
       ],
     },
     {

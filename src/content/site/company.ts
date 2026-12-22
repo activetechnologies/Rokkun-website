@@ -11,6 +11,7 @@ export interface Fact<T> { value: T; open?: boolean; note?: string; marks?: stri
 export const facts = {
   foundedYear: { value: 2008, open: true, note: 'Pages say "since 2008" and "19 years"; confirm the founding year before go-live.', marks: ['19 years', 'Since 2008', 'founded in 2008', 'over 19 years'] } as Fact<number>,
   teamSize: { value: '100+', open: false } as Fact<string>,
+  officeAddresses: { value: 'India, United Kingdom, United States', open: true, note: 'The contact page shows countries only for the UK and US, and only the city for India. Add the three full addresses in src/content/pages/contact.ts.', selectors: ['#offices .ct-ad'] } as Fact<string>,
   jobOpenings: { value: 'Sample roles', open: true, note: 'Careers lists sample roles from careers-data; replace with real openings before go-live.', selectors: ['#roles'] } as Fact<string>,
 };
 
@@ -21,6 +22,9 @@ export const company = {
   email: 'hello@rokkun.io',
   phone: '+919845833443',
   phoneDisplay: '+91 98458 33443',
+  /** Number shown on the contact page (Akshay, 22 Dec 2026). The rest of the site still shows `phone`. */
+  contactPhone: '+919886873001',
+  contactPhoneDisplay: '+91 98868 73001',
   whatsapp: 'https://wa.me/919845833443',
   linkedin: 'https://www.linkedin.com/company/rokkun',
   city: 'Bengaluru',

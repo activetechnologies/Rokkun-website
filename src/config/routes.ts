@@ -50,6 +50,7 @@ export const routes: RouteDef[] = [
   { id: 'trust-and-security', path: '/about/trust-and-security', title: 'Trust and security', group: 'about', status: 'live', parent: 'home', summary: 'How Rokkun keeps client data and systems safe.', legacy: ['trust-and-security.html', 'trust-security.html'], sourceArtifact: 'bbb8ef47-2c4d-4f21-a125-7905277debde' },
   { id: 'life-at-rokkun', path: '/about/life-at-rokkun', title: 'Life at Rokkun', group: 'about', status: 'live', parent: 'home', summary: 'What the team is like day to day.', legacy: ['life-at-rokkun.html'], sourceArtifact: 'bb979b53-7c49-4949-a6f5-a9eee4d80b06' },
   { id: 'careers', path: '/careers', title: 'Careers', group: 'about', status: 'live', parent: 'home', summary: 'Open roles and how hiring works at Rokkun.', legacy: ['careers.html'], sourceArtifact: '1d8382f4-03cc-453e-9ec1-ffa0d50f5bc7' },
+  { id: 'contact', path: '/contact', title: 'Contact us', group: 'about', status: 'live', parent: 'home', summary: 'Tell Rokkun what you need in your own words, call, or find an office.' },
 
   { id: 'case-studies', path: '/insights/case-studies', title: 'Case studies', group: 'insights', status: 'placeholder', parent: 'home', summary: 'How projects went for other clients.' },
   { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'placeholder', parent: 'home', summary: 'What to know before you start.' },
