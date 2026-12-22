@@ -44,3 +44,4 @@ Rokkun is based in Bengaluru, India. Contact: hello@rokkun.io.
 - [Trust and security](https://www.rokkun.io/about/trust-and-security): How Rokkun keeps client data and systems safe.
 - [Life at Rokkun](https://www.rokkun.io/about/life-at-rokkun): What the team is like day to day.
 - [Careers](https://www.rokkun.io/careers): Open roles and how hiring works at Rokkun.
+- [Contact us](https://www.rokkun.io/contact): Tell Rokkun what you need in your own words, call, or find an office.

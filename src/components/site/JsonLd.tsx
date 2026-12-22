@@ -4,7 +4,7 @@ import { routeById } from '@/config/routes';
 import { company, facts } from '@/content/site/company';
 import { SITE_URL } from '@/lib/env';
 
-export function organization() {
+export function organization(contactPage = false) {
   return {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
@@ -12,8 +12,8 @@ export function organization() {
     legalName: company.legalName,
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.svg`,
-    email: company.email,
-    telephone: company.phone,
+    ...(contactPage ? {} : { email: company.email }),
+    telephone: contactPage ? company.contactPhone : company.phone,
     description: company.description,
     ...(facts.foundedYear.open ? {} : { foundingDate: String(facts.foundedYear.value) }),
     address: { '@type': 'PostalAddress', addressLocality: company.city, addressCountry: company.country },
@@ -23,7 +23,7 @@ export function organization() {
 
 export default function JsonLd({ route, title, description }: { route: RouteDef; title: string; description: string }) {
   const url = SITE_URL + route.path;
-  const graph: object[] = [organization()];
+  const graph: object[] = [organization(route.id === 'contact')];
   if (route.id === 'home') {
     graph.push({ '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: company.name, publisher: { '@id': `${SITE_URL}/#organization` } });
   }

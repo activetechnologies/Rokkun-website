@@ -36,6 +36,8 @@ test('every desktop menu link opens its page with a slow click', async ({ page }
       await openPanel(page, i);
       const a = page.locator('.dd.on .pn.on a[href^="/"]:visible').nth(k);
       const href = hrefs[k];
+      // mark this document: a link to the page we are on already matches the address, so wait for a fresh document too
+      await page.evaluate(() => { (window as unknown as { stale: boolean }).stale = true; });
       await a.hover();
       await page.mouse.down();
       await page.waitForTimeout(350);
@@ -43,6 +45,7 @@ test('every desktop menu link opens its page with a slow click', async ({ page }
       tried++;
       try {
         await page.waitForURL((u) => u.pathname === href.split('#')[0], { timeout: 4000 });
+        if (!href.includes('#')) await page.waitForFunction(() => !('stale' in window) && document.readyState === 'complete', undefined, { timeout: 4000 });
       } catch {
         failures.push(`panel ${i + 1}: ${href}`);
       }

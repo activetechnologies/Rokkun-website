@@ -22,10 +22,11 @@
     "test:lighthouse": "lhci autorun",
     "check": "npm run typecheck && npm run lint && npm run check:rules && npm run build && npm run check:links && npm run check:seo",
     "lint:css": "tsx tools/checks/stylelint-baseline.ts",
-    "test:site": "playwright test tests/site.spec.ts tests/menu.spec.ts tests/bento.spec.ts",
+    "test:site": "playwright test tests/site.spec.ts tests/menu.spec.ts tests/bento.spec.ts tests/contact.spec.ts",
     "test:a11y:baseline": "UPDATE_A11Y=1 playwright test tests/a11y.spec.ts && tsx tools/checks/merge-a11y-baseline.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -46,6 +47,7 @@
     "stylelint-config-standard": "^41.1.0",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.77.0",
+    "wrangler": "^4.176.2"
   }
 }

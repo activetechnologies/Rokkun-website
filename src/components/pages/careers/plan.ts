@@ -84,6 +84,10 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "js/pages/careers/04-body-script.js"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/careers/05-from-contact.js"
     }
   ]
 };
