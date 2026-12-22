@@ -3,14 +3,15 @@
  *   POST /api/enquiry/read  reads a message with Claude and returns the need, industry, timing, a summary and one question with likely answers
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       emails the enquiry to Rokkun
+ * After an enquiry is sent, the visitor gets a short confirmation. When that cannot be delivered, Rokkun's inbox is told (queue(), below).
  * Secrets and settings live in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
-import { form } from '../src/content/pages/contact';
+import { form, confirmation, bounced } from '../src/content/pages/contact';
 
 interface Mail {
-  to: string; from: { email: string; name: string }; replyTo: string; subject: string; text: string;
+  to: string; from: { email: string; name: string }; replyTo?: string; subject: string; text: string; headers?: Record<string, string>;
   attachments?: { filename: string; content: string; type: string; disposition: 'attachment' }[];
 }
 export interface Env {
@@ -32,6 +33,9 @@ const TYPES: Record<string, string> = {
 const ADDRESS = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
 const PERSONAL = new RegExp(form.details.personal, 'i');
 const MAX_BODY = 6_000_000; // a 4 MB file grows by a third as base64
+
+const FROM_NAME = 'Rokkun website';
+const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '');
 
 const reply = (body: object, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 /** One line of visitor text: no line breaks or control characters, cut to length. */
@@ -121,7 +125,31 @@ async function check(body: Record<string, unknown>, _env: Env, request: Request)
   return reply({ country, mail: ADDRESS.test(email) ? await takesMail(email) : null });
 }
 
-async function send(body: Record<string, unknown>, env: Env) {
+/** Tells Rokkun's inbox that a confirmation did not arrive, so the address is probably wrong. */
+async function reportBounce(env: Env, email: string, reason: string) {
+  if (!env.EMAIL || !env.CONTACT_TO || !env.CONTACT_FROM) return;
+  const v = { email: line(email, 200), reason: line(reason, 300) || bounced.noReason };
+  await env.EMAIL.send({ to: env.CONTACT_TO, from: { email: env.CONTACT_FROM, name: FROM_NAME }, subject: fill(bounced.subject, v), text: fill(bounced.text, v), headers: { 'Auto-Submitted': 'auto-generated' } });
+}
+
+/** The visitor's confirmation. It never repeats what was typed, so the form cannot be used to send someone else a message:
+    a name that is not plainly a first name is left out. A failure here never affects the enquiry, which is already sent. */
+async function confirm(env: Env, email: string, name: string) {
+  const first = name.split(' ')[0];
+  const hello = /^[\p{L}\p{M}'’-]{2,30}$/u.test(first) ? fill(confirmation.hello, { name: first }) : confirmation.helloPlain;
+  try {
+    await env.EMAIL!.send({ to: email, from: { email: env.CONTACT_FROM!, name: confirmation.from }, subject: confirmation.subject, text: `${hello}\n\n${confirmation.text}`, headers: { 'Auto-Submitted': 'auto-replied' } });
+  } catch (e) {
+    const code = (e as { code?: string }).code ?? 'error';
+    console.error('confirmation failed', code);
+    // These two mean the address itself is the problem. Anything else is on our side and only logged.
+    if (code === 'E_RECIPIENT_SUPPRESSED' || code === 'E_DELIVERY_FAILED') {
+      await reportBounce(env, email, code === 'E_RECIPIENT_SUPPRESSED' ? bounced.earlier : '').catch(() => console.error('bounce report failed'));
+    }
+  }
+}
+
+async function send(body: Record<string, unknown>, env: Env, _request: Request, ctx?: Context) {
   if (line(body.website, 10)) return reply({ sent: true }); // hidden field: only bots fill it in
   const name = line(body.name, 100), email = line(body.email, 200), message = block(body.message, 4000);
   if (!name || !ADDRESS.test(email)) return reply({ error: 'invalid' }, 400);
@@ -148,18 +176,44 @@ async function send(body: Record<string, unknown>, env: Env) {
     'Sent from the contact page. Reply to this email to answer.'].join('\n');
   try {
     await env.EMAIL.send({
-      to: env.CONTACT_TO, from: { email: env.CONTACT_FROM, name: 'Rokkun website' }, replyTo: email,
+      to: env.CONTACT_TO, from: { email: env.CONTACT_FROM, name: FROM_NAME }, replyTo: email,
       subject: `Enquiry: ${[need, company || name].filter(Boolean).join(', ')}`, text, ...(attachments ? { attachments } : {}),
     });
-    return reply({ sent: true });
   } catch (e) {
     console.error('send failed', (e as { code?: string }).code ?? 'error');
     return reply({ error: 'unavailable' }, 502);
   }
+  const confirmed = confirm(env, email, name);
+  if (ctx) ctx.waitUntil(confirmed); else await confirmed; // the visitor does not wait for it
+  return reply({ sent: true });
+}
+
+/** A delivery event from Cloudflare Email Sending, through the queue in docs/CONTACT-FORM.md. */
+export interface MailEvent {
+  type: string;
+  payload?: { recipient?: string; sender?: string; subject?: string; bounce?: { reason?: string }; rejection?: { reason?: string }; failure?: { reason?: string }; delivery?: { smtpResponse?: string } };
+}
+interface Batch { messages: readonly { body: MailEvent; ack(): void; retry(): void }[] }
+interface Context { waitUntil(p: Promise<unknown>): void }
+
+async function queue(batch: Batch, env: Env) {
+  for (const m of batch.messages) {
+    const p = m.body.payload;
+    // Only the confirmation: a failure of a message to Rokkun's own inbox must not start another one.
+    const ours = /\.message\.(bounced|failed|rejected)$/.test(m.body.type) && !!p?.recipient && p.subject === confirmation.subject && p.recipient.toLowerCase() !== env.CONTACT_TO?.toLowerCase();
+    try {
+      if (ours) await reportBounce(env, p.recipient!, p.delivery?.smtpResponse || p.bounce?.reason || p.rejection?.reason || p.failure?.reason || '');
+      m.ack();
+    } catch (e) {
+      console.error('bounce report failed', (e as { code?: string }).code ?? 'error');
+      m.retry();
+    }
+  }
 }
 
 const worker = {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  queue,
+  async fetch(request: Request, env: Env, ctx?: Context): Promise<Response> {
     const url = new URL(request.url);
     const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
@@ -170,7 +224,7 @@ const worker = {
     if (env.LIMIT && !(await env.LIMIT.limit({ key: `${url.pathname}:${ip}` })).success) return reply({ error: 'slow_down' }, 429);
     let body: unknown;
     try { body = await request.json(); } catch { return reply({ error: 'invalid' }, 400); }
-    return body && typeof body === 'object' ? handler(body as Record<string, unknown>, env, request) : reply({ error: 'invalid' }, 400);
+    return body && typeof body === 'object' ? handler(body as Record<string, unknown>, env, request, ctx) : reply({ error: 'invalid' }, 400);
   },
 };
 export default worker;

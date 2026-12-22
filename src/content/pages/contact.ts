@@ -151,3 +151,30 @@ export const form = {
     fileText: '\\b(work experience|professional experience|employment history|education|career objective|technical skills)\\b',
   },
 };
+
+/** The confirmation email a visitor gets after sending an enquiry (worker/index.ts). It is automatic, so it gives the phone number for anything further. */
+export const confirmation = {
+  from: 'Rokkun',
+  subject: 'We have your enquiry',
+  hello: 'Hello {name},',
+  helloPlain: 'Hello,',
+  text: `Thank you for contacting Rokkun. We have your enquiry, and a specialist will review it and reply to you at this address.
+
+This is an automatic message, so please do not reply to it. To add anything, call us on ${company.contactPhoneDisplay}.
+
+If you did not contact us, you can ignore this email.
+
+Rokkun`,
+};
+
+/** The note Rokkun's inbox gets when that confirmation cannot be delivered. */
+export const bounced = {
+  subject: 'Check this enquiry: email to {email} did not arrive',
+  text: `The confirmation we sent to {email} could not be delivered, so the address is probably wrong or fake.
+
+Look for the enquiry from this address in your inbox. If it has a phone number, call that instead.
+
+Reason given: {reason}`,
+  noReason: 'The mail server gave none.',
+  earlier: 'An earlier email to this address also failed.',
+};

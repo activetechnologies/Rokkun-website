@@ -22,6 +22,20 @@ Set these on the Worker in Cloudflare (Settings, Variables and Secrets, type Sec
 
 Then connect email: set the domain up under Email Sending in Cloudflare, uncomment `send_email` in `wrangler.jsonc` and deploy. The inbox
 address must be verified there, or the account must be on a plan that can send to any address.
+### Confirmation email and bounce alerts
+
+Once email is connected, each visitor gets a short automatic confirmation (`confirmation` in `src/content/pages/contact.ts`). It never repeats
+what they typed. Sending to visitors needs the Workers Paid plan; on the free plan only verified addresses can receive mail. Use a sending
+address that is not a personal inbox for `CONTACT_FROM`, because visitors see it.
+
+To be told when a confirmation bounces:
+
+1. In Cloudflare, create two queues, `contact-mail-events` and `contact-mail-events-failed`.
+2. On `contact-mail-events`, add an event subscription for Email Sending on the sending domain, with the events bounced, failed and rejected.
+3. Uncomment `queues` in `wrangler.jsonc` and deploy. (A deploy fails if the queues do not exist yet.)
+
+A bounce then sends one email to `CONTACT_TO` with the address and the reason.
+
 In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
 
 ## Email, country and phone

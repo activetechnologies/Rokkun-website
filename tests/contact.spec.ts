@@ -193,6 +193,7 @@ test.describe('server', () => {
     const { mails, env } = inbox();
     const r = await post({ ...good, company: 'Rao\r\nBcc: x@y.z' }, env);
     expect(await r.json()).toEqual({ sent: true });
+    expect(mails).toHaveLength(2);
     expect(mails[0]).toMatchObject({ to: 'in@site.test', replyTo: 'priya@example.com', subject: 'Enquiry: AI, Rao Bcc: x@y.z' });
   });
   test('checks that the email domain takes mail, and lets the visitor through when DNS is silent', async () => {
@@ -201,8 +202,39 @@ test.describe('server', () => {
     const { mails, env } = inbox();
     expect((await post({ ...good, email: 'a@nowhere.test' }, env)).status).toBe(400);
     await post({ ...good, email: 'a@gmail.com', country: 'India' }, env);
-    expect(mails).toHaveLength(1);
+    expect(mails.filter((m) => m.to === 'in@site.test')).toHaveLength(1);
     expect(mails[0].text).toContain('Email type: Personal\nCountry: India');
+  });
+  test('confirms to the visitor without repeating what was typed', async () => {
+    const { mails, env } = inbox();
+    await post({ ...good, message: 'Buy cheap watches at spam.test today' }, env);
+    expect(mails[1]).toMatchObject({ to: 'priya@example.com', subject: 'We have your enquiry' });
+    expect(mails[1].text).toMatch(/^Hello Priya,/);
+    expect(mails[1].text).not.toContain('spam.test');
+    await post({ ...good, name: 'visit-www.spam.test now' }, env);
+    expect(mails[3].text).toMatch(/^Hello,/);
+  });
+  test('an undeliverable confirmation is reported once, and the enquiry still counts as sent', async () => {
+    const { mails, env } = inbox();
+    const send = async (m: unknown) => {
+      if ((m as { to: string }).to === 'priya@example.com') throw Object.assign(new Error('no'), { code: 'E_RECIPIENT_SUPPRESSED' });
+      mails.push(m as Record<string, unknown>);
+    };
+    expect(await (await post(good, { ...env, EMAIL: { send } })).json()).toEqual({ sent: true });
+    expect(mails.map((m) => m.to)).toEqual(['in@site.test', 'in@site.test']);
+    expect(mails[1].subject).toContain('priya@example.com');
+  });
+  test('a bounce event is reported to the inbox, and never starts a loop', async () => {
+    const { mails, env } = inbox();
+    const done: string[] = [];
+    const event = (kind: string, recipient: string, subject = 'We have your enquiry') => ({
+      body: { type: `cf.email.sending.message.${kind}`, payload: { recipient, subject, delivery: { smtpResponse: '550 no such user' } } }, ack: () => { done.push('ack'); }, retry: () => { done.push('retry'); },
+    });
+    await worker.queue({ messages: [event('bounced', 'fake@example.com'), event('delivered', 'ok@example.com'), event('bounced', 'in@site.test'), event('bounced', 'x@example.com', 'Other mail')] }, env as unknown as Env);
+    expect(mails).toHaveLength(1);
+    expect(mails[0].text).toContain('550 no such user');
+    await worker.queue({ messages: [event('bounced', 'fake@example.com')] }, inbox(true).env as unknown as Env);
+    expect(done).toEqual(['ack', 'ack', 'ack', 'ack', 'retry']);
   });
   test('reports a failed send, and never claims success', async () => {
     expect((await post(good, inbox(true).env)).status).toBe(502);

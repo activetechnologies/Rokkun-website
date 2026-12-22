@@ -16,5 +16,7 @@
   "vars": { "SITE_ENV": "staging" },
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }]
   // Add once the domain is set up for Cloudflare Email Sending (a deploy may fail before that):
-  // "send_email": [{ "name": "EMAIL" }]
+  // "send_email": [{ "name": "EMAIL" }],
+  // Add once the queues in docs/CONTACT-FORM.md exist. Tells Rokkun when a visitor's confirmation email bounces:
+  // "queues": { "consumers": [{ "queue": "contact-mail-events", "max_retries": 3, "dead_letter_queue": "contact-mail-events-failed" }] }
 }
