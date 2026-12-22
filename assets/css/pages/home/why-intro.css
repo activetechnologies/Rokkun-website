@@ -1,6 +1,4 @@
-/* Homepage Why Rokkun intro on desktop: one lead line, one supporting line. Phone and tablet keep the short line. */
-@media(min-width:981px){
-#edge .wk-sub.wk-ph{display:none}
-html body #edge .wk-sub.wk-ld{margin:20px 0 12px!important;font:500 20px/1.4 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.2px;color:#172C50;text-wrap:pretty}
-html body #edge .wk-ld + .wk-sub2{margin:0 0 40px!important}
-}
+/* Homepage Why Rokkun intro, every screen size: one lead line, one supporting line. */
+html body #edge.wk .wk-side .wk-sub.wk-ld{display:block!important;margin:20px 0 12px!important;font:500 20px/1.4 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.2px;color:#172C50;text-wrap:pretty}
+html body #edge.wk .wk-side .wk-ld + .wk-sub2{display:block!important;margin:0 0 40px!important}
+@media(max-width:980px){html body #edge.wk .wk-side .wk-ld + .wk-sub2{margin-bottom:0!important}}

@@ -127,7 +127,6 @@ export const content = {
       businesses: "businesses",
       run: "run",
       on: "on.",
-      softwareDataAndAI: "Software, data and AI for tech startups and growing enterprises, built around the result you need.",
       experienceHasTaughtUs: "Experience has taught us where software, data and AI projects succeed, and where they fail.",
       everyEngagementStarts: "So every engagement starts from the result you need, with the risks managed from day one.",
       boutiqueDepth: "Boutique depth.",
