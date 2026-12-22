@@ -94,19 +94,21 @@
 .ct-on{font:500 26px/1.2 "Space Grotesk",Arial,sans-serif;letter-spacing:-.6px;color:#56627A;transition:color .25s var(--E),transform .25s var(--E)}
 .ct-of:hover .ct-on,.ct-of[aria-pressed=true] .ct-on{color:#172C50;transform:translateX(4px)}
 .ct-hq{font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
-.ct-ad{grid-column:1;padding-left:4px;font-size:15px;line-height:1.5}
+.ct-ad{grid-column:1;transition:transform .25s var(--E);font-size:15px;line-height:1.5}
+.ct-of:hover .ct-ad,.ct-of[aria-pressed=true] .ct-ad{transform:translateX(4px)}
 .ct-ad span{display:block}
 .ct-tm{grid-column:2;font-size:13px;line-height:1.5;white-space:nowrap}
 .ct-of:has(.ct-ad:empty) .ct-tm{grid-row:1}
 .ct-tm b{font-weight:600;color:#172C50;font-variant-numeric:tabular-nums}
 .ct-jobs{margin-top:32px;font-size:16px}
 .ct-jobs .ab-lk{display:inline;margin-left:4px}
+.ct-jobs .ab-lk b{display:inline-block;margin-left:6px}
 .ct-gl{margin:0;text-align:center}
 .ct-gl canvas{display:block;width:100%;aspect-ratio:1;cursor:grab}
 .ct-gl canvas.on{cursor:grabbing}
 .ct-gl figcaption{margin-top:8px}
 .ct-call{background:#fff}
-.ct-num{display:inline-block;margin:20px 0 16px;font:500 clamp(30px,8.6vw,88px)/1.1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.045em;color:#172C50;text-decoration:none;white-space:nowrap}
+.ct-num{display:inline-block;margin:16px 0 12px;padding:4px 0;font:500 clamp(30px,8.6vw,88px)/1.1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.045em;color:#172C50;text-decoration:none;white-space:nowrap}
 .ct-num span{padding-bottom:8px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 100%/0 3px;transition:background-size .5s var(--E)}
 .ct-num:hover span,.ct-num:focus-visible span{background-size:100% 3px}
 .ct-call .ab-lk{min-height:36px;align-items:center}
@@ -139,7 +141,8 @@
  .ct-ofs{margin-top:32px}
  .ct-of{padding:16px 12px}
  .ct-on{font-size:22px}
- .ct-tm{grid-column:1;padding-left:4px;white-space:normal}
+ .ct-tm{grid-column:1;transition:transform .25s var(--E);white-space:normal}
+ .ct-of:hover .ct-tm,.ct-of[aria-pressed=true] .ct-tm{transform:translateX(4px)}
  .ct-of:has(.ct-ad:empty) .ct-tm{grid-row:auto}
 }
 @media (prefers-reduced-motion:reduce){
