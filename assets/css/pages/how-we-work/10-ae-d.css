@@ -1069,4 +1069,35 @@ html body section.hero.hx .lead{font:400 clamp(19px,2.7vh,22px)/1.55 Inter,Arial
 .wcx-r p{font-size:14px;line-height:1.5}
 .wcx-b b{font-size:15px}
 @media (max-width:1180px){.wcx-h,.wcx-c+.wcx-c .wcx-h{padding:24px 20px 8px 16px}.wcx-r,.wcx-c+.wcx-c .wcx-r{margin:0 20px 0 16px}.wcx-h h3{font-size:20px}}
+
+/* 22 Dec: Rokkun MOVE polished: tabs and panel form one card, gates shown once (in the panel), more air around every block */
+.mvx{border-radius:20px;background:#fff;border:1px solid rgba(23,44,80,.1);box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);overflow:hidden}
+.mvx-tr{border:0;border-radius:0;background:rgba(23,44,80,.08);border-bottom:1px solid rgba(23,44,80,.08)}
+.mvx-t{gap:18px;padding:28px 28px 26px}
+.mvx-t:first-child{border-radius:19px 0 0 0}
+.mvx-t:nth-child(4){border-radius:0 19px 0 0}
+.mvx-t:first-child::before{left:12px}
+.mvx-t:nth-child(4)::before{right:12px}
+.mvx-l{font-size:56px;letter-spacing:-2px}
+.mvx-n{gap:4px}
+.mvx-n b{font-size:19px;line-height:1.3}
+.mvx-g{display:none}
+.mvx-p{margin-top:0;border-radius:0;box-shadow:none;background:#fff}
+.mvx-ph{align-items:center;padding:36px 40px 30px}
+.mvx-q{gap:6px}
+.mvx-q b{font-size:30px;letter-spacing:-.7px}
+.mvx-m div{padding-left:28px;margin-left:28px}
+.mvx-pb{grid-template-columns:1.2fr 1fr 1fr}
+.mvx-c{padding:30px 40px 34px;gap:14px}
+.mvx-c+.mvx-c{border-left:1px solid rgba(23,44,80,.08)}
+.mvx-d{line-height:1.7}
+.mvx-s{padding-top:20px}
+.mvx-gl li{padding:12px 0;font-weight:400;line-height:1.5}
+.mvx-gl li:first-child{padding-top:0}
+.mvx-gc{background:#fff}
+.mvx-gt{gap:12px}
+.mvx-gt b{font-size:22px}
+.mvx-nt{padding:20px 40px 22px;background:#F7F8FB;border-top:1px solid rgba(23,44,80,.06);font-size:14.5px}
+.mvx-ni{background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
+@media (max-width:1180px){.mvx-t{padding:24px 20px 22px}.mvx-l{font-size:48px}.mvx-ph{padding:30px 28px 24px}.mvx-c{padding:26px 28px 30px}.mvx-nt{padding:18px 28px}}
 }
