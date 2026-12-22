@@ -1,11 +1,11 @@
-/* contact · section "contact": the message box that becomes a short form. Words live in src/content/pages/contact.ts;
+/* contact · section "contact": the visitor writes straight onto the page, then completes one sentence. The sun rises as they go. Words live in src/content/pages/contact.ts;
    behaviour in assets/js/pages/contact/03-form.js. */
-import { content, form, offices } from '@/content/pages/contact';
+import { content, form } from '@/content/pages/contact';
 import { href } from '@/lib/href';
 import Arrow from './Arrow';
 
 const c = content.sections.hero;
-const data = { form, offices: offices.map(({ id, country, lat, lon, hq }) => ({ id, country, lat, lon, hq })) };
+const data = { form };
 
 export default function Hero() {
   return (
@@ -22,6 +22,7 @@ export default function Hero() {
               <div className="ct-mir" id="ctMir" aria-hidden="true" />
               <textarea id="ctMsg" name="message" rows={3} maxLength={4000} placeholder={form.examples[0]} defaultValue="" />
             </div>
+            <div className="ct-ln" aria-hidden="true" />
             <div className="ct-got" id="ctGot" aria-live="polite" />
             <div className="ct-job" id="ctJob" hidden>
               <div>
@@ -61,14 +62,10 @@ export default function Hero() {
             </div>
             <div className="ct-me">
               <p className="ct-sen">
-                <span>{c.im}</span>{' '}
-                <input id="ctName" name="name" autoComplete="name" required maxLength={100} placeholder={c.name} aria-label={c.name} aria-describedby="ctErr2" />{' '}
-                <span>{c.from}</span>{' '}
-                <input id="ctCo" name="company" autoComplete="organization" maxLength={120} placeholder={c.company} aria-label={c.company} />{' '}
-                <span>{c.reach}</span>{' '}
-                <input id="ctEmail" name="email" type="email" autoComplete="email" required maxLength={200} placeholder={c.email} aria-label={c.email} aria-describedby="ctErr2" />{' '}
-                <span>{c.call}</span>{' '}
-                <input id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={c.phone} aria-label={c.phone} />
+                <span><span>{c.im}</span> <input id="ctName" name="name" autoComplete="name" required maxLength={100} placeholder={c.name} aria-label={c.name} aria-describedby="ctErr2" /></span>
+                <span><span>{c.from}</span> <input id="ctCo" name="company" autoComplete="organization" maxLength={120} placeholder={c.company} aria-label={c.company} /></span>
+                <span><span>{c.reach}</span> <input id="ctEmail" name="email" type="email" autoComplete="email" required maxLength={200} placeholder={c.email} aria-label={c.email} aria-describedby="ctErr2" /></span>
+                <span><span>{c.call}</span> <input id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={c.phone} aria-label={c.phone} /></span>
               </p>
               <input className="ct-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <p className="ct-err" id="ctErr2" role="alert" />

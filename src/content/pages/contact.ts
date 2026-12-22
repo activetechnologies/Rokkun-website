@@ -28,13 +28,12 @@ export const content = {
       jobNo: 'This is not a job application',
       im: 'I’m',
       from: 'from',
-      reach: 'Reply to me at',
+      reach: 'Reply to',
       call: 'or call',
       name: 'Your name',
       company: 'Company',
       email: 'Work email',
       phone: 'Phone, if you like',
-      canvas: 'Globe showing Rokkun in India, the United Kingdom and the United States',
     },
     after: {
       eyebrow: 'After you send',
@@ -50,8 +49,7 @@ export const content = {
       eyebrow: 'Offices',
       title: 'Built in Bengaluru, close to you',
       hq: 'Headquarters',
-      now: 'Local time',
-      hint: 'Drag to turn the globe',
+      map: 'Open in Maps',
       jobs: 'Looking for a job at Rokkun?',
       jobsLink: 'See open roles',
     },
@@ -64,11 +62,11 @@ export const content = {
   },
 } as const satisfies PageContent;
 
-/** Offices. `tz` shows the local time; add it for the US once the city is known. Full addresses are an open fact. */
+/** Offices. `zone` is shown beside the time when a country has several. `lines` stays empty until the address is confirmed (open fact). */
 export const offices = [
-  { id: 'in', country: 'India', lines: ['Bengaluru, Karnataka'], lat: 12.97, lon: 77.59, tz: 'Asia/Kolkata', hq: true },
-  { id: 'uk', country: 'United Kingdom', lines: [] as string[], lat: 52.5, lon: -1.5, tz: 'Europe/London', hq: false },
-  { id: 'us', country: 'United States', lines: [] as string[], lat: 39.8, lon: -98.6, tz: '', hq: false },
+  { id: 'in', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor, above Bank of Baroda', '29th Main, BTM 1st Stage, Bengaluru 560068, Karnataka'], tz: 'Asia/Kolkata', zone: '', hq: true },
+  { id: 'uk', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', zone: '', hq: false },
+  { id: 'us', country: 'United States', city: '', lines: [] as string[], tz: 'America/New_York', zone: 'Eastern time', hq: false },
 ];
 
 /** Words and rules the page's script uses. */

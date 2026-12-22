@@ -1,15 +1,11 @@
-/* Contact page: offices (selecting one turns the globe), local times, copy number, and the closing pattern:
-   level lines that a voice moves through. */
+/* Contact page: office skies and local times, copy number, and the closing pattern: level lines that a voice moves through. */
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var data=JSON.parse($('#ctData').textContent);
-var globe=window.CTGlobe($('#ctGlobe'),{offices:data.offices,lat:12,lon:77.6,sel:'in',body:.95,dot:190,lift:.05,labels:300,drag:true,layout:function(w,h){return {x:w/2,y:h/2,r:Math.min(w,h)*.44}}});
-var bs=[].slice.call(document.querySelectorAll('.ct-of'));
-bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});globe.aim(b.dataset.o)})});
-globe.aim('in');
-function clock(){document.querySelectorAll('[data-tz]').forEach(function(e){e.textContent=new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit',hour12:true,weekday:'short',timeZone:e.dataset.tz}).format(new Date())})}
-clock();setInterval(clock,15000);
+var of=[].slice.call(document.querySelectorAll('.ct-of'));
+function skies(){of.forEach(function(e){var p={};new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',weekday:'short',hourCycle:'h23',timeZone:e.dataset.tz}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+ var h=+p.hour,b=e.querySelector('.ct-time b');b.textContent=(h%12||12)+':'+p.minute;b.dataset.a=h<12?'am':'pm';e.dataset.part=window.CTPart(h+p.minute/60);window.CTOffice(e.querySelector('canvas'),h+p.minute/60)})}
+skies();setInterval(skies,20000);new ResizeObserver(skies).observe($('.ct-ofs'));
 var cp=$('#ctCopy');cp.addEventListener('click',function(){var s=cp.firstElementChild,t=s.textContent;navigator.clipboard.writeText(cp.dataset.n).then(function(){s.textContent=cp.dataset.ok;setTimeout(function(){s.textContent=t},1800)}).catch(function(){})});
 
 var cv=$('#ctVoice'),cx=cv.getContext('2d'),W=0,H=0,on=false,raf=0;

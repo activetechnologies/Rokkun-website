@@ -9,7 +9,7 @@
 var $=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var data=JSON.parse($('#ctData').textContent),F=data.form,L=F.labels;
 var hero=$('#contact'),s1=$('#ctS1'),s2=$('#ctS2'),s3=$('#ctS3'),msg=$('#ctMsg'),mir=$('#ctMir'),got=$('#ctGot'),got2=$('#ctGot2'),job=$('#ctJob'),next=$('#ctNext'),err1=$('#ctErr1'),err2=$('#ctErr2'),send=$('#ctSend');
-var sky=window.CTGlobe($('#ctSky'),{offices:data.offices,lat:-40,lon:47,body:.5,dot:420,lift:.05,labels:900,sway:true,layout:function(w,h){var r=w<700?w*.86:Math.min(w*.62,1100);return {x:w/2,y:h-Math.min(h*.36,r*.42)+r,r:r}}});
+var sky=window.CTSky($('#ctSky')),up=0; /* the sun rises as the message gets clearer, and stands clear of the horizon once it is sent */
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function rx(p,f){return new RegExp(p,f||'i')}
 function fill(t,o){return t.replace(/\{(\w+)\}/g,function(m,k){return o[k]})}
@@ -24,7 +24,7 @@ function read(t){var o={spans:[]},m,i;
  if((m=hit(tim,t))){o.timing=m.t.charAt(0).toUpperCase()+m.t.slice(1);o.spans.push(m)}
  o.job=yes.test(t)&&!no.test(t);return o}
 
-var st={jobOff:false,file:null,fileText:'',fileJob:false,off:{},seen:{},ai:null,busy:false};
+var st={jobOff:false,file:null,fileText:'',fileJob:false,off:{},ai:null,busy:false};
 var now={spans:[]};
 function isJob(){return !st.jobOff&&(now.job||st.fileJob)}
 function chips(box,o,edit){
@@ -36,9 +36,9 @@ function chips(box,o,edit){
   box.appendChild(c);if(!RM)c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'})})}
 function brief(){var a=st.ai||{};return {need:a.need||(now.topic&&now.topic.label)||'',industry:a.industry||now.industry||'',timing:a.timing||now.timing||''}}
 function mirror(t){mir.textContent='';var p=0;now.spans.slice().sort(function(a,b){return a.i-b.i}).forEach(function(s){if(s.i<p)return;mir.appendChild(document.createTextNode(t.slice(p,s.i)));mir.appendChild(el('mark',null,t.substr(s.i,s.n)));p=s.i+s.n});mir.appendChild(document.createTextNode(t.slice(p)+'\n'))}
-function fit(){msg.style.height='auto';msg.style.height=Math.min(msg.scrollHeight,innerHeight*.42)+'px';mir.scrollTop=msg.scrollTop}
+function fit(){var n=msg.value.length;hero.dataset.len=n>170?3:n>70?2:1;msg.style.height='auto';msg.style.height=Math.min(msg.scrollHeight,innerHeight*.44)+'px';mir.scrollTop=msg.scrollTop}
 function refresh(){var t=msg.value;now=read(t);st.ai=null;mirror(t);fit();chips(got,brief(),false);
- now.spans.forEach(function(s){var k=s.t.toLowerCase();if(!st.seen[k]){st.seen[k]=1;sky.pulse()}});
+ if(!up)sky.set(Math.min(.2,t.length/400)+.17*now.spans.length);
  var j=isJob();if(job.hidden===j){job.hidden=!j;next.querySelector('.btn-lb').textContent=j?next.dataset.b:next.dataset.a}
  hero.classList.toggle('typing',!!t)}
 var tmr;msg.addEventListener('input',function(){stopDemo();err1.textContent='';mirror(msg.value);fit();clearTimeout(tmr);tmr=setTimeout(refresh,180)});
@@ -49,7 +49,7 @@ $('#ctJobNo').addEventListener('click',function(){st.jobOff=true;refresh();msg.f
 
 /* example messages type themselves into the empty box: three, then they stop */
 var demo=0;function stopDemo(){clearTimeout(demo);demo=-1;msg.placeholder=F.examples[0]}
-if(!RM){var k=0,ch=0;(function type(){if(demo===-1)return;var s=F.examples[k];ch++;msg.placeholder=s.slice(0,ch);if(ch<s.length)demo=setTimeout(type,34);else if(k<F.examples.length-1){k++;ch=0;demo=setTimeout(type,2400)}})();msg.addEventListener('focus',stopDemo,{once:true})}
+if(!RM){var k=0,ch=0;(function type(){if(demo===-1)return;var s=F.examples[k];ch++;msg.placeholder=s.slice(0,ch)+(ch<s.length?'|':'');if(ch<s.length)demo=setTimeout(type,42);else if(k<F.examples.length-1){k++;ch=0;demo=setTimeout(type,2400)}})();msg.addEventListener('focus',stopDemo,{once:true})}
 
 /* ---------- file: a CV goes to Careers, anything else travels with the enquiry ---------- */
 function pdfText(f){return import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(function(p){p.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
@@ -64,9 +64,9 @@ $('#ctFile').addEventListener('change',function(e){take(e.target.files[0]);e.tar
 var card=$('#ctCard');['dragover','dragleave','drop'].forEach(function(n){card.addEventListener(n,function(e){if(s1.hidden||!e.dataTransfer||[].indexOf.call(e.dataTransfer.types,'Files')<0)return;e.preventDefault();card.classList.toggle('drop',n==='dragover');if(n==='drop')take(e.dataTransfer.files[0])})});
 
 /* ---------- steps ---------- */
-function show(x){[s1,s2,s3].forEach(function(s){s.hidden=s!==x});hero.classList.toggle('two',x!==s1);
+function show(x){[s1,s2,s3].forEach(function(s){s.hidden=s!==x});hero.classList.toggle('two',x!==s1);up=x===s1?0:x===s2?.75:1;sky.set(up||.3);
  if(!RM)x.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'});
- var b=card.getBoundingClientRect();if(b.top<80||b.bottom>innerHeight)scrollTo({top:Math.max(0,scrollY+b.top-96),behavior:RM?'auto':'smooth'})}
+ var b=card.getBoundingClientRect();if(b.top<64||b.top>innerHeight*.4)scrollTo({top:Math.max(0,scrollY+b.top-96),behavior:RM?'auto':'smooth'})}
 function busy(btn,txt){var l=btn.querySelector('.btn-lb'),o=l.textContent;l.textContent=txt;btn.setAttribute('aria-disabled','true');st.busy=true;return function(){l.textContent=o;btn.removeAttribute('aria-disabled');st.busy=false}}
 function post(url,body,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw {status:r.status,error:j.error};return j})}).finally(function(){clearTimeout(t)})}
@@ -74,7 +74,7 @@ function toCareers(){var t=msg.value.trim();try{sessionStorage.setItem('rk-caree
 s1.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;clearTimeout(tmr);refresh();var t=msg.value.trim();
  if(isJob()){toCareers();return}
  if(t.length<12&&!st.file){err1.textContent=F.tooShort;msg.focus();return}
- var done=busy(next,F.reading);sky.pulse(true);
+ var done=busy(next,F.reading);
  (t.length<12?Promise.reject():post('/api/enquiry/read',{message:t},9000)).then(function(a){if(a.kind==='job'&&!st.jobOff){toCareers();return}st.ai=a;two(a)}).catch(function(){two(null)}).finally(done)});
 function two(a){st.off={};$('#ctQuote').textContent=msg.value.trim();var b=brief();got2.textContent='';chips(got2,b,true);
  $('#ctSum').textContent=a&&a.summary?a.summary:(b.need||b.industry||b.timing)?'':F.nothing;$('#ctSum').hidden=!$('#ctSum').textContent;
@@ -93,7 +93,7 @@ s2.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;va
  .then(function(r){ok(me,r.preview)}).catch(function(x){err2.textContent=fill(x&&x.status===429?F.slow:F.failed,{phone:F.phone})}).finally(done)});
 function ok(me,pre){me.name=me.name.split(/\s+/)[0];s3.textContent='';s3.appendChild(el('h2',null,fill(pre?F.preview:F.sent,me)));s3.appendChild(el('p',null,fill(pre?F.previewText:F.sentText,me)));
  var a=el('button','ab-lk');a.type='button';a.appendChild(el('span',null,F.another));a.addEventListener('click',function(){s1.reset();s2.reset();st.file=null;st.fileText='';st.fileJob=st.jobOff=false;refresh();show(s1);msg.focus()});s3.appendChild(a);
- show(s3);s3.focus({preventScroll:true});sky.pulse(true);setTimeout(function(){sky.pulse(true)},700)}
+ show(s3);s3.focus({preventScroll:true})}
 
 /* 'Get in touch' in the header points at #contact: put the cursor in the box */
 addEventListener('hashchange',function(){if(location.hash==='#contact'&&!s1.hidden)msg.focus()});

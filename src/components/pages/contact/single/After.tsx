@@ -1,4 +1,4 @@
-/* contact · section "after": what happens once a message is sent. */
+/* contact · section "after": what happens once a message is sent, as a sun climbing over one horizon line. */
 import { content } from '@/content/pages/contact';
 
 const c = content.sections.after;
@@ -12,9 +12,9 @@ export default function After() {
           <h2 className="ab-h2">{c.title}</h2>
         </div>
         <ol className="ct-af" data-st="">
-          <li><h3>{c.one}</h3><p>{c.oneText}</p></li>
-          <li><h3>{c.two}</h3><p>{c.twoText}</p></li>
-          <li><h3>{c.three}</h3><p>{c.threeText}</p></li>
+          <li><span className="ct-sun" aria-hidden="true" /><h3>{c.one}</h3><p>{c.oneText}</p></li>
+          <li><span className="ct-sun" aria-hidden="true" /><h3>{c.two}</h3><p>{c.twoText}</p></li>
+          <li><span className="ct-sun" aria-hidden="true" /><h3>{c.three}</h3><p>{c.threeText}</p></li>
         </ol>
       </div>
     </section>
