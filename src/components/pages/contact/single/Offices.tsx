@@ -18,11 +18,11 @@ export default function Offices() {
             <li key={o.id} className={o.hq ? 'ct-of hq' : 'ct-of'} data-tz={o.tz}>
               <div className="ct-osky">
                 <canvas aria-hidden="true" />
-                <p className="ct-time"><b>--:--</b> <span>{o.zone}</span></p>
+                <p className="ct-time"><b>--:--</b></p>
               </div>
               <div className="ct-ob">
                 <h3>{o.city || o.country}</h3>
-                <p className="ct-oc">{o.hq ? `${o.country}, ${c.hq.toLowerCase()}` : o.city && o.country}</p>
+                <p className="ct-oc">{o.hq ? `${o.country}, ${c.hq.toLowerCase()}` : o.city ? o.country : o.zone}</p>
                 <address className="ct-ad">{o.lines.map((l) => <span key={l}>{l}</span>)}</address>
                 {o.lines.length > 0 && <a className="ab-lk" href={map(o.lines)} target="_blank" rel="noopener"><span>{c.map}</span><b aria-hidden="true">→</b><span className="vh"> ({o.city})</span></a>}
               </div>

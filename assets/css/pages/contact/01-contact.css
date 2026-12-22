@@ -100,7 +100,6 @@
 .ct-time b{display:block;font:450 72px/1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .ct-time b::after{content:attr(data-a);margin-left:8px;font-size:22px;letter-spacing:-.01em}
 .ct-of.hq .ct-time b{font-size:clamp(72px,9vw,128px)}
-.ct-time span{display:block;margin-top:8px;font:500 14px/1.4 Inter,Arial,sans-serif}
 .ct-of[data-part=night] .ct-osky{background:#172C50}
 .ct-of[data-part=night] .ct-time{color:#fff}
 .ct-ob{flex:1;padding:8px 28px 28px}

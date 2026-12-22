@@ -62,7 +62,7 @@ export const content = {
   },
 } as const satisfies PageContent;
 
-/** Offices. `zone` is shown beside the time when a country has several. `lines` stays empty until the address is confirmed (open fact). */
+/** Offices. `zone` names the time shown when the city is not known. `lines` stays empty until the address is confirmed (open fact). */
 export const offices = [
   { id: 'in', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor, above Bank of Baroda', '29th Main, BTM 1st Stage, Bengaluru 560068, Karnataka'], tz: 'Asia/Kolkata', zone: '', hq: true },
   { id: 'uk', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', zone: '', hq: false },
