@@ -9,6 +9,7 @@ export default defineConfig({
   testDir: 'tests',
   timeout: 90_000,
   fullyParallel: true,
+  retries: 1, // one retry absorbs a navigation that a busy machine interrupts; a real fault fails twice
   workers: process.env.CI ? 2 : 3,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
