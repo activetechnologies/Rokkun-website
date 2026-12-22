@@ -1031,5 +1031,45 @@ html body section.hero.hx .lead{font:400 clamp(19px,2.7vh,22px)/1.55 Inter,Arial
 @media (max-width:1180px){.wcx-h{padding:24px 20px 20px}.wcx-r{margin:0 20px}.wcx-h h3{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.wcx *{transition:none!important}}
 
+/* 22 Dec: outcome-based pricing made compact: intro left, sample right, the three steps as one row underneath */
+.obp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:40px;row-gap:0;padding:28px 32px;margin-top:32px}
+.obp-l{display:contents}
+.obp-tag{grid-column:1;grid-row:1;justify-self:start;align-self:start}
+.obp-l h3{grid-column:1;grid-row:2;margin-top:14px;font-size:24px}
+.obp-p{grid-column:1;grid-row:3;align-self:start;margin-top:8px;font-size:15px}
+.obp-v{grid-column:2;grid-row:1 / span 3;align-self:start;padding:18px 20px}
+.obp-s{grid-column:1 / -1;grid-row:4;margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid rgba(23,44,80,.08)}
+.obp-s li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:18px 0 0;border-top:0}
+.obp-n{width:28px;height:28px;border-radius:8px;font-size:13px}
+.obp-s b{font-size:16px}
+.obp-s p{font-size:14px}
+.obp-seg button{min-height:32px;padding:6px 14px;font-size:13px}
+.obp-ag{margin-top:16px}
+.obp-tw{margin-top:40px}
+.obp-tr i{height:20px}
+.obp-cap{min-height:44px;margin-top:12px;font-size:14px}
+.obp-w{margin-top:12px;padding:8px 12px}
+.obp-wi{width:28px;height:28px}
 
+/* 22 Dec: Ways to work uses the How it runs layout from Prepare your data and systems: open columns on the band, a 2px track that fills with the brand gradient, hairlines between columns */
+.wcx{margin-top:48px;gap:0;background:none;border:0;border-radius:0;overflow:visible;position:relative}
+.wcx::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(23,44,80,.08)}
+.wcx::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.22,1,.36,1)}
+.wcx.in::after{transform:scaleX(1)}
+.wcx-c{background:none}
+.wcx-c+.wcx-c{border-left:1px solid rgba(23,44,80,.1)}
+.wcx-c:hover{background:rgba(255,255,255,.75)}
+.wcx-c.ft::before{display:none}
+.wcx-h{padding:28px 28px 8px 20px}
+.wcx-c+.wcx-c .wcx-h{padding-left:28px}
+.wcx-r{margin:0 28px 0 20px}
+.wcx-c+.wcx-c .wcx-r{margin-left:28px}
+.wcx-top{justify-content:flex-start;gap:10px;min-height:20px}
+.wcx-f{padding:4px 8px;background:#172C50;color:#fff;font-size:12px;line-height:1}
+.wcx-h h3{font-size:20px;letter-spacing:-.3px;margin-top:4px}
+.wcx-w{margin-top:14px}
+.wcx-r{padding:14px 0}
+.wcx-r p{font-size:14px;line-height:1.5}
+.wcx-b b{font-size:15px}
+@media (max-width:1180px){.wcx-h,.wcx-c+.wcx-c .wcx-h{padding:24px 20px 8px 16px}.wcx-r,.wcx-c+.wcx-c .wcx-r{margin:0 20px 0 16px}.wcx-h h3{font-size:20px}}
 }

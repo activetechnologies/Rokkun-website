@@ -286,3 +286,6 @@ HW_CLOSE(document.getElementById('hwC'));
  nd.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('keydown',e=>{const n=nd.length;
   if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();go((cur+1)%n,1)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go((cur+n-1)%n,1)}else if(e.key==='Home'){e.preventDefault();go(0,1)}else if(e.key==='End'){e.preventDefault();go(n-1,1)}})});
  let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,120)});if(document.fonts)document.fonts.ready.then(draw);draw();setTimeout(draw,800)})();
+
+/* 22 Dec: Ways to work track fills with the brand gradient once the comparison is in view */
+(function(){var o=document.getElementById('wcx');if(!o)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){o.classList.add('in');return}new IntersectionObserver(function(e,ob){if(e[0].isIntersecting){o.classList.add('in');ob.disconnect()}},{threshold:.3}).observe(o)})();

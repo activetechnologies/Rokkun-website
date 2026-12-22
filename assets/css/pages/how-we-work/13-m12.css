@@ -2148,4 +2148,24 @@ html body section.hx .ld{font:400 18.5px/1.55 var(--in)!important;color:#4A5872!
 .btn.sm{height:40px;padding-left:16px}
 .btn.sm i{width:30px;height:30px}
 .pnav .btn{display:none}
+
+/* 22 Dec: outcome-based pricing made compact on phone and tablet */
+.obp{padding:18px 18px 20px}
+.obp-l h3{font-size:22px;margin-top:12px}
+.obp-p{font-size:14px}
+.obp-s{margin-top:12px}
+.obp-s li{grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px 0}
+.obp-n{width:24px;height:24px;border-radius:6px;font-size:12px}
+.obp-s b{font-size:15px}
+.obp-s p{margin-top:2px;font-size:13px;line-height:1.5}
+.obp-v{padding:14px}
+.obp-seg button{min-height:36px;padding:6px 8px}
+.obp-ag{margin-top:14px}
+.obp-tw{margin-top:32px}
+.obp-tr i{height:18px}
+.obp-cap{margin-top:10px;font-size:13px}
+.obp-w{margin-top:10px;padding:8px 10px;flex-wrap:nowrap}
+.obp-wi{width:26px;height:26px}
+.obp-w b{flex:1 1 auto;text-align:right;font-size:13px}
+@media (min-width:720px){.obp{padding:24px;gap:24px}}
 }
