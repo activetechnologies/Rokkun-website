@@ -78,7 +78,7 @@ Build and approve the page as an artifact first (as every page so far). Then:
    `<name>.v-<hash>`).
 4. **Never re-run the importer for a page that has been edited here**: it overwrites the page's files.
 
-## Checks (all run in CI, `.github/workflows/ci.yml`)
+## Checks (CI, `.github/workflows/ci.yml`: quick checks on every push to main; browser tests on pull requests and on demand)
 
 ```
 npm run check          # types, ESLint + Stylelint, design rules, build, links, SEO
