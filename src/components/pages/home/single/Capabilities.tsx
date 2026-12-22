@@ -78,12 +78,11 @@ export default function Capabilities() {
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </a>
           </div>
-          <div className="mv-rb">
-            <div className="mv-tk" aria-hidden="true">
-              {Array.from({ length: 24 }, (_, m) => <i className={m < 3 ? 'on' : undefined} key={m} />)}
-            </div>
-            <p><b>{c.capabilities.movePriceCheck}</b><span>{c.capabilities.movePriceEnd}</span></p>
-          </div>
+          <ul className="mv-u">
+            {[c.capabilities.movePriceEnd, c.capabilities.movePriceCheck].map((t) => (
+              <li key={t}><svg viewBox="-3.6 -3.6 19.2 19.2" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg>{t}</li>
+            ))}
+          </ul>
         </div>
         <script src={asset("js/pages/home/move-rows.js")} />{" "}
         <link rel="stylesheet" href={asset("css/pages/home/92-inline-single-6.css")} />{" "}

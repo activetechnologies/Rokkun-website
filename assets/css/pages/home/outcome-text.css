@@ -1,0 +1,9 @@
+/* Homepage outcomes on desktop (981px and up): text-led cards, no drawings. Phone and tablet keep the drawings. */
+@media(min-width:981px){
+html body #outcome .pl-cell{height:300px!important}
+#outcome .pl-art{display:none}
+#outcome .pl-front .pl-h{margin-top:auto;font-size:28px;letter-spacing:-.6px}
+#outcome .pl-front .pl-s{font-size:16px!important}
+html body #outcome .pl-b{font:400 16px/1.6 Inter,Arial,sans-serif!important;letter-spacing:0;color:#4A5872!important}
+#outcome .pl-back .pl-h2{display:none}
+}

@@ -10,7 +10,7 @@ const c = content.sections;
 export default function Outcome() {
   return (
     <section id="outcome" className="pl">
-      <link rel="stylesheet" href={asset("css/pages/home/outcome-samples.css")} />
+      <link rel="stylesheet" href={asset("css/pages/home/outcome-text.css")} />
       <div className="wrap">{" "}
         <div className="pl-head">
           <div>
@@ -33,12 +33,7 @@ export default function Outcome() {
                   </span>
                 </span>
                 <span className="pl-art">
-                  <span className="ocs" aria-hidden="true">
-                    <span className="ocs-h ocs-e">{c.outcome.sampleStandard}</span>
-                    <span className="ocs-b on ocs-w"><em>{c.outcome.sampleStartup}</em><i /></span>
-                    <span className="ocs-b on ocs-w"><em>{c.outcome.sampleEnterprise}</em><i /></span>
-                  </span>
-                  <span className="oc-ph"><SvgGraphicbf097ef2 /></span>
+                  <SvgGraphicbf097ef2 />
                 </span>
                 <span className="pl-h">{c.outcome.builtToTheHighest}
                 </span>
@@ -71,12 +66,7 @@ export default function Outcome() {
                   </span>
                 </span>
                 <span className="pl-art">
-                  <span className="ocs" aria-hidden="true">
-                    <span className="ocs-h">{c.outcome.sampleMetric}<em>{c.outcome.sampleTag}</em></span>
-                    <span className="ocs-b"><em>{c.outcome.sampleBefore}</em><i /></span>
-                    <span className="ocs-b on"><em>{c.outcome.sampleAfter}</em><i /></span>
-                  </span>
-                  <span className="oc-ph"><SvgGraphic4f7dfbba /></span>
+                  <SvgGraphic4f7dfbba />
                 </span>
                 <span className="pl-h">{c.outcome.returnYouCanMeasure}
                 </span>
@@ -109,13 +99,7 @@ export default function Outcome() {
                   </span>
                 </span>
                 <span className="pl-art">
-                  <span className="ocs" aria-hidden="true">
-                    <span className="ocs-h"><em>{c.outcome.sampleEngagement}</em>{c.outcome.sampleMonths}</span>
-                    <span className="ocs-m">{Array.from({ length: 37 }, (_, m) => <i key={m} />)}</span>
-                    <span className="ocs-h ocs-g"><em>{c.outcome.sampleRating}</em>{c.outcome.sampleScore}</span>
-                    <span className="ocs-s"><i /></span>
-                  </span>
-                  <span className="oc-ph"><SvgGraphic87bcb0d4 /></span>
+                  <SvgGraphic87bcb0d4 />
                 </span>
                 <span className="pl-h">{c.outcome.partnersForTheLong}
                 </span>
