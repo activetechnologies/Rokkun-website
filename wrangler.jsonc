@@ -1,0 +1,12 @@
+// Cloudflare Workers (static assets only): serves the exported site in out/.
+// Build command: npm run build   Deploy command: npx wrangler deploy
+// _headers in out/ (staging noindex, security and cache headers) is applied by Cloudflare.
+{
+  "name": "rokkun-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

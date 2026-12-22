@@ -97,7 +97,7 @@ Browser tests use Google Chrome at `/usr/bin/google-chrome` (set `CHROME_PATH` e
 
 ## Hosting
 
-Cloudflare Pages builds every push (`npm run build`, output `out`). `main` is staging (`SITE_ENV=staging`); every
+Cloudflare builds every push (Workers with static assets, `wrangler.jsonc`: build `npm run build`, deploy `npx wrangler deploy`; or Pages with output `out`). `main` is staging (`SITE_ENV=staging`); every
 branch gets a preview address. Go-live is a separate production project or environment with
 `SITE_ENV=production`, after the open facts are confirmed and the privacy and terms pages have real text.
 
