@@ -1,11 +1,13 @@
 /* home · single · section "edge". Words live in src/content/pages/home.ts. */
 import { content } from '@/content/pages/home';
+import { asset } from '@/lib/assets';
 
 const c = content.sections;
 
 export default function Edge() {
   return (
     <section id="edge" className="wk">
+      <link rel="stylesheet" href={asset("css/pages/home/why-intro.css")} />
       <div className="wrap wk-grid">{" "}
         <aside className="wk-side">{" "}
           <div className="eyebrow">{c.edge.whyRokkun}
@@ -22,9 +24,11 @@ export default function Edge() {
             <span aria-hidden="true">{c.edge.on}
             </span>
           </h2>{" "}
-          <p className="wk-sub">{c.edge.softwareDataAndAI}
+          <p className="wk-sub wk-ph">{c.edge.softwareDataAndAI}
           </p>{" "}
-          <p className="wk-sub wk-sub2">{c.edge.experienceHasTaughtUs}
+          <p className="wk-sub wk-sub2 wk-ld">{c.edge.experienceHasTaughtUs}
+          </p>{" "}
+          <p className="wk-sub wk-sub2">{c.edge.everyEngagementStarts}
           </p>{" "}
           <div className="wk-boutique">{" "}
             <div className="wk-bq">{c.edge.boutiqueDepth}
