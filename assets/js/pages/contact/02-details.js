@@ -43,13 +43,14 @@ function setCode(id){code.value=id;$('#ctCodeT').textContent=C[id]?'+'+C[id].cod
 function showLand(){$('#ctLandT').textContent=C[land.value]?C[land.value].name:T.pick;$('#ctLandB').classList.toggle('none',!C[land.value])}
 var az=order.slice().sort(function(a,b){return a.name.localeCompare(b.name)}),mine='';
 function list(b,sel,title,codes,then){b.addEventListener('click',function(){window.ctPicker({title:title,codes:codes,items:az,value:sel.value,from:b,
- first:[mine,'IN','GB','US','AE'].filter(function(x,i,a){return x&&a.indexOf(x)===i}),pick:function(id){sel.value=id;sel.dispatchEvent(new Event('change'));if(then)then()}})})}
+ first:[mine,'IN','GB','US','AE','AU'].filter(function(x,i,a){return x&&a.indexOf(x)===i}),pick:function(id){sel.value=id;sel.dispatchEvent(new Event('change'));if(then)then()}})})}
 list($('#ctLandB'),land,T.country,false);list($('#ctCodeB'),code,T.codeTitle,true,function(){tel.focus({preventScroll:true})});
 function setLand(id){if(!C[id])return;mine=id;land.value=id;showLand();if(!tel.value.trim())setCode(id)}
 function here(){var z,i,l;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone;for(i=0;i<order.length;i++){l=new Intl.Locale('und-'+order[i].id);l=l.getTimeZones?l.getTimeZones():l.timeZones;if(l&&l.indexOf(z)>-1)return order[i].id}}catch(e){}return ''}
 function guess(){var h=here(),t=false;land.value='';showLand();setCode('');if(h){setLand(h);return}
  land.addEventListener('change',function(){t=true},{once:true});
- ask({}).then(function(r){if(!t)setLand(C[r.country]?r.country:(/-([A-Z]{2})\b/.exec(navigator.language)||[])[1])})}
+ /* only once the visitor starts the form */
+ $('#ctNeeds').addEventListener('click',function(){ask({}).then(function(r){if(!t)setLand(C[r.country]?r.country:(/-([A-Z]{2})\b/.exec(navigator.language)||[])[1])})},{once:true})}
 land.addEventListener('change',function(){showLand();if(C[land.value]&&!tel.value.trim())setCode(land.value)});
 code.addEventListener('change',function(){setCode(code.value);number(true)});
 /* a number typed or filled in with + or 00 moves its code to the box on the left */
