@@ -1,5 +1,6 @@
 /* contact · section "offices": the three offices on a dot map, with addresses and local times below. */
 import { content, offices } from '@/content/pages/contact';
+import { company } from '@/content/site/company';
 
 const c = content.sections.offices;
 const map = (lines: string[]) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(', '))}`;
@@ -29,6 +30,7 @@ export default function Offices() {
               <p className="ct-oc">{o.hq ? `${o.country} · ${c.hq}` : o.city ? o.country : o.zone}</p>
               <h3>{o.city || o.country}</h3>
               <address className="ct-ad">{o.lines.map((l) => <span key={l}>{l}</span>)}</address>
+              {o.hq && <a className="ab-lk ct-ph" href={`tel:${company.contactPhone}`}><span>{company.contactPhoneDisplay}</span></a>}
               <p className="ct-tm">{c.time} <b>--:--</b></p>
               {o.lines.length > 0 && <a className="ab-lk" href={map(o.lines)} target="_blank" rel="noopener"><span>{c.map}</span><b aria-hidden="true">→</b><span className="vh"> ({o.city})</span></a>}
             </li>

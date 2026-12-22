@@ -1,7 +1,6 @@
 /* contact · section "contact": the site's About hero with the enquiry form beside it. Words live in src/content/pages/contact.ts;
    behaviour in assets/js/pages/contact/03-form.js. */
 import { content, form } from '@/content/pages/contact';
-import { company } from '@/content/site/company';
 import { href } from '@/lib/href';
 import Arrow from './Arrow';
 
@@ -17,10 +16,7 @@ export default function Hero() {
           <span className="ab-k">{c.eyebrow}</span>
           <h1>{c.title} <span>{c.titleEnd}</span></h1>
           <p className="ab-lead">{c.lead}</p>
-          <dl className="ct-alt">
-            <div><dt>{c.phone}</dt><dd><a className="ab-lk" href={`tel:${company.contactPhone}`}><span>{company.contactPhoneDisplay}</span></a></dd></div>
-            <div><dt>{c.careers}</dt><dd><a className="ab-lk" href={href('careers', 'roles')}><span>{c.careersLink}</span><b aria-hidden="true">→</b></a></dd></div>
-          </dl>
+          <p className="ct-alt">{c.careers} <a className="ab-lk" href={href('careers', 'roles')}><span>{c.careersLink}</span><b aria-hidden="true">→</b></a></p>
         </div>
         <div className="ab-card ct-card" id="ctCard" data-step="1">
           <div className="ct-top"><b>{c.card}</b><span id="ctNo" aria-live="polite">{L.one}</span></div>

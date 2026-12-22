@@ -1,4 +1,4 @@
-/* Contact page: the office map with local times, and the closing pattern (a voice moving through level lines). */
+/* Contact page: the office map with local times. */
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,13 +21,4 @@ function drawMap(){var f=fit(map),c=f.c,s=f.w/COLS,every=s<4?2:1,r=Math.max(.9,s
 new ResizeObserver(drawMap).observe(map);
 if(!RM)new IntersectionObserver(function(e,o){if(!e[e.length-1].isIntersecting)return;o.disconnect();var t0=performance.now();(function go(t){var k=Math.min(1,Math.max(0,(t-t0)/1400));grow=1-Math.pow(1-k,3);drawMap();if(k<1)requestAnimationFrame(go)})(t0)},{threshold:.4}).observe(map);
 of.forEach(function(e,i){['mouseenter','mouseleave'].forEach(function(n){e.addEventListener(n,function(){pins[i].classList.toggle('on',n==='mouseenter')})})});
-
-/* ---------- closing pattern ---------- */
-var cv=$('#ctVoice'),V=null,on=false,raf=0;
-function wave(t){var c=V.c,W=V.w,H=V.h,n=W<700?9:13;c.clearRect(0,0,W,H);c.strokeStyle=brand(c,0,0,W,0);c.lineWidth=1.5;
- for(var i=0;i<n;i++){var y0=H*(i+.5)/n;c.globalAlpha=.12+.38*Math.abs(i-(n-1)/2)/((n-1)/2);c.beginPath();
-  for(var x=0;x<=W;x+=6){var u=x/W,env=Math.pow(Math.sin(Math.PI*u),2)*(.55+.45*Math.sin(t/2600+i*.5)),y=y0+env*(H/n)*.6*Math.sin(u*(14+i)+t/1100+i*.7)*Math.sin(u*5-t/3600);x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.globalAlpha=1}
-function tick(t){raf=0;if(!on)return;wave(t);raf=requestAnimationFrame(tick)}
-new ResizeObserver(function(){V=fit(cv);wave(1800)}).observe(cv);
-if(!RM)new IntersectionObserver(function(e){on=e[e.length-1].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(tick)}).observe(cv);
 })();

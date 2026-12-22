@@ -12,9 +12,8 @@ export const content = {
       eyebrow: 'Contact us',
       title: 'Discuss your project',
       titleEnd: 'with a specialist.',
-      lead: 'Describe what you want to build or improve. A specialist in that area will review it and reply to you.',
-      phone: 'Phone',
-      careers: 'Careers',
+      lead: 'Describe what you want to build or improve. We start with a 30-minute conversation, with no commitment.',
+      careers: 'Applying for a job?',
       careersLink: 'See open roles',
       card: 'Project enquiry',
       label: 'What do you need help with?',
@@ -36,13 +35,6 @@ export const content = {
       email: 'Work email',
       tel: 'Phone',
     },
-    after: {
-      eyebrow: 'What happens next',
-      title: 'From your enquiry to the first day of work.',
-      lead: 'Four steps. After each one, you decide whether to continue.',
-      link: 'See how we work',
-      note: 'You get a proposal only when you ask for one.',
-    },
     offices: {
       eyebrow: 'Our offices',
       title: 'Bengaluru, London and the United States.',
@@ -51,22 +43,8 @@ export const content = {
       time: 'Local time',
       map: 'View on map',
     },
-    call: {
-      eyebrow: 'By phone',
-      title: 'Prefer to talk it through?',
-      text: 'Call us and tell us about your project. We will connect you with the right specialist.',
-      button: 'Call',
-    },
   },
 } as const satisfies PageContent;
-
-/** The four steps in "what happens next". */
-export const steps = [
-  { figure: 'Review', title: 'A specialist reads your enquiry', text: 'It goes to someone who works in that area, along with everything you wrote and attached.' },
-  { figure: '30 minutes', title: 'First conversation', text: 'We go through the problem and tell you whether AI or new software is the right answer. No proposal, no commitment.' },
-  { figure: 'Fixed scope', title: 'Discovery or assessment', text: 'We sign an NDA, study how the work runs today and agree how success will be measured.' },
-  { figure: '2 weeks', title: 'Work starts', text: 'A project can start within two weeks of sign-off, and a dedicated team within five business days.' },
-];
 
 /** Offices. `lines` stays empty until the address is confirmed (open fact). `at` is latitude and longitude for the map; with no city it marks the country. */
 export const offices = [
