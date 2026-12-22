@@ -112,7 +112,7 @@ export const form = {
     { id: 'data', label: 'Data', m: 'data (engineering|pipeline|warehouse|lake|platform|quality)\\w*|dashboards?|reporting|analytics|spreadsheets?', q: 'Where does the data live today?' },
     { id: 'devops', label: 'DevOps and cloud', m: 'devops|kubernetes|ci/cd|cloud (costs?|bill|migration)|\\baws\\b|\\bazure\\b|\\bgcp\\b', q: 'Which cloud are you on?' },
     { id: 'qa', label: 'Testing and QA', m: '\\bqa\\b|test automation|regression|bugs in production', q: 'How do you test releases today?' },
-    { id: 'ai', label: 'AI', m: '\\bai\\b|artificial intelligence|machine learning|\\bllms?\\b|chat ?bots?|\\bagents?\\b|copilot|automat\\w+|by hand|manual(ly)?', q: 'Which team would use it first?' },
+    { id: 'ai', label: 'AI', m: '\\bai\\b|artificial intelligence|machine learning|\\bllms?\\b|chat ?bots?|\\bagents?\\b|copilot|calls? (answered|handled)|(answer|handle|take)\\w* (\\w+ ){0,3}calls|voice (agent|bot|assistant)|automat\\w+|by hand|manual(ly)?', q: 'Which team would use it first?' },
     { id: 'product', label: 'New software', m: 'mobile app|web app|\\bmvp\\b|new (product|platform|app)|build (an?|our|the) \\w+|\\bapp\\b|\\bsaas\\b|website|software', q: 'Who will use it?' },
   ],
   industries: [

@@ -4,7 +4,7 @@
 'use strict';
 var $=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var data=JSON.parse($('#ctData').textContent);
-var globe=window.CTGlobe($('#ctGlobe'),{offices:data.offices,lat:12,lon:77.6,sel:'in',body:.95,dot:190,labels:300,drag:true,layout:function(w,h){return {x:w/2,y:h/2,r:Math.min(w,h)/2-14}}});
+var globe=window.CTGlobe($('#ctGlobe'),{offices:data.offices,lat:12,lon:77.6,sel:'in',body:.95,dot:190,lift:.09,labels:300,drag:true,layout:function(w,h){return {x:w/2,y:h/2,r:Math.min(w,h)*.44}}});
 var bs=[].slice.call(document.querySelectorAll('.ct-of'));
 bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});globe.aim(b.dataset.o)})});
 globe.aim('in');

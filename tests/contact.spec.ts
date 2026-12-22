@@ -1,0 +1,121 @@
+/** Contact page: the enquiry flow, job seekers going to Careers, honest failures, and the server's own checks. */
+import { test, expect, type Page } from '@playwright/test';
+import fs from 'node:fs';
+import worker, { type Env } from '../worker/index';
+
+const TEXT = 'We run a hospital group and want patient calls answered after hours by an AI agent, live by March.';
+const api = async (page: Page, read: object | null, send: { status: number; body: object }) => {
+  const sent: Record<string, unknown>[] = [];
+  await page.route('**/api/enquiry/read', (r) => (read ? r.fulfill({ json: read }) : r.fulfill({ status: 503, json: { error: 'unavailable' } })));
+  await page.route('**/api/enquiry', (r) => { sent.push(r.request().postDataJSON()); return r.fulfill({ status: send.status, json: send.body }); });
+  return sent;
+};
+const toStepTwo = async (page: Page, text = TEXT) => {
+  await page.goto('/contact');
+  await page.fill('#ctMsg', text);
+  await page.click('#ctNext');
+  await expect(page.locator('#ctS2')).toBeVisible();
+};
+
+test('an enquiry is read by the server, corrected and sent', async ({ page }) => {
+  const sent = await api(page, { kind: 'enquiry', need: 'AI', industry: 'Healthcare', timing: 'By March', summary: 'You want patient calls answered after hours.', question: 'How many calls a night?' }, { status: 200, body: { sent: true } });
+  await toStepTwo(page);
+  await expect(page.locator('#ctSum')).toHaveText('You want patient calls answered after hours.');
+  await page.locator('#ctGot2 [data-k=timing] button').click();
+  await page.fill('#ctA', 'About forty');
+  await page.click('#ctSend');
+  await expect(page.locator('#ctErr2')).not.toBeEmpty(); // name missing
+  expect(sent).toHaveLength(0);
+  await page.fill('#ctName', 'Priya Rao');
+  await page.fill('#ctEmail', 'priya@example.com');
+  await page.click('#ctSend');
+  await expect(page.locator('#ctS3')).toContainText('Priya');
+  expect(sent[0]).toMatchObject({ message: TEXT, need: 'AI', industry: 'Healthcare', timing: '', answer: 'About forty', name: 'Priya Rao', email: 'priya@example.com' });
+});
+
+test('without the server the page still understands, and says plainly when sending fails', async ({ page }) => {
+  await api(page, null, { status: 503, body: { error: 'unavailable' } });
+  await toStepTwo(page);
+  await expect(page.locator('#ctGot2')).toContainText('Healthcare');
+  await page.fill('#ctName', 'Priya');
+  await page.fill('#ctEmail', 'priya@example.com');
+  await page.click('#ctSend');
+  await expect(page.locator('#ctErr2')).toContainText('98868 73001');
+  await expect(page.locator('#ctName')).toHaveValue('Priya');
+});
+
+test('someone looking for a job goes to Careers with their words', async ({ page }) => {
+  await page.goto('/contact');
+  await page.fill('#ctMsg', 'I am looking for a job as a Python developer. I have six years of experience with data pipelines.');
+  await expect(page.locator('#ctJob')).toBeVisible();
+  await page.click('#ctNext');
+  await page.waitForURL(/\/careers/);
+  await expect(page.locator('#crTa')).toHaveValue(/Python developer/);
+  await expect(page.locator('#match')).toBeInViewport();
+});
+
+test('a CV file goes to Careers; other files travel with the enquiry', async ({ page }) => {
+  const sent = await api(page, null, { status: 200, body: { sent: true } });
+  await page.goto('/contact');
+  await page.setInputFiles('#ctFile', { name: 'Priya_Rao_CV.docx', mimeType: 'application/octet-stream', buffer: Buffer.from('x') });
+  await expect(page.locator('#ctJob')).toBeVisible();
+  await page.setInputFiles('#ctFile', { name: 'requirements.txt', mimeType: 'text/plain', buffer: Buffer.from('Scope of the new portal') });
+  await expect(page.locator('#ctJob')).toBeHidden();
+  await page.setInputFiles('#ctFile', { name: 'run.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('x') });
+  await expect(page.locator('#ctErr1')).not.toBeEmpty();
+  await page.click('#ctNext');
+  await page.fill('#ctName', 'Priya');
+  await page.fill('#ctEmail', 'priya@example.com');
+  await page.click('#ctSend');
+  await expect(page.locator('#ctS3')).toBeVisible();
+  expect(sent[0].file).toEqual({ name: 'requirements.txt', data: Buffer.from('Scope of the new portal').toString('base64') });
+});
+
+for (const text of ['We need to hire three senior engineers for our team in January', 'Our recruitment software screens resumes and we want AI in it']) {
+  test(`stays an enquiry: ${text}`, async ({ page }) => {
+    await page.goto('/contact');
+    await page.fill('#ctMsg', text);
+    await page.waitForTimeout(400);
+    await expect(page.locator('#ctJob')).toBeHidden();
+  });
+}
+
+test('no email address in the page or its scripts', () => {
+  const html = fs.readFileSync('out/contact.html', 'utf8');
+  const js = fs.readdirSync('assets/js/pages/contact').map((f) => fs.readFileSync(`assets/js/pages/contact/${f}`, 'utf8')).join('');
+  expect((html + js).match(/mailto:|[\w.]+@rokkun/g)).toBeNull();
+});
+
+test.describe('server', () => {
+  const post = (body: unknown, env: Partial<Env> = {}, headers: Record<string, string> = {}, path = '/api/enquiry') => {
+    const s = JSON.stringify(body);
+    return worker.fetch(new Request(`https://site.test${path}`, { method: 'POST', body: s, headers: { Origin: 'https://site.test', 'Content-Length': String(s.length), ...headers } }), env as Env);
+  };
+  const good = { message: TEXT, name: 'Priya Rao', email: 'priya@example.com', company: 'Rao Hospitals', need: 'AI' };
+  const inbox = (fail = false) => {
+    const mails: Record<string, unknown>[] = [];
+    return { mails, env: { CONTACT_TO: 'in@site.test', CONTACT_FROM: 'web@site.test', EMAIL: { send: async (m: unknown) => { if (fail) throw new Error('no'); mails.push(m as Record<string, unknown>); } } } };
+  };
+
+  test('sends one email with the visitor as the reply address', async () => {
+    const { mails, env } = inbox();
+    const r = await post({ ...good, company: 'Rao\r\nBcc: x@y.z' }, env);
+    expect(await r.json()).toEqual({ sent: true });
+    expect(mails[0]).toMatchObject({ to: 'in@site.test', replyTo: 'priya@example.com', subject: 'Enquiry: AI, Rao Bcc: x@y.z' });
+  });
+  test('reports a failed send, and never claims success', async () => {
+    expect((await post(good, inbox(true).env)).status).toBe(502);
+    expect((await post(good, { SITE_ENV: 'production' })).status).toBe(503);
+    expect(await (await post(good, { SITE_ENV: 'staging' })).json()).toEqual({ sent: false, preview: true });
+  });
+  test('refuses bad addresses, other sites, wrong files and too many requests', async () => {
+    const { mails, env } = inbox();
+    expect((await post({ ...good, email: 'a@b.co, c@d.co' }, env)).status).toBe(400);
+    expect((await post(good, env, { Origin: 'https://other.test' })).status).toBe(403);
+    expect((await post({ ...good, file: { name: 'a.exe', data: 'eA==' } }, env)).status).toBe(400);
+    expect((await post(good, { ...env, LIMIT: { limit: async () => ({ success: false }) } })).status).toBe(429);
+    expect((await post({ ...good, website: 'spam' }, env)).status).toBe(200); // bots are told it worked
+    expect(mails).toHaveLength(0);
+    expect((await post({ message: TEXT }, {}, {}, '/api/enquiry/read')).status).toBe(503);
+  });
+});
