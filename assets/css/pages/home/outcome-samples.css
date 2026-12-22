@@ -1,0 +1,21 @@
+/* Homepage outcomes: small product-style samples on desktop (981px and up). Phone and tablet keep the drawings. */
+.ocs{display:none}
+.oc-ph{display:contents}
+@media(min-width:981px){
+.oc-ph{display:none}
+.ocs{box-sizing:border-box;width:100%;height:136px;padding:16px 20px;border-radius:12px;background:#F7F8FB;display:flex;flex-direction:column;justify-content:center;gap:12px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#172C50;transition:background .25s cubic-bezier(.22,1,.36,1)}
+.pl-cell:hover .ocs{background:#FFFFFF}
+.ocs em{font-style:normal;color:#56627A}
+.ocs-r{display:flex;align-items:center;gap:12px}
+#outcome .ocs-r svg{flex:none;width:16px!important;height:16px!important;border-radius:2px;background:#E5F4E4;fill:none;stroke:#2F6B33;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:none}
+.ocs-h{display:flex;justify-content:space-between}
+.ocs-b{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center}
+.ocs-b i{height:16px;border-radius:2px;background:#D3DAE6}
+.ocs-b.on i{width:40%;background:#386AF8}
+.ocs-y{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-content:center}
+.ocs-y span{position:relative;display:flex;flex-direction:column;gap:4px;padding-top:24px}
+.ocs-y span::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#D3DAE6}
+.ocs-y span:last-child::before{right:auto;width:12px}
+.ocs-y i{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#386AF8}
+.ocs-y b{font:500 16px/1.4 'Space Grotesk',Arial,sans-serif}
+}

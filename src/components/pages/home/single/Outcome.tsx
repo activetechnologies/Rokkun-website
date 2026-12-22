@@ -1,5 +1,6 @@
 /* home · single · section "outcome". Words live in src/content/pages/home.ts. */
 import { content } from '@/content/pages/home';
+import { asset } from '@/lib/assets';
 import SvgGraphicbf097ef2 from '@/components/graphics/SvgGraphicbf097ef2';
 import SvgGraphic4f7dfbba from '@/components/graphics/SvgGraphic4f7dfbba';
 import SvgGraphic87bcb0d4 from '@/components/graphics/SvgGraphic87bcb0d4';
@@ -9,6 +10,7 @@ const c = content.sections;
 export default function Outcome() {
   return (
     <section id="outcome" className="pl">
+      <link rel="stylesheet" href={asset("css/pages/home/outcome-samples.css")} />
       <div className="wrap">{" "}
         <div className="pl-head">
           <div>
@@ -31,7 +33,12 @@ export default function Outcome() {
                   </span>
                 </span>
                 <span className="pl-art">
-                  <SvgGraphicbf097ef2 />
+                  <span className="ocs" aria-hidden="true">
+                    {[c.outcome.sampleTests, c.outcome.sampleSecurity, c.outcome.sampleReview].map((t) => (
+                      <span className="ocs-r" key={t}><svg viewBox="-3.6 -3.6 19.2 19.2"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg>{t}</span>
+                    ))}
+                  </span>
+                  <span className="oc-ph"><SvgGraphicbf097ef2 /></span>
                 </span>
                 <span className="pl-h">{c.outcome.builtToTheHighest}
                 </span>
@@ -64,7 +71,12 @@ export default function Outcome() {
                   </span>
                 </span>
                 <span className="pl-art">
-                  <SvgGraphic4f7dfbba />
+                  <span className="ocs" aria-hidden="true">
+                    <span className="ocs-h">{c.outcome.sampleMetric}<em>{c.outcome.sampleTag}</em></span>
+                    <span className="ocs-b"><em>{c.outcome.sampleBefore}</em><i /></span>
+                    <span className="ocs-b on"><em>{c.outcome.sampleAfter}</em><i /></span>
+                  </span>
+                  <span className="oc-ph"><SvgGraphic4f7dfbba /></span>
                 </span>
                 <span className="pl-h">{c.outcome.returnYouCanMeasure}
                 </span>
@@ -97,7 +109,12 @@ export default function Outcome() {
                   </span>
                 </span>
                 <span className="pl-art">
-                  <SvgGraphic87bcb0d4 />
+                  <span className="ocs ocs-y" aria-hidden="true">
+                    {[[c.outcome.sampleYear1, c.outcome.sampleBuild], [c.outcome.sampleYear2, c.outcome.sampleImprove], [c.outcome.sampleYear3, c.outcome.sampleScale]].map(([y, t]) => (
+                      <span key={y}><i /><b>{t}</b><em>{y}</em></span>
+                    ))}
+                  </span>
+                  <span className="oc-ph"><SvgGraphic87bcb0d4 /></span>
                 </span>
                 <span className="pl-h">{c.outcome.partnersForTheLong}
                 </span>
