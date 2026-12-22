@@ -12,13 +12,20 @@ export default function Capabilities() {
         <div className="sk-head">{" "}
           <div className="eyebrow">{c.capabilities.aITransformationForEnterprises}
           </div>{" "}
-          <h2 className="sk-h2">{c.capabilities.fromFirstAIUse}{" "}
+          <h2 className="sk-h2 mv-ph">{c.capabilities.fromFirstAIUse}{" "}
             <span style={{ "whiteSpace": "nowrap" }}>{c.capabilities.aIFirst}
             </span>{" "}{c.capabilities.enterprise}
           </h2>{" "}
+          <h2 className="sk-h2 mv-dk">{c.capabilities.moveHeadline}</h2>{" "}
           <p className="sk-sub mv-ph">{c.capabilities.mostAIEffortsStop}
           </p>{" "}
           <p className="sk-sub mv-dk">{c.capabilities.moveIntro}
+          </p>{" "}
+          <p className="mv-dk mv-how">
+            <a className="mv-k" href={href('how-we-work', 'move')}>
+              <span>{c.capabilities.moveHow}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
           </p>{" "}
         </div>{" "}
         {/* Phone and tablet: the original rows, filled by 96-inline-single-10.js. Desktop: the Rokkun MOVE rows below. */}
@@ -32,7 +39,7 @@ export default function Capabilities() {
                   <span className="mv-l" aria-hidden="true">{s.letter}</span>
                   <span className="mv-n">
                     <span className="mv-t">{s.title}</span>
-                    <span className="mv-s">{s.label}</span>
+                    <span className="mv-s">{s.gain}</span>
                   </span>
                   <span className="mv-w">{s.time}</span>
                   <span className="mv-x" aria-hidden="true" />
@@ -42,7 +49,7 @@ export default function Capabilities() {
                 <div className="mv-o">
                   <div className="mv-g">
                     <div className="mv-a">
-                      <p className="mv-q">{s.question}</p>
+                      <p className="mv-q">“{s.problem}”</p>
                       <p className="mv-d">{s.text}</p>
                       <a className="mv-k" href={href(s.route)}>
                         <span>{s.link}</span>
@@ -56,13 +63,26 @@ export default function Capabilities() {
                           <li key={g}><svg viewBox="-3.6 -3.6 19.2 19.2" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg>{g}</li>
                         ))}
                       </ul>
-                      <p className="mv-e"><span>{s.gateLabel}</span>{s.gate}</p>
+                      <p className="mv-e"><span>{c.capabilities.moveYouDecide}</span>{s.decide}</p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           ))}
+          <div className="mv-r">
+            <div>
+              <p className="mv-m">{c.capabilities.movePriceLabel}</p>
+              <p className="mv-q">{c.capabilities.movePriceTitle}</p>
+            </div>
+            <div>
+              <p className="mv-d">{c.capabilities.movePriceText}</p>
+              <a className="mv-k" href={href('how-we-work', 'obp')}>
+                <span>{c.capabilities.movePriceLink}</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </a>
+            </div>
+          </div>
         </div>
         <script src={asset("js/pages/home/move-rows.js")} />{" "}
         <link rel="stylesheet" href={asset("css/pages/home/92-inline-single-6.css")} />{" "}
