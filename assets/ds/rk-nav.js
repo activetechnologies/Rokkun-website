@@ -97,7 +97,7 @@ const show=id=>{
 const hide=()=>{if(!open)return;open=null;dd.classList.remove('on','mv');cur.classList.remove('on');hd.classList.remove('op');pill.style.opacity=0;mk.style.opacity=0;trs.forEach(b=>b.setAttribute('aria-expanded','false'))};
 const later=()=>{clearTimeout(tOpen);clearTimeout(tClose);tClose=setTimeout(hide,300)};
 trs.forEach(b=>{
- b.addEventListener('mouseenter',()=>{if(!hover.matches)return;clearTimeout(tClose);clearTimeout(tOpen);pillTo(b);open?show(b.dataset.m):tOpen=setTimeout(()=>show(b.dataset.m),90)});
+ b.addEventListener('mouseenter',()=>{if(!hover.matches)return;clearTimeout(tClose);clearTimeout(tOpen);pillTo(b);tOpen=setTimeout(()=>show(b.dataset.m),open?160:90)});
  b.addEventListener('mouseleave',()=>{if(hover.matches)later()});
  b.addEventListener('click',()=>{clearTimeout(tOpen);open===b.dataset.m?hide():show(b.dataset.m)});
  b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();show(b.dataset.m);setTimeout(()=>{const a=pns[idx(b.dataset.m)].querySelector('a.s,a.it,a');a&&a.focus()},60)}});
@@ -106,7 +106,7 @@ nv.addEventListener('mouseleave',()=>{if(!open)pill.style.opacity=0});
 dd.addEventListener('mouseenter',()=>clearTimeout(tClose));
 dd.addEventListener('mouseleave',()=>{if(hover.matches)later()});
 cur.addEventListener('click',hide);
-document.addEventListener('focusin',e=>{if(open&&!dd.contains(e.target)&&!nv.contains(e.target))hide()});
+document.addEventListener('focusin',e=>{if(!open)return;const p=e.composedPath();if(!p.includes(dd)&&!p.includes(nv))hide()});
 
 /* ---------- tablet split menu and phone drill-down ---------- */
 const shl=$('shl'),shr=$('shr'),sh=$('sh'),mb=$('mb'),ph=$('ph');

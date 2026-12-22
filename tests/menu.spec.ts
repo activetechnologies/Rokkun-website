@@ -1,0 +1,77 @@
+/**
+ * The menu, clicked the way people click: the mouse is held about 350ms on each link (real presses take 80 to 350ms).
+ * Every link in every desktop panel must open its page. Also: moving diagonally across another tab to a link keeps
+ * the panel, and keyboard focus moving out of the menu closes it.
+ */
+import { test, expect, type Page } from '@playwright/test';
+
+const START = '/ai-transformation/put-ai-to-work';
+
+async function go(page: Page) {
+  // a page may still be settling (layout loader) when the next navigation starts; one retry covers it
+  await page.goto(START, { waitUntil: 'load' }).catch(() => page.goto(START, { waitUntil: 'load' }));
+  await page.waitForTimeout(300);
+}
+
+async function openPanel(page: Page, i: number) {
+  const tr = page.locator('#rk-hd button.tr').nth(i);
+  await tr.hover();
+  await expect(tr).toHaveAttribute('aria-expanded', 'true');
+  return tr;
+}
+
+test('every desktop menu link opens its page with a slow click', async ({ page }) => {
+  test.setTimeout(300_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await go(page);
+  const panels = await page.locator('#rk-hd button.tr').count();
+  const failures: string[] = [];
+  let tried = 0;
+  for (let i = 0; i < panels; i++) {
+    await go(page);
+    await openPanel(page, i);
+    const hrefs = await page.locator('.dd.on .pn.on a[href^="/"]:visible').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+    for (let k = 0; k < hrefs.length; k++) {
+      await go(page);
+      await openPanel(page, i);
+      const a = page.locator('.dd.on .pn.on a[href^="/"]:visible').nth(k);
+      const href = hrefs[k];
+      await a.hover();
+      await page.mouse.down();
+      await page.waitForTimeout(350);
+      await page.mouse.up();
+      tried++;
+      try {
+        await page.waitForURL((u) => u.pathname === href.split('#')[0], { timeout: 4000 });
+      } catch {
+        failures.push(`panel ${i + 1}: ${href}`);
+      }
+    }
+  }
+  expect(tried).toBeGreaterThan(20);
+  expect(failures).toEqual([]);
+});
+
+test('moving diagonally across another tab keeps the open panel', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await go(page);
+  const second = await openPanel(page, 1);
+  const first = page.locator('#rk-hd button.tr').nth(0);
+  const b2 = (await second.boundingBox())!, b1 = (await first.boundingBox())!;
+  // pass over the first tab on the way down-left, as a hand does
+  await page.mouse.move(b2.x + b2.width / 2, b2.y + b2.height / 2);
+  await page.mouse.move(b1.x + b1.width - 4, b1.y + b1.height - 4, { steps: 3 });
+  await page.mouse.move(b1.x + b1.width - 4, b1.y + b1.height + 60, { steps: 3 });
+  await expect(second).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('keyboard focus leaving the menu closes it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await go(page);
+  const tr = page.locator('#rk-hd button.tr').first();
+  await tr.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(tr).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('footer a').first().focus();
+  await expect(tr).toHaveAttribute('aria-expanded', 'false');
+});
