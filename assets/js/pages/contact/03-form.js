@@ -83,16 +83,17 @@ $('#ctBack').addEventListener('click',edit);
 
 function b64(f){return new Promise(function(y,n){var r=new FileReader();r.onload=function(){y(String(r.result).split(',')[1]||'')};r.onerror=n;r.readAsDataURL(f)})}
 s2.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;var v=function(id){return $(id).value.trim()};
- var bad=!v('#ctName')?['#ctName',F.missing.name]:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('#ctEmail'))?['#ctEmail',F.missing.email]:null;
- ['#ctName','#ctEmail'].forEach(function(i){$(i).toggleAttribute('aria-invalid',!!bad&&bad[0]===i);if(bad&&bad[0]===i)$(i).setAttribute('aria-invalid','true')});
+ var bad=!v('#ctName')?['#ctName',F.missing.name]:null,D=window.ctDetails,p=D.problem();
+ $('#ctName').toggleAttribute('aria-invalid',false);if(bad)$('#ctName').setAttribute('aria-invalid','true');
+ if(!bad&&p)bad=['#'+p.id,p.id==='ctEmail'&&!v('#ctEmail')?F.missing.email:$('#'+p.id+'N').textContent];
  if(bad){err2.textContent=bad[1];$(bad[0]).focus();return}err2.textContent='';
- var b=brief(),done=busy(send,F.sending),me={name:v('#ctName'),email:v('#ctEmail')};
- (st.file?b64(st.file):Promise.resolve(null)).then(function(d){return post('/api/enquiry',{message:msg.value.trim(),name:me.name,email:me.email,company:v('#ctCo'),phone:v('#ctTel'),
+ var b=brief(),done=busy(send,F.sending),me={name:v('#ctName'),email:v('#ctEmail')},w=D.values();
+ (st.file?b64(st.file):Promise.resolve(null)).then(function(d){return post('/api/enquiry',{message:msg.value.trim(),name:me.name,email:me.email,company:v('#ctCo'),phone:w.phone,country:w.country,
   need:st.off.need?'':b.need,industry:st.off.industry?'':b.industry,timing:st.off.timing?'':b.timing,question:$('.ct-q').hidden?'':$('#ctQ').textContent,answer:v('#ctA'),website:s2.elements.website.value,
   file:d?{name:st.file.name,data:d}:null},30000)})
- .then(function(r){ok(me,r.preview)}).catch(function(x){err2.textContent=fill(x&&x.status===429?F.slow:F.failed,{phone:F.phone})}).finally(done)});
+ .then(function(r){ok(me,r.preview)}).catch(function(x){if(x&&x.error==='email_domain'){D.deadDomain();err2.textContent=$('#ctEmailN').textContent;return}err2.textContent=fill(x&&x.status===429?F.slow:F.failed,{phone:F.phone})}).finally(done)});
 function ok(me,pre){me.name=me.name.split(/\s+/)[0];s3.textContent='';s3.appendChild(el('h2',null,fill(pre?F.preview:F.sent,me)));s3.appendChild(el('p',null,fill(pre?F.previewText:F.sentText,me)));
- var a=el('button','ab-lk');a.type='button';a.appendChild(el('span',null,F.another));a.addEventListener('click',function(){s1.reset();s2.reset();st.file=null;st.fileText='';st.fileJob=st.jobOff=false;needs.forEach(function(x){x.removeAttribute('aria-pressed')});refresh();ask.hidden=true;show(s1);needs[0].focus({preventScroll:true})});s3.appendChild(a);
+ var a=el('button','ab-lk');a.type='button';a.appendChild(el('span',null,F.another));a.addEventListener('click',function(){s1.reset();s2.reset();window.ctDetails.reset();st.file=null;st.fileText='';st.fileJob=st.jobOff=false;needs.forEach(function(x){x.removeAttribute('aria-pressed')});refresh();ask.hidden=true;show(s1);needs[0].focus({preventScroll:true})});s3.appendChild(a);
  show(s3);s3.focus({preventScroll:true})}
 
 refresh();

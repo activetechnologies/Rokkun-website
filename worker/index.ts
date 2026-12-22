@@ -1,6 +1,7 @@
 /**
  * The contact form's server side. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  reads a message with Claude and returns the need, industry, timing, a summary and one question with likely answers
+ *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       emails the enquiry to Rokkun
  * Secrets and settings live in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
@@ -28,6 +29,8 @@ const TYPES: Record<string, string> = {
   pdf: 'application/pdf', txt: 'text/plain', doc: 'application/msword',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 };
+const ADDRESS = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
+const PERSONAL = new RegExp(form.details.personal, 'i');
 const MAX_BODY = 6_000_000; // a 4 MB file grows by a third as base64
 
 const reply = (body: object, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
@@ -92,10 +95,36 @@ async function read(body: Record<string, unknown>, env: Env) {
   }
 }
 
+/** Whether a domain accepts mail, from public DNS. Only the domain is looked up, never the address. null when DNS does not answer in time. */
+async function takesMail(email: string): Promise<boolean | null> {
+  let host: string;
+  try { host = new URL(`http://${email.slice(email.lastIndexOf('@') + 1)}`).hostname; } catch { return false; }
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(host)) return false;
+  const ask = async (type: string) => {
+    const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(host)}&type=${type}`, { headers: { Accept: 'application/dns-json' }, signal: AbortSignal.timeout(1500) });
+    if (!r.ok) throw new Error('dns');
+    return (await r.json()) as { Status: number; Answer?: { type: number; data: string }[] };
+  };
+  try {
+    const mx = await ask('MX');
+    if (mx.Status === 3) return false; // the domain does not exist
+    if (mx.Status !== 0) return null;
+    const servers = (mx.Answer ?? []).filter((a) => a.type === 15);
+    if (servers.length) return servers.some((a) => !/^\d+\s+\.$/.test(a.data)); // "0 ." means it takes no mail
+    const records = await Promise.all([ask('A'), ask('AAAA')]); // without mail servers, mail goes to the domain itself
+    return records.some((r) => r.Status !== 0 && r.Status !== 3) ? null : records.some((r) => (r.Answer ?? []).some((a) => a.type === 1 || a.type === 28));
+  } catch { return null; }
+}
+
+async function check(body: Record<string, unknown>, _env: Env, request: Request) {
+  const email = line(body.email, 200), country = (request as Request & { cf?: { country?: string } }).cf?.country ?? '';
+  return reply({ country, mail: ADDRESS.test(email) ? await takesMail(email) : null });
+}
+
 async function send(body: Record<string, unknown>, env: Env) {
   if (line(body.website, 10)) return reply({ sent: true }); // hidden field: only bots fill it in
   const name = line(body.name, 100), email = line(body.email, 200), message = block(body.message, 4000);
-  if (!name || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email)) return reply({ error: 'invalid' }, 400);
+  if (!name || !ADDRESS.test(email)) return reply({ error: 'invalid' }, 400);
   let attachments: Mail['attachments'];
   if (body.file && typeof body.file === 'object') {
     const f = body.file as Record<string, unknown>;
@@ -105,12 +134,15 @@ async function send(body: Record<string, unknown>, env: Env) {
   }
   if (!message && !attachments) return reply({ error: 'invalid' }, 400);
 
+  if ((await takesMail(email)) === false) return reply({ error: 'email_domain' }, 400);
+
   if (!env.EMAIL || !env.CONTACT_TO || !env.CONTACT_FROM) {
     // Staging without an inbox shows the last screen and says that nothing was sent. Production reports the failure.
     return env.SITE_ENV === 'staging' ? reply({ sent: false, preview: true }) : reply({ error: 'unavailable' }, 503);
   }
   const need = line(body.need, 60), company = line(body.company, 120), question = line(body.question, 160), answer = line(body.answer, 400);
-  const rows = [['Name', name], ['Company', company], ['Email', email], ['Phone', line(body.phone, 40)], ['Need', need],
+  const rows = [['Name', name], ['Company', company], ['Email', email],
+    ['Email type', PERSONAL.test(email.slice(email.lastIndexOf('@') + 1)) ? 'Personal' : 'Work'], ['Country', line(body.country, 60)], ['Phone', line(body.phone, 40)], ['Need', need],
     ['Industry', line(body.industry, 60)], ['Timing', line(body.timing, 60)], ['File', attachments?.[0].filename ?? '']];
   const text = [message, '', ...(answer ? [question, answer, ''] : []), ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), '',
     'Sent from the contact page. Reply to this email to answer.'].join('\n');
@@ -129,7 +161,7 @@ async function send(body: Record<string, unknown>, env: Env) {
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const handler = { '/api/enquiry/read': read, '/api/enquiry': send }[url.pathname];
+    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);
@@ -138,7 +170,7 @@ const worker = {
     if (env.LIMIT && !(await env.LIMIT.limit({ key: `${url.pathname}:${ip}` })).success) return reply({ error: 'slow_down' }, 429);
     let body: unknown;
     try { body = await request.json(); } catch { return reply({ error: 'invalid' }, 400); }
-    return body && typeof body === 'object' ? handler(body as Record<string, unknown>, env) : reply({ error: 'invalid' }, 400);
+    return body && typeof body === 'object' ? handler(body as Record<string, unknown>, env, request) : reply({ error: 'invalid' }, 400);
   },
 };
 export default worker;

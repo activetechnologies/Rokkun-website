@@ -68,9 +68,17 @@ export default function Hero() {
             <h2 className="ct-h">{c.details}</h2>
             <div className="ct-fs">
               <div className="ct-f"><label htmlFor="ctName">{c.name}</label><input className="ct-in" id="ctName" name="name" autoComplete="name" required maxLength={100} aria-describedby="ctErr2" /></div>
-              <div className="ct-f"><label htmlFor="ctEmail">{c.email}</label><input className="ct-in" id="ctEmail" name="email" type="email" autoComplete="email" required maxLength={200} aria-describedby="ctErr2" /></div>
-              <div className="ct-f"><label htmlFor="ctCo">{c.company}</label><input className="ct-in" id="ctCo" name="company" autoComplete="organization" maxLength={120} placeholder={form.optional} /></div>
-              <div className="ct-f"><label htmlFor="ctTel">{c.tel}</label><input className="ct-in" id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={form.optional} /></div>
+              <div className="ct-f"><label htmlFor="ctEmail">{c.email}</label><input className="ct-in" id="ctEmail" name="email" type="email" autoComplete="email" inputMode="email" required maxLength={200} aria-describedby="ctEmailN" /><p className="ct-n" id="ctEmailN" role="status" /></div>
+              <div className="ct-f"><label htmlFor="ctLand">{c.country}</label><select className="ct-in" id="ctLand" name="country" autoComplete="country" defaultValue=""><option value="">{c.countryPick}</option></select></div>
+              <div className="ct-f">
+                <label htmlFor="ctTel">{c.tel}<small>{c.telTag}</small></label>
+                <div className="ct-tel">
+                  <span className="ct-code"><b id="ctCodeT" aria-hidden="true">{form.details.code}</b><select id="ctCode" aria-label={c.codeLabel} defaultValue=""><option value="">{form.details.code}</option></select></span>
+                  <input className="ct-in" id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} aria-describedby="ctTelN" />
+                </div>
+                <p className="ct-n" id="ctTelN" role="status" />
+              </div>
+              <div className="ct-f ct-wide"><label htmlFor="ctCo">{c.company}</label><input className="ct-in" id="ctCo" name="company" autoComplete="organization" maxLength={120} placeholder={form.optional} /></div>
             </div>
             <input className="ct-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <p className="ct-err" id="ctErr2" role="alert" />

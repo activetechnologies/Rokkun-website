@@ -16,6 +16,7 @@ export const plan: PagePlan = {
     { kind: 'content', part: 0 },
     { kind: 'footer' },
     { kind: 'js', src: 'ds/rokkun-ds.js' },
+    { kind: 'js', src: 'js/pages/contact/02-details.js' },
     { kind: 'js', src: 'js/pages/contact/03-form.js' },
     { kind: 'js', src: 'js/pages/contact/04-page.js' },
     { kind: 'js', src: 'ds/rk-about.js', id: 'rk-about-js' },

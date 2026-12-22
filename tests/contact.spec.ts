@@ -7,6 +7,7 @@ const TEXT = 'We run a hospital group and want patient calls answered after hour
 const api = async (page: Page, read: object | null, send: { status: number; body: object }) => {
   const sent: Record<string, unknown>[] = [];
   await page.route('**/api/enquiry/read', (r) => (read ? r.fulfill({ json: read }) : r.fulfill({ status: 503, json: { error: 'unavailable' } })));
+  await page.route('**/api/enquiry/check', (r) => r.fulfill({ json: { country: '', mail: !String(r.request().postDataJSON().email).endsWith('nowhere.test') } }));
   await page.route('**/api/enquiry', (r) => { sent.push(r.request().postDataJSON()); return r.fulfill({ status: send.status, json: send.body }); });
   return sent;
 };
@@ -101,7 +102,61 @@ test('no email address in the page or its scripts', () => {
   expect((html + js).match(/mailto:|[\w.]+@rokkun/g)).toBeNull();
 });
 
+test.describe('details', () => {
+  test.use({ timezoneId: 'Asia/Kolkata' });
+  test('the email address is checked while it is typed', async ({ page }) => {
+    const sent = await api(page, null, { status: 200, body: { sent: true } });
+    await toDetails(page);
+    const email = page.locator('#ctEmail'), note = page.locator('#ctEmailN');
+    await email.fill('priya@gmial.com');
+    await note.getByRole('button', { name: 'priya@gmail.com' }).click();
+    await expect(email).toHaveValue('priya@gmail.com');
+    await expect(note).toContainText('work email');
+    await email.fill('priya@mailinator.com');
+    await expect(email).toHaveAttribute('aria-invalid', 'true');
+    await email.fill('priya@nowhere.test');
+    await expect(note).toContainText('nowhere.test');
+    await page.fill('#ctName', 'Priya');
+    await page.click('#ctSend');
+    expect(sent).toHaveLength(0);
+    await email.fill('priya@raohospitals.test');
+    await expect(page.locator('.ct-f[data-s=ok] #ctEmail')).toBeVisible();
+  });
+  test('country and phone code are filled in, and a number with + changes the code', async ({ page }) => {
+    const sent = await api(page, null, { status: 200, body: { sent: true } });
+    await toDetails(page);
+    await expect(page.locator('#ctLand')).toHaveValue('IN');
+    await expect(page.locator('#ctCodeT')).toHaveText('+91');
+    await page.selectOption('#ctLand', 'AE');
+    await expect(page.locator('#ctCodeT')).toHaveText('+971');
+    await page.fill('#ctTel', '+44 20 7946 0958');
+    await expect(page.locator('#ctCodeT')).toHaveText('+44');
+    await expect(page.locator('#ctLand')).toHaveValue('AE');
+    await page.selectOption('#ctCode', 'IN');
+    await page.fill('#ctTel', '98868');
+    await page.fill('#ctName', 'Priya');
+    await page.fill('#ctEmail', 'priya@raohospitals.test');
+    await page.click('#ctSend');
+    await expect(page.locator('#ctTelN')).toContainText('10 digits');
+    expect(sent).toHaveLength(0);
+    await page.fill('#ctTel', '098765 43210');
+    await page.click('#ctSend');
+    await expect(page.locator('#ctS3')).toContainText('Priya');
+    expect(sent[0]).toMatchObject({ phone: '+91 9876543210', country: 'United Arab Emirates' });
+  });
+});
+
 test.describe('server', () => {
+  /** Public DNS: nowhere.test does not exist, nomail.test refuses mail, slow.test does not answer. */
+  const real = globalThis.fetch;
+  test.beforeAll(() => {
+    globalThis.fetch = async (u) => {
+      const name = new URL(String(u)).searchParams.get('name');
+      if (name === 'slow.test') throw new Error('timeout');
+      return Response.json(name === 'nowhere.test' ? { Status: 3 } : { Status: 0, Answer: [{ type: 15, data: name === 'nomail.test' ? '0 .' : '10 mx.site.test.' }] });
+    };
+  });
+  test.afterAll(() => { globalThis.fetch = real; });
   const post = (body: unknown, env: Partial<Env> = {}, headers: Record<string, string> = {}, path = '/api/enquiry') => {
     const s = JSON.stringify(body);
     return worker.fetch(new Request(`https://site.test${path}`, { method: 'POST', body: s, headers: { Origin: 'https://site.test', 'Content-Length': String(s.length), ...headers } }), env as Env);
@@ -117,6 +172,15 @@ test.describe('server', () => {
     const r = await post({ ...good, company: 'Rao\r\nBcc: x@y.z' }, env);
     expect(await r.json()).toEqual({ sent: true });
     expect(mails[0]).toMatchObject({ to: 'in@site.test', replyTo: 'priya@example.com', subject: 'Enquiry: AI, Rao Bcc: x@y.z' });
+  });
+  test('checks that the email domain takes mail, and lets the visitor through when DNS is silent', async () => {
+    const mail = async (email: string) => (await (await post({ email }, {}, {}, '/api/enquiry/check')).json()).mail;
+    expect(await Promise.all(['a@site.test', 'a@nowhere.test', 'a@nomail.test', 'a@slow.test', 'a'].map(mail))).toEqual([true, false, false, null, null]);
+    const { mails, env } = inbox();
+    expect((await post({ ...good, email: 'a@nowhere.test' }, env)).status).toBe(400);
+    await post({ ...good, email: 'a@gmail.com', country: 'India' }, env);
+    expect(mails).toHaveLength(1);
+    expect(mails[0].text).toContain('Email type: Personal\nCountry: India');
   });
   test('reports a failed send, and never claims success', async () => {
     expect((await post(good, inbox(true).env)).status).toBe(502);

@@ -1,10 +1,11 @@
 # Contact form
 
-`/contact` is a static page. The form needs two server steps, both in `worker/index.ts`, which Cloudflare runs only for `/api/*`.
+`/contact` is a static page. The form needs three server steps, both in `worker/index.ts`, which Cloudflare runs only for `/api/*`.
 
 | Step | Address | What it does | Without it |
 |---|---|---|---|
 | Read | `POST /api/enquiry/read` | Claude reads the message and returns the need, industry, timing, a one-line summary and one question with answers to tap. Nothing is stored by the site. | The page uses its own rules (`form` in `src/content/pages/contact.ts`). Visitors see no error. |
+| Check | `POST /api/enquiry/check` | Asks public DNS (Cloudflare) whether the email address's domain can receive mail. Only the domain is looked up. It cannot tell whether the person's own mailbox exists. Also returns the visitor's country when the browser cannot tell. | The address is accepted on its spelling alone. |
 | Send | `POST /api/enquiry` | Checks the form and emails it to Rokkun, with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
 
 Job seekers are recognised from their words or their file and go to Careers with what they wrote. That text stays in their browser tab.
@@ -22,6 +23,12 @@ Set these on the Worker in Cloudflare (Settings, Variables and Secrets, type Sec
 Then connect email: set the domain up under Email Sending in Cloudflare, uncomment `send_email` in `wrangler.jsonc` and deploy. The inbox
 address must be verified there, or the account must be on a plan that can send to any address.
 In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
+
+## Email, country and phone
+
+- Misspelt, personal and temporary addresses are recognised in the browser from `form.details` in `src/content/pages/contact.ts`. Personal addresses are accepted, and the email to Rokkun marks them as Personal or Work.
+- The country comes from the browser's time zone and sets the phone code. Both can be changed. Phone is preferred, not required.
+- Calling codes and number lengths in `02-details.js` come from Google's libphonenumber data (December 2026).
 
 ## Limits and safety
 
