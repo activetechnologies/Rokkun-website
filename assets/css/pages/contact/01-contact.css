@@ -190,5 +190,5 @@ blockquote.ct-sum{max-height:120px;overflow:auto;white-space:pre-wrap}
 }
 @media (max-width:359px){
  .ct-of h3{white-space:normal}
- .ct-of .ct-ck{display:none}
+ .ct-ck svg{display:none}
 }
