@@ -48,7 +48,7 @@
 .mv-c ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .mv-c li{display:flex;gap:12px;align-items:center;font:500 15px/1.4 Inter,Arial,sans-serif;color:#172C50}
 .mv-c li svg{flex:none;box-sizing:border-box;width:16px;height:16px;border-radius:2px;background:#E9EFFE;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mv-e{margin:24px 0 0;padding:16px 20px;border-radius:12px;background:#F7F8FB;font:500 18px/1.35 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px;color:#172C50}
+.mv-e{margin:24px 0 0;padding:16px 20px;border-radius:12px;background:#F7F8FB;font:500 16px/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px;color:#172C50}
 .mv-e span{display:block;margin:0 0 4px;font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
 }
 @media(prefers-reduced-motion:reduce){.mv-i::before,.mv-b,.mv-n,.mv-x::after,.mv-i .mv-p,.mv-i.open .mv-p{transition:none}}
