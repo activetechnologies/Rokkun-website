@@ -6,6 +6,8 @@ scripts, kept exactly as approved. Read this file before changing anything.
 
 ## Ground rules
 
+0. **Every request goes into docs/BACKLOG.md first**, with the date, before work starts; tick it with the date when done.
+
 1. **Words live in content files, never in components.** Page words: `src/content/pages/<page-id>.ts`.
    Menu: `src/content/site/navigation.ts`. Footer: `src/content/site/footer.ts`. Company facts, contact details and
    unconfirmed facts: `src/content/site/company.ts`. Holding pages: `src/content/site/placeholders.ts`.
