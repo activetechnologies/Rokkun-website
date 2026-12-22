@@ -69,11 +69,11 @@ export default function Hero() {
             <div className="ct-fs">
               <div className="ct-f"><label htmlFor="ctName">{c.name}</label><input className="ct-in" id="ctName" name="name" autoComplete="name" required maxLength={100} aria-describedby="ctErr2" /></div>
               <div className="ct-f"><label htmlFor="ctEmail">{c.email}</label><input className="ct-in" id="ctEmail" name="email" type="email" autoComplete="email" inputMode="email" required maxLength={200} aria-describedby="ctEmailN" /><p className="ct-n" id="ctEmailN" role="status" /></div>
-              <div className="ct-f"><label htmlFor="ctLand">{c.country}</label><select className="ct-in" id="ctLand" name="country" autoComplete="country" defaultValue=""><option value="">{c.countryPick}</option></select></div>
+              <div className="ct-f"><label htmlFor="ctLandB" id="ctLandL">{c.country}</label><div className="ct-pk"><select id="ctLand" name="country" autoComplete="country" defaultValue="" tabIndex={-1} aria-hidden="true"><option value="" /></select><button type="button" className="ct-in" id="ctLandB" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="ctLandL ctLandT"><span id="ctLandT">{form.details.pick}</span></button></div></div>
               <div className="ct-f">
                 <label htmlFor="ctTel">{c.tel}<small>{c.telTag}</small></label>
                 <div className="ct-tel">
-                  <span className="ct-code"><b id="ctCodeT" aria-hidden="true">{form.details.code}</b><select id="ctCode" aria-label={c.codeLabel} defaultValue=""><option value="">{form.details.code}</option></select></span>
+                  <div className="ct-pk"><select id="ctCode" defaultValue="" tabIndex={-1} aria-hidden="true"><option value="" /></select><button type="button" className="ct-code" id="ctCodeB" aria-haspopup="dialog" aria-expanded="false"><span className="ct-sr">{form.details.codeTitle} </span><b id="ctCodeT">{form.details.code}</b></button></div>
                   <input className="ct-in" id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} aria-describedby="ctTelN" />
                 </div>
                 <p className="ct-n" id="ctTelN" role="status" />
@@ -90,6 +90,12 @@ export default function Hero() {
           <div className="ct-s ct-s3" id="ctS3" role="status" tabIndex={-1} hidden />
         </div>
       </div>
+      <dialog className="ct-pick" id="ctPick" aria-labelledby="ctPickT" tabIndex={-1}>
+        <div className="ct-pt"><b id="ctPickT">{form.details.country}</b><button type="button" id="ctPickX" aria-label={form.picker.close}><i /></button></div>
+        <div className="ct-ps"><input className="ct-in" id="ctPickI" type="text" role="combobox" aria-expanded="true" aria-controls="ctPickL" aria-autocomplete="list" aria-label={form.picker.searchLabel} placeholder={form.picker.search} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" /></div>
+        <ul id="ctPickL" role="listbox" aria-labelledby="ctPickT" tabIndex={-1} />
+        <p id="ctPickN" role="status" />
+      </dialog>
       <script type="application/json" id="ctData" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
     </section>
   );

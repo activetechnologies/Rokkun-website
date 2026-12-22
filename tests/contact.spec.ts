@@ -127,12 +127,19 @@ test.describe('details', () => {
     await toDetails(page);
     await expect(page.locator('#ctLand')).toHaveValue('IN');
     await expect(page.locator('#ctCodeT')).toHaveText('+91');
-    await page.selectOption('#ctLand', 'AE');
+    await page.click('#ctLandB');
+    await page.keyboard.type('uae');
+    await expect(page.locator('#ctPickL [role=option]').first()).toHaveText('United Arab Emirates');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#ctLandB')).toHaveText('United Arab Emirates');
     await expect(page.locator('#ctCodeT')).toHaveText('+971');
     await page.fill('#ctTel', '+44 20 7946 0958');
     await expect(page.locator('#ctCodeT')).toHaveText('+44');
     await expect(page.locator('#ctLand')).toHaveValue('AE');
-    await page.selectOption('#ctCode', 'IN');
+    await page.click('#ctCodeB');
+    await page.fill('#ctPickI', '+91');
+    await page.click('#ctPickL [role=option]:has-text("India")');
+    await expect(page.locator('#ctTel')).toBeFocused();
     await page.fill('#ctTel', '98868');
     await page.fill('#ctName', 'Priya');
     await page.fill('#ctEmail', 'priya@raohospitals.test');
@@ -144,6 +151,21 @@ test.describe('details', () => {
     await expect(page.locator('#ctS3')).toContainText('Priya');
     expect(sent[0]).toMatchObject({ phone: '+91 9876543210', country: 'United Arab Emirates' });
   });
+});
+
+test('the country list searches, says when nothing fits, and closes without changing anything', async ({ page }) => {
+  await api(page, null, { status: 200, body: { sent: true } });
+  await toDetails(page);
+  const before = await page.locator('#ctLandB').textContent();
+  await page.click('#ctLandB');
+  await page.fill('#ctPickI', 'zzzz');
+  await expect(page.locator('#ctPickN')).toContainText('No country matches');
+  await page.fill('#ctPickI', 'cote');
+  await expect(page.locator('#ctPickL [role=option]').first()).toContainText('Ivoire');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#ctPick')).toBeHidden();
+  await expect(page.locator('#ctLandB')).toBeFocused();
+  await expect(page.locator('#ctLandB')).toHaveText(before ?? '');
 });
 
 test.describe('server', () => {

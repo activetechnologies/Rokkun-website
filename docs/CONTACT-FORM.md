@@ -27,7 +27,7 @@ In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
 ## Email, country and phone
 
 - Misspelt, personal and temporary addresses are recognised in the browser from `form.details` in `src/content/pages/contact.ts`. Personal addresses are accepted, and the email to Rokkun marks them as Personal or Work.
-- The country comes from the browser's time zone and sets the phone code. Both can be changed. Phone is preferred, not required.
+- The country comes from the browser's time zone and sets the phone code. Both can be changed in a searchable list (`01-picker.js`), and they can differ. Phone is preferred, not required.
 - Calling codes and number lengths in `02-details.js` come from Google's libphonenumber data (December 2026).
 
 ## Limits and safety
