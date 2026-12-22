@@ -34,9 +34,9 @@ export default function Outcome() {
                 </span>
                 <span className="pl-art">
                   <span className="ocs" aria-hidden="true">
-                    {[c.outcome.sampleTests, c.outcome.sampleSecurity, c.outcome.sampleReview].map((t) => (
-                      <span className="ocs-r" key={t}><svg viewBox="-3.6 -3.6 19.2 19.2"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg>{t}</span>
-                    ))}
+                    <span className="ocs-h ocs-e">{c.outcome.sampleStandard}</span>
+                    <span className="ocs-b on ocs-w"><em>{c.outcome.sampleStartup}</em><i /></span>
+                    <span className="ocs-b on ocs-w"><em>{c.outcome.sampleEnterprise}</em><i /></span>
                   </span>
                   <span className="oc-ph"><SvgGraphicbf097ef2 /></span>
                 </span>
@@ -109,10 +109,11 @@ export default function Outcome() {
                   </span>
                 </span>
                 <span className="pl-art">
-                  <span className="ocs ocs-y" aria-hidden="true">
-                    {[[c.outcome.sampleYear1, c.outcome.sampleBuild], [c.outcome.sampleYear2, c.outcome.sampleImprove], [c.outcome.sampleYear3, c.outcome.sampleScale]].map(([y, t]) => (
-                      <span key={y}><i /><b>{t}</b><em>{y}</em></span>
-                    ))}
+                  <span className="ocs" aria-hidden="true">
+                    <span className="ocs-h"><em>{c.outcome.sampleEngagement}</em>{c.outcome.sampleMonths}</span>
+                    <span className="ocs-m">{Array.from({ length: 37 }, (_, m) => <i key={m} />)}</span>
+                    <span className="ocs-h ocs-g"><em>{c.outcome.sampleRating}</em>{c.outcome.sampleScore}</span>
+                    <span className="ocs-s"><i /></span>
                   </span>
                   <span className="oc-ph"><SvgGraphic87bcb0d4 /></span>
                 </span>
