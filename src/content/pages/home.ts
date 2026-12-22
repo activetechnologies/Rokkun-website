@@ -48,6 +48,8 @@ export const content = {
       aIFirst: "AI-first",
       enterprise: "enterprise.",
       mostAIEffortsStop: "Most AI efforts stop at choosing a model and deploying an agent. The return comes from everything around them: data engineering, systems integration, DevOps, security, and operations that keep improving it.",
+      moveIntro: "Rokkun MOVE is our method for AI transformation. Four steps, each ending at a gate you sign off, so a weak case stops before the full build.",
+      moveYouGet: "You get",
       industriesWeKnowWell: "Industries we know well",
       manufacturing: "Manufacturing",
       healthcare: "Healthcare",
@@ -221,3 +223,39 @@ export const content = {
     },
   },
 } as const satisfies PageContent;
+
+/** The four Rokkun MOVE rows in "AI transformation for enterprises" (desktop). */
+export const moveSteps = [
+  {
+    letter: "M", label: "Measure", title: "AI Strategy", time: "4 to 6 weeks", route: "ai-strategy",
+    question: "Where will AI pay back first?",
+    text: "We choose use cases with your leaders and test the options on a sample of your own cases. Nothing is built yet.",
+    get: ["An Outcome Card per use case", "A costed roadmap", "A pilot-ready brief"],
+    gateLabel: "The gate", gate: "You approve the investment.",
+    link: "See AI Strategy",
+  },
+  {
+    letter: "O", label: "Organise", title: "Prepare your data and systems", time: "Weeks to a few months", route: "data-and-systems",
+    question: "Is our business ready for AI?",
+    text: "We make the data and systems your first use case needs reachable, consistent and governed.",
+    get: ["Running data pipelines", "Integrations tested on live data", "A baseline report"],
+    gateLabel: "The gate", gate: "Data, systems and an owner are confirmed.",
+    link: "See how we prepare data and systems",
+  },
+  {
+    letter: "V", label: "Validate", title: "Put AI to work", time: "A few weeks to a few months", route: "put-ai-to-work",
+    question: "How do we get AI into real work?",
+    text: "We put AI agents into live work with a small group, with guardrails and approvals from day one.",
+    get: ["Working AI in the tools your teams use", "A weekly report against the Outcome Card", "Controls ready for sign-off"],
+    gateLabel: "The gate", gate: "Targets are met against the baseline.",
+    link: "See how we put AI to work",
+  },
+  {
+    letter: "E", label: "Evolve", title: "Run and scale", time: "Ongoing", route: "run-and-scale",
+    question: "How do we keep the return growing?",
+    text: "We roll out to more teams, watch accuracy and running cost, and keep improving the return.",
+    get: ["Rollout, training and runbooks", "Every agent measured against its baseline", "Support agreed per system"],
+    gateLabel: "What’s next", gate: "The next use case starts with the groundwork done.",
+    link: "See how we run and scale",
+  },
+] as const;
