@@ -1,81 +1,78 @@
-/* contact · section "contact": the visitor writes straight onto the page, then completes one sentence. The sun rises as they go. Words live in src/content/pages/contact.ts;
+/* contact · section "contact": the site's About hero with the enquiry form beside it. Words live in src/content/pages/contact.ts;
    behaviour in assets/js/pages/contact/03-form.js. */
 import { content, form } from '@/content/pages/contact';
+import { company } from '@/content/site/company';
 import { href } from '@/lib/href';
 import Arrow from './Arrow';
 
 const c = content.sections.hero;
+const L = form.labels;
 const data = { form };
 
 export default function Hero() {
   return (
-    <section className="ct-hero" id="contact">
-      <canvas className="ct-sky" id="ctSky" aria-hidden="true" />
+    <section className="ab-hero ct-hero" id="contact">
       <div className="ab-w">
-        <span className="ab-k">{c.eyebrow}</span>
-        <h1>{c.title}</h1>
-        <p className="ab-lead">{c.lead}</p>
-        <div className="ct-card" id="ctCard">
-          <form className="ct-s1" id="ctS1" noValidate>
-            <label className="vh" htmlFor="ctMsg">{c.label}</label>
-            <div className="ct-ed">
-              <div className="ct-mir" id="ctMir" aria-hidden="true" />
-              <textarea id="ctMsg" name="message" rows={3} maxLength={4000} placeholder={form.examples[0]} defaultValue="" />
+        <div>
+          <span className="ab-k">{c.eyebrow}</span>
+          <h1>{c.title} <span>{c.titleEnd}</span></h1>
+          <p className="ab-lead">{c.lead}</p>
+          <dl className="ct-alt">
+            <div><dt>{c.phone}</dt><dd><a className="ab-lk" href={`tel:${company.contactPhone}`}><span>{company.contactPhoneDisplay}</span></a></dd></div>
+            <div><dt>{c.careers}</dt><dd><a className="ab-lk" href={href('careers', 'roles')}><span>{c.careersLink}</span><b aria-hidden="true">→</b></a></dd></div>
+          </dl>
+        </div>
+        <div className="ab-card ct-card" id="ctCard" data-step="1">
+          <div className="ct-top"><b>{c.card}</b><span id="ctNo" aria-live="polite">{L.one}</span></div>
+          <form className="ct-s" id="ctS1" noValidate>
+            <label className="ct-l" htmlFor="ctMsg">{c.label}</label>
+            <textarea className="ct-in" id="ctMsg" name="message" rows={4} maxLength={4000} placeholder={form.example} defaultValue="" aria-describedby="ctErr1" />
+            <div className="ct-st" id="ctSt" role="group" aria-label={c.start}>
+              {form.starters.map((s) => <button key={s.label} type="button" data-t={s.text}>{s.label}</button>)}
             </div>
-            <div className="ct-ln" aria-hidden="true" />
-            <div className="ct-got" id="ctGot" aria-live="polite" />
-            <div className="ct-job" id="ctJob" hidden>
-              <div>
-                <b>{c.jobTitle}</b>
-                <p>{c.jobText}</p>
-              </div>
+            <dl className="ct-got" id="ctGot">
+              {(['need', 'industry', 'timing'] as const).map((k) => <div key={k} data-k={k}><dt>{L[k]}</dt><dd>{L.none}</dd></div>)}
+            </dl>
+            <div className="ct-job" id="ctJob" role="status" hidden>
+              <b>{c.jobTitle}</b>
+              <p>{c.jobText}</p>
               <button type="button" className="ab-lk" id="ctJobNo"><span>{c.jobNo}</span></button>
             </div>
             <p className="ct-err" id="ctErr1" role="alert" />
             <div className="ct-bar">
-              <div className="ct-st" id="ctSt" role="group" aria-label={c.start}>
-                {form.starters.map((s) => <button key={s.label} type="button" data-t={s.text}>{s.label}</button>)}
-              </div>
-              <div className="ct-go">
+              <div className="ct-fw">
                 <label className="ct-file">
                   <svg viewBox="0 0 16 16" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 7.5L8 12.5a3.2 3.2 0 0 1-4.5-4.5l5.2-5.2a2.1 2.1 0 0 1 3 3L6.6 11a1 1 0 0 1-1.5-1.5L9.6 5" /></svg>
-                  <span>{c.attach}</span>
+                  <span id="ctFn" data-t={c.attach}>{c.attach}</span>
                   <input type="file" id="ctFile" accept=".pdf,.doc,.docx,.txt" />
                 </label>
-                <button type="submit" className="btn" id="ctNext" data-a={c.next} data-b={c.toCareers}><span className="btn-lb">{c.next}</span><Arrow /></button>
+                <button type="button" className="ct-x" id="ctFx" aria-label={c.removeFile} hidden />
               </div>
+              <button type="submit" className="btn" id="ctNext" data-a={c.next} data-b={c.toCareers}><span className="btn-lb">{c.next}</span><Arrow /></button>
             </div>
           </form>
-          <form className="ct-s2" id="ctS2" noValidate hidden>
+          <form className="ct-s" id="ctS2" noValidate hidden>
             <div className="ct-br">
-              <div className="ct-w">
-                <span className="ct-l">{c.wrote}</span>
-                <button type="button" className="ab-lk" id="ctEdit"><span>{c.edit}</span></button>
-                <blockquote id="ctQuote" />
-              </div>
-              <div className="ct-u">
-                <span className="ct-l">{c.understood}</span>
-                <p className="ct-sum" id="ctSum" />
-                <div className="ct-got" id="ctGot2" />
-                <div className="ct-q"><label htmlFor="ctA" id="ctQ" /><input id="ctA" name="answer" maxLength={400} placeholder={form.optional} /></div>
-              </div>
+              <div className="ct-bh"><span>{c.summary}</span><button type="button" className="ab-lk" id="ctEdit"><span>{c.edit}</span></button></div>
+              <p className="ct-sum" id="ctSum" />
+              <blockquote className="ct-sum" id="ctQuote" />
+              <div className="ct-chips" id="ctGot2" />
             </div>
-            <div className="ct-me">
-              <p className="ct-sen">
-                <span><span>{c.im}</span> <input id="ctName" name="name" autoComplete="name" required maxLength={100} placeholder={c.name} aria-label={c.name} aria-describedby="ctErr2" /></span>
-                <span><span>{c.from}</span> <input id="ctCo" name="company" autoComplete="organization" maxLength={120} placeholder={c.company} aria-label={c.company} /></span>
-                <span><span>{c.reach}</span> <input id="ctEmail" name="email" type="email" autoComplete="email" required maxLength={200} placeholder={c.email} aria-label={c.email} aria-describedby="ctErr2" /></span>
-                <span><span>{c.call}</span> <input id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={c.phone} aria-label={c.phone} /></span>
-              </p>
-              <input className="ct-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-              <p className="ct-err" id="ctErr2" role="alert" />
-              <div className="ct-bar">
-                <p className="ab-note">{c.privacyNote} <a href={href('privacy')}>{c.privacyLink}</a></p>
-                <button type="submit" className="btn" id="ctSend"><span className="btn-lb">{c.send}</span><Arrow /></button>
-              </div>
+            <div className="ct-q ct-f"><label htmlFor="ctA" id="ctQ" /><input className="ct-in" id="ctA" name="answer" maxLength={400} placeholder={form.optional} /></div>
+            <div className="ct-fs">
+              <div className="ct-f"><label htmlFor="ctName">{c.name}</label><input className="ct-in" id="ctName" name="name" autoComplete="name" required maxLength={100} aria-describedby="ctErr2" /></div>
+              <div className="ct-f"><label htmlFor="ctEmail">{c.email}</label><input className="ct-in" id="ctEmail" name="email" type="email" autoComplete="email" required maxLength={200} aria-describedby="ctErr2" /></div>
+              <div className="ct-f"><label htmlFor="ctCo">{c.company}</label><input className="ct-in" id="ctCo" name="company" autoComplete="organization" maxLength={120} placeholder={form.optional} /></div>
+              <div className="ct-f"><label htmlFor="ctTel">{c.tel}</label><input className="ct-in" id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={form.optional} /></div>
+            </div>
+            <input className="ct-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <p className="ct-err" id="ctErr2" role="alert" />
+            <div className="ct-bar">
+              <p className="ab-note">{c.privacyNote} <a href={href('privacy')}>{c.privacyLink}</a></p>
+              <button type="submit" className="btn" id="ctSend"><span className="btn-lb">{c.send}</span><Arrow /></button>
             </div>
           </form>
-          <div className="ct-s3" id="ctS3" role="status" tabIndex={-1} hidden />
+          <div className="ct-s ct-s3" id="ctS3" role="status" tabIndex={-1} hidden />
         </div>
       </div>
       <script type="application/json" id="ctData" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />

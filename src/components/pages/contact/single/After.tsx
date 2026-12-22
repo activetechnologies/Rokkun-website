@@ -1,21 +1,33 @@
-/* contact · section "after": what happens once a message is sent, as a sun climbing over one horizon line. */
-import { content } from '@/content/pages/contact';
+/* contact · section "after": the four steps from an enquiry to work starting, on one line that fills as it enters. */
+import { content, steps } from '@/content/pages/contact';
+import { href } from '@/lib/href';
 
 const c = content.sections.after;
 
 export default function After() {
   return (
-    <section className="ab-band" id="after">
+    <section className="ab-band ab-paper" id="after">
       <div className="ab-w">
-        <div data-rv="">
-          <span className="ab-k">{c.eyebrow}</span>
-          <h2 className="ab-h2">{c.title}</h2>
+        <div className="ab-head" data-rv="">
+          <div>
+            <span className="ab-k">{c.eyebrow}</span>
+            <h2 className="ab-h2">{c.title}</h2>
+          </div>
+          <p className="ab-intro">{c.lead}</p>
         </div>
-        <ol className="ct-af" data-st="">
-          <li><span className="ct-sun" aria-hidden="true" /><h3>{c.one}</h3><p>{c.oneText}</p></li>
-          <li><span className="ct-sun" aria-hidden="true" /><h3>{c.two}</h3><p>{c.twoText}</p></li>
-          <li><span className="ct-sun" aria-hidden="true" /><h3>{c.three}</h3><p>{c.threeText}</p></li>
+        <ol className="ab-card ct-af" data-st="">
+          {steps.map((s) => (
+            <li key={s.title}>
+              <p className="ct-fig">{s.figure}</p>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
         </ol>
+        <div className="ct-ft">
+          <a className="ab-lk" href={href('how-we-work')}><span>{c.link}</span><b aria-hidden="true">→</b></a>
+          <p className="ab-note">{c.note}</p>
+        </div>
       </div>
     </section>
   );
