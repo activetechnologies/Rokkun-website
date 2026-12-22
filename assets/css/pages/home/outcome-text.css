@@ -6,4 +6,9 @@ html body #outcome .pl-cell{height:300px!important}
 #outcome .pl-front .pl-s{font-size:16px!important}
 html body #outcome .pl-b{font:400 16px/1.6 Inter,Arial,sans-serif!important;letter-spacing:0;color:#4A5872!important}
 #outcome .pl-back .pl-h2{display:none}
+/* brand gradient line along the top: draws in on hover, keyboard focus and while the card is flipped */
+#outcome .pl-cell{position:relative}
+#outcome .pl-cell::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;z-index:2;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#outcome .pl-cell:hover::before,#outcome .pl-cell:focus-visible::before,#outcome .pl-cell[aria-expanded="true"]::before{transform:scaleX(1)}
 }
+@media(prefers-reduced-motion:reduce){#outcome .pl-cell::before{transition:none}}
