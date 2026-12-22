@@ -562,60 +562,72 @@
 
 /* ===== Remote teams · desktop styles for this page's own blocks (21 Dec 2026) ===== */
 
-/* ---------- 5 · shape your team (v2, cleaner): one card on the white-band stage; tabs are its top edge,
-   the team as a three-column table, the first weeks beside it, who leads what along the bottom ---------- */
-.tmx{border-radius:20px;background:#F7F8FB;padding:20px}
-.tmx-cd{border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);overflow:hidden}
-.tmx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(23,44,80,.08);border-bottom:1px solid rgba(23,44,80,.08)}
-.tmx-t{position:relative;display:flex;align-items:baseline;gap:10px;padding:18px 24px;border:0;background:#F7F8FB;font:inherit;text-align:left;cursor:pointer;transition:background .25s var(--E)}
-.tmx-t::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
-.tmx-t:first-child::before{left:12px}.tmx-t:last-child::before{right:12px}
-.tmx-t small{flex:none;font:500 13px/1 Inter,Arial,sans-serif;color:#6B7790}
-.tmx-t b{font:500 18px/1.3 "Space Grotesk",Inter,sans-serif;letter-spacing:-.2px;color:#6B7790;transition:color .25s var(--E),transform .25s var(--E)}
-.tmx-t:hover b{color:var(--ink);transform:translateX(4px)}
-.tmx-t.on{background:#fff;margin-bottom:-1px;padding-bottom:19px}.tmx-t.on::before{transform:scaleX(1)}.tmx-t.on small{color:#143DB2}.tmx-t.on b{color:var(--ink)}
-.tmx-t:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
-.tmx-p{background:#fff}
-.tmx-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 32px 4px}
-.tmx-q{margin:0;font:500 24px/1.25 "Space Grotesk",Inter,sans-serif;letter-spacing:-.4px;color:var(--ink);transition:opacity .22s var(--E)}
-.tmx-smp{flex:none;padding:4px 8px;border-radius:4px;background:#F2F4F7;font:500 13px/1.2 Inter,Arial,sans-serif;color:#56627A}
-.tmx-bd{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;padding:20px 32px 32px}
-.tmx-ro{list-style:none;margin:0;padding:0}
-.tmx-r,.tmx-th{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
-.tmx-th{padding:0 0 10px;border-bottom:1px solid rgba(23,44,80,.1)}
-.tmx-th span{font:500 13px/1.3 Inter,Arial,sans-serif;color:#6B7790}
-.tmx-r{padding:16px 0;border-bottom:1px solid rgba(23,44,80,.08)}
-.tmx-r:last-child{border-bottom:0}
-.tmx-c1{display:flex;align-items:center;gap:12px;min-width:0}
-.tmx-c1 p{display:flex;flex-direction:column;gap:2px;margin:0;min-width:0}
-.tmx-ic{flex:none;width:32px;height:32px;border-radius:50%;background:#E9EFFE;display:grid;place-items:center}
-.tmx-ic svg{width:15px;height:15px;fill:none;stroke:#143DB2;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- 5 · shape your team (v3, 22 Dec 2026): a live team map. Goal switch on top; your side, the goal and the
+   Rokkun pod as nodes on the white-band stage, joined by drawn lines that carry work in and reviews out ---------- */
+.tmx{border-radius:20px;background:#F7F8FB;padding:28px 32px 0;overflow:hidden}
+.tmx-seg{display:flex;width:max-content;max-width:100%;margin:0 auto 28px;padding:4px;gap:4px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
+.tmx-t{position:relative;padding:10px 16px;border:0;border-radius:6px;background:none;font:500 15px/1.2 Inter,Arial,sans-serif;color:#56627A;cursor:pointer;white-space:nowrap;transition:background .25s var(--E),color .25s var(--E)}
+.tmx-t::before{content:"";position:absolute;top:0;left:2px;right:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+.tmx-t:hover{color:var(--ink)}
+.tmx-t.on{background:#F2F4F7;color:var(--ink)}.tmx-t.on::before{transform:scaleX(1)}
+.tmx-t:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
+.tmx-map{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:stretch;padding:0 0 32px}
+.tmx-ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.tmx-ln path{fill:none;stroke:#C9D3E6;stroke-width:1.5}
+.tmx-ln path.y{stroke-dasharray:4 4}
+.tmx-ln circle{fill:#386AF8}
+.tmx-ln circle.y{fill:#7FD0D8}
+.tmx-col,.tmx-goal{position:relative;z-index:1}
+.tmx-k,.tmx-k2{margin:0 0 14px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
+.tmx-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tmx-n{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1);transition:box-shadow .4s var(--E),background .4s var(--E)}
+.tmx-n.hit{box-shadow:inset 0 0 0 1.5px #386AF8}
+.tmx-n p{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0}
+.tmx-nh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.tmx-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#E9EFFE}
+.tmx-av svg{width:15px;height:15px;fill:none;stroke:#143DB2;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tmx-n.you .tmx-av{background:#172C50}.tmx-n.you .tmx-av svg{stroke:#fff}
 .tmx-rn{font:600 15px/1.3 Inter,Arial,sans-serif;color:var(--ink)}
-.tmx-sn{font:500 13px/1.3 Inter,Arial,sans-serif;color:#6B7790}
-.tmx-fc{margin:0;font:400 15px/1.5 Inter,Arial,sans-serif;color:var(--body)}
-.tmx-ai{display:flex;align-items:flex-start;gap:8px;margin:0;font:500 14px/1.45 Inter,Arial,sans-serif;color:#143DB2}
+.tmx-sn{font:500 13px/1.3 Inter,Arial,sans-serif;font-style:normal;color:#6B7790}
+.tmx-fc{font:400 14px/1.45 Inter,Arial,sans-serif;color:var(--body)}
+.tmx-goal{padding:28px;border-radius:20px;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 8px 28px rgba(56,106,248,.10)}
+.tmx-gk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
+.tmx-smp{padding:4px 8px;border-radius:4px;background:#F2F4F7;font:500 12px/1.2 Inter,Arial,sans-serif;color:#56627A}
+.tmx .tmx-q{margin:0 0 22px;font:500 24px/1.25 "Space Grotesk",Inter,sans-serif;letter-spacing:-.4px;color:var(--ink);transition:opacity .22s var(--E)}
+.tmx-ms{position:relative;list-style:none;margin:0 0 20px;padding:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tmx-ms::before{content:"";position:absolute;top:4px;left:5px;right:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}
+.tmx-ms li{position:relative;display:flex;flex-direction:column;gap:4px}
+.tmx-ms li::before{content:"";position:absolute;top:-15px;left:0;width:10px;height:10px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1.5px #386AF8}
+.tmx-w{font:600 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
+.tmx-m{font:500 14px/1.4 Inter,Arial,sans-serif;color:var(--ink)}
+.tmx-ai{display:flex;align-items:flex-start;gap:8px;margin:0;padding-top:14px;border-top:1.5px dashed #D3DAE6;font:500 14px/1.45 Inter,Arial,sans-serif;color:#143DB2}
 .tmx-ai i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:4px;background:#E9EFFE;display:grid;place-items:center}
 .tmx-ai i svg{width:10px;height:10px;fill:none;stroke:#143DB2;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.tmx-sd{padding-left:32px;border-left:1px solid rgba(23,44,80,.08)}
-.tmx-k,.hrx-k{margin:0 0 12px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#6B7790}
-.tmx-sd .tmx-k{padding-bottom:10px;margin-bottom:18px;border-bottom:1px solid rgba(23,44,80,.1)}
-.tmx-ms{position:relative;list-style:none;margin:0;padding:0 0 0 22px}
-.tmx-ms::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8)}
-.tmx-ms li{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 0 22px}
-.tmx-ms li:last-child{padding-bottom:0}
-.tmx-ms li::before{content:"";position:absolute;left:-22px;top:3px;width:10px;height:10px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1.5px #386AF8}
-.tmx-w{font:600 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
-.tmx-m{font:500 15px/1.45 Inter,Arial,sans-serif;color:var(--ink)}
-.tmx-wh{display:grid;grid-template-columns:1fr 1fr;background:#F7F8FB;border-top:1px solid rgba(23,44,80,.08)}
+.tmx-wh{display:grid;grid-template-columns:1fr 1fr;margin:0 -32px;border-top:1px solid rgba(23,44,80,.08);background:#fff}
 .tmx-wh p{display:flex;flex-direction:column;gap:4px;margin:0;padding:18px 32px}
 .tmx-wh p+p{border-left:1px solid rgba(23,44,80,.08)}
 .tmx-wh small{font:600 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
 .tmx-wh span{font:400 15px/1.5 Inter,Arial,sans-serif;color:var(--ink)}
-/* switching: the people and the weeks fade out, refill, then rise in turn */
-.tmx-r>*,.tmx-ms li{transition:opacity .35s var(--E),transform .45s var(--E);transition-delay:calc(var(--j,0) * 60ms)}
-.tmx-p.sw .tmx-r>*,.tmx-p.sw .tmx-ms li{opacity:0;transform:translateY(6px);transition-delay:0s;transition-duration:.18s}
-.tmx-p.sw .tmx-q{opacity:0}
+/* switching: the pod and the weeks fade out, refill, then rise in turn */
+.tmx-n.pod,.tmx-ms li{transition:opacity .35s var(--E),transform .45s var(--E),box-shadow .4s var(--E);transition-delay:calc(var(--j,0) * 60ms)}
+.tmx-map.sw .tmx-n.pod,.tmx-map.sw .tmx-ms li{opacity:0;transform:translateX(8px);transition-delay:0s;transition-duration:.18s}
+.tmx-map.sw .tmx-q{opacity:0}
+/* v4 (22 Dec 2026): no lines. The goal on the left, the people who join as a 2x2 grid of profile cards on the right */
+.tmx-goal{display:flex;flex-direction:column}
+.tmx-goal .tmx-ms{grid-template-columns:1fr;gap:16px;padding:0 0 0 22px;margin-bottom:auto}
+.tmx-goal .tmx-ms::before{left:4px;right:auto;top:4px;bottom:4px;width:2px;height:auto;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8)}
+.tmx-goal .tmx-ms li::before{top:3px;left:-22px}
+.tmx-goal .tmx-ai{margin-top:24px}
+.tmx-cp{display:flex;flex-direction:column}
+.tmx-cp .tmx-ul{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.tmx-cp .tmx-n{flex-direction:column;gap:14px;padding:20px;transition:transform .25s var(--E),box-shadow .25s var(--E)}
+.tmx-cp .tmx-av{width:40px;height:40px}.tmx-cp .tmx-av svg{width:18px;height:18px}
+.tmx-cp .tmx-nh{flex-direction:column;align-items:flex-start;gap:6px}
+.tmx-cp .tmx-sn{padding:2px 8px;border-radius:4px;background:#F2F4F7;color:#56627A}
+.tmx-cp .tmx-rn{font-size:16px}
 .tmx-f{justify-content:flex-start;gap:16px}.tmx-f p,.hrx-f p{margin:0}
+@media (max-width:1180px){.tmx{padding:24px 24px 0}.tmx-map{gap:24px}.tmx-goal{padding:22px}.tmx-q{font-size:21px}.tmx-wh{margin:0 -24px}.tmx-wh p{padding:16px 24px}.tmx-t{padding:10px 12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.tmx *{transition:none!important}}
 
 /* ---------- 6 · your hours, overlapped: cities as the selectable list; the ribbon card (white on the grey band) ---------- */
 .hrx{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;align-items:start}
@@ -673,7 +685,7 @@
 .hrx-f{justify-content:flex-start;gap:16px}
 
 @media (max-width:1180px){
- .tmx-bd{grid-template-columns:minmax(0,1fr) 210px;gap:32px;padding:20px 24px 28px}.tmx-hd{padding:24px 24px 4px}.tmx-wh p{padding:16px 24px}.tmx-sd{padding-left:24px}.tmx-t b{font-size:16px}.tmx-t{padding:16px 18px}.tmx-t.on{padding-bottom:17px}.tmx-r,.tmx-th{gap:16px}
+
  .hrx{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px}.hrx-i b{font-size:17px}
  .hrx-row,.hrx-ax{grid-template-columns:104px minmax(0,1fr)}.hrx-ovl{left:120px}
  .hrx-ev{grid-template-columns:1fr}.hrx-ev li+li{padding-left:0;border-left:0;border-top:1.5px dashed #D3DAE6}.hrx-ev li{padding:12px 0}

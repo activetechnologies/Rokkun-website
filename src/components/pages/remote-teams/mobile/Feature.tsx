@@ -21,7 +21,7 @@ export default function Feature() {
               <div className="rk-ct-t">
                 <p className="rk-ct-n">
                   <b>{"01"}
-                  </b>{" "}{c.team.s04}
+                  </b>{" "}{c.feature.s04}
                   <em className="rk-ct-tg">{c.offer.day1}
                   </em>
                 </p>
@@ -32,7 +32,7 @@ export default function Feature() {
                 <p className="rk-ct-ol">{c.feature.techniques}
                 </p>
                 <ul className="rk-ct-o">
-                  <li>{c.team.teamPlan}
+                  <li>{c.feature.teamPlan}
                   </li>
                 </ul>
               </div>
@@ -85,7 +85,7 @@ export default function Feature() {
               <div className="rk-ct-t">
                 <p className="rk-ct-n">
                   <b>{"02"}
-                  </b>{" "}{c.team.s04}
+                  </b>{" "}{c.feature.s04}
                   <em className="rk-ct-tg">{c.feature.days2To4}
                   </em>
                 </p>
@@ -149,7 +149,7 @@ export default function Feature() {
               <div className="rk-ct-t">
                 <p className="rk-ct-n">
                   <b>{"03"}
-                  </b>{" "}{c.team.s04}
+                  </b>{" "}{c.feature.s04}
                   <em className="rk-ct-tg">{c.team.day5}
                   </em>
                 </p>
@@ -213,7 +213,7 @@ export default function Feature() {
               <div className="rk-ct-t">
                 <p className="rk-ct-n">
                   <b>{"04"}
-                  </b>{" "}{c.team.s04}
+                  </b>{" "}{c.feature.s04}
                   <em className="rk-ct-tg">{c.feature.everyWeek}
                   </em>
                 </p>
@@ -275,7 +275,7 @@ export default function Feature() {
             </article>
           </div>
           <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.team.previous}>
+            <button type="button" className="rk-ct-pv" aria-label={c.feature.previous}>
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M13 8H3M7 4L3 8l4 4" />
               </svg>
@@ -285,7 +285,7 @@ export default function Feature() {
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
             </button>
-            <span className="rk-ct-cn">{c.team.s1Of4}
+            <span className="rk-ct-cn">{c.feature.s1Of4}
             </span>
           </div>
         </div>{" "}

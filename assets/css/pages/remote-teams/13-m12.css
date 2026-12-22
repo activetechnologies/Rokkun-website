@@ -1821,28 +1821,54 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 /* ===== Remote teams · phone and tablet styles for this page's own blocks (21 Dec 2026) ===== */
 
-/* ---------- 5 · shape your team: the team inside the card track window ---------- */
-.tmm{list-style:none;margin:0;padding:4px 0;display:flex;flex-direction:column;gap:6px}
-.tmm-r{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.07)}
-.tmm-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:0}
-.tmm-h b{font:600 14px/1.3 Inter,Arial,sans-serif;color:#172C50}
-.tmm-h em{padding:2px 6px;border-radius:4px;background:#F2F4F7;font:500 12px/1.3 Inter,Arial,sans-serif;font-style:normal;color:#56627A;white-space:nowrap}
-.tmm-ic{flex:none;width:24px;height:24px;border-radius:6px;background:#E9EFFE;display:grid;place-items:center}
-.tmm-ic svg{width:13px;height:13px;fill:none;stroke:#143DB2;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.tmm-f{font:400 13px/1.45 Inter,Arial,sans-serif;color:#4A5872}
-.tmm-ai{display:block;font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
-.tmm-ai i{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:6px;border-radius:4px;background:#E9EFFE;vertical-align:-3px}
-.tmm-ai i svg{width:10px;height:10px;fill:none;stroke:#143DB2;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.tmm-k{margin:14px 0 8px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
-.tmm-ms{list-style:none;margin:0;padding:0;border-top:1px solid rgba(23,44,80,.08)}
-.tmm-ms li{display:block;padding:8px 0;border-bottom:1px solid rgba(23,44,80,.08)}
-.tmm-ms small{display:block;font:600 12px/1.3 Inter,Arial,sans-serif;color:#143DB2}
-.tmm-ms span{display:block;font:500 13px/1.4 Inter,Arial,sans-serif;color:#172C50}
-.tmm-who{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid rgba(23,44,80,.12)}
-.tmm-who li{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid rgba(23,44,80,.12)}
-.tmm-who small{font:600 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
-.tmm-who span{font:400 15px/1.45 Inter,Arial,sans-serif;color:#172C50}
-@media (min-width:720px){.tmm-who{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
+/* ---------- 5 · shape your team (v3 team map, stacked): goal switch as a 2x2 segmented grid, then the goal card,
+   the Rokkun pod and your side, joined by a short vertical connector; the desktop lines are not drawn here ---------- */
+#team .tmx{border-radius:16px;background:#F7F8FB;padding:16px 16px 0;overflow:hidden}
+#team .tmx-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 20px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
+#team .tmx-t{position:relative;min-height:44px;padding:8px 10px;border:0;border-radius:6px;background:none;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A;text-align:center}
+#team .tmx-t::before{content:"";position:absolute;top:0;left:2px;right:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#team .tmx-t.on{background:#F2F4F7;color:#172C50}#team .tmx-t.on::before{transform:scaleX(1)}
+#team .tmx-map{display:flex;flex-direction:column;gap:0;padding:0 0 20px}
+#team .tmx-ln{display:none}
+#team .tmx-goal{order:-1;padding:18px 16px;border-radius:16px;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 6px 20px rgba(56,106,248,.08)}
+#team .tmx-col{position:relative;padding-top:24px}
+#team .tmx-sn{padding:1px 6px;border-radius:4px;background:#F2F4F7;color:#56627A}
+#team .tmx-cp{order:0}#team .tmx-cy{order:1}
+#team .tmx-gk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
+#team .tmx-smp{padding:2px 6px;border-radius:4px;background:#F2F4F7;font:500 12px/1.3 Inter,Arial,sans-serif;color:#56627A}
+#team .tmx-goal .tmx-q{margin:0 0 16px;font:500 20px/1.3 "Space Grotesk",Inter,sans-serif;color:#172C50;transition:opacity .22s}
+#team .tmx-k,#team .tmx-k2{margin:0 0 10px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
+#team .tmx-ms{position:relative;list-style:none;margin:0 0 14px;padding:0 0 0 20px;display:flex;flex-direction:column;gap:12px}
+#team .tmx-ms::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:2px;border-radius:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8)}
+#team .tmx-ms li{position:relative;display:flex;flex-direction:column;gap:2px}
+#team .tmx-ms li::before{content:"";position:absolute;left:-20px;top:3px;width:10px;height:10px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1.5px #386AF8}
+#team .tmx-w{font:600 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
+#team .tmx-m{font:500 14px/1.4 Inter,Arial,sans-serif;color:#172C50}
+#team .tmx-ai{display:flex;align-items:flex-start;gap:8px;margin:0;padding-top:12px;border-top:1.5px dashed #D3DAE6;font:500 13px/1.45 Inter,Arial,sans-serif;color:#143DB2}
+#team .tmx-ai i{flex:none;width:18px;height:18px;border-radius:4px;background:#E9EFFE;display:grid;place-items:center}
+#team .tmx-ai i svg{width:10px;height:10px;fill:none;stroke:#143DB2;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+#team .tmx-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#team .tmx-n{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1)}
+#team .tmx-n p{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0}
+#team .tmx-nh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+#team .tmx-av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#E9EFFE}
+#team .tmx-av svg{width:13px;height:13px;fill:none;stroke:#143DB2;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#team .tmx-n.you .tmx-av{background:#172C50}#team .tmx-n.you .tmx-av svg{stroke:#fff}
+#team .tmx-rn{font:600 14px/1.3 Inter,Arial,sans-serif;color:#172C50}
+#team .tmx-sn{font:500 12px/1.3 Inter,Arial,sans-serif;font-style:normal;color:#6B7790}
+#team .tmx-fc{font:400 13px/1.45 Inter,Arial,sans-serif;color:#4A5872}
+#team .tmx-n.pod,#team .tmx-ms li{transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--j,0) * 60ms)}
+#team .tmx-map.sw .tmx-n.pod,#team .tmx-map.sw .tmx-ms li{opacity:0;transform:translateY(6px);transition-delay:0s;transition-duration:.18s}
+#team .tmx-map.sw .tmx-q{opacity:0}
+#team .tmx-wh{display:flex;flex-direction:column;margin:0 -16px;border-top:1px solid rgba(23,44,80,.08);background:#fff}
+#team .tmx-wh p{display:flex;flex-direction:column;gap:4px;margin:0;padding:14px 16px}
+#team .tmx-wh p+p{border-top:1px solid rgba(23,44,80,.08)}
+#team .tmx-wh small{font:600 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
+#team .tmx-wh span{font:400 14px/1.5 Inter,Arial,sans-serif;color:#172C50}
+@media (min-width:600px){#team .tmx{padding:24px 24px 0;border-radius:20px}#team .tmx-seg{grid-template-columns:repeat(4,1fr)}#team .tmx-wh{margin:0 -24px;flex-direction:row}#team .tmx-wh p{flex:1;padding:16px 24px}#team .tmx-wh p+p{border-top:0;border-left:1px solid rgba(23,44,80,.08)}}
+@media (min-width:720px){#team .tmx-ms{flex-direction:row;padding:14px 0 0;gap:14px}#team .tmx-ms li{flex:1}#team .tmx-ms::before{left:5px;right:5px;top:4px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}#team .tmx-ms li::before{left:0;top:-15px}
+ #team .tmx-cp .tmx-ul{display:grid;grid-template-columns:1fr 1fr}#team .tmx-cy .tmx-ul{display:grid;grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){#team .tmx *{transition:none!important}}
 
 /* ---------- 6 · your hours, overlapped: city switch (segmented, white on the grey band) over one white card ---------- */
 .hrm-cs{display:flex;gap:4px;padding:4px;margin:0 0 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08);overflow-x:auto;scrollbar-width:none;scroll-padding-left:4px}
