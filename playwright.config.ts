@@ -1,5 +1,6 @@
 /**
  * Browser tests on the exported site (run `npm run build` first).
+ * Set BASE_URL to test a deployed site instead (for example the staging address).
  * Uses the installed Google Chrome (GitHub's Ubuntu runners have it; set CHROME_PATH elsewhere).
  */
 import { defineConfig } from '@playwright/test';
@@ -13,9 +14,9 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' } },
   use: {
-    baseURL: 'http://localhost:4400',
+    baseURL: process.env.BASE_URL ?? 'http://localhost:4400',
     launchOptions: { executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] },
     reducedMotion: 'reduce',
   },
-  webServer: { command: 'npx serve out -l 4400 --no-port-switching', url: 'http://localhost:4400', reuseExistingServer: true, timeout: 60_000 },
+  webServer: process.env.BASE_URL ? undefined : { command: 'npx serve out -l 4400 --no-port-switching', url: 'http://localhost:4400', reuseExistingServer: true, timeout: 60_000 },
 });
