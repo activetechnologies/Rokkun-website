@@ -1100,4 +1100,20 @@ html body section.hero.hx .lead{font:400 clamp(19px,2.7vh,22px)/1.55 Inter,Arial
 .mvx-nt{padding:20px 40px 22px;background:#F7F8FB;border-top:1px solid rgba(23,44,80,.06);font-size:14.5px}
 .mvx-ni{background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
 @media (max-width:1180px){.mvx-t{padding:24px 20px 22px}.mvx-l{font-size:48px}.mvx-ph{padding:30px 28px 24px}.mvx-c{padding:26px 28px 30px}.mvx-nt{padding:18px 28px}}
+
+/* 22 Dec: MOVE type scale: titles 17-26px, all running text and lists 14px, labels 13px */
+.mvx-l{font-size:48px}
+.mvx-n small{font-size:12.5px}
+.mvx-n b{font-size:17px;letter-spacing:-.2px}
+.mvx-q b{font-size:26px;letter-spacing:-.5px}
+.mvx-q small,.mvx-k,.mvx-m dt{font-size:13px}
+.mvx-m dd{font-size:14px;font-weight:500}
+.mvx-d{font-size:14px;line-height:1.65}
+.mvx-gl li{font-size:14px;line-height:1.5;padding:10px 0}
+.mvx-gl li:first-child{padding-top:0}
+.mvx-gt b{font-size:18px}
+.mvx-gc .mvx-d,.mvx-gc p{font-size:14px;line-height:1.65}
+.mvx-s a,.mvx-s .lk{font-size:14px}
+.mvx-nt{font-size:14px}
+@media (max-width:1180px){.mvx-l{font-size:44px}}
 }
