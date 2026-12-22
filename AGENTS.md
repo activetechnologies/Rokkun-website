@@ -103,7 +103,7 @@ Cloudflare builds every push (Workers with static assets, `wrangler.jsonc`: buil
 branch gets a preview address. Go-live is a separate production project or environment with
 `SITE_ENV=production`, after the open facts are confirmed and the privacy and terms pages have real text.
 
-The contact form is the only server code: `worker/index.ts`, run for `/api/*` only. Its secrets are set in Cloudflare; see `docs/CONTACT-FORM.md`.
+The contact form is the only server code: `worker/index.ts`, run for `/api/*` only. It passes enquiries to Deskmate with one secret set in Cloudflare; see `docs/CONTACT-FORM.md`.
 
 ## Go-live checklist
 

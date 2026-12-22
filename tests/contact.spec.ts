@@ -169,86 +169,69 @@ test('the country list searches, says when nothing fits, and closes without chan
 });
 
 test.describe('server', () => {
-  /** Public DNS: nowhere.test does not exist, nomail.test refuses mail, slow.test does not answer. */
+  /** Stands in for public DNS (nowhere.test does not exist, nomail.test refuses mail, slow.test does not answer) and for Deskmate. */
   const real = globalThis.fetch;
+  let calls: { path: string; key: string | null; body: Record<string, unknown> }[] = [];
+  let answer: () => Response = () => Response.json({ sent: true });
   test.beforeAll(() => {
-    globalThis.fetch = async (u) => {
-      const name = new URL(String(u)).searchParams.get('name');
+    globalThis.fetch = async (u, init) => {
+      const url = new URL(String(u));
+      if (url.host === 'deskmate.test') {
+        calls.push({ path: url.pathname, key: new Headers(init?.headers).get('x-website-key'), body: JSON.parse(String(init?.body)) });
+        return answer();
+      }
+      const name = url.searchParams.get('name');
       if (name === 'slow.test') throw new Error('timeout');
       return Response.json(name === 'nowhere.test' ? { Status: 3 } : { Status: 0, Answer: [{ type: 15, data: name === 'nomail.test' ? '0 .' : '10 mx.site.test.' }] });
     };
   });
+  test.beforeEach(() => { calls = []; answer = () => Response.json({ sent: true }); });
   test.afterAll(() => { globalThis.fetch = real; });
-  const post = (body: unknown, env: Partial<Env> = {}, headers: Record<string, string> = {}, path = '/api/enquiry') => {
+  const env: Partial<Env> = { DESKMATE_URL: 'https://deskmate.test', DESKMATE_KEY: 'shared-key', SITE_ENV: 'staging' };
+  const post = (body: unknown, e: Partial<Env> = env, headers: Record<string, string> = {}, path = '/api/enquiry') => {
     const s = JSON.stringify(body);
-    return worker.fetch(new Request(`https://site.test${path}`, { method: 'POST', body: s, headers: { Origin: 'https://site.test', 'Content-Length': String(s.length), ...headers } }), env as Env);
+    return worker.fetch(new Request(`https://site.test${path}`, { method: 'POST', body: s, headers: { Origin: 'https://site.test', 'Content-Length': String(s.length), ...headers } }), e as Env);
   };
   const good = { message: TEXT, name: 'Priya Rao', email: 'priya@example.com', company: 'Rao Hospitals', need: 'AI' };
-  const inbox = (fail = false) => {
-    const mails: Record<string, unknown>[] = [];
-    return { mails, env: { CONTACT_TO: 'in@site.test', CONTACT_FROM: 'web@site.test', EMAIL: { send: async (m: unknown) => { if (fail) throw new Error('no'); mails.push(m as Record<string, unknown>); } } } };
-  };
 
-  test('sends one email with the visitor as the reply address', async () => {
-    const { mails, env } = inbox();
-    const r = await post({ ...good, company: 'Rao\r\nBcc: x@y.z' }, env);
+  test('hands the enquiry to Deskmate once, with the shared key', async () => {
+    const r = await post({ ...good, company: 'Rao\r\nBcc: x@y.z', country: 'India', file: { name: 'brief.pdf', data: 'eA==' } });
     expect(await r.json()).toEqual({ sent: true });
-    expect(mails).toHaveLength(2);
-    expect(mails[0]).toMatchObject({ to: 'in@site.test', replyTo: 'priya@example.com', subject: 'Enquiry: AI, Rao Bcc: x@y.z' });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ path: '/api/website/enquiry', key: 'shared-key', body: { email: 'priya@example.com', company: 'Rao Bcc: x@y.z', country: 'India', email_type: 'Work', file: { name: 'brief.pdf' } } });
   });
   test('checks that the email domain takes mail, and lets the visitor through when DNS is silent', async () => {
     const mail = async (email: string) => (await (await post({ email }, {}, {}, '/api/enquiry/check')).json()).mail;
     expect(await Promise.all(['a@site.test', 'a@nowhere.test', 'a@nomail.test', 'a@slow.test', 'a'].map(mail))).toEqual([true, false, false, null, null]);
-    const { mails, env } = inbox();
-    expect((await post({ ...good, email: 'a@nowhere.test' }, env)).status).toBe(400);
-    await post({ ...good, email: 'a@gmail.com', country: 'India' }, env);
-    expect(mails.filter((m) => m.to === 'in@site.test')).toHaveLength(1);
-    expect(mails[0].text).toContain('Email type: Personal\nCountry: India');
+    expect((await post({ ...good, email: 'a@nowhere.test' })).status).toBe(400);
+    expect(calls).toHaveLength(0);
+    await post({ ...good, email: 'a@gmail.com' });
+    expect(calls[0].body.email_type).toBe('Personal');
   });
-  test('confirms to the visitor without repeating what was typed', async () => {
-    const { mails, env } = inbox();
-    await post({ ...good, message: 'Buy cheap watches at spam.test today' }, env);
-    expect(mails[1]).toMatchObject({ to: 'priya@example.com', subject: 'We have your enquiry' });
-    expect(mails[1].text).toMatch(/^Hello Priya,/);
-    expect(mails[1].text).not.toContain('spam.test');
-    await post({ ...good, name: 'visit-www.spam.test now' }, env);
-    expect(mails[3].text).toMatch(/^Hello,/);
-  });
-  test('an undeliverable confirmation is reported once, and the enquiry still counts as sent', async () => {
-    const { mails, env } = inbox();
-    const send = async (m: unknown) => {
-      if ((m as { to: string }).to === 'priya@example.com') throw Object.assign(new Error('no'), { code: 'E_RECIPIENT_SUPPRESSED' });
-      mails.push(m as Record<string, unknown>);
-    };
-    expect(await (await post(good, { ...env, EMAIL: { send } })).json()).toEqual({ sent: true });
-    expect(mails.map((m) => m.to)).toEqual(['in@site.test', 'in@site.test']);
-    expect(mails[1].subject).toContain('priya@example.com');
-  });
-  test('a bounce event is reported to the inbox, and never starts a loop', async () => {
-    const { mails, env } = inbox();
-    const done: string[] = [];
-    const event = (kind: string, recipient: string, subject = 'We have your enquiry') => ({
-      body: { type: `cf.email.sending.message.${kind}`, payload: { recipient, subject, delivery: { smtpResponse: '550 no such user' } } }, ack: () => { done.push('ack'); }, retry: () => { done.push('retry'); },
-    });
-    await worker.queue({ messages: [event('bounced', 'fake@example.com'), event('delivered', 'ok@example.com'), event('bounced', 'in@site.test'), event('bounced', 'x@example.com', 'Other mail')] }, env as unknown as Env);
-    expect(mails).toHaveLength(1);
-    expect(mails[0].text).toContain('550 no such user');
-    await worker.queue({ messages: [event('bounced', 'fake@example.com')] }, inbox(true).env as unknown as Env);
-    expect(done).toEqual(['ack', 'ack', 'ack', 'ack', 'retry']);
+  test('passes on the reading, and only answers from our own lists', async () => {
+    answer = () => Response.json({ kind: 'enquiry', need: 'Made up', industry: 'Healthcare', timing: 'March', summary: 'You want help.', question: 'Which system?', answers: ['SAP', 'Tally', 'Email', 'Paper', 'Other'] });
+    const o = await (await post({ message: TEXT }, env, {}, '/api/enquiry/read')).json();
+    expect(o).toMatchObject({ kind: 'enquiry', need: '', industry: 'Healthcare', question: 'Which system?' });
+    expect(o.answers).toHaveLength(4);
+    expect(calls[0].body.industries).toContain('Healthcare');
+    answer = () => Response.json({ error: 'unavailable' }, { status: 503 });
+    expect((await post({ message: TEXT }, env, {}, '/api/enquiry/read')).status).toBe(503);
   });
   test('reports a failed send, and never claims success', async () => {
-    expect((await post(good, inbox(true).env)).status).toBe(502);
+    for (const bad of [() => Response.json({ error: 'unavailable' }, { status: 502 }), () => Response.json({ error: 'key' }, { status: 401 }), () => new Response('<h1>Maintenance</h1>'), () => { throw new Error('down'); }]) {
+      answer = bad;
+      expect((await post(good)).status).toBe(502);
+    }
     expect((await post(good, { SITE_ENV: 'production' })).status).toBe(503);
     expect(await (await post(good, { SITE_ENV: 'staging' })).json()).toEqual({ sent: false, preview: true });
   });
   test('refuses bad addresses, other sites, wrong files and too many requests', async () => {
-    const { mails, env } = inbox();
-    expect((await post({ ...good, email: 'a@b.co, c@d.co' }, env)).status).toBe(400);
+    expect((await post({ ...good, email: 'a@b.co, c@d.co' })).status).toBe(400);
     expect((await post(good, env, { Origin: 'https://other.test' })).status).toBe(403);
-    expect((await post({ ...good, file: { name: 'a.exe', data: 'eA==' } }, env)).status).toBe(400);
+    expect((await post({ ...good, file: { name: 'a.exe', data: 'eA==' } })).status).toBe(400);
     expect((await post(good, { ...env, LIMIT: { limit: async () => ({ success: false }) } })).status).toBe(429);
-    expect((await post({ ...good, website: 'spam' }, env)).status).toBe(200); // bots are told it worked
-    expect(mails).toHaveLength(0);
+    expect((await post({ ...good, website: 'spam' })).status).toBe(200); // bots are told it worked
+    expect(calls).toHaveLength(0);
     expect((await post({ message: TEXT }, {}, {}, '/api/enquiry/read')).status).toBe(503);
   });
 });
