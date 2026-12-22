@@ -101,7 +101,7 @@
 .ct-of:has(.ct-ad:empty) .ct-tm{grid-row:1}
 .ct-tm b{font-weight:600;color:#172C50;font-variant-numeric:tabular-nums}
 .ct-jobs{margin-top:32px;font-size:16px}
-.ct-jobs .ab-lk{display:inline;margin-left:4px}
+.ct-jobs .ab-lk{display:inline;margin-left:4px;white-space:nowrap}
 .ct-jobs .ab-lk b{display:inline-block;margin-left:6px}
 .ct-gl{margin:0;text-align:center}
 .ct-gl canvas{display:block;width:100%;aspect-ratio:1;cursor:grab}
