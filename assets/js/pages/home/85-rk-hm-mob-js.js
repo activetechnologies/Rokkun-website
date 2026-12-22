@@ -9,7 +9,7 @@ var tick=false;function frame(){tick=false;JOBS.forEach(function(j){if(j.on)j.fn
 function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 function onView(el,fn,th){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn(e.target);io.unobserve(e.target)}})},{threshold:th||.25});io.observe(el)}
 /* odometer figures */
-$$('.hmw [data-od]').forEach(function(b){var t=b.textContent,di=0;b.setAttribute('aria-label',t);b.innerHTML='<span class="od" aria-hidden="true">'+t.split('').map(function(c){if(/[0-9]/.test(c)){var col='';for(var d=0;d<=9;d++)col+='<i>'+d+'</i>';return '<span class="dg" style="--di:'+(di++)+'"><span data-v="'+c+'">'+col+'</span></span>'}return c}).join('')+'</span>';
+$$('.hmw [data-od]').forEach(function(b){var t=b.textContent,di=0;b.setAttribute('role','img');b.setAttribute('aria-label',t);b.innerHTML='<span class="od" aria-hidden="true">'+t.split('').map(function(c){if(/[0-9]/.test(c)){var col='';for(var d=0;d<=9;d++)col+='<i>'+d+'</i>';return '<span class="dg" style="--di:'+(di++)+'"><span data-v="'+c+'">'+col+'</span></span>'}return c}).join('')+'</span>';
  onView(b,function(){$$('.dg>span',b).forEach(function(s){s.style.setProperty('--n',s.dataset.v)})},.6)});
 /* proof receipt prints as you scroll (page 1 v7) */
 (function(){var r=$('#hmWhy .rcp');if(!r)return;var cl=$('.rcp-clip',r),it=$$('.rcp-i li,.trk-g>div',r),cur=RM?1:0,tg=0,run=false;
