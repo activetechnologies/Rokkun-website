@@ -53,6 +53,8 @@ export const content = {
       moveHow: "How Rokkun MOVE works",
       moveYouDecide: "You decide",
       movePriceTitle: "Pay for AI agents by the value they deliver.",
+      movePriceCheck: "Value check at month 3",
+      movePriceEnd: "Cost spread over 24 months",
       movePriceLink: "How outcome-based pricing works",
       moveYouGet: "You get",
       industriesWeKnowWell: "Industries we know well",

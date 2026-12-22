@@ -69,12 +69,20 @@ export default function Capabilities() {
               </div>
             </div>
           ))}
-          <div className="mv-r">
-            <p>{c.capabilities.movePriceTitle}</p>
+        </div>
+        <div className="mv-r mv-dk">
+          <div className="mv-ra">
+            <h3>{c.capabilities.movePriceTitle}</h3>
             <a className="mv-k" href={href('how-we-work', 'obp')}>
-                <span>{c.capabilities.movePriceLink}</span>
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-              </a>
+              <span>{c.capabilities.movePriceLink}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
+          </div>
+          <div className="mv-rb">
+            <div className="mv-tk" aria-hidden="true">
+              {Array.from({ length: 24 }, (_, m) => <i className={m < 3 ? 'on' : undefined} key={m} />)}
+            </div>
+            <p><b>{c.capabilities.movePriceCheck}</b><span>{c.capabilities.movePriceEnd}</span></p>
           </div>
         </div>
         <script src={asset("js/pages/home/move-rows.js")} />{" "}
