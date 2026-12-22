@@ -1,5 +1,5 @@
-/* Contact form: one message box that becomes a short form.
-   1. While the visitor types, rules in the browser find the area of work, industry and timing and fill the strip under the box. Nothing is sent.
+/* Contact form, three steps: tap what you need, answer one question about it, leave your details.
+   1. While the visitor types, rules in the browser find the industry and timing and tick them off under the box. Nothing is sent.
    2. Continue asks /api/enquiry/read for a better reading (Claude, on the server). If that is unavailable, the rules' reading stays.
    3. The visitor corrects it, adds a name and an email address, and /api/enquiry sends it to Rokkun's inbox.
    Job applications go to Careers instead, with the text carried over in this tab only (see js/pages/careers/05-from-contact.js).
@@ -8,13 +8,13 @@
 'use strict';
 var $=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var data=JSON.parse($('#ctData').textContent),F=data.form,L=F.labels;
-var s1=$('#ctS1'),s2=$('#ctS2'),s3=$('#ctS3'),msg=$('#ctMsg'),got=$('#ctGot'),got2=$('#ctGot2'),job=$('#ctJob'),next=$('#ctNext'),err1=$('#ctErr1'),err2=$('#ctErr2'),send=$('#ctSend');
+var s0=$('#ctS0'),s1=$('#ctS1'),s2=$('#ctS2'),s3=$('#ctS3'),msg=$('#ctMsg'),got=$('#ctGot'),got2=$('#ctGot2'),job=$('#ctJob'),next=$('#ctNext'),err1=$('#ctErr1'),err2=$('#ctErr2'),send=$('#ctSend');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function rx(p,f){return new RegExp(p,f||'i')}
 function fill(t,o){return t.replace(/\{(\w+)\}/g,function(m,k){return o[k]})}
 
 /* ---------- reading the message in the browser ---------- */
-var topics=F.topics.map(function(t){return {id:t.id,label:t.label,q:t.q,r:rx(t.m)}}),inds=F.industries.map(function(t){return {label:t.label,r:rx('\\b('+t.m+')\\b')}});
+var topics=F.topics.map(function(t){return {id:t.id,label:t.label,r:rx(t.m)}}),inds=F.industries.map(function(t){return {label:t.label,r:rx('\\b('+t.m+')\\b')}});
 var tim=rx(F.timing),yes=rx(F.job.yes),no=rx(F.job.no),cvName=rx(F.job.file),cvText=rx(F.job.fileText,'gi');
 function read(t){var o={},m,i;
  for(i=0;i<topics.length;i++)if(topics[i].r.test(t)){o.topic=topics[i];break}
@@ -22,27 +22,29 @@ function read(t){var o={},m,i;
  if((m=tim.exec(t)))o.timing=m[0].charAt(0).toUpperCase()+m[0].slice(1);
  o.job=yes.test(t)&&!no.test(t);return o}
 
+var pick=F.needs[4];
 var st={jobOff:false,file:null,fileText:'',fileJob:false,off:{},ai:null,busy:false};
 var now={};
 function isJob(){return !st.jobOff&&(now.job||st.fileJob)}
-/* step 1: one cell per detail, filled as it is found */
-function strip(o){[].forEach.call(got.children,function(c){var v=o[c.dataset.k]||'',b=c.lastElementChild;if(c.classList.contains('on')===!!v&&(!v||b.textContent===v))return;c.classList.toggle('on',!!v);b.textContent=v||L.none;
-  if(v&&!RM)b.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'})});
+/* details to mention, ticked off as they are found */
+function strip(o){[].forEach.call(got.querySelectorAll('[data-k]'),function(c){var v=o[c.dataset.k]||'';c.classList.toggle('on',!!v);c.lastElementChild.textContent=v||L[c.dataset.k]});
  var n=$('#ctFn');n.textContent=st.file?st.file.name:n.dataset.t;$('#ctFx').hidden=!st.file}
-/* step 2: the same details as tags the visitor can remove */
+/* step 3: the same details as tags the visitor can remove */
 function chips(o){got2.textContent='';[['need',o.need],['industry',o.industry],['timing',o.timing],['file',st.file&&st.file.name]].forEach(function(w){if(!w[1]||st.off[w[0]])return;
   var c=el('span','ct-chip'),x=el('button','ct-x');c.dataset.k=w[0];c.appendChild(el('small',null,L[w[0]]));c.appendChild(el('b',null,w[1]));
   x.type='button';x.setAttribute('aria-label',L.remove+' '+L[w[0]].toLowerCase()+': '+w[1]);x.addEventListener('click',function(){if(w[0]==='file')noFile();else st.off[w[0]]=1;chips(brief())});c.appendChild(x);got2.appendChild(c)})}
 function noFile(){st.file=null;st.fileText='';st.fileJob=false;refresh()}
 $('#ctFx').addEventListener('click',function(){noFile();$('#ctFile').focus()});
-function brief(){var a=st.ai||{};return {need:a.need||(now.topic&&now.topic.label)||'',industry:a.industry||now.industry||'',timing:a.timing||now.timing||''}}
+function brief(){var a=st.ai||{};return {need:a.need||pick.need||(now.topic&&now.topic.label)||'',industry:a.industry||now.industry||'',timing:a.timing||now.timing||''}}
 function fit(){msg.style.height='auto';msg.style.height=Math.min(msg.scrollHeight,Math.max(132,innerHeight*.36))+'px'}
 function refresh(){var t=msg.value;now=read(t);st.ai=null;fit();strip(brief());
  var j=isJob();if(job.hidden===j){job.hidden=!j;got.hidden=j;next.querySelector('.btn-lb').textContent=j?next.dataset.b:next.dataset.a}}
 var tmr;msg.addEventListener('input',function(){err1.textContent='';fit();clearTimeout(tmr);tmr=setTimeout(refresh,180)});
 msg.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();s1.requestSubmit()}});
 $('#ctJobNo').addEventListener('click',function(){st.jobOff=true;refresh();msg.focus()});
-[].forEach.call($('#ctSt').children,function(b){b.addEventListener('click',function(){if(!msg.value.trim()||[].some.call($('#ctSt').children,function(x){return x.dataset.t===msg.value}))msg.value=b.dataset.t;else msg.value=msg.value.replace(/\s*$/,' ')+b.dataset.t;msg.focus();msg.setSelectionRange(msg.value.length,msg.value.length);refresh()})});
+/* step 1: a need opens its own question; a job goes to Careers */
+[].forEach.call($('#ctNeeds').children,function(b,i){b.addEventListener('click',function(){var n=F.needs[i];if(n.job){location.href=F.careers+'#roles';return}
+ [].forEach.call($('#ctNeeds').children,function(x){x.setAttribute('aria-pressed',x===b)});pick=n;$('#ctMsgL').textContent=n.q;msg.placeholder=n.eg;err1.textContent='';refresh();show(s1);fit();msg.focus({preventScroll:true})})});
 
 /* ---------- file: a CV goes to Careers, anything else travels with the enquiry ---------- */
 function pdfText(f){return import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(function(p){p.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
@@ -57,7 +59,7 @@ $('#ctFile').addEventListener('change',function(e){take(e.target.files[0]);e.tar
 var card=$('#ctCard');['dragover','dragleave','drop'].forEach(function(n){card.addEventListener(n,function(e){if(s1.hidden||!e.dataTransfer||[].indexOf.call(e.dataTransfer.types,'Files')<0)return;e.preventDefault();card.classList.toggle('drop',n==='dragover');if(n==='drop')take(e.dataTransfer.files[0])})});
 
 /* ---------- steps ---------- */
-function show(x){[s1,s2,s3].forEach(function(s){s.hidden=s!==x});$('#ctNo').textContent=x===s1?L.one:x===s2?L.two:L.done;card.dataset.step=x===s1?1:x===s2?2:3;
+function show(x){[s0,s1,s2,s3].forEach(function(s){s.hidden=s!==x});var n=[s0,s1,s2,s3].indexOf(x)+1;$('#ctNo').textContent=n>3?L.done:fill(L.step,{n:n});card.dataset.step=n;$('#ctBack').hidden=n<2||n>3;
  if(!RM)x.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'});
  var b=card.getBoundingClientRect();if(b.top<64||b.top>innerHeight*.4)scrollTo({top:Math.max(0,scrollY+b.top-96),behavior:RM?'auto':'smooth'})}
 function busy(btn,txt){var l=btn.querySelector('.btn-lb'),o=l.textContent;l.textContent=txt;btn.setAttribute('aria-disabled','true');st.busy=true;return function(){l.textContent=o;btn.removeAttribute('aria-disabled');st.busy=false}}
@@ -68,11 +70,13 @@ s1.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;cl
  if(isJob()){toCareers();return}
  if(t.length<12&&!st.file){err1.textContent=F.tooShort;msg.focus();return}
  var done=busy(next,F.reading);
- (t.length<12?Promise.reject():post('/api/enquiry/read',{message:t},9000)).then(function(a){if(a.kind==='job'&&!st.jobOff){toCareers();return}st.ai=a;two(a)}).catch(function(){two(null)}).finally(done)});
+ (t.length<12?Promise.reject():post('/api/enquiry/read',{message:(pick.need?pick.label+'. ':'')+t},9000)).then(function(a){if(a.kind==='job'&&!st.jobOff){toCareers();return}st.ai=a;two(a)}).catch(function(){two(null)}).finally(done)});
 function two(a){st.off={};$('#ctQuote').textContent=msg.value.trim();var b=brief();chips(b);
  $('#ctSum').textContent=a&&a.summary?a.summary:(b.need||b.industry||b.timing)?'':F.nothing;$('#ctSum').hidden=!$('#ctSum').textContent;
- var q=(a&&a.question)||(now.topic&&now.topic.q)||'',w=$('.ct-q');w.hidden=!q;$('#ctQ').textContent=q;$('#ctA').value='';err2.textContent='';show(s2);$('#ctName').focus({preventScroll:true})}
-$('#ctEdit').addEventListener('click',function(){show(s1);fit();msg.focus({preventScroll:true})});
+ var q=(a&&a.question)||'',w=$('.ct-q');w.hidden=!q;$('#ctQ').textContent=q;$('#ctA').value='';err2.textContent='';show(s2);$('#ctName').focus({preventScroll:true})}
+function edit(){show(s1);fit();msg.focus({preventScroll:true})}
+$('#ctEdit').addEventListener('click',edit);
+$('#ctBack').addEventListener('click',function(){if(!s2.hidden){edit();return}show(s0);($('#ctNeeds [aria-pressed=true]')||$('#ctNeeds').firstElementChild).focus({preventScroll:true})});
 
 function b64(f){return new Promise(function(y,n){var r=new FileReader();r.onload=function(){y(String(r.result).split(',')[1]||'')};r.onerror=n;r.readAsDataURL(f)})}
 s2.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;var v=function(id){return $(id).value.trim()};
@@ -85,10 +89,8 @@ s2.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;va
   file:d?{name:st.file.name,data:d}:null},30000)})
  .then(function(r){ok(me,r.preview)}).catch(function(x){err2.textContent=fill(x&&x.status===429?F.slow:F.failed,{phone:F.phone})}).finally(done)});
 function ok(me,pre){me.name=me.name.split(/\s+/)[0];s3.textContent='';s3.appendChild(el('h2',null,fill(pre?F.preview:F.sent,me)));s3.appendChild(el('p',null,fill(pre?F.previewText:F.sentText,me)));
- var a=el('button','ab-lk');a.type='button';a.appendChild(el('span',null,F.another));a.addEventListener('click',function(){s1.reset();s2.reset();st.file=null;st.fileText='';st.fileJob=st.jobOff=false;refresh();show(s1);msg.focus()});s3.appendChild(a);
+ var a=el('button','ab-lk');a.type='button';a.appendChild(el('span',null,F.another));a.addEventListener('click',function(){s1.reset();s2.reset();st.file=null;st.fileText='';st.fileJob=st.jobOff=false;refresh();show(s0)});s3.appendChild(a);
  show(s3);s3.focus({preventScroll:true})}
 
-/* 'Get in touch' in the header points at #contact: put the cursor in the box */
-addEventListener('hashchange',function(){if(location.hash==='#contact'&&!s1.hidden)msg.focus()});
 refresh();
 })();

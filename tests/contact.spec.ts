@@ -10,8 +10,13 @@ const api = async (page: Page, read: object | null, send: { status: number; body
   await page.route('**/api/enquiry', (r) => { sent.push(r.request().postDataJSON()); return r.fulfill({ status: send.status, json: send.body }); });
   return sent;
 };
-const toStepTwo = async (page: Page, text = TEXT) => {
+/** Step 1: choose a need, which opens the message box. */
+const open = async (page: Page, need = 'Something else') => {
   await page.goto('/contact');
+  await page.click(`#ctNeeds button:has-text("${need}")`);
+};
+const toDetails = async (page: Page, text = TEXT) => {
+  await open(page);
   await page.fill('#ctMsg', text);
   await page.click('#ctNext');
   await expect(page.locator('#ctS2')).toBeVisible();
@@ -19,7 +24,7 @@ const toStepTwo = async (page: Page, text = TEXT) => {
 
 test('an enquiry is read by the server, corrected and sent', async ({ page }) => {
   const sent = await api(page, { kind: 'enquiry', need: 'AI', industry: 'Healthcare', timing: 'By March', summary: 'You want patient calls answered after hours.', question: 'How many calls a night?' }, { status: 200, body: { sent: true } });
-  await toStepTwo(page);
+  await toDetails(page);
   await expect(page.locator('#ctSum')).toHaveText('You want patient calls answered after hours.');
   await page.locator('#ctGot2 [data-k=timing] button').click();
   await page.fill('#ctA', 'About forty');
@@ -35,7 +40,7 @@ test('an enquiry is read by the server, corrected and sent', async ({ page }) =>
 
 test('without the server the page still understands, and says plainly when sending fails', async ({ page }) => {
   await api(page, null, { status: 503, body: { error: 'unavailable' } });
-  await toStepTwo(page);
+  await toDetails(page);
   await expect(page.locator('#ctGot2')).toContainText('Healthcare');
   await page.fill('#ctName', 'Priya');
   await page.fill('#ctEmail', 'priya@example.com');
@@ -45,7 +50,7 @@ test('without the server the page still understands, and says plainly when sendi
 });
 
 test('someone looking for a job goes to Careers with their words', async ({ page }) => {
-  await page.goto('/contact');
+  await open(page);
   await page.fill('#ctMsg', 'I am looking for a job as a Python developer. I have six years of experience with data pipelines.');
   await expect(page.locator('#ctJob')).toBeVisible();
   await page.click('#ctNext');
@@ -56,7 +61,7 @@ test('someone looking for a job goes to Careers with their words', async ({ page
 
 test('a CV file goes to Careers; other files travel with the enquiry', async ({ page }) => {
   const sent = await api(page, null, { status: 200, body: { sent: true } });
-  await page.goto('/contact');
+  await open(page);
   await page.setInputFiles('#ctFile', { name: 'Priya_Rao_CV.docx', mimeType: 'application/octet-stream', buffer: Buffer.from('x') });
   await expect(page.locator('#ctJob')).toBeVisible();
   await page.setInputFiles('#ctFile', { name: 'requirements.txt', mimeType: 'text/plain', buffer: Buffer.from('Scope of the new portal') });
@@ -73,12 +78,20 @@ test('a CV file goes to Careers; other files travel with the enquiry', async ({ 
 
 for (const text of ['We need to hire three senior engineers for our team in January', 'Our recruitment software screens resumes and we want AI in it']) {
   test(`stays an enquiry: ${text}`, async ({ page }) => {
-    await page.goto('/contact');
+    await open(page);
     await page.fill('#ctMsg', text);
     await page.waitForTimeout(400);
     await expect(page.locator('#ctJob')).toBeHidden();
   });
 }
+
+test('the first step tailors the question, and goes back; a job goes straight to Careers', async ({ page }) => {
+  await open(page, 'Add engineers');
+  await expect(page.locator('#ctMsgL')).toHaveText('Which engineers do you need?');
+  await page.click('#ctBack');
+  await page.click('#ctNeeds button:has-text("Apply for a job")');
+  await page.waitForURL(/\/careers/);
+});
 
 test('no email address in the page or its scripts', () => {
   const html = fs.readFileSync('out/contact.html', 'utf8');

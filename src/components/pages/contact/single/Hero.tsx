@@ -16,19 +16,26 @@ export default function Hero() {
           <span className="ab-k">{c.eyebrow}</span>
           <h1>{c.title} <span>{c.titleEnd}</span></h1>
           <p className="ab-lead">{c.lead}</p>
-          <p className="ct-alt">{c.careers} <a className="ab-lk" href={href('careers', 'roles')}><span>{c.careersLink}</span><b aria-hidden="true">→</b></a></p>
         </div>
         <div className="ab-card ct-card" id="ctCard" data-step="1">
-          <div className="ct-top"><b>{c.card}</b><span id="ctNo" aria-live="polite">{L.one}</span></div>
-          <form className="ct-s" id="ctS1" noValidate>
-            <label className="ct-l" htmlFor="ctMsg">{c.label}</label>
-            <textarea className="ct-in" id="ctMsg" name="message" rows={4} maxLength={4000} placeholder={form.example} defaultValue="" aria-describedby="ctErr1" />
-            <div className="ct-st" id="ctSt" role="group" aria-label={c.start}>
-              {form.starters.map((s) => <button key={s.label} type="button" data-t={s.text}>{s.label}</button>)}
+          <div className="ct-top">
+            <button type="button" className="ct-back" id="ctBack" hidden><i aria-hidden="true">←</i>{c.back}</button>
+            <b>{c.card}</b>
+            <span id="ctNo" aria-live="polite">{L.step.replace('{n}', '1')}</span>
+          </div>
+          <div className="ct-s" id="ctS0">
+            <h2 className="ct-h" id="ctH0">{c.start}</h2>
+            <div className="ct-needs" id="ctNeeds" role="group" aria-labelledby="ctH0">
+              {form.needs.map((n) => <button key={n.label} type="button"><b>{n.label}</b><span>{n.text}</span></button>)}
             </div>
-            <dl className="ct-got" id="ctGot">
-              {(['need', 'industry', 'timing'] as const).map((k) => <div key={k} data-k={k}><dt>{L[k]}</dt><dd>{L.none}</dd></div>)}
-            </dl>
+          </div>
+          <form className="ct-s" id="ctS1" noValidate hidden>
+            <label className="ct-h" id="ctMsgL" htmlFor="ctMsg">{form.needs[4].q}</label>
+            <textarea className="ct-in" id="ctMsg" name="message" rows={6} maxLength={4000} placeholder={form.needs[4].eg} defaultValue="" aria-describedby="ctErr1" />
+            <div className="ct-got" id="ctGot">
+              <span>{c.hint}</span>
+              {(['industry', 'timing'] as const).map((k) => <p key={k} data-k={k}><i aria-hidden="true" /><b>{L[k]}</b></p>)}
+            </div>
             <div className="ct-job" id="ctJob" role="status" hidden>
               <b>{c.jobTitle}</b>
               <p>{c.jobText}</p>
@@ -54,13 +61,14 @@ export default function Hero() {
               <blockquote className="ct-sum" id="ctQuote" />
               <div className="ct-chips" id="ctGot2" />
             </div>
-            <div className="ct-q ct-f"><label htmlFor="ctA" id="ctQ" /><input className="ct-in" id="ctA" name="answer" maxLength={400} placeholder={form.optional} /></div>
+            <h2 className="ct-h">{c.details}</h2>
             <div className="ct-fs">
               <div className="ct-f"><label htmlFor="ctName">{c.name}</label><input className="ct-in" id="ctName" name="name" autoComplete="name" required maxLength={100} aria-describedby="ctErr2" /></div>
               <div className="ct-f"><label htmlFor="ctEmail">{c.email}</label><input className="ct-in" id="ctEmail" name="email" type="email" autoComplete="email" required maxLength={200} aria-describedby="ctErr2" /></div>
               <div className="ct-f"><label htmlFor="ctCo">{c.company}</label><input className="ct-in" id="ctCo" name="company" autoComplete="organization" maxLength={120} placeholder={form.optional} /></div>
               <div className="ct-f"><label htmlFor="ctTel">{c.tel}</label><input className="ct-in" id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={form.optional} /></div>
             </div>
+            <div className="ct-q ct-f"><label htmlFor="ctA" id="ctQ" /><input className="ct-in" id="ctA" name="answer" maxLength={400} placeholder={form.optional} /></div>
             <input className="ct-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <p className="ct-err" id="ctErr2" role="alert" />
             <div className="ct-bar">

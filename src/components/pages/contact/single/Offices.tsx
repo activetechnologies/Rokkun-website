@@ -21,17 +21,25 @@ export default function Offices() {
         <div className="ab-soft ct-map" aria-hidden="true">
           <div>
             <canvas id="ctMap" />
-            {offices.map((o) => <span key={o.id} className={o.hq ? 'ct-pin hq' : 'ct-pin'} style={place(o.at)}><b>{o.city || o.country}</b></span>)}
+            {offices.map((o) => <span key={o.id} className={o.hq ? 'ct-pin hq' : 'ct-pin'} style={place(o.at)}><b>{o.city || o.country}<time data-tz={o.tz} /></b></span>)}
+            <p className="ct-key"><i />{c.day}<i />{c.night}</p>
           </div>
         </div>
         <ul className="ct-ofs" data-st="">
           {offices.map((o) => (
             <li key={o.id} className="ct-of" data-tz={o.tz}>
-              <p className="ct-oc">{o.hq ? `${o.country} · ${c.hq}` : o.city ? o.country : o.zone}</p>
-              <h3>{o.city || o.country}</h3>
+              <div className="ct-oh">
+                <div>
+                  <p className="ct-oc">{o.hq ? `${o.country} · ${c.hq}` : o.city ? o.country : o.zone}</p>
+                  <h3>{o.city || o.country}</h3>
+                </div>
+                <div className="ct-ck">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" /><path className="t" d="M24 5v3M24 40v3M5 24h3M40 24h3" /><path className="h" d="M24 24V14" /><path className="m" d="M24 24V9" /></svg>
+                  <time data-tz={o.tz} />
+                </div>
+              </div>
               <address className="ct-ad">{o.lines.map((l) => <span key={l}>{l}</span>)}</address>
               {o.hq && <a className="ab-lk ct-ph" href={`tel:${company.contactPhone}`}><span>{company.contactPhoneDisplay}</span></a>}
-              <p className="ct-tm">{c.time} <b>--:--</b></p>
               {o.lines.length > 0 && <a className="ab-lk" href={map(o.lines)} target="_blank" rel="noopener"><span>{c.map}</span><b aria-hidden="true">→</b><span className="vh"> ({o.city})</span></a>}
             </li>
           ))}
