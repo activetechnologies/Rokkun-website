@@ -53,7 +53,7 @@ export const routes: RouteDef[] = [
   { id: 'contact', path: '/contact', title: 'Contact us', group: 'about', status: 'live', parent: 'home', summary: 'Tell Rokkun what you need in your own words, call, or find an office.' },
 
   { id: 'case-studies', path: '/insights/case-studies', title: 'Case studies', group: 'insights', status: 'placeholder', parent: 'home', summary: 'How projects went for other clients.' },
-  { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'placeholder', parent: 'home', summary: 'What to know before you start.' },
+  { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'live', parent: 'home', summary: 'What to know before you start.' },
   { id: 'industries', path: '/industries', title: 'Industries', group: 'insights', status: 'placeholder', parent: 'home', summary: 'The industries Rokkun knows.' },
   { id: 'privacy', path: '/privacy', title: 'Privacy policy', group: 'legal', status: 'live', parent: 'home', summary: 'How Rokkun handles personal data.', legacy: ['privacy.html'] },
   { id: 'terms', path: '/terms', title: 'Terms and conditions', group: 'legal', status: 'live', parent: 'home', summary: 'Terms for using this website.', legacy: ['terms.html'] },
