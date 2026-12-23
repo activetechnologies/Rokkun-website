@@ -455,7 +455,7 @@ function mount(box,key){var x=X[key],w=document.createElement('div');w.className
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!stop&&x[3])stop=x[3](el)||function(){};})},{threshold:.3});io.observe(box);box._kill=function(){io.disconnect();ro.unobserve(box);if(stop)stop()}}
 
 /* tiles */
-var SH={"ai": "Data your AI features run on.", "live": "Live events, ready in seconds.", "priv": "Ready for regulated buyers.", "board": "Numbers the board can trust.", "wh": "All your data, on time.", "prod": "See where users drop off.", "embed": "Reports your customers see.", "mig": "Move with no gap in reporting."},FB=["#contact", "Talk to a data specialist"];
+var SH={"ai": "Data your AI features run on.", "live": "Live events, ready in seconds.", "priv": "Ready for regulated buyers.", "board": "Numbers the board can trust.", "wh": "All your data, on time.", "prod": "See where users drop off.", "embed": "Reports your customers see.", "mig": "Move with no gap in reporting."},FB=["/contact", "Talk to a data specialist"];
 var host=document.getElementById('rk-bento');if(!host||host.shadowRoot)return;var PRE=host.getAttribute('data-pre')||'build',root=host.attachShadow({mode:'open'});root.innerHTML='<style>'+CSS+'<\/style><div class="bg" id="bg"><\/div>';
 var g=root.getElementById('bg'),tiles=[],openI=-1,kb=false;
 D.forEach(function(d,i){var t=document.createElement('article');t.className='t p'+(i+1)+[' w',' s',' s',' w',' s',' s',' tl',' w'][i];t.id=PRE+'-'+d[0];

@@ -14,7 +14,7 @@ export default function Faq() {
           </h2>{" "}
           <p className="fq-intro">{c.faq.straightAnswersToWhat}
           </p>{" "}
-          <a className="ab-lk fq-ask" href="mailto:hello@rokkun.io?subject=Careers%20question">
+          <a className="ab-lk fq-ask" href="/contact">
             <span>{c.faq.stillHaveAQuestion}
             </span>{" "}
             <b aria-hidden="true">{"→"}

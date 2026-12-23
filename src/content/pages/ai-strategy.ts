@@ -22,7 +22,7 @@ export const content = {
       menu: "Menu",
     },
     menu: {
-      helloRokkunIo91: "hello@rokkun.io · +91 98458 33443",
+      helloRokkunIo91: "+91 98868 73001",
     },
     top: {
       aIStrategy: "AI Strategy",
@@ -354,7 +354,7 @@ export const content = {
       yourNextStep: "Your next step",
       bringUsTheAI: "Bring us the AI initiative that stalled, or the one you haven't started.",
       wellShowYouWhere: "We'll show you where AI can move your P&L, what it will take, and how the return will be measured.",
-      a30MinuteConversation: "A 30-minute conversation with an AI specialist. No proposal, no commitment. hello@rokkun.io",
+      a30MinuteConversation: "A 30-minute conversation with an AI specialist. No proposal, no commitment.",
       seeHowThisWorks: "See how this works in your industry",
       a30MinuteConversation2: "A 30-minute conversation with an AI specialist. No proposal, no commitment.",
     },

@@ -126,7 +126,7 @@ export default function Offer() {
               <i>{c.offer.pM4Py}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutMappingA}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -218,7 +218,7 @@ export default function Offer() {
               <i>{c.offer.mLflow}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutBuildingThe}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -331,7 +331,7 @@ export default function Offer() {
               <i>{c.offer.rESTAPIs}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutTestingA}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

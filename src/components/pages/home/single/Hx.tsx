@@ -26,7 +26,7 @@ export default function Hx() {
                 </b>
               </p>
               <div className="hx-btn-row">
-                <a className="btn" href="#contact">
+                <a className="btn" href="/contact">
                   <span className="b-t btn-lb">{c.hx.discussYourProject}
                   </span>
                   <span className="b-ar" aria-hidden="true">

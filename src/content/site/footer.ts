@@ -6,7 +6,6 @@ export const footer = {
   subscribe: { label: 'Email for insights', placeholder: 'Subscribe to insights', button: 'Subscribe' },
   social: {
     linkedin: { href: company.linkedin, label: 'Rokkun on LinkedIn' },
-    email: { href: `mailto:${company.email}`, label: 'Email Rokkun' },
     whatsapp: { href: company.whatsapp, label: 'WhatsApp Rokkun' },
   },
   columns: [
@@ -35,7 +34,6 @@ export const footer = {
       heading: 'Get in touch',
       nav: false,
       links: [
-        { label: company.email, href: `mailto:${company.email}` },
         { label: company.phoneDisplay, href: `tel:${company.phone}` },
         { label: 'LinkedIn', href: company.linkedin, external: true },
       ],

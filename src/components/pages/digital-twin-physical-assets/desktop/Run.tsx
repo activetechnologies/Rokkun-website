@@ -339,7 +339,7 @@ export default function Run() {
           </p>
         </div>{" "}
         <div className="qfoot" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.run.askAboutScopingA}
             </span>{" "}
             <b aria-hidden="true">{"→"}

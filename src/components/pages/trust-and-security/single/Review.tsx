@@ -158,7 +158,7 @@ export default function Review() {
               </span>
             </p>{" "}
             <ol className="ts-pk-s" id="tsDs" />{" "}
-            <a className="btn" id="tsDgo" href="mailto:hello@rokkun.io">
+            <a className="btn" id="tsDgo" href="/contact">
               <span className="btn-lb">{c.review.emailTheRequest}
               </span>
               <i aria-hidden="true">

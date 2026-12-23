@@ -108,7 +108,7 @@ export default function Offer() {
               <i>{c.offer.reactNative}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutAWeb}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -234,7 +234,7 @@ export default function Offer() {
               <i>{c.offer.python}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutAnInternal}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -350,7 +350,7 @@ export default function Offer() {
               <i>{c.offer.aWS}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutAnAI}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

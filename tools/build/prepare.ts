@@ -65,7 +65,7 @@ const group = (g: string, title: string) => {
   const rs = live.filter((r) => r.group === g);
   return rs.length ? `\n## ${title}\n\n${rs.map((r) => `- [${r.title}](${SITE_URL}${r.path}): ${r.summary}`).join('\n')}\n` : '';
 };
-W(path.join(ROOT, 'public/llms.txt'), `# ${company.name}\n\n> ${company.description}\n\nRokkun is based in ${company.city}, India. Contact: ${company.email}.\n` +
+W(path.join(ROOT, 'public/llms.txt'), `# ${company.name}\n\n> ${company.description}\n\nRokkun is based in ${company.city}, India. Contact: the contact page at /contact, or ${company.phoneDisplay}.\n` +
   group('home', 'Start here') + group('enterprise', 'For enterprises: AI transformation') + group('twins', 'For enterprises: digital twins') +
   group('software', 'For enterprises: AI-first software') + group('startups', 'For tech startups') + group('about', 'About Rokkun'));
 

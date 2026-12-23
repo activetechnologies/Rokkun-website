@@ -124,7 +124,7 @@ export default function Offer() {
               <i>{c.tech.aWS}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutBuildingYour}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -241,7 +241,7 @@ export default function Offer() {
               <i>{c.tech.kubernetes}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutAPod}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -361,7 +361,7 @@ export default function Offer() {
               <i>{c.tech.gitHubActions}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutACode}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

@@ -121,7 +121,7 @@ export default function Levels() {
                 </dd>
               </div>
             </dl>{" "}
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.levels.askAboutSecureCloud}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -188,7 +188,7 @@ export default function Levels() {
                 </dd>
               </div>
             </dl>{" "}
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.levels.askAboutPrivateCloud}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -255,7 +255,7 @@ export default function Levels() {
                 </dd>
               </div>
             </dl>{" "}
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.levels.askAboutOnPremise}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

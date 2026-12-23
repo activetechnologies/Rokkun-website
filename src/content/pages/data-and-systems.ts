@@ -22,7 +22,7 @@ export const content = {
       menu: "Menu",
     },
     menu: {
-      helloRokkunIo91: "hello@rokkun.io · +91 98458 33443",
+      helloRokkunIo91: "+91 98868 73001",
     },
     top: {
       prepareYourDataAnd: "Prepare your data and systems",

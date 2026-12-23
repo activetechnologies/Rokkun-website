@@ -154,7 +154,7 @@ export default function Proof() {
             </aside>{" "}
           </div>{" "}
           <footer className="csx-foot">
-            <a href="#contact" className="lk">
+            <a href="/contact" className="lk">
               <span>{c.proof.askAboutAProject}
               </span>{" "}
               <b aria-hidden="true">{"→"}

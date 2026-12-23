@@ -18,7 +18,7 @@ export default function Contact() {
           <p className="nxc-t">{c.contact.wellTellYouWhat}
           </p>{" "}
           <div className="nxc-a">
-            <a href="mailto:hello@rokkun.io" className="btn">
+            <a href="/contact" className="btn">
               <span className="btn-lb">{c.top.discussYourSystem}
               </span>
               <i aria-hidden="true">

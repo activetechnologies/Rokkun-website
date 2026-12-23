@@ -107,7 +107,7 @@ export default function Run() {
           </ol>{" "}
         </div>{" "}
         <div className="rn-f rv">
-          <a className="tl" href="#contact">
+          <a className="tl" href="/contact">
             <span>{c.run.askAboutAData}
             </span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

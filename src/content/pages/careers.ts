@@ -81,7 +81,7 @@ export const content = {
       questionsCandidatesAsk: "Questions candidates ask",
       beforeYouApply: "Before you apply.",
       straightAnswersToWhat: "Straight answers to what candidates ask before they apply.",
-      stillHaveAQuestion: "Still have a question? Email hello@rokkun.io",
+      stillHaveAQuestion: "Still have a question? Get in touch",
     },
     contact: {
       yourNextStep: "Your next step",

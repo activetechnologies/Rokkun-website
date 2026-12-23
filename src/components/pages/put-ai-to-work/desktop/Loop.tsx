@@ -257,7 +257,7 @@ export default function Loop() {
           </p>
         </div>{" "}
         <p className="dl-note">{c.loop.aPilotRunsFrom}{" "}
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.loop.askAboutAPilot}
             </span>{" "}
             <b aria-hidden="true">{"→"}

@@ -21,7 +21,7 @@ export default function Top() {
           <p className="lead" data-rv="">{c.top.weMakeSureAI}
           </p>{" "}
           <div className="hbtns" data-rv="">
-            <a href="#contact" className="btn">
+            <a href="/contact" className="btn">
               <span className="btn-lb">{c.top.discussYourAIInitiative}
               </span>
               <i aria-hidden="true">

@@ -15,7 +15,7 @@ export default function Contact() {
           </h2>
           <p className="ld">{c.contact.tellUsWellLook}
           </p>
-          <a className="btn" href="mailto:hello@rokkun.io">
+          <a className="btn" href="/contact">
             <span className="btn-lb">{c.top.discussYourProject}
             </span>
             <i aria-hidden="true">
