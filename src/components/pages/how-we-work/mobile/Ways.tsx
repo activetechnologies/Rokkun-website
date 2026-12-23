@@ -1,287 +1,80 @@
-/* how-we-work · mobile · section "ways". Words live in src/content/pages/how-we-work.ts. */
+/* how-we-work · mobile · section "ways": four ways as cards in a wallet; a tap pulls one out. Outcome-based pricing opens in a drawer (#obp).
+   Words live in src/content/pages/how-we-work.ts. */
+import { Drawer } from '@/components/shared/AboutDock';
 import { content } from '@/content/pages/how-we-work';
-import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
+import { href } from '@/lib/href';
+import { Head, More, Onward } from './Kit';
 
-const c = content.sections;
+const w = content.sections.ways;
+
+const ways = [
+  { id: 'a', name: w.outcomeBased, who: w.forAITransformation, text: w.youPayForAgents, bill: w.perAgentAndONICX, best: w.youAreTransformingThe, end: w.agentsInProductionEach, href: '#obp', link: w.howOutcomeBasedPricing },
+  { id: 'b', name: w.fixedScopeProject, who: w.aDefinedScope, text: w.scopeTimelineAndPrice, bill: w.fixedFeeByMilestone, best: w.youKnowWhatYou, end: w.softwareInProductionAll, href: href('product-engineering'), link: w.productAndSoftwareEngineering },
+  { id: 'c', name: w.timeAndMaterials, who: w.aMovingRoadmap, text: w.sprintBySprintWith, bill: w.actualEffortPerSprint, best: w.theRoadmapIsMoving, end: w.whateverEachSprintShips, href: '#faq-3', link: w.howWePriceThe },
+  { id: 'd', name: w.dedicatedTeam, who: w.yourTeamMoreEngineers, text: w.seniorEngineersInsideYour, bill: w.monthlyPerEngineer, best: w.youWantToLead, end: w.aTeamThatShips, href: href('remote-teams'), link: w.remoteTeams },
+];
 
 export default function Ways() {
   return (
-    <section className="s gy" id="ways" data-ch="Ways to work">{" "}
-      <div className="w">{" "}
-        <div className="hd">
-          <span className="eb rv">{c.ways.waysToWorkWith}
-          </span>
-          <h2 className="h2 kt">{c.ways.fourWaysToWork}
-          </h2>
-          <p className="ld rv">{c.ways.fourWaysToWork2}
-          </p>
-        </div>{" "}
-        <OpenRows>
-<OpenRow group="ways-1" n="01" title={c.ways.outcomeBased} tag={c.ways.forAITransformation} open>
-<p className="wcm-w">{c.ways.growingEnterprises}
-                </p>
-                
-                <p className="rk-ct-d">{c.ways.youPayForAgents}
-                </p>
-                <div className="wcm-x">
-                  <p className="wcm-b">
-                    <small>{c.ways.howItsBilled}
-                    </small>
-                    <b>{c.ways.perAgentAndONICX}
-                    </b>
-                  </p>
-                  <dl className="wcm-dl">
-                    <div>
-                      <dt>{c.ways.bestWhen}
-                      </dt>
-                      <dd>{c.ways.youAreTransformingThe}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{c.ways.youEndWith}
-                      </dt>
-                      <dd>{c.ways.agentsInProductionEach}
-                      </dd>
-                    </div>
-                  </dl>
-                  <a className="wcm-l" href="#obp">
-                    <span>{c.ways.howOutcomeBasedPricing}
-                    </span>
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                </div>
-</OpenRow>
-<OpenRow group="ways-1" n="02" title={c.ways.fixedScopeProject}>
-<p className="wcm-w">{c.ways.aDefinedScope}
-                </p>
-                
-                <p className="rk-ct-d">{c.ways.scopeTimelineAndPrice}
-                </p>
-                <div className="wcm-x">
-                  <p className="wcm-b">
-                    <small>{c.ways.howItsBilled}
-                    </small>
-                    <b>{c.ways.fixedFeeByMilestone}
-                    </b>
-                  </p>
-                  <dl className="wcm-dl">
-                    <div>
-                      <dt>{c.ways.bestWhen}
-                      </dt>
-                      <dd>{c.ways.youKnowWhatYou}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{c.ways.youEndWith}
-                      </dt>
-                      <dd>{c.ways.softwareInProductionAll}
-                      </dd>
-                    </div>
-                  </dl>
-                  <a className="wcm-l" href="/tech-startups/product-and-software-engineering">
-                    <span>{c.ways.productAndSoftwareEngineering}
-                    </span>
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                </div>
-</OpenRow>
-<OpenRow group="ways-1" n="03" title={c.ways.timeAndMaterials}>
-<p className="wcm-w">{c.ways.aMovingRoadmap}
-                </p>
-                
-                <p className="rk-ct-d">{c.ways.sprintBySprintWith}
-                </p>
-                <div className="wcm-x">
-                  <p className="wcm-b">
-                    <small>{c.ways.howItsBilled}
-                    </small>
-                    <b>{c.ways.actualEffortPerSprint}
-                    </b>
-                  </p>
-                  <dl className="wcm-dl">
-                    <div>
-                      <dt>{c.ways.bestWhen}
-                      </dt>
-                      <dd>{c.ways.theRoadmapIsMoving}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{c.ways.youEndWith}
-                      </dt>
-                      <dd>{c.ways.whateverEachSprintShips}
-                      </dd>
-                    </div>
-                  </dl>
-                  <a className="wcm-l" href="#faq-3">
-                    <span>{c.ways.howWePriceThe}
-                    </span>
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                </div>
-</OpenRow>
-<OpenRow group="ways-1" n="04" title={c.ways.dedicatedTeam}>
-<p className="wcm-w">{c.ways.yourTeamMoreEngineers}
-                </p>
-                
-                <p className="rk-ct-d">{c.ways.seniorEngineersInsideYour}
-                </p>
-                <div className="wcm-x">
-                  <p className="wcm-b">
-                    <small>{c.ways.howItsBilled}
-                    </small>
-                    <b>{c.ways.monthlyPerEngineer}
-                    </b>
-                  </p>
-                  <dl className="wcm-dl">
-                    <div>
-                      <dt>{c.ways.bestWhen}
-                      </dt>
-                      <dd>{c.ways.youWantToLead}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{c.ways.youEndWith}
-                      </dt>
-                      <dd>{c.ways.aTeamThatShips}
-                      </dd>
-                    </div>
-                  </dl>
-                  <a className="wcm-l" href="/tech-startups/remote-engineering-teams">
-                    <span>{c.ways.remoteTeams}
-                    </span>
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
-                </div>
-</OpenRow>
-</OpenRows>{" "}
-        <div className="obp" id="obp" data-s="y">{" "}
-          <div className="obp-l">
-            <span className="obp-tag">{c.ways.forGrowingEnterprisesOn}
-            </span>
-            <h3>{c.ways.howOutcomeBasedPricing}
-            </h3>
-            <p className="obp-p">{c.ways.whenWeTakeYou}
-            </p>
-            <ol className="obp-s">
-              <li>
-                <span className="obp-n">{"01"}
-                </span>
+    <section className="ab-band" id="ways">
+      <div className="ab-w">
+        <Head label={w.waysToWorkWith} title={w.fourWaysToWork} intro={w.fourWaysToWork2} />
+        <div className="hm-wl" id="hmL" data-st="">
+          {ways.map((x, i) => (
+            <article key={x.id} className={i === 0 ? `${x.id} on` : x.id}>
+              <h3>
+                <button type="button" aria-expanded={i === 0} aria-controls={`hmL${i}`}>
+                  <span><small>{x.who}</small>{x.name}</span>
+                  <i aria-hidden="true" />
+                </button>
+              </h3>
+              <div className="b" id={`hmL${i}`}>
                 <div>
-                  <b>{c.ways.pricedLayerByLayer}
-                  </b>
-                  <p>{c.ways.eachLayerOfRokkun}
-                  </p>
+                  <p>{x.text}</p>
+                  <dl>
+                    <div><dt>{w.howItsBilled}</dt><dd>{x.bill}</dd></div>
+                    <div><dt>{w.bestWhen}</dt><dd>{x.best}</dd></div>
+                    <div><dt>{w.youEndWith}</dt><dd>{x.end}</dd></div>
+                  </dl>
+                  <More href={x.href}>{x.link}</More>
                 </div>
-              </li>
-              <li>
-                <span className="obp-n">{"02"}
-                </span>
-                <div>
-                  <b>{c.ways.spreadOver24Months}
-                  </b>
-                  <p>{c.ways.theCostOfEach}
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="obp-n">{"03"}
-                </span>
-                <div>
-                  <b>{c.ways.checkedAtMonthThree}
-                  </b>
-                  <p>{c.ways.ifAnAgentHasnt}
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>{" "}
-          <div className="obp-v">{" "}
-            <div className="obp-seg" role="radiogroup" aria-label={c.ways.showWhatHappens}>{" "}
-              <button type="button" role="radio" aria-checked="true" data-s="y">{c.ways.deliversValue}
-              </button>
-              <button type="button" role="radio" aria-checked="false" data-s="n">{c.ways.noValueByMonth}
-              </button>{" "}
-            </div>{" "}
-            <p className="obp-ag">
-              <b>{c.ways.oneAgent}
-              </b>
-              <span>{c.ways.costSpreadOver24}
-              </span>
-            </p>{" "}
-            <div className="obp-tw">
-              <span className="obp-vc" aria-hidden="true">{c.ways.valueCheck}
-              </span>
-              <div className="obp-tr" aria-hidden="true">
-                <i style={{ "--i": "0" }} />
-                <i style={{ "--i": "1" }} />
-                <i style={{ "--i": "2" }} />
-                <i style={{ "--i": "3" }} />
-                <i style={{ "--i": "4" }} />
-                <i style={{ "--i": "5" }} />
-                <i style={{ "--i": "6" }} />
-                <i style={{ "--i": "7" }} />
-                <i style={{ "--i": "8" }} />
-                <i style={{ "--i": "9" }} />
-                <i style={{ "--i": "10" }} />
-                <i style={{ "--i": "11" }} />
-                <i style={{ "--i": "12" }} />
-                <i style={{ "--i": "13" }} />
-                <i style={{ "--i": "14" }} />
-                <i style={{ "--i": "15" }} />
-                <i style={{ "--i": "16" }} />
-                <i style={{ "--i": "17" }} />
-                <i style={{ "--i": "18" }} />
-                <i style={{ "--i": "19" }} />
-                <i style={{ "--i": "20" }} />
-                <i style={{ "--i": "21" }} />
-                <i style={{ "--i": "22" }} />
-                <i style={{ "--i": "23" }} />
-              </div>{" "}
-              <div className="obp-ax" aria-hidden="true">
-                <span>{c.ways.month1}
-                </span>
-                <span>{c.ways.month24}
-                </span>
               </div>
-            </div>{" "}
-            <p className="obp-cap" aria-live="polite" data-y="It delivers value in its first three months, so it keeps running and its cost stays spread over the 24 months." data-n="No value by month three. What you paid for it so far goes back into your wallet, as credit for your next agent.">{c.ways.itDeliversValueIn}
-            </p>{" "}
-            <div className="obp-w">
-              <span className="obp-wi" aria-hidden="true">
-                <svg viewBox="0 0 20 20">
-                  <rect x="2.5" y="5" width="15" height="11" rx="2.5" />
-                  <path d="M2.5 8.5h15M13 12h2" />
-                </svg>
-              </span>
-              <span className="obp-wl">{c.ways.yourWallet}
-              </span>
-              <b data-y="No credit needed" data-n="Months 1 to 3 returned as credit">{c.ways.noCreditNeeded}
-              </b>
-            </div>{" "}
-          </div>{" "}
-        </div>{" "}
-        <p className="hwm-n rv">{c.ways.rangesAreConfirmedFor}
-        </p>{" "}
-        <div className="lr rv hwm-lr">
-          <p className="nx6-k">{c.ways.notSureWhichFits}
-          </p>
-          <a className="tl" href="/contact">
-            <span>{c.ways.talkItThroughWith}
-            </span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </a>
-        </div>{" "}
-      </div>{" "}
+            </article>
+          ))}
+        </div>
+        <p className="hm-nt" data-rv="">{w.rangesAreConfirmedFor}</p>
+        <Onward lead={w.notSureWhichFits} href="/contact">{w.talkItThroughWith}</Onward>
+      </div>
     </section>
+  );
+}
+
+const how = [[w.pricedLayerByLayer, w.eachLayerOfRokkun], [w.spreadOver24Months, w.theCostOfEach], [w.checkedAtMonthThree, w.ifAnAgentHasnt]];
+
+export function PricingDrawer() {
+  return (
+    <Drawer id="obp" title={w.howOutcomeBasedPricing}>
+      <div className="hm-ob" id="hmO" data-s="y">
+        <p className="s">{w.forGrowingEnterprisesOn}</p>
+        <p>{w.whenWeTakeYou}</p>
+        <div className="bx">
+          <div className="rk-sw" role="group" aria-label={w.showWhatHappens}>
+            <button type="button" aria-pressed="true" data-s="y">{w.deliversValue}</button>
+            <button type="button" aria-pressed="false" data-s="n">{w.noValueByMonth}</button>
+          </div>
+          <p className="k"><b>{w.oneAgent}</b> {w.costSpreadOver24}</p>
+          <div className="br" aria-hidden="true">
+            <em>{w.valueCheck}</em>
+            <span>{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ transitionDelay: `${i * 24}ms` }} />)}</span>
+            <small>{w.month1}</small><small>{w.month24}</small>
+          </div>
+          <div className="cs" aria-live="polite">
+            <div className="y"><p>{w.itDeliversValueIn}</p><p className="w"><span>{w.yourWallet}</span><b>{w.noCreditNeeded}</b></p></div>
+            <div className="n"><p>{w.noValueByMonth2}</p><p className="w"><span>{w.yourWallet}</span><b>{w.months1To3}</b></p></div>
+          </div>
+        </div>
+        <dl>{how.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      </div>
+    </Drawer>
   );
 }

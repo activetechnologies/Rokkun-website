@@ -51,10 +51,6 @@
       var ok = r === 'all' || x.dataset.r === 'all' || x.dataset.r === r;
       x.hidden = !ok; x.classList.toggle('hit', r !== 'all' && x.dataset.r === r); if (ok) n++;
     });
-    tabs.forEach(function (t, i) {
-      var all = panels[i].querySelectorAll('li').length, k = panels[i].querySelectorAll('li:not([hidden])').length;
-      t.querySelector('small').textContent = k === all ? all : k + ' of ' + all;
-    });
     $('tmRgN').textContent = b.textContent;
     $('tmCo').textContent = r === 'all' ? 'Showing all ' + items.length + ' standards.' : n + ' of ' + items.length + ' standards apply to users in ' + names[r] + '.';
   }

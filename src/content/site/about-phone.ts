@@ -18,4 +18,11 @@ export const aboutPhone = {
   /** Careers */
   allTeams: 'All teams',
   chooseTeam: 'Choose a team',
+  chooseLevel: 'Choose a level',
+  /** How we work */
+  stepDetails: 'See this step in full',
+  runAgain: 'Run it again',
+  checking: 'Checking',
+  live: 'Live',
+  ofFour: 'of 4',
 } as const;

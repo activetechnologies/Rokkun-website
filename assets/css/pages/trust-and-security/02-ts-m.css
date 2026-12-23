@@ -47,8 +47,6 @@
 .tm-rg em{font:500 15px/1.3 Inter,Arial,sans-serif;color:#143DB2}
 .tm-rg:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
 .abm .tm-jt>button{padding:12px 8px 14px;text-align:center}
-.tm-jt small{display:block;margin-top:2px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
-.tm-jt [aria-selected=true] small{color:#143DB2}
 .tm-cp>div{display:none;padding:20px}
 .tm-cp>div.on{display:block}
 .tm-cp .d{padding-bottom:16px;border-bottom:1px solid rgba(23,44,80,.1);font-size:15px;line-height:1.55}

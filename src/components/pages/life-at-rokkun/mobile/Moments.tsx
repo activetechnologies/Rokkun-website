@@ -1,4 +1,5 @@
-/* life-at-rokkun · mobile · section "moments": one wide photo, then two columns that drift past each other as you scroll.
+/* life-at-rokkun · mobile · section "moments": one wall inside the page margins: a wide photo, two even columns, a wide photo.
+   The frames stay put and line up; the pictures move a little inside them as you scroll.
    A tap opens the photo full width. Photos only, no captions; each is described in its alt text. */
 import { Drawer } from '@/components/shared/AboutDock';
 import { aboutPhone as t } from '@/content/site/about-phone';
@@ -27,14 +28,9 @@ export default function Moments() {
           </div>
           <p className="ab-intro">{m.weCelebrateTogetherAt}</p>
         </div>
-      </div>
-      <div className="lm-ph" id="lmPh">
-        <div className="big"><Photo i={0} /></div>
-        <div className="two">
-          <div><Photo i={1} /><Photo i={3} /></div>
-          <div className="b"><Photo i={2} /><Photo i={4} /></div>
+        <div className="lm-ph" id="lmPh">
+          {[0, 1, 2, 3, 4, 5].map((i) => <Photo key={i} i={i} />)}
         </div>
-        <div className="big last"><Photo i={5} /></div>
       </div>
     </section>
   );

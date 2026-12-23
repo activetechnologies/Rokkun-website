@@ -50,7 +50,7 @@ export default function Certs() {
         </button>
         <div className="rk-jt tm-jt" role="tablist" aria-label={c.certificationsAndCompliance} id="tmCt">
           {tiers.map((x, i) => (
-            <button key={x.name} type="button" role="tab" id={`tmCt${i}`} aria-controls={`tmCp${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>{x.name}<small>{x.items.length}</small></button>
+            <button key={x.name} type="button" role="tab" id={`tmCt${i}`} aria-controls={`tmCp${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>{x.name}</button>
           ))}
         </div>
         <div className="tm-cp">

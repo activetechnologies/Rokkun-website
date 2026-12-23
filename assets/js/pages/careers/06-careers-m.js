@@ -1,4 +1,4 @@
-/* Careers on phones and tablets (23 Dec 2026): the matcher and the team filter open in drawers (RK.pop).
+/* Careers on phones and tablets (23 Dec 2026): the matcher, the team filter and the level filter open in drawers (RK.pop).
    Matching, filtering, the list and the job panel stay in 03-careers.js. Does nothing on desktop. */
 (function () {
   'use strict';
@@ -40,4 +40,17 @@
     btn.classList.toggle('set', !first);
   }
   new MutationObserver(name).observe(pills, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] });
+
+  /* levels: the drawer sets the hidden select that 03-careers.js filters by */
+  var sel = $('crLv'), lvB = $('cmLv'), lvs = [].slice.call($('cmLvO').children), level = RK.pop($('cmLevel'));
+  function lvl() {
+    lvs.forEach(function (b) { var on = b.dataset.v === sel.value; b.setAttribute('aria-pressed', on); if (on) $('cmLvT').textContent = b.textContent; });
+    lvB.classList.toggle('set', sel.value !== 'all');
+  }
+  lvB.addEventListener('click', function () { level.open(lvB); });
+  lvs.forEach(function (b) {
+    b.addEventListener('click', function () { sel.value = b.dataset.v; sel.dispatchEvent(new Event('change')); level.close(); });
+  });
+  sel.addEventListener('change', lvl);
+  setTimeout(lvl, 450); /* the browser may bring back an earlier choice */
 })();

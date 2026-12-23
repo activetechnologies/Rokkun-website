@@ -111,10 +111,10 @@ export const content = {
       fineTuning: "Fine-tuning",
       lLMOps: "LLMOps",
       appliedAIEngineeringFor: "Applied AI engineering for growing companies",
-      rokkunMOVEDecidesWhat: "Rokkun MOVE decides what to build and proves it. Rokkun ONICX is what we build it on. And we take responsibility for the outcome.",
+      rokkunMOVEDecidesWhat: "Rokkun MOVE™ decides what to build and proves it. Rokkun ONICX™ is what we build it on. And we take responsibility for the outcome.",
       addedAppliedAI: "Added Applied AI",
-      rokkunMOVE: "Rokkun MOVE",
-      rokkunONICX: "Rokkun ONICX",
+      rokkunMOVE: "Rokkun MOVE™",
+      rokkunONICX: "Rokkun ONICX™",
       outcomeLayer: "Outcome layer",
     },
     people: {
