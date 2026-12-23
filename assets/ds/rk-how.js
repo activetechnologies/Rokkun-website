@@ -1,6 +1,29 @@
-/* How we work: draws the gradient line as the steps enter (23 Dec 2026). */
+/* How we work. Desktop: draws the gradient line as the steps enter. Phone and tablet: one step at a time. (23 Dec 2026) */
 (function () {
-  var els = document.querySelectorAll('.rkh-l,.rkh-v>li');
+  document.querySelectorAll('.rkh-c').forEach(function (c) {
+    var steps = [].slice.call(c.querySelectorAll('.rkh-v>li'));
+    var bars = c.querySelectorAll('.rkh-pg i');
+    var back = c.querySelector('.rkh-bk');
+    var next = c.querySelector('.rkh-nx');
+    var label = next.querySelector('span');
+    var at = 0;
+    function show(k) {
+      at = k;
+      steps.forEach(function (s, j) { s.classList.toggle('in', j === k); });
+      bars.forEach(function (b, j) { b.classList.toggle('in', j <= k); });
+      back.disabled = k === 0;
+      label.textContent = k < steps.length - 1 ? 'Next: ' + steps[k + 1].querySelector('h3').textContent : 'Back to the first step';
+    }
+    back.addEventListener('click', function () {
+      show(at - 1);
+      if (back.disabled) next.focus();
+    });
+    next.addEventListener('click', function () { show((at + 1) % steps.length); });
+    c.classList.add('on');
+    show(0);
+  });
+
+  var els = document.querySelectorAll('.rkh-l');
   if (!els.length) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     els.forEach(function (e) { e.classList.add('in'); });

@@ -69,6 +69,36 @@ for (const w of widths) {
           if ((m[3] ?? 1) > 0.1 && Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) > 14) add('selected-fill', e, getComputedStyle(e).backgroundColor);
         }
 
+        // tabs over a panel: the line sits under the open tab, and the open tab has the same background as the others
+        const seen = (c: string) => !/^(none|normal)$/.test(c);
+        for (const e of document.querySelectorAll(`.hb.on, .rkc-tb [aria-selected="true"], .ts-q-tabs .on, .cv-t.on, .se-mt [aria-selected="true"], .rk-jt [aria-selected="true"]${phone ? '' : ', .sz-tab.on, .mvx-t.on, .sg-s.on'}`)) {
+          if (!shown(e) || e.closest('.se-chips') && !phone) continue;
+          const box = e.getBoundingClientRect();
+          const real = e.querySelector('i.cv-pg, .rkc-tb i') ?? (e.closest('.se-mt') ? e.parentElement!.querySelector('.se-ind') : null);
+          const line = real && !e.closest('.se-mt') ? getComputedStyle(real) : (['::before', '::after'] as const).map((q) => getComputedStyle(real ?? e, q)).find((c) => seen(c.content) && c.height === '2px');
+          if (!line) add('tab-line', e, 'no gradient line');
+          else if (Math.abs(parseFloat(line.bottom)) > 2 || parseFloat(line.top) < box.height / 2) add('tab-line', e, `line ${line.top} from the top, should be underneath`);
+          const other = [...e.parentElement!.children].find((x) => x !== e && x.tagName === e.tagName && !x.matches(':hover'));
+          if (other && !e.matches(':hover') && getComputedStyle(other).backgroundColor !== getComputedStyle(e).backgroundColor) add('tab-fill', e, `${getComputedStyle(e).backgroundColor}, the other tabs are ${getComputedStyle(other).backgroundColor}`);
+        }
+
+        // lists you pick from: a line on the left of the picked row, no fill, names 18px
+        for (const e of phone ? [] : document.querySelectorAll('.rk-pick [aria-selected="true"]')) {
+          if (!shown(e)) continue;
+          const row = e.parentElement!.matches('li') ? e.parentElement! : e;
+          const line = getComputedStyle(row, '::before');
+          if (line.width !== '2px' || line.left !== '-2px' || line.transform !== 'none') add('list-line', e, `width ${line.width}, left ${line.left}, ${line.transform}`);
+          if (!row.matches(':hover') && [row, e].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)')) add('list-fill', e, 'the picked row has a background');
+          const b = e.querySelector('b, .t');
+          if (b && px(b) !== 18) add('list-name', e, `${px(b)}px, should be 18px`);
+        }
+
+        // How we work on phones: one step showing at a time
+        for (const c of document.querySelectorAll('.rkh-c')) {
+          const n = [...c.querySelectorAll('.rkh-v > li')].filter(shown).length;
+          if (shown(c) && n !== 1) add('one-step', c, `${n} steps showing`);
+        }
+
         // 3. phones: no card swipes. Rows of tabs may scroll; a row of cards may not
         if (phone) {
           for (const e of document.querySelectorAll('section *')) {
@@ -132,6 +162,18 @@ for (const w of widths) {
           await page.waitForTimeout(450);
           found.push(...await measure());
         }
+      }
+
+      // walk the How we work steps
+      const steps = await page.locator('.rkh-v > li').count();
+      const next = page.locator('.rkh-nx');
+      if (steps && (await next.isVisible())) {
+        for (let i = 1; i < steps; i++) {
+          await next.click();
+          found.push(...await measure());
+        }
+        await expect(page.locator('.rkh-n b').last(), 'Next reaches the last step').toHaveText(`Step ${steps} of ${steps}`);
+        await expect(page.locator('.rkh-v > li').last()).toBeVisible();
       }
 
       const broken = found.filter((f) => !EXCEPTIONS[`${p.path} | ${f.check} | ${f.at}`]).map((f) => `${f.check}: ${f.at} (${f.saw})`);
