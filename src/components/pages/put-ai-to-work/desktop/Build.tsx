@@ -1,4 +1,5 @@
 /* put-ai-to-work · desktop · section "build". Words live in src/content/pages/put-ai-to-work.ts. */
+import LinkedText from '@/components/shared/LinkedText';
 import { content } from '@/content/pages/put-ai-to-work';
 import { href } from '@/lib/href';
 
@@ -485,7 +486,7 @@ export default function Build() {
         <div className="bstrip" data-rv="">{" "}
           <p className="bs-vn">
             <b>{c.build.modelNeutral}
-            </b>{" "}{c.build.weWorkWithOpenAI}
+            </b>{" "}<LinkedText text={c.build.weWorkWithOpenAI} />
           </p>{" "}
           <p className="bs-l">
             <span>{c.build.dataCantLeaveYour}

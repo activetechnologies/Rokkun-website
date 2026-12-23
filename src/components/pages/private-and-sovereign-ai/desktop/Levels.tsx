@@ -1,4 +1,5 @@
 /* private-and-sovereign-ai · desktop · section "levels". Words live in src/content/pages/private-and-sovereign-ai.ts. */
+import LinkedText from '@/components/shared/LinkedText';
 import { content } from '@/content/pages/private-and-sovereign-ai';
 
 const c = content.sections;
@@ -94,9 +95,9 @@ export default function Levels() {
                 </th>
                 <td data-c="0">{c.levels.everyIndustryForEveryday}
                 </td>
-                <td data-c="1">{c.levels.fintechInsuranceLegalHR}
+                <td data-c="1"><LinkedText text={c.levels.fintechInsuranceLegalHR} />
                 </td>
-                <td data-c="2">{c.levels.healthcareBankingGovernmentAnd}
+                <td data-c="2"><LinkedText text={c.levels.healthcareBankingGovernmentAnd} />
                 </td>
               </tr>
               <tr>

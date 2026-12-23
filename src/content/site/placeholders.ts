@@ -2,7 +2,7 @@
  * Pages that are linked from the menu and footer but not designed yet.
  * Each one is a short, honest holding page so no link is broken. Replace a page here when its design is approved,
  * then set its route to status 'live' in src/config/routes.ts.
- * Every anchor that the menu links to (for example /industries#healthcare) must have a block here, or the link check fails.
+ * Every anchor that the menu links to (for example /insights/case-studies#by-industry) must have a block here, or the link check fails.
  */
 export interface PlaceholderBlock { id: string; title: string; text: string }
 export interface PlaceholderPage {
@@ -37,22 +37,6 @@ export const placeholders: Record<string, PlaceholderPage> = {
       { id: 'ai-strategy', title: 'AI strategy', text: 'Where AI pays back in your business, and how to choose. Coming soon.' },
       { id: 'data-and-systems', title: 'Data and systems', text: 'Getting your data and systems ready for AI. Coming soon.' },
       { id: 'running-ai', title: 'Running AI', text: 'Keeping AI accurate, safe and affordable in daily use. Coming soon.' },
-    ],
-    cta: contactCta,
-  },
-  industries: {
-    kicker: 'Industries',
-    title: 'Industries we know',
-    lead: 'We build AI and software for these industries. A page for each is on its way.',
-    blocks: [
-      { id: 'manufacturing', title: 'Manufacturing', text: 'Coming soon.' },
-      { id: 'healthcare', title: 'Healthcare', text: 'Coming soon.' },
-      { id: 'fintech', title: 'Fintech', text: 'Coming soon.' },
-      { id: 'real-estate', title: 'Real estate', text: 'Coming soon.' },
-      { id: 'legal', title: 'Legal', text: 'Coming soon.' },
-      { id: 'recruitment', title: 'Recruitment', text: 'Coming soon.' },
-      { id: 'education', title: 'Education', text: 'Coming soon.' },
-      { id: 'hospitality', title: 'Hospitality', text: 'Coming soon.' },
     ],
     cta: contactCta,
   },

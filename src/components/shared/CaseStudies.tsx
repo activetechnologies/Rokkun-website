@@ -5,6 +5,7 @@
  * Styles and behaviour: assets/ds/rk-cases.css and rk-cases.js. A page passes its own words from its content file.
  */
 import type { ComponentType } from 'react';
+import LinkedText from './LinkedText';
 import CaseArt, { type CaseArtName } from './CaseArt';
 import SvgCRED from '@/components/graphics/SvgCRED9f18e5b9';
 import SvgOverjet from '@/components/graphics/SvgOverjetd14f9aea';
@@ -37,6 +38,7 @@ export interface CaseStudiesProps {
   id: string;
   eyebrow: string;
   title: string;
+  /** May hold links: see LinkedText. */
   intro?: string;
   cases: [CaseStory] | [CaseStory, CaseStory] | [CaseStory, CaseStory, CaseStory];
   /** Label over the client logos; without it the logos are left out. */
@@ -115,7 +117,7 @@ export function CaseStudiesDesktop(p: CaseStudiesProps) {
             <p className="eb" data-rv="">{p.eyebrow}</p>
             <h2 className="h2" data-rv="">{p.title}</h2>
           </div>
-          {p.intro && <p data-rv="">{p.intro}</p>}
+          {p.intro && <p data-rv=""><LinkedText text={p.intro} /></p>}
         </div>
         <div className="rkc-w" data-rkc="">
           <div className="rkc-st">
@@ -159,7 +161,7 @@ export function CaseStudiesMobile(p: CaseStudiesProps) {
         <div className="hd">
           <span className="eb rv">{p.eyebrow}</span>
           <h2 className="h2 kt">{p.title}</h2>
-          {p.intro && <p className="ld rv">{p.intro}</p>}
+          {p.intro && <p className="ld rv"><LinkedText text={p.intro} /></p>}
         </div>
         <div className="rkc-a">
           {p.cases.map((story, i) => (

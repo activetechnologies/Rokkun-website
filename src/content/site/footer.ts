@@ -6,7 +6,7 @@ export interface FooterLink { label: string; route?: string; hash?: string; href
 export interface FooterGroup { heading: string; wide?: boolean; lists: { label: string; links: FooterLink[] }[] }
 
 /** One list of the menu as footer links. */
-const menu = (key: 'stages' | 'sov' | 'twins' | 'soft' | 'eng' | 'ways' | 'ins' | 'co' | 'ppl'): FooterLink[] => {
+const menu = (key: 'stages' | 'sov' | 'twins' | 'soft' | 'eng' | 'ways' | 'ins' | 'ind' | 'co' | 'ppl'): FooterLink[] => {
   const items = key === 'sov' ? [navigation.sov] : navigation[key];
   return items.map(([label], i) => ({ label, ...navLinks[key]![i]! }));
 };
@@ -39,7 +39,8 @@ export const footer = {
     {
       heading: 'Insights',
       lists: [
-        { label: 'Our work', links: [...menu('ins'), { label: 'Industries', route: 'industries' }] },
+        { label: 'Our work', links: [...menu('ins'), { label: 'All industries', route: 'industries' }] },
+        { label: 'Industries', links: menu('ind') },
       ],
     },
     {

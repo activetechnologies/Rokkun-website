@@ -1,0 +1,60 @@
+/* Industries overview page. Loads after hc.css. */
+/* cards: one per industry, three in a row; the last tile fills the rest of the row */
+.ig{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ig>li{display:grid;scroll-margin-top:96px}
+.ic{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--shadow);color:var(--body);text-decoration:none}
+.ic-p{display:block;height:176px;overflow:hidden}
+.ic-p svg{display:block;width:100%;height:100%;transition:transform .7s var(--E)}
+.ic-b{display:flex;flex-direction:column;flex:1;padding:24px 24px 22px}
+.ic h3{font:500 24px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;transition:transform .25s var(--E)}
+.ic-w{margin-top:6px;font-size:15px;line-height:1.5}
+.ic-t{display:grid;margin:18px 0 20px;border-top:1px solid rgba(23,44,80,.1)}
+.ic-t span{padding:8px 0;border-bottom:1px solid rgba(23,44,80,.07);font-size:15px;line-height:1.45;color:var(--ink)}
+.ic-l{margin-top:auto;font:500 15px/1.5 Inter,Arial,sans-serif;color:var(--acc)}
+.ic-l span{padding-bottom:2px;background:var(--G) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
+.ic-l b{display:inline-block;margin-left:4px;font-weight:500;color:var(--blue);transition:transform .25s var(--E)}
+.ic:focus-visible{outline-offset:4px}
+@media (hover:hover){.ic:hover svg{transform:scale(1.04)}.ic:hover h3{transform:translateX(4px)}.ic:hover .ic-l span{background-size:100% 1.5px}.ic:hover .ic-l b{transform:translateX(4px)}}
+.ic-n{grid-column:span var(--c3)}
+.ic-n>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:32px;border-radius:20px;border:1.5px dashed #C5CDDB}
+.ic-n h3{font:500 24px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px}
+.ic-n p{margin:10px 0 18px;max-width:420px;font-size:15px;line-height:1.55}
+/* one problem, every industry */
+.sp-g{display:grid}
+html body .sp .sp-g{border:0;border-radius:0}
+.sp-p{grid-area:1/1;visibility:hidden;opacity:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;padding:40px;transition:opacity .3s var(--E)}
+.sp-p.on{visibility:visible;opacity:1}
+.sp-h h3{font:500 24px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;text-wrap:balance}
+.sp-h p{margin-top:14px;font-size:15px;line-height:1.6}
+.sp-p ul{list-style:none;margin:-8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-content:start}
+.sp-p li{border-bottom:1px solid rgba(23,44,80,.09)}
+.sp-p li a{display:block;height:100%;padding:14px 12px 16px 0;color:var(--ink);text-decoration:none;transition:background .25s var(--E)}
+.sp-p li small{display:block;font:500 13px/1.4 Inter,Arial,sans-serif;color:var(--acc)}
+.sp-p li a>span{display:block;margin-top:4px;font-size:15px;line-height:1.45;transition:transform .25s var(--E)}
+@media (hover:hover){.sp-p li a:hover{background:var(--hov)}.sp-p li a:hover>span{transform:translateX(4px)}}
+/* closing band: the icon of every industry, lighting up in turn */
+.ci{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,120px);grid-auto-rows:120px;gap:14px;justify-content:center;align-content:center}
+.ci i{display:grid;place-items:center;border:1px solid rgba(127,166,251,.28);border-radius:12px}
+.ci svg{width:52px;height:52px;fill:none;stroke:#7FA6FB;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.ci i{animation:ciL 8s ease-in-out var(--d) infinite}
+.ci svg{animation:ciO 8s ease-in-out var(--d) infinite}
+@keyframes ciL{0%,30%,100%{background:transparent;border-color:rgba(127,166,251,.28)}12%{background:#E9EFFE;border-color:#7FA6FB}}
+@keyframes ciO{0%,30%,100%{opacity:.4}12%{opacity:1}}
+@media (max-width:980px){
+ .ig{grid-template-columns:1fr 1fr;gap:20px}.ic-n{grid-column:span var(--c2)}
+ .sp-p{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 24px}
+}
+@media (max-width:760px){
+ html body .sp .sp-g{padding:0;margin-top:20px;border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+ .sp-p{padding:24px 20px 12px}
+ .sp-g{grid-template-columns:minmax(0,1fr)}.sp-p:not(.on){display:none}
+}
+@media (max-width:640px){
+ .ig{grid-template-columns:minmax(0,1fr);gap:12px}.ic-n{grid-column:auto}
+ .ic{flex-direction:row;border-radius:16px}.ic-p{flex:none;width:104px;height:auto}.ic-p svg{position:absolute;width:104px}
+ .ic-b{padding:18px 16px 16px}.ic h3{font-size:20px}.ic-w{font-size:14px}
+ .ic-t{display:none}.ic-l{margin-top:10px;font-size:14px}
+ .ic-n>div{padding:24px 20px;border-radius:16px}
+ .sp-p ul{grid-template-columns:minmax(0,1fr)}.sp-p li:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.ci i,.ci svg{animation:none}.ic *,.sp *{transition:none!important}}

@@ -1,0 +1,80 @@
+/**
+ * Industries: one list (src/content/site/industries.ts) drives every place that names them, and each page works:
+ * use cases open from a link, the software boxes and the questions are drawn from the page's data, links lead somewhere.
+ */
+import { test, expect, type Page } from '@playwright/test';
+import { routes } from '../src/config/routes';
+import { industries, industryRoute } from '../src/content/site/industries';
+import { industryContent, caseAnchor } from '../src/content/industries';
+
+const names = industries.map((i) => i.name) as string[];
+const paths = industries.map((i) => `/industries/${i.id}`);
+const hrefs = (page: Page, selector: string) => page.locator(selector).evaluateAll((l) => l.map((a) => a.getAttribute('href')));
+
+test('every industry of the list is on the overview, the homepage, the footer and the contact form', async ({ page }) => {
+  for (const i of industries) expect(routes.find((r) => r.id === industryRoute(i.id))?.path).toBe(`/industries/${i.id}`);
+  await page.goto('/industries');
+  expect(await hrefs(page, '.ig a.ic')).toEqual(paths);
+  await expect(page.locator('.ig a.ic h3')).toHaveText(names);
+  await page.goto('/');
+  expect(await hrefs(page, '#industries-we-know a')).toEqual(paths);
+  expect((await hrefs(page, 'footer a')).filter((h) => h?.startsWith('/industries/'))).toEqual(paths);
+  await page.goto('/contact');
+  const form = JSON.parse((await page.locator('#ctData').textContent())!);
+  expect(JSON.stringify(form)).toContain('"label":"Hospitality"');
+  for (const n of names) expect(JSON.stringify(form)).toContain(`"label":"${n}"`);
+});
+
+test('the overview: each shared problem shows its answer for the industries, and opens the right use case', async ({ page }) => {
+  await page.goto('/industries');
+  const tabs = page.locator('.sp-t button');
+  for (let k = 0; k < (await tabs.count()); k++) {
+    await tabs.nth(k).click();
+    await expect(page.locator('.sp-p.on')).toHaveCount(1);
+    await expect(page.locator('.sp-p.on')).toHaveAttribute('id', `spp${k}`);
+  }
+  const link = page.locator('.sp-p.on li a').first();
+  const target = (await link.getAttribute('href'))!;
+  await link.click();
+  await page.waitForURL(`**${target}`);
+  await expect(page.locator(`#${target.split('#')[1]}`)).toHaveClass(/\bon\b/);
+});
+
+for (const { id } of industries) {
+  test(`${id}: use cases, software, questions and links`, async ({ page }) => {
+    const c = industryContent[id];
+    const last = c.useCases.teams.at(-1)!.items.at(-1)!;
+    await page.goto(`/industries/${id}#${caseAnchor(last.name)}`);
+    // a link opens its use case, in its team's tab
+    await expect(page.locator('.uc-g.on .uc-i.on h3')).toHaveText(last.headline);
+    // every team's tab shows its first use case
+    for (const [g, t] of c.useCases.teams.entries()) {
+      await page.locator('.uc-t button').nth(g).click();
+      await expect(page.locator('.uc-g.on .uc-i.on h3')).toHaveText(t.items[0].headline);
+      await expect(page.locator('.uc-g.on .uc-b')).toHaveCount(t.items.length);
+    }
+    // the eight software boxes and the questions
+    await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
+    await expect(page.locator('#faqList .fq-i')).toHaveCount(c.faq.questions.length);
+    // links drawn by scripts are not seen by the link check
+    const known = new Set(routes.map((r) => r.path));
+    for (const h of await hrefs(page, '#faqList a, #rk-bento a')) {
+      if (/^https:/.test(h!)) continue;
+      const [path, hash] = h!.split('#');
+      if (path) expect(known, h!).toContain(path);
+      else await expect(page.locator(`#${hash}`), h!).toHaveCount(1);
+    }
+  });
+}
+
+test('words that name a use case or a drawing match one that exists', () => {
+  for (const { id } of industries) {
+    const c = industryContent[id];
+    const cases = c.useCases.teams.flatMap((t) => t.items.map((u) => u.name));
+    expect(new Set(cases.map(caseAnchor)).size, `${id}: two use cases share an address`).toBe(cases.length);
+    for (const n of [...c.overview.top, ...Object.values(c.overview.same)]) expect(cases, id).toContain(n);
+    expect(c.software.items, id).toHaveLength(8);
+    expect(c.systems.items, id).toHaveLength(6);
+    expect(c.problem.cards, id).toHaveLength(4);
+  }
+});

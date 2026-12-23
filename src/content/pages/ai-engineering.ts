@@ -323,7 +323,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       startupsShippingAIWith: "Startups shipping AI with us.",
-      oneForEachWay: "One for each way in. We work with startups in health and fitness, fintech, real estate, logistics and supply chain, and hospitality.",
+      oneForEachWay: "One for each way in. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
       healthAndFitness: "Health and fitness",
       clientLogo: "Client logo",
       s00: "00%",
