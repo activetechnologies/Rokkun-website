@@ -1,4 +1,5 @@
 /* how-we-work · mobile · section "move": the screen holds while the word MOVE fills letter by letter; each letter ends at its gate.
+   While it holds it is alone on the screen: the intro fades out as it arrives and the text below fades in as it leaves.
    Tapping a letter goes to that step, and the full step opens in a drawer. On short screens the page does not hold: the letters are tabs.
    Words live in src/content/pages/how-we-work.ts. */
 import { Drawer } from '@/components/shared/AboutDock';
@@ -46,11 +47,13 @@ export default function Move() {
                 </article>
               ))}
             </div>
-            <p className="hm-say">{m.mOVEDecidesWhatTo}</p>
           </div>
         </div>
-        <p className="hm-nt" data-rv="">{m.ifTheMetricIsnt}</p>
-        <Onward lead={m.buildingAProductNot2} href="#ways">{m.seeTheWaysTo}</Onward>
+        <div id="hmMn">
+          <p className="hm-say">{m.mOVEDecidesWhatTo}</p>
+          <p className="hm-nt">{m.ifTheMetricIsnt}</p>
+          <Onward lead={m.buildingAProductNot2} href="#ways">{m.seeTheWaysTo}</Onward>
+        </div>
       </div>
     </section>
   );

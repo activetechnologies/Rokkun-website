@@ -36,10 +36,10 @@ html #rk-hd.rk-hd{position:fixed;left:0;right:0}
 .hm-kc i.on{width:32px;background:#386AF8}
 
 /* Rokkun MOVE: the word fills while the screen holds */
-/* the script sets how far down the block holds, so it sits at the bottom of the screen with the intro above it */
+/* the script holds the block in the middle of the screen and fades the text above and below it */
 .hm-tr::after{content:"";display:block;height:180svh}
 .hm-sg{position:sticky;top:80px;display:grid;gap:28px}
-.hm-sg .hm-say{margin-top:-8px}
+#hmMn .hm-say{margin-top:20px}
 .hm-wd{position:relative;display:grid;grid-template-columns:1.2fr 1.02fr 1fr .86fr}
 .hm-wd button{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0;border:0;background:none;text-align:left}
 .hm-wd b{position:relative;display:block;font:500 min(31vw,22svh,200px)/.8 "Space Grotesk",Arial,sans-serif;letter-spacing:-.04em;color:#D3DAE6}
@@ -258,6 +258,7 @@ html #rk-hd.rk-hd{position:fixed;left:0;right:0}
 
 @media (max-width:349px){.hm-dl text{font-size:17.5px}.hm-ow .up span{font-size:12px;letter-spacing:-.2px}}
 @media (min-width:600px){
+ #hmMn .hm-say{margin-top:40px}
  .hm #faq::before{left:40px;right:40px}
  .hm-dk>li{flex-direction:row;gap:12px;min-height:280px}
  .hm-dk .p{flex:0 0 44%;height:auto}

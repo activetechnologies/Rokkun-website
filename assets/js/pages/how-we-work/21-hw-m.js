@@ -85,13 +85,13 @@
   }, .5);
 
   /* Rokkun MOVE: while the screen holds, scrolling fills the word; a full letter passes its gate */
-  var track = $('hmT'), stage = track.firstElementChild, letters = $$('#hmW button'), parts = $$('.hm-st article'), step = -1, base = 80, word = $('hmW'), eased = 0;
-  /* the block holds at the bottom of the screen; if it is taller than the screen, nothing holds and the letters are tabs */
+  var track = $('hmT'), stage = track.firstElementChild, letters = $$('#hmW button'), parts = $$('.hm-st article'), step = -1, base = 80, intro = track.previousElementSibling, after = $('hmMn'), word = $('hmW'), eased = 0;
+  /* the block holds in the middle of the screen; if it is taller than the screen, nothing holds and the letters are tabs */
   function held() { return !track.classList.contains('flat'); }
   function place() {
     var tall = document.documentElement.clientHeight, own = stage.offsetHeight;
     track.classList.toggle('flat', own + 72 > tall);
-    base = Math.max(72, tall - own - 24);
+    base = 72 + Math.max(0, Math.round((tall - 72 - own) / 2));
     stage.style.top = base + 'px';
   }
   place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
@@ -120,6 +120,9 @@
     var on = held(), r = track.getBoundingClientRect(), room = r.height - stage.offsetHeight, gone = base - r.top;
     var html = document.documentElement, pin = on && gone > -innerHeight * .4 && gone < room + innerHeight * .1;
     if (pin !== html.classList.contains('ab-pin')) { html.classList.toggle('ab-pin', pin); dispatchEvent(new Event('scroll')); /* the chapter bar steps aside at once */ }
+    /* only the MOVE block shows while it holds; above and below it fade with the scroll */
+    intro.style.opacity = on ? m.clamp((-gone - 16) / 140).toFixed(2) : '';
+    after.style.opacity = on ? m.clamp((gone - room) / 120).toFixed(2) : '';
     if (!on) return;
     var v = m.clamp(gone / room) * 4;
     fill(v); goStep(Math.min(3, Math.floor(v)));
