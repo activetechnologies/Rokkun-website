@@ -1,8 +1,9 @@
-/* how-we-work · mobile · section "problem": four habits, each with a line drawing that draws itself as it arrives.
+/* how-we-work · mobile · section "problem": four habits as a stack of cards. Swipe the front card, or use the arrows; its drawing draws itself.
    Words live in src/content/pages/how-we-work.ts. */
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { content } from '@/content/pages/how-we-work';
-import { Head, More } from './Kit';
+import { aboutPhone as u } from '@/content/site/about-phone';
+import { Head, More, Round } from './Kit';
 
 const p = content.sections.problem;
 
@@ -27,11 +28,11 @@ export default function Habits() {
     <section className="ab-band" id="problem">
       <div className="ab-w">
         <Head label={p.whatWeHoldTo} title={p.fourHabitsBehindEvery} intro={p.whetherYouAreTransforming} />
-        <ul className="hm-hb">
-          {habits.map((h) => (
-            <li key={h.name}>
-              <svg viewBox="0 0 96 96" aria-hidden="true">{h.art}</svg>
-              <div>
+        <ul className="hm-dk" id="hmK">
+          {habits.map((h, i) => (
+            <li key={h.name} style={{ '--r': i, zIndex: habits.length - i } as CSSProperties}>
+              <div className="p"><svg viewBox="0 0 96 96" aria-hidden="true">{h.art}</svg></div>
+              <div className="t">
                 <h3>{h.name}</h3>
                 <p>{h.text}</p>
                 <More href={h.href}>{h.link}</More>
@@ -39,6 +40,12 @@ export default function Habits() {
             </li>
           ))}
         </ul>
+        <div className="hm-kc">
+          <Round id="hmK0" label={u.previous} back />
+          <Round id="hmK1" label={u.next} />
+          <p aria-live="polite"><span id="hmKn">1</span> {u.ofFour}</p>
+          <span className="ds" aria-hidden="true">{habits.map((h, i) => <i key={h.name} className={i === 0 ? 'on' : undefined} />)}</span>
+        </div>
         <p className="hm-say" data-rv="">{p.wellTellYouWhat}</p>
       </div>
     </section>

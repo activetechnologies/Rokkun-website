@@ -51,20 +51,21 @@ RK.m = (function () {
   var links = [].slice.call(document.querySelectorAll('#abCh .abd-l a')), hero = $('top'), end = $('contact');
   var secs = links.map(function (a) { return $(a.hash.slice(1)); });
   var quiet = [].slice.call(document.querySelectorAll('[data-nodock]')); /* blocks that hold their own bar at the bottom of the screen */
-  var ring = dock.querySelector('.abd-r'), parts = [].slice.call(dock.querySelectorAll('button,a')), cur = -1, timer = 0;
+  var ring = dock.querySelector('.abd-r'), parts = [].slice.call(dock.querySelectorAll('button,a')), cur = -1, timer = 0, part = '';
   var pop = RK.pop($('abCh'));
   function go(k) { secs[k].scrollIntoView({ behavior: RK.m.still ? 'auto' : 'smooth' }); }
   function sync() {
     var mid = innerHeight * .4, k = 0;
     secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < mid) k = i; });
     var r = secs[k].getBoundingClientRect();
-    ring.style.setProperty('--p', RK.m.clamp((mid - r.top) / r.height).toFixed(3));
     var on = hero.getBoundingClientRect().bottom < innerHeight * .5 && end.getBoundingClientRect().top > innerHeight * .75 && !document.documentElement.classList.contains('ab-pin')
       && !quiet.some(function (q) { var b = q.getBoundingClientRect(); return b.top < innerHeight - 60 && b.bottom > innerHeight - 140; });
     if (on !== dock.classList.contains('on')) {
       dock.classList.toggle('on', on); dock.setAttribute('aria-hidden', !on);
       parts.forEach(function (p) { p.tabIndex = on ? 0 : -1; });
     }
+    var p = RK.m.clamp((mid - r.top) / r.height).toFixed(2);
+    if (on && p !== part) { part = p; ring.style.setProperty('--p', p); }
     if (k === cur) return;
     cur = k;
     $('abDn').textContent = k + 1; $('abDs').textContent = 'Chapter ' + (k + 1) + ' of ' + secs.length;

@@ -15,33 +15,46 @@
     return b;
   }
 
-  /* four habits: a wheel. Scrolling turns it while the screen holds; otherwise a tap does */
-  var hold = $('lmHw'), stage = hold.firstElementChild, names = $$('#lmHt button'), tells = $$('.lm-hp>div'), at0 = -1;
-  function held() { return getComputedStyle(stage).position === 'sticky'; }
-  function turn(v) {
-    names.forEach(function (b, i) { b.style.setProperty('--d', (i - v).toFixed(3)); });
-    var k = Math.round(v);
-    if (k === at0) return;
+  /* four habits: a wheel that goes round. Tap a name or swipe sideways; the page itself always scrolls freely */
+  var wheel = $('lmHw'), names = $$('#lmHt button'), tells = $$('.lm-hp>div'), N = names.length, now = 0, goal = 0, frame = 0, last = 0;
+  function wrap(v) { return (v % N + N) % N; }
+  function draw() {
+    var s = names[0].offsetHeight;
+    names.forEach(function (b, i) {
+      /* d: 0 on top, 1 and 2 waiting below, down to -1 on its way out over the top */
+      var d = wrap(i - now + 1) - 1, far = Math.min(1, Math.abs(d));
+      b.style.transform = 'translate3d(0,' + (d * s).toFixed(2) + 'px,0) scale(' + (1 - .14 * far).toFixed(4) + ')';
+      b.style.opacity = m.clamp(d < 0 ? 1 + d * 1.6 : 3 - d).toFixed(3);
+    });
+  }
+  function step(t) {
+    var gone = Math.max(0, Math.min(48, t - last));
+    last = t;
+    now += (goal - now) * (1 - Math.exp(-gone / 110));
+    if (Math.abs(goal - now) < .001) { now = goal = wrap(goal); frame = 0; draw(); return; }
+    draw(); frame = requestAnimationFrame(step);
+  }
+  function turn(by) {
+    if (!by) return;
+    goal += by;
+    var k = wrap(goal);
     m.pick(names, tells, k);
-    if (at0 >= 0) m.swap(tells[k].querySelectorAll('.d,li'), 'translateY(' + (k > at0 ? 12 : -12) + 'px)');
-    at0 = k;
+    m.swap(tells[k].querySelectorAll('.d,.k,li'), 'translateY(' + (by > 0 ? 12 : -12) + 'px)');
+    if (m.still) { now = goal; draw(); return; }
+    if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
   }
-  function jump(k) {
-    if (held()) scrollTo({ top: hold.getBoundingClientRect().top + scrollY - 72 + (hold.offsetHeight - stage.offsetHeight) * (k + .5) / 4, behavior: m.still ? 'auto' : 'smooth' });
-    else turn(k);
-  }
-  names.forEach(function (b, i) { b.addEventListener('click', function () { jump(i); }); });
-  m.keys(tiles, jump);
-  turn(0);
-  m.scroll(function () {
-    var on = held(), r = hold.getBoundingClientRect(), room = r.height - stage.offsetHeight, gone = 72 - r.top;
-    hold.classList.toggle('free', !on);
-    document.documentElement.classList.toggle('ab-pin', on && gone > -innerHeight * .4 && gone < room + innerHeight * .3);
-    if (!on) return;
-    /* each name rests for most of its turn, then rolls to the next */
-    var p = m.clamp(gone / room) * 4 - .5, k = Math.max(0, Math.min(3, Math.floor(p))), f = m.clamp((p - k - .3) / .4);
-    turn(Math.max(0, Math.min(3, k + f * f * (3 - 2 * f))));
-  });
+  /* turn the short way round */
+  function habit(i) { var by = wrap(i - goal); turn(by === N - 1 ? -1 : by); }
+  names.forEach(function (b, i) { b.addEventListener('click', function () { habit(i); }); });
+  m.keys(tiles, habit);
+  m.pick(names, tells, 0); draw();
+  addEventListener('resize', draw);
+  var sx = 0, sy = 0;
+  wheel.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  wheel.addEventListener('touchend', function (e) {
+    var x = e.changedTouches[0].clientX - sx, y = e.changedTouches[0].clientY - sy;
+    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) turn(x < 0 ? 1 : -1);
+  }, { passive: true });
 
   /* the week opens on today in Bengaluru; Monday at the weekend */
   var panels = $$('.lm-dp>div'), days = tabs($('lmDy'), panels, 'h3,dl>div', 'translateX(24px)');

@@ -10,16 +10,82 @@
   }
   function only(list, k) { list.forEach(function (x, i) { x.classList.toggle('on', i === k); }); }
 
-  /* four habits: each drawing draws itself once */
-  if (!m.still) $$('.hm-hb>li').forEach(function (li) {
-    if (li.getBoundingClientRect().top < innerHeight * .8) return;
-    $$('svg>*', li).forEach(function (p) { p.style.setProperty('--n', Math.ceil(p.getTotalLength()) + 2); });
-    li.classList.add('wait');
-    seen(li, function () { li.classList.remove('wait'); }, .5);
+  /* four habits: a stack of cards. Swipe the front one either way, or use the arrows */
+  var deck = $('hmK'), stack = $$('li', deck), dots = $$('.hm-kc i'), order = stack.map(function (c, i) { return i; }), drag = null;
+  function lay() {
+    order.forEach(function (k, r) {
+      var c = stack[k];
+      c.style.setProperty('--r', r); c.style.zIndex = stack.length - r; c.style.transform = '';
+      c.classList.toggle('on', !r); c.inert = r > 0;
+    });
+    only(dots, order[0]);
+    $('hmKn').textContent = order[0] + 1;
+  }
+  function drawing(c) {
+    if (m.still) return;
+    $$('svg>:not(.t)', c).forEach(function (p, i) {
+      var n = Math.ceil(p.getTotalLength()) + 2, late = p.classList.contains('d') ? 500 : i * 60;
+      p.animate([{ strokeDasharray: n, strokeDashoffset: n }, { strokeDasharray: n, strokeDashoffset: 0 }], { duration: 900, delay: late, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    });
+  }
+  /* next: the front card slides off to the side and goes to the back. Previous: the back card slides in on top */
+  function deal(by, from) {
+    var c, side = innerWidth;
+    if (by > 0) { c = stack[order[0]]; order.push(order.shift()); } else { order.unshift(order.pop()); c = stack[order[0]]; }
+    lay();
+    if (!m.still) {
+      if (by > 0) {
+        c.style.zIndex = stack.length + 1;
+        c.animate([{ transform: 'translate3d(' + from + 'px,0,0) rotate(' + from / 40 + 'deg)' }, { transform: 'translate3d(' + -side + 'px,0,0) rotate(-8deg)' }], { duration: 340, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = function () {
+          if (!c.classList.contains('on')) c.style.zIndex = stack.length - order.indexOf(stack.indexOf(c));
+          c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+        };
+        c.classList.add('leave'); setTimeout(function () { c.classList.remove('leave'); }, 340);
+      } else c.animate([{ transform: 'translate3d(' + -side + 'px,0,0) rotate(-8deg)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+    drawing(stack[order[0]]);
+  }
+  $('hmK0').addEventListener('click', function () { deal(-1, 0); });
+  $('hmK1').addEventListener('click', function () { deal(1, 0); });
+  deck.addEventListener('pointerdown', function (e) {
+    var c = stack[order[0]];
+    if (c.contains(e.target) && e.isPrimary && !e.button) drag = { c: c, x: e.clientX, y: e.clientY, t: performance.now(), d: 0, on: false };
   });
+  addEventListener('pointermove', function (e) {
+    if (!drag || !e.isPrimary) return;
+    var x = e.clientX - drag.x, y = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(x) < 8 && Math.abs(y) < 8) return;
+      if (Math.abs(x) <= Math.abs(y)) { drag = null; return; }
+      drag.on = true; drag.c.classList.add('drag');
+    }
+    drag.d = x;
+    drag.c.style.transform = 'translate3d(' + x + 'px,0,0) rotate(' + (x / 40).toFixed(2) + 'deg)';
+  }, { passive: true });
+  function drop(e) {
+    var g = drag;
+    drag = null;
+    if (!g || !g.on) return;
+    var fast = g.d / Math.max(1, performance.now() - g.t), far = g.c.offsetWidth * .22;
+    g.c.classList.remove('drag');
+    if (e.type === 'pointerup' && (g.d < -far || fast < -.45)) deal(1, g.d);
+    else if (e.type === 'pointerup' && (g.d > far || fast > .45)) deal(-1, 0);
+    else lay();
+    deck.dataset.moved = '1'; setTimeout(function () { delete deck.dataset.moved; }, 50);
+  }
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  deck.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  deck.addEventListener('click', function (e) { if (deck.dataset.moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  deck.classList.add('go');
+  lay();
+  /* on arrival the drawing draws itself and the card leans to the left once, to show that it moves */
+  if (!m.still) seen(deck, function () {
+    drawing(stack[order[0]]);
+    if (!drag) stack[order[0]].animate([{ transform: 'none' }, { transform: 'translate3d(-32px,0,0) rotate(-1.5deg)' }, { transform: 'none' }], { duration: 1100, delay: 700, easing: 'cubic-bezier(.4,0,.6,1)' });
+  }, .5);
 
   /* Rokkun MOVE: while the screen holds, scrolling fills the word; a full letter passes its gate */
-  var track = $('hmT'), stage = track.firstElementChild, letters = $$('#hmW button'), parts = $$('.hm-st article'), step = -1;
+  var track = $('hmT'), stage = track.firstElementChild, letters = $$('#hmW button'), parts = $$('.hm-st article'), step = -1, word = $('hmW'), eased = 0;
   function held() { return getComputedStyle(stage).position === 'sticky'; }
   function goStep(k) {
     if (k === step) return;
@@ -33,11 +99,13 @@
     });
   }
   function jump(k) {
-    if (held()) scrollTo({ top: track.getBoundingClientRect().top + scrollY - 72 + (track.offsetHeight - stage.offsetHeight) * (k + .5) / 4, behavior: m.still ? 'auto' : 'smooth' });
+    /* the screen is held, so the page can move at once and only the letters and the text are seen to change */
+    word.classList.add('tap'); clearTimeout(eased); eased = setTimeout(function () { word.classList.remove('tap'); }, 700);
+    if (held()) scrollTo({ top: track.getBoundingClientRect().top + scrollY - 72 + (track.offsetHeight - stage.offsetHeight) * (k + .85) / 4, behavior: 'instant' });
     else { goStep(k); fill(k + 1); }
   }
   letters.forEach(function (b, i) { b.style.setProperty('--n', i); b.addEventListener('click', function () { jump(i); }); });
-  m.keys($('hmW'), jump);
+  m.keys(word, jump);
   goStep(0);
   if (!held()) fill(1);
   m.scroll(function () {
