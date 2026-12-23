@@ -858,7 +858,7 @@ a.btn{text-decoration:none}
 .rcp-i li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--hl2)}
 .rcp-i li:last-child{border-bottom:0}
 .rcp-i b{display:block;font:500 16px/1.3 var(--sg);color:var(--ink)}
-.rcp-i span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--bd)}
+.rcp-i span{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:var(--bd)}
 .rcp-i .ck{margin-top:3px}
 .rcp-s{margin-top:4px;padding:14px 0 4px;border-top:1.5px dashed var(--dash);font:500 12px/1 var(--in);color:var(--mu2)}
 .rcp-l>div{display:flex;align-items:baseline;gap:8px;padding:9px 0;font-size:14px;color:var(--bd)}
@@ -1427,18 +1427,18 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .src a svg,a.rk-src svg{width:11px;height:11px;flex:none}
 
 /* ===== 4 · Card track (standard, 17 Dec 2026, from page 5 'How we work'): every horizontal card stack on phone and tablet ===== */
-.rk-ct{margin-top:32px}
-.rk-ct-tr{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -40px;padding:8px 40px 24px;scroll-padding-left:40px;outline:0}
-.rk-ct-tr::-webkit-scrollbar{display:none}
-.rk-ct-c{flex:none;box-sizing:border-box;width:min(560px,82vw);background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(23,44,80,.05),0 14px 34px -10px rgba(23,44,80,.16);padding:24px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;scroll-snap-align:start;opacity:calc(.5 + var(--rk-ct-v,1)*.5);transform:scale(calc(.95 + var(--rk-ct-v,1)*.05));transform-origin:left center;cursor:pointer}
-.rk-ct-c.rk-ct-act{cursor:default}
-.rk-ct-c::before{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,1,.36,1);z-index:3}
-.rk-ct-c.rk-ct-act::before{transform:scaleX(1)}
-.rk-ct-c p,.rk-ct-c h3,.rk-ct-c ul{margin:0;padding:0}
-.rk-ct-n{font:500 13px/1 Inter,Arial,sans-serif;color:#56627A;margin-bottom:10px!important}
-.rk-ct-n b{font:500 28px/1 'Space Grotesk',Arial,sans-serif;color:#143DB2;letter-spacing:-.5px}
-.rk-ct-tg{display:inline-block;margin-left:10px;vertical-align:4px;font:500 13px/1 Inter,Arial,sans-serif;font-style:normal;color:#143DB2;background:#E9EFFE;padding:4px 7px;border-radius:4px}
-.rk-ct-c h3{font:500 24px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;color:#172C50;margin:0 0 6px}
+
+
+
+
+
+
+
+
+
+
+
+
 .rk-ct-d{font-size:15px;line-height:1.55;color:#4A5872}
 .rk-ct-ol{font:500 13px/1 Inter,Arial,sans-serif;color:#56627A;margin-top:14px!important}
 .rk-ct-o{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px!important}
@@ -1449,19 +1449,17 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .rk-ct-ttl{font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A;min-width:0}.rk-ct-ttl b{color:#172C50;font-weight:600}
 .rk-ct-smp{margin-left:auto;flex:none;font:600 12px/1 Inter,Arial,sans-serif;color:#56627A;background:#F2F4F7;padding:5px 7px;border-radius:4px}
 .rk-ct-cv{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:14px;background:#F7F8FB;background-image:radial-gradient(rgba(23,44,80,.11) 1px,transparent 1px);background-size:14px 14px}
-.rk-ct-ctl{display:flex;align-items:center;gap:8px;margin-top:16px}
-.rk-ct-ctl button{width:36px;height:36px;border-radius:4px;border:0;padding:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1);color:#172C50;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,color .25s}
-.rk-ct-ctl button:hover{background:#172C50;color:#fff}
-.rk-ct-ctl button:disabled{opacity:.4;cursor:default;background:#fff!important;color:#172C50!important}
-.rk-ct-ctl button:focus-visible{outline:2px solid #386AF8;outline-offset:3px}
-.rk-ct-ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.rk-ct-cn{margin-left:8px;font:500 13px/1 Inter,Arial,sans-serif;color:#56627A}
-@media (max-width:640px){.rk-ct-tr{margin:0 -20px;padding:8px 20px 24px;scroll-padding-left:20px;gap:12px}
-.rk-ct-c{padding:20px 16px 16px;gap:14px;border-radius:16px;width:84vw}
-.rk-ct-c::before{left:9px;right:9px}
-.rk-ct-c h3{font-size:20px}.rk-ct-d{font-size:14px}.rk-ct-n b{font-size:24px}}
-@media (max-width:360px){.rk-ct-c{width:calc(100vw - 40px)}}
-@media (prefers-reduced-motion:reduce){.rk-ct-c::before{transition:none}}
+
+
+
+
+
+
+
+@media (max-width:640px){
+
+
+.rk-ct-d{font-size:14px}}
 /* ===== /card track ===== */
 
 /* ---------- 9. Phone hero (Akshay, 19 Dec 2026), every page, no exceptions ----------
@@ -1640,7 +1638,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .dt6.done .dt6-r{opacity:1}
 .dt6-r .ck{background:#E5F4E4;margin-top:2px}
 .dt6-r .ck svg{width:10px;height:10px;fill:none;stroke:#2F6B33;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dt6-r p{font:400 14px/1.5 var(--in);color:var(--bd)}
+.dt6-r p{font:400 15px/1.5 var(--in);color:var(--bd)}
 .dt6-r b{font-weight:500;color:var(--ink)}
 
 /* 7 · lower risk: pick who does the work, the five answers change */
@@ -1657,11 +1655,11 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .wh6-l p span{display:block;animation:sy6in .3s var(--ease)}
 .wh6[data-k="3"] .wh6-l p{font-weight:500}
 .wh6[data-k="3"] .wh6-l{box-shadow:inset 0 0 0 1.5px #A9C2FC}
-.wh6-n{margin-top:20px;font:400 16px/1.5 var(--in);color:var(--bd)}
+.wh6-n{margin-top:20px;font:400 15px/1.5 var(--in);color:var(--bd)}
 .wh6-n b{font-weight:500;color:var(--ink)}
 
 /* 8 · in practice */
-.nx6-k{margin-top:8px;font:400 14px/1.4 var(--in);color:var(--mu2)}
+.nx6-k{margin-top:8px;font:400 15px/1.4 var(--in);color:var(--mu2)}
 
 /* tablet (600-980): phone parts, tablet spacing */
 @media (min-width:600px){
@@ -1896,7 +1894,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 /* 6 · Reconciliation run */
 .rc8-h{display:flex;flex-direction:column;gap:12px}
 .rc8-h span{display:block;font:500 13px/1.3 var(--in);color:var(--mu2)}
-.rc8-h b{display:block;font:600 16px/1.3 var(--in);color:var(--ink);margin-top:2px}
+.rc8-h b{display:block;font:600 15px/1.3 var(--in);color:var(--ink);margin-top:2px}
 .rc8-vd{font:500 13px/1.3 var(--in);color:var(--mu2)}
 .rc8.ok .rc8-vd{color:#1F7A4D}
 .rc8-th{display:block;position:relative;height:6px;border-radius:3px;background:var(--gr);margin-top:12px}
@@ -1980,7 +1978,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .op9-d p{margin:0;font:400 15px/1.5 var(--in);color:var(--bd)}
 .op9-d .op9-f{margin-top:8px;font-size:14px;color:var(--mu2)}
 .op9-d .op9-f span{color:var(--ink);font-weight:500}
-.op8-n{margin:18px 0 0;font:400 14px/1.55 var(--in);color:var(--bd)}
+.op8-n{margin:18px 0 0;font:400 15px/1.55 var(--in);color:var(--bd)}
 @media (max-width:359px){.op9-g{grid-template-columns:repeat(3,66px);gap:5px}.op9-t{padding:0 2px;letter-spacing:-.01em}.op9-ring{width:228px}}
 
 /* 5 · Traffic shift: a number rail beside the step text, no card box */
@@ -2048,7 +2046,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .rg8-h b{font:600 20px/1.25 var(--sg);color:var(--ink)}
 .rg8-l{list-style:none;margin:0;padding:0;border-top:2px solid #172C50}
 .rg8-r{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--hl)}
-.rg8-n{margin:2px 0 0;font:500 12px/1.3 var(--in);color:var(--mu2)}
+.rg8-n{margin:2px 0 0;font:500 13px/1.3 var(--in);color:var(--mu2)}
 .rg8-b h3{margin:0;font:600 16px/1.3 var(--in);color:var(--ink)}
 .rg8-rk{margin:8px 0 0;display:flex;gap:8px;align-items:flex-start;font:400 15px/1.45 var(--in);color:var(--ink)}
 .rg8-rk em{display:block;font:500 13px/1.3 var(--in);font-style:normal;color:#143DB2}
@@ -2191,7 +2189,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .ms6-c h3{margin-top:6px!important;font:500 24px/1.2 var(--sg);letter-spacing:-.5px;color:var(--ink)}
 .ms6-a{margin-top:10px!important;font:400 15px/1.55 var(--in);color:var(--bd)}
 .ms6-a span{display:block;margin-bottom:2px;font:500 13px/1.3 var(--in);color:var(--mu2)}
-.ms6-r{margin-top:8px!important;font:400 14px/1.5 var(--in);color:var(--bd)}
+.ms6-r{margin-top:8px!important;font:400 15px/1.5 var(--in);color:var(--bd)}
 .ms6-r span{font-weight:500;color:var(--ink)}
 .ms6-st{margin-top:12px!important;padding-top:12px;border-top:1px dashed var(--dash);font:400 13px/1.5 var(--in);color:var(--mu2)}
 .ms6-st b{font:600 16px/1 var(--sg);color:#143DB2;margin-right:2px}
@@ -2326,7 +2324,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 @media (prefers-reduced-motion:reduce){.bn6 *{animation:none!important}}
 
 /* bento refinements (19 Dec, 08:55): no component change */
-.bn6-hint{margin:0 0 12px;font:400 14px/1.4 var(--in);color:var(--mu2)}
+.bn6-hint{margin:0 0 12px;font:400 15px/1.4 var(--in);color:var(--mu2)}
 .bn6-t{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease),box-shadow .3s,border-color .3s;transition-delay:calc(var(--i)*.08s)}
 .bn6.in .bn6-t{opacity:1;transform:none}
 .bn6-t:active{transform:scale(.98);transition-delay:0s}

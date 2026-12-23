@@ -1,5 +1,6 @@
 /* ai-strategy · mobile · section "rokkun". Words live in src/content/pages/ai-strategy.ts. */
 import { content } from '@/content/pages/ai-strategy';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -16,13 +17,10 @@ export default function Rokkun() {
           </p>
         </div>{" "}
       </div>{" "}
-      <div className="vtr" id="vtr">
-        <article className="vc">
-          <small className="n">{c.rokkun.s0107}
-          </small>
-          <h3>{c.rokkun.whoDoesTheWork}
-          </h3>
-          <div className="va">
+      <div className="w">
+<OpenRows>
+<OpenRow group="rokkun" n="01" title={c.rokkun.whoDoesTheWork} open>
+<div className="va">
             <span>{c.rokkun.strategyFirm}
             </span>
             <p>{c.rokkun.consultantsWhoHandOver}
@@ -45,13 +43,9 @@ export default function Rokkun() {
               </i>{c.rokkun.aSeniorAIEngineer}
             </p>
           </div>
-        </article>
-        <article className="vc">
-          <small className="n">{c.rokkun.s0207}
-          </small>
-          <h3>{c.rokkun.aIExperience}
-          </h3>
-          <div className="va">
+</OpenRow>
+<OpenRow group="rokkun" n="02" title={c.rokkun.aIExperience}>
+<div className="va">
             <span>{c.rokkun.strategyFirm}
             </span>
             <p>{c.rokkun.advisoryOftenOutsideThe}
@@ -74,13 +68,9 @@ export default function Rokkun() {
               </i>{c.rokkun.buildingAIForBay}
             </p>
           </div>
-        </article>
-        <article className="vc">
-          <small className="n">{c.rokkun.s0307}
-          </small>
-          <h3>{c.rokkun.whatYouReceive}
-          </h3>
-          <div className="va">
+</OpenRow>
+<OpenRow group="rokkun" n="03" title={c.rokkun.whatYouReceive}>
+<div className="va">
             <span>{c.rokkun.strategyFirm}
             </span>
             <p>{c.how.aStrategyDeck}
@@ -103,13 +93,9 @@ export default function Rokkun() {
               </i>{c.rokkun.anInvestmentCaseA}
             </p>
           </div>
-        </article>
-        <article className="vc">
-          <small className="n">{c.rokkun.s0407}
-          </small>
-          <h3>{c.rokkun.modelsTestedOnYour}
-          </h3>
-          <div className="va">
+</OpenRow>
+<OpenRow group="rokkun" n="04" title={c.rokkun.modelsTestedOnYour}>
+<div className="va">
             <span>{c.rokkun.strategyFirm}
             </span>
             <p>{c.rokkun.rarely}
@@ -132,13 +118,9 @@ export default function Rokkun() {
               </i>{c.rokkun.yesDuringTheStrategy}
             </p>
           </div>
-        </article>
-        <article className="vc">
-          <small className="n">{c.rokkun.s0507}
-          </small>
-          <h3>{c.rokkun.vendorLed}
-          </h3>
-          <div className="va">
+</OpenRow>
+<OpenRow group="rokkun" n="05" title={c.rokkun.vendorLed}>
+<div className="va">
             <span>{c.rokkun.strategyFirm}
             </span>
             <p>{c.rokkun.oftenTiedToAlliance}
@@ -161,13 +143,9 @@ export default function Rokkun() {
               </i>{c.rokkun.noPartneredWithTrustModel}
             </p>
           </div>
-        </article>
-        <article className="vc">
-          <small className="n">{c.rokkun.s0607}
-          </small>
-          <h3>{c.rokkun.sizedFor}
-          </h3>
-          <div className="va">
+</OpenRow>
+<OpenRow group="rokkun" n="06" title={c.rokkun.sizedFor}>
+<div className="va">
             <span>{c.rokkun.strategyFirm}
             </span>
             <p>{c.rokkun.multiYearProgrammes}
@@ -190,13 +168,9 @@ export default function Rokkun() {
               </i>{c.rokkun.growingEnterprisesStepBy}
             </p>
           </div>
-        </article>
-        <article className="vc">
-          <small className="n">{c.rokkun.s0707}
-          </small>
-          <h3>{c.rokkun.whoOwnsTheResult}
-          </h3>
-          <div className="va">
+</OpenRow>
+<OpenRow group="rokkun" n="07" title={c.rokkun.whoOwnsTheResult}>
+<div className="va">
             <span>{c.rokkun.strategyFirm}
             </span>
             <p>{c.rokkun.oftenTiedToTheir2}
@@ -219,25 +193,10 @@ export default function Rokkun() {
               </i>{c.rokkun.youEveryOutputAnd}
             </p>
           </div>
-        </article>
-      </div>{" "}
+</OpenRow>
+</OpenRows>
+</div>{" "}
       <div className="w">{" "}
-        <div className="ctl tc" data-t="vtr">
-          <button className="cb" type="button" data-d="-1" aria-label={c.rokkun.previousQuestion}>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M13 8H3M7 4L3 8l4 4" />
-            </svg>
-          </button>
-          <button className="cb" type="button" data-d="1" aria-label={c.rokkun.nextQuestion}>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </button>
-          <span className="of">{c.rokkun.s1Of7}
-          </span>
-          <span className="hint">{c.rokkun.swipeToCompare}
-          </span>
-        </div>{" "}
         <div className="rcp" id="rcp">{" "}
           <div className="rcp-clip">
             <div className="rcp-p">{" "}

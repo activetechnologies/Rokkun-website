@@ -22,12 +22,8 @@
  html body #outcome .pl-grid::-webkit-scrollbar{display:none}
  html body #outcome .pl-cell{flex:0 0 46%;scroll-snap-align:start;border-left:1px solid rgba(23,44,80,.1)!important;border-top:0!important}
  html body #outcome .pl-cell:last-child{border-right:1px solid rgba(23,44,80,.1)!important}
- .pl-dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
- .pl-dots i{width:24px;height:2px;border-radius:2px;background:rgba(23,44,80,.15);transition:background .25s cubic-bezier(0.22,1,0.36,1),width .25s cubic-bezier(0.22,1,0.36,1)}
- .pl-dots i.on{width:40px;background:#386AF8}
 }
 @media(max-width:599px){ html body #outcome .pl-cell{flex-basis:82%} }
-@media(min-width:981px){ .pl-dots{display:none} }
 /* startups between tablet and small desktop: heading above, columns full width */
 @media(min-width:981px) and (max-width:1180px){
  html body #startups .sv-wrap{display:block!important}

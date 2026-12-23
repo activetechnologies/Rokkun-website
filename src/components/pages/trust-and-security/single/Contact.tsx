@@ -8,10 +8,13 @@ export default function Contact() {
     <section className="ab-close" id="contact">{" "}
       <canvas id="tsC" aria-hidden="true" />{" "}
       <div className="ab-w" data-rv="">{" "}
+        <div>
         <span className="ab-k">{c.contact.yourNextStep}
         </span>{" "}
         <h2>{c.contact.sendUsYourSecurity}
-        </h2>{" "}
+        </h2>
+        </div>
+        <div>
         <p className="ab-intro">{c.contact.ourSecurityLeadWill}
         </p>{" "}
         <a href="/contact" className="btn">
@@ -31,6 +34,7 @@ export default function Contact() {
           <a className="rk-il" href="/ai-transformation/private-and-sovereign-ai">{c.contact.seePrivateAI}
           </a>
         </p>{" "}
+        </div>
       </div>{" "}
     </section>
   );

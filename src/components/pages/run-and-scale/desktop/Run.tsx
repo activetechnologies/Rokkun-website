@@ -19,7 +19,7 @@ export default function Run() {
           </p>
         </div>{" "}
         <div className="rm" id="rm" data-modes={"[[\"y\", \"r\", \"r\", \"r\", \"r\", \"b\"], [\"y\", \"y\", \"r\", \"r\", \"y\", \"b\"], [\"y\", \"y\", \"y\", \"y\", \"y\", \"y\"]]"}>{" "}
-          <div className="rm-m" role="tablist" aria-label={c.run.whoRunsIt}>
+          <div className="rm-m rk-pick" role="tablist" aria-label={c.run.whoRunsIt}>
             <button role="tab" aria-selected="true" data-m="0">
               <span className="n">{"01"}
               </span>

@@ -8,10 +8,13 @@ export default function Contact() {
     <section className="ab-close os-close" id="contact">{" "}
       <canvas id="osC" aria-hidden="true" />{" "}
       <div className="ab-w" data-rv="">{" "}
+        <div>
         <span className="ab-k">{c.contact.yourNextStep}
         </span>{" "}
         <h2>{c.contact.tellUsWhatYoure}
-        </h2>{" "}
+        </h2>
+        </div>
+        <div>
         <p className="ab-intro">{c.contact.aSpecialistWillListen}
         </p>{" "}
         <a className="btn" href="/contact">
@@ -23,6 +26,7 @@ export default function Contact() {
             </svg>
           </i>
         </a>{" "}
+        </div>
       </div>{" "}
     </section>
   );

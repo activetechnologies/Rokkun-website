@@ -33,7 +33,7 @@ figure{margin:0}
 .la-hp{scroll-margin-top:120px;background:#fff;border-radius:20px;padding:36px 36px 32px;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);transition:opacity .4s var(--E)}
 .la-hp-n{font:500 64px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-2px;background:linear-gradient(90deg,#143DB2,#386AF8 60%,#7FD0D8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .la-hp h3{margin-top:24px;font:500 28px/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px}
-.la-hp-l{margin-top:10px;font-size:16px;line-height:1.6}
+.la-hp-l{margin-top:10px;font-size:15px;line-height:1.6}
 .la-hp-k{margin-top:24px;padding-top:20px;border-top:1px solid rgba(23,44,80,.08);font:500 13px Inter,Arial,sans-serif;color:#6B7790}
 .la-hp ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .la-hp li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#172C50}
@@ -59,7 +59,7 @@ figure{margin:0}
 .la-wd1.on .la-wk-p{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--E) .25s,transform .6s var(--E) .25s,visibility 0s}
 .la-wk-p dl{margin:0}
 .la-wk-p dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(23,44,80,.14)}
-.la-wk-p dt{font:500 14px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.la-wk-p dt{font:500 15px/1.4 Inter,Arial,sans-serif;color:#4A5872}
 .la-wk-p dd{margin:0;font:500 19px/1.35 'Space Grotesk',Arial,sans-serif;color:#172C50}
 @media (max-width:980px){
  .la-wk{display:grid;gap:8px;height:auto}
@@ -90,7 +90,7 @@ figure{margin:0}
 .la-ways li:first-child{border-top:1px solid rgba(23,44,80,.12)}
 .la-ways li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--G);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
 .la-ways h3{font:500 clamp(30px,3.6vw,48px)/1.05 'Space Grotesk',Arial,sans-serif;letter-spacing:-.035em;color:#172C50;transition:transform .25s var(--E)}
-.la-ways p{font-size:17px;line-height:1.6;color:#4A5872}
+.la-ways p{font-size:15px;line-height:1.6;color:#4A5872}
 @media (hover:hover){.la-ways li:hover::after{transform:none}.la-ways li:hover h3{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.la-ways li::after,.la-ways h3{transition:none}}
 
@@ -154,7 +154,7 @@ figure{margin:0}
  .la-g{padding:22px 16px 16px}
  .la-care-t{padding:0 16px 18px}
  .la-care h3{font-size:19px}
- .la-care p{font-size:14px}
+ .la-care p{font-size:15px}
  .la-g-cal{gap:4px}.la-g-cal i{border-radius:4px}
  .la-g-card{height:136px}
 }
@@ -163,7 +163,7 @@ figure{margin:0}
 .la-ca-f .ab-lk b{display:inline-block}
 
 /* ---------- closing band: strings of festival lights (frame from the kit) ---------- */
-.la-close-k{margin-top:24px;font-size:15px}
+.la-close-k{display:grid;grid-template-columns:max-content max-content;gap:6px 10px;align-items:baseline;margin-top:20px;font-size:15px}
 
 @media (prefers-reduced-motion:reduce){.la-hp,.la-hb-idx a,.la-hb-idx a::before{transition:none}}
 
@@ -184,7 +184,7 @@ figure{margin:0}
  .la-hp h3{font-size:24px;margin-top:16px}
  .la-stats .rk-cell{padding:20px 16px}
  .la-stats .rk-cell b{font-size:40px;letter-spacing:-1.2px}
- .la-stats .rk-cell>span{font-size:14px}
+ .la-stats .rk-cell>span{font-size:15px}
 }
 .ab-lk{min-height:40px;align-items:center}
 .la-ca-f .ab-lk{min-height:0}

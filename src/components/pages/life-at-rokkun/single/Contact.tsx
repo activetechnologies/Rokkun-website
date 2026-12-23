@@ -8,10 +8,13 @@ export default function Contact() {
     <section className="ab-close" id="contact">{" "}
       <canvas id="laC" aria-hidden="true" />{" "}
       <div className="ab-w" data-rv="">{" "}
+        <div>
         <span className="ab-k">{c.contact.yourNextStep}
         </span>{" "}
         <h2>{c.contact.likeWhatYouSee}
-        </h2>{" "}
+        </h2>
+        </div>
+        <div>
         <p className="ab-intro">{c.contact.seeTheRolesOpen}
         </p>{" "}
         <a href="/careers" className="btn">
@@ -43,6 +46,7 @@ export default function Contact() {
             </b>
           </a>
         </p>{" "}
+        </div>
       </div>{" "}
     </section>
   );

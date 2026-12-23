@@ -1,6 +1,6 @@
 /* Contact page: page-only components (prefix ct-). Theme and shared pieces: ds/rk-about css (About kit). */
 .ct-hero .ab-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(48vw,560px));gap:clamp(40px,4.4vw,64px);align-items:center}
-.ab-hero.ct-hero h1{font-size:clamp(44px,min(4.9vw,9.4vh),72px);line-height:1}
+.ab-hero.ct-hero h1{font-size:clamp(44px,min(4.3vw,9.4vh),62px);line-height:1}
 .ab-hero.ct-hero h1 span{display:block}
 .ab-hero.ct-hero .ab-lead{max-width:480px;text-wrap:balance}
 

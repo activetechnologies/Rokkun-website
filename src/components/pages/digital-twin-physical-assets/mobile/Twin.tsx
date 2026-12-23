@@ -1,5 +1,6 @@
 /* digital-twin-physical-assets · mobile · section "twin". Words live in src/content/pages/digital-twin-physical-assets.ts. */
 import { content } from '@/content/pages/digital-twin-physical-assets';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -15,22 +16,11 @@ export default function Twin() {
           <p className="ld rv">{c.twin.itWatchesLikeYour2}
           </p>
         </div>{" "}
-        <div className="rk-ct rv">
-          <div className="rk-ct-tr" tabIndex={-1} aria-label={c.twin.whatATwinDoes}>
-            <article className="rk-ct-c" data-k="0">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"01"}
-                  </b>{" "}{c.twin.s04}
-                  <em className="rk-ct-tg">{c.signs.mirror}
-                  </em>
+        <OpenRows>
+<OpenRow group="twin-1" n="01" title={c.twin.showsEachMachineAs} tag={c.signs.mirror} open>
+<p className="rk-ct-d">{c.twin.readsThePLCSensors}
                 </p>
-                <h3>{c.twin.showsEachMachineAs}
-                </h3>
-                <p className="rk-ct-d">{c.twin.readsThePLCSensors}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -82,22 +72,11 @@ export default function Twin() {
                   <p className="tws-c">{c.twin.liveFromThePLC}
                   </p>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="1">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"02"}
-                  </b>{" "}{c.twin.s04}
-                  <em className="rk-ct-tg">{c.signs.predict}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="twin-1" n="02" title={c.twin.spotsWearBeforeIt} tag={c.signs.predict}>
+<p className="rk-ct-d">{c.twin.learnsWhatNormalLooks}
                 </p>
-                <h3>{c.twin.spotsWearBeforeIt}
-                </h3>
-                <p className="rk-ct-d">{c.twin.learnsWhatNormalLooks}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -129,22 +108,11 @@ export default function Twin() {
                   <p className="tws-c">{c.twin.bearingVibrationReachesThe}
                   </p>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="2">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"03"}
-                  </b>{" "}{c.twin.s04}
-                  <em className="rk-ct-tg">{c.signs.test}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="twin-1" n="03" title={c.twin.triesAChangeOn} tag={c.signs.test}>
+<p className="rk-ct-d">{c.twin.raiseTheSpeedChange}
                 </p>
-                <h3>{c.twin.triesAChangeOn}
-                </h3>
-                <p className="rk-ct-d">{c.twin.raiseTheSpeedChange}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -178,22 +146,11 @@ export default function Twin() {
                     </div>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="3">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"04"}
-                  </b>{" "}{c.twin.s04}
-                  <em className="rk-ct-tg">{c.signs.suggest}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="twin-1" n="04" title={c.twin.recommendsTheNextBest} tag={c.signs.suggest}>
+<p className="rk-ct-d">{c.twin.anAIAgentSuggests}
                 </p>
-                <h3>{c.twin.recommendsTheNextBest}
-                </h3>
-                <p className="rk-ct-d">{c.twin.anAIAgentSuggests}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -230,24 +187,8 @@ export default function Twin() {
                   <p className="tws-c">{c.twin.onceApprovedTheChange}
                   </p>
                 </div>
-              </div>
-            </article>
-          </div>
-          <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.twin.previous}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M13 8H3M7 4L3 8l4 4" />
-              </svg>
-            </button>
-            <button type="button" className="rk-ct-nx" aria-label={c.twin.next}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </button>
-            <span className="rk-ct-cn">{c.twin.s1Of4}
-            </span>
-          </div>
-        </div>{" "}
+              </div></OpenRow>
+</OpenRows>{" "}
       </div>{" "}
     </section>
   );

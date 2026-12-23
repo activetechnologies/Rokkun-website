@@ -1,5 +1,6 @@
 /* private-and-sovereign-ai · mobile · section "value". Words live in src/content/pages/private-and-sovereign-ai.ts. */
 import { content } from '@/content/pages/private-and-sovereign-ai';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -15,17 +16,9 @@ export default function Value() {
           <p className="ld rv">{c.value.theAIWorthBuilding}
           </p>
         </div>{" "}
-        <div className="rk-ct rv">
-          <div className="rk-ct-tr" tabIndex={-1} aria-label={c.value.whatControlBrings}>
-            <article className="rk-ct-c" data-k="0">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"01"}
-                  </b>{" "}{c.value.s08}
-                </p>
-                <h3>{c.value.fasterApprovals}
-                </h3>
-                <p className="rk-ct-d">{c.value.legalSecurityAndRisk}
+        <OpenRows>
+<OpenRow group="value-1" n="01" title={c.value.fasterApprovals} open>
+<p className="rk-ct-d">{c.value.legalSecurityAndRisk}
                 </p>
                 <p className="rk-ct-ol">{c.value.forYourCTO}
                 </p>
@@ -37,17 +30,9 @@ export default function Value() {
                   <li>{c.value.auditLog}
                   </li>
                 </ul>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="1">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"02"}
-                  </b>{" "}{c.value.s08}
-                </p>
-                <h3>{c.value.aIOnTheWork}
-                </h3>
-                <p className="rk-ct-d">{c.value.useAIOnContracts}
+</OpenRow>
+<OpenRow group="value-1" n="02" title={c.value.aIOnTheWork}>
+<p className="rk-ct-d">{c.value.useAIOnContracts}
                 </p>
                 <p className="rk-ct-ol">{c.value.forYourCTO}
                 </p>
@@ -57,17 +42,9 @@ export default function Value() {
                   <li>{c.value.pIIMasking}
                   </li>
                 </ul>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="2">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"03"}
-                  </b>{" "}{c.value.s08}
-                </p>
-                <h3>{c.value.proofForYourBoard}
-                </h3>
-                <p className="rk-ct-d">{c.value.everyAnswerIsLogged}
+</OpenRow>
+<OpenRow group="value-1" n="03" title={c.value.proofForYourBoard}>
+<p className="rk-ct-d">{c.value.everyAnswerIsLogged}
                 </p>
                 <p className="rk-ct-ol">{c.value.forYourCTO}
                 </p>
@@ -77,17 +54,9 @@ export default function Value() {
                   <li>{c.value.tamperEvidentLogs}
                   </li>
                 </ul>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="3">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"04"}
-                  </b>{" "}{c.value.s08}
-                </p>
-                <h3>{c.value.yourModelsStayYours}
-                </h3>
-                <p className="rk-ct-d">{c.value.aITrainedOnYour}
+</OpenRow>
+<OpenRow group="value-1" n="04" title={c.value.yourModelsStayYours}>
+<p className="rk-ct-d">{c.value.aITrainedOnYour}
                 </p>
                 <p className="rk-ct-ol">{c.value.forYourCTO}
                 </p>
@@ -97,17 +66,9 @@ export default function Value() {
                   <li>{c.value.keptInHouse}
                   </li>
                 </ul>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="4">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"05"}
-                  </b>{" "}{c.value.s08}
-                </p>
-                <h3>{c.value.freeToSwitchProviders}
-                </h3>
-                <p className="rk-ct-d">{c.value.ifAProviderRaises}
+</OpenRow>
+<OpenRow group="value-1" n="05" title={c.value.freeToSwitchProviders}>
+<p className="rk-ct-d">{c.value.ifAProviderRaises}
                 </p>
                 <p className="rk-ct-ol">{c.value.forYourCTO}
                 </p>
@@ -119,17 +80,9 @@ export default function Value() {
                   <li>{c.value.openTelemetry}
                   </li>
                 </ul>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="5">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"06"}
-                  </b>{" "}{c.value.s08}
-                </p>
-                <h3>{c.value.costsYouCanPredict}
-                </h3>
-                <p className="rk-ct-d">{c.value.atHighSteadyVolumes}
+</OpenRow>
+<OpenRow group="value-1" n="06" title={c.value.costsYouCanPredict}>
+<p className="rk-ct-d">{c.value.atHighSteadyVolumes}
                 </p>
                 <p className="rk-ct-ol">{c.value.forYourCTO}
                 </p>
@@ -137,17 +90,9 @@ export default function Value() {
                   <li>{c.value.perTokenVsGPU}
                   </li>
                 </ul>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="6">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"07"}
-                  </b>{" "}{c.value.s08}
-                </p>
-                <h3>{c.value.easierEnterpriseSales}
-                </h3>
-                <p className="rk-ct-d">{c.value.largeCustomersNowSend}
+</OpenRow>
+<OpenRow group="value-1" n="07" title={c.value.easierEnterpriseSales}>
+<p className="rk-ct-d">{c.value.largeCustomersNowSend}
                 </p>
                 <p className="rk-ct-ol">{c.value.forYourCTO}
                 </p>
@@ -159,17 +104,9 @@ export default function Value() {
                   <li>{c.value.tenantIsolation}
                   </li>
                 </ul>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="7">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"08"}
-                  </b>{" "}{c.value.s08}
-                </p>
-                <h3>{c.value.aIWhereTheresNo}
-                </h3>
-                <p className="rk-ct-d">{c.value.factoriesBranchesAndSecure}
+</OpenRow>
+<OpenRow group="value-1" n="08" title={c.value.aIWhereTheresNo}>
+<p className="rk-ct-d">{c.value.factoriesBranchesAndSecure}
                 </p>
                 <p className="rk-ct-ol">{c.value.forYourCTO}
                 </p>
@@ -179,24 +116,8 @@ export default function Value() {
                   <li>{c.value.lowLatency}
                   </li>
                 </ul>
-              </div>
-            </article>
-          </div>
-          <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.value.previous}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M13 8H3M7 4L3 8l4 4" />
-              </svg>
-            </button>
-            <button type="button" className="rk-ct-nx" aria-label={c.value.next}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </button>
-            <span className="rk-ct-cn">{c.value.s1Of8}
-            </span>
-          </div>
-        </div>{" "}
+</OpenRow>
+</OpenRows>{" "}
         <div className="dst rv">
           <div>
             <b>

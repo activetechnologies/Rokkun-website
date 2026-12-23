@@ -68,8 +68,10 @@ export default function PlaceholderShell({ routeId }: { routeId: string }) {
       )}
       <section className="ab-close" id="contact">
         <div className="ab-w">
-          <span className="ab-k">{placeholderContact.kicker}</span>
-          <h2>{placeholderContact.title}</h2>
+          <div>
+            <span className="ab-k">{placeholderContact.kicker}</span>
+            <h2>{placeholderContact.title}</h2>
+          </div>
           <p className="ab-intro">
             <a href={href('contact')}>Contact us</a> · <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
           </p>

@@ -94,7 +94,7 @@
 .qown{margin-top:auto!important;padding-top:18px;font-size:14px!important;color:var(--ink)}
 .qown span{display:block;font:500 12px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
 .qfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid rgba(23,44,80,.1)}
-.qfoot p{margin:0;font-size:14px;color:#56627A}
+.qfoot p{margin:0;font-size:15px;color:#56627A}
 @media (max-width:980px){.qsteps{grid-template-columns:1fr 1fr}.qsteps li{padding:24px 24px 24px 0!important;border-left:0!important;border-bottom:1px solid rgba(23,44,80,.1)}.qsteps li:nth-child(2n){padding-left:24px!important;border-left:1px solid rgba(23,44,80,.1)!important}}
 @media (max-width:640px){.qsteps{grid-template-columns:1fr}.qsteps li:nth-child(n){padding:22px 0!important;border-left:0!important}}
 /* lower risk table */
@@ -552,7 +552,7 @@
 @media (prefers-reduced-motion:reduce){.mx-new{transition:none}.mx-wipe{display:none}}
 /* why now */
 .mg4 a.mfit{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:auto;padding-top:14px;border-top:1px solid rgba(23,44,80,.08);text-decoration:none}
-.mg4 a.mfit span{grid-column:1/-1;font:500 12px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
+.mg4 a.mfit span{grid-column:1/-1;font:500 13px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
 .mg4 a.mfit b{font:500 15px Inter,Arial,sans-serif;color:var(--acc)}
 .mg4 a.mfit i{font-style:normal;color:#386AF8;transition:transform .25s var(--E)}
 .mg4 a.mfit:hover i{transform:translateX(4px)}

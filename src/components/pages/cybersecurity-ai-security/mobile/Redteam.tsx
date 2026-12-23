@@ -1,5 +1,6 @@
 /* cybersecurity-ai-security · mobile · section "redteam". Words live in src/content/pages/cybersecurity-ai-security.ts. */
 import { content } from '@/content/pages/cybersecurity-ai-security';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -15,22 +16,11 @@ export default function Redteam() {
           <p className="ld rv">{c.redteam.weAttackYourAI}
           </p>
         </div>{" "}
-        <div className="rk-ct rv">
-          <div className="rk-ct-tr" tabIndex={-1} aria-label={c.redteam.attacksOnAnAI}>
-            <article className="rk-ct-c" data-k="0">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"01"}
-                  </b>{" "}{c.redteam.s04}
-                  <em className="rk-ct-tg">{c.redteam.promptInjection}
-                  </em>
+        <OpenRows>
+<OpenRow group="redteam-1" n="01" title={c.redteam.instructionsHiddenInA} tag={c.redteam.promptInjection} open>
+<p className="rk-ct-d">{c.redteam.contentFromFilesAnd}
                 </p>
-                <h3>{c.redteam.instructionsHiddenInA}
-                </h3>
-                <p className="rk-ct-d">{c.redteam.contentFromFilesAnd}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -109,22 +99,11 @@ export default function Redteam() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="1">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"02"}
-                  </b>{" "}{c.redteam.s04}
-                  <em className="rk-ct-tg">{c.redteam.sensitiveInformationDisclosure}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="redteam-1" n="02" title={c.redteam.anotherCustomersData} tag={c.redteam.sensitiveInformationDisclosure}>
+<p className="rk-ct-d">{c.redteam.permissionsAreEnforcedIn}
                 </p>
-                <h3>{c.redteam.anotherCustomersData}
-                </h3>
-                <p className="rk-ct-d">{c.redteam.permissionsAreEnforcedIn}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -193,22 +172,11 @@ export default function Redteam() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="2">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"03"}
-                  </b>{" "}{c.redteam.s04}
-                  <em className="rk-ct-tg">{c.redteam.excessiveAgency}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="redteam-1" n="03" title={c.redteam.anAgentThatDoes} tag={c.redteam.excessiveAgency}>
+<p className="rk-ct-d">{c.redteam.eachAgentGetsOnly}
                 </p>
-                <h3>{c.redteam.anAgentThatDoes}
-                </h3>
-                <p className="rk-ct-d">{c.redteam.eachAgentGetsOnly}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -277,22 +245,11 @@ export default function Redteam() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="3">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"04"}
-                  </b>{" "}{c.redteam.s04}
-                  <em className="rk-ct-tg">{c.redteam.hiddenContextExposure}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="redteam-1" n="04" title={c.redteam.talkedOutOfIts} tag={c.redteam.hiddenContextExposure}>
+<p className="rk-ct-d">{c.redteam.secretsNeverGoInto}
                 </p>
-                <h3>{c.redteam.talkedOutOfIts}
-                </h3>
-                <p className="rk-ct-d">{c.redteam.secretsNeverGoInto}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -361,24 +318,8 @@ export default function Redteam() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-          </div>
-          <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.attack.previous}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M13 8H3M7 4L3 8l4 4" />
-              </svg>
-            </button>
-            <button type="button" className="rk-ct-nx" aria-label={c.offer.next}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </button>
-            <span className="rk-ct-cn">{c.redteam.s1Of4}
-            </span>
-          </div>
-        </div>{" "}
+              </div></OpenRow>
+</OpenRows>{" "}
         <p className="rtm-src rv">
           <a className="rk-src" href="https://cloudsecurityalliance.org/articles/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters" target="_blank" rel="noopener">{c.redteam.riskNamesFromThe}
           </a>

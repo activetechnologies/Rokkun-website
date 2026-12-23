@@ -25,7 +25,7 @@
 .mv-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin:0 32px 0 104px;padding:32px 0 40px;border-top:1px solid rgba(23,44,80,.1)}
 .mv-a{display:flex;flex-direction:column;align-items:flex-start}
 .mv-q{margin:0 0 8px;font:500 20px/1.35 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px;color:#172C50}
-.mv-d{margin:0 0 24px;text-wrap:pretty;font:400 16px/1.6 Inter,Arial,sans-serif;color:#4A5872}
+.mv-d{margin:0 0 24px;text-wrap:pretty;font:400 15px/1.6 Inter,Arial,sans-serif;color:#4A5872}
 .mv-k{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font:500 15px/1.4 Inter,Arial,sans-serif;color:#143DB2;text-decoration:none}
 .mv-k span{padding-bottom:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) left bottom/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
 .mv-k svg{width:16px;height:16px;fill:none;stroke:#386AF8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.22,1,.36,1)}

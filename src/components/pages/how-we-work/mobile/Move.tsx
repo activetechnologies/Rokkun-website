@@ -1,5 +1,6 @@
 /* how-we-work · mobile · section "move". Words live in src/content/pages/how-we-work.ts. */
 import { content } from '@/content/pages/how-we-work';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -15,19 +16,9 @@ export default function Move() {
           <p className="ld rv">{c.move.ourMethodForEnterprises}
           </p>
         </div>{" "}
-        <div className="rk-ct rv">
-          <div className="rk-ct-tr" tabIndex={-1} aria-label={c.move.theFourStepsOf}>
-            <article className="rk-ct-c" data-k="0">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"01"}
-                  </b>{" "}{c.move.s04}
-                  <em className="rk-ct-tg">{c.move.stage01AIStrategy}
-                  </em>
-                </p>
-                <h3>{c.move.mMeasureTheOutcome}
-                </h3>
-                <p className="rk-ct-d">{c.move.whereWillAIPay2}
+        <OpenRows>
+<OpenRow group="move-1" n="01" title={c.move.mMeasureTheOutcome} tag={c.move.stage01AIStrategy} open>
+<p className="rk-ct-d">{c.move.whereWillAIPay2}
                 </p>
                 <p className="rk-ct-ol">{c.move.youGet}
                 </p>
@@ -39,8 +30,7 @@ export default function Move() {
                   <li>{c.move.aPilotReadyBrief}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -83,19 +73,9 @@ export default function Move() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="1">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"02"}
-                  </b>{" "}{c.move.s04}
-                  <em className="rk-ct-tg">{c.move.stage02Readiness}
-                  </em>
-                </p>
-                <h3>{c.move.oOrganiseYourData}
-                </h3>
-                <p className="rk-ct-d">{c.move.isOurBusinessReady}
+              </div></OpenRow>
+<OpenRow group="move-1" n="02" title={c.move.oOrganiseYourData} tag={c.move.stage02Readiness}>
+<p className="rk-ct-d">{c.move.isOurBusinessReady}
                 </p>
                 <p className="rk-ct-ol">{c.move.youGet}
                 </p>
@@ -107,8 +87,7 @@ export default function Move() {
                   <li>{c.move.aBaselineReport}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -151,19 +130,9 @@ export default function Move() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="2">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"03"}
-                  </b>{" "}{c.move.s04}
-                  <em className="rk-ct-tg">{c.move.stage03PutAI}
-                  </em>
-                </p>
-                <h3>{c.move.vValidateOnReal}
-                </h3>
-                <p className="rk-ct-d">{c.move.howDoWeGet}
+              </div></OpenRow>
+<OpenRow group="move-1" n="03" title={c.move.vValidateOnReal} tag={c.move.stage03PutAI}>
+<p className="rk-ct-d">{c.move.howDoWeGet}
                 </p>
                 <p className="rk-ct-ol">{c.move.youGet}
                 </p>
@@ -175,8 +144,7 @@ export default function Move() {
                   <li>{c.move.controlsReadyForSign}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -219,19 +187,9 @@ export default function Move() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="3">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"04"}
-                  </b>{" "}{c.move.s04}
-                  <em className="rk-ct-tg">{c.move.stage04RunAnd}
-                  </em>
-                </p>
-                <h3>{c.move.eEvolveAndScale}
-                </h3>
-                <p className="rk-ct-d">{c.move.howDoWeKeep}
+              </div></OpenRow>
+<OpenRow group="move-1" n="04" title={c.move.eEvolveAndScale} tag={c.move.stage04RunAnd}>
+<p className="rk-ct-d">{c.move.howDoWeKeep}
                 </p>
                 <p className="rk-ct-ol">{c.move.youGet}
                 </p>
@@ -243,8 +201,7 @@ export default function Move() {
                   <li>{c.move.supportAgreedPerSystem}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -287,24 +244,8 @@ export default function Move() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-          </div>
-          <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.move.previous}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M13 8H3M7 4L3 8l4 4" />
-              </svg>
-            </button>
-            <button type="button" className="rk-ct-nx" aria-label={c.move.next}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </button>
-            <span className="rk-ct-cn">{c.move.s1Of4}
-            </span>
-          </div>
-        </div>{" "}
+              </div></OpenRow>
+</OpenRows>{" "}
         <p className="mvm-nt rv">
           <span className="mvm-ni" aria-hidden="true">
             <svg viewBox="0 0 16 16">

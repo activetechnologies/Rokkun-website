@@ -34,8 +34,8 @@
 #faq .fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
 #faq .fq-i.open .fq-a{grid-template-rows:1fr}
 #faq .fq-a>div{overflow:hidden;padding:0 72px 0 20px;background:rgba(255,255,255,.75)}
-#faq .fq-a p{margin:0;font-size:16px;line-height:1.6;opacity:0;transform:translateY(8px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
-#faq .fq-a .lk{display:inline-flex;margin:12px 0 28px;font-size:14px;opacity:0;transition:opacity .4s cubic-bezier(.22,1,.36,1) .1s}
+#faq .fq-a p{margin:0;font-size:15px;line-height:1.6;opacity:0;transform:translateY(8px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+#faq .fq-a .lk{display:inline-flex;margin:12px 0 28px;font-size:15px;opacity:0;transition:opacity .4s cubic-bezier(.22,1,.36,1) .1s}
 #faq .fq-i.open .fq-a p{opacity:1;transform:none;transition-delay:.08s}
 #faq .fq-i.open .fq-a .lk{opacity:1}
 @media (max-width:980px){#faq .fq-grid{grid-template-columns:1fr;gap:40px}#faq .fq-left{position:static}}

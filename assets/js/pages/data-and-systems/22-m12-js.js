@@ -109,14 +109,15 @@ $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','fals
  M=['Signs your data needs work','One to sort out first','Two to sort out first','Three to sort out first','Four to sort out first','All five. A clear place to start'];
  ins.forEach(function(i){i.addEventListener('change',function(){var c=ins.filter(function(x){return x.checked}).length;n.textContent=c;m.style.setProperty('--k',c/5);m.classList.remove('bump');m.offsetWidth;m.classList.add('bump');r.style.opacity=0;setTimeout(function(){r.textContent=M[c];r.style.opacity=1},150);sg.classList.toggle('any',c>0);buzz(c===5?[6,40,10]:5)})})})();
 
-/* five conditions: each card you reach is confirmed; all five open the gate */
-(function(){var el=$('#ctr');if(!el)return;var cs=$$('.cc',el),gate=$('#gate'),bs=$$('.gate-b button',gate),bars=$$('.gate-b i',gate),gn=$('#gaten'),gk=$('#gatek'),seen=0,armed=false;
- function confirm(k){for(var i=0;i<=k;i++){if(!cs[i].classList.contains('ok')){cs[i].classList.add('ok');bars[i].classList.add('on');seen++}}
+/* five conditions: each row you open is confirmed; all five open the gate */
+(function(){var el=$('#ctr');if(!el)return;var rs=$$('.rk-row',el),gate=$('#gate'),bs=$$('.gate-b button',gate),bars=$$('.gate-b i',gate),gn=$('#gaten'),gk=$('#gatek'),seen=0,armed=false;
+ function confirm(k){if(rs[k].classList.contains('ok'))return;rs[k].classList.add('ok');$('summary em',rs[k]).textContent=el.dataset.ok;bars[k].classList.add('on');seen++;
   gn.textContent=seen+' of 5';if(seen===5&&!gate.classList.contains('ok')){gate.classList.add('ok');gk.textContent='confirmed · ready for live work';buzz([6,40,10])}}
- var t=track(el,function(k){bs.forEach(function(b,i){b.classList.toggle('cur',i===k);b.setAttribute('aria-selected',i===k?'true':'false')});if(armed)confirm(k)});
- bs.forEach(function(b,k){b.addEventListener('click',function(){t.go(k)})});
- if(RM){armed=true;confirm(4);return}
- onView(el,function(){setTimeout(function(){armed=true;confirm(t.cur)},700)},.6)})();
+ function mark(){rs.forEach(function(r,i){bs[i].setAttribute('aria-selected',r.open?'true':'false');bs[i].classList.toggle('cur',r.open);if(armed&&r.open)confirm(i)})}
+ rs.forEach(function(r){r.addEventListener('toggle',mark)});
+ bs.forEach(function(b,k){b.addEventListener('click',function(){rs[k].open=true;rs[k].scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})})});
+ if(RM){armed=true;rs.forEach(function(r,i){confirm(i)});mark();return}
+ mark();onView(el,function(){setTimeout(function(){armed=true;mark()},700)},.3)})();
 
 /* What we do: this page's three diagrams */
 var VZ={};
@@ -266,23 +267,3 @@ var $=window.$||function(s,r){return (r||document).querySelector(s)},
   clearTimeout(d._hT);d._hT=setTimeout(function(){d.style.height=''},450)}
  new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(fit)}}).observe(d,{subtree:true,attributes:true,attributeFilter:['data-r']});
  addEventListener('resize',function(){if(!d.style.height)h=d.offsetHeight})})})();
-/* 4 · card track (standard, 17 Dec 2026, from page 5 'How we work'): any .rk-ct on the page.
-   Neighbours scale to .95 and fade to .5; prev/next + 'n of N'; the active card's gradient line draws
-   once the track is in view; every sample canvas (.rk-ct-cv) takes the tallest one's height. */
-(function(){[].slice.call(document.querySelectorAll('.rk-ct')).forEach(function(R){if(R._ct)return;R._ct=1;
- var t=R.querySelector('.rk-ct-tr');if(!t)return;var cs=[].slice.call(t.children),N=cs.length,cur=-1,on=false,
- pv=R.querySelector('.rk-ct-pv'),nx=R.querySelector('.rk-ct-nx'),cn=R.querySelector('.rk-ct-cn'),
- rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ps=[].slice.call(t.querySelectorAll('.rk-ct-cv'));
- function eq(){ps.forEach(function(p){p.style.height=''});var m=0;ps.forEach(function(p){m=Math.max(m,p.offsetHeight)});if(m)ps.forEach(function(p){p.style.height=m+'px'})}
- function lab(i){if(cn)cn.textContent=(i+1)+' of '+N;if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===N-1;cs.forEach(function(x,j){x.classList.toggle('rk-ct-act',on&&j===i);x.setAttribute('aria-hidden',j===i?'false':'true')})}
- function upd(){if(!t.offsetWidth)return;var L=t.getBoundingClientRect().left+parseFloat(getComputedStyle(t).scrollPaddingLeft||0),best=0,bd=1e9;
-  cs.forEach(function(x,i){var d=x.getBoundingClientRect().left-L;x.style.setProperty('--rk-ct-v',Math.max(0,1-Math.abs(d)/x.offsetWidth));if(Math.abs(d)<bd){bd=Math.abs(d);best=i}});
-  if(t.scrollLeft+t.clientWidth>=t.scrollWidth-2)best=N-1;if(best!==cur){cur=best;lab(cur)}}
- function go(i){i=Math.max(0,Math.min(N-1,i));t.scrollTo({left:cs[i].offsetLeft-cs[0].offsetLeft,behavior:rm?'auto':'smooth'})}
- if(pv)pv.onclick=function(){go(cur-1)};if(nx)nx.onclick=function(){go(cur+1)};
- cs.forEach(function(x,i){x.addEventListener('click',function(){if(i!==cur)go(i)})});
- t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
- t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
- var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){eq();upd()},150)});
- eq();if(document.fonts)document.fonts.ready.then(function(){eq();upd()});upd();
- new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();on=true;lab(cur<0?0:cur)}})},{threshold:.35}).observe(t)})})();
