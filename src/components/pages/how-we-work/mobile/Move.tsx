@@ -46,9 +46,9 @@ export default function Move() {
                 </article>
               ))}
             </div>
+            <p className="hm-say">{m.mOVEDecidesWhatTo}</p>
           </div>
         </div>
-        <p className="hm-say" data-rv="">{m.mOVEDecidesWhatTo}</p>
         <p className="hm-nt" data-rv="">{m.ifTheMetricIsnt}</p>
         <Onward lead={m.buildingAProductNot2} href="#ways">{m.seeTheWaysTo}</Onward>
       </div>

@@ -85,8 +85,16 @@
   }, .5);
 
   /* Rokkun MOVE: while the screen holds, scrolling fills the word; a full letter passes its gate */
-  var track = $('hmT'), stage = track.firstElementChild, letters = $$('#hmW button'), parts = $$('.hm-st article'), step = -1, word = $('hmW'), eased = 0;
-  function held() { return getComputedStyle(stage).position === 'sticky'; }
+  var track = $('hmT'), stage = track.firstElementChild, letters = $$('#hmW button'), parts = $$('.hm-st article'), step = -1, base = 80, word = $('hmW'), eased = 0;
+  /* the block holds at the bottom of the screen; if it is taller than the screen, nothing holds and the letters are tabs */
+  function held() { return !track.classList.contains('flat'); }
+  function place() {
+    var tall = document.documentElement.clientHeight, own = stage.offsetHeight;
+    track.classList.toggle('flat', own + 72 > tall);
+    base = Math.max(72, tall - own - 24);
+    stage.style.top = base + 'px';
+  }
+  place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
   function goStep(k) {
     if (k === step) return;
     step = k;
@@ -101,7 +109,7 @@
   function jump(k) {
     /* the screen is held, so the page can move at once and only the letters and the text are seen to change */
     word.classList.add('tap'); clearTimeout(eased); eased = setTimeout(function () { word.classList.remove('tap'); }, 700);
-    if (held()) scrollTo({ top: track.getBoundingClientRect().top + scrollY - 72 + (track.offsetHeight - stage.offsetHeight) * (k + .85) / 4, behavior: 'instant' });
+    if (held()) scrollTo({ top: track.getBoundingClientRect().top + scrollY - base + (track.offsetHeight - stage.offsetHeight) * (k + .85) / 4, behavior: 'instant' });
     else { goStep(k); fill(k + 1); }
   }
   letters.forEach(function (b, i) { b.style.setProperty('--n', i); b.addEventListener('click', function () { jump(i); }); });
@@ -109,8 +117,9 @@
   goStep(0);
   if (!held()) fill(1);
   m.scroll(function () {
-    var on = held(), r = track.getBoundingClientRect(), room = r.height - stage.offsetHeight, gone = 72 - r.top;
-    document.documentElement.classList.toggle('ab-pin', on && gone > -innerHeight * .4 && gone < room + innerHeight * .3);
+    var on = held(), r = track.getBoundingClientRect(), room = r.height - stage.offsetHeight, gone = base - r.top;
+    var html = document.documentElement, pin = on && gone > -innerHeight * .4 && gone < room + innerHeight * .1;
+    if (pin !== html.classList.contains('ab-pin')) { html.classList.toggle('ab-pin', pin); dispatchEvent(new Event('scroll')); /* the chapter bar steps aside at once */ }
     if (!on) return;
     var v = m.clamp(gone / room) * 4;
     fill(v); goStep(Math.min(3, Math.floor(v)));

@@ -10,7 +10,6 @@ import Rhythm from './mobile/Rhythm';
 import People from './mobile/People';
 import Checks from './mobile/Checks';
 import Own from './mobile/Own';
-import Rokkun from './mobile/Rokkun';
 import Faq from './mobile/Faq';
 import Contact from './mobile/Contact';
 
@@ -24,7 +23,6 @@ const chapters = [
   { id: 'people', label: c.people.whoYouWorkWith },
   { id: 'checks', label: c.checks.qualityAndSecurity },
   { id: 'own', label: c.own.yourCodeYourIP },
-  { id: 'rokkun', label: c.rokkun.whyRokkun },
   { id: 'faq', label: c.faq.questionsLeadersAsk },
 ];
 
@@ -40,7 +38,6 @@ export function MobilePart0() {
         <People />
         <Checks />
         <Own />
-        <Rokkun />
         <Faq />
         <Contact />
       </main>

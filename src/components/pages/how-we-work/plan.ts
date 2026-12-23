@@ -126,11 +126,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-receipt.css",
-      "media": "(max-width:980px)"
-    },
-    {
-      "kind": "css",
       "src": "css/pages/how-we-work/13-hw-m.css",
       "media": "(max-width:980px)"
     },
@@ -363,14 +358,6 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/rk-about-m.js",
-      "gate": "m"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-receipt.js",
       "gate": "m"
     },
     {

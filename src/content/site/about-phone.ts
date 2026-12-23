@@ -24,7 +24,5 @@ export const aboutPhone = {
   runAgain: 'Run it again',
   checking: 'Checking',
   live: 'Live',
-  accountableFor: 'Accountable for',
-  theOutcome: 'The outcome',
   ofFour: 'of 4',
 } as const;
