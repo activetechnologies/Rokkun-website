@@ -20,14 +20,14 @@ export default function Results() {
             </h2>
           </div>
           <div className="ta-pz">
-            <button id="taPv" aria-label={c.startups.previous}>{"←"}
+            <button id="taPv" aria-label={c.results.previous}>{"←"}
             </button>
-            <button id="taPP" aria-label={c.startups.pause}>
+            <button id="taPP" aria-label={c.results.pause}>
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                 <path id="taPPi" d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor" />
               </svg>
             </button>
-            <button id="taNx" aria-label={c.startups.next}>{"→"}
+            <button id="taNx" aria-label={c.results.next}>{"→"}
             </button>
           </div>
         </div>{" "}

@@ -5,12 +5,9 @@ import Hx from './single/Hx';
 import Section2 from './single/Section2';
 import SecSep from './single/SecSep';
 import WhoWeAre from './single/WhoWeAre';
-import SecSep2 from './single/SecSep2';
 import Capabilities from './single/Capabilities';
-import Style12 from './single/Style12';
 import Style14 from './single/Style14';
 import Script15 from './single/Script15';
-import SecSep3 from './single/SecSep3';
 import Startups from './single/Startups';
 import SecSep4 from './single/SecSep4';
 import Edge from './single/Edge';
@@ -37,12 +34,9 @@ export function SinglePart0() {
       <Section2 />
       <SecSep />
       <WhoWeAre />
-      <SecSep2 />
       <Capabilities />
-      <Style12 />
       <Style14 />
       <Script15 />
-      <SecSep3 />
       <Startups />
       <SecSep4 />
       <Edge />

@@ -1,106 +1,55 @@
-/* home · single · section "capabilities". Words live in src/content/pages/home.ts. */
+/* home · single · section "capabilities", For enterprises. Words live in src/content/pages/home.ts. */
 import { content, moveSteps } from '@/content/pages/home';
 import { industries, industryRoute } from '@/content/site/industries';
 import { asset } from '@/lib/assets';
 import { href } from '@/lib/href';
+import LineLink from './LineLink';
 
-const c = content.sections;
+const c = content.sections.enterprises;
 
 export default function Capabilities() {
   return (
-    <section id="capabilities" className="sk">
-      <div className="wrap">{" "}
-        <div className="sk-head">{" "}
-          <div className="eyebrow">{c.capabilities.aITransformationForEnterprises}
-          </div>{" "}
-          <h2 className="sk-h2">{c.capabilities.fromFirstAIUse}{" "}
-            <span style={{ "whiteSpace": "nowrap" }}>{c.capabilities.aIFirst}
-            </span>{" "}{c.capabilities.enterprise}
-          </h2>{" "}
-          <p className="rk-lead sk-sub mv-in"><b>{c.capabilities.moveLead}</b>{" "}{c.capabilities.moveIntro}
-          </p>{" "}
-          <p className="mv-how">
-            <a className="mv-k" href={href('how-we-work', 'move')}>
-              <span>{c.capabilities.moveHow}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-            </a>
-          </p>{" "}
-        </div>{" "}
-        <link rel="stylesheet" href={asset("css/pages/home/move-rows.css")} />
-        <div className="mv" id="mvRows">
-          {moveSteps.map((s, i) => (
-            <div className={i === 0 ? 'mv-i open' : 'mv-i'} key={s.letter}>
-              <h3 className="mv-h">
-                <button type="button" className="mv-b" id={`mvb${i}`} aria-expanded={i === 0} aria-controls={`mvp${i}`}>
-                  <span className="mv-l" aria-hidden="true">{s.letter}</span>
-                  <span className="mv-n">
-                    <span className="mv-t">{s.title}</span>
-                    <span className="mv-s">{s.gain}</span>
-                  </span>
-                  <span className="mv-w">{s.means}</span>
-                  <span className="mv-x" aria-hidden="true" />
+    <section id="capabilities" className="es" aria-labelledby="ent-h">
+      <link rel="stylesheet" href={asset('css/pages/home/enterprise-startups.css')} />
+      <div className="es-mh">
+        <p className="es-k">{c.forEnterprises}</p>
+        <h2 id="ent-h"><span>{c.headline}</span> <span>{c.headlineEnd}</span></h2>
+        <p className="es-lead"><b>{c.rokkunMove}</b> {c.lead}</p>
+      </div>
+      <div className="es-mv">
+        {moveSteps.map((s, i) => (
+          <div className={i === 0 ? 'es-mr on' : 'es-mr'} key={s.letter}>
+            <b className="es-ml" aria-hidden="true">{s.letter}</b>
+            <div className="es-mb">
+              <h3>
+                <button type="button" aria-expanded={i === 0} aria-controls={`ent-${i}`}>
+                  <span>{s.title}</span><em>{s.means}</em><i className="es-pm" aria-hidden="true" />
                 </button>
               </h3>
-              <div className="mv-p" id={`mvp${i}`} role="region" aria-labelledby={`mvb${i}`}>
-                <div className="mv-o">
-                  <div className="mv-g">
-                    <div className="mv-a">
-                      <p className="mv-q">“{s.problem}”</p>
-                      <p className="mv-d">{s.text}</p>
-                      <a className="mv-k" href={href(s.route)}>
-                        <span>{s.link}</span>
-                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-                      </a>
-                    </div>
-                    <div className="mv-c">
-                      <p className="mv-m">{c.capabilities.moveYouGet}</p>
-                      <ul>
-                        {s.get.map((g) => (
-                          <li key={g}><svg viewBox="-3.6 -3.6 19.2 19.2" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg>{g}</li>
-                        ))}
-                      </ul>
-                      <p className="mv-e"><span>{c.capabilities.moveYouDecide}</span>{s.decide}</p>
-                    </div>
-                  </div>
-                </div>
+              <div className="es-mx" id={`ent-${i}`}>
+                <p className="es-mval">{s.value}</p>
+                <dl>
+                  <div><dt>{c.weDo}</dt><dd>{s.weDo}</dd></div>
+                  <div><dt>{c.youGet}</dt><dd>{s.youGet}</dd></div>
+                  <div><dt>{c.youDecide}</dt><dd>{s.youDecide}</dd></div>
+                </dl>
+                <a className="es-lk" href={href(s.route)}><span>{s.link}</span><b aria-hidden="true">{'→'}</b></a>
               </div>
             </div>
-          ))}
-        </div>
-        <script src={asset("js/pages/home/move-rows.js")} />{" "}
-        <link rel="stylesheet" href={asset("css/pages/home/92-inline-single-6.css")} />{" "}
-        <div className="ey-ind ey-also">
-          <span>{c.capabilities.alsoForEnterprises}
-          </span>
-          <a href={href('digital-twin-physical-assets')}>{c.capabilities.twinsPhysicalAssets}
-            <i>{"→"}
-            </i>
-          </a>
-          <a href={href('digital-twin-operations')}>{c.capabilities.twinsOperations}
-            <i>{"→"}
-            </i>
-          </a>
-          <a href={href('private-and-sovereign-ai')}>{c.capabilities.privateSovereignAI}
-            <i>{"→"}
-            </i>
-          </a>
-        </div>{" "}
-        <div className="ey-ind" id="industries-we-know">
-          <span>{c.capabilities.industriesWeKnowWell}
-          </span>
-          {industries.map(({ id, name }) => (
-            <a key={id} href={href(industryRoute(id))}>{name}
-              <i>{"→"}
-              </i>
-            </a>
-          ))}
-        </div>{" "}
-        <div className="ey-foot">
-          <span>{c.capabilities.trustedByGrowingBusinesses}{" "}
-            <b>{c.capabilities.includingITCPG}
-            </b>
-          </span>
-        </div>{" "}
+          </div>
+        ))}
+      </div>
+      <div className="es-mt">
+        <nav aria-label={c.alsoForEnterprises}>
+          <p>{c.alsoForEnterprises}</p>
+          <LineLink href={href('digital-twin-physical-assets')}>{c.twinsPhysicalAssets}</LineLink>
+          <LineLink href={href('digital-twin-operations')}>{c.twinsOperations}</LineLink>
+          <LineLink href={href('private-and-sovereign-ai')}>{c.privateSovereignAI}</LineLink>
+        </nav>
+        <nav id="industries-we-know" aria-label={c.industriesWeKnowWell}>
+          <p>{c.industriesWeKnowWell}</p>
+          {industries.map(({ id, name }) => <LineLink key={id} href={href(industryRoute(id))}>{name}</LineLink>)}
+        </nav>
       </div>
     </section>
   );

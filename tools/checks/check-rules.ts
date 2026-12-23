@@ -19,6 +19,18 @@ const PALETTE = new Set([
   // the four soft cover colours: About kit and white papers (approved 23 Dec 2026)
   '#d5e1fe', '#fbe1bd', '#cdedf0', '#d9f0dc',
 ]);
+/** Colours approved for one stylesheet only. They stay off the palette everywhere else. */
+const APPROVED_IN: Record<string, Set<string>> = {
+  // For enterprises and For tech startups keep the exact styling of the new homepage design (asked for by Akshay, 23 Dec 2026)
+  'assets/css/pages/home/enterprise-startups.css': new Set([
+    // blues: gradient lines, the section background and the sample screens
+    '#a9c4ff', '#0c2154', '#123598', '#2456de', '#4478f5', '#8fb4ff', '#eff4ff', '#f7f9fe', '#f4f6fa', '#f0f3f8',
+    '#e4e9f2', '#33425f', '#e1e8f5', '#dce3ef', '#e9edf5',
+    // turquoise, yellow and green: only inside the sample screens
+    '#7fdce9', '#c6f2f7', '#0b3e4a', '#1d9db3', '#e3f6fa', '#ffc73a', '#ffe08a', '#3f2d00', '#ffe7a3', '#5f4300',
+    '#f2ae00', '#ffd152', '#ffe48f', '#127a43', '#2da866',
+  ]),
+};
 const FORBIDDEN_COLOURS = new Map([
   ['#0e1726', 'near-black ink: use navy #172C50'], ['#0a0a0a', 'near-black ink: use navy #172C50'],
   ['#f2f5fe', 'pale-blue sample background: use #F7F8FB or white'], ['#f5f7fb', 'near-grey sample background: use #F7F8FB'],
@@ -29,7 +41,7 @@ const EASINGS = new Set(['0.22,1,0.36,1', '.22,1,.36,1', '.32,.72,0,1', '0.32,0.
 
 type Hit = { rule: string; line: number; text: string };
 
-function checkCss(css: string): Hit[] {
+function checkCss(css: string, approved?: Set<string>): Hit[] {
   const hits: Hit[] = [];
   const lineAt = (i: number) => css.slice(0, i).split('\n').length;
   const add = (rule: string, i: number, text: string) => hits.push({ rule, line: lineAt(i), text });
@@ -39,6 +51,7 @@ function checkCss(css: string): Hit[] {
     const hex = m[0].toLowerCase();
     if (FORBIDDEN_COLOURS.has(hex)) add('colour-forbidden', m.index, `${m[0]}: ${FORBIDDEN_COLOURS.get(hex)}`);
     else if (![3, 4, 6, 8].includes(hex.length - 1)) continue;
+    else if (approved?.has(hex)) continue;
     else if (!PALETTE.has(hex.length === 9 ? hex.slice(0, 7) : hex)) add('colour-off-palette', m.index, m[0]);
   }
   for (const m of css.matchAll(/(?:^|[;{\s])color\s*:\s*#386af8\b/gi)) add('blue-text', m.index, 'Rokkun blue #386AF8 is never text: use #143DB2');
@@ -77,7 +90,7 @@ for (const f of files) {
     // inline styles: style={{ color: '#..' }} and <style> strings; convert camelCase keys to CSS
     src = [...src.matchAll(/style=\{\{([^}]*)\}\}/g)].map((m) => m[1].replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase().replace(/["']/g, '').replace(/,/g, ';')).join('\n');
   }
-  for (const h of checkCss(src)) {
+  for (const h of checkCss(src, APPROVED_IN[f])) {
     const k = `${f} :: ${h.rule}`;
     now[k] = (now[k] ?? 0) + 1;
     (where[k] ??= []).push(`${f}:${f.endsWith('.tsx') ? '(inline style)' : h.line} ${h.rule}: ${h.text}`);
