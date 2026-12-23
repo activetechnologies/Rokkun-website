@@ -14,7 +14,7 @@ export default function Rokkun() {
           </p>
           <h2 className="h2">{c.rokkun.strategyFromThePeople}
           </h2>
-          <p className="rkw-l">{c.rokkun.strategyFirmsAdviseAnd}
+          <p className="rk-lead rkw-l">{c.rokkun.strategyFirmsAdviseAnd}
           </p>
         </div>{" "}
         <ol className="rkw-cols">

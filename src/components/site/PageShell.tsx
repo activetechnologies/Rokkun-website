@@ -13,6 +13,7 @@ import type { PageMeta } from '@/content/types';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import JsonLd from './JsonLd';
+import { isGoogleFonts, webFonts } from './web-fonts';
 import { asset } from '@/lib/assets';
 import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
 import { routeById } from '@/config/routes';
@@ -28,8 +29,8 @@ var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src
 function headItem(it: HeadItem, i: number) {
   switch (it.kind) {
     case 'css': return <link key={i} rel="stylesheet" href={asset(it.src)} media={it.media} id={it.id} />;
-    case 'ext-css': return <link key={i} rel="stylesheet" href={it.href} media={it.media} />;
-    case 'preconnect': return <link key={i} rel="preconnect" href={it.href} crossOrigin={it.crossOrigin ? '' : undefined} />;
+    case 'ext-css': if (isGoogleFonts(it.href)) return webFonts(it.href, i); return <link key={i} rel="stylesheet" href={it.href} media={it.media} />;
+    case 'preconnect': if (isGoogleFonts(it.href)) return null; return <link key={i} rel="preconnect" href={it.href} crossOrigin={it.crossOrigin ? '' : undefined} />;
     case 'js': return <script key={i} src={asset(it.src)} id={it.id} type={it.gate ? `text/rk-${it.gate}` : undefined} />;
     case 'ext-js': return <script key={i} src={it.src} />;
   }
@@ -74,11 +75,11 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {plan.head.map(headItem)}
+        <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {plan.body.map(body)}
       <script src={asset('js/site/site.js')} />
-      {!IS_PRODUCTION && <script src={asset('js/site/open-facts.js')} defer />}
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>
   );

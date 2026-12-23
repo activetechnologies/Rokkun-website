@@ -1484,7 +1484,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 @media (min-width:768px) and (max-width:980px){.hx{margin-top:-72px!important}}
 
 /* ===== AI engineering (For tech startups) · phone and tablet, page parts only (20 Dec 2026) ===== */
-.aeh-v em svg,.aez-l em svg,.ftm-r i svg,.evm-s em svg,.evm-p svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aeh-v em svg,.aez-l em svg,.evm-s em svg,.evm-p svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* list resets for this page's lists (the engine leaves ol/ul markers on) */
 .aeh-rs,.aez-l,.evm-s ul,.rk-ct-o{list-style:none;margin-left:0;padding-left:0}
 /* Example card from the design system (rk-eg), unchanged */
@@ -1531,44 +1531,8 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .nx6-k{margin-top:12px;font:400 14px/1.4 var(--in);color:var(--mu2)}
 
 /* 3 · AI capabilities: accordion, starts closed */
-.cpms{border-top:1px solid var(--hl)}
-.cpm{position:relative;border-bottom:1px solid var(--hl)}
-.cpm::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.cpm.on::before{transform:scaleX(1)}
-.cpm-h{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:12px;align-items:center;width:100%;padding:20px 0;text-align:left;background:none;border:0;cursor:pointer}
-.cpm-h small{display:block;font:500 13px/1 var(--in);color:var(--mu)}
-.cpm.on .cpm-h small{color:var(--bl)}
-.cpm-h b{display:block;margin-top:8px;font:500 20px/1.25 var(--sg);letter-spacing:-.3px;color:var(--ink)}
-.cpm-h em{display:block;margin-top:4px;font:400 14px/1.4 var(--in);font-style:normal;color:var(--mu)}
-.cpm.on .pm{background:var(--ink)}
-.cpm.on .pm::before,.cpm.on .pm::after{background:#fff}
-.cpm.on .pm::after{transform:rotate(0)}
-.cpm-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
-.cpm.on .cpm-b{grid-template-rows:1fr}
-.cpm-b>div{overflow:hidden}
-.cpm-in{padding:0 0 24px}
-.cpm-in>p:not(.rk-eg):not(.cpm-tl){font:400 15px/1.55 var(--in);color:var(--bd)}
-.cpm-l{margin-top:14px;font:500 13px/1.3 var(--in)!important;color:var(--mu2)!important}
-.cpm-l:first-child{margin-top:0}
-.cpm-l+p{margin-top:4px}
-.cpm-in .rk-eg{margin-top:16px}
-.cpm-tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.cpm-tl i{font-style:normal;padding:5px 8px;border-radius:4px;background:var(--gr);font:500 13px/1.2 var(--in);color:var(--ink)}
-.cpms+.nx6-k{margin-top:24px}
 
 /* 4 · one feature: who does what, inside each card's window */
-.rk-ct-cv .ftm-w{display:flex;flex-direction:column;gap:8px;width:100%}
-.rk-ct-cv .ftm-r{display:block;padding:10px 12px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.06)}
-.rk-ct-cv .ftm-k{display:flex;align-items:center;gap:6px;margin-bottom:4px;font:500 13px/1.2 var(--in);color:var(--mu2)}
-.rk-ct-cv .ftm-t{display:block;font:400 14px/1.45 var(--in);color:var(--ink)}
-.rk-ct-cv .ftm-r i{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:4px;font:600 11px/1 var(--in);font-style:normal}
-.rk-ct-cv .ftm-r.ai i{background:#E9EFFE;color:#143DB2}
-.rk-ct-cv .ftm-r.en i{background:#172C50;color:#fff}
-.rk-ct-cv .ftm-o{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:8px 2px 0;border-top:1.5px dashed #D3DAE6}
-.rk-ct-cv .ftm-o span{font:500 13px/1.3 var(--in);color:var(--mu2)}
-.rk-ct-cv .ftm-o b{font:500 14px/1.3 var(--in);color:var(--ink)}
-.stm-n{margin-top:12px;font:400 14px/1.5 var(--in);color:var(--mu2)}
-.ftm-k{margin-top:8px}
 
 /* 5 · before release: switch over one card, read top to bottom */
 .evm{padding:12px;border-radius:20px;background:var(--hv)}
@@ -1609,7 +1573,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .evm-c.play>*{animation:evmIn .45s var(--ease) both}
 .evm-c.play>*:nth-child(3){animation-delay:.1s}.evm-c.play>*:nth-child(4){animation-delay:.22s}.evm-c.play>*:nth-child(5){animation-delay:.34s}.evm-c.play>*:nth-child(6){animation-delay:.46s}
 @keyframes evmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.evm+.stm-n{margin-top:16px}
 
 /* 6 · what we do samples */
 .aez .aez-l{position:absolute;left:12px;right:12px;top:30px}
@@ -1660,25 +1623,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#tech .stm-n{margin-top:20px}
-
-
-
-
 /* technologies polish (20 Dec 2026, round 2) */
 
 
@@ -1694,25 +1638,9 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 
 /* ===== capabilities: 'What we measure' card replaces the Example (20 Dec 2026) ===== */
-.cpm8{padding:18px 20px 20px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
-.cpm8-l{margin:0 0 12px!important;font:500 13px/1.3 Inter,Arial,sans-serif!important;color:#143DB2!important}
-.cpm8 ul{list-style:none;margin:0;padding:0}
-.cpm8 li{position:relative;padding:10px 0 10px 28px;font:400 14px/1.45 Inter,Arial,sans-serif;color:#172C50}
-.cpm8 li+li{border-top:1px dashed #D3DAE6}
 .cpm8 li:first-child{padding-top:0}.cpm8 li:last-child{padding-bottom:0}
-.cpm8-t{position:absolute;left:0;top:12px;display:grid;place-items:center;width:16px;height:16px;border-radius:2px;background:#E9EFFE}
-.cpm8 li:first-child .cpm8-t{top:2px}
-.cpm8-t svg{width:10px;height:10px;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cpm-in .cpm8{margin-top:16px}
-.cpm8{background:#F7F8FB;box-shadow:none}
 
 /* 'In a startup product' card (20 Dec 2026) */
-.cpm8 li{padding-left:0}
-.cpm8-t{display:none}
-.cpm8-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px!important;font:500 13px/1.3 Inter,Arial,sans-serif!important;color:#56627A!important}
-.cpm8-k em{font-style:normal;padding:3px 7px;border-radius:4px;background:#E9EFFE;color:#143DB2;font:500 12px/1.2 Inter,Arial,sans-serif}
-.cpm8-x{display:block}
-.cpm8 li+li{padding-top:14px}
 
 
 
@@ -1723,18 +1651,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .s.gy .cpm:not(.on) .pm{background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1)}
 
 /* ===== technologies on phone as tiles + bottom sheet (20 Dec 2026) ===== */
-
-
-
-
-
-
-
-
-
-
-
-#tech .stm-n{margin-top:20px}
 
 
 
@@ -1786,15 +1702,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 /* case studies v2 (phone): card track, cover in the sample window */
 #cases .rk-ct-cv{padding:0!important;background:none!important}
-.csm2-cv{position:relative;aspect-ratio:4/3;overflow:hidden}
-.csm2-cv .csv-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.csm2-cv::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(180deg,rgba(23,44,80,0),rgba(23,44,80,.38))}
-.csm2-lg{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);font:500 12px/1 Inter,Arial,sans-serif;color:#fff}
-.csm2-in{position:absolute;left:14px;bottom:12px;z-index:1;font:500 18px/1.2 "Space Grotesk",Inter,sans-serif;color:#fff}
-.csm2-nm{margin-top:32px;padding-top:20px;border-top:1px solid rgba(23,44,80,.1)}
-.csm2-nm p{font:500 13px/1.4 Inter,Arial,sans-serif;color:#6B7790}
-.csm2-nm ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
-.csm2-nm li{font:500 16px/1.3 "Space Grotesk",Inter,sans-serif;color:#4A5872}
 /* technologies on a grey band (phone, 20 Dec 2026): white tiles, grey control */
 
 
@@ -1802,22 +1709,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 
 /* case studies (phone): client logos in two marquee rows moving opposite ways; touch pauses */
-.csl2{margin-top:40px}
-.csl2-k{font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A;margin-bottom:12px}
-.csl2-r{overflow:hidden;margin:0 -20px;border-top:1px solid rgba(23,44,80,.1)}
-.csl2-r+.csl2-r{border-bottom:1px solid rgba(23,44,80,.1)}
-.csl2-r ul{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:csl2 28s linear infinite}
-.csl2-r.rv2 ul{animation-direction:reverse}
-.csl2-r:active ul{animation-play-state:paused}
-.csl2-r li{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:150px;height:76px;border-right:1px solid rgba(23,44,80,.1);color:#8A96AB}
-.csl2-r .csl-svg{width:auto;max-width:110px;transform:scale(.8)}
 @keyframes csl2{to{transform:translateX(-50%)}}
-@media (min-width:600px){.csl2-r{margin:0 -40px}}
-@media (prefers-reduced-motion:reduce){.csl2-r ul{animation:none;flex-wrap:wrap;width:auto}}
-.csm2-q{margin:0;padding:16px 16px 18px 30px;position:relative;background:#fff}
-.csm2-q::before{content:"";position:absolute;left:16px;top:16px;bottom:18px;width:2px;border-radius:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8)}
-.csm2-q p{font:500 15px/1.45 var(--sg);color:var(--ink)}
-.csm2-q cite{display:block;margin-top:8px;font:400 13px/1.4 var(--in);font-style:normal;color:#6B7790}
 
 /* Technologies section, shared component (20 Dec 2026). Extracted from the AI engineering page. Phone and tablet: tiles that open a bottom sheet. */
 .tch-f{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:0;padding:4px;border-radius:8px;background:#F2F4F7}

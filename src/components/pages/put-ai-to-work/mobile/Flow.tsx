@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Flow() {
   return (
-    <section className="s wh" id="flow" data-ch="Design">{" "}
+    <section className="s gy" id="flow" data-ch="Design">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.flow.design}

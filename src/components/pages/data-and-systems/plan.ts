@@ -88,6 +88,11 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/data-and-systems/08-head.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-hero-sky.css",
+      "id": "rk-hero-sky"
     }
   ],
   "body": [
@@ -108,6 +113,31 @@ export const plan: PagePlan = {
     },
     {
       "kind": "footer"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-how.css",
+      "id": "rk-how"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-how.js",
+      "id": "rk-how-js"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-cases.css",
+      "id": "rk-cases"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-cases.js",
+      "id": "rk-cases-js"
     },
     {
       "kind": "js",
@@ -337,11 +367,6 @@ export const plan: PagePlan = {
       "src": "css/pages/data-and-systems/19-rk-pb-p2b.css"
     },
     {
-      "kind": "js",
-      "src": "js/pages/data-and-systems/20-body-script.js",
-      "gate": "d"
-    },
-    {
       "kind": "run"
     },
     {
@@ -352,11 +377,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "run"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/data-and-systems/21-body-script.js",
-      "gate": "d"
     },
     {
       "kind": "run"
@@ -373,11 +393,6 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "js/pages/data-and-systems/23-body-script.js"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-sky.css",
-      "id": "rk-hero-sky"
     }
   ]
 };

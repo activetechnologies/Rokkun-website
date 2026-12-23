@@ -13,7 +13,7 @@ export default function Scope() {
           </p>{" "}
           <h2 className="h2" data-rv="">{c.scope.scopedToOneUse}
           </h2>{" "}
-          <p data-rv="" style={{ "margin": "22px 0 0", "fontSize": "17px", "lineHeight": "1.65" }}>{c.scope.weDontStartWith}
+          <p className="rk-lead" data-rv="" style={{ "margin": "22px 0 0", "fontSize": "17px", "lineHeight": "1.65" }}>{c.scope.weDontStartWith}
           </p>{" "}
         </div>{" "}
         <div className="ig" id="ig" aria-label={c.scope.illustrationUseCase1}>{" "}

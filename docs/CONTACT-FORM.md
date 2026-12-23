@@ -8,6 +8,9 @@
 | Check | `POST /api/enquiry/check` | Asks public DNS (Cloudflare) whether the email address's domain can receive mail. Only the domain is looked up. It cannot tell whether the person's own mailbox exists. Also returns the visitor's country when the browser cannot tell. | The address is accepted on its spelling alone. |
 | Send | `POST /api/enquiry` | Checks the form and hands it to Deskmate, which emails it to Rokkun with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
 
+Applications from `/careers` use the Send step too, with the need `Job application`. The Worker then adds `to` with the address in `CAREERS_INBOX`
+(`wrangler.jsonc`), so Deskmate emails them to HR instead of the enquiries inbox. Deskmate must support `to`.
+
 Job seekers are recognised from their words or their file and go to Careers with what they wrote. That text stays in their browser tab.
 
 ## How it is connected

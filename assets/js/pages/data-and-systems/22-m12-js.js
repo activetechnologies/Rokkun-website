@@ -104,22 +104,6 @@ $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',fun
 (function(){var f=$('footer');if(!f)return;var de=document.documentElement,on=false;job(f,function(r){var v=r.top<VH-40;if(v!==on){on=v;de.classList.toggle('foot',v)}})})();
 $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','false');function t(){var c=h.parentNode,on=!c.classList.contains('open');c.classList.toggle('open',on);h.setAttribute('aria-expanded',on)}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 
-/* ================= page 2 parts ================= */
-/* hero must fit one screen with its facts band: drop the card when it can't */
-(function(){var c=$('#rdy');if(!c)return;function fit(){hx.classList.remove('tight');var hi=hx.querySelector('.hx-in');if(hi&&hi.scrollHeight>innerHeight+1)hx.classList.add('tight')}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-
-/* hero: each source is checked in turn and flips to its fixed state, then the card resets */
-(function(){var c=$('#rdy');if(!c)return;var li=$$('li',c),st=$('#rdyn'),lb=$('span',st),T;
- li.forEach(function(l){var p=$('.pl',l);l._g=p.textContent});
- function reset(){li.forEach(function(l){l.classList.remove('ok','scan');$('.pl',l).textContent=l._g});st.classList.remove('lv');lb.textContent='Checking'}
- function done(){li.forEach(function(l){l.classList.add('ok');$('.pl',l).textContent=l.dataset.ok});st.classList.add('lv');lb.textContent='Ready'}
- if(RM){done();return}
- function run(k){if(document.hidden){T=setTimeout(function(){run(k)},800);return}
-  if(k===li.length){st.classList.add('lv');lb.textContent='Ready';T=setTimeout(function(){reset();T=setTimeout(function(){run(0)},900)},3600);return}
-  var l=li[k];l.classList.remove('scan');void l.offsetWidth;l.classList.add('scan');lb.textContent=(k)+' of '+li.length+' ready';
-  T=setTimeout(function(){l.classList.add('ok');$('.pl',l).textContent=l.dataset.ok;lb.textContent=(k+1)+' of '+li.length+' ready';T=setTimeout(function(){run(k+1)},650)},550)}
- T=setTimeout(function(){run(0)},1800)})();
-
 /* signs: tick what you recognise */
 (function(){var sg=$('#sg');if(!sg)return;var ins=$$('.fk input',sg),n=$('#sgn'),r=$('#sgr'),m=$('.sg-m',sg),
  M=['Signs your data needs work','One to sort out first','Two to sort out first','Three to sort out first','Four to sort out first','All five. A clear place to start'];
@@ -183,29 +167,6 @@ var VZ={};
   if(t<D){u2.style.opacity=1;set(t/D)}else if(t<D+H){set(1)}else if(t<D+H+F){u2.style.opacity=(1-(t-D-H)/F).toFixed(3)}else{set(0);u2.style.opacity=1;t0=now}
   raf=requestAnimationFrame(tick)}
  set(0);new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis&&!raf){meas();t0=0;raf=requestAnimationFrame(tick)}})},{threshold:.35}).observe(uc)})();
-
-/* How it runs: each step you pass drops what you own into the kit */
-(function(){var sp=$('#sp');if(!sp)return;var li=$$('li',sp),sl=$$('#hk .hk-s i'),hn=$('#hkn'),bar=$('.sp-r b',sp),last=-1;
- function upd(c){if(c===last)return;last=c;li.forEach(function(l,k){l.classList.toggle('on',k<c)});sl.forEach(function(s,k){var on=k<c;if(on!==s.classList.contains('on'))s.classList.toggle('on',on)});hn.textContent=c+' of 4';if(c&&!RM)buzz(4)}
- if(RM){upd(4);bar.style.setProperty('--p',1);return}
- job(sp,function(r){var y=VH*.6,c=0;li.forEach(function(l){if(l.getBoundingClientRect().top<y)c++});upd(c);bar.style.setProperty('--p',CL((y-r.top)/r.height).toFixed(3))})})();
-
-/* Case study: three-part story (tap or swipe; plays once on first view) + readiness before and after */
-(function(){var sy=$('#csy');if(!sy)return;var fs=$$('.cs-f',sy),bs=$$('.cs-bars b',sy),cur=0,T,auto=true,dur=4200,t0=0,raf=0;
- fitH($('.cs-st',sy),fs);
- function show(n){if(n<0||n>2)return;cur=n;fs.forEach(function(f,k){f.classList.toggle('on',k===n);f.classList.toggle('back',k<n)});bs.forEach(function(b,k){b.style.setProperty('--k',k<n?1:0)})}
- function stopAuto(){auto=false;cancelAnimationFrame(raf);bs.forEach(function(b,k){b.style.setProperty('--k',k<=cur?1:0)})}
- function play(t){if(!auto)return;if(!t0)t0=t;var q=(t-t0)/dur;bs[cur].style.setProperty('--k',CL(q).toFixed(3));if(q>=1){if(cur<2){show(cur+1);t0=t}else{stopAuto();return}}raf=requestAnimationFrame(play)}
- var tp=$$('.cs-tap button',sy);tp[0].addEventListener('click',function(){stopAuto();show(cur-1);bs.forEach(function(b,k){b.style.setProperty('--k',k<=cur?1:0)})});
- tp[1].addEventListener('click',function(){stopAuto();show(Math.min(2,cur+1));bs.forEach(function(b,k){b.style.setProperty('--k',k<=cur?1:0)})});
- var sx=null;sy.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});sy.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){stopAuto();show(Math.max(0,Math.min(2,cur+(dx<0?1:-1))));bs.forEach(function(b,k){b.style.setProperty('--k',k<=cur?1:0)})}},{passive:true});
- show(0);if(RM){stopAuto();return}
- onView(sy,function(){t0=0;raf=requestAnimationFrame(play)},.6)})();
-(function(){var p=$('#csp');if(!p)return;var bs=$$('.cs-tg button',p),touched=false;$$('.cs-r li',p).forEach(function(l,k){$$('em',l).forEach(function(e){e.style.setProperty('--k',k)})});
- function set(n,u){if(u)touched=true;p.dataset.a=n;bs.forEach(function(b,k){b.setAttribute('aria-pressed',k===n)});buzz(5)}
- bs.forEach(function(b,k){b.addEventListener('click',function(){set(k,true)})});
- if(RM)return;onView(p,function(){setTimeout(function(){if(!touched){p.dataset.a=1;bs.forEach(function(b,k){b.setAttribute('aria-pressed',k===1)})}},1200)},.6)})();
-
 /* every block rises with the scroll (same as page 1); scroll-driven parts keep their own motion */
 (function(){if(RM)return;
  var T=[];$$('main section.s > .w > *, main section.s > .otr, main section.s > .ctr, main .nx .nx-c').forEach(function(el){

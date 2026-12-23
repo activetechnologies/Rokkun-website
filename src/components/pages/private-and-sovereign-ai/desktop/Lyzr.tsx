@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Lyzr() {
   return (
-    <section className="sec grey" id="lyzr">{" "}
+    <section className="sec" id="lyzr">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap lz">{" "}
         <div className="lz-l">{" "}

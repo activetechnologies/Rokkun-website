@@ -1,0 +1,4 @@
+/* What we do tabs: name only. The question sits in the panel as its title. */
+@media (min-width:981px){
+#offer .hb .cxq,#offer .hb .cxn{display:none!important}#offer .hb{min-height:83px;display:flex!important;flex-direction:column;justify-content:center}#offer .lp-2 .lp-g>div:nth-child(2){display:none!important}
+}

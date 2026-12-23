@@ -191,14 +191,6 @@ export default function Stage() {
             </div>{" "}
           </div>
         </div>{" "}
-        <div className="qfoot sg-f" data-rv="">
-          <a href="/contact" className="lk">
-            <span>{c.stage.askWhichStageYour}
-            </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>
-        </div>{" "}
       </div>{" "}
     </section>
   );

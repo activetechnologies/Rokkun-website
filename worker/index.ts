@@ -2,7 +2,7 @@
  * The contact form's server side. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
- *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun
+ *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
  * Deskmate (Rokkun's internal platform) holds the Claude and email keys, sends the visitor's confirmation and reports a bounce.
  * This Worker holds one secret, the key it shows Deskmate. It is set in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
@@ -14,6 +14,7 @@ export interface Env {
   DESKMATE_URL?: string;
   DESKMATE_KEY?: string;
   SITE_ENV?: string;
+  CAREERS_INBOX?: string;
 }
 
 const NEEDS = form.topics.map((t) => t.label);
@@ -104,9 +105,11 @@ async function send(body: Record<string, unknown>, env: Env) {
     // Staging without the key shows the last screen and says that nothing was sent. Production reports the failure.
     return env.SITE_ENV === 'staging' ? reply({ sent: false, preview: true }) : reply({ error: 'unavailable' }, 503);
   }
+  const need = line(body.need, 60);
   const r = await deskmate(env, 'enquiry', {
+    ...(need === 'Job application' && env.CAREERS_INBOX ? { to: env.CAREERS_INBOX } : {}), // set here, never by the page
     name, email, message, file, email_type: PERSONAL.test(email.slice(email.lastIndexOf('@') + 1)) ? 'Personal' : 'Work',
-    company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need: line(body.need, 60),
+    company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need,
     industry: line(body.industry, 60), timing: line(body.timing, 60), question: line(body.question, 160), answer: line(body.answer, 400),
   }, 20000);
   return r?.ok && r.body.sent === true ? reply({ sent: true }) : reply({ error: 'unavailable' }, 502);

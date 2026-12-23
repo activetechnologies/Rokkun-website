@@ -3,12 +3,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>';
 const once=(el,fn,th=.35)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();fn()}}),{threshold:th});o.observe(el)};
-const NAV=[['signs','Why now'],['ready','Four options'],['offer','What we do'],['run','How we work'],['scope','Your data'],['ai','Lower risk'],['proof','In practice'],['rokkun','Why Rokkun'],['faq','FAQ']];
+const NAV=[['signs','Why now'],['ready','Four options'],['offer','What we do'],['scope','Your data'],['ai','Lower risk'],['run','How we work'],['proof','Case studies'],['rokkun','Why Rokkun'],['faq','FAQ']];
 const O=[{num:'2.1',t:'Data engineering',name:'Data engineering and AI readiness',q:'Can AI reach the data it needs, and trust it?',d:['Batch and streaming pipelines from your CRM, ERP, databases, files and APIs','Warehouses and lakehouses, with business models built in dbt','Quality checks, lineage and freshness monitoring on every pipeline','Documents indexed for AI, with each source\'s access rules kept'],b:'Snowflake · Databricks · BigQuery · dbt',g:'A governed data platform, documented pipelines, and an ingestion layer AI can use.'},
 {num:'2.2',t:'BI and analytics',name:'BI and analytics',q:'Will everyone judge AI against the same numbers?',d:['KPI definitions agreed with your leaders, built once in a governed semantic layer','Dashboards and operational alerts for the teams that act on them','A baseline report before any AI goes live, so the return can be proven'],b:'Tableau · Power BI · Apache Superset · Grafana',g:'KPI definitions, a governed semantic layer, dashboards, and a baseline report.'},
 {num:'2.3',t:'Systems integration',name:'Systems integration',q:'Can AI work inside the systems your teams already use?',d:['API integration with your CRM, ERP, databases and industry systems','Events and queues, so systems share changes as they happen','Controlled writeback: every write validated, permission-checked and logged, so a retry never creates a duplicate record','Where an older system can\'t connect, the parts it needs modernised in stages, with cutover planned to avoid downtime'],b:'Node.js · Python · REST APIs · Kafka',g:'Integrations AI can read from and write to, documented interfaces, and tests on live data.'}];
 const OWN=[['Scope and architecture','Fixed price or estimate'],['Tested prototype','Prioritised backlog'],['Working releases','Tests'],['Code and IP','Documentation','Runbooks']];
-const proof=[['19','yrs','software and data engineering'],['100','+','engineers, 40+ in AI'],['37','mo','average engagement'],['9.2','/ 10','rated by our clients'],['ISO','','9001 and 27001']];
 const R=[['CEO','Confidence that the AI you fund runs on data the business already trusts.'],['CFO','One agreed set of numbers, a baseline for the return, and a foundation the next use case reuses.'],['CTO / CIO','Pipelines, integrations and access controls your team can run, documented and handed over.'],['COO','Systems that share data without manual exports, so AI fits into how work already runs.']];
 const FQ=[['All',[['Should we rewrite from scratch or modernise in stages?','Usually in stages. A full rewrite means months with no new features and all the risk on one go-live day. We recommend a full rewrite only when the system is small, or when the map shows it can\'t be modernised in parts.'],['How do you avoid downtime?','Old and new run side by side, users move across in groups, and every cutover is rehearsed first with a way to roll back. Cutover is planned to avoid downtime, often outside working hours.'],['How long does it take?','The modernisation map takes 2 to 4 weeks. Most systems are then modernised in stages over 3 to 9 months, and each stage puts something live.'],['Which technologies do you modernise?','PHP, .NET and Java applications, and the web, mobile, cloud and data platforms around them. We don\'t take on mainframe or COBOL.'],['Will we lose data?','No record moves without being checked. We rehearse the migration on real data, reconcile counts, totals and fields against agreed thresholds, and keep the old system until the new one is proven.'],['Does AI do the rewriting?','AI helps us read old code, write tests and convert routine code, which makes the work faster. Senior engineers decide the design and review every change. Translating old code line by line only moves the old problems into a new system.'],['Can we keep changing the system while you work?','Yes. Because we work in slices, there\'s no long code freeze.'],['Will our teams have to relearn everything?','No. We redesign the screens around how your teams already work, keep what they rely on, and test the new design with them before it\'s built. Users move across in groups, with training and a short overlap.'],['What does it cost?','The map is a fixed fee. After it, each stage is a fixed fee for an agreed scope, or time and materials.'],['Who owns the result?','You own all the code, IP and documentation. After go-live, your team can run it, or we support it under agreed SLAs.']]]];
 
@@ -69,8 +68,6 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
 /* 6. reuse blocks */
 (()=>{const r=$('#ig');if(!r)return;once(r,()=>r.classList.add('in'),.3)})();
 
-/* 8. proof + roles */
-if($("#proofStrip"))$("#proofStrip").innerHTML=proof.map(p=>`<div class="pc" data-in><b>${/^\d/.test(p[0])?`<span data-count="${p[0]}" style="display:inline;margin:0;font:inherit;color:inherit">${p[0]}</span>`:p[0]}${p[1]?(p[1]==='+'?'':' ')+p[1]:''}</b><span>${p[2]}</span></div>`).join('');
 
 
 /* 9. faq (A1.2): one list, onward links, shareable answers */
@@ -81,12 +78,6 @@ if($("#proofStrip"))$("#proofStrip").innerHTML=proof.map(p=>`<div class="pc" dat
  const h=location.hash.match(/^#faq-(\d+)$/);if(h){const it=$('#faq-'+h[1]);if(it){set(it,true);setTimeout(()=>it.scrollIntoView({block:'center'}),300)}}
  if(!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();[...list.children].forEach((el,i)=>el.animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}),{threshold:.15});io.observe(list)}
 })();
-
-/* page 6: hero before/after toggle */
-(()=>{const m=$('#mx');if(!m)return;const bs=$$('.mx-seg button');let user=false;
- const set=v=>{m.dataset.v=v;bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v))};
- bs.forEach(b=>b.addEventListener('click',()=>{user=true;set(b.dataset.v)}));
- if(RM){set(1);return}setTimeout(()=>{if(!user)set(1)},1400)})();
 /* why now: jump to the matching option */
 (()=>{$$('a.mfit').forEach(a=>a.addEventListener('click',()=>{const b=$$('.ql-list button')[+a.dataset.opt];if(b)setTimeout(()=>b.click(),350)}))})();
 /* page 6: four options card */
@@ -100,13 +91,6 @@ if($("#proofStrip"))$("#proofStrip").innerHTML=proof.map(p=>`<div class="pc" dat
   card.innerHTML=`<div class="ql-art"><div class="ql-ui" role="img" aria-label="Illustration">${v[0]}</div></div><ol class="ql-flow">${v[1].map((t,k)=>`<li><b>0${k+1}</b>${t}</li>`).join('')}</ol>`};
  bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)})();
 (()=>{const h=$$('.qt-hd span');$$('.qt-r:not(.qt-hd)').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.h=h[i].textContent}))})();
-
-/* hero glass columns (enterprise page theme, from page 1) */
-(()=>{const g=document.getElementById('glass');if(!g)return;let o='';const n=7,bx=110,by=760,w=76,step=112,h0=150,hs=70;
-for(let i=0;i<n;i++){const x=bx+i*step,y=by-i*18,h=h0+i*hs,d=w*.5;
- const f=[x,y,x+w,y+d*.58,x+w,y+d*.58-h,x,y-h],s=[x+w,y+d*.58,x+w+w*.7,y+d*.58-w*.4,x+w+w*.7,y+d*.58-w*.4-h,x+w,y+d*.58-h],t=[x,y-h,x+w,y+d*.58-h,x+w+w*.7,y+d*.58-w*.4-h,x+w*.7,y-w*.4-h];
- o+=`<g style="animation-delay:${i*90}ms"><polygon points="${f}" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".75"/><polygon points="${s}" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".6"/><polygon points="${t}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".85"/></g>`}
-g.innerHTML=o})();
 /* closing band, page 6: isometric blocks replaced slice by slice (strangler fig) */
 (()=>{const sec=document.getElementById('contact'),sv=document.getElementById('cubes');if(!sec||!sv)return;
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

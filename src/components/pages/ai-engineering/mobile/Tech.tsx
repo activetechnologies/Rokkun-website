@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Tech() {
   return (
-    <section className="s gy" id="tech" data-ch="Technologies">{" "}
+    <section className="s wh" id="tech" data-ch="Technologies">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.tech.technologies}

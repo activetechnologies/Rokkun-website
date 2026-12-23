@@ -251,6 +251,12 @@ test.describe('server', () => {
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({ path: '/api/website/enquiry', key: 'shared-key', body: { email: 'priya@example.com', company: 'Rao Bcc: x@y.z', country: 'India', email_type: 'Work', file: { name: 'brief.pdf' } } });
   });
+  test('sends job applications to HR, and only the server can choose the address', async () => {
+    const e = { ...env, CAREERS_INBOX: 'hr@site.test' };
+    await post({ ...good, need: 'Job application', to: 'x@y.z' }, e);
+    await post({ ...good, to: 'x@y.z' }, e);
+    expect(calls.map((c) => c.body.to)).toEqual(['hr@site.test', undefined]);
+  });
   test('checks that the email domain takes mail, and lets the visitor through when DNS is silent', async () => {
     const mail = async (email: string) => (await (await post({ email }, {}, {}, '/api/enquiry/check')).json()).mail;
     expect(await Promise.all(['a@site.test', 'a@nowhere.test', 'a@nomail.test', 'a@slow.test', 'a'].map(mail))).toEqual([true, false, false, null, null]);

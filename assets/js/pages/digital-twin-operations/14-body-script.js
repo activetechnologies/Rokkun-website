@@ -8,7 +8,6 @@ const O=[{num:'2.1',t:'Data engineering',name:'Data engineering and AI readiness
 {num:'2.2',t:'BI and analytics',name:'BI and analytics',q:'Will everyone judge AI against the same numbers?',d:['KPI definitions agreed with your leaders, built once in a governed semantic layer','Dashboards and operational alerts for the teams that act on them','A baseline report before any AI goes live, so the return can be proven'],b:'Tableau · Power BI · Apache Superset · Grafana',g:'KPI definitions, a governed semantic layer, dashboards, and a baseline report.'},
 {num:'2.3',t:'Systems integration',name:'Systems integration',q:'Can AI work inside the systems your teams already use?',d:['API integration with your CRM, ERP, databases and industry systems','Events and queues, so systems share changes as they happen','Controlled writeback: every write validated, permission-checked and logged, so a retry never creates a duplicate record','Where an older system can\'t connect, the parts it needs modernised in stages, with cutover planned to avoid downtime'],b:'Node.js · Python · REST APIs · Kafka',g:'Integrations AI can read from and write to, documented interfaces, and tests on live data.'}];
 const OWN=[['Scope and architecture','Fixed price or estimate'],['Tested prototype','Prioritised backlog'],['Working releases','Tests'],['Code and IP','Documentation','Runbooks']];
-const proof=[['19','yrs','software and data engineering'],['100','+','engineers, 40+ in AI'],['37','mo','average engagement'],['9.2','/ 10','rated by our clients'],['ISO','','9001 and 27001']];
 const R=[['CEO','Confidence that the AI you fund runs on data the business already trusts.'],['CFO','One agreed set of numbers, a baseline for the return, and a foundation the next use case reuses.'],['CTO / CIO','Pipelines, integrations and access controls your team can run, documented and handed over.'],['COO','Systems that share data without manual exports, so AI fits into how work already runs.']];
 const FQ=[["All", [["Which workflow should we start with?", "One that crosses two or more teams, costs money when it is slow, and has an owner who will act on what the twin finds. Order to cash, customer service and procurement are common first choices."], ["We already have dashboards and process mining. How is a twin different?", "Dashboards show what happened in each system. Process mining maps how work flowed last quarter. A twin goes further: it finds why work waits, tests a change on your past records before you make it, and tracks the result each week against the baseline."], ["What data do you need?", "For each step: which order or case it belongs to, what happened, and when. Most ERP, CRM and helpdesk systems already keep this, and we agree with your IT team which fields we use."], ["Which systems can it connect to?", "Any system that records when work moves: ERP systems such as SAP, Oracle, Dynamics or Tally, CRMs such as Salesforce or HubSpot, helpdesks, workflow tools, databases and exported files."], ["How far can we trust a simulated result?", "As far as its assumptions, so we show them. Every scenario names what it assumes and gives a range, not one number. First we check that the model replays last quarter close to what really happened."], ["How long does a pilot take, and how is it priced?", "A pilot on one workflow usually takes weeks, not months. It is a fixed fee for an agreed scope, confirmed once we have seen the records."]]]];
 
@@ -69,8 +68,6 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
 /* 6. reuse blocks */
 (()=>{const r=$('#ig');if(!r)return;once(r,()=>r.classList.add('in'),.3)})();
 
-/* 8. proof + roles */
-if($("#proofStrip"))$("#proofStrip").innerHTML=proof.map(p=>`<div class="pc" data-in><b>${/^\d/.test(p[0])?`<span data-count="${p[0]}" style="display:inline;margin:0;font:inherit;color:inherit">${p[0]}</span>`:p[0]}${p[1]?(p[1]==='+'?'':' ')+p[1]:''}</b><span>${p[2]}</span></div>`).join('');
 
 
 /* 9. faq (A1.2): one list, onward links, shareable answers */
@@ -100,13 +97,6 @@ if($("#proofStrip"))$("#proofStrip").innerHTML=proof.map(p=>`<div class="pc" dat
   card.innerHTML=`<div class="ql-art"><div class="ql-ui" role="img" aria-label="Illustration">${v[0]}</div></div><ol class="ql-flow">${v[1].map((t,k)=>`<li><b>0${k+1}</b>${t}</li>`).join('')}</ol>`};
  bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)})();
 (()=>{const h=$$('.qt-hd span');$$('.qt-r:not(.qt-hd)').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.h=h[i].textContent}))})();
-
-/* hero glass columns (enterprise page theme, from page 1) */
-(()=>{const g=document.getElementById('glass');if(!g)return;let o='';const n=7,bx=110,by=760,w=76,step=112,h0=150,hs=70;
-for(let i=0;i<n;i++){const x=bx+i*step,y=by-i*18,h=h0+i*hs,d=w*.5;
- const f=[x,y,x+w,y+d*.58,x+w,y+d*.58-h,x,y-h],s=[x+w,y+d*.58,x+w+w*.7,y+d*.58-w*.4,x+w+w*.7,y+d*.58-w*.4-h,x+w,y+d*.58-h],t=[x,y-h,x+w,y+d*.58-h,x+w+w*.7,y+d*.58-w*.4-h,x+w*.7,y-w*.4-h];
- o+=`<g style="animation-delay:${i*90}ms"><polygon points="${f}" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".75"/><polygon points="${s}" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".6"/><polygon points="${t}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".85"/></g>`}
-g.innerHTML=o})();
 /* closing band, page 6: isometric blocks replaced slice by slice (strangler fig) */
 (()=>{const sec=document.getElementById('contact'),sv=document.getElementById('cubes');if(!sec||!sv)return;
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -122,13 +122,6 @@ export default function Offer() {
               <i>{c.stage.metabase}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutAData}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k1">
@@ -237,13 +230,6 @@ export default function Offer() {
               <i>{c.tech.unstructured}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutAIReady}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k2">
@@ -359,13 +345,6 @@ export default function Offer() {
               <i>{c.tech.monteCarlo}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutAPipeline}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
       </div>{" "}

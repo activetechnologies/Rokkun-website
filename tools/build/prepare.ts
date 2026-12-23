@@ -21,12 +21,11 @@ const nav = buildNav();
 W(path.join(ROOT, 'assets/ds/rk-nav.js'), nav.js);
 W(path.join(ROOT, 'assets/ds/rk-nav-css.css'), nav.css);
 
-// 1b · open facts: production cannot be built while a fact is unconfirmed; staging marks them in review mode
-const open = Object.entries(facts).filter(([, f]) => f.open).map(([key, f]) => ({ key, note: f.note ?? '', marks: f.marks ?? [], selectors: f.selectors ?? [] }));
+// 1b · open facts: production cannot be built while a fact is unconfirmed
+const open = Object.entries(facts).filter(([, f]) => f.open).map(([key, f]) => ({ key, note: f.note ?? '' }));
 if (SITE_ENV === 'production' && open.length) {
   throw new Error(`Go-live blocked: confirm these facts in src/content/site/company.ts first:\n${open.map((f) => `  ${f.key}: ${f.note}`).join('\n')}`);
 }
-W(path.join(ROOT, 'assets/js/site/open-facts.js'), `/* Generated from src/content/site/company.ts by tools/build/prepare.ts. Staging only. */\nwindow.RK_OPEN_FACTS=${JSON.stringify(open)};\n`);
 
 // 2 · hashed assets
 const out = path.join(ROOT, 'public/_assets');
