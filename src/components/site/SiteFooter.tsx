@@ -1,5 +1,4 @@
 /* The one site footer (GeekyAnts style, approved). Words and links live in src/content/site/footer.ts. */
-import FooterPattern from '@/components/graphics/FooterPattern';
 import RokkunLogoMark from '@/components/graphics/RokkunLogoMark';
 import { footer, type FooterLink } from '@/content/site/footer';
 import { href } from '@/lib/href';
@@ -12,7 +11,7 @@ export default function SiteFooter({ contactPage = false }: { contactPage?: bool
   return (
     <footer className="fz ga">
       <div className="fz-guides" aria-hidden="true" />
-      <div className="fz-pat" aria-hidden="true"><FooterPattern /></div>
+      <div className="fz-pat" aria-hidden="true" />
       <div className="wrap">
         <div className="rf-top">
           <div className="rf-brand">
@@ -54,13 +53,12 @@ export default function SiteFooter({ contactPage = false }: { contactPage?: bool
             </section>
           ))}
         </nav>
-        <div className="ga-bottom">
-          <div className="ga-copy"><span>{footer.copyright}</span></div>
-          <div>
-            <span className="ga-k">{footer.legal.label}</span>
-            <span className="ga-legal">{footer.legal.links.map((l) => <a key={l.label} href={href(l.route)}>{l.label}</a>)}</span>
-          </div>
-          <div><span className="ga-k">{footer.office.label}</span><span>{footer.office.value}</span></div>
+        <div className="rf-end">
+          <p className="rf-copy">{footer.copyright}</p>
+          <p className="rf-office"><span className="vh">{footer.office.label}: </span>{footer.office.value}</p>
+          <ul className="rf-legal" aria-label={footer.legal.label}>
+            {footer.legal.links.map((l) => <li key={l.label}><a href={href(l.route)}>{l.label}</a></li>)}
+          </ul>
         </div>
       </div>
     </footer>
