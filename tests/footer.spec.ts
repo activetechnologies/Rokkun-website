@@ -8,6 +8,7 @@ test('the footer links to every page, and to LinkedIn once', async ({ page }) =>
   for (const r of routes.filter((r) => r.status !== 'system')) expect(paths.filter((p) => p === r.path), r.path).toHaveLength(1);
   await expect(page.locator('footer a[href*="linkedin.com"]')).toHaveCount(1);
   await expect(page.locator('footer a[aria-current=page]')).toHaveText('Our story');
+  await expect(page.locator('footer form')).toHaveCount(0);
 });
 
 test('footer groups fold on a phone', async ({ page }) => {
