@@ -50,7 +50,7 @@ function here(){var z,i,l;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone
 function guess(){var h=here(),t=false;land.value='';showLand();setCode('');if(h){setLand(h);return}
  land.addEventListener('change',function(){t=true},{once:true});
  /* only once the visitor starts the form */
- $('#ctNeeds').addEventListener('click',function(){ask({}).then(function(r){if(!t)setLand(C[r.country]?r.country:(/-([A-Z]{2})\b/.exec(navigator.language)||[])[1])})},{once:true})}
+ $('#ctS1').addEventListener('focusin',function(){ask({}).then(function(r){if(!t)setLand(C[r.country]?r.country:(/-([A-Z]{2})\b/.exec(navigator.language)||[])[1])})},{once:true})}
 land.addEventListener('change',function(){showLand();if(C[land.value]&&!tel.value.trim())setCode(land.value)});
 code.addEventListener('change',function(){setCode(code.value);number(true)});
 /* a number typed or filled in with + or 00 moves its code to the box on the left */
