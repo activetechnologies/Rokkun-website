@@ -1085,7 +1085,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .tws-sg{background:#fff;border:1px solid rgba(23,44,80,.1);border-radius:10px;padding:12px}
 .tws-sg small{display:block;font-size:12px;line-height:1.35;color:#56627A}.tws-sg b{display:block;margin:4px 0 10px;font:500 16px/1.3 'Space Grotesk',Arial,sans-serif;color:#172C50}
 .tws-bt{display:flex;gap:8px;margin:0}.tws-bt span{white-space:nowrap;padding:7px 12px;border-radius:4px;font:500 13px Inter,Arial,sans-serif;border:1px solid rgba(23,44,80,.15);color:#172C50}.tws-bt .y{background:#172C50;border-color:#172C50;color:#fff}
-.tws-ok{display:flex;gap:6px;align-items:flex-start;margin:10px 0 0;font-size:12.5px;line-height:1.4;color:#2F6B33}
+.tws-ok{display:flex;gap:6px;align-items:flex-start;margin:10px 0 0;font-size:13px;line-height:1.4;color:#2F6B33}
 .tws-ok i{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:2px;background:#E5F4E4}.tws-ok svg{width:10px;height:10px;fill:none;stroke:#2F6B33;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* ===== desktop: the same four phone graphics, sized up inside the sticky card ===== */

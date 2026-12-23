@@ -10,11 +10,12 @@
 #outcome .pl-h1,#capabilities .sk-h2,#edge .wk-side .h2,#industries .h2,#insights .ix-h2{font:500 48px/1.08 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-1.3px!important;color:var(--ink)!important;text-wrap:balance}
 #edge .wk-reveal span.lit{color:var(--ink)!important}
 #startups .sv-h2,#contact .nx-card h2{font:500 32px/1.15 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.8px!important;color:var(--ink)!important}
+@media (max-width:860px){#contact .nx-card h2{font-size:28px!important}}
 /* Heading-to-sub spacing */
 .eyebrow{margin-bottom:0}
 /* Section subs: one size */
 #outcome .pl-sub,#capabilities .sk-sub,#industries .il-head .sub,#insights .ix-sub{font-size:18px!important;line-height:1.6!important;color:var(--ink2)!important}
-#edge .wk-sub{font-size:16px!important;line-height:1.6!important}
+#edge .wk-sub{font-size:15px!important;line-height:1.6!important}
 /* Card and row titles: weight 500, near-black */
 #edge .wk-row h3,#capabilities .ac-t,#capabilities .ac-o .t,#industries .il-name,#insights .ix-rn,#insights .ix-ft,#outcome .pl-h,#startups .sv-col h3,.wk-ct b,#edge .wk-bq{font-weight:500!important}
 #edge .wk-row h3{font-size:24px!important}

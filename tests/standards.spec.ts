@@ -1,0 +1,141 @@
+/**
+ * Site standards: the 15 choices of 23 Dec 2026, measured on every page as the browser draws it.
+ * check-rules.ts reads the stylesheets; this file reads the result, so a page style that wins over a shared one is caught too.
+ * An exception needs a written reason in EXCEPTIONS and Akshay's approval.
+ */
+import { expect, test } from '@playwright/test';
+import { pages, widths } from './pages';
+
+/** "page path | check | selector the message names": reason */
+const EXCEPTIONS: Record<string, string> = {
+  '/ | card-swipe | div.lg-mq': 'client logos drift by on their own; there is nothing to swipe',
+};
+
+const SIZES = {
+  desktop: { headline: 48, intro: 18, closing: 32 },
+  phone: { headline: 32, intro: 16, closing: 28 },
+};
+
+for (const w of widths) {
+  for (const p of pages) {
+    test(`${p.path} follows the site standards at ${w.name}`, async ({ page }) => {
+      test.setTimeout(60_000);
+      await page.setViewportSize({ width: w.width, height: w.height });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(p.path);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(300);
+
+      const measure = () => page.evaluate(({ size, phone }) => {
+        const out: { check: string; at: string; saw: string }[] = [];
+        const shown = (e: Element) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 1;
+        const name = (e: Element) => {
+          const own = e.id ? '#' + e.id : e.tagName.toLowerCase() + (e.classList[0] ? '.' + e.classList[0] : '');
+          const sec = e.closest('section[id]');
+          return sec && sec !== e ? `#${sec.id} ${own}` : own;
+        };
+        const px = (e: Element) => parseFloat(getComputedStyle(e).fontSize);
+        const add = (check: string, e: Element, saw: string) => out.push({ check, at: name(e), saw });
+
+        // 1. headlines, and the text beside them (legal pages are documents with their own sizes)
+        const legal = /^\/(privacy|terms)/.test(location.pathname);
+        const contact = location.pathname.startsWith('/contact');
+        for (const h of document.querySelectorAll('section[id] h2')) {
+          if (!shown(h) || h.closest('header, footer, nav, form, li')) continue;
+          if (h.closest('.ct-card')) continue; // the title of the enquiry form
+          const closing = !contact && h.closest('#contact') !== null;
+          if (legal && !closing) continue;
+          const want = closing ? size.closing : size.headline;
+          if (px(h) !== want) add('headline-size', h, `${px(h)}px, should be ${want}px`);
+          if (!getComputedStyle(h).fontFamily.includes('Space Grotesk')) add('headline-font', h, getComputedStyle(h).fontFamily);
+        }
+        for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .fq-intro, .ld')) {
+          if (!shown(t) || t.closest('#contact, #top')) continue;
+          if (px(t) !== size.intro) add('intro-size', t, `${px(t)}px, should be ${size.intro}px`);
+        }
+
+        // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between
+        const text = phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
+        for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {
+          if (!shown(t) || t.closest('#top, .hx, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
+          const words = [...t.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue!.trim()).join(' ');
+          if (words.length > 30 && !text.includes(px(t))) add('text-size', t, `${px(t)}px: "${words.slice(0, 40)}"`);
+        }
+
+        // 2. the selected switch or tab is never filled with navy or blue
+        for (const e of document.querySelectorAll('[aria-selected="true"], [aria-pressed="true"], [role="radio"][aria-checked="true"]')) {
+          if (!shown(e)) continue;
+          const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g)!.map(Number);
+          if ((m[3] ?? 1) > 0.1 && Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) > 14) add('selected-fill', e, getComputedStyle(e).backgroundColor);
+        }
+
+        // 3. phones: no card swipes. Rows of tabs may scroll; a row of cards may not
+        if (phone) {
+          for (const e of document.querySelectorAll('section *')) {
+            if (!shown(e) || !/auto|scroll/.test(getComputedStyle(e).overflowX) || e.scrollWidth <= e.clientWidth + 8) continue;
+            const tabs = e.matches('[role="tablist"]') || e.querySelector('button, [role="tab"]') !== null;
+            if (!tabs || e.clientHeight > 120) add('card-swipe', e, `${e.scrollWidth}px wide in ${e.clientWidth}px`);
+          }
+        }
+
+        // 4. nothing runs off the page, and no words are cut by the box around them
+        const over = document.documentElement.scrollWidth - innerWidth;
+        if (over > 0) out.push({ check: 'sideways-scroll', at: 'page', saw: `${over}px too wide` });
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const r = document.createRange();
+        while (walk.nextNode()) {
+          const el = walk.currentNode.parentElement!;
+          if (!walk.currentNode.nodeValue!.trim() || !el.closest('section') || el.closest('[aria-hidden="true"], script, style, title, [inert]') || !shown(el)) continue;
+          r.selectNodeContents(walk.currentNode);
+          const t = r.getBoundingClientRect();
+          if (t.width < 2) continue;
+          let scroller = false;
+          for (let a: Element | null = el; a && a !== document.body; a = a.parentElement) {
+            const s = getComputedStyle(a);
+            if (/auto|scroll/.test(s.overflowX + s.overflowY)) {
+              scroller = true;
+              break;
+            }
+            if (!/hidden|clip/.test(s.overflowX + s.overflowY)) continue;
+            const b = a.getBoundingClientRect();
+            if (b.width < 4 || b.height < 4 || t.bottom <= b.top + 2 || t.top >= b.bottom - 2 || t.right <= b.left + 2 || t.left >= b.right - 2) break;
+            const cut = Math.max(t.right - b.right, b.left - t.left, t.bottom - b.bottom - 3, b.top - t.top - 3);
+            if (cut > 2) {
+              add('cut-text', el, `"${walk.currentNode.nodeValue!.trim().slice(0, 40)}" cut ${Math.round(cut)}px by ${name(a)}`);
+              break;
+            }
+          }
+          // the page itself hides what runs past the screen, so look for that too
+          if (!scroller && el.closest('.lg-mq') === null && (t.right > innerWidth + 2 || t.left < -2) && t.left < innerWidth && t.right > 0) {
+            add('cut-text', el, `"${walk.currentNode.nodeValue!.trim().slice(0, 40)}" runs off the screen`);
+          }
+        }
+        return out;
+      }, { size: SIZES[w.name as 'desktop' | 'phone'], phone: w.name === 'phone' });
+
+      const found = await measure();
+      // open every tab, switch and row that opens, and measure again each time
+      const n = await page.evaluate(() => {
+        const all = [...document.querySelectorAll<HTMLElement>('section :is([role="tab"], button[aria-pressed], [role="radio"], summary, button[aria-expanded="false"])')]
+          .filter((e) => e.checkVisibility() && !e.closest('form, .ct-card, [aria-hidden="true"], [aria-haspopup]') && e.getAttribute('aria-selected') !== 'true');
+        all.forEach((e, i) => e.setAttribute('data-std', String(i)));
+        return all.length;
+      });
+      for (let i = 0; i < n; i++) {
+        const clicked = await page.evaluate((k) => {
+          const e = document.querySelector<HTMLElement>(`[data-std="${k}"]`);
+          e?.click();
+          return !!e;
+        }, i);
+        if (!clicked) continue;
+        if (i % 4 === 3 || i === n - 1) {
+          await page.waitForTimeout(450);
+          found.push(...await measure());
+        }
+      }
+
+      const broken = found.filter((f) => !EXCEPTIONS[`${p.path} | ${f.check} | ${f.at}`]).map((f) => `${f.check}: ${f.at} (${f.saw})`);
+      expect([...new Set(broken)], 'see the rules at the top of tests/standards.spec.ts').toEqual([]);
+    });
+  }
+}
