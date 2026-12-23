@@ -22,7 +22,7 @@
     "test:lighthouse": "lhci autorun",
     "check": "npm run typecheck && npm run lint && npm run check:rules && npm run build && npm run check:links && npm run check:seo",
     "lint:css": "tsx tools/checks/stylelint-baseline.ts",
-    "test:site": "playwright test tests/site.spec.ts tests/menu.spec.ts tests/bento.spec.ts tests/contact.spec.ts",
+    "test:site": "playwright test tests/site.spec.ts tests/menu.spec.ts tests/bento.spec.ts tests/contact.spec.ts tests/legal.spec.ts",
     "test:a11y:baseline": "UPDATE_A11Y=1 playwright test tests/a11y.spec.ts && tsx tools/checks/merge-a11y-baseline.ts"
   },
   "dependencies": {

@@ -55,8 +55,8 @@ export const routes: RouteDef[] = [
   { id: 'case-studies', path: '/insights/case-studies', title: 'Case studies', group: 'insights', status: 'placeholder', parent: 'home', summary: 'How projects went for other clients.' },
   { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'placeholder', parent: 'home', summary: 'What to know before you start.' },
   { id: 'industries', path: '/industries', title: 'Industries', group: 'insights', status: 'placeholder', parent: 'home', summary: 'The industries Rokkun knows.' },
-  { id: 'privacy', path: '/privacy', title: 'Privacy policy', group: 'legal', status: 'placeholder', parent: 'home', summary: 'How Rokkun handles personal data.', legacy: ['privacy.html'] },
-  { id: 'terms', path: '/terms', title: 'Terms and conditions', group: 'legal', status: 'placeholder', parent: 'home', summary: 'Terms for using this website.', legacy: ['terms.html'] },
+  { id: 'privacy', path: '/privacy', title: 'Privacy policy', group: 'legal', status: 'live', parent: 'home', summary: 'How Rokkun handles personal data.', legacy: ['privacy.html'] },
+  { id: 'terms', path: '/terms', title: 'Terms and conditions', group: 'legal', status: 'live', parent: 'home', summary: 'Terms for using this website.', legacy: ['terms.html'] },
   { id: 'not-found', path: '/404', title: 'Page not found', group: 'system', status: 'system', parent: 'home', summary: 'This page does not exist.' },
 ];
 

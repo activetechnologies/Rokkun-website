@@ -1,0 +1,27 @@
+/** Legal pages: both use the same layout, the contents list works, and staging says that the text is a draft. */
+import { test, expect } from '@playwright/test';
+
+for (const path of ['/privacy', '/terms']) {
+  test(`${path}: contents list marks the section being read`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const links = page.locator('.lg-nav a');
+    expect(await links.count()).toBe(await page.locator('.lg-sec').count());
+    await links.nth(3).click();
+    await expect(links.nth(3)).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('.lg-nav [aria-current]')).toHaveCount(1);
+    await expect(page.locator('.lg-draft')).toBeVisible();
+  });
+
+  test(`${path}: contents fold on a phone, and no email address is shown in the text`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    await expect(page.locator('.lg-nav')).toBeHidden();
+    const fold = page.locator('.lg-fold');
+    await fold.locator('summary').click();
+    await fold.locator('a').nth(2).click();
+    await expect(fold).not.toHaveAttribute('open');
+    await expect(page.locator('.lg-sec').nth(2)).toBeInViewport();
+    expect(await page.locator('main').innerText()).not.toMatch(/\S@\S/);
+  });
+}

@@ -1,7 +1,8 @@
-import PlaceholderShell from '@/components/site/PlaceholderShell';
+import LegalPage from '@/components/site/LegalPage';
+import { terms } from '@/content/legal/terms';
 
 export const config = { unstable_runtimeJS: false };
 
 export default function Page() {
-  return <PlaceholderShell routeId="terms" />;
+  return <LegalPage routeId="terms" doc={terms} />;
 }
