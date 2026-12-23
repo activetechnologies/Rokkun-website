@@ -1,313 +1,81 @@
-/* how-we-work · mobile · section "move". Words live in src/content/pages/how-we-work.ts. */
+/* how-we-work · mobile · section "move": the screen holds while the word MOVE fills letter by letter; each letter ends at its gate.
+   Tapping a letter goes to that step, and the full step opens in a drawer. On short screens the page does not hold: the letters are tabs.
+   Words live in src/content/pages/how-we-work.ts. */
+import { Drawer } from '@/components/shared/AboutDock';
 import { content } from '@/content/pages/how-we-work';
-import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
+import { aboutPhone as t } from '@/content/site/about-phone';
+import { href } from '@/lib/href';
+import { Arrow, Head, More, Onward, Tick } from './Kit';
 
-const c = content.sections;
+const m = content.sections.move;
+
+const steps = [
+  { letter: m.m, stage: m.stage01AIStrategy, name: m.measureTheOutcome, text: m.whereWillAIPay2, gate: m.approved, pass: m.theInvestmentIsApproved,
+    get: [m.anOutcomeCardPer, m.aCostedRoadmap, m.aPilotReadyBrief], time: m.typically4To6, lead: m.anAIConsultantWith, page: href('ai-strategy'), link: m.aIStrategy },
+  { letter: m.o, stage: m.stage02Readiness, name: m.organiseYourDataAnd, text: m.isOurBusinessReady, gate: m.confirmed, pass: m.fiveReadinessConditionsAre,
+    get: [m.runningPipelinesAndAgreed, m.integrationTestsOnLive, m.aBaselineReport], time: m.weeksToAFew, lead: m.aDataEngineeringLead, page: href('data-and-systems'), link: m.readiness },
+  { letter: m.v, stage: m.stage03PutAI, name: m.validateOnRealWork, text: m.howDoWeGet, gate: m.rOIProven, pass: m.agreedTargetsAreMet,
+    get: [m.workingAIInsideThe, m.aWeeklyReportAgainst, m.controlsReadyForSign], time: m.aFewWeeksTo, lead: m.anAIEngineeringLead, page: href('put-ai-to-work'), link: m.putAIToWork },
+  { letter: m.e, stage: m.stage04RunAnd, name: m.evolveAndScale, text: m.howDoWeKeep, gate: m.nextUseCase, pass: m.theReturnKeepsGrowing,
+    get: [m.rolloutTrainingAndRunbooks, m.everyAgentOnThe, m.supportAgreedPerSystem], time: m.ongoingWithRegularReviews, lead: m.aDeliveryLeadWith, page: href('run-and-scale'), link: m.runAndScale },
+];
 
 export default function Move() {
   return (
-    <section className="s wh" id="move" data-ch="Rokkun MOVE">{" "}
-      <div className="w">{" "}
-        <div className="hd">
-          <span className="eb rv">{c.move.rokkunMOVE}
-          </span>
-          <h2 className="h2 kt">{c.move.oneMethodFromThe}
-          </h2>
-          <p className="ld rv">{c.move.ourMethodForEnterprises}
-          </p>
-        </div>{" "}
-        <OpenRows>
-<OpenRow group="move-1" n="01" title={c.move.mMeasureTheOutcome} tag={c.move.stage01AIStrategy} open>
-<p className="rk-ct-d">{c.move.whereWillAIPay2}
-                </p>
-                <p className="rk-ct-ol">{c.move.youGet}
-                </p>
-                <ul className="rk-ct-o">
-                  <li>{c.move.anOutcomeCardPer}
-                  </li>
-                  <li>{c.move.aCostedRoadmap}
-                  </li>
-                  <li>{c.move.aPilotReadyBrief}
-                  </li>
-                </ul>
-<div className="rk-ct-s" aria-hidden="true">
-                <div className="rk-ct-bar">
-                  <span className="rk-ct-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="rk-ct-ttl">
-                    <b>{c.move.theGate}
-                    </b>
-                  </span>
-                  <span className="rk-ct-smp">{c.rhythm.sample}
-                  </span>
-                </div>
-                <div className="rk-ct-cv">
-                  <div className="mvm-w">
-                    <p className="mvm-g">
-                      <i>
-                        <svg viewBox="0 0 12 12">
-                          <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                        </svg>
-                      </i>
-                      <b>{c.move.approved}
-                      </b>
-                    </p>
-                    <p className="mvm-gl">{c.move.theInvestmentIsApproved}
-                    </p>
-                    <dl className="mvm-m">
-                      <div>
-                        <dt>{c.move.howLong}
-                        </dt>
-                        <dd>{c.move.typically4To6}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{c.move.whoLeadsIt}
-                        </dt>
-                        <dd>{c.move.anAIConsultantWith}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div></OpenRow>
-<OpenRow group="move-1" n="02" title={c.move.oOrganiseYourData} tag={c.move.stage02Readiness}>
-<p className="rk-ct-d">{c.move.isOurBusinessReady}
-                </p>
-                <p className="rk-ct-ol">{c.move.youGet}
-                </p>
-                <ul className="rk-ct-o">
-                  <li>{c.move.runningPipelinesAndAgreed}
-                  </li>
-                  <li>{c.move.integrationTestsOnLive}
-                  </li>
-                  <li>{c.move.aBaselineReport}
-                  </li>
-                </ul>
-<div className="rk-ct-s" aria-hidden="true">
-                <div className="rk-ct-bar">
-                  <span className="rk-ct-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="rk-ct-ttl">
-                    <b>{c.move.theGate}
-                    </b>
-                  </span>
-                  <span className="rk-ct-smp">{c.rhythm.sample}
-                  </span>
-                </div>
-                <div className="rk-ct-cv">
-                  <div className="mvm-w">
-                    <p className="mvm-g">
-                      <i>
-                        <svg viewBox="0 0 12 12">
-                          <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                        </svg>
-                      </i>
-                      <b>{c.move.confirmed}
-                      </b>
-                    </p>
-                    <p className="mvm-gl">{c.move.fiveReadinessConditionsAre}
-                    </p>
-                    <dl className="mvm-m">
-                      <div>
-                        <dt>{c.move.howLong}
-                        </dt>
-                        <dd>{c.move.weeksToAFew}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{c.move.whoLeadsIt}
-                        </dt>
-                        <dd>{c.move.aDataEngineeringLead}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div></OpenRow>
-<OpenRow group="move-1" n="03" title={c.move.vValidateOnReal} tag={c.move.stage03PutAI}>
-<p className="rk-ct-d">{c.move.howDoWeGet}
-                </p>
-                <p className="rk-ct-ol">{c.move.youGet}
-                </p>
-                <ul className="rk-ct-o">
-                  <li>{c.move.workingAIInsideThe}
-                  </li>
-                  <li>{c.move.aWeeklyReportAgainst}
-                  </li>
-                  <li>{c.move.controlsReadyForSign}
-                  </li>
-                </ul>
-<div className="rk-ct-s" aria-hidden="true">
-                <div className="rk-ct-bar">
-                  <span className="rk-ct-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="rk-ct-ttl">
-                    <b>{c.move.theGate}
-                    </b>
-                  </span>
-                  <span className="rk-ct-smp">{c.rhythm.sample}
-                  </span>
-                </div>
-                <div className="rk-ct-cv">
-                  <div className="mvm-w">
-                    <p className="mvm-g">
-                      <i>
-                        <svg viewBox="0 0 12 12">
-                          <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                        </svg>
-                      </i>
-                      <b>{c.move.rOIProven}
-                      </b>
-                    </p>
-                    <p className="mvm-gl">{c.move.agreedTargetsAreMet}
-                    </p>
-                    <dl className="mvm-m">
-                      <div>
-                        <dt>{c.move.howLong}
-                        </dt>
-                        <dd>{c.move.aFewWeeksTo}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{c.move.whoLeadsIt}
-                        </dt>
-                        <dd>{c.move.anAIEngineeringLead}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div></OpenRow>
-<OpenRow group="move-1" n="04" title={c.move.eEvolveAndScale} tag={c.move.stage04RunAnd}>
-<p className="rk-ct-d">{c.move.howDoWeKeep}
-                </p>
-                <p className="rk-ct-ol">{c.move.youGet}
-                </p>
-                <ul className="rk-ct-o">
-                  <li>{c.move.rolloutTrainingAndRunbooks}
-                  </li>
-                  <li>{c.move.everyAgentOnThe}
-                  </li>
-                  <li>{c.move.supportAgreedPerSystem}
-                  </li>
-                </ul>
-<div className="rk-ct-s" aria-hidden="true">
-                <div className="rk-ct-bar">
-                  <span className="rk-ct-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="rk-ct-ttl">
-                    <b>{c.move.theGate}
-                    </b>
-                  </span>
-                  <span className="rk-ct-smp">{c.rhythm.sample}
-                  </span>
-                </div>
-                <div className="rk-ct-cv">
-                  <div className="mvm-w">
-                    <p className="mvm-g">
-                      <i>
-                        <svg viewBox="0 0 12 12">
-                          <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                        </svg>
-                      </i>
-                      <b>{c.move.nextUseCase}
-                      </b>
-                    </p>
-                    <p className="mvm-gl">{c.move.theReturnKeepsGrowing}
-                    </p>
-                    <dl className="mvm-m">
-                      <div>
-                        <dt>{c.move.howLong}
-                        </dt>
-                        <dd>{c.move.ongoingWithRegularReviews}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{c.move.whoLeadsIt}
-                        </dt>
-                        <dd>{c.move.aDeliveryLeadWith}
-                        </dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div></OpenRow>
-</OpenRows>{" "}
-        <p className="mvm-nt rv">
-          <span className="mvm-ni" aria-hidden="true">
-            <svg viewBox="0 0 16 16">
-              <path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" />
-              <path d="M2.5 2.8v2.6h2.6" />
-            </svg>
-          </span>
-          <span>{c.move.ifTheMetricIsnt}
-          </span>
-        </p>{" "}
-        <p className="mvm-fl rv">{c.move.mOVEDecidesWhatTo}
-        </p>{" "}
-        <div className="lr rv hwm-lr">
-          <p className="nx6-k">{c.move.stage01}
-          </p>
-          <a className="tl" href="/ai-transformation/ai-strategy">
-            <span>{c.move.aIStrategy}
-            </span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </a>
-          <p className="nx6-k">{c.move.stage02}
-          </p>
-          <a className="tl" href="/ai-transformation/prepare-your-data-and-systems">
-            <span>{c.move.readiness}
-            </span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </a>
-          <p className="nx6-k">{c.move.stage03}
-          </p>
-          <a className="tl" href="/ai-transformation/put-ai-to-work">
-            <span>{c.move.putAIToWork}
-            </span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </a>
-          <p className="nx6-k">{c.move.stage04}
-          </p>
-          <a className="tl" href="/ai-transformation/run-and-scale">
-            <span>{c.move.runAndScale}
-            </span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </a>
-        </div>{" "}
-        <div className="lr rv hwm-lr">
-          <p className="nx6-k">{c.move.buildingAProductNot2}
-          </p>
-          <a className="tl" href="#ways">
-            <span>{c.move.seeTheWaysTo}
-            </span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </a>
-        </div>{" "}
-      </div>{" "}
+    <section className="ab-band ab-paper soft" id="move">
+      <div className="ab-w">
+        <Head label={m.rokkunMOVE} title={m.oneMethodFromThe} intro={m.ourMethodForEnterprises} />
+        <div className="hm-tr" id="hmT">
+          <div className="hm-sg">
+            <div className="hm-wd" role="tablist" aria-label={m.theFourStepsOf} id="hmW">
+              {steps.map((s, i) => (
+                <button key={s.name} type="button" role="tab" id={`hmW${i}`} aria-controls={`hmP${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} aria-label={s.name}>
+                  <b data-l={s.letter} aria-hidden="true">{s.letter}</b>
+                  <span aria-hidden="true"><i><svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg></i>{s.gate}</span>
+                </button>
+              ))}
+            </div>
+            <div className="hm-st">
+              {steps.map((s, i) => (
+                <article key={s.name} role="tabpanel" id={`hmP${i}`} aria-labelledby={`hmW${i}`} className={i === 0 ? 'on' : undefined}>
+                  <p className="s">{s.stage}</p>
+                  <h3>{s.name}</h3>
+                  <p className="d">{s.text}</p>
+                  <button type="button" className="btn" data-k={i} aria-haspopup="dialog"><span className="btn-lb">{t.stepDetails}</span><Arrow /></button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="hm-say" data-rv="">{m.mOVEDecidesWhatTo}</p>
+        <p className="hm-nt" data-rv="">{m.ifTheMetricIsnt}</p>
+        <Onward lead={m.buildingAProductNot2} href="#ways">{m.seeTheWaysTo}</Onward>
+      </div>
     </section>
+  );
+}
+
+/** The four steps in full; the script shows the one that was asked for. */
+export function StepDrawer() {
+  return (
+    <Drawer id="hmS" title={m.rokkunMOVE}>
+      {steps.map((s, i) => (
+        <div key={s.name} className="hm-sd" hidden={i > 0}>
+          <p className="s">{s.stage}</p>
+          <h3>{s.name}</h3>
+          <h4>{m.youGet}</h4>
+          <ul>{s.get.map((x) => <li key={x}><Tick />{x}</li>)}</ul>
+          <dl>
+            <div><dt>{m.howLong}</dt><dd>{s.time}</dd></div>
+            <div><dt>{m.whoLeadsIt}</dt><dd>{s.lead}</dd></div>
+          </dl>
+          <div className="g">
+            <p><span>{m.theGate}</span><em>{s.gate}</em></p>
+            <p>{s.pass}</p>
+          </div>
+          <More href={s.page}>{s.link}</More>
+        </div>
+      ))}
+    </Drawer>
   );
 }

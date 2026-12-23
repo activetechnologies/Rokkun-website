@@ -13,9 +13,15 @@ export const aboutPhone = {
   dragToCompare: 'Drag to compare partner sizes',
   partnerSize: 'Partner size',
   /** Trust and security */
-  change: 'Change',
+  appliesTo: 'Applies to',
   answered: '4 of 4 answered',
   /** Careers */
   allTeams: 'All teams',
   chooseTeam: 'Choose a team',
+  chooseLevel: 'Choose a level',
+  /** How we work */
+  stepDetails: 'See this step in full',
+  runAgain: 'Run it again',
+  checking: 'Checking',
+  live: 'Live',
 } as const;

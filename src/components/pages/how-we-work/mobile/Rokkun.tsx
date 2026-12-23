@@ -1,101 +1,33 @@
-/* how-we-work · mobile · section "rokkun". Words live in src/content/pages/how-we-work.ts. */
+/* how-we-work · mobile · section "rokkun": each thing you can hold us to, beside the figure that stands behind it.
+   Words live in src/content/pages/how-we-work.ts. */
 import { content } from '@/content/pages/how-we-work';
+import { Head } from './Kit';
 
-const c = content.sections;
+const r = content.sections.rokkun;
+
+const holds = [
+  [r.s100, r.engineers40InAI, r.seniorEngineersLeadIt, r.notHandedDownFrom],
+  [r.s9210, r.fromOurClients, r.measuredAgainstYourBaseline, r.everyUseCaseHas],
+  [r.s19Yrs, r.ofEngineering, r.onePartnerForThe, r.whenSomethingGoesWrong],
+  [r.s37Mo, r.averageEngagement, r.hereForTheLong, r.weStayLongEnough],
+];
 
 export default function Rokkun() {
   return (
-    <section className="s gy" id="rokkun" data-ch="Why Rokkun">{" "}
-      <div className="w">{" "}
-        <div className="hwy">{" "}
-          <div className="hwy-l">
-            <p className="eb rv">{c.rokkun.whyRokkun}
-            </p>
-            <h2 className="h2 kt">{c.rokkun.accountableForTheOutcome}
-            </h2>
-            <p className="rk-lead hwy-s">{c.rokkun.fourThingsYouCan}
-            </p>{" "}
-            <div className="hwy-st" aria-label={c.rokkun.rokkunInFigures}>
-              <div>
-                <b>{c.rokkun.s19Yrs}
-                </b>
-                <span>{c.rokkun.ofEngineering}
-                </span>
-              </div>
-              <div>
-                <b>{c.rokkun.s100}
-                </b>
-                <span>{c.rokkun.engineers40InAI}
-                </span>
-              </div>
-              <div>
-                <b>{c.rokkun.s37Mo}
-                </b>
-                <span>{c.rokkun.averageEngagement}
-                </span>
-              </div>
-              <div>
-                <b>{c.rokkun.s9210}
-                </b>
-                <span>{c.rokkun.fromOurClients}
-                </span>
-              </div>
-              <div>
-                <b>{c.rokkun.iSO}
-                </b>
-                <span>{c.rokkun.s9001And27001}
-                </span>
-              </div>
-            </div>
-          </div>{" "}
-          <div className="hwy-c">
-            <p className="hwy-ct">{c.rokkun.whatYouCanHold}
-            </p>
-            <ol className="hwy-p">
-              <li>
-                <span className="hwy-i" aria-hidden="true">{"01"}
-                </span>
-                <div>
-                  <h3>{c.rokkun.seniorEngineersLeadIt}
-                  </h3>
-                  <p>{c.rokkun.notHandedDownFrom}
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="hwy-i" aria-hidden="true">{"02"}
-                </span>
-                <div>
-                  <h3>{c.rokkun.measuredAgainstYourBaseline}
-                  </h3>
-                  <p>{c.rokkun.everyUseCaseHas}
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="hwy-i" aria-hidden="true">{"03"}
-                </span>
-                <div>
-                  <h3>{c.rokkun.onePartnerForThe}
-                  </h3>
-                  <p>{c.rokkun.whenSomethingGoesWrong}
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="hwy-i" aria-hidden="true">{"04"}
-                </span>
-                <div>
-                  <h3>{c.rokkun.hereForTheLong}
-                  </h3>
-                  <p>{c.rokkun.weStayLongEnough}
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>{" "}
-        </div>{" "}
-      </div>{" "}
+    <section className="ab-band ab-paper soft" id="rokkun">
+      <div className="ab-w">
+        <Head label={r.whyRokkun} title={r.accountableForTheOutcome} intro={r.fourThingsYouCan} />
+        <ul className="hm-wy" aria-label={r.whatYouCanHold}>
+          {holds.map(([figure, label, name, text]) => (
+            <li key={name} data-rv="">
+              <p className="f"><b>{figure}</b><span>{label}</span></p>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+          <li className="w" data-rv=""><p className="f"><b>{r.iSO}</b><span>{r.s9001And27001}</span></p></li>
+        </ul>
+      </div>
     </section>
   );
 }

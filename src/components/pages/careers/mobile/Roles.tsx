@@ -1,10 +1,11 @@
-/* careers · mobile · section "roles": the matcher and the team filter open in drawers; the openings are one list of rows.
+/* careers · mobile · section "roles": the matcher, the team filter and the level filter open in drawers; the openings are one list of rows.
    Same ids as desktop, so js/pages/careers/03-careers.js runs both. Words live in src/content/pages/careers.ts. */
 import { Drawer } from '@/components/shared/AboutDock';
 import { aboutPhone as t } from '@/content/site/about-phone';
 import { content } from '@/content/pages/careers';
 
 const c = content.sections;
+const levels = [['all', c.roles.allLevels], ['graduate', c.roles.graduate], ['mid', c.roles.mid], ['senior', c.roles.senior], ['lead', c.roles.lead]];
 
 export default function Roles() {
   return (
@@ -45,7 +46,12 @@ export default function Roles() {
                 <span id="cmTmT">{t.allTeams}</span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
               </button>
-            <div className="cr-dd" id="crDd">{" "}
+            <button type="button" className="cr-dd-b cm-tm" id="cmLv" aria-haspopup="dialog">
+                <span className="vh">{c.roles.level} </span><span id="cmLvT">{c.roles.allLevels}</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+              </button>
+            {/* desktop's level list; its script needs it, the drawer below replaces it here */}
+            <div className="cr-dd" id="crDd" hidden>{" "}
               <button type="button" className="cr-dd-b" id="crLvB" aria-haspopup="listbox" aria-expanded="false" aria-controls="crLvL">
                 <span className="vh">{c.roles.level}{" "}
                 </span>
@@ -89,7 +95,7 @@ export default function Roles() {
   );
 }
 
-/** The two drawers: the matcher, and the team filter (03-careers.js fills #crPills with one button per team). */
+/** The drawers: the matcher, the team filter (03-careers.js fills #crPills with one button per team) and the level filter. */
 export function RoleDrawers() {
   return (
     <>
@@ -140,6 +146,11 @@ export function RoleDrawers() {
       </Drawer>
       <Drawer id="cmTeam" title={t.chooseTeam}>
         <div className="cm-op" id="crPills" role="group" aria-label={c.roles.team} />
+      </Drawer>
+      <Drawer id="cmLevel" title={t.chooseLevel}>
+        <div className="cm-op" id="cmLvO" role="group" aria-label={c.roles.level2}>
+          {levels.map(([v, name], i) => <button key={v} type="button" data-v={v} aria-pressed={i === 0}>{name}</button>)}
+        </div>
       </Drawer>
     </>
   );

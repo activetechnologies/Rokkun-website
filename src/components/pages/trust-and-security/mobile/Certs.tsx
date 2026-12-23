@@ -1,4 +1,5 @@
-/* trust-and-security · mobile · section "certs": three promises as tabs over one card; the region is picked in a drawer. Words live in src/content/pages/trust-and-security.ts. */
+/* trust-and-security · mobile · section "certs": the two certificates first, then where your users are, which lights the standards that apply there.
+   A tap on a standard opens what it covers in a drawer. Words live in src/content/pages/trust-and-security.ts. */
 import { Drawer } from '@/components/shared/AboutDock';
 import { content } from '@/content/pages/trust-and-security';
 import { aboutPhone as t } from '@/content/site/about-phone';
@@ -32,6 +33,9 @@ const tiers: { name: string; text: string; items: Item[] }[] = [
 ];
 
 const regions = [['all', c.everywhere], ['in', c.india], ['eu', c.eUAndUK], ['us', c.unitedStates], ['ae', c.uAE]];
+const [certified, ...others] = tiers;
+
+const TICK = <i className="abm-tk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg></i>;
 
 export default function Certs() {
   return (
@@ -44,30 +48,40 @@ export default function Certs() {
           </div>
           <p className="ab-intro">{c.threeDifferentPromisesKept}</p>
         </div>
-        <button type="button" className="tm-rg" id="tmRg" aria-haspopup="dialog">
-          <span><small>{c.whereAreYourUsers}</small><b id="tmRgN">{c.everywhere}</b></span>
-          <em>{t.change}</em>
-        </button>
-        <div className="rk-jt tm-jt" role="tablist" aria-label={c.certificationsAndCompliance} id="tmCt">
-          {tiers.map((x, i) => (
-            <button key={x.name} type="button" role="tab" id={`tmCt${i}`} aria-controls={`tmCp${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>{x.name}<small>{x.items.length}</small></button>
-          ))}
+        <div className="tm-tr">
+          <h3>{certified.name}</h3>
+          <p>{certified.text}</p>
         </div>
-        <div className="tm-cp">
-          {tiers.map((x, i) => (
-            <div key={x.name} id={`tmCp${i}`} role="tabpanel" aria-labelledby={`tmCt${i}`} className={i === 0 ? 'on' : undefined}>
-              <p className="d">{x.text}</p>
-              <ul>
-                {x.items.map((it) => (
-                  <li key={it.name} data-r={it.region}>
-                    <b>{it.name}</b><em>{it.where}</em><span>{it.what}</span>{it.text && <p>{it.text}</p>}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <ul className="tm-ce" data-st="">
+          {certified.items.map((it) => (
+            <li key={it.name}>
+              <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" /><circle className="r" cx="28" cy="28" r="26" pathLength="1" /><path d="M19.5 28.5l6 6 11.5-12.5" /></svg>
+              <h4>{it.name}</h4>
+              <p className="w">{it.what}, {it.where.toLowerCase()}</p>
+              <p>{it.text}</p>
+            </li>
           ))}
+        </ul>
+        <div className="tm-rg">
+          <h3 id="tmRgT">{c.whereAreYourUsers}</h3>
+          <div role="radiogroup" aria-labelledby="tmRgT" id="tmRo">
+            {regions.map(([id, name], i) => (
+              <button key={id} type="button" role="radio" aria-checked={i === 0} tabIndex={i === 0 ? 0 : -1} data-r={id}>{name}</button>
+            ))}
+          </div>
+          <p id="tmCo" aria-live="polite" />
         </div>
-        <p className="tm-ct" id="tmCo" aria-live="polite" />
+        {others.map((x) => (
+          <div key={x.name} className="tm-tr g">
+            <h3>{x.name}</h3>
+            <p>{x.text}</p>
+            <ul className="tm-sd">
+              {x.items.map((it) => (
+                <li key={it.name}><button type="button" data-r={it.region} aria-haspopup="dialog">{TICK}{it.name}</button></li>
+              ))}
+            </ul>
+          </div>
+        ))}
         <div className="ts-foot">
           <p>{c.certificatesAndTheScope}</p>
           <a className="ab-lk" href="#review"><span>{c.requestTheCertificates}</span> <b aria-hidden="true">{'→'}</b></a>
@@ -77,14 +91,18 @@ export default function Certs() {
   );
 }
 
-export function RegionDrawer() {
+/** What each standard covers; the script shows the one that was tapped. */
+export function StandardDrawer() {
   return (
-    <Drawer id="tmRd" title={c.whereAreYourUsers}>
-      <div className="abm-op" role="radiogroup" aria-label={c.whereAreYourUsers} id="tmRo">
-        {regions.map(([id, name], i) => (
-          <button key={id} type="button" role="radio" aria-checked={i === 0} data-r={id}><i aria-hidden="true" />{name}</button>
-        ))}
-      </div>
+    <Drawer id="tmSd" title={c.certificationsAndCompliance}>
+      {others.flatMap((x) => x.items.map((it) => (
+        <div key={it.name} className="tm-si" hidden>
+          <h3>{it.name}</h3>
+          <p className="w">{it.what}</p>
+          <p className="r"><span>{t.appliesTo}</span><b>{it.where}</b></p>
+          <p className="r"><span>{x.name}</span><b>{x.text}</b></p>
+        </div>
+      )))}
     </Drawer>
   );
 }
