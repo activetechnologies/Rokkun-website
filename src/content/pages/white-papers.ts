@@ -60,6 +60,8 @@ export interface Paper {
   sourceUrl: string;
   steps: readonly string[];
   topics: readonly string[];
+  /** Route ids of the pages that show this paper at the end of their questions (PaperLink). One paper per page. */
+  pages: readonly string[];
   /** Colour of the cover's picture panel: one of the About kit's soft colours. */
   tone: 'sky' | 'peach' | 'aqua' | 'mint';
 }
@@ -80,6 +82,7 @@ export const papers: readonly Paper[] = [
     sourceUrl: 'https://arxiv.org/abs/2608.06370',
     steps: ['Choose the method by task: plain calls for simple jobs, code mode for long ones.', 'Run code written by AI in an isolated sandbox, with approval for risky actions.', 'Prove the gain on one workflow, with the model you will use, before you scale.'],
     topics: ['Where one‑at‑a‑time tool calling breaks down', 'How code mode works with MCP', 'What the independent tests found', 'The effect on your AI bill', 'Security, sandboxes and approvals'],
+    pages: ['ai-engineering'],
     tone: 'sky',
   },
   {
@@ -97,6 +100,7 @@ export const papers: readonly Paper[] = [
     sourceUrl: 'https://www.ibm.com/think/insights/reduce-technical-debt',
     steps: ['Pick the two or three customer or staff journeys where AI would matter most.', 'Give the systems behind them secure interfaces, so AI can use them now.', 'Modernise in small releases, with something useful live every few weeks.'],
     topics: ['What makes software pre‑AI', 'What AI‑first means in practice', 'Choosing a path for each system', 'A staged roadmap', 'Common failures and how to avoid them'],
+    pages: ['modernise-existing-systems'],
     tone: 'mint',
   },
   {
@@ -104,7 +108,7 @@ export const papers: readonly Paper[] = [
     topic: 'Software',
     title: 'Built with AI, Built for AI',
     line: 'How AI changes the way software is made and what it can do',
-    summary: 'Why software designed for AI from day one costs less to run and improve than AI added to systems built without it.',
+    summary: 'What AI changes in building software, what it takes to run it for years, and when to buy, build or bring in a specialist.',
     readers: 'For founders, product leaders and technology heads',
     issued: '2026-10',
     short: 'AI now drafts a large share of new code, so a first version arrives quickly. Making it secure, tested and easy to run still takes engineering. The real decision is what you want to own and maintain for years, and what a specialist should build with you.',
@@ -113,7 +117,8 @@ export const papers: readonly Paper[] = [
     source: 'GitHub data, reported by CDOTrends',
     sourceUrl: 'https://www.cdotrends.com/story/5195/gartners-2027-tech-trends-turn-governing-ai-agents',
     steps: ['Let AI draft, and keep engineers responsible for every release.', 'Put security checks and tests in place before you speed up.', 'Compare the cost of owning the software for years, not just the first build.'],
-    topics: ['How software is built with AI today', 'Guardrails for AI‑written code', 'The build‑it‑yourself temptation', 'When to use a specialist', 'The true cost of owning software'],
+    topics: ['How software is built with AI today', 'Guardrails for AI‑written code', 'The build‑it‑yourself temptation', 'When to use a specialist', 'The true cost of owning software', 'Questions to ask any supplier'],
+    pages: ['build-ai-first-software', 'product-engineering'],
     tone: 'peach',
   },
   {
@@ -131,6 +136,7 @@ export const papers: readonly Paper[] = [
     sourceUrl: 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027',
     steps: ['Agree the measure of success before anyone builds.', 'Test on real cases, including the difficult ones.', 'Name the person who runs it after launch.'],
     topics: ['What a pilot proves, and what it doesn’t', 'Integration, testing and operations gaps', 'Testing on real cases', 'Redesigning the workflow around AI', 'A go or no‑go checklist'],
+    pages: ['put-ai-to-work'],
     tone: 'aqua',
   },
   {
@@ -148,6 +154,7 @@ export const papers: readonly Paper[] = [
     sourceUrl: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai/',
     steps: ['Work out what one correct result costs today.', 'Count human review, running costs and rework, not just the model.', 'Use the simplest model that meets your accuracy target.'],
     topics: ['Why cost per token misleads', 'Setting a baseline on real cases', 'What a correct result really costs', 'Choosing a model for each task', 'A one‑page scorecard for the CFO'],
+    pages: ['ai-strategy'],
     tone: 'mint',
   },
   {
@@ -165,6 +172,7 @@ export const papers: readonly Paper[] = [
     sourceUrl: 'https://www.gartner.com/en/newsroom/press-releases/2026-05-26-gartner-says-applying-uniform-governance-across-ai-agents-will-lead-to-enterprise-ai-agent-failure',
     steps: ['List every agent, its owner and what it can reach.', 'Set checks by level: read, advise, act with approval, act alone.', 'Practise switching an agent off before you need to.'],
     topics: ['Four levels of autonomy', 'An owner and identity for every agent', 'Approvals people will actually use', 'Monitoring, rollback and incidents', 'Governing agents from several vendors'],
+    pages: ['run-and-scale', 'cybersecurity-ai-security'],
     tone: 'sky',
   },
   {
@@ -182,6 +190,7 @@ export const papers: readonly Paper[] = [
     sourceUrl: 'https://www.rsmus.com/newsroom/2026/rsm-survey-middle-market-embraced-ai-now-comes-hard-part',
     steps: ['Choose one use case and list the data it needs.', 'Write down what your key terms mean, such as “active customer”.', 'Decide who may see what before you connect anything.'],
     topics: ['What AI‑ready data means', 'Giving AI your business context', 'Connecting older systems', 'Access, privacy and ownership', 'A readiness self‑assessment'],
+    pages: ['data-and-systems', 'data-engineering'],
     tone: 'peach',
   },
 ];

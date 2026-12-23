@@ -98,7 +98,7 @@ export default function Rokkun() {
             <b aria-hidden="true">{"↓"}
             </b>
           </button>{" "}
-          <a href={href('white-papers')} className="lk">
+          <a href={href('white-papers', 'built-with-ai')} className="lk">
             <span>{c.rokkun.eightQuestionsToAsk}
             </span>{" "}
             <b aria-hidden="true">{"→"}

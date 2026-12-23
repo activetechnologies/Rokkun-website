@@ -1,4 +1,5 @@
 /* run-and-scale · mobile · section "faq". Words live in src/content/pages/run-and-scale.ts. */
+import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/run-and-scale';
 
 const c = content.sections;
@@ -351,6 +352,7 @@ export default function Faq() {
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>{" "}
+        <PaperLink page="run-and-scale" />
       </div>{" "}
     </section>
   );

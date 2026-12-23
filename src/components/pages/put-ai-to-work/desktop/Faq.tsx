@@ -1,4 +1,5 @@
 /* put-ai-to-work · desktop · section "faq". Words live in src/content/pages/put-ai-to-work.ts. */
+import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/put-ai-to-work';
 
 const c = content.sections;
@@ -57,6 +58,7 @@ export default function Faq() {
           <div className="fq-list" id="faqList" />
         </div>{" "}
       </div>{" "}
+      <PaperLink page="put-ai-to-work" />
     </section>
   );
 }

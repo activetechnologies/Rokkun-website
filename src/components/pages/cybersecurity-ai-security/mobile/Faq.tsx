@@ -1,4 +1,5 @@
 /* cybersecurity-ai-security · mobile · section "faq". Words live in src/content/pages/cybersecurity-ai-security.ts. */
+import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/cybersecurity-ai-security';
 
 const c = content.sections;
@@ -351,6 +352,7 @@ export default function Faq() {
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>{" "}
+        <PaperLink page="cybersecurity-ai-security" />
       </div>{" "}
     </section>
   );

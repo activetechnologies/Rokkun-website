@@ -1,4 +1,5 @@
 /* build-ai-first-software · desktop · section "faq". Words live in src/content/pages/build-ai-first-software.ts. */
+import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/build-ai-first-software';
 
 const c = content.sections;
@@ -53,6 +54,7 @@ export default function Faq() {
           <div className="fq-list" id="faqList" />
         </div>{" "}
       </div>{" "}
+      <PaperLink page="build-ai-first-software" />
     </section>
   );
 }

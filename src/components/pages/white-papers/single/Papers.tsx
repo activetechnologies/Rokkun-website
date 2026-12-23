@@ -1,5 +1,5 @@
-/* One dialog per paper: the short version, what the full paper covers, and the form that asks for it by email. */
-import { content, papers } from '@/content/pages/white-papers';
+/* One pop-up per paper (a drawer on phones and tablets): the short version, what the full paper covers, and the form that asks for it by email. */
+import { content, issuedText, papers } from '@/content/pages/white-papers';
 import { href } from '@/lib/href';
 import Arrow from '@/components/pages/contact/single/Arrow';
 import Cover from './Cover';
@@ -8,11 +8,12 @@ const c = content.sections.paper;
 
 export default function Papers() {
   return papers.map((p) => (
-    <dialog key={p.id} className="wp-d" id={p.id} aria-labelledby={`t-${p.id}`}>
-      <div className="wp-bar"><button type="button" className="wp-x" aria-label={c.close} /></div>
-      <div className="wp-g">
+    <div key={p.id} className="rk-pop wp-d" id={p.id} aria-hidden="true">
+      <div className="rk-pop-s" />
+      <div className="rk-pop-p" role="dialog" aria-modal="true" aria-labelledby={`t-${p.id}`}>
+      <div className="rk-pop-h"><span className="ab-k">{content.sections.stand.kind} · {issuedText(p)}</span><button type="button" className="rk-pop-x" aria-label={c.close} /></div>
+      <div className="rk-pop-b wp-g">
         <div className="wp-m">
-          <span className="ab-k">{p.topic}</span>
           <h2 id={`t-${p.id}`}>{p.title}</h2>
           <p className="wp-for">{p.readers}</p>
           <h3>{c.short}</h3>
@@ -39,6 +40,7 @@ export default function Papers() {
           </form>
         </div>
       </div>
-    </dialog>
+      </div>
+    </div>
   ));
 }
