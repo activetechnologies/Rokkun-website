@@ -8,7 +8,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { navigation, navLinks, navHeadLinks, navAllInsights, navHome, type NavLink } from '../../src/content/site/navigation';
+import { navigation, navLinks, navHeadLinks, navHome, type NavLink } from '../../src/content/site/navigation';
 import { routeById } from '../../src/config/routes';
 
 const src = fs.readFileSync(path.join(import.meta.dirname, 'prototype.html'), 'utf8');
@@ -68,19 +68,17 @@ export function buildNav() {
   // menu data from src/content/site/navigation.ts, each item carrying its link at index 4
   const withLinks = (k: keyof typeof navigation) => {
     const items = navigation[k] as unknown[];
-    if (k === 'ind') return items;
     const links = navLinks[k];
     if (!links || links.length !== (k === 'sov' ? 1 : items.length)) throw new Error(`navLinks.${k} does not match navigation.${k}`);
     if (k === 'sov') { const it = [...(items as unknown[])]; while (it.length < 4) it.push(undefined); it[4] = href(links[0]); return it; }
     return (items as unknown[][]).map((r, i) => { const it = [...r]; while (it.length < 4) it.push(undefined); it[4] = href(links[i]); return it; });
   };
   const D = Object.fromEntries(Object.keys(navigation).map((k) => [k, withLinks(k as keyof typeof navigation)]));
-  const IND = navLinks.ind.map(href);
   const HEAD = Object.fromEntries(Object.entries(navHeadLinks).map(([k, v]) => [k, href(v)]));
   const dataBlock = `const D=${JSON.stringify(D)};
-/* where section labels and industries go; generated from src/content/site/navigation.ts */
-const HEAD=${JSON.stringify(HEAD)},IND=${JSON.stringify(IND)};
-const CONTACT=${JSON.stringify(routeById('contact').path)},ALL_INSIGHTS=${JSON.stringify(href(navAllInsights))};
+/* where section labels go; generated from src/content/site/navigation.ts */
+const HEAD=${JSON.stringify(HEAD)};
+const CONTACT=${JSON.stringify(routeById('contact').path)};
 `;
   const dStart = js.indexOf('const D={'); const dEnd = js.indexOf('const S=[');
   if (dStart < 0 || dEnd < dStart) throw new Error('menu data block not found');
@@ -94,8 +92,6 @@ const CONTACT=${JSON.stringify(routeById('contact').path)},ALL_INSIGHTS=${JSON.s
     ['<a class="sv2" href="#">', '<a class="sv2" href="${D.sov[4]}">', 1],
     ['`<a class="vs" href="#" style', '`<a class="vs" href="${r[4]}" style', 1],
     ['`<a class="msv" href="#">', '`<a class="msv" href="${r[4]}">', 1],
-    ['<a class="go" href="#" style="margin-top:16px"><span>All insights</span>', '<a class="go" href="${ALL_INSIGHTS}" style="margin-top:16px"><span>All insights</span>', 1],
-    ['<a class="go" href="#"><span>All insights</span>', '<a class="go" href="${ALL_INSIGHTS}"><span>All insights</span>', 1],
     ['`<a class="rk-gt" href="#"><span class="btn-lb">Get in touch</span>', '`<a class="rk-gt" href="${CONTACT}"><span class="btn-lb">Get in touch</span>', 2],
     ["$('tries').insertAdjacentHTML('beforeend',S.map(s=>`<button data-o=\"${s.id}\">${s.t}</button>`).join(''));\n", '', 1],
     ["document.querySelector('.hi')", "root.querySelector('.hi')", 1],
@@ -103,9 +99,6 @@ const CONTACT=${JSON.stringify(routeById('contact').path)},ALL_INSIGHTS=${JSON.s
       "root.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;if(a.getAttribute('href')==='#'){e.preventDefault();return}hide();setSheet(false)});", 1],
     ["const onScroll=()=>hd.classList.toggle('sc',scrollY>40);", "const onScroll=()=>{const s=scrollY>40;hd.classList.toggle('sc',s);host.classList.toggle('rk-sc',s)};", 1],
   ] as [string, string, number][]) js = rep(js, a, b, n);
-  // industries: each one opens its place on the industries page
-  js = js.replace(/D\.ind\.map\(\(?x\)?=>`<a class="it" href="#">/g, 'D.ind.map((x,i)=>`<a class="it" href="${IND[i]}">');
-  js = js.replace(/s\.ind\.map\(\(?x\)?=>`<a class="it" href="#">/g, 's.ind.map((x,i)=>`<a class="it" href="${IND[i]}">');
   if (js.includes('document.get') || js.includes("$('tries')") || js.includes('document.querySelector')) throw new Error('leftover page code in menu script');
 
   const out = `/* ===== Rokkun site navigation v2 · one shared component · approved 21 Dec 2026 =====
