@@ -1,0 +1,88 @@
+/* Life at Rokkun, phone and tablet layout (23 Dec 2026). Loaded only at 980px and below, after 01-la.css and ds/rk-about-m.css.
+   Classes start with lm-. Sections: the statement and facts, habit tiles, phone calendar, figures, drifting photos, care panels. */
+
+/* the studio: larger statement, facts as a short list */
+.abm .la-say{font-size:32px;line-height:1.16}
+.abm .la-spec{display:block;margin-top:32px}
+.abm .la-spec>div,.abm .la-spec>div+div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;border-left:0;border-bottom:1px solid rgba(23,44,80,.12)}
+.abm .la-spec p{margin:0;font-size:17px;line-height:1.35}
+
+/* habits: a wheel of names. The picked name sits on top, the next two wait under it */
+.lm-hw{display:grid;gap:24px;touch-action:pan-y}
+.lm-hw .wh{--s:64px;position:relative;height:calc(var(--s)*3);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.4));mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,.4))}
+.lm-hw .wh::before,.lm-hw .wh::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(23,44,80,.16)}
+.lm-hw .wh::after{top:calc(var(--s) - 2px);height:2px;border-radius:2px;background:var(--G)}
+.lm-hw button{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;height:var(--s);padding:0;border:0;background:none;font:500 28px/1.08 "Space Grotesk",Arial,sans-serif;letter-spacing:-.7px;color:#56627A;text-align:left;text-wrap:balance;transform-origin:0 50%;transform:translate3d(0,calc(var(--d)*var(--s)),0);will-change:transform,opacity;transition:color .3s}
+.lm-hw [aria-selected=true]{color:#172C50}
+.lm-hw button:focus-visible{outline:2px solid #386AF8;outline-offset:-4px;border-radius:4px}
+.lm-hp{display:grid}
+.lm-hp>div{grid-area:1/1;opacity:0;visibility:hidden}
+.lm-hp>div.on{opacity:1;visibility:visible}
+@media (max-width:349px){.lm-hw button{font-size:24px}}
+.lm-hp .d{font-size:16px;line-height:1.5;color:#172C50}
+.lm-hp .k{margin-top:16px;padding-top:16px;border-top:1px solid rgba(23,44,80,.1);font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
+.lm-hp ul{display:grid;gap:12px;margin-top:12px}
+.lm-hp li{display:flex;gap:12px;font-size:15px;line-height:1.45;color:#172C50}
+.lm-hp .abm-tk{margin-top:4px}
+
+/* the week */
+.lm-wk{border-radius:20px;background:#D6E2FE;overflow:hidden}
+.lm-dy{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px}
+.lm-dy button{position:relative;min-height:52px;padding:0 0 8px;border:0;border-radius:12px;background:none;font:500 15px/1.2 Inter,Arial,sans-serif;color:#4A5872;transition:background .3s cubic-bezier(.22,1,.36,1),color .25s}
+.lm-dy [aria-selected=true]{background:#fff;color:#172C50}
+.lm-dy i{position:absolute;left:50%;bottom:10px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:transparent}
+.lm-dy .now i{background:#143DB2}
+.lm-dy button:focus-visible{outline:2px solid #386AF8;outline-offset:-3px}
+.lm-dp{display:grid;padding:16px 16px 20px}
+.lm-dp>div{grid-area:1/1;opacity:0;visibility:hidden}
+.lm-dp>div.on{opacity:1;visibility:visible}
+.lm-dp h3{display:flex;align-items:baseline;gap:12px;font:500 48px/1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.04em}
+.lm-dp h3 em{padding:4px 8px;border-radius:4px;background:#fff;font:500 13px/1.3 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
+.lm-dp h3 em[hidden]{display:none}
+.lm-dp dl{position:relative;display:grid;gap:8px;margin-top:20px}
+.lm-dp dl>div{padding:14px 16px;border-radius:12px;background:#fff}
+.lm-dp dl>div:nth-child(2){margin-left:20px}
+.lm-dp dl>div:nth-child(3){margin-left:40px}
+.lm-dp dt{font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
+.lm-dp dd{margin-top:2px;font:500 16px/1.35 "Space Grotesk",Arial,sans-serif;color:#172C50}
+.lm-n{margin-top:12px;font-size:13px;line-height:1.45;color:#56627A}
+
+.abm .lm-ro{margin-top:24px}
+
+/* photos */
+#moments{overflow:clip}
+.lm-ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lm-ph button{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:16px;background:#EEF2FA;overflow:hidden}
+.lm-ph button:is(:first-child,:last-child){grid-column:1/-1;aspect-ratio:4/3}
+.lm-ph button:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
+.lm-ph img{position:absolute;left:0;top:-6%;display:block;width:100%;height:112%;object-fit:cover;transform:translateY(calc(var(--y,0)*5%))}
+#lmV img{display:block;width:100%;height:auto;max-height:64svh;object-fit:contain}
+#lmV .rk-pop-f{justify-content:space-between}
+#lmVn{font:500 15px/1.3 Inter,Arial,sans-serif;color:#172C50}
+.lm-vb{display:flex;gap:8px}
+.lm-vb .ab-rb{width:44px;height:44px;border-radius:4px}
+
+/* care: the soft panels, a little tighter */
+@media (max-width:640px){
+ .abm .la-care li{min-height:0}
+ .abm .la-care .la-g{min-height:120px;padding:16px 14px 12px}
+ .abm .la-care-t{padding:0 16px 18px}
+ .abm .la-care h3{font-size:18px;letter-spacing:-.2px}
+ .abm .la-care .health .la-g{padding-top:20px}
+ .abm .la-g-card{height:auto;padding:16px}
+ .abm .la-g-h{width:36px;height:36px;margin-bottom:12px}
+}
+@media (min-width:641px){
+ .abm .la-say{font-size:44px}
+ .lm-hw .wh{--s:80px}
+ .lm-hw button{font-size:36px}
+ .lm-hp>div.on{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+ .lm-hp .d{grid-row:1/3}.lm-hp .k{margin:0;padding:0;border:0}
+ .lm-dp{padding:24px 32px 32px}
+ .lm-dp dl{grid-template-columns:repeat(3,1fr)}
+ .lm-dp dl>div:nth-child(n){margin-left:0}
+ .lm-ph{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){.lm-ph img{transform:none}.lm-hw *,.lm-dy *{transition:none!important}}
+/* the narrowest phones: each closing question above its link, so the card never grows past the screen */
+@media (max-width:379px){.la-close-k{grid-template-columns:minmax(0,1fr);gap:0}.la-close-k .ab-lk{margin-bottom:8px}}

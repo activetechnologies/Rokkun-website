@@ -68,6 +68,7 @@ test('the job panel is a pop-up on desktop and a drawer from the bottom on phone
   await page.keyboard.press('Escape');
   await expect(page.locator('#crDw')).not.toHaveClass(/\bon\b/);
 
+  await page.goto('about:blank'); // crossing 981px on the page itself reloads it for the other layout
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/careers');
   await page.click('[data-apply]');

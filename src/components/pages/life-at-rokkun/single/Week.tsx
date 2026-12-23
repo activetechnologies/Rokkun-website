@@ -5,7 +5,8 @@ import { content } from '@/content/pages/life-at-rokkun';
 const c = content.sections;
 const w = c.week;
 
-const days = [
+/** The sample week, used by the desktop and the phone layout. */
+export const days = [
   { name: w.monday, theme: w.plan, items: [[w.morning, w.planTheSprintWith], [w.afternoon, w.pairUpOnThe], [w.lateAfternoon, w.standupWithAClient]] },
   { name: w.tuesday, theme: w.build, items: [[w.morning, w.deepWorkCalendarKept], [w.afternoon, w.pullRequestsReviewedThe], [w.evening, w.overlapHourWithA]] },
   { name: w.wednesday, theme: w.learn, items: [[w.morning, w.buildWithAIAgents], [w.afternoon, w.researchShareOutOne], [w.lateAfternoon, w.aILiteracySessionFor]] },

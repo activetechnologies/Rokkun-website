@@ -1,237 +1,56 @@
-/* how-we-work · mobile · section "checks". Words live in src/content/pages/how-we-work.ts. */
+/* how-we-work · mobile · section "checks": one change runs through the seven checks by itself; a test fails once and sends it back.
+   Tapping a check stops the run and opens it. Words live in src/content/pages/how-we-work.ts. */
 import { content } from '@/content/pages/how-we-work';
+import { aboutPhone as t } from '@/content/site/about-phone';
+import { href } from '@/lib/href';
+import { Head, Onward } from './Kit';
 
-const c = content.sections;
+const k = content.sections.checks;
+const r = content.sections.rhythm;
+
+const checks = [
+  [k.ticket, k.yourProductOwner, k.writtenWithTheAcceptance],
+  [k.aIDraft, k.aISetUpBy, k.aIDraftsTheCode],
+  [k.engineerReview, k.ourEngineers, k.aSeniorEngineerReads],
+  [k.automatedTests, k.thePipeline, k.unitIntegrationAndRegression],
+  [k.securityChecks, k.thePipeline, k.dependenciesSecretsAndCode],
+  [k.demoAndSignOff2, k.you, k.youSeeItWorking],
+  [r.release, k.ourEngineers, k.shippedWithMonitoringAnd],
+];
 
 export default function Checks() {
   return (
-    <section className="s wh" id="checks" data-ch="Quality and security">{" "}
-      <div className="w">{" "}
-        <div className="hd">
-          <span className="eb rv">{c.checks.qualityAndSecurity}
-          </span>
-          <h2 className="h2 kt">{c.checks.everyChangePassesThe}
-          </h2>
-          <p className="ld rv">{c.checks.aIWritesFasterThan}
-          </p>
-        </div>{" "}
-        <div className="ckm rv" id="ckm">{" "}
-          <div className="ckm-hd">
-            <p className="ckm-app">
-              <b>{c.checks.oneChangeChecked}
-              </b>
-              <span className="ckm-smp">{c.rhythm.sample}
-              </span>
-            </p>
-            <p className="ckm-ch">
-              <b>{c.checks.addInvoiceMatchingTo}
-              </b>
-              <em className="ckm-stt" id="ckmS">{c.checks.passed}
-              </em>
-            </p>
-          </div>{" "}
-          <ol className="ckm-ss">
-            <i className="ckm-tr" aria-hidden="true">
-              <i id="ckmF" />
-            </i>
-            <li className="ckm-s">
-              <span className="ckm-nd" aria-hidden="true">
-                <i className="ckm-ok">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                  </svg>
-                </i>
-                <i className="ckm-no">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                  </svg>
-                </i>
-                <small>{"01"}
-                </small>
-              </span>
-              <div>
-                <b>{c.checks.ticket}
-                </b>
-                <span>{c.checks.writtenWithTheAcceptance}
-                </span>
-                <em>{c.checks.yourProductOwner}
-                </em>
-              </div>
-            </li>
-            <li className="ckm-s">
-              <span className="ckm-nd" aria-hidden="true">
-                <i className="ckm-ok">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                  </svg>
-                </i>
-                <i className="ckm-no">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                  </svg>
-                </i>
-                <small>{"02"}
-                </small>
-              </span>
-              <div>
-                <b>{c.checks.aIDraft}
-                </b>
-                <span>{c.checks.aIDraftsTheCode}
-                </span>
-                <em>{c.checks.aISetUpBy}
-                </em>
-              </div>
-            </li>
-            <li className="ckm-s">
-              <span className="ckm-nd" aria-hidden="true">
-                <i className="ckm-ok">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                  </svg>
-                </i>
-                <i className="ckm-no">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                  </svg>
-                </i>
-                <small>{"03"}
-                </small>
-              </span>
-              <div>
-                <b>{c.checks.engineerReview}
-                </b>
-                <span>{c.checks.aSeniorEngineerReads}
-                </span>
-                <em>{c.checks.ourEngineers}
-                </em>
-              </div>
-            </li>
-            <li className="ckm-s">
-              <span className="ckm-nd" aria-hidden="true">
-                <i className="ckm-ok">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                  </svg>
-                </i>
-                <i className="ckm-no">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                  </svg>
-                </i>
-                <small>{"04"}
-                </small>
-              </span>
-              <div>
-                <b>{c.checks.automatedTests}
-                </b>
-                <span>{c.checks.unitIntegrationAndRegression}
-                </span>
-                <em>{c.checks.thePipeline}
-                </em>
-              </div>
-            </li>
-            <li className="ckm-s">
-              <span className="ckm-nd" aria-hidden="true">
-                <i className="ckm-ok">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                  </svg>
-                </i>
-                <i className="ckm-no">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                  </svg>
-                </i>
-                <small>{"05"}
-                </small>
-              </span>
-              <div>
-                <b>{c.checks.securityChecks}
-                </b>
-                <span>{c.checks.dependenciesSecretsAndCode}
-                </span>
-                <em>{c.checks.thePipeline}
-                </em>
-              </div>
-            </li>
-            <li className="ckm-s">
-              <span className="ckm-nd" aria-hidden="true">
-                <i className="ckm-ok">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                  </svg>
-                </i>
-                <i className="ckm-no">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                  </svg>
-                </i>
-                <small>{"06"}
-                </small>
-              </span>
-              <div>
-                <b>{c.checks.demoAndSignOff2}
-                </b>
-                <span>{c.checks.youSeeItWorking}
-                </span>
-                <em>{c.checks.you}
-                </em>
-              </div>
-            </li>
-            <li className="ckm-s">
-              <span className="ckm-nd" aria-hidden="true">
-                <i className="ckm-ok">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                  </svg>
-                </i>
-                <i className="ckm-no">
-                  <svg viewBox="0 0 12 12">
-                    <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                  </svg>
-                </i>
-                <small>{"07"}
-                </small>
-              </span>
-              <div>
-                <b>{c.rhythm.release}
-                </b>
-                <span>{c.checks.shippedWithMonitoringAnd}
-                </span>
-                <em>{c.checks.ourEngineers}
-                </em>
-              </div>
-            </li>
-          </ol>{" "}
-          <p className="ckm-fl" id="ckmX" hidden>{c.checks.aTestFailedSo}
-          </p>{" "}
-        </div>{" "}
-        <div className="ckm-iso rv">
-          <div>
-            <b>{c.checks.iSO90012015}
-            </b>
-            <span>{c.checks.qualityManagementIndependentlyAudited}
-            </span>
+    <section className="ab-band ab-paper soft" id="checks">
+      <div className="ab-w">
+        <Head label={k.qualityAndSecurity} title={k.everyChangePassesThe} intro={k.aIWritesFasterThan} />
+        <div className="hm-ck" id="hmC" data-rv="" data-run={t.checking} data-pass={k.passed} data-live={t.live}>
+          <div className="hd">
+            <p>{k.oneChangeChecked}<span>{r.sample}</span></p>
+            <h3>{k.addInvoiceMatchingTo}</h3>
           </div>
-          <div>
-            <b>{c.checks.iSO270012022}
-            </b>
-            <span>{c.checks.informationSecurityIndependentlyAudited}
-            </span>
+          <ol>
+            {checks.map(([name, who, text], i) => (
+              <li key={name} className={i === 0 ? 'ok on' : 'ok'}>
+                <button type="button" aria-expanded={i === 0} aria-controls={`hmC${i}`}>
+                  <i aria-hidden="true"><svg viewBox="0 0 12 12"><path className="v" d="M2.6 6.2l2.2 2.2 4.6-4.9" /><path className="x" d="M3.5 3.5l5 5M8.5 3.5l-5 5" /></svg></i>
+                  <b>{name}</b>
+                  <em aria-hidden="true">{i === 6 ? t.live : k.passed}</em>
+                </button>
+                <div className="b" id={`hmC${i}`}><div><p>{text}</p><small>{k.who}: {who}</small></div></div>
+              </li>
+            ))}
+          </ol>
+          <div className="ft">
+            <p id="hmCf" data-t={k.aTestFailedSo} />
+            <button type="button" className="ab-lk" id="hmCr"><span>{t.runAgain}</span></button>
           </div>
-        </div>{" "}
-        <div className="lr rv hwm-lr">
-          <p className="nx6-k">{c.checks.howWeProtectYour}
-          </p>
-          <a className="tl" href="/about/trust-and-security">
-            <span>{c.checks.trustAndSecurity}
-            </span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 8h10M9 4l4 4-4 4" />
-            </svg>
-          </a>
-        </div>{" "}
-      </div>{" "}
+        </div>
+        <dl className="hm-is" data-rv="">
+          <div><dt>{k.iSO90012015}</dt><dd>{k.qualityManagementIndependentlyAudited}</dd></div>
+          <div><dt>{k.iSO270012022}</dt><dd>{k.informationSecurityIndependentlyAudited}</dd></div>
+        </dl>
+        <Onward lead={k.howWeProtectYour} href={href('trust-and-security')}>{k.trustAndSecurity}</Onward>
+      </div>
     </section>
   );
 }

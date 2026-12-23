@@ -67,6 +67,10 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/home/14-rk-hm-mob.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/home/hero-ribs.css"
     }
   ],
   "body": [
@@ -390,6 +394,10 @@ export const plan: PagePlan = {
       "kind": "js",
       "src": "js/pages/home/85-rk-hm-mob-js.js",
       "id": "rk-hm-mob-js"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/home/hero-ribs.js"
     }
   ]
 };
