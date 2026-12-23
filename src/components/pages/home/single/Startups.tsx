@@ -1,4 +1,5 @@
 /* home · single · section "startups". Words live in src/content/pages/home.ts. */
+import { href } from '@/lib/href';
 import { content } from '@/content/pages/home';
 import { asset } from '@/lib/assets';
 
@@ -101,7 +102,7 @@ export default function Startups() {
               <div className="sz-ci">
                 <div className="sz-cg">{" "}
                   <div className="sz-col">
-                    <a className="sz-cl" href="#">
+                    <a className="sz-cl" href={href('ai-engineering')}>
                       <span>{c.startups.aIEngineering}
                       </span>
                       <i>{"→"}
@@ -127,7 +128,7 @@ export default function Startups() {
                     </div>
                   </div>{" "}
                   <div className="sz-col">
-                    <a className="sz-cl" href="#">
+                    <a className="sz-cl" href={href('product-engineering')}>
                       <span>{c.startups.productEngineering}
                       </span>
                       <i>{"→"}
@@ -151,7 +152,7 @@ export default function Startups() {
                     </div>
                   </div>{" "}
                   <div className="sz-col">
-                    <a className="sz-cl" href="#">
+                    <a className="sz-cl" href={href('data-engineering')}>
                       <span>{c.startups.dataEngineering}
                       </span>
                       <i>{"→"}
