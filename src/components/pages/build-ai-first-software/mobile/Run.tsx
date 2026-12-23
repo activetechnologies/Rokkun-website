@@ -16,7 +16,7 @@ export default function Run() {
           </p>
         </div>{" "}
         <div className="rw-root" id="rwpk">
-          <div className="rw-pk" id="rw-pk" tabIndex={-1}>
+          <div className="rw-pk" id="rw-pk" tabIndex={0}>
             <article className="rw-hc" data-k="0">
               <div className="rw-hc-t">
                 <p className="rw-hc-n">

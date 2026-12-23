@@ -21,7 +21,7 @@ export default function Ai() {
           <div className="vs5-sg" role="tablist" aria-label={c.ai.compareRokkunWith}>
             <button type="button" role="tab" aria-selected="true" data-k="0" aria-label={c.ai.aFreelancer}>{c.ai.freelancer}
             </button>
-            <button type="button" role="tab" aria-selected="false" data-k="1" aria-label={c.ai.yourOwnSmallTeam}>{c.ai.ownTeam}
+            <button type="button" role="tab" aria-selected="false" data-k="1" aria-label={`${c.ai.ownTeam}: ${c.ai.yourOwnSmallTeam}`}>{c.ai.ownTeam}
             </button>
             <button type="button" role="tab" aria-selected="false" data-k="2" aria-label={c.ai.aGlobalConsultancy}>{c.ai.consultancy}
             </button>

@@ -16,7 +16,7 @@ export default function Run() {
           </p>
         </div>{" "}
         <div className="sh4 rv" id="sh4" data-unique="" data-d={"[\"We run the AI systems day to day, with SLAs per use case and round-the-clock cover if needed.\", \"Your team monitors the systems and supports their users. We handle incidents, releases and improvement.\", \"Full handover: code, infrastructure as code, runbooks, test sets and training. We stay on call if you want us.\"]"}>{" "}
-          <div className="sh4-k" aria-hidden="true">
+          <div className="sh4-k">
             <i className="sh4-tr" aria-hidden="true">
               <i />
             </i>

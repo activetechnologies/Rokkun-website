@@ -18,7 +18,7 @@ export default function Offer() {
       </div>{" "}
       <div className="otr deck" id="otr">{" "}
         <article className="oc2 k0" data-v="rank">
-          <button className="fold" type="button" style={{ "--k": "0" }} aria-label={c.offer.show11Strategy}>
+          <button className="fold" type="button" style={{ "--k": "0" }}>
             <b>{c.offer.s11}
             </b>
             <span>{c.path.strategy}
@@ -84,7 +84,7 @@ export default function Offer() {
           </div>
         </article>{" "}
         <article className="oc2 k1" data-v="flow">
-          <button className="fold" type="button" style={{ "--k": "1" }} aria-label={c.offer.show12Workflow}>
+          <button className="fold" type="button" style={{ "--k": "1" }}>
             <b>{c.offer.s12}
             </b>
             <span>{c.offer.workflow}
@@ -136,7 +136,7 @@ export default function Offer() {
           </div>
         </article>{" "}
         <article className="oc2 k2" data-v="hub">
-          <button className="fold" type="button" style={{ "--k": "2" }} aria-label={c.offer.show13Architecture}>
+          <button className="fold" type="button" style={{ "--k": "2" }}>
             <b>{c.offer.s13}
             </b>
             <span>{c.offer.architecture}
