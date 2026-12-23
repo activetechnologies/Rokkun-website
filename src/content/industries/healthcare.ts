@@ -812,26 +812,31 @@ export const healthcare: IndustryContent = {
     proof: 'Our healthcare work includes insurance checks for a US dental AI company and AI designed and tested for a hospital group in the Middle East.',
     needs: [
       {
+        kind: 'idea',
         need: 'We have an idea, but no product yet.',
         answer: 'We start with the riskiest part, usually the AI, and prove it on real, anonymised cases. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
       {
+        kind: 'ai',
         need: 'Our customers are asking for AI.',
         answer: 'We find where AI saves your users real time and add it to the product you already sell, inside the screens they know. No rebuild.',
         link: { label: 'Add AI to your product', route: 'ai-engineering' },
       },
       {
+        kind: 'demo',
         need: 'Our AI works in the demo, but not on real data.',
         answer: 'We train models for scans, medical language and messy records, build the data pipelines behind them, and test every release before it goes out.',
         link: { label: 'Improve your AI', route: 'ai-engineering' },
       },
       {
+        kind: 'team',
         need: 'We need engineers who understand healthcare.',
         answer: 'AI, product and data engineers join your team and work in your tools. The first standup is within five business days, and you can scale up or down as you grow.',
         link: { label: 'Add engineers', route: 'remote-teams' },
       },
       {
+        kind: 'live',
         need: 'We signed a big customer. Now we have to go live.',
         answer: 'We act as your forward-deployed engineers. We connect your product to the customer’s systems, answer their security questions and support their staff, while your team keeps building.',
         link: { label: 'Set up each customer', route: 'forward-deployment-engineering' },

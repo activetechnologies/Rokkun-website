@@ -51,6 +51,9 @@ export interface SoftwareItem {
 /** The five problems shared by every industry, on the overview page. */
 export type SharedProblem = 'calls' | 'docs' | 'early' | 'plan' | 'data';
 
+/** What a founder's need is about. Picks its drawing (src/components/graphics/industries/founders.tsx). */
+export type FounderNeed = 'idea' | 'ai' | 'demo' | 'data' | 'trust' | 'device' | 'team' | 'live';
+
 export interface IndustryContent {
   meta: PageMeta;
   name: string;
@@ -63,7 +66,7 @@ export interface IndustryContent {
   data: { heading: string; intro: string; laws: { region: string; law: string; text: string }[] };
   /** Two kinds of organisation; each step has one text for each of them, in the same order. */
   start: { intro: string; note: string; options: { name: string; example: string }[]; steps: { title: string; text: string[] }[] };
-  founders: { heading: string; intro: string; proof: string; needs: { need: string; answer: string; link: IndustryLink }[] };
+  founders: { heading: string; intro: string; proof: string; needs: { kind: FounderNeed; need: string; answer: string; link: IndustryLink }[] };
   why: { heading: string; points: { title: string; text: string }[] };
   faq: { fit: string[]; notFit: string; questions: { q: string; a: string; link?: IndustryLink }[] };
   closing: { heading: string; text: string };

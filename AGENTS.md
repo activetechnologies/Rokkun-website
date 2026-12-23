@@ -39,7 +39,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `src/content/pages/<id>.ts` | All words of a page, grouped by section |
 | `src/components/pages/<id>/` | The page's sections: `desktop/`, `mobile/` (phone and tablet) or `single/` (one layout) |
 | `src/content/industries/` | Words of the industry pages, one file per industry, and `shared.ts` for words they share (docs/INDUSTRIES.md) |
-| `src/components/pages/industry/` | The sections of an industry page: one set for every industry |
+| `src/components/pages/industry/` | The sections of an industry page: one set for every industry, `mobile/` for phone and tablet |
 | `src/components/pages/<id>/plan.ts` | The page's CSS and scripts in their approved order (order matters: do not sort) |
 | `src/components/site/` | Page shell (head, SEO, structured data, layout loader), header, footer, holding pages |
 | `src/pages/` | One file per address; each renders `PageShell` |
