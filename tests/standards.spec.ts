@@ -56,6 +56,7 @@ async function sectionsWithoutGuides(page: Page): Promise<string[]> {
 /** "page path | check | selector the message names": reason */
 const EXCEPTIONS: Record<string, string> = {
   '/ | card-swipe | div.lg-mq': 'client logos drift by on their own; there is nothing to swipe',
+  '/ | headline-size | #who h2': 'fills a whole screen on its own, so it sits between the section headlines and the hero; approved by Akshay, 23 Dec 2026',
 };
 
 const SIZES = {
