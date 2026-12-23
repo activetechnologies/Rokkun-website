@@ -1,1 +1,0 @@
-document.addEventListener('DOMContentLoaded',function(){var p=document.getElementById('pr3');if(!p)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){p.classList.add('in');return}var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){p.classList.add('in');io.disconnect()}},{threshold:.3});io.observe(p)});

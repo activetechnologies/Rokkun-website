@@ -171,10 +171,6 @@ var VZ={};
  function set(k){tb.forEach(function(x,i){x.setAttribute('aria-selected',i===k)});pill.style.setProperty('--k',k);n.textContent=tb[k].getAttribute('aria-label');$$('.cp7-o span',b).forEach(function(s){s.hidden=+s.dataset.k!==k})}
  tb.forEach(function(x,i){x.addEventListener('click',function(){set(i);buzz(5)})});set(0)})();
 
-/* case study: before and after */
-(function(){var b=$('#cs6');if(!b)return;var bt=$$('.sg2 button',b),pill=$('.sg2>i',b);
- function set(v){bt.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v)});$$('.cs6-l',b).forEach(function(l){l.hidden=l.dataset.v!==v});pill.style.transform=v==='after'?'translateX(100%)':''}
- bt.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.v);buzz(5)})});set('after')})();
 
 /* ===== page 6 phone v3 (18 Dec 2026) ===== */
 /* pinned stage helper: scroll progress through a tall wrapper picks one of N steps; short screens and reduced motion get a plain list */
@@ -250,17 +246,6 @@ function pin8(root,N,onP){if(!root)return;var st=root.firstElementChild;
  tabs.forEach(function(b,i){b.addEventListener('click',function(){auto=false;go(i)})});
  if(RM){auto=false;go(2)}else onView(R,function(){go(0)},.35)})();
 
-/* 8 · In practice: before/after drag */
-(function(){var R=$('#ba8');if(!R)return;var c=$('.ba8-cmp',R),inp=$('.ba8-in',R),touched=false,drag=false;
- function set(v){v=Math.max(4,Math.min(96,v));c.style.setProperty('--x',v+'%');inp.value=Math.round(v)}
- function at(e){var r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
- c.addEventListener('pointerdown',function(e){touched=true;drag=true;at(e)});
- addEventListener('pointermove',function(e){if(drag)at(e)},{passive:true});
- addEventListener('pointerup',function(){drag=false});addEventListener('pointercancel',function(){drag=false});
- inp.addEventListener('input',function(){touched=true;set(+inp.value)});
- inp.style.pointerEvents='none';
- if(!RM)onView(c,function(){var seq=[[0,50],[700,82],[1500,18],[2300,50]];seq.forEach(function(s){setTimeout(function(){if(!touched){c.style.transition='none';
-   var from=parseFloat(getComputedStyle(c).getPropertyValue('--x'))||50,to=s[1],t0=performance.now();(function f(t){if(touched)return;var q=Math.min(1,(t-t0)/600),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;set(from+(to-from)*e);if(q<1)requestAnimationFrame(f)})(t0)}},s[0])})},.5)})();
 
 /* 7 · Risk register: ticks land in turn; each row opens how others handle it */
 (function(){var R=$('#rg8');if(!R)return;if(RM)R.classList.add('in');else onView(R,function(){R.classList.add('in')},.2);
@@ -337,10 +322,6 @@ function pin8(root,N,onP){if(!root)return;var st=root.firstElementChild;
  ts.forEach(function(t,k){t.addEventListener('click',function(){open(k,t)})});
  window.OP9={open:function(k){open(k)}}})();
 
-/* v19 How we work: page 5 selectable list; tap a step to open it */
-(function(){var b=document.getElementById('hw');if(!b)return;var rs=[].slice.call(b.querySelectorAll('.hw-r'));
- function set(k){rs.forEach(function(r,i){r.classList.toggle('on',i===k);r.querySelector('.hw-b').setAttribute('aria-expanded',i===k?'true':'false')})}
- rs.forEach(function(r,i){r.querySelector('.hw-b').addEventListener('click',function(){set(i);if(typeof buzz==='function')buzz(5)})});set(0)})();
 
 /* every block rises with the scroll (same as page 1); scroll-driven parts keep their own motion */
 (function(){if(RM)return;

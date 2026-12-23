@@ -125,6 +125,11 @@ export const plan: PagePlan = {
       "kind": "footer"
     },
     {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
+    },
+    {
       "kind": "js",
       "src": "js/pages/run-and-scale/14-body-script.js",
       "gate": "d"

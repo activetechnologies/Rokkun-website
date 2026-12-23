@@ -120,6 +120,31 @@ export const plan: PagePlan = {
       "kind": "footer"
     },
     {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-how.css",
+      "id": "rk-how"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-how.js",
+      "id": "rk-how-js"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-cases.css",
+      "id": "rk-cases"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-cases.js",
+      "id": "rk-cases-js"
+    },
+    {
       "kind": "js",
       "src": "js/pages/modernise-existing-systems/13-body-script.js",
       "gate": "d"
@@ -318,11 +343,6 @@ export const plan: PagePlan = {
       "src": "ds/rk-pb-cells56.css",
       "media": "(min-width:981px)",
       "id": "rk-pb-cells56"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-case-count.js",
-      "gate": "d"
     },
     {
       "kind": "run"

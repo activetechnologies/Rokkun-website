@@ -5,6 +5,7 @@ import Levels from './mobile/Levels';
 import Journey from './mobile/Journey';
 import Offer from './mobile/Offer';
 import Lyzr from './mobile/Lyzr';
+import Cases from './mobile/Cases';
 import Rokkun from './mobile/Rokkun';
 import Faq from './mobile/Faq';
 import Contact from './mobile/Contact';
@@ -21,6 +22,7 @@ export function MobilePart0() {
       <Journey />
       <Offer />
       <Lyzr />
+      <Cases />
       <Rokkun />
       <Faq />
       <Contact />

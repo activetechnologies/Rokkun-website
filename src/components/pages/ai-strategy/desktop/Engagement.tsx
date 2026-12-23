@@ -13,7 +13,7 @@ export default function Engagement() {
           </p>{" "}
           <h2 className="h2" data-rv="">{c.engagement.aFixedScopeEngagement}
           </h2>{" "}
-          <p data-rv="" style={{ "margin": "24px 0 0", "lineHeight": "1.65" }}>{c.engagement.aIStrategyTypicallyRuns}
+          <p className="rk-lead" data-rv="" style={{ "margin": "24px 0 0", "lineHeight": "1.65" }}>{c.engagement.aIStrategyTypicallyRuns}
           </p>{" "}
           <p className="lb" data-rv="" style={{ "margin": "32px 0 12px" }}>{c.engagement.whatItIsNot}
           </p>{" "}

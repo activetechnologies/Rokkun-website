@@ -13,7 +13,7 @@ export default function Ready() {
           </p>
           <h2 className="h2" data-rv="">{c.ready.readyIsSomethingYou}
           </h2>{" "}
-          <p className="so-i" data-rv="">{c.ready.readyDoesntMeanPerfect}
+          <p className="rk-lead so-i" data-rv="">{c.ready.readyDoesntMeanPerfect}
           </p>{" "}
           <ul className="so-pts" data-stagger="">
             <li>

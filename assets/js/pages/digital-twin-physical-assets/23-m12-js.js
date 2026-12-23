@@ -333,10 +333,6 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
  bs.forEach(function(b,j){b.addEventListener('click',function(){pick(j)})});pick(0)})();
 /* ===== /mcp ===== */
 /* v17: the card track behaviour now comes from the shared phone kit (rk-m-shared.js, section 4). */
-/* v19 How we work: page 5 selectable list; tap a step to open it */
-(function(){var b=document.getElementById('hw');if(!b)return;var rs=[].slice.call(b.querySelectorAll('.hw-r'));
- function set(k){rs.forEach(function(r,i){r.classList.toggle('on',i===k);r.querySelector('.hw-b').setAttribute('aria-expanded',i===k?'true':'false')})}
- rs.forEach(function(r,i){r.querySelector('.hw-b').addEventListener('click',function(){set(i);if(typeof buzz==='function')buzz(5)})});set(0)})();
 /* v20 Under the hood: page 3 go-live steps (auto-advance while on screen, pause, prev/next, swipe on the grid) */
 (function(){var r=document.getElementById('uh');if(!r)return;var Q=function(s){return [].slice.call(r.querySelectorAll(s))};
  var RMq=matchMedia('(prefers-reduced-motion: reduce)').matches,bz=typeof buzz==='function'?buzz:function(){};

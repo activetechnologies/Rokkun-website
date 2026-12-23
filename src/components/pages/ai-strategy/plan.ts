@@ -110,6 +110,16 @@ export const plan: PagePlan = {
       "kind": "footer"
     },
     {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-wwd-clean.css",
+      "id": "rk-wwd-clean"
+    },
+    {
       "kind": "js",
       "src": "js/pages/ai-strategy/09-body-script.js",
       "gate": "d"

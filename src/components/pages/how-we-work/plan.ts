@@ -124,6 +124,11 @@ export const plan: PagePlan = {
       "kind": "footer"
     },
     {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
+    },
+    {
       "kind": "js",
       "src": "js/pages/how-we-work/14-body-script.js",
       "gate": "d"
@@ -269,11 +274,6 @@ export const plan: PagePlan = {
       "src": "ds/rk-pb-cells56.css",
       "media": "(min-width:981px)",
       "id": "rk-pb-cells56"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-case-count.js",
-      "gate": "d"
     },
     {
       "kind": "run"

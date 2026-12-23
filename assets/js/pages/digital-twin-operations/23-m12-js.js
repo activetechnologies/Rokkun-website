@@ -185,8 +185,6 @@ function vist(el,fn,th){if(!el)return;new IntersectionObserver(function(es){fn(e
  function loop(n){requestAnimationFrame(loop);if(!vis)return;var dt=last?Math.min(.05,(n-last)/1000):0;last=n;step(dt);draw()}
  size();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150)});
  if(RM)return;new IntersectionObserver(function(es){vis=es[0].isIntersecting;last=0},{threshold:.05}).observe(sec);requestAnimationFrame(loop)})();
-/* how we work: steps open and close; the first is open */
-(function(){var m=document.getElementById('mpl');if(!m)return;[].slice.call(m.querySelectorAll('.mpl-s>button')).forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true');if(typeof buzz==='function')buzz(5)})})})();
 
 /* v6: See it work: the workflow switcher (tabs on desktop, chips on phone) shows one four-step card at a time */
 (function(){var se=document.querySelector('.se');if(!se)return;var bs=[].slice.call(se.querySelectorAll('[data-se]'));
@@ -230,10 +228,6 @@ function vist(el,fn,th){if(!el)return;new IntersectionObserver(function(es){fn(e
    its.forEach(function(it,i){it.dataset.s=keep[i]});L.style.height=mx+'px';void L.offsetHeight;c.classList.remove('aq-ms')}
   fit();if(document.fonts)document.fonts.ready.then(fit);var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(fit,150)});
   new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){fit();run=true;tm=setTimeout(step,600)}else if(!v&&run){run=false;clearTimeout(tm)}},{threshold:.3}).observe(c)})})();
-/* how we work: the AI engineering page swimlane; hovering a step lights its column */
-(function(){var g=document.getElementById('swl');if(!g)return;var cs=[].slice.call(g.querySelectorAll('[data-k]'));
-cs.forEach(function(c){c.addEventListener('mouseenter',function(){g.setAttribute('data-h',c.getAttribute('data-k'))})});
-g.addEventListener('mouseleave',function(){g.removeAttribute('data-h')})})();
 
 /* under the hood: select a part to see its tools; while on screen, each part lights up in turn as a record passes through */
 (function(){var g=document.getElementById('uh2');if(!g)return;var ns=[].slice.call(g.querySelectorAll('[data-i]')).filter(function(e){return e.tagName==='BUTTON'}),cps=[].slice.call(g.querySelectorAll('.uh2-cp')),k=0,tm=0,vis=false,

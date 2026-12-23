@@ -14,7 +14,7 @@ export default function Redteam() {
             </p>
             <h2 className="h2" data-rv="">{c.redteam.whatYourAIDoes}
             </h2>
-            <p className="rt-in" data-rv="">{c.redteam.weAttackYourAI}
+            <p className="rk-lead rt-in" data-rv="">{c.redteam.weAttackYourAI}
             </p>{" "}
             <div data-rv="">
               <ol className="rt-l" role="tablist" aria-orientation="vertical" aria-label={c.redteam.attacks}>

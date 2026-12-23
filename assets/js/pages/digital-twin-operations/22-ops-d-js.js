@@ -145,10 +145,6 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
    its.forEach(function(it,i){it.dataset.s=keep[i]});L.style.height=mx+'px';void L.offsetHeight;c.classList.remove('aq-ms')}
   fit();if(document.fonts)document.fonts.ready.then(fit);var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(fit,150)});
   new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){fit();run=true;tm=setTimeout(step,600)}else if(!v&&run){run=false;clearTimeout(tm)}},{threshold:.3}).observe(c)})})();
-/* how we work: the AI engineering page swimlane; hovering a step lights its column */
-(function(){var g=document.getElementById('swl');if(!g)return;var cs=[].slice.call(g.querySelectorAll('[data-k]'));
-cs.forEach(function(c){c.addEventListener('mouseenter',function(){g.setAttribute('data-h',c.getAttribute('data-k'))})});
-g.addEventListener('mouseleave',function(){g.removeAttribute('data-h')})})();
 
 /* under the hood: select a part to see its tools; while on screen, each part lights up in turn as a record passes through */
 (function(){var g=document.getElementById('uh2');if(!g)return;var ns=[].slice.call(g.querySelectorAll('[data-i]')).filter(function(e){return e.tagName==='BUTTON'}),cps=[].slice.call(g.querySelectorAll('.uh2-cp')),k=0,tm=0,vis=false,

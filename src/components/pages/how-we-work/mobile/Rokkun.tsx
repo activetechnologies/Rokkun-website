@@ -13,7 +13,7 @@ export default function Rokkun() {
             </p>
             <h2 className="h2 kt">{c.rokkun.accountableForTheOutcome}
             </h2>
-            <p className="hwy-s">{c.rokkun.fourThingsYouCan}
+            <p className="rk-lead hwy-s">{c.rokkun.fourThingsYouCan}
             </p>{" "}
             <div className="hwy-st" aria-label={c.rokkun.rokkunInFigures}>
               <div>

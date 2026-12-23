@@ -20,9 +20,9 @@ export function DesktopPart0() {
       <Signs />
       <Ready />
       <Offer />
-      <Run />
       <Scope />
       <Ai />
+      <Run />
       <Proof />
       <Rokkun />
       <Faq />

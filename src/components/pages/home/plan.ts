@@ -82,6 +82,11 @@ export const plan: PagePlan = {
       "kind": "footer"
     },
     {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
+    },
+    {
       "kind": "js",
       "src": "js/pages/home/15-body-script.js"
     },

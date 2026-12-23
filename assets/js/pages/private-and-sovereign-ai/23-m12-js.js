@@ -137,12 +137,6 @@ qa('.lvm-c').forEach(function(c){if(RM){c.classList.add('in');return}seen(c,func
  us.forEach(function(x){x.addEventListener('click',function(){var on=x.getAttribute('aria-pressed')==='true';set(+x.dataset.l,on?null:x)})});
 })();
 
-/* AI journey: the rail fills as you scroll */
-(function(){var l=q('#stm');if(!l)return;var li=qa('li',l);
- function f(){var r=l.getBoundingClientRect(),mid=innerHeight*.6,p=Math.max(0,Math.min(1,(mid-r.top)/r.height));l.style.setProperty('--p',RM?1:p);
-  li.forEach(function(x){x.classList.toggle('on',RM||x.getBoundingClientRect().top<mid)})}
- addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
-
 /* next step: control boundaries settle around the card */
 (function(){var c=q('#svcC');if(!c)return;var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),on=false,raf=0;
  function rr(cx,cy,w,h,r){x.beginPath();x.moveTo(cx-w/2+r,cy-h/2);x.arcTo(cx+w/2,cy-h/2,cx+w/2,cy+h/2,r);x.arcTo(cx+w/2,cy+h/2,cx-w/2,cy+h/2,r);x.arcTo(cx-w/2,cy+h/2,cx-w/2,cy-h/2,r);x.arcTo(cx-w/2,cy-h/2,cx+w/2,cy-h/2,r);x.closePath()}

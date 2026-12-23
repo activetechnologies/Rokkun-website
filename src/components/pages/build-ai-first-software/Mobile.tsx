@@ -21,9 +21,9 @@ export function MobilePart0() {
       <Signs />
       <Ready />
       <Offer />
-      <Run />
       <Scope />
       <Ai />
+      <Run />
       <Proof />
       <Rokkun />
       <Faq />

@@ -61,7 +61,7 @@
   "assets/css/pages/digital-twin-operations/13-m12.css :: declaration-block-no-shorthand-property-overrides": 10,
   "assets/css/pages/digital-twin-physical-assets/01-head.css :: property-no-deprecated": 2,
   "assets/css/pages/digital-twin-physical-assets/02-q-css.css :: declaration-block-no-shorthand-property-overrides": 6,
-  "assets/css/pages/digital-twin-physical-assets/10-dt-d.css :: declaration-block-no-duplicate-properties": 3,
+  "assets/css/pages/digital-twin-physical-assets/10-dt-d.css :: declaration-block-no-duplicate-properties": 2,
   "assets/css/pages/digital-twin-physical-assets/12-foot.css :: CssSyntaxError": 1,
   "assets/css/pages/digital-twin-physical-assets/13-m12.css :: declaration-block-no-duplicate-properties": 3,
   "assets/css/pages/digital-twin-physical-assets/13-m12.css :: declaration-block-no-shorthand-property-overrides": 5,
