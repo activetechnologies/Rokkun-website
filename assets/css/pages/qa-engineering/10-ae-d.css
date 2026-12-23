@@ -574,7 +574,7 @@
 .ct-rl>i{position:absolute;left:0;width:2px;top:var(--t,0);height:var(--h,56px);border-radius:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transition:top .45s var(--E),height .45s var(--E)}
 .ct-i>button{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;width:100%;padding:16px 12px 16px 0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;transition:background .25s var(--E)}
 .ct-i small{justify-self:center;font:500 13px/1 Inter,Arial,sans-serif;color:#6B7790;font-variant-numeric:tabular-nums}
-.ct-i b{font:500 18px/1.35 "Space Grotesk",Inter,sans-serif;letter-spacing:-.2px;color:#8590A4;transition:color .25s var(--E),transform .25s var(--E)}
+.ct-i b{font:500 18px/1.35 "Space Grotesk",Inter,sans-serif;letter-spacing:-.2px;color:#6B7790;transition:color .25s var(--E),transform .25s var(--E)}
 .ct-i>button:hover{background:#F7F8FB}
 .ct-i>button:hover b{color:var(--ink);transform:translateX(4px)}
 .ct-i>button:focus-visible{outline:2px solid #386AF8;outline-offset:-2px;border-radius:4px}

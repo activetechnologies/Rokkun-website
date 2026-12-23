@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Offer() {
   return (
-    <section className="s gy" id="offer" data-ch="What we do">{" "}
+    <section className="s wh" id="offer" data-ch="What we do">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.offer.whatWeDo}
@@ -124,13 +124,6 @@ export default function Offer() {
               <i>{c.offer.nextJs}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutBuildingAI}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k1">
@@ -237,13 +230,6 @@ export default function Offer() {
               <i>{c.tech.helicone}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutAddingAI}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k2">
@@ -357,13 +343,6 @@ export default function Offer() {
               <i>{c.tech.grafana}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutYourPrototype}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
       </div>{" "}

@@ -108,22 +108,6 @@ $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','fals
 var TK='<svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>';
 function vis6(el,fn){if(!el)return;new IntersectionObserver(function(es){fn(es[0].isIntersecting)},{threshold:.3}).observe(el)}
 
-/* hero must fit one screen with its facts band: drop the card when it can't */
-(function(){var c=$('#lpc');if(!c)return;function fit(){hx.classList.remove('tight');if(hx.offsetHeight>innerHeight+1)hx.classList.add('tight')}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-
-/* hero: the order system moves to its new build one part at a time; people keep using it, rollback stays ready */
-(function(){var c=$('#lpc');if(!c)return;
- var R=[['Order screens','Used by 640 people'],['Billing','Used by 212 people'],['Reports','38 reports'],['Warehouse database','1.2M rows']];
- var l=$('#lpl'),bar=$('#hx6b'),t=$('#hx6t'),T,on=false,HMK='<i class="sm4" aria-hidden="true"><svg viewBox="0 0 16 16"><circle class="r" cx="8" cy="8" r="6"/><circle class="a" cx="8" cy="8" r="6" pathLength="100"/><path class="k" d="M5.2 8.3l1.9 1.9 3.8-4" pathLength="10"/></svg></i>';
- function foot(n){bar.style.setProperty('--w',(n/R.length*100)+'%');t.textContent=n?(n+' of '+R.length+' parts on the new system · Rollback ready'):'Rollback ready'}
- function fill(done){l.innerHTML=R.map(function(r){return '<li><div class="nm"><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span class="tg2'+(done?' nws6':'')+'">'+HMK+'<span>'+(done?'New system':'Old system')+'</span></span></li>'}).join('');foot(done?R.length:0)}
- if(RM){fill(true);return}
- function step(k){if(document.hidden||!on){T=setTimeout(function(){step(k)},800);return}var li=$$('li',l);
-  if(k===li.length){T=setTimeout(function(){fill(false);T=setTimeout(function(){step(0)},900)},3400);return}
-  var x=li[k],g=$('.tg2',x);g.style.setProperty('--d','1100ms');g.classList.add('run');$('span',g).textContent='Moving';
-  T=setTimeout(function(){x.classList.add('scan');g.className='tg2 nws6';$('span',g).textContent='New system';foot(k+1);T=setTimeout(function(){step(k+1)},700)},1100)}
- fill(false);vis6(c,function(v){on=v});T=setTimeout(function(){step(0)},1600)})();
-
 /* why modernise now: the health check's findings arrive one by one; each "usually fits" chip opens that option below */
 (function(){var b=$('#hc7');if(!b)return;if(RM)b.classList.add('go');else onView(b,function(){b.classList.add('go')},.2);
  $$('.hc7-f a',b).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var k=+a.dataset.op;if(window.OP7)OP7.open(k,true)})})})();

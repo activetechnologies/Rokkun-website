@@ -12,7 +12,7 @@ export default function Top() {
         <h1>
           <i>{c.top.shipEveryDay}
           </i>
-          <i>{c.top.sleepEveryNight}
+          <i>{c.top.runAtAnyScale}
           </i>
         </h1>{" "}
         <p className="ld">{c.top.cloudReleasesAndOn}

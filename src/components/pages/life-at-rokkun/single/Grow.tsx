@@ -44,30 +44,9 @@ export default function Grow() {
           </div>
         </div>{" "}
         <ul className="la-ways" data-st="">
-          <li>
-            <span className="la-ways-n">{"01"}
-            </span>
-            <h3>{c.grow.researchLab}
-            </h3>
-            <p>{c.grow.tryNewModelsAnd}
-            </p>
-          </li>
-          <li>
-            <span className="la-ways-n">{"02"}
-            </span>
-            <h3>{c.grow.mentors}
-            </h3>
-            <p>{c.grow.aSeniorEngineerMentors}
-            </p>
-          </li>
-          <li>
-            <span className="la-ways-n">{"03"}
-            </span>
-            <h3>{c.grow.aILiteracy}
-            </h3>
-            <p>{c.grow.programmesForLeadersBuilders}
-            </p>
-          </li>
+          {[[c.grow.researchLab, c.grow.tryNewModelsAnd], [c.grow.mentors, c.grow.aSeniorEngineerMentors], [c.grow.aILiteracy, c.grow.programmesForLeadersBuilders]].map(([name, text]) => (
+            <li key={name}><h3>{name}</h3><p>{text}</p></li>
+          ))}
         </ul>{" "}
       </div>{" "}
     </section>

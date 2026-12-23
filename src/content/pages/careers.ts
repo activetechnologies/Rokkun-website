@@ -92,6 +92,7 @@ export const content = {
     },
     crDw: {
       close: "Close",
+      backToTheRole: "Back to the role",
     },
   },
 } as const satisfies PageContent;

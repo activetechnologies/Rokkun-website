@@ -101,52 +101,9 @@ export default function Journey() {
           </li>
         </ol>{" "}
         <div className="qfoot" data-rv="">
-          <a href="/contact" className="lk">
-            <span>{c.journey.askAboutAData}
-            </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>
           <p>{c.journey.alreadyPartWayThrough}
           </p>
-        </div>{" "}
-        <div className="nw" data-rv="">{" "}
-          <div className="nw-l">
-            <p className="nw-tg">
-              <i aria-hidden="true" />{c.journey.buildingNow}
-            </p>
-            <h3>{c.journey.sovereignAIForA}
-            </h3>
-            <p>{c.journey.weAreBuildingSovereign}
-            </p>
-          </div>{" "}
-          <dl className="nw-r">
-            <div>
-              <dt>{c.journey.client}
-              </dt>
-              <dd>{c.journey.aMumbaiBasedCloud}
-              </dd>
-            </div>
-            <div>
-              <dt>{c.top.setup}
-              </dt>
-              <dd>{c.journey.sovereignOpenModelsOn}
-              </dd>
-            </div>
-            <div>
-              <dt>{c.journey.status}
-              </dt>
-              <dd>{c.journey.inProgressNotYet}
-              </dd>
-            </div>
-            <div>
-              <dt>{c.journey.results}
-              </dt>
-              <dd>{c.journey.sharedOnceLiveWith}
-              </dd>
-            </div>
-          </dl>{" "}
-        </div>{" "}
+        </div>
       </div>{" "}
     </section>
   );

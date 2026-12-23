@@ -1,5 +1,5 @@
-/* Careers page v2 behaviour (21 Dec 2026): hero matcher console, openings card grid, job sheet with apply form,
-   optional AI second opinion and note drafting (Claude via the artifact 'sample' capability; on the live site a server endpoint),
+/* Careers page v2 behaviour (21 Dec 2026): hero matcher console, openings card grid, job sheet with the application form
+   (sent through /api/enquiry), optional AI second opinion (Claude via the artifact 'sample' capability),
    hiring path, first-year bars, bento count-up, standard FAQ, closing pattern. */
 (function(){
 'use strict';
@@ -7,7 +7,6 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
 var R=window.CR_ROLES,SK=window.CR_SK,TEAMS=window.CR_TEAMS;
 var TC={ai:'#386AF8',product:'#7FD0D8',data:'#F2C894',delivery:'#172C50',early:'#2F6B33'};
-var APPLY_TO='hello@rokkun.io'; /* placeholder inbox until the careers address or ATS is confirmed */
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 var TICK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>',DASH='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6"/></svg>';
 var ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
@@ -58,7 +57,7 @@ ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrl
 $$('.cr-try button').forEach(function(b){b.addEventListener('click',function(){ta.value=b.dataset.t;runMatch()})});
 
 /* CV upload: text files directly; PDF via pdf.js when it loads, otherwise ask for a paste */
-$('#crFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var lbl=$('#crFileL');lbl.textContent='Reading\u2026';
+$('#crFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;if(/\.(pdf|docx?|txt)$/i.test(f.name)&&f.size<=4194304)cv0=f;var lbl=$('#crFileL');lbl.textContent='Reading\u2026';
  function done(t){ta.value=t.replace(/\s+\n/g,'\n').replace(/[ \t]{2,}/g,' ').trim().slice(0,12000);lbl.textContent=f.name.length>26?f.name.slice(0,23)+'\u2026':f.name;runMatch()}
  function fail(){lbl.textContent='Upload your CV';res.innerHTML='';res.appendChild(el('p','cr-err','We couldn\u2019t read that file here. Paste the text of your CV instead.'));res.classList.add('on')}
  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){
@@ -139,26 +138,87 @@ function render(){
 grid.addEventListener('click',function(e){var b=e.target.closest('.cr-cb');if(b)openRole(b.dataset.id,b)});
 syncPills();render();
 
-/* ---------------- job sheet ---------------- */
-var dw=$('#crDw'),dwB=$('#crDwB'),lastFocus=null;
+/* ---------------- job sheet: a panel from the right with two views, the role and the application ---------------- */
+var dw=$('#crDw'),dwB=$('#crDwB'),dwF=$('#crDwF'),bk=$('#crBk'),lastFocus=null,cv0=null; /* cv0: the CV file, kept when the visitor moves between roles */
+var PHONE='+91 98868 73001';
 function addList(cls,items){var u=el('ul',cls);items.forEach(function(t){u.appendChild(el('li',null,t))});return u}
+function navyBtn(label,type){var b=el('button','btn');b.type=type||'button';b.innerHTML='<span class="btn-lb"></span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>';b.firstChild.textContent=label;return b}
 function openRole(id,from){
  var r=id?roleById(id):null;lastFocus=from||document.activeElement;
- var tm=$('#crDwEb');tm.textContent=r?r.teamName:'General application';tm.style.setProperty('--tc',r?TC[r.team]:'#386AF8');
- $('#crDwT').textContent=r?r.title:'Tell us what you\u2019d build';dwB.innerHTML='';dwB.scrollTop=0;
- var L=el('div','cr-dw-l'),Rt=el('div','cr-dw-r');
- if(r){var f=el('div','cr-facts');[r.level,r.years[0]?r.years[0]+'+ years':'0 to 1 year',r.location,r.type].forEach(function(x){f.appendChild(el('span',null,x))});L.appendChild(f);
-  if(state.match){var s=state.match.by[r.id],fit=el('div','cr-fit'),ft=el('div');fit.appendChild(ring(s.p));ft.appendChild(el('b','t','Your fit'));ft.appendChild(el('p',null,whyText(r)));fit.appendChild(ft);L.appendChild(fit)}
-  L.appendChild(el('h4',null,'About the role'));L.appendChild(el('p',null,r.about));
-  L.appendChild(el('h4',null,'What you\u2019ll do'));L.appendChild(addList('cr-ul',r.do));
-  L.appendChild(el('h4',null,'What you\u2019ll bring'));L.appendChild(addList('cr-ul',r.bring));
-  L.appendChild(el('h4',null,'Nice to have'));L.appendChild(addList('cr-ul d',r.nice));
-  L.appendChild(el('h4',null,'Skills we look for'));var ch=el('div','cr-chips');r.req.concat(r.opt).forEach(function(k){ch.appendChild(el('span',null,SK[k][0]))});L.appendChild(ch)}
- else{L.appendChild(el('h4',null,'No opening fits yet?'));L.appendChild(el('p',null,'Tell us about your work and what you\u2019d like to build. An engineer reads every application, and we reach out when a role fits.'));
-  L.appendChild(el('h4',null,'What helps'));L.appendChild(addList('cr-ul',['A few lines on the work you\u2019re proudest of','The kind of problems you want to work on next','A GitHub, portfolio or LinkedIn link']))}
- Rt.appendChild(applyForm(r));dwB.appendChild(L);dwB.appendChild(Rt);
+ if(r)roleView(r);else applyView(null);
  dw.classList.add('on');dw.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
  if(r)history.replaceState(null,'','#role-'+r.id);setTimeout(function(){$('#crX').focus()},60)}
+function fresh(back){dwB.textContent='';dwF.textContent='';dwF.hidden=false;dwB.scrollTop=0;bk.hidden=!back;bk.onclick=back;
+ if(!RM&&dw.classList.contains('on'))dwB.animate([{opacity:0,transform:'translateX('+(back?24:-24)+'px)'},{opacity:1,transform:'none'}],{duration:420,easing:E})}
+function title(kicker,text){var k=el('p','cr-sh-k',kicker),h=el('h3','cr-sh-t',text);h.id='crDwT';dwB.appendChild(k);dwB.appendChild(h)}
+
+function roleView(r){
+ fresh(null);title(r.teamName,r.title);
+ var dl=el('dl','cr-sh-f');[['Level',r.level],['Experience',r.years[0]?r.years[0]+'+ years':'0 to 1 year'],['Where',r.location],['Type',r.type]].forEach(function(x){var d=el('div');d.appendChild(el('dt',null,x[0]));d.appendChild(el('dd',null,x[1]));dl.appendChild(d)});dwB.appendChild(dl);
+ if(state.match){var s=state.match.by[r.id],fit=el('div','cr-fit'),ft=el('div');fit.appendChild(ring(s.p));ft.appendChild(el('b','t','Your fit'));ft.appendChild(el('p',null,whyText(r)));fit.appendChild(ft);dwB.appendChild(fit)}
+ dwB.appendChild(el('p','cr-sh-a',r.about));
+ [['What you\u2019ll do',addList('cr-sh-l',r.do)],['What you\u2019ll bring',addList('cr-sh-l',r.bring)],['Nice to have',addList('cr-sh-l',r.nice)]].forEach(function(x){var g=el('section','cr-sh-s');g.appendChild(el('h4',null,x[0]));g.appendChild(x[1]);dwB.appendChild(g)});
+ var b=navyBtn('Apply for this role');b.addEventListener('click',function(){applyView(r);$('.cr-cv input',dwB).focus({preventScroll:true})});dwF.appendChild(b);dwF.appendChild(el('span','cr-sh-n','About five minutes'))}
+
+function field(lbl,name,type,opts){opts=opts||{};var w=el('div','cr-f'+(opts.wide?' w':'')),id='crF_'+name,l=el('label',null,lbl);l.htmlFor=id;if(opts.opt)l.appendChild(el('span',null,'Optional'));
+ var i=type==='textarea'?el('textarea'):el('input');i.id=id;i.name=name;if(type!=='textarea')i.type=type;if(opts.req)i.required=true;if(opts.ac)i.autocomplete=opts.ac;if(opts.ph)i.placeholder=opts.ph;if(opts.max)i.maxLength=opts.max;
+ w.appendChild(l);w.appendChild(i);return w}
+function size(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB'}
+/* the CV: drop a file or choose one; PDF, Word or text, up to 4 MB */
+function cvBox(onErr){
+ var w=el('div','cr-cv'),i=el('input');i.type='file';i.id='crCvFile';i.accept='.pdf,.doc,.docx,.txt';
+ var l=el('label');l.htmlFor=i.id;w.appendChild(i);w.appendChild(l);
+ function take(f){if(!f)return;if(!/\.(pdf|docx?|txt)$/i.test(f.name)){onErr('Please add your CV as a PDF, Word or text file.');return}if(f.size>4194304){onErr('That file is over 4 MB. Please add a smaller one.');return}onErr('');cv0=f;show()}
+ function show(){w.classList.toggle('has',!!cv0);var x=$('.cr-cv-x',w);if(x)x.remove();l.innerHTML=cv0?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><b></b><span></span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><b></b><span></span>';
+  l.children[1].textContent=cv0?cv0.name:'Add your CV';l.children[2].textContent=cv0?size(cv0.size)+' \u00b7 choose another file':'Drop it here or choose a file. PDF, Word or text, up to 4 MB.';
+  if(cv0){x=el('button','cr-cv-x');x.type='button';x.setAttribute('aria-label','Remove your CV');x.addEventListener('click',function(){cv0=null;i.value='';show();i.focus()});w.appendChild(x)}}
+ i.addEventListener('change',function(){take(i.files[0])});
+ ['dragenter','dragover'].forEach(function(t){w.addEventListener(t,function(e){e.preventDefault();w.classList.add('over')})});
+ ['dragleave','drop'].forEach(function(t){w.addEventListener(t,function(e){e.preventDefault();w.classList.remove('over')})});
+ w.addEventListener('drop',function(e){take(e.dataTransfer&&e.dataTransfer.files[0])});show();return w}
+function b64(f){return new Promise(function(y,n){var r=new FileReader();r.onload=function(){y(String(r.result).split(',')[1]||'')};r.onerror=n;r.readAsDataURL(f)})}
+/* applications go through the site's own enquiry endpoint (worker/index.ts), marked as a job application */
+function post(body){var c=new AbortController(),t=setTimeout(function(){c.abort()},30000);
+ return fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw {status:r.status,error:j.error};return j})}).finally(function(){clearTimeout(t)})}
+
+function applyView(r){
+ fresh(r?function(){roleView(r);$('.btn',dwF).focus({preventScroll:true})}:null);
+ title(r?'Apply':'General application',r?r.title:'Tell us what you\u2019d build');
+ dwB.appendChild(el('p','cr-sh-i',r?'An engineer from the team reads every application.':'No opening fits yet? An engineer reads every profile, and we reach out when a role fits.'));
+ var fm=el('form','cr-fm');fm.id='crFm';fm.noValidate=true;var err=el('p','cr-err');err.setAttribute('role','alert');
+ function say(t){err.textContent=t}
+ fm.appendChild(cvBox(say));
+ var g=el('div','cr-fg');
+ g.appendChild(field('Full name','name','text',{req:1,ac:'name',max:100}));g.appendChild(field('Email','email','email',{req:1,ac:'email',max:200}));
+ g.appendChild(field('Phone','phone','tel',{ac:'tel',opt:1,max:40}));g.appendChild(field('LinkedIn, GitHub or portfolio','link','url',{ph:'https://',opt:1,max:300}));
+ g.appendChild(field(r?'Why this role?':'What would you like to build?','note','textarea',{wide:1,opt:!!r,ph:'A few lines is enough',max:2500}));
+ var hp=el('div','cr-hpot'),hi=el('input');hi.name='website';hi.tabIndex=-1;hi.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.appendChild(hi);g.appendChild(hp);
+ var ck=el('label','cr-ck'),cb=el('input');cb.type='checkbox';cb.name='pool';ck.appendChild(cb);ck.appendChild(document.createTextNode('Keep my profile for future roles at Rokkun for up to 12 months.'));g.appendChild(ck);
+ fm.appendChild(g);dwB.appendChild(fm);
+ var b=navyBtn('Send application','submit');b.setAttribute('form','crFm');dwF.appendChild(b);dwF.appendChild(err);
+ var busy=false;
+ fm.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var v=function(n){return fm.elements[n].value.trim()};
+  function bad(n,t){$$('[aria-invalid]',fm).forEach(function(x){x.removeAttribute('aria-invalid')});say(t);if(n){fm.elements[n].setAttribute('aria-invalid','true');fm.elements[n].focus()}}
+  if(!v('name'))return bad('name','Please add your name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return bad('email','Please add a valid email address.');
+  if(!cv0&&!v('link')&&v('note').length<20)return bad(null,'Please add your CV, a link to your work or a few lines about it.');
+  bad(null,'');busy=true;b.disabled=true;b.firstChild.textContent='Sending\u2026';
+  var s=r&&state.match?state.match.by[r.id]:null,name=v('name'),email=v('email');
+  var msg=['Job application: '+(r?r.title:'General application'),v('link')?'Link: '+v('link'):'',v('note'),s?'Fit on the careers page: '+band(s.p)+' ('+s.p+'%)':'','Keep for future roles: '+(cb.checked?'yes':'no')].filter(Boolean).join('\n\n');
+  (cv0?b64(cv0):Promise.resolve('')).then(function(d){return post({name:name,email:email,phone:v('phone'),message:msg,need:'Job application',website:hi.value,file:d?{name:cv0.name,data:d}:null})})
+  .then(function(a){sentView(name.split(/\s+/)[0],email,a.preview);cv0=null})
+  .catch(function(x){if(x&&x.error==='email_domain')bad('email','That email address can\u2019t receive mail. Please check it.');
+   else say(x&&x.status===429?'Too many tries in a short time. Please wait a minute and send again.':'Your application didn\u2019t go through. Please try again, or call us on '+PHONE+'.')})
+  .finally(function(){busy=false;b.disabled=false;b.firstChild.textContent='Send application'})})}
+
+function sentView(name,email,preview){
+ fresh(null);dwF.hidden=true;var w=el('div','cr-sent');w.tabIndex=-1;w.setAttribute('role','status');
+ w.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M11 25l9 9 18-20"/></svg>';
+ var h=el('h3','cr-sh-t',preview?'Preview only: nothing was sent.':'Thank you, '+name+'.');h.id='crDwT';w.appendChild(h);
+ w.appendChild(el('p','cr-sh-i',preview?'This is the staging site, so your application was not sent. On the live site you would see a thank you here.':'We have your application. We\u2019ll reply to '+email+', whatever the outcome.'));
+ var ol=el('ol');[['An engineer reads it','A person from the team, not a keyword filter.'],['Intro call','30 minutes on the role, the clients and your questions.'],['Technical conversation','A real problem from our work, talked through together.']].forEach(function(x){var li=el('li');li.appendChild(el('b',null,x[0]));li.appendChild(el('span',null,x[1]));ol.appendChild(li)});
+ w.appendChild(el('h4',null,'What happens next'));w.appendChild(ol);dwB.appendChild(w);w.focus({preventScroll:true})}
+
 function closeRole(){if(!dw.classList.contains('on'))return;dw.classList.remove('on');dw.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';
  if(/^#role-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#roles');
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
@@ -167,39 +227,6 @@ document.addEventListener('keydown',function(e){if(!dw.classList.contains('on'))
  if(e.key==='Tab'){var f=$$('button,input,textarea,a[href]',$('.cr-dw-p',dw)).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 $$('[data-apply]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openRole(null,b)})});
-
-function field(lbl,name,type,opts){var w=el('div','cr-f'+(opts&&opts.wide?' w':''));var id='crF_'+name;var l=el('label',null,lbl);l.htmlFor=id;
- var i=type==='textarea'?el('textarea'):el('input');i.id=id;i.name=name;if(type!=='textarea')i.type=type;if(opts&&opts.req)i.required=true;if(opts&&opts.ac)i.autocomplete=opts.ac;if(opts&&opts.ph)i.placeholder=opts.ph;
- if(opts&&opts.top){var tr=el('div','cr-row2');tr.appendChild(l);tr.appendChild(opts.top);w.appendChild(tr)}else w.appendChild(l);w.appendChild(i);return w}
-function applyForm(r){
- var box=el('section','cr-ap');box.setAttribute('aria-label','Apply');
- box.appendChild(el('h4',null,r?'Apply for this role':'Send your profile'));
- box.appendChild(el('p',null,'Five minutes. An engineer from the team reads every application.'));
- var fm=el('form');fm.noValidate=true;var g=el('div','cr-fg');
- g.appendChild(field('Full name','name','text',{req:1,ac:'name'}));g.appendChild(field('Email','email','email',{req:1,ac:'email'}));
- g.appendChild(field('Phone (optional)','phone','tel',{ac:'tel'}));g.appendChild(field('LinkedIn, GitHub or portfolio','link','url',{ph:'https://'}));
- var draft=null;if(sample){draft=el('button','ab-lk');draft.type='button';draft.innerHTML='<span>Draft it from my profile</span> <b aria-hidden="true">\u2192</b>';draft.style.fontSize='13px'}
- var note=field(r?'Why this role? A few lines is enough':'What would you like to build?','note','textarea',{wide:1,top:draft});g.appendChild(note);
- var ck=el('label','cr-ck');var cb=el('input');cb.type='checkbox';cb.name='pool';ck.appendChild(cb);ck.appendChild(document.createTextNode('Keep my profile for future roles at Rokkun for up to 12 months.'));g.appendChild(ck);
- fm.appendChild(g);
- var err=el('p','cr-err');err.setAttribute('role','alert');err.style.marginTop='8px';fm.appendChild(err);
- var btn=el('button','btn');btn.type='submit';btn.innerHTML='<span class="btn-lb">Send application</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>';fm.appendChild(btn);
- var ok=el('div','cr-ok');ok.setAttribute('role','status');ok.appendChild(el('b',null,'Almost done: attach your CV and send'));ok.appendChild(el('p',null,'We prepared the application as an email to '+APPLY_TO+'. If your email app didn\u2019t open, copy the text below into an email to that address, attach your CV and send it. You\u2019ll hear from an engineer, whatever the outcome.'));
- var cp=el('button','ab-lk');cp.type='button';cp.innerHTML='<span>Copy application text</span> <b aria-hidden="true">\u2192</b>';cp.style.marginTop='12px';ok.appendChild(cp);var body='';
- cp.addEventListener('click',function(){navigator.clipboard.writeText('To: '+APPLY_TO+'\n\n'+body).then(function(){cp.firstChild.textContent='Copied'}).catch(function(){cp.firstChild.textContent='Copy failed: select the text in your note instead'})});
- box.appendChild(fm);box.appendChild(ok);
- if(draft)draft.addEventListener('click',function(){var ta2=note.querySelector('textarea');
-  if(state.profile.length<25){err.textContent='Describe your work in the matcher above first, then we can draft this from it.';return}
-  err.textContent='';draft.disabled=true;ta2.value='Drafting\u2026';
-  sample('Write a short application note (70 to 110 words) in the first person for the role "'+(r?r.title:'a general application at Rokkun, an AI-first engineering company')+'". Use only facts from the profile below; never invent employers, numbers or skills. Plain British English, warm and direct, no clich\u00e9s, no greeting or sign-off. Return the note text only.\n\nPROFILE:\n'+state.profile.slice(0,5000),{modelTier:'default',onText:function(x){ta2.value=x.text}})
-  .then(function(o){ta2.value=o.text.trim();draft.disabled=false}).catch(function(){ta2.value='';err.textContent='The AI draft isn\u2019t available right now. A few lines in your own words work just as well.';draft.disabled=false})});
- fm.addEventListener('submit',function(e){e.preventDefault();var d={};$$('input,textarea',fm).forEach(function(i){d[i.name]=i.type==='checkbox'?i.checked:i.value.trim()});
-  if(!d.name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){err.textContent='Please add your name and a valid email.';return}err.textContent='';
-  var s=r&&state.match?state.match.by[r.id]:null;
-  body=['Role: '+(r?r.title:'General application'),'Name: '+d.name,'Email: '+d.email,d.phone?'Phone: '+d.phone:'',d.link?'Link: '+d.link:'','',d.note||'',s?'\nMatcher: '+band(s.p)+' ('+s.p+'%)':'','Keep for future roles: '+(d.pool?'yes':'no'),'','(Please attach your CV.)'].filter(function(x,i,a){return x!==''||a[i-1]!==''}).join('\n');
-  location.href='mailto:'+APPLY_TO+'?subject='+encodeURIComponent('Application: '+(r?r.title:'General application'))+'&body='+encodeURIComponent(body);
-  box.classList.add('done')});
- return box}
 
 function fromHash(){var m=location.hash.match(/^#role-([\w-]+)$/);if(m&&roleById(m[1]))openRole(m[1])}
 fromHash();addEventListener('hashchange',fromHash);

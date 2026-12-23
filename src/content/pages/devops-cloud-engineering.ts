@@ -14,7 +14,7 @@ export const content = {
     top: {
       devOpsAndCloudEngineering: "DevOps and cloud engineering",
       shipEveryDay: "Ship every day.",
-      sleepEveryNight: "Sleep every night.",
+      runAtAnyScale: "Run at any scale.",
       cloudReleasesAndOn: "Cloud, releases and on-call built by senior engineers who use AI to move faster and spend less.",
       discussYourProject: "Discuss your project",
     },

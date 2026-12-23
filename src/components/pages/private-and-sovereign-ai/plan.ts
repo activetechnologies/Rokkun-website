@@ -102,6 +102,11 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/private-and-sovereign-ai/13-m12.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-hero-sky.css",
+      "id": "rk-hero-sky"
     }
   ],
   "body": [
@@ -371,9 +376,8 @@ export const plan: PagePlan = {
       "kind": "run"
     },
     {
-      "kind": "css",
-      "src": "ds/rk-hero-sky.css",
-      "id": "rk-hero-sky"
+      "kind": "js",
+      "src": "js/pages/private-and-sovereign-ai/24-closing.js"
     }
   ]
 };

@@ -643,7 +643,7 @@ export const content = {
     run: {
       howWeWork: "How we work",
       oneMachineOneNumber: "One machine. One number. Proof before trust.",
-      weAgreeTheOne: "We agree the one number to move, whether that is breakdowns, power, scrap or output, and record where it stands today. The twin then proves itself on your own past data before your team relies on it.",
+      weAgreeTheOne: "We agree the one number to move, then prove the twin on your own past data before your team relies on it.",
       step01Of04: "Step 01 of 04",
       choose: "Choose",
       wePickTheMachine: "We pick the machine or line where a twin will pay back first, agree the one number it must move, and record where that number stands today.",

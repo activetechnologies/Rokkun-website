@@ -113,16 +113,6 @@ function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function seen(el,on,off){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on():(off&&off())})},{threshold:.25}).observe(el)}
 var TK='<span class="svm-tk"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg></span>';
 
-/* hero sample (tablet): cycles through the three levels until tapped */
-(function(){var h=q('#svh');if(!h)return;var bs=qa('.svh-seg button',h),vs=qa('.svh-v',h),cur=0,t=null,user=false;
- function set(k,anim){cur=k;bs.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false')});
-  vs.forEach(function(v){var tx=JSON.parse(v.dataset.v)[k],st=JSON.parse(v.dataset.s)[k],sp=v.querySelector('span');
-   function put(){sp.textContent=tx;v.classList.toggle('ok',st==='ok');v.classList.toggle('sh',st!=='ok');v.classList.remove('sw')}
-   if(anim&&!RM){v.classList.add('sw');setTimeout(put,200)}else put()})}
- bs.forEach(function(b,i){b.addEventListener('click',function(){user=true;clearInterval(t);set(i,true)})});
- set(0,false);if(!RM&&h.offsetParent)seen(h,function(){clearInterval(t);if(!user)t=setInterval(function(){set((cur+1)%3,true)},3600)},function(){clearInterval(t)});
-})();
-
 /* what we do: the shared deck from the engine */
 (function(){var o=q('#otr');if(o&&typeof deck==='function')deck(o,function(){})})();
 
@@ -142,17 +132,6 @@ qa('.lvm-c').forEach(function(c){if(RM){c.classList.add('in');return}seen(c,func
  function f(){var r=l.getBoundingClientRect(),mid=innerHeight*.6,p=Math.max(0,Math.min(1,(mid-r.top)/r.height));l.style.setProperty('--p',RM?1:p);
   li.forEach(function(x){x.classList.toggle('on',RM||x.getBoundingClientRect().top<mid)})}
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
-
-/* next step: control boundaries settle around the card */
-(function(){var c=q('#svcC');if(!c)return;var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),on=false,raf=0;
- function rr(cx,cy,w,h,r){x.beginPath();x.moveTo(cx-w/2+r,cy-h/2);x.arcTo(cx+w/2,cy-h/2,cx+w/2,cy+h/2,r);x.arcTo(cx+w/2,cy+h/2,cx-w/2,cy+h/2,r);x.arcTo(cx-w/2,cy+h/2,cx-w/2,cy-h/2,r);x.arcTo(cx-w/2,cy-h/2,cx+w/2,cy-h/2,r);x.closePath()}
- function frame(t){x.clearRect(0,0,W,H);var cx=W/2,cy=H/2,n=8;
-  for(var i=0;i<n;i++){var k=(t/1500+i)%n/n,s=.35+k*1.05,a=(1-k)*.24;rr(cx,cy,W*.9*s,H*.7*s,20*s);x.strokeStyle='rgba(56,106,248,'+a.toFixed(3)+')';x.lineWidth=1.2;x.setLineDash(i%3===0?[4,6]:[]);x.stroke()}
-  x.setLineDash([])}
- function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);if(RM||!on)frame(4000)}
- function loop(t){if(!on)return;frame(t);raf=requestAnimationFrame(loop)}
- addEventListener('resize',size);size();if(!RM)seen(c,function(){if(!on){on=true;raf=requestAnimationFrame(loop)}},function(){on=false;cancelAnimationFrame(raf)});
-})();
 })();
 
 /* every block rises with the scroll (same as page 1); scroll-driven parts keep their own motion */

@@ -101,50 +101,8 @@ export default function Journey() {
             </a>
           </li>
         </ol>{" "}
-        <a className="tl" href="/contact">
-          <span>{c.journey.askAboutAData}
-          </span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          </svg>
-        </a>{" "}
         <p className="stm-n rv">{c.journey.alreadyPartWayThrough}
         </p>{" "}
-        <div className="nwm rv">
-          <p className="nwm-tg">
-            <i aria-hidden="true" />{c.journey.buildingNow}
-          </p>
-          <h3>{c.journey.sovereignAIForA}
-          </h3>
-          <p className="nwm-p">{c.journey.weAreBuildingSovereign}
-          </p>{" "}
-          <dl className="nwm-r">
-            <div>
-              <dt>{c.journey.client}
-              </dt>
-              <dd>{c.journey.aMumbaiBasedCloud}
-              </dd>
-            </div>
-            <div>
-              <dt>{c.top.setup}
-              </dt>
-              <dd>{c.journey.sovereignOpenModelsOn}
-              </dd>
-            </div>
-            <div>
-              <dt>{c.journey.status}
-              </dt>
-              <dd>{c.journey.inProgressNotYet}
-              </dd>
-            </div>
-            <div>
-              <dt>{c.journey.results}
-              </dt>
-              <dd>{c.journey.sharedOnceLiveWith}
-              </dd>
-            </div>
-          </dl>
-        </div>{" "}
       </div>{" "}
     </section>
   );

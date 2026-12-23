@@ -88,6 +88,11 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/data-and-systems/08-head.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-hero-sky.css",
+      "id": "rk-hero-sky"
     }
   ],
   "body": [
@@ -373,11 +378,6 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "js/pages/data-and-systems/23-body-script.js"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-sky.css",
-      "id": "rk-hero-sky"
     }
   ]
 };

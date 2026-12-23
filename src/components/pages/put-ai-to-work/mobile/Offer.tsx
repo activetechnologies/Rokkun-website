@@ -1,5 +1,6 @@
 /* put-ai-to-work · mobile · section "offer". Words live in src/content/pages/put-ai-to-work.ts. */
 import { content } from '@/content/pages/put-ai-to-work';
+import { href } from '@/lib/href';
 
 const c = content.sections;
 
@@ -117,13 +118,6 @@ export default function Offer() {
               <i>{c.offer.claude}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutAppliedAI}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k1">
@@ -199,13 +193,6 @@ export default function Offer() {
               <i>{c.offer.autoGen}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutAgents}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k2">
@@ -302,13 +289,6 @@ export default function Offer() {
               <i>{c.offer.langSmith}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutPlatformAnd}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
       </div>{" "}
@@ -339,8 +319,8 @@ export default function Offer() {
         <p className="wl-n rv">
           <b>{c.build.dataCantLeaveYour}
           </b>
-          <a className="tl" href="/contact">
-            <span>{c.offer.askAboutPrivateAnd}
+          <a className="tl" href={href('private-and-sovereign-ai')}>
+            <span>{c.build.privateAndSovereignAI}
             </span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 8h10M9 4l4 4-4 4" />

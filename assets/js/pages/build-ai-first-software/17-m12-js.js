@@ -107,20 +107,6 @@ $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','fals
 /* ================= page 5 parts ================= */
 function vis5(el,fn,th){if(!el)return;new IntersectionObserver(function(es){fn(es[0].isIntersecting)},{threshold:th||.3}).observe(el)}
 
-/* hero must fit one screen with its facts band: drop the card when it can't */
-(function(){var c=$('#lpc');if(!c)return;function fit(){hx.classList.remove('tight');if(hx.offsetHeight>innerHeight+1)hx.classList.add('tight')}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-
-/* hero: AI drafts a change to the delayed order; a person approves it (tap Approve, or it plays on its own) */
-(function(){var c=$('#lpc');if(!c)return;var b=$('#hx5b'),m=$('#hx5m'),s=$('#hx5s'),r=$('#hx5r'),a=$('#hx5a'),T,on=false,mine=false;
- var Q=m.textContent;
- function reset(){b.classList.remove('done');b.textContent='Approve';b.disabled=false;m.textContent=Q;s.className='tg2 hold';$('span',s).textContent='Delayed';r.classList.remove('scan');a.classList.remove('ok')}
- function ok(){b.classList.add('done');b.textContent='Approved';b.disabled=true;s.className='tg2 ok';$('span',s).textContent='Rescheduled';m.textContent='Approved by you. Customer emailed, change logged.';r.classList.add('scan');a.classList.add('ok')}
- b.addEventListener('click',function(){mine=true;clearTimeout(T);ok();buzz(6)});
- if(RM){ok();return}
- function loop(){clearTimeout(T);if(mine)return;if(document.hidden||!on){T=setTimeout(loop,900);return}
-  T=setTimeout(function(){if(mine)return;b.classList.add('press');setTimeout(function(){b.classList.remove('press');ok();T=setTimeout(function(){if(mine)return;reset();loop()},4200)},260)},2600)}
- vis5(c,function(v){on=v});loop()})();
-
 /* why now: as each row scrolls up, the old answer is struck through and the new one lands */
 (function(){var b=$('#tn5');if(!b)return;var li=$$('li',b);
  if(RM){li.forEach(function(x){x.classList.add('on')});return}

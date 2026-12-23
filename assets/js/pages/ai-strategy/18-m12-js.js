@@ -95,13 +95,13 @@ var goPhase=function(){};
 $$('#rsd i').forEach(function(d,j){d.style.cursor='pointer';d.addEventListener('click',function(){var c=$$('#rs .rc')[j];$('#rs').scrollTo({left:c.offsetLeft-20,behavior:'smooth'})})});
 /* ===== finder ===== */
 (function(){var fd=$('#fd');if(!fd)return;var os=$$('.fo',fd),rail=$('.fd-rail b',fd),tk=$('#tk');
- var R=[{e:'Readiness unclear',t:'AI Readiness Assessment',d:'Frame phase only: a readiness score and a prioritised action plan.',p:[1,0,0,0],a:'Ask about the assessment'},
-  {e:'Many ideas, no agreed plan',t:'Full AI strategy',d:'All four phases, all three offerings.',p:[1,1,1,1],a:'Ask about a full AI strategy'},
-  {e:'A pilot that stalled',t:'Focused discovery',d:'All four phases, on one priority area.',p:[1,1,1,1],a:'Ask about focused discovery'}];
+ var R=[{e:'Readiness unclear',t:'AI Readiness Assessment',d:'Frame phase only: a readiness score and a prioritised action plan.',p:[1,0,0,0]},
+  {e:'Many ideas, no agreed plan',t:'Full AI strategy',d:'All four phases, all three offerings.',p:[1,1,1,1]},
+  {e:'A pilot that stalled',t:'Focused discovery',d:'All four phases, on one priority area.',p:[1,1,1,1]}];
  var ph=$$('#ph4 i');ph.forEach(function(p,j){p.style.setProperty('--k',j)});
  function place(){var o=$('.fo.on',fd);rail.style.setProperty('--t',(o.offsetTop+(o===os[0]?0:10))+'px');rail.style.setProperty('--hh',(o.offsetHeight-(o===os[0]?10:20))+'px')}
  function set(o,first){os.forEach(function(x){var on=x===o;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});var r=R[+o.dataset.r];
-  function fill(){$('#tke').textContent=r.e;$('#tkt').textContent=r.t;$('#tkd').textContent=r.d;$('#tka span').textContent=r.a;ph.forEach(function(p,j){p.classList.toggle('on',!!r.p[j])})}
+  function fill(){$('#tke').textContent=r.e;$('#tkt').textContent=r.t;$('#tkd').textContent=r.d;ph.forEach(function(p,j){p.classList.toggle('on',!!r.p[j])})}
   if(first){fill()}else{ph.forEach(function(p){p.classList.remove('on')});tk.classList.remove('pr');void tk.offsetWidth;tk.classList.add('pr');fill();if(navigator.vibrate&&!RM)try{navigator.vibrate(6)}catch(e){}}
   setTimeout(place,20);setTimeout(place,480)}
  os.forEach(function(o){o.addEventListener('click',function(){set(o)})});

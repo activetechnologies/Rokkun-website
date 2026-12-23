@@ -160,35 +160,6 @@ export default function Levels() {
                 </td>
               </tr>
             </tbody>
-            <tfoot>
-              <tr>
-                <td />
-                <td data-c="0">
-                  <a href="/contact" className="lk">
-                    <span>{c.levels.askAboutSecureCloud}
-                    </span>{" "}
-                    <b aria-hidden="true">{"→"}
-                    </b>
-                  </a>
-                </td>
-                <td data-c="1">
-                  <a href="/contact" className="lk">
-                    <span>{c.levels.askAboutPrivateCloud}
-                    </span>{" "}
-                    <b aria-hidden="true">{"→"}
-                    </b>
-                  </a>
-                </td>
-                <td data-c="2">
-                  <a href="/contact" className="lk">
-                    <span>{c.levels.askAboutOnPremise}
-                    </span>{" "}
-                    <b aria-hidden="true">{"→"}
-                    </b>
-                  </a>
-                </td>
-              </tr>
-            </tfoot>
           </table>{" "}
         </div>{" "}
         <div className="lv-all" data-rv="">

@@ -104,22 +104,6 @@ $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',fun
 (function(){var f=$('footer');if(!f)return;var de=document.documentElement,on=false;job(f,function(r){var v=r.top<VH-40;if(v!==on){on=v;de.classList.toggle('foot',v)}})})();
 $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','false');function t(){var c=h.parentNode,on=!c.classList.contains('open');c.classList.toggle('open',on);h.setAttribute('aria-expanded',on)}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 
-/* ================= page 2 parts ================= */
-/* hero must fit one screen with its facts band: drop the card when it can't */
-(function(){var c=$('#rdy');if(!c)return;function fit(){hx.classList.remove('tight');var hi=hx.querySelector('.hx-in');if(hi&&hi.scrollHeight>innerHeight+1)hx.classList.add('tight')}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-
-/* hero: each source is checked in turn and flips to its fixed state, then the card resets */
-(function(){var c=$('#rdy');if(!c)return;var li=$$('li',c),st=$('#rdyn'),lb=$('span',st),T;
- li.forEach(function(l){var p=$('.pl',l);l._g=p.textContent});
- function reset(){li.forEach(function(l){l.classList.remove('ok','scan');$('.pl',l).textContent=l._g});st.classList.remove('lv');lb.textContent='Checking'}
- function done(){li.forEach(function(l){l.classList.add('ok');$('.pl',l).textContent=l.dataset.ok});st.classList.add('lv');lb.textContent='Ready'}
- if(RM){done();return}
- function run(k){if(document.hidden){T=setTimeout(function(){run(k)},800);return}
-  if(k===li.length){st.classList.add('lv');lb.textContent='Ready';T=setTimeout(function(){reset();T=setTimeout(function(){run(0)},900)},3600);return}
-  var l=li[k];l.classList.remove('scan');void l.offsetWidth;l.classList.add('scan');lb.textContent=(k)+' of '+li.length+' ready';
-  T=setTimeout(function(){l.classList.add('ok');$('.pl',l).textContent=l.dataset.ok;lb.textContent=(k+1)+' of '+li.length+' ready';T=setTimeout(function(){run(k+1)},650)},550)}
- T=setTimeout(function(){run(0)},1800)})();
-
 /* signs: tick what you recognise */
 (function(){var sg=$('#sg');if(!sg)return;var ins=$$('.fk input',sg),n=$('#sgn'),r=$('#sgr'),m=$('.sg-m',sg),
  M=['Signs your data needs work','One to sort out first','Two to sort out first','Three to sort out first','Four to sort out first','All five. A clear place to start'];

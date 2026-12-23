@@ -178,9 +178,6 @@ function tabKeys(bs,go){bs.forEach(function(b,i){b.addEventListener('keydown',fu
  seen($('.rq-board',r),function(){tm=setTimeout(step,500)},.45);
 })();
 
-/* What we do: the shared panel writes 'Ask about' + the tab name; give each its own wording (same as phone) */
-(function(){var A=["Ask about a customer deployment", "Ask about customisation", "Ask about running your rollout"],n=0;(function fix(){var ls=document.querySelectorAll('#offer .lp-ask span');if(ls.length<A.length){if(++n<80)setTimeout(fix,150);return}
- [].forEach.call(ls,function(x,i){if(A[i])x.textContent=A[i]})})()})();
 
 /* closing band: this page's own pattern. One product (a hub on the left) sends deployments out along soft curves
    to a field of customer environments; each one lights up as it goes live and slowly settles */

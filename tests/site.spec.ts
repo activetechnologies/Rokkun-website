@@ -65,7 +65,8 @@ test('review mode is off without ?review', async ({ page }) => {
   await expect(page.locator('#rk-review')).toHaveCount(0);
 });
 
-test('review mode marks open facts', async ({ page }) => {
+test('nothing on a page is highlighted as an unconfirmed fact', async ({ page }) => {
   await page.goto('/about/our-story?review');
-  await expect(page.locator('mark.rk-open-fact:visible').first()).toBeVisible();
+  await expect(page.locator('#rk-review')).toHaveCount(1);
+  await expect(page.locator('mark')).toHaveCount(0);
 });
