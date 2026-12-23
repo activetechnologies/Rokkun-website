@@ -25,7 +25,7 @@ export default function Offices() {
         <div className="ab-soft ct-map" aria-hidden="true">
           <div id="ctWorld">
             <canvas id="ctMap" />
-            {offices.map((o) => <span key={o.id} className={o.hq ? 'ct-pin hq' : 'ct-pin'} style={place(o.at)}><b>{o.city || o.country}<time data-tz={o.tz} /></b></span>)}
+            {offices.map((o) => <span key={o.id} className={o.hq ? 'ct-pin hq' : 'ct-pin'} style={place(o.at)}><b>{o.city}<time data-tz={o.tz} /></b></span>)}
           </div>
           <p className="ct-key"><i />{c.day}<i />{c.night}</p>
         </div>
@@ -34,8 +34,8 @@ export default function Offices() {
             <li key={o.id} className={o.hq ? 'ct-of on' : 'ct-of'} data-tz={o.tz}>
               <div className="ct-oh">
                 <div>
-                  <p className="ct-oc">{o.hq ? `${o.country} · ${c.hq}` : o.city ? o.country : o.zone}</p>
-                  <h3>{o.city || o.country}</h3>
+                  <p className="ct-oc">{o.hq ? `${o.country} · ${c.hq}` : o.country}</p>
+                  <h3>{o.city}</h3>
                 </div>
                 <div className="ct-ck">
                   <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" /><path className="t" d="M24 5v3M24 40v3M5 24h3M40 24h3" /><path className="h" d="M24 24V14" /><path className="m" d="M24 24V9" /></svg>
@@ -45,7 +45,7 @@ export default function Offices() {
               <p className="ct-df" />
               <address className="ct-ad">{o.lines.map((l) => <span key={l}>{l}</span>)}</address>
               {o.hq && <a className="ab-lk ct-ph" href={`tel:${company.contactPhone}`}><span>{company.contactPhoneDisplay}</span></a>}
-              {o.lines.length > 0 && <a className="ab-lk" href={map(o.lines)} target="_blank" rel="noopener"><span>{c.map}</span><b aria-hidden="true">→</b><span className="vh"> ({o.city})</span></a>}
+              <a className="ab-lk" href={map(o.lines)} target="_blank" rel="noopener"><span>{c.map}</span><b aria-hidden="true">→</b><span className="vh"> ({o.city})</span></a>
             </li>
           ))}
         </ul>
