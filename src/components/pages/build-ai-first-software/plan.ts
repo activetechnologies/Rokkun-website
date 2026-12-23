@@ -17,7 +17,8 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-accordion.css"
+      "src": "ds/rk-accordion.css",
+      "media": "(min-width:981px)"
     },
     {
       "kind": "css",
@@ -35,37 +36,68 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "ds/rk-faq.css",
+      "media": "(min-width:981px)",
       "id": "rk-faq"
     },
     {
       "kind": "css",
       "src": "ds/rk-emph.css",
+      "media": "(min-width:981px)",
       "id": "rk-emph"
     },
     {
       "kind": "css",
       "src": "ds/rk-why.css",
+      "media": "(min-width:981px)",
       "id": "rk-why"
     },
     {
       "kind": "css",
       "src": "ds/rk-marks.css",
+      "media": "(min-width:981px)",
       "id": "rk-marks"
     },
     {
       "kind": "css",
       "src": "ds/rk-stage.css",
+      "media": "(min-width:981px)",
       "id": "rk-stage"
     },
     {
       "kind": "css",
       "src": "ds/rk-pend.css",
+      "media": "(min-width:981px)",
       "id": "rk-pend"
     },
     {
       "kind": "css",
-      "src": "ds/rk-hero.v-e469077e.css",
+      "src": "ds/rk-hero.css",
+      "media": "(min-width:981px)",
       "id": "rk-hero"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/build-ai-first-software/04-rk-std-1210.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/build-ai-first-software/05-rk-wwd-clean.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/build-ai-first-software/06-p5-run-p6.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/build-ai-first-software/07-rk-props.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/build-ai-first-software/08-foot.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/build-ai-first-software/09-m12.css"
     }
   ],
   "body": [
@@ -74,23 +106,38 @@ export const plan: PagePlan = {
       "fixed": false
     },
     {
-      "kind": "content",
-      "part": 0
+      "kind": "layout",
+      "variant": "desktop"
+    },
+    {
+      "kind": "layout",
+      "variant": "mobile"
+    },
+    {
+      "kind": "loader"
     },
     {
       "kind": "footer"
     },
     {
       "kind": "js",
-      "src": "js/pages/build-ai-first-software/04-body-script.js"
+      "src": "js/pages/build-ai-first-software/10-body-script.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
-      "src": "css/pages/build-ai-first-software/05-body.css"
+      "src": "css/pages/build-ai-first-software/11-body.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/build-ai-first-software/06-body-script.js"
+      "src": "js/pages/build-ai-first-software/12-body-script.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "js",
@@ -99,8 +146,12 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/build-ai-first-software/07-rk-faq-js.js",
+      "src": "js/pages/build-ai-first-software/13-rk-faq-js.js",
+      "gate": "d",
       "id": "rk-faq-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
@@ -115,131 +166,202 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/rk-emph.js",
+      "gate": "d",
       "id": "rk-emph-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "js",
       "src": "ds/rk-why.js",
+      "gate": "d",
       "id": "rk-why-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/cx-tabs.css",
+      "media": "(min-width:981px)",
       "id": "cx-tabs"
     },
     {
       "kind": "js",
       "src": "ds/cx-tabs.js",
+      "gate": "d",
       "id": "cx-tabs-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/lp-std.css",
+      "media": "(min-width:981px)",
       "id": "lp-std"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-type.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-type"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-space.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-space"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-space-2.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-space"
     },
     {
       "kind": "js",
-      "src": "js/pages/build-ai-first-software/08-lp-std-js.js",
+      "src": "js/pages/build-ai-first-software/14-lp-std-js.js",
+      "gate": "d",
       "id": "lp-std-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-ux.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-ux"
     },
     {
       "kind": "js",
       "src": "ds/rk-wwd-ux.js",
+      "gate": "d",
       "id": "rk-wwd-ux-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-foot.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-foot"
     },
     {
       "kind": "js",
       "src": "ds/rk-wwd-foot.js",
+      "gate": "d",
       "id": "rk-wwd-foot-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-example.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-example"
     },
     {
       "kind": "js",
       "src": "ds/rk-wwd-example.js",
+      "gate": "d",
       "id": "rk-wwd-example-js"
     },
     {
+      "kind": "run"
+    },
+    {
       "kind": "css",
-      "src": "ds/rk-wwd-mob.v-15d684e1.css",
+      "src": "ds/rk-wwd-mob.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-mob"
     },
     {
       "kind": "js",
       "src": "ds/rk-wwd-mob.js",
+      "gate": "d",
       "id": "rk-wwd-mob-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-head.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-head"
     },
     {
       "kind": "js",
-      "src": "js/pages/build-ai-first-software/09-rk-wwd-head-js.js",
+      "src": "js/pages/build-ai-first-software/15-rk-wwd-head-js.js",
+      "gate": "d",
       "id": "rk-wwd-head-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-sh-std.css",
+      "media": "(min-width:981px)",
       "id": "rk-sh-std"
     },
     {
       "kind": "css",
       "src": "ds/rk-sh-copy.css",
+      "media": "(min-width:981px)",
       "id": "rk-sh-copy"
     },
     {
       "kind": "js",
-      "src": "js/pages/build-ai-first-software/10-rk-sh-copy-js.js",
+      "src": "js/pages/build-ai-first-software/16-rk-sh-copy-js.js",
+      "gate": "d",
       "id": "rk-sh-copy-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-pb-hover.css",
+      "media": "(min-width:981px)",
       "id": "rk-pb-hover"
     },
     {
       "kind": "css",
       "src": "ds/rk-pb-cells56.css",
+      "media": "(min-width:981px)",
       "id": "rk-pb-cells56"
     },
     {
       "kind": "js",
-      "src": "ds/rk-case-count.js"
+      "src": "ds/rk-case-count.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "js",
-      "src": "ds/rk-hero.v-4dfd87c0.js",
+      "src": "ds/rk-hero.js",
+      "gate": "d",
       "id": "rk-hero-js"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/build-ai-first-software/17-m12-js.js",
+      "gate": "m",
+      "id": "m12-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",

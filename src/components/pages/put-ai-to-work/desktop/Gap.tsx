@@ -23,12 +23,12 @@ export default function Gap() {
             <p className="dv-t">
               <span>{c.gap.inTheDemo}
               </span>
-              <em>{c.gap.s12SampleCases}
+              <em>{c.gap.s12SampleInvoices}
               </em>
             </p>{" "}
             <ul>
               <li>
-                <span>{c.gap.case1001}
+                <span>{c.gap.invoice1001}
                 </span>
                 <b>
                   <svg viewBox="0 0 12 12" aria-hidden="true">
@@ -37,7 +37,7 @@ export default function Gap() {
                 </b>
               </li>
               <li>
-                <span>{c.gap.case1002}
+                <span>{c.gap.invoice1002}
                 </span>
                 <b>
                   <svg viewBox="0 0 12 12" aria-hidden="true">
@@ -46,7 +46,7 @@ export default function Gap() {
                 </b>
               </li>
               <li>
-                <span>{c.gap.case1003}
+                <span>{c.gap.invoice1003}
                 </span>
                 <b>
                   <svg viewBox="0 0 12 12" aria-hidden="true">
@@ -55,7 +55,7 @@ export default function Gap() {
                 </b>
               </li>
               <li>
-                <span>{c.gap.case1004}
+                <span>{c.gap.invoice1004}
                 </span>
                 <b>
                   <svg viewBox="0 0 12 12" aria-hidden="true">
@@ -76,9 +76,9 @@ export default function Gap() {
           </span>{" "}
           <div className="dv-live">{" "}
             <p className="dv-t">
-              <span>{c.gap.onLiveWork}
+              <span>{c.gap.yourFirstWeekLive}
               </span>
-              <em>{c.gap.everyDayEveryCase}
+              <em>{c.gap.everyInvoiceEveryDay}
               </em>
             </p>{" "}
             <div className="dv-body">{" "}
@@ -93,28 +93,28 @@ export default function Gap() {
               </div>{" "}
               <ol>
                 <li style={{ "--d": "0ms" }}>
-                  <span className="dv-k">{c.gap.inputs}
-                  </span>{c.gap.aBlurryScanWith}
+                  <span className="dv-k">{c.gap.volume}
+                  </span>{c.gap.s2000InvoicesNot}
                 </li>
                 <li style={{ "--d": "380ms" }}>
-                  <span className="dv-k">{c.gap.cases}
-                  </span>{c.gap.aCustomerNobodyPlanned}
+                  <span className="dv-k">{c.gap.messyInputs}
+                  </span>{c.gap.blurryScansPhotos}
                 </li>
                 <li style={{ "--d": "760ms" }}>
-                  <span className="dv-k">{c.gap.actions}
-                  </span>{c.gap.overTheLimitWho}
+                  <span className="dv-k">{c.gap.exceptions}
+                  </span>{c.gap.noPOOrA}
                 </li>
                 <li style={{ "--d": "1140ms" }}>
-                  <span className="dv-k">{c.gap.cost}
-                  </span>{c.gap.s312CasesADay}
+                  <span className="dv-k">{c.gap.yourSystems}
+                  </span>{c.gap.mustPostToYour}
                 </li>
                 <li style={{ "--d": "1520ms" }}>
-                  <span className="dv-k">{c.gap.owner}
-                  </span>{c.gap.aWrongAnswerWhose}
+                  <span className="dv-k">{c.gap.yourPeople}
+                  </span>{c.gap.checkedUntilTrusted}
                 </li>
               </ol>{" "}
             </div>{" "}
-            <p className="dv-s">{c.gap.fiveQuestionsADemo}
+            <p className="dv-s">{c.gap.fiveThingsADemo}
             </p>{" "}
           </div>{" "}
         </div>{" "}

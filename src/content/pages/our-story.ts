@@ -7,7 +7,7 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "Rokkun · Our story",
+    title: "Our story · Rokkun",
     description: "Rokkun is a boutique AI-first engineering studio in Bengaluru, founded in 2008. Meet the people, see how we got here, what we believe and who we work with.",
   },
   sections: {

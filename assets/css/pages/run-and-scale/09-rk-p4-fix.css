@@ -1,0 +1,26 @@
+@media (min-width:981px){
+
+/* page 4 fixes 12 Dec 2026 */
+html body .nxc-k{flex-direction:column;align-items:flex-start;gap:10px}
+html body #layer .cl-note{margin-bottom:-4px}
+html body .evs{margin-top:56px}
+html body .evs-k{margin:0 0 16px;font:500 14px/1.5 Inter,Arial,sans-serif;color:var(--mut2)}
+html body .lp-yc .yl4{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+html body .lp-yc .yl4 em{font:500 13px/1 Inter,Arial,sans-serif;font-style:normal;color:#172C50;background:#fff;border:1px solid rgba(23,44,80,.1);border-radius:4px;padding:7px 10px}
+html body #gap .mx-v svg text{font-size:12.4px}
+html body :is(.con-kpi small,.spill,.mx-k,.cl-o,.tw-tag,.tw-ax span,.th small){font-size:12px}
+/* What we do declutter: tab shows the name only, full height kept */
+html body #build .hb .cxq,html body #build .hb .cxn,html body #build .hb .ac-n,html body #build .hb .hb-q{display:none!important}
+html body #build .hb{min-height:83px;display:flex!important;flex-direction:column;justify-content:center}
+/* approach: one quiet line saying this is part of Rokkun ONICX (replaces the chip map, 16 Dec 2026) */
+html body .ox4{display:flex;align-items:center;gap:14px;margin:0 0 20px;font:400 14px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html body .ox4 svg{flex:none;width:44px;height:34px}
+html body .ox4 svg .l{fill:#E3E7EF}
+html body .ox4 svg .r{fill:#386AF8}
+html body .ox4 svg .o{fill:#143DB2}
+html body .ox4 b{font-weight:600;color:#172C50}
+html body .ox4 em{font-style:normal;font-weight:600;color:#143DB2}
+html body .ox4{margin:48px 0 24px}
+html body .evs-n{margin:16px 0 0;font:400 16px/1.6 Inter,Arial,sans-serif;color:var(--body)}
+
+}

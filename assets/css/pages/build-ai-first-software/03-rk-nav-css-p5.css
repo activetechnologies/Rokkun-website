@@ -1,3 +1,5 @@
+@media (min-width:981px){
+
 /* why now: same card as page 6 */
 .mg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(23,44,80,.12)}
 .mg4 .qc{display:flex;flex-direction:column;padding:28px 24px 28px!important;border-left:1px solid rgba(23,44,80,.1)}
@@ -15,3 +17,5 @@
 .mtag{font:500 11px/1 Inter,Arial,sans-serif;font-style:normal;color:#fff;background:var(--ink);border-radius:4px;padding:4px 8px;margin:0;align-self:center}
 .qsteps small{min-height:20px}
 .qsteps li:not(:first-child){padding-top:28px}
+
+}

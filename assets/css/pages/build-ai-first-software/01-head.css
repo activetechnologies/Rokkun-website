@@ -1,3 +1,5 @@
+@media (min-width:981px){
+
 /* VOICE: calm, senior, evidence-led. IDEA: a decision brief that builds itself as you scroll.
    PICTURE: morning-sky hero with glass columns and a live roadmap card. COLOUR: navy ink, Rokkun blue accent, warm-to-blue gradient lines.
    TYPE: Space Grotesk headings, Inter body. LAYOUT: Rokkun homepage system: 1200px content, dashed separators, column guides. */
@@ -100,7 +102,7 @@ header.on{background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-ba
 /* situations */
 .sit{transition:background .25s;padding-top:4px;padding-bottom:8px}
 .sit .n{display:block;font:600 13px Inter,Arial,sans-serif;color:#143DB2;margin-bottom:14px}
-.sit h3{margin:0 0 12px;font:500 22px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:var(--ink)}
+.sit h3{margin:0 0 12px;font:500 22px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:var(--ink);transition:transform .25s var(--E)}.sit:hover h3{transform:translateX(4px)}
 /* engagement */
 .qrow{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid rgba(23,44,80,.08);transition:padding .3s var(--E)}
 .qrow:hover{padding-left:6px}
@@ -178,7 +180,7 @@ header.on{background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-ba
 .way:hover::after,.way.rec::after{transform:scaleX(1)}
 .way.rec{background:linear-gradient(180deg,rgba(56,106,248,.06),transparent)}
 .way .sit2{margin:0 0 28px;min-height:54px;font:500 20px/1.35 'Space Grotesk',Arial,sans-serif;color:var(--ink)}
-.way .nm{margin:0 0 12px;font:500 28px/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;color:var(--acc)}
+.way .nm{margin:0 0 12px;font:500 28px/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;color:var(--acc);transition:transform .25s var(--E)}.way:hover .nm{transform:translateX(4px)}
 .recnote{display:none;margin:0 0 12px;font:500 13px Inter,Arial,sans-serif;color:var(--acc)}.way.rec .recnote{display:block}
 .scbtn{display:flex;align-items:center;gap:16px;background:var(--grey);border:0;border-radius:12px;padding:14px 16px 14px 20px;cursor:pointer;text-align:left;transition:background .25s}
 .scbtn:hover{background:#E8EBF1}.scbtn i{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border-radius:4px;font-style:normal;transition:transform .25s var(--E)}.scbtn:hover i{transform:translateX(2px)}
@@ -259,7 +261,7 @@ footer{position:relative;background:#F5F5F5;padding:72px 40px 28px;color:var(--i
 @media (max-width:980px){.steps{gap:10px;margin-top:40px;font-size:16px}.st{padding:8px 12px}.gate{gap:6px}.gate i{min-width:16px}}
 @media (max-width:860px){.steps{flex-direction:column;align-items:flex-start;gap:0;font-size:18px}.st{padding:10px 14px}.gate{flex:none;flex-direction:row;gap:12px;padding:0 0 0 20px;height:34px}.gate i{flex:none;width:2px;min-width:0;height:100%;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transform-origin:top;transform:scaleY(0)}.gate.on i{transform:scaleY(1)}}
 
-@property --p{syntax:'<number>';inherits:true;initial-value:0}
+
 .pf{--p:0;position:relative;margin-top:64px;transition:--p 1s cubic-bezier(.22,1,.36,1)}
 .pf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 .pf-tr{position:relative;height:14px}
@@ -1020,3 +1022,5 @@ html body .logo sup{right:auto;left:178px;top:7px;font-size:11px}
  .wback{display:none}
 }
 @media (prefers-reduced-motion:reduce){.smap *,.blk,.hbox li,.cval em,.tstep::after,.war::after{transition:none!important}}
+
+}

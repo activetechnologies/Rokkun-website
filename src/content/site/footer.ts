@@ -16,6 +16,7 @@ export const footer = {
       links: [
         { label: 'Offerings', route: 'home', hash: 'capabilities' },
         { label: 'Why Rokkun', route: 'home', hash: 'edge' },
+        { label: 'Digital twins', route: 'digital-twin-physical-assets' },
         { label: 'Industries', route: 'home', hash: 'industries-we-know' },
         { label: 'Insights', route: 'home', hash: 'insights' },
       ],
