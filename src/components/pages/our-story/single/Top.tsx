@@ -17,7 +17,7 @@ export default function Top() {
           <p className="ab-lead">{c.top.aBoutiqueEngineeringStudio}
           </p>{" "}
           <div className="ab-hb">
-            <a className="btn" href="#contact">
+            <a className="btn" href="/contact">
               <span className="btn-lb">{c.top.discussYourProject}
               </span>
               <i aria-hidden="true">

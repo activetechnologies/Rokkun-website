@@ -308,7 +308,7 @@ export default function Faq() {
                 <div className="fa-in">
                   <p>{c.faq.signedContractToFirst}
                   </p>
-                  <a className="tl" href="#contact">
+                  <a className="tl" href="/contact">
                     <span>{c.top.discussYourProject}
                     </span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -320,7 +320,7 @@ export default function Faq() {
             </div>
           </div>
         </div>{" "}
-        <a className="tl" href="#contact" style={{ "marginTop": "16px" }}>
+        <a className="tl" href="/contact" style={{ "marginTop": "16px" }}>
           <span>{c.faq.stillHaveAQuestion}
           </span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

@@ -106,7 +106,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.weldRejectsReworkHours}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -194,7 +194,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.rejectsEnergyPerUnit}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -282,7 +282,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.firstPassYield}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -374,7 +374,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.scrapMetresLineSpeed}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -385,7 +385,7 @@ export default function Uses() {
                 </template>
               </li>
               <li className="pb-more">
-                <a href="#contact">{c.uses.andAnyOtherMachine}
+                <a href="/contact">{c.uses.andAnyOtherMachine}
                 </a>
               </li>
             </ul>
@@ -480,7 +480,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.breakdownsChangeoverTime}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -570,7 +570,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.scrapRateCycleTime}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -660,7 +660,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.rejectsFirstTimeRight}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -671,7 +671,7 @@ export default function Uses() {
                 </template>
               </li>
               <li className="pb-more">
-                <a href="#contact">{c.uses.andAnyOtherMachine2}
+                <a href="/contact">{c.uses.andAnyOtherMachine2}
                 </a>
               </li>
             </ul>
@@ -766,7 +766,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.unplannedStopsEnergyPer}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -854,7 +854,7 @@ export default function Uses() {
                       <span>{c.uses.youMeasure}
                       </span>{c.uses.fuelPerTonneCO}
                     </p>
-                    <a className="tl pb-cta" href="#contact">
+                    <a className="tl pb-cta" href="/contact">
                       <span>{c.uses.discussATwinFor}
                       </span>
                       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -865,7 +865,7 @@ export default function Uses() {
                 </template>
               </li>
               <li className="pb-more">
-                <a href="#contact">{c.uses.andAnyOtherMachine3}
+                <a href="/contact">{c.uses.andAnyOtherMachine3}
                 </a>
               </li>
             </ul>

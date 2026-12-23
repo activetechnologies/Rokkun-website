@@ -19,13 +19,12 @@ export const company = {
   name: 'Rokkun',
   legalName: 'Rokkun Systems Private Limited',
   url: 'https://www.rokkun.io',
-  email: 'hello@rokkun.io',
-  phone: '+919845833443',
-  phoneDisplay: '+91 98458 33443',
-  /** Number shown on the contact page (Akshay, 22 Dec 2026). The rest of the site still shows `phone`. */
+  phone: '+919886873001',
+  phoneDisplay: '+91 98868 73001',
+  /** The site's phone number everywhere (Akshay, 23 Dec 2026). WhatsApp uses the same number. */
   contactPhone: '+919886873001',
   contactPhoneDisplay: '+91 98868 73001',
-  whatsapp: 'https://wa.me/919845833443',
+  whatsapp: 'https://wa.me/919886873001',
   linkedin: 'https://www.linkedin.com/company/rokkun',
   city: 'Bengaluru',
   country: 'IN',

@@ -58,7 +58,7 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
 (function(){var card=$('#wap');if(!card)return;var bs=$$('#where .ql-list button');
  function esc(t){var d=document.createElement('i');d.textContent=t;return d.innerHTML}
  function show(i,focus){var w=D.where[i];bs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;if(k===i&&focus)b.focus()});
-  card.innerHTML='<div class="we-in"><span class="we-tag">The question leaders ask</span><p class="we-q">'+esc(w.q)+'</p><dl class="we-dl"><div><dt>Records it reads</dt><dd class="we-ch">'+w.rec.map(function(r){return '<span>'+esc(r)+'</span>'}).join('')+'</dd></div><div><dt>A change it could test</dt><dd>'+esc(w.chg)+'</dd></div><div><dt>What it measures</dt><dd>'+esc(w.m)+'</dd></div></dl><a href="#contact" class="lk"><span>Discuss this workflow</span> <b aria-hidden="true">→</b></a></div>'}
+  card.innerHTML='<div class="we-in"><span class="we-tag">The question leaders ask</span><p class="we-q">'+esc(w.q)+'</p><dl class="we-dl"><div><dt>Records it reads</dt><dd class="we-ch">'+w.rec.map(function(r){return '<span>'+esc(r)+'</span>'}).join('')+'</dd></div><div><dt>A change it could test</dt><dd>'+esc(w.chg)+'</dd></div><div><dt>What it measures</dt><dd>'+esc(w.m)+'</dd></div></dl><a href="/contact" class="lk"><span>Discuss this workflow</span> <b aria-hidden="true">→</b></a></div>'}
  bs.forEach(function(b,k){b.addEventListener('click',function(){show(k)});b.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(!d)return;e.preventDefault();show((k+d+bs.length)%bs.length,true)})});
  show(0)})();
 

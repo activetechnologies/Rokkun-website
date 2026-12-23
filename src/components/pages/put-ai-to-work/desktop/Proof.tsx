@@ -68,7 +68,7 @@ export default function Proof() {
           </div>{" "}
         </div>{" "}
         <p className="pr3-l" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.proof.askAboutAProject}
             </span>{" "}
             <b aria-hidden="true">{"→"}

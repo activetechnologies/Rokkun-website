@@ -101,7 +101,7 @@ export default function Journey() {
           </li>
         </ol>{" "}
         <div className="qfoot" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.journey.askAboutAData}
             </span>{" "}
             <b aria-hidden="true">{"→"}

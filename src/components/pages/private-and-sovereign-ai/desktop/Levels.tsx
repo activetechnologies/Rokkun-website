@@ -164,7 +164,7 @@ export default function Levels() {
               <tr>
                 <td />
                 <td data-c="0">
-                  <a href="#contact" className="lk">
+                  <a href="/contact" className="lk">
                     <span>{c.levels.askAboutSecureCloud}
                     </span>{" "}
                     <b aria-hidden="true">{"→"}
@@ -172,7 +172,7 @@ export default function Levels() {
                   </a>
                 </td>
                 <td data-c="1">
-                  <a href="#contact" className="lk">
+                  <a href="/contact" className="lk">
                     <span>{c.levels.askAboutPrivateCloud}
                     </span>{" "}
                     <b aria-hidden="true">{"→"}
@@ -180,7 +180,7 @@ export default function Levels() {
                   </a>
                 </td>
                 <td data-c="2">
-                  <a href="#contact" className="lk">
+                  <a href="/contact" className="lk">
                     <span>{c.levels.askAboutOnPremise}
                     </span>{" "}
                     <b aria-hidden="true">{"→"}

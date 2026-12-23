@@ -45,7 +45,7 @@ export default function Contact() {
               </span>{c.contact.anAgreedMeasureOf}
             </li>
           </ul>
-          <a className="btn" href="mailto:hello@rokkun.io">
+          <a className="btn" href="/contact">
             <span className="btn-lb">{c.top.discussYourProject}
             </span>
             <i aria-hidden="true">

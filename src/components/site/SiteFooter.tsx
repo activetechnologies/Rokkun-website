@@ -9,12 +9,10 @@ type FooterLink = { label: string; route?: string; hash?: string; href?: string;
 const linkHref = (l: FooterLink) => l.href ?? href(l.route, l.hash);
 const ext = (l: FooterLink) => (l.external ? { target: '_blank', rel: 'noopener' } : {});
 
-/** `contactPage`: the contact page shows no email address anywhere, and its own phone number. */
+/** No email address is shown anywhere on the site (Akshay, 23 Dec 2026). `contactPage`: no WhatsApp link there. */
 export default function SiteFooter({ contactPage = false }: { contactPage?: boolean }) {
   const s = footer.social;
-  const links = (all: readonly FooterLink[]): FooterLink[] => (contactPage
-    ? all.filter((l) => !l.href?.startsWith('mailto:')).map((l) => (l.href?.startsWith('tel:') ? { label: company.contactPhoneDisplay, href: `tel:${company.contactPhone}` } : l))
-    : [...all]);
+  const links = (all: readonly FooterLink[]): FooterLink[] => all.filter((l) => !l.href?.startsWith('mailto:'));
   return (
     <footer className="fz ga">
       <div className="fz-guides" aria-hidden="true" />
@@ -29,9 +27,6 @@ export default function SiteFooter({ contactPage = false }: { contactPage?: bool
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z" /></svg>
               </a>
               {!contactPage && <>
-              <a href={s.email.href} aria-label={s.email.label}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M3.5 6.5h17v11h-17z" /><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="m3.5 7 8.5 6.5L20.5 7" /></svg>
-              </a>
               <a href={s.whatsapp.href} target="_blank" rel="noopener" aria-label={s.whatsapp.label}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M4.5 19.5l1.1-3.6A7.9 7.9 0 1 1 8.4 18.6z" /></svg>
               </a>

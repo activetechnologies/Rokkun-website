@@ -118,7 +118,7 @@ export default function Bill() {
                 </p>
                 <p className="rv-tt">{c.bill.aCostReviewIn}
                 </p>
-                <a href="#contact" className="lk">
+                <a href="/contact" className="lk">
                   <span>{c.bill.askAboutACloud}
                   </span>{" "}
                   <b aria-hidden="true">{"→"}

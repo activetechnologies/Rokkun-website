@@ -97,7 +97,7 @@ export default function Run() {
           </li>{" "}
         </ol>{" "}
         <div className="qfoot" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.run.askAboutAModernisation}
             </span>{" "}
             <b aria-hidden="true">{"→"}

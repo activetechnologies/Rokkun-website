@@ -236,7 +236,7 @@ export default function Redteam() {
           </div>{" "}
         </div>{" "}
         <div className="qfoot rt-f" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.redteam.askUsToRed}
             </span>{" "}
             <b aria-hidden="true">{"→"}

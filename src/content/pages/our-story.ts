@@ -213,7 +213,7 @@ export const content = {
       questionsAboutRokkun: "Questions about Rokkun",
       beforeWeMeet: "Before we meet.",
       straightAnswersToWhat: "Straight answers to what leaders ask about us before a first call.",
-      stillHaveAQuestion: "Still have a question? Email hello@rokkun.io",
+      stillHaveAQuestion: "Still have a question? Get in touch",
     },
     contact: {
       yourNextStep: "Your next step",

@@ -85,7 +85,7 @@ export default function Signs() {
             <p className="mtext" id="mtext" aria-live="polite">{c.signs.tickTheOnesYou}
             </p>
           </div>{" "}
-          <a href="#contact" className="lk mcta" id="mcta" style={{ "marginTop": "14px" }}>
+          <a href="/contact" className="lk mcta" id="mcta" style={{ "marginTop": "14px" }}>
             <span>{c.top.discussYourAIInitiative}
             </span>{" "}
             <b aria-hidden="true">{"→"}

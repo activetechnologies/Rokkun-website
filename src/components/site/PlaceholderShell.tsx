@@ -6,6 +6,7 @@ import PageShell from './PageShell';
 import type { PagePlan } from './plan-types';
 import { placeholders, placeholderContact } from '@/content/site/placeholders';
 import { company } from '@/content/site/company';
+import { href } from '@/lib/href';
 
 const plan: PagePlan = {
   head: [
@@ -70,7 +71,7 @@ export default function PlaceholderShell({ routeId }: { routeId: string }) {
           <span className="ab-k">{placeholderContact.kicker}</span>
           <h2>{placeholderContact.title}</h2>
           <p className="ab-intro">
-            <a href={`mailto:${company.email}`}>{company.email}</a> · <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
+            <a href={href('contact')}>Contact us</a> · <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
           </p>
         </div>
       </section>

@@ -16,7 +16,7 @@ export interface PlaceholderPage {
 /** The contact block at the end of every holding page (the footer's Contact link lands here). */
 export const placeholderContact = { kicker: 'Contact', title: 'Talk to an engineer' };
 
-const contactCta = { label: 'Get in touch', href: '#contact' };
+const contactCta = { label: 'Get in touch', href: '/contact' };
 
 export const placeholders: Record<string, PlaceholderPage> = {
   'case-studies': {
@@ -27,7 +27,7 @@ export const placeholders: Record<string, PlaceholderPage> = {
       { id: 'by-industry', title: 'By industry', text: 'Case studies grouped by the industry of the client. Coming soon.' },
       { id: 'by-service', title: 'By service', text: 'Case studies grouped by what we built. Coming soon.' },
     ],
-    cta: { label: 'Ask for a case study', href: '#contact' },
+    cta: { label: 'Ask for a case study', href: '/contact' },
   },
   'white-papers': {
     kicker: 'Insights',

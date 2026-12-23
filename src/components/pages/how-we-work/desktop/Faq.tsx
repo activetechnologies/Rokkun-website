@@ -15,7 +15,7 @@ export default function Faq() {
           </h2>{" "}
           <p className="fq-intro" data-rv="">{c.faq.straightAnswersToWhat}
           </p>{" "}
-          <a className="lk fq-ask" href="#contact" data-rv="">
+          <a className="lk fq-ask" href="/contact" data-rv="">
             <span>{c.faq.stillHaveAQuestion}
             </span>{" "}
             <b aria-hidden="true">{"→"}

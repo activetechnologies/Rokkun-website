@@ -383,7 +383,7 @@ export default function Redteam() {
           <a className="rk-src" href="https://cloudsecurityalliance.org/articles/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters" target="_blank" rel="noopener">{c.redteam.riskNamesFromThe}
           </a>
         </p>{" "}
-        <a className="tl" href="#contact">
+        <a className="tl" href="/contact">
           <span>{c.redteam.askUsToRed}
           </span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

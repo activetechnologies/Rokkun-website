@@ -7,7 +7,7 @@ export default function Menu() {
   return (
     <div className="menu" id="menu">
       <div id="menuList" />
-      <a href="#contact" className="btn" style={{ "marginTop": "28px" }} data-close="">
+      <a href="/contact" className="btn" style={{ "marginTop": "28px" }} data-close="">
         <span className="btn-lb">{c.hdr.getInTouch}
         </span>
         <i aria-hidden="true">

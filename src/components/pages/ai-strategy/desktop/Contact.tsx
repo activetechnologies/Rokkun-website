@@ -15,7 +15,7 @@ export default function Contact() {
         <p style={{ "fontSize": "17px", "lineHeight": "1.6", "margin": "20px 0 32px", "maxWidth": "620px" }}>{c.contact.wellShowYouWhere}
         </p>{" "}
         <div style={{ "display": "flex", "gap": "24px", "flexWrap": "wrap", "alignItems": "center" }}>
-          <a href="mailto:hello@rokkun.io" className="btn">
+          <a href="/contact" className="btn">
             <span className="btn-lb">{c.top.discussYourAIInitiative}
             </span>
             <i aria-hidden="true">

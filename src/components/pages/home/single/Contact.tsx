@@ -84,7 +84,7 @@ export default function Contact() {
             <p>{c.contact.tellUsTheResult}
             </p>{" "}
             <div className="nx-row">
-              <a className="nx-btn" href="mailto:hello@rokkun.io">
+              <a className="nx-btn" href="/contact">
                 <span className="b-t btn-lb">{c.hx.discussYourProject}
                 </span>
                 <span className="b-ar" aria-hidden="true">

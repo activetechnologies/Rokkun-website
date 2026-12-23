@@ -184,7 +184,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.weldRejectsReworkHours}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -269,7 +269,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.rejectsEnergyPerUnit}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -354,7 +354,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.firstPassYield}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -441,7 +441,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.scrapMetresLineSpeed}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -453,7 +453,7 @@ export default function Uses() {
                 <p className="pbd-more">
                   <span>{c.uses.notOnTheList}
                   </span>
-                  <a href="#contact" className="lk">
+                  <a href="/contact" className="lk">
                     <span>{c.uses.andAnyOtherMachine}
                     </span>{" "}
                     <b aria-hidden="true">{"→"}
@@ -575,7 +575,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.breakdownsChangeoverTime}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -661,7 +661,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.scrapRateCycleTime}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -747,7 +747,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.rejectsFirstTimeRight}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -759,7 +759,7 @@ export default function Uses() {
                 <p className="pbd-more">
                   <span>{c.uses.notOnTheList}
                   </span>
-                  <a href="#contact" className="lk">
+                  <a href="/contact" className="lk">
                     <span>{c.uses.andAnyOtherMachine2}
                     </span>{" "}
                     <b aria-hidden="true">{"→"}
@@ -870,7 +870,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.unplannedStopsEnergyPer}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -955,7 +955,7 @@ export default function Uses() {
                         <span>{c.uses.youMeasure}
                         </span>{c.uses.fuelPerTonneCO}
                       </p>
-                      <a href="#contact" className="lk">
+                      <a href="/contact" className="lk">
                         <span>{c.uses.discussATwinFor}
                         </span>{" "}
                         <b aria-hidden="true">{"→"}
@@ -967,7 +967,7 @@ export default function Uses() {
                 <p className="pbd-more">
                   <span>{c.uses.notOnTheList}
                   </span>
-                  <a href="#contact" className="lk">
+                  <a href="/contact" className="lk">
                     <span>{c.uses.andAnyOtherMachine3}
                     </span>{" "}
                     <b aria-hidden="true">{"→"}

@@ -114,7 +114,7 @@ export default function Bill() {
               </p>
               <p className="rv-tt">{c.bill.aCostReviewIn}
               </p>
-              <a className="tl" href="#contact">
+              <a className="tl" href="/contact">
                 <span>{c.bill.askAboutACloud}
                 </span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

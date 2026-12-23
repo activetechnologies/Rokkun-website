@@ -19,7 +19,7 @@ export default function Hdr() {
         </a>
         <a href="/about/our-story" className="ul">{c.hdr.about}
         </a>
-        <a href="#contact" className="btn sm">
+        <a href="/contact" className="btn sm">
           <span className="btn-lb">{c.hdr.getInTouch}
           </span>
           <i aria-hidden="true">

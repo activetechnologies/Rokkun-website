@@ -37,7 +37,7 @@ export default function Edge() {
             <p>{c.edge.largeEnoughToCarry}
             </p>{" "}
             <div className="wk-cta">
-              <a className="btn" href="#contact">
+              <a className="btn" href="/contact">
                 <span className="b-t btn-lb">{c.hx.discussYourProject}
                 </span>
                 <span className="b-ar" aria-hidden="true">
@@ -237,7 +237,7 @@ export default function Edge() {
           <p className="hmw-bt">{c.edge.largeEnoughToCarry}
           </p>{" "}
           <div className="wk-cta">
-            <a className="btn" href="#contact">
+            <a className="btn" href="/contact">
               <span className="b-t btn-lb">{c.hx.discussYourProject}
               </span>
               <span className="b-ar" aria-hidden="true">

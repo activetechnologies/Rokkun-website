@@ -115,7 +115,7 @@ export default function Decide() {
         <div className="dc-n" data-rv="">
           <p>{c.decide.onceTargetsAreMet}
           </p>
-          <a href="#contact" className="btn">
+          <a href="/contact" className="btn">
             <span className="btn-lb">{c.top.discussYourAIInitiative}
             </span>
             <i aria-hidden="true">

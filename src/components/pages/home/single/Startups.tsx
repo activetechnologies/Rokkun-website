@@ -76,7 +76,7 @@ export default function Startups() {
                 <button className="sz-pp" id="szNext" type="button" aria-label={c.startups.next}>{"→"}
                 </button>
               </span>
-              <a className="sz-tl" href="#contact">
+              <a className="sz-tl" href="/contact">
                 <span>{c.startups.tellUsYours}
                 </span>
                 <i>{"→"}
