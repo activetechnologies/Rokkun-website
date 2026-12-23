@@ -49,6 +49,10 @@ export const content = {
       ahead: '{t} ahead of you',
       behind: '{t} behind you',
     },
+    others: {
+      eyebrow: 'Other enquiries',
+      title: 'Careers, partnerships and media.',
+    },
   },
 } as const satisfies PageContent;
 
@@ -57,6 +61,14 @@ export const offices = [
   { id: 'in', short: 'India', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', hq: true, at: [12.9, 77.6] },
   { id: 'uk', short: 'UK', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', hq: false, at: [51.5, -0.1] },
   { id: 'us', short: 'US', country: 'United States', city: 'Austin', lines: ['701 Tillery Street', 'Unit 12 1334', 'Austin, Texas 78702'], tz: 'America/Chicago', hq: false, at: [30.27, -97.74] },
+];
+
+/** Careers, partnerships and media. `need` opens the form on that choice, so no email address is shown; without it the card opens the open roles.
+ * When the partner programme page exists, link Partnerships to it in single/Others.tsx. */
+export const others: { id: string; label: string; title: string; text: string; action: string; need?: string }[] = [
+  { id: 'careers', label: 'Careers', title: 'Find a role on our team.', text: 'See the open roles, or add your CV and we show which ones match your experience.', action: 'See open roles' },
+  { id: 'partners', label: 'Partnerships', title: 'Deliver projects together.', text: 'For agencies, consultancies and technology companies whose clients need AI or software engineering.', action: 'Discuss a partnership', need: 'Partnership' },
+  { id: 'media', label: 'Media', title: 'Request a comment or a speaker.', text: 'For journalists, analysts and event organisers who are writing about our work or planning a session.', action: 'Send a media request', need: 'Media request' },
 ];
 
 /** Words and rules the page's script uses. */
@@ -71,6 +83,9 @@ export const form = {
     { label: 'Add engineers', text: 'Remote teams for your roadmap', need: 'Engineers for your team', q: 'Which engineers do you need?', eg: 'For example: two data engineers with Python and AWS experience, for six months from February.' },
     { label: 'Something else', text: 'Data, cloud, testing, security', need: '', q: 'How can we help?', eg: 'For example: we need a security review before a customer audit in April.' },
     { label: 'Apply for a job', text: 'See open roles in Careers', need: '', q: '', eg: '', job: true },
+    /* `other`: not in the list of choices; opened by the links in the "others" section. */
+    { label: 'Partnership', text: '', need: 'Partnership', q: 'What would you like to deliver together?', eg: 'For example: we are a design agency, and a client needs a mobile app built by June. We are looking for an engineering partner.', other: true },
+    { label: 'Media request', text: '', need: 'Media request', q: 'What do you need, and by when?', eg: 'For example: a comment on AI in manufacturing for an article. Our deadline is 14 March.', other: true },
   ],
   labels: { need: 'Area', industry: 'Industry', timing: 'Timing', file: 'File', remove: 'Remove' },
   tooShort: 'Add a little more detail so we can pass this to the right specialist.',
