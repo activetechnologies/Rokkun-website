@@ -1,5 +1,6 @@
 /* put-ai-to-work · desktop · section "build". Words live in src/content/pages/put-ai-to-work.ts. */
 import { content } from '@/content/pages/put-ai-to-work';
+import { href } from '@/lib/href';
 
 const c = content.sections;
 
@@ -489,7 +490,7 @@ export default function Build() {
           <p className="bs-l">
             <span>{c.build.dataCantLeaveYour}
             </span>
-            <a href="#top" className="lk">
+            <a href={href('private-and-sovereign-ai')} className="lk">
               <span>{c.build.privateAndSovereignAI}
               </span>{" "}
               <b aria-hidden="true">{"→"}

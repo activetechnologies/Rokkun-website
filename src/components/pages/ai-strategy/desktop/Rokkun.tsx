@@ -1,5 +1,6 @@
 /* ai-strategy · desktop · section "rokkun". Words live in src/content/pages/ai-strategy.ts. */
 import { content } from '@/content/pages/ai-strategy';
+import { href } from '@/lib/href';
 
 const c = content.sections;
 
@@ -97,7 +98,7 @@ export default function Rokkun() {
             <b aria-hidden="true">{"↓"}
             </b>
           </button>{" "}
-          <a href="#top" className="lk">
+          <a href={href('white-papers')} className="lk">
             <span>{c.rokkun.eightQuestionsToAsk}
             </span>{" "}
             <b aria-hidden="true">{"→"}

@@ -1,5 +1,6 @@
 /* ai-strategy · mobile · section "contact". Words live in src/content/pages/ai-strategy.ts. */
 import { content } from '@/content/pages/ai-strategy';
+import { href } from '@/lib/href';
 
 const c = content.sections;
 
@@ -37,14 +38,14 @@ export default function Contact() {
           <p className="sm">{c.contact.a30MinuteConversation2}
           </p>{" "}
           <div className="lr">
-            <a className="tl" href="#top">
+            <a className="tl" href={href('industries')}>
               <span>{c.contact.seeHowThisWorks}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
             </a>
-            <a className="tl" href="#top">
+            <a className="tl" href={href('data-and-systems')}>
               <span>{c.path.nextPrepareYourData}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

@@ -1,4 +1,5 @@
 /* home · single · section "results". Words live in src/content/pages/home.ts. */
+import { href } from '@/lib/href';
 import { content } from '@/content/pages/home';
 import { asset } from '@/lib/assets';
 
@@ -43,7 +44,7 @@ export default function Results() {
         </div>{" "}
         <div className="ta-tabs" id="taT" role="tablist" />{" "}
         <div className="tm-foot">
-          <a href="#">
+          <a href={href('case-studies')}>
             <span className="lt">{c.results.readTheCaseStudies}
             </span>
             <i aria-hidden="true">{"→"}
