@@ -1,5 +1,6 @@
 /** Contact us: all words, including the ones the page's script shows (the `form` block is passed to it as JSON). */
 import { company } from '@/content/site/company';
+import { industries } from '@/content/site/industries';
 import type { PageContent } from '../types';
 
 export const content = {
@@ -148,16 +149,11 @@ export const form = {
     { id: 'ai', label: 'AI', m: '\\bai\\b|artificial intelligence|machine learning|\\bllms?\\b|chat ?bots?|\\bagents?\\b|copilot|calls? (answered|handled)|(answer|handle|take)\\w* (\\w+ ){0,3}calls|voice (agent|bot|assistant)|automat\\w+|by hand|manual(ly)?' },
     { id: 'product', label: 'New software', m: 'mobile app|web app|\\bmvp\\b|new (product|platform|app)|build (an?|our|the) \\w+|\\bapp\\b|\\bsaas\\b|website|software' },
   ],
+  /** The industries with a page of their own (site/industries.ts), then others the form recognises. */
   industries: [
-    { label: 'Manufacturing', m: 'manufactur\\w+|factory|factories|production line|plant' },
-    { label: 'Healthcare', m: 'health ?care|hospitals?|clinics?|patients?|medical' },
-    { label: 'Fintech', m: 'fintech|banks?|banking|insurance|lending|payments?' },
-    { label: 'Real estate', m: 'real estate|property|properties|tenants?' },
-    { label: 'Legal', m: 'law firm|legal|contracts?' },
-    { label: 'Recruitment', m: 'recruitment|staffing|recruiters?' },
+    ...industries.map(({ name, match }) => ({ label: name, m: match as string })),
     { label: 'Retail', m: 'retail|e-?commerce|stores?|shops?' },
     { label: 'Logistics', m: 'logistics|warehouses?|fleet|shipping|supply chain' },
-    { label: 'Education', m: 'schools?|universit\\w+|students?|edtech' },
   ],
   timing: '\\b(asap|urgent(ly)?|right away|immediately|this (week|month|quarter|year)|next (week|month|quarter|year)|in (the next )?(\\d+|two|three|four|six) (days|weeks|months)|by (january|february|march|april|may|june|july|august|september|october|november|december|q[1-4]|the end of (the )?(month|quarter|year)))\\b',
   /** Job seekers: a message is a job application when it has one of `yes` and none of `no`. */

@@ -26,7 +26,10 @@ scripts, kept exactly as approved. Read this file before changing anything.
    `noindex`, robots.txt disallows everything and `_headers` sends `X-Robots-Tag: noindex`. Do not change this.
 6. **Keep the approved look.** If a change alters a page on purpose, update the visual pictures in the same commit
    (`npm run test:visual -- --update-snapshots`) and say so in the pull request.
-7. Never commit secrets. The site has none: it needs no API keys.
+7. **There is one list of industries**: `src/content/site/industries.ts`. The menu, footer, homepage, Industries overview,
+   industry pages and addresses, contact form, sitemap and llms.txt all read it. Never type a list of industries anywhere
+   else. When an industry is added, every one of these updates by itself; see docs/INDUSTRIES.md for the three files it needs.
+8. Never commit secrets. The site has none: it needs no API keys.
 
 ## Where things are
 
@@ -35,6 +38,8 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `src/config/routes.ts` | Every page: id, address, title, group, status (`live`, `placeholder`, `system`), old names |
 | `src/content/pages/<id>.ts` | All words of a page, grouped by section |
 | `src/components/pages/<id>/` | The page's sections: `desktop/`, `mobile/` (phone and tablet) or `single/` (one layout) |
+| `src/content/industries/` | Words of the industry pages, one file per industry, and `shared.ts` for words they share (docs/INDUSTRIES.md) |
+| `src/components/pages/industry/` | The sections of an industry page: one set for every industry |
 | `src/components/pages/<id>/plan.ts` | The page's CSS and scripts in their approved order (order matters: do not sort) |
 | `src/components/site/` | Page shell (head, SEO, structured data, layout loader), header, footer, holding pages |
 | `src/pages/` | One file per address; each renders `PageShell` |
@@ -66,6 +71,8 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
   `assets/css/pages/<id>/`. Check desktop and phone.
 - **Add a menu item or page link**: add the route in `routes.ts` (status `placeholder` until designed), then link it
   in `navigation.ts` or `footer.ts`.
+- **Link inside a sentence**: write `[words](route-id#section)` in the content file and render it with `LinkedText`.
+- **Add an industry**: docs/INDUSTRIES.md.
 - **Confirm an open fact** (founding year, job openings): update `company.ts` and set `open: false`. A production
   build fails while any fact is open. Facts are never highlighted on the site itself.
 - **Fix a review batch**: see docs/REVIEW.md.
@@ -111,7 +118,7 @@ The contact form is the only server code: `worker/index.ts`, run for `/api/*` on
 
 - [ ] Open facts confirmed in `company.ts` (production build fails until they are)
 - [ ] Privacy policy and terms approved by a lawyer (drafts in `src/content/legal/`), then `legalText` set to `open: false`
-- [ ] Case studies, white papers and industries pages designed, or their links removed
+- [ ] Case studies and white papers pages designed, or their links removed
 - [ ] Production project with `SITE_ENV=production` and the rokkun.io domain
 - [ ] Contact form connected and tested with a real message (`docs/CONTACT-FORM.md`)
 - [ ] `npm run check:seo` with `SITE_ENV=production` passes

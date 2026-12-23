@@ -1,4 +1,5 @@
 /* digital-twin-physical-assets · mobile · section "offer". Words live in src/content/pages/digital-twin-physical-assets.ts. */
+import LinkedText from '@/components/shared/LinkedText';
 import { content } from '@/content/pages/digital-twin-physical-assets';
 
 const c = content.sections;
@@ -357,7 +358,7 @@ export default function Offer() {
         </div>{" "}
         <p className="wl-n rv">
           <b>{c.offer.notSureWhereTo}
-          </b>{" "}{c.offer.wellTellYouWhich}
+          </b>{" "}<LinkedText text={c.offer.wellTellYouWhich} />
         </p>{" "}
         <div className="lr6 rv">
           <p className="nx6-k">{c.offer.dataNotReadyYet}

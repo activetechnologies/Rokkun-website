@@ -66,6 +66,6 @@ const group = (g: string, title: string) => {
 };
 W(path.join(ROOT, 'public/llms.txt'), `# ${company.name}\n\n> ${company.description}\n\nRokkun is based in ${company.city}, India. Contact: the contact page at /contact, or ${company.phoneDisplay}.\n` +
   group('home', 'Start here') + group('enterprise', 'For enterprises: AI transformation') + group('twins', 'For enterprises: digital twins') +
-  group('software', 'For enterprises: AI-first software') + group('startups', 'For tech startups') + group('about', 'About Rokkun'));
+  group('software', 'For enterprises: AI-first software') + group('startups', 'For tech startups') + group('industries', 'Industries') + group('about', 'About Rokkun'));
 
 console.log(`prepare: ${Object.keys(manifest).length} assets, env ${SITE_ENV}, nav ${nav.js.length} bytes`);

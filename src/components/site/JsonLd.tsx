@@ -28,13 +28,11 @@ export default function JsonLd({ route, title, description }: { route: RouteDef;
   }
   graph.push({ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': `${SITE_URL}/#organization` } });
   if (route.parent) {
-    const parent = routeById(route.parent);
+    const trail = [route];
+    while (trail[0].parent) trail.unshift(routeById(trail[0].parent));
     graph.push({
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: parent.id === 'home' ? 'Home' : parent.title, item: SITE_URL + parent.path },
-        { '@type': 'ListItem', position: 2, name: route.title, item: url },
-      ],
+      itemListElement: trail.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.title, item: SITE_URL + r.path })),
     });
   }
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
