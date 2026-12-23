@@ -1,4 +1,4 @@
-/* trust-and-security: the single layout. Section order is the page order. */
+/* trust-and-security: the desktop layout. Section order is the page order. */
 import Top from './single/Top';
 import Data from './single/Data';
 import Certs from './single/Certs';
@@ -7,7 +7,7 @@ import Review from './single/Review';
 import Faq from './single/Faq';
 import Contact from './single/Contact';
 
-export function SinglePart0() {
+export function DesktopPart0() {
   return (
     <>
       <main id="main">
@@ -23,4 +23,4 @@ export function SinglePart0() {
   );
 }
 
-export const parts = [SinglePart0];
+export const parts = [DesktopPart0];

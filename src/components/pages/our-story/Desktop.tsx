@@ -1,4 +1,4 @@
-/* our-story: the single layout. Section order is the page order. */
+/* our-story: the desktop layout. Section order is the page order. */
 import Top from './single/Top';
 import Numbers from './single/Numbers';
 import Why from './single/Why';
@@ -10,7 +10,7 @@ import Trust from './single/Trust';
 import Faq from './single/Faq';
 import Contact from './single/Contact';
 
-export function SinglePart0() {
+export function DesktopPart0() {
   return (
     <>
       <main id="main" className="os">
@@ -29,4 +29,4 @@ export function SinglePart0() {
   );
 }
 
-export const parts = [SinglePart0];
+export const parts = [DesktopPart0];

@@ -1,0 +1,71 @@
+/* About pages on phones and tablets (23 Dec 2026): what the ground-up phone layouts share.
+   Load after ds/rk-about.css, ds/rk-pop.css and the page's own stylesheet, with media="(max-width:980px)".
+   Shared here: the chapter bar and its drawer, drawer titles, the compact figures card, the tick. Behaviour: ds/rk-about-m.js.
+   Everything else on a page is that page's own (css/pages/<id>/..-m.css). */
+.abm{--G:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);display:block}
+.abm :is(ul,ol,dl,dd,figure){margin:0;padding:0;list-style:none}
+:where(.abm) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.abm .ab-hero h1{text-wrap:balance}
+
+/* figures: one compact card, two columns */
+.abm-st{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(23,44,80,.12);border-radius:16px;background:#fff;overflow:hidden}
+.abm-st>*{min-width:0;padding:16px 16px 14px}
+.abm-st>:nth-child(even){border-left:1px solid rgba(23,44,80,.08)}
+.abm-st>:nth-child(n+3){border-top:1px solid rgba(23,44,80,.08)}
+.abm-st>.w{grid-column:1/-1;border-left:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.abm-st>.w>span{margin-top:0}
+.abm-st b{display:block;font:500 26px/1.1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.6px;color:#172C50}
+.abm-st b em{font-style:normal;font-size:16px;letter-spacing:0;color:#143DB2}
+.abm-st>*>span{display:block;margin-top:6px;font:500 13px/1.35 Inter,Arial,sans-serif;color:#172C50}
+.abm-st small{display:block;margin-top:2px;font:400 12px/1.4 Inter,Arial,sans-serif;color:#56627A}
+
+.abm-tk{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:2px;background:#E9EFFE}
+.abm-tk svg{width:10px;height:10px;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* drawers */
+.abm-dt{font:500 20px/1.2 "Space Grotesk",Arial,sans-serif;letter-spacing:-.3px;color:#172C50}
+.abm-dr :is(ul,ol){margin:0;padding:0;list-style:none}
+.abm-dr p{margin:0}
+
+/* chapter bar */
+.abd{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:4px;max-width:calc(100% - 24px);padding:6px;border-radius:12px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 2px rgba(23,44,80,.06),0 12px 32px rgba(23,44,80,.16),inset 0 0 0 1px rgba(23,44,80,.06);transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s linear .5s}
+.abd.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s}
+.abd-c{display:flex;align-items:center;min-width:0;height:44px;padding:0 4px;border:0;border-radius:8px;background:none;color:#172C50;text-align:left;cursor:pointer;transition:background .25s cubic-bezier(.22,1,.36,1)}
+.abd-c:active{background:#F2F4F7}
+.abd-c:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
+.abd-r{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px}
+.abd-r svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.abd-r circle{fill:none;stroke-width:3;stroke:#E9EFFE}
+.abd-r .pr{stroke:url(#abDg);stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:calc(113.1px - 113.1px*var(--p,0))}
+.abd-r b{position:relative;font:600 13px/1 Inter,Arial,sans-serif;color:#172C50}
+.abd-k{overflow:hidden;max-width:80px;margin-left:8px;font:500 14px/1.3 Inter,Arial,sans-serif;white-space:nowrap;transition:max-width .5s cubic-bezier(.22,1,.36,1),opacity .3s,margin .5s cubic-bezier(.22,1,.36,1)}
+.abd-t{overflow:hidden;max-width:0;opacity:0;white-space:nowrap;transition:max-width .5s cubic-bezier(.22,1,.36,1),opacity .3s,margin .5s cubic-bezier(.22,1,.36,1)}
+.abd-t small{display:block;font:500 12px/1.2 Inter,Arial,sans-serif;color:#56627A}
+.abd-t span{display:block;margin-top:2px;overflow:hidden;font:500 14px/1.3 Inter,Arial,sans-serif;text-overflow:ellipsis}
+.abd-u{flex:none;display:grid;place-items:center;width:24px;height:24px;margin:0 6px;border-radius:4px;background:#F2F4F7;transition:background .25s,width .5s cubic-bezier(.22,1,.36,1),margin .5s cubic-bezier(.22,1,.36,1),opacity .2s}
+.abd-u svg{width:12px;height:12px;fill:none;stroke:#172C50;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.abd-c:active .abd-u{background:#172C50}.abd-c:active .abd-u svg{stroke:#fff}
+.abd.wide .abd-k{max-width:0;margin-left:0;opacity:0}
+.abd.wide .abd-t{max-width:168px;margin:0 10px;opacity:1}
+.abd.wide .abd-u{width:0;margin:0;opacity:0}
+.abd .btn{flex:none;height:44px;min-height:44px;white-space:nowrap}
+@media (min-width:600px){.abd.wide .abd-t{max-width:260px}}
+@media (max-width:599px){.abd-t small{display:none}.abd-t span{width:max-content;max-width:128px;margin:0;font-size:13px;white-space:normal}}
+@media (max-width:379px){.abd-k,.abd.wide .abd-t{max-width:0;margin:0;opacity:0}.abd.wide .abd-u{width:24px;margin:0 6px;opacity:1}}
+.abd-l li{border-bottom:1px solid rgba(23,44,80,.1)}
+.abd-l li:last-child{border-bottom:0}
+.abd-l a{display:flex;align-items:center;gap:12px;min-height:56px;font:500 17px/1.25 "Space Grotesk",Arial,sans-serif;color:#172C50;text-decoration:none}
+.abd-l a:focus-visible{outline:2px solid #386AF8;outline-offset:2px;border-radius:4px}
+.abd-l small{flex:none;width:20px;font:500 13px/1 "Space Grotesk",Arial,sans-serif;color:#143DB2}
+.abd-l [aria-current] span{color:#143DB2}
+.abd-l em{margin-left:auto;padding:4px 8px;border-radius:4px;background:#E9EFFE;font:600 12px/1.2 Inter,Arial,sans-serif;color:#143DB2}
+#abCh .rk-pop-b{padding-top:4px;padding-bottom:20px}
+@media (prefers-reduced-motion:reduce){.abd,.abd *{transition:none!important}}
+
+/* options in a drawer: one choice, a tick on the picked one */
+.abm-op{display:grid}
+.abm-op button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0;border:0;border-bottom:1px solid rgba(23,44,80,.1);background:none;font:500 17px/1.3 "Space Grotesk",Arial,sans-serif;color:#172C50;text-align:left;cursor:pointer}
+.abm-op button:last-child{border-bottom:0}
+.abm-op button>i:first-child{flex:none;display:block;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8590A4;transition:box-shadow .25s cubic-bezier(.22,1,.36,1)}
+.abm-op button:is([aria-checked=true],[aria-pressed=true])>i:first-child{box-shadow:inset 0 0 0 6px #143DB2}
+.abm-op button:focus-visible{outline:2px solid #386AF8;outline-offset:-2px;border-radius:4px}
