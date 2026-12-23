@@ -34,7 +34,8 @@ export default function Papers() {
             <label htmlFor={`e-${p.id}`}>{c.email}</label>
             <input id={`e-${p.id}`} name="email" type="email" autoComplete="email" placeholder={c.placeholder} required aria-describedby={`m-${p.id}`} />
             <label className="wp-ck"><input id={`n-${p.id}`} name="updates" type="checkbox" /><span>{c.optIn}</span></label>
-            <p className="wp-msg" id={`m-${p.id}`} role="status" data-bad={c.invalid} data-own={c.workOnly} data-ok={c.previewDone} />
+            <input className="wp-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <p className="wp-msg" id={`m-${p.id}`} role="status" data-bad={c.invalid} data-own={c.workOnly} data-sending={c.sending} data-done={c.done} data-failed={c.failed} data-wait={c.notReady} data-nomail={c.noMail} data-preview={c.previewDone} />
             <button type="submit" className="btn"><span className="btn-lb">{c.send}</span><Arrow /></button>
             <p className="ab-note">{c.note} <a href={href('privacy')}>{c.privacy}</a></p>
           </form>

@@ -1,4 +1,5 @@
 /** White papers: every word of the page. Add a paper to `papers` and its cover, preview and form follow; the newest comes first. */
+import { company } from '../site/company';
 import type { PageContent } from '../types';
 
 export const content = {
@@ -31,6 +32,11 @@ export const content = {
       privacy: 'Privacy policy',
       invalid: 'Enter an email address, such as name@company.com.',
       workOnly: 'Please use your work email. We send papers to company addresses only.',
+      sending: 'Sending…',
+      done: 'The paper is on its way to {email}. If it does not arrive in a few minutes, check your spam folder.',
+      failed: `We could not send the paper. Please try again later, or call ${company.contactPhoneDisplay}.`,
+      notReady: 'This paper is not available by email yet. Please try again later.',
+      noMail: 'That address cannot receive email. Please check the part after the @.',
       previewDone: 'Design preview: nothing was sent. On the live site, the paper would now be on its way to {email}.',
     },
     contact: {
@@ -44,6 +50,8 @@ export const content = {
 
 export interface Paper {
   id: string;
+  /** The full paper's file name in Deskmate, Documents, White papers. The file itself is never in this repository. */
+  file: string;
   topic: string;
   title: string;
   /** One line under the title on the cover. */
@@ -69,6 +77,7 @@ export interface Paper {
 export const papers: readonly Paper[] = [
   {
     id: 'beyond-tool-calling',
+    file: 'Rokkun_White-Paper_Beyond-Tool-Calling_Full.pdf',
     topic: 'Architecture',
     title: 'Beyond Tool Calling',
     line: 'Why AI agents are switching to code mode',
@@ -87,6 +96,7 @@ export const papers: readonly Paper[] = [
   },
   {
     id: 'pre-ai-to-ai-first',
+    file: 'Rokkun_White-Paper_From-Pre-AI-to-AI-First_Full.pdf',
     topic: 'Modernisation',
     title: 'From Pre‑AI to AI‑First',
     line: 'Modernising the software that runs your business',
@@ -105,6 +115,7 @@ export const papers: readonly Paper[] = [
   },
   {
     id: 'built-with-ai',
+    file: 'Rokkun_White-Paper_Built-with-AI-Built-for-AI_Full.pdf',
     topic: 'Software',
     title: 'Built with AI, Built for AI',
     line: 'How AI changes the way software is made and what it can do',
@@ -123,6 +134,7 @@ export const papers: readonly Paper[] = [
   },
   {
     id: 'pilots-to-production',
+    file: 'Rokkun_White-Paper_Why-Most-AI-Pilots-Never-Reach-Production_Full.pdf',
     topic: 'Operations',
     title: 'Why most AI pilots never reach production',
     line: 'The gaps that stall good ideas, and how to close them',
@@ -141,6 +153,7 @@ export const papers: readonly Paper[] = [
   },
   {
     id: 'cost-per-outcome',
+    file: 'Rokkun_White-Paper_Measuring-AI-by-Cost-per-Outcome_Full.pdf',
     topic: 'Return',
     title: 'Measuring AI by cost per outcome',
     line: 'A better number than the price of a token',
@@ -159,6 +172,7 @@ export const papers: readonly Paper[] = [
   },
   {
     id: 'governing-ai-agents',
+    file: 'Rokkun_White-Paper_Governance-for-AI-Agents_Full.pdf',
     topic: 'Governance',
     title: 'Governance for AI agents',
     line: 'Control that matches what each agent is allowed to do',
@@ -177,6 +191,7 @@ export const papers: readonly Paper[] = [
   },
   {
     id: 'data-ready-for-ai',
+    file: 'Rokkun_White-Paper_Is-Your-Data-Ready-for-AI_Full.pdf',
     topic: 'Data',
     title: 'Is your data ready for AI?',
     line: 'What ready means, one use case at a time',
