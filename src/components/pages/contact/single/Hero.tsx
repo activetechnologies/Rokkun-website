@@ -20,12 +20,12 @@ export default function Hero() {
         <div className="ab-card ct-card" id="ctCard" data-step="1">
           <div className="ct-top">
             <button type="button" className="ct-back" id="ctBack" hidden><i aria-hidden="true">←</i>{c.back}</button>
-            <b>{c.card}</b>
+            <b id="ctCardT">{c.card}</b>
           </div>
           <form className="ct-s" id="ctS1" noValidate>
             <h2 className="ct-h" id="ctH0">{c.start}</h2>
             <div className="ct-needs" id="ctNeeds" role="group" aria-labelledby="ctH0">
-              {form.needs.map((n) => <button key={n.label} type="button" data-job={n.job ? '' : undefined}><b>{n.label}</b><span>{n.text}</span></button>)}
+              {form.needs.map((n) => <button key={n.label} type="button" data-job={n.job ? '' : undefined} data-other={n.other ? '' : undefined}><b>{n.label}</b><span>{n.text}</span></button>)}
             </div>
             <div id="ctAsk" hidden>
               <label className="ct-h" id="ctMsgL" htmlFor="ctMsg">{form.needs[4].q}</label>
