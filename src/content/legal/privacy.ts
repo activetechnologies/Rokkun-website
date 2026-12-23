@@ -71,7 +71,7 @@ export const privacy: LegalDoc = {
           '**DigitalOcean** hosts our internal customer system.',
           '**Anthropic** provides the AI model that reads contact form messages.',
           '**Resend** and our company email provider deliver our emails.',
-          '**Google Fonts** delivers the typefaces on this website, and **jsDelivr** delivers the tool that opens a PDF in your browser. Both receive your IP address. Neither receives your file.',
+          '**jsDelivr** delivers the tool that opens a PDF in your browser. It receives your IP address, but not your file.',
         ] },
         'Links to LinkedIn, WhatsApp and Google Maps open those services, and their own privacy policies apply. We may also share data with our professional advisers, with an authority when the law requires it, or with a buyer if our business is sold.',
       ],
