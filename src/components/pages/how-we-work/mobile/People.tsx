@@ -1,146 +1,55 @@
-/* how-we-work · mobile · section "people". Words live in src/content/pages/how-we-work.ts. */
+/* how-we-work · mobile · section "people": your person and ours meet in the middle as you scroll, with what they do together under them.
+   Words live in src/content/pages/how-we-work.ts. */
 import { content } from '@/content/pages/how-we-work';
-import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
+import { Head } from './Kit';
 
-const c = content.sections;
+const p = content.sections.people;
+
+const sets = [
+  { name: content.sections.ways.growingEnterprises, pairs: [
+    [p.businessSponsor, p.engagementLead, p.agreeTheOutcomeApprove],
+    [p.processOwner, p.businessAnalyst, p.mapHowTheWork],
+    [p.iTAndDataOwners, p.dataAndIntegrationEngineers, p.grantAccessAgreeDefinitions],
+    [p.riskAndCompliance, p.securityAndGovernanceLead, p.setTheGuardrailsThen],
+    [p.teamsWhoUseThe, p.aIEngineers, p.testEachAgentOn],
+  ] },
+  { name: p.techStartups, pairs: [
+    [p.founderOrCTO, p.engagementLead, p.agreeTheOutcomeSet],
+    [p.productOwner, p.techLead, p.setPrioritiesEverySprint],
+    [p.designer, p.productEngineers, p.turnDesignsIntoWorking],
+    [p.dataAndSystemOwners, p.dataAndIntegrationEngineers, p.grantAccessAgreeDefinitions],
+    [p.yourEngineers, p.rokkunEngineers, p.reviewEachOthersCode],
+  ] },
+];
 
 export default function People() {
   return (
-    <section className="s gy" id="people" data-ch="Who you work with">{" "}
-      <div className="w">{" "}
-        <div className="hd">
-          <span className="eb rv">{c.people.whoYouWorkWith}
-          </span>
-          <h2 className="h2 kt">{c.people.seniorPeopleOnBoth}
-          </h2>
-          <p className="ld rv">{c.people.eachPersonOnYour}
-          </p>
-        </div>{" "}
-        <div className="ppm-aud rv" role="radiogroup" aria-label={c.people.showThePairsFor}>
-          <button type="button" role="radio" aria-checked="true" data-a="ent">{c.ways.growingEnterprises}
-          </button>
-          <button type="button" role="radio" aria-checked="false" data-a="st">{c.people.techStartups}
-          </button>
-        </div>{" "}
-        <div className="ppm-set" data-a="ent">
-          <OpenRows>
-<OpenRow group="people-1" n="01" title={c.people.businessSponsor} tag={c.people.yourSide} open>
-<p className="rk-ct-d">{c.people.agreeTheOutcomeApprove}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.engagementLead}
-                    </li>
-                  </ul>
-</OpenRow>
-<OpenRow group="people-1" n="02" title={c.people.processOwner} tag={c.people.yourSide}>
-<p className="rk-ct-d">{c.people.mapHowTheWork}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.businessAnalyst}
-                    </li>
-                  </ul>
-</OpenRow>
-<OpenRow group="people-1" n="03" title={c.people.iTAndDataOwners} tag={c.people.yourSide}>
-<p className="rk-ct-d">{c.people.grantAccessAgreeDefinitions}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.dataAndIntegrationEngineers}
-                    </li>
-                  </ul>
-</OpenRow>
-<OpenRow group="people-1" n="04" title={c.people.riskAndCompliance} tag={c.people.yourSide}>
-<p className="rk-ct-d">{c.people.setTheGuardrailsThen}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.securityAndGovernanceLead}
-                    </li>
-                  </ul>
-</OpenRow>
-<OpenRow group="people-1" n="05" title={c.people.teamsWhoUseThe} tag={c.people.yourSide}>
-<p className="rk-ct-d">{c.people.testEachAgentOn}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.aIEngineers}
-                    </li>
-                  </ul>
-</OpenRow>
-</OpenRows>
-        </div>{" "}
-        <div className="ppm-set" data-a="st" hidden>
-          <OpenRows>
-<OpenRow group="people-2" n="01" title={c.people.founderOrCTO} tag={c.people.yourSide} open>
-<p className="rk-ct-d">{c.people.agreeTheOutcomeSet}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.engagementLead}
-                    </li>
-                  </ul>
-</OpenRow>
-<OpenRow group="people-2" n="02" title={c.people.productOwner} tag={c.people.yourSide}>
-<p className="rk-ct-d">{c.people.setPrioritiesEverySprint}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.techLead}
-                    </li>
-                  </ul>
-</OpenRow>
-<OpenRow group="people-2" n="03" title={c.people.designer} tag={c.people.yourSide}>
-<p className="rk-ct-d">{c.people.turnDesignsIntoWorking}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.productEngineers}
-                    </li>
-                  </ul>
-</OpenRow>
-<OpenRow group="people-2" n="04" title={c.people.dataAndSystemOwners} tag={c.people.yourSide}>
-<p className="rk-ct-d">{c.people.grantAccessAgreeDefinitions}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.dataAndIntegrationEngineers}
-                    </li>
-                  </ul>
-</OpenRow>
-<OpenRow group="people-2" n="05" title={c.people.yourEngineers} tag={c.people.yourSide}>
-<p className="rk-ct-d">{c.people.reviewEachOthersCode}
-                  </p>
-                  <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
-                  </p>
-                  <ul className="rk-ct-o">
-                    <li>{c.people.rokkunEngineers}
-                    </li>
-                  </ul>
-</OpenRow>
-</OpenRows>
-        </div>{" "}
-        <ul className="ppm-tl rv">
-          <li>
-            <b>{c.people.thePeopleWhoScope}
-            </b>{" "}{c.people.weNameWhoIs}
-          </li>
-          <li>
-            <b>{c.people.behindEveryTeam}
-            </b>{" "}{c.people.ourCatalystCouncilOf}
-          </li>
-        </ul>{" "}
-      </div>{" "}
+    <section className="ab-band" id="people">
+      <div className="ab-w">
+        <Head label={p.whoYouWorkWith} title={p.seniorPeopleOnBoth} intro={p.eachPersonOnYour} />
+        <div className="rk-sw hm-sw" role="group" aria-label={p.showThePairsFor} id="hmA">
+          {sets.map((s, i) => <button key={s.name} type="button" aria-pressed={i === 0}>{s.name}</button>)}
+        </div>
+        <p className="hm-cl" aria-hidden="true"><span>{p.yourSide}</span><span>{p.rokkun}</span></p>
+        {sets.map((s, i) => (
+          <ul key={s.name} className="hm-pr" hidden={i > 0}>
+            {s.pairs.map(([you, us, does]) => (
+              <li key={you}>
+                <div>
+                  <b><span className="vh">{p.yourSide}: </span>{you}</b>
+                  <i aria-hidden="true"><svg viewBox="0 0 20 12"><circle cx="7" cy="6" r="5" /><circle cx="13" cy="6" r="5" /></svg></i>
+                  <b><span className="vh">{p.rokkun}: </span>{us}</b>
+                </div>
+                <p>{does}</p>
+              </li>
+            ))}
+          </ul>
+        ))}
+        <div className="hm-pn" data-rv="">
+          <p><b>{p.thePeopleWhoScope}</b> {p.weNameWhoIs}</p>
+          <p><b>{p.behindEveryTeam}</b> {p.ourCatalystCouncilOf}</p>
+        </div>
+      </div>
     </section>
   );
 }

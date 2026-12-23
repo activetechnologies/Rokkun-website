@@ -101,7 +101,33 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/how-we-work/13-m12.css"
+      "src": "ds/rokkun-ds.css",
+      "media": "(max-width:980px)"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-foot.css",
+      "media": "(max-width:980px)"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-about.v-8ee84523.css",
+      "media": "(max-width:980px)"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-pop.css",
+      "media": "(max-width:980px)"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-about-m.css",
+      "media": "(max-width:980px)"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/how-we-work/13-hw-m.css",
+      "media": "(max-width:980px)"
     },
     {
       "kind": "css",
@@ -315,9 +341,40 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/how-we-work/21-m12-js.js",
-      "gate": "m",
-      "id": "m12-js"
+      "src": "ds/rokkun-ds.js",
+      "gate": "m"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-pop.js",
+      "gate": "m"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-about-m.js",
+      "gate": "m"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/how-we-work/21-hw-m.js",
+      "gate": "m"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-about.js",
+      "gate": "m"
     },
     {
       "kind": "run"
