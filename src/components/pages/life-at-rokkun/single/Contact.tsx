@@ -33,6 +33,14 @@ export default function Contact() {
             </span>{" "}
             <b aria-hidden="true">{"→"}
             </b>
+          </a>{" "}
+          <span>{c.contact.wantToJoin}
+          </span>{" "}
+          <a href="/careers" className="ab-lk">
+            <span>{c.contact.seeOpenRoles}
+            </span>{" "}
+            <b aria-hidden="true">{"→"}
+            </b>
           </a>
         </p>{" "}
       </div>{" "}

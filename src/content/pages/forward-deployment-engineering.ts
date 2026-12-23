@@ -440,6 +440,7 @@ export const content = {
       usuallyWithOneCustomer: "Usually with one customer that is waiting to go live. Signed contract to first standup in five business days.",
     },
     contact: {
+      relatedLead: "Need a longer-term team?",
       yourNextStep: "Your next step",
       bringUsTheCustomer: "Bring us the customer waiting to go live.",
       aSpecialistWillLook: "A specialist will look at your product, the deal that's waiting and what their IT team is asking for, and tell you what it would take to get live. If your team can do it without us, we'll say so.",

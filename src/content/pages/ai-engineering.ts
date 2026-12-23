@@ -527,6 +527,7 @@ export const content = {
       seeReleaseAndImprove: "See release and improve",
     },
     contact: {
+      relatedLead: "Testing AI before it ships?",
       yourNextStep: "Your next step",
       bringUsTheFeature: "Bring us the feature, the prototype or the production issue.",
       anAISpecialistWill: "An AI specialist will tell you what it would take to ship it with confidence, and where we'd start. If it isn't ready for AI yet, we'll say so.",

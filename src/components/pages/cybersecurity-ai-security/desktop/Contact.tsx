@@ -1,5 +1,7 @@
 /* cybersecurity-ai-security · desktop · section "contact". Words live in src/content/pages/cybersecurity-ai-security.ts. */
 import { content } from '@/content/pages/cybersecurity-ai-security';
+import { href } from '@/lib/href';
+import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -35,6 +37,14 @@ export default function Contact() {
             </span>
             <a href="/tech-startups/ai-engineering" className="lk">
               <span>{c.offer.aIEngineering}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+            <span>{c.contact.relatedLead}
+            </span>{" "}
+            <a href={href('trust-and-security')} className="lk">
+              <span>{routeById('trust-and-security').title}
               </span>{" "}
               <b aria-hidden="true">{"→"}
               </b>

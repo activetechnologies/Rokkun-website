@@ -1,5 +1,7 @@
 /* forward-deployment-engineering · desktop · section "contact". Words live in src/content/pages/forward-deployment-engineering.ts. */
 import { content } from '@/content/pages/forward-deployment-engineering';
+import { href } from '@/lib/href';
+import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -35,6 +37,14 @@ export default function Contact() {
             </span>
             <a href="/tech-startups/product-and-software-engineering" className="lk">
               <span>{c.offer.productAndSoftwareEngineering}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+            <span>{c.contact.relatedLead}
+            </span>{" "}
+            <a href={href('remote-teams')} className="lk">
+              <span>{routeById('remote-teams').title}
               </span>{" "}
               <b aria-hidden="true">{"→"}
               </b>

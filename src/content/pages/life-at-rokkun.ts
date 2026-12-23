@@ -188,6 +188,8 @@ export const content = {
       stillHaveAQuestion: "Still have a question? Ask us when you apply",
     },
     contact: {
+      wantToJoin: "Want to join us?",
+      seeOpenRoles: "See open roles",
       yourNextStep: "Your next step",
       likeWhatYouSee: "Like what you see? Come build with us.",
       seeTheRolesOpen: "See the roles open now in engineering, design and delivery, and tell us what you want to build.",

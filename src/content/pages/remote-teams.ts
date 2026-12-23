@@ -402,6 +402,7 @@ export const content = {
       stillHaveAQuestion2: "Still have a question? Ask a specialist",
     },
     contact: {
+      relatedLead: "How the work runs?",
       yourNextStep: "Your next step",
       tellUsWhatsOn: "Tell us what’s on your roadmap.",
       aSpecialistWillLook: "A specialist will look at your roadmap, your stack and your team, and suggest the team that gets it built. If one engineer is enough, we'll say so.",

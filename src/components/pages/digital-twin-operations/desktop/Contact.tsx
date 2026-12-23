@@ -1,5 +1,7 @@
 /* digital-twin-operations · desktop · section "contact". Words live in src/content/pages/digital-twin-operations.ts. */
 import { content } from '@/content/pages/digital-twin-operations';
+import { href } from '@/lib/href';
+import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -65,6 +67,14 @@ export default function Contact() {
             </span>
             <a href="/digital-twins/physical-assets" className="lk">
               <span>{c.contact.digitalTwinForPhysical}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+            <span>{c.contact.relatedLead}
+            </span>{" "}
+            <a href={href('data-and-systems')} className="lk">
+              <span>{routeById('data-and-systems').title}
               </span>{" "}
               <b aria-hidden="true">{"→"}
               </b>

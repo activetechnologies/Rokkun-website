@@ -572,6 +572,7 @@ export const content = {
       seeThePlan: "See the plan",
     },
     contact: {
+      relatedLead: "Data not ready yet?",
       yourNextStep: "Your next step",
       startWithOneWorkflow: "Start with one workflow.",
       bringUsTheWork: "Bring us the work that keeps you waiting. A pilot needs four things from you:",

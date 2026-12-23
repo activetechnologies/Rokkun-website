@@ -27,6 +27,10 @@ export default function Contact() {
           <a className="rk-il" href="/tech-startups/cybersecurity-and-ai-security">{c.review.seeCybersecurityAndAI}
           </a>
         </p>{" "}
+        <p className="ab-note">{c.contact.dataCantLeave}{" "}
+          <a className="rk-il" href="/ai-transformation/private-and-sovereign-ai">{c.contact.seePrivateAI}
+          </a>
+        </p>{" "}
       </div>{" "}
     </section>
   );

@@ -1,5 +1,7 @@
 /* product-engineering · desktop · section "contact". Words live in src/content/pages/product-engineering.ts. */
 import { content } from '@/content/pages/product-engineering';
+import { href } from '@/lib/href';
+import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -35,6 +37,14 @@ export default function Contact() {
             </span>
             <a href="/tech-startups/ai-engineering" className="lk">
               <span>{c.problem.aIEngineering}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+            <span>{c.contact.relatedLead}
+            </span>{" "}
+            <a href={href('qa-engineering')} className="lk">
+              <span>{routeById('qa-engineering').title}
               </span>{" "}
               <b aria-hidden="true">{"→"}
               </b>

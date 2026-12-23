@@ -423,6 +423,7 @@ export const content = {
       signedContractToFirst: "Signed contract to first standup in five business days. A fixed fee for a scoped build, or a monthly team for a roadmap that keeps moving.",
     },
     contact: {
+      relatedLead: "Running it in the cloud?",
       yourNextStep: "Your next step",
       bringUsYourSources: "Bring us your sources and the question you cannot answer yet.",
       aDataSpecialistWill: "A data specialist will tell you what it would take, what we'd connect first and what it would cost to run. If a spreadsheet will do for now, we'll say so.",

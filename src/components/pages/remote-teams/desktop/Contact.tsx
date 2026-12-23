@@ -1,5 +1,7 @@
 /* remote-teams · desktop · section "contact". Words live in src/content/pages/remote-teams.ts. */
 import { content } from '@/content/pages/remote-teams';
+import { href } from '@/lib/href';
+import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -35,6 +37,14 @@ export default function Contact() {
             </span>
             <a href="/tech-startups/forward-deployment-engineering" className="lk">
               <span>{c.offer.forwardDeploymentEngineering}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+            <span>{c.contact.relatedLead}
+            </span>{" "}
+            <a href={href('how-we-work')} className="lk">
+              <span>{routeById('how-we-work').title}
               </span>{" "}
               <b aria-hidden="true">{"→"}
               </b>

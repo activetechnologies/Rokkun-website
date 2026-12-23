@@ -28,7 +28,7 @@ export default function Contact() {
           </span>
         </div>{" "}
         <div style={{ "display": "flex", "gap": "28px", "flexWrap": "wrap", "marginTop": "28px", "paddingTop": "24px", "borderTop": "1px solid rgba(23,44,80,.1)" }}>
-          <a href="/#industries-we-know" className="lk">
+          <a href="/industries" className="lk">
             <span>{c.contact.seeHowThisWorks}
             </span>{" "}
             <b aria-hidden="true">{"→"}

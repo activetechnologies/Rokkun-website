@@ -561,6 +561,7 @@ export const content = {
       youOwnAllThe: "You own all the code, IP and documentation. After launch, your team can run it, or we support it under agreed SLAs.",
     },
     contact: {
+      relatedLead: "Adding AI to the work itself?",
       yourNextStep: "Your next step",
       bringUsTheTool: "Bring us the tool, app or system you need built.",
       wellTellYouWhat: "We'll tell you what it takes, how AI fits in, and whether to build, buy or connect. We can start within 2 weeks of sign-off.",
