@@ -16,8 +16,6 @@ export interface PlaceholderPage {
 /** The contact block at the end of every holding page (the footer's Contact link lands here). */
 export const placeholderContact = { kicker: 'Contact', title: 'Talk to an engineer' };
 
-const contactCta = { label: 'Get in touch', href: '/contact' };
-
 export const placeholders: Record<string, PlaceholderPage> = {
   'case-studies': {
     kicker: 'Insights',
@@ -28,17 +26,6 @@ export const placeholders: Record<string, PlaceholderPage> = {
       { id: 'by-service', title: 'By service', text: 'Case studies grouped by what we built. Coming soon.' },
     ],
     cta: { label: 'Discuss your project', href: '/contact' },
-  },
-  'white-papers': {
-    kicker: 'Insights',
-    title: 'White papers',
-    lead: 'What to know before you start. Our first papers are in review.',
-    blocks: [
-      { id: 'ai-strategy', title: 'AI strategy', text: 'Where AI pays back in your business, and how to choose. Coming soon.' },
-      { id: 'data-and-systems', title: 'Data and systems', text: 'Getting your data and systems ready for AI. Coming soon.' },
-      { id: 'running-ai', title: 'Running AI', text: 'Keeping AI accurate, safe and affordable in daily use. Coming soon.' },
-    ],
-    cta: contactCta,
   },
   'not-found': {
     kicker: '404',

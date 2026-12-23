@@ -75,6 +75,9 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 - **Add an industry**: docs/INDUSTRIES.md.
 - **Confirm an open fact** (founding year, job openings): update `company.ts` and set `open: false`. A production
   build fails while any fact is open. Facts are never highlighted on the site itself.
+- **Add a white paper**: add it to `papers` in `src/content/pages/white-papers.ts` and draw its cover in
+  `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Name
+  the pages it fits in `pages`; each of those pages shows it with `<PaperLink page="<route-id>" />` after its questions.
 - **Fix a review batch**: see docs/REVIEW.md.
 
 ## Adding a page

@@ -1,4 +1,5 @@
 /* data-engineering · mobile · section "faq". Words live in src/content/pages/data-engineering.ts. */
+import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/data-engineering';
 
 const c = content.sections;
@@ -327,6 +328,7 @@ export default function Faq() {
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>{" "}
+        <PaperLink page="data-engineering" />
       </div>{" "}
     </section>
   );

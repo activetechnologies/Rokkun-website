@@ -1,4 +1,5 @@
 /* data-and-systems · desktop · section "faq". Words live in src/content/pages/data-and-systems.ts. */
+import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/data-and-systems';
 
 const c = content.sections;
@@ -53,6 +54,7 @@ export default function Faq() {
           <div className="fq-list" id="faqList" />
         </div>{" "}
       </div>{" "}
+      <PaperLink page="data-and-systems" />
     </section>
   );
 }
