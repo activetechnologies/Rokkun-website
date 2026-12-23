@@ -126,7 +126,7 @@ export const papers: readonly Paper[] = [
     topic: 'Operations',
     title: 'Why most AI pilots never reach production',
     line: 'The gaps that stall good ideas, and how to close them',
-    summary: 'The model is rarely what fails. A look at the integration, evaluation and operations gaps that stall pilots, and how to close them.',
+    summary: 'Pilots stall over data, connections, testing and ownership. How to spot each gap early, and how to close it.',
     readers: 'For CIOs and operations leaders',
     issued: '2026-09',
     short: 'A pilot shows that AI can do a task once, on tidy examples. Production asks for more: real data, connected systems, testing on hard cases, and someone who owns the result. Plan for those from the first week and the pilot becomes the first release.',
