@@ -1,12 +1,14 @@
 /* Homepage "Who we are". Moved by js/pages/home/who.js; without it, or with reduced motion, everything shows at once.
-   Sizes follow the site standard: headline 48 / 32px, figures 40 / 26px, labels 15 / 13px. */
+   The headline fills a whole screen, so it is a step above the 48 / 32px section headlines: 56 / 40 / 34px,
+   and on a short screen it shrinks with the hero, so the hero always leads.
+   Figures 40 / 26px and labels 15 / 13px follow the site standard. */
 #who{position:relative;padding:0;background:#fff;color:#172C50;--ln:rgba(23,44,80,.12);--e:cubic-bezier(.22,1,.36,1)}
 .who-stage{position:relative;overflow:clip}
 .who-sun{position:absolute;inset:0;opacity:.4;background:radial-gradient(90% 130% at 100% 110%,#FFF3E2 0%,#EEF2FA 70%,#fff 100%);-webkit-mask-image:linear-gradient(100deg,transparent 18%,#000 78%);mask-image:linear-gradient(100deg,transparent 18%,#000 78%)}
 .who-sun canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .who-frame{position:relative;width:min(1152px,100%);margin-inline:auto;display:grid;grid-template-rows:minmax(0,1fr) auto}
 .who-say{padding:96px 36px}
-#who h2{margin:12px 0 0;font:500 48px/1.08 'Space Grotesk',Arial,sans-serif;letter-spacing:-1.3px;color:#172C50}
+#who h2{margin:12px 0 0;font:500 clamp(48px,min(4.4vw,7.5vh),56px)/1.07 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#172C50}
 .who-l{display:block;max-width:18em;text-wrap:balance}
 .who-l+.who-l{margin-top:.34em}
 /* one wide blue gradient lies behind all the words; who.js moves it through them */
@@ -35,8 +37,9 @@
 /* the two faint side lines of the page, as in every section */
 @media (min-width:981px){.who-stage::after{content:"";position:absolute;inset:0;pointer-events:none;--gx:min(540px,calc(50% - 40px));background:linear-gradient(rgba(23,44,80,.06),rgba(23,44,80,.06)) calc(50% - var(--gx) - 36px) 0/1px 100% no-repeat,linear-gradient(rgba(23,44,80,.06),rgba(23,44,80,.06)) calc(50% + var(--gx) + 36px) 0/1px 100% no-repeat}}
 @media (max-width:1151px){.who-say{padding-inline:40px}#who li{padding-inline:28px}#who li:first-child{padding-left:40px}}
-@media (max-width:980px){#who h2{font-size:32px;letter-spacing:-.8px}.who-say{padding-block:64px}}
+@media (max-width:980px){#who h2{font-size:40px}.who-say{padding-block:64px}}
 @media (max-width:640px){
+#who h2{font-size:min(34px,9.6vw)}
 .who-say{padding-inline:20px}
 #who ul{grid-template-columns:minmax(0,1fr);margin:0 20px}
 #who li,#who li:first-child{display:flex;align-items:baseline;gap:16px;padding:16px 0}
