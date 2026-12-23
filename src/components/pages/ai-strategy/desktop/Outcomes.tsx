@@ -15,7 +15,7 @@ export default function Outcomes() {
             <h2 className="h2" data-rv="">{c.outcomes.youLeaveWithA}
             </h2>{" "}
             <div id="leave" data-stagger="" style={{ "marginTop": "28px" }} />{" "}
-            <p data-rv="" style={{ "margin": "16px 0 0", "fontSize": "14px", "color": "var(--ink)", "fontWeight": "500" }}>{c.outcomes.everyOutputIsYours}
+            <p data-rv="" style={{ "margin": "16px 0 0", "fontSize": "15px", "color": "var(--ink)", "fontWeight": "500" }}>{c.outcomes.everyOutputIsYours}
             </p>{" "}
           </div>{" "}
           <div className="media" data-rv="" aria-label={c.outcomes.sampleBoardInvestmentCase}>{" "}

@@ -88,6 +88,7 @@ html body .rk-row-h h3:not(#_){margin:0;font:500 18px/1.3 "Space Grotesk",Arial,
 .rk-row[open]::before{transform:none}
 .rk-row-p{padding:0 0 20px}
 .rk-row-p :where(p,ul){margin:0;padding:0}
+.rk-row-p :where(p){font-size:15px;line-height:1.55}
 .rk-row-p .rk-ct-d{font-size:15px;line-height:1.55}
 .rk-row-p .rk-ct-s{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.rk-row-x,.rk-row-x::before,.rk-row-x::after,.rk-row::before{transition:none}}

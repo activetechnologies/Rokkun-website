@@ -1414,7 +1414,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .sg .fk input:checked~span:last-child{color:var(--ink)}
 .sg-f{display:flex;align-items:center;gap:16px;margin:4px -20px 0;padding:18px 20px;border-top:1px dashed var(--dash);background:linear-gradient(180deg,rgba(247,248,251,0),#F7F8FB)}
 .sg-f>b{flex:none;font:500 40px/1 var(--sg);letter-spacing:-1.6px;color:var(--bl);font-variant-numeric:tabular-nums}
-.sg-f p{font-size:13.5px;line-height:1.45;color:var(--bd)}
+.sg-f p{font-size:13px;line-height:1.45;color:var(--bd)}
 .rm{margin:48px 0 24px}
 .hd2{margin-bottom:24px}
 .h3b{font:500 24px/1.2 var(--sg);letter-spacing:-.5px;color:var(--ink);text-wrap:balance}

@@ -15,7 +15,7 @@
 .oxs-sub{margin-top:72px;padding-top:64px;border-top:1px dashed rgba(23,44,80,.16)}
 .oxs-sub .oxs{margin-top:48px}
 .oxs-sub .head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 64px;align-items:end}
-.oxs-sub .head>p{margin:0;font-size:17px;line-height:1.6;color:#4A5568}
+.oxs-sub .head>p{margin:0;font-size:18px;line-height:1.55;color:#4A5872}
 .oxs-sub .eb{margin-bottom:16px}
 @media(max-width:1180px){.oxs-sub .head{grid-template-columns:1fr}}
 .oxs-h3{font:500 clamp(28px,3vw,36px)/1.12 'Space Grotesk',Arial,sans-serif;letter-spacing:-.8px;color:#172C50;margin:0;text-wrap:balance}

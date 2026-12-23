@@ -1691,7 +1691,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .ly5-ui li s{text-decoration:none;font:500 13px/1.4 var(--in);color:#2F6B33}
 .ly5-ui .q{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(23,44,80,.14);border-radius:4px;font:400 14px/1.4 var(--in);color:var(--ink)}
 .ly5-ui .q svg{flex:none;width:15px;height:15px;fill:none;stroke:#6B7790;stroke-width:1.6;stroke-linecap:round}
-.ly5-ui p.a{margin:10px 0 0;font:400 14px/1.5 var(--in);color:#4A5872}
+.ly5-ui p.a{margin:10px 0 0;font:400 13px/1.5 var(--in);color:#4A5872}
 .ly5-ui .t{margin:0;font:500 16px/1.35 var(--sg);color:var(--ink)}
 .ly5-ui .btns{display:flex;gap:6px;margin-top:12px}
 .ly5-ui .btns span{font:500 13px/1 var(--in);padding:8px 12px;border-radius:4px;background:#F2F4F7;color:var(--ink)}
