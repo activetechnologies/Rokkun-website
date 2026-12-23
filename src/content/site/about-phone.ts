@@ -13,7 +13,7 @@ export const aboutPhone = {
   dragToCompare: 'Drag to compare partner sizes',
   partnerSize: 'Partner size',
   /** Trust and security */
-  appliesTo: 'Applies to',
+  change: 'Change',
   answered: '4 of 4 answered',
   /** Careers */
   allTeams: 'All teams',

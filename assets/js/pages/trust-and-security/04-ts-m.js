@@ -1,5 +1,5 @@
-/* Trust and security on phones and tablets (23 Dec 2026): the record's route and its drawer, the standards that
-   apply where your users are, the questionnaire bar. The document checklist is counted by 03-ts.js. Helpers: ds/rk-about-m.js (RK.m). Does nothing on desktop. */
+/* Trust and security on phones and tablets (23 Dec 2026): the record's route and its drawer, the promises and the region filter,
+   the questionnaire bar. The document checklist is counted by 03-ts.js. Helpers: ds/rk-about-m.js (RK.m). Does nothing on desktop. */
 (function () {
   'use strict';
   var route = document.getElementById('tmRt');
@@ -37,25 +37,35 @@
   $('tmBk').addEventListener('click', function () { show(at - 1, -1); });
   $('tmNx').addEventListener('click', function () { if (at === S.length - 1) pop.close(); else show(at + 1, 1); });
 
-  /* where the users are lights the standards that apply there; a tap on a standard opens it */
-  var opts = $$('#tmRo button'), stds = $$('.tm-sd button'), held = $$('.tm-ce li').length, total = held + stds.length;
-  var names = { in: 'India', eu: 'the EU and UK', us: 'the United States', ae: 'the UAE' };
-  function region(k) {
-    var r = opts[k].dataset.r, n = held;
-    opts.forEach(function (o, i) { o.setAttribute('aria-checked', i === k); o.tabIndex = i === k ? 0 : -1; });
-    stds.forEach(function (b) {
-      var ok = r === 'all' || b.dataset.r === 'all' || b.dataset.r === r;
-      b.classList.toggle('no', !ok); if (ok) n++;
+  /* three promises, and where the users are */
+  var tabs = $$('#tmCt button'), panels = $$('.tm-cp>div'), items = $$('.tm-cp li'), names = { all: 'everywhere', in: 'India', eu: 'the EU and UK', us: 'the United States', ae: 'the UAE' };
+  function tier(k) { m.pick(tabs, panels, k); m.swap(panels[k].querySelectorAll('li:not([hidden])')); }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { tier(i); }); });
+  m.keys($('tmCt'), tier);
+  m.pick(tabs, panels, 0);
+  var reg = RK.pop($('tmRd')), opts = $$('#tmRo button');
+  function region(b) {
+    var r = b.dataset.r, n = 0;
+    opts.forEach(function (o) { o.setAttribute('aria-checked', o === b); });
+    items.forEach(function (x) {
+      var ok = r === 'all' || x.dataset.r === 'all' || x.dataset.r === r;
+      x.hidden = !ok; x.classList.toggle('hit', r !== 'all' && x.dataset.r === r); if (ok) n++;
     });
-    $('tmCo').textContent = r === 'all' ? 'All ' + total + ' standards, the two certificates included.' : n + ' of ' + total + ' standards apply to users in ' + names[r] + ', the two certificates included.';
+    $('tmRgN').textContent = b.textContent;
+    $('tmCo').textContent = r === 'all' ? 'Showing all ' + items.length + ' standards.' : n + ' of ' + items.length + ' standards apply to users in ' + names[r] + '.';
   }
-  opts.forEach(function (o, i) { o.addEventListener('click', function () { region(i); }); });
-  m.keys($('tmRo'), region);
-  region(0);
-  var std = RK.pop($('tmSd')), infos = $$('.tm-si');
-  stds.forEach(function (b, i) {
-    b.addEventListener('click', function () { infos.forEach(function (x, j) { x.hidden = j !== i; }); std.open(b); });
+  region(opts[0]);
+  $('tmRg').addEventListener('click', function () { reg.open(this); });
+  opts.forEach(function (o) {
+    o.addEventListener('click', function () {
+      region(o);
+      /* show the promise that has a rule for this region, when the open one has none */
+      var k = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      if (o.dataset.r !== 'all' && !panels[k].querySelector('.hit')) k = 1;
+      setTimeout(function () { reg.close(); tier(k); }, 220);
+    });
   });
+  m.keys($('tmRo'), function () {});
 
   /* the bar fills as the sheet arrives */
   var q = $('tmQ');

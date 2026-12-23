@@ -3,7 +3,7 @@ import AboutDock from '@/components/shared/AboutDock';
 import { content } from '@/content/pages/trust-and-security';
 import Top from './single/Top';
 import Data, { StopDrawer } from './mobile/Data';
-import Certs, { StandardDrawer } from './mobile/Certs';
+import Certs, { RegionDrawer } from './mobile/Certs';
 import Answers from './mobile/Answers';
 import Review from './mobile/Review';
 import Faq from './single/Faq';
@@ -32,7 +32,7 @@ export function MobilePart0() {
         <Contact />
       </main>
       <StopDrawer />
-      <StandardDrawer />
+      <RegionDrawer />
       <AboutDock chapters={chapters} />
     </>
   );
