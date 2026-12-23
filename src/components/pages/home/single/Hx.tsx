@@ -1,14 +1,12 @@
 /* home · single · section "hx". Words live in src/content/pages/home.ts. */
 import { content } from '@/content/pages/home';
-import SvgHxGlass148c17d0 from '@/components/graphics/SvgHxGlass148c17d0';
 
 const c = content.sections;
 
 export default function Hx() {
   return (
     <section className="hx" id="hx">{" "}
-      <div className="hx-bg" />
-      <SvgHxGlass148c17d0 />{" "}
+      <div className="hx-bg" aria-hidden="true" />
       <div className="hx-main">
         <div className="wrap">{" "}
           <h1 className="rk-hl">
