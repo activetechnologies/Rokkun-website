@@ -51,10 +51,6 @@ export const content = {
       moveIntro: "We find the right use cases, get your data ready, build AI into the tools your teams use and keep it running. You approve each step before the next begins.",
       moveHow: "How Rokkun MOVE works",
       moveYouDecide: "You decide",
-      movePriceTitle: "Pay for AI agents by the value they deliver.",
-      movePriceCheck: "Value checked at month three",
-      movePriceEnd: "Cost spread over 24 months",
-      movePriceLink: "How outcome-based pricing works",
       moveYouGet: "You get",
       industriesWeKnowWell: "Industries we know well",
       alsoForEnterprises: "Also for enterprises",
@@ -234,10 +230,10 @@ export const content = {
   },
 } as const satisfies PageContent;
 
-/** The four Rokkun MOVE rows in "AI transformation for enterprises". */
+/** The four Rokkun MOVE rows in "AI transformation for enterprises". `means` is what the letter stands for, as on How we work. */
 export const moveSteps = [
   {
-    letter: "M", title: "AI Strategy", gain: "Know which AI projects are worth paying for", time: "4 to 6 weeks", route: "ai-strategy",
+    letter: "M", title: "AI Strategy", gain: "Know which AI projects are worth paying for", means: "Measure", route: "ai-strategy",
     problem: "We can’t tell which AI spend is paying off.",
     text: "We study how the work runs today, find where AI would pay back most and put an expected return on each use case.",
     get: ["A ranked list of AI projects, with expected value", "A costed roadmap your board can review", "Today’s numbers, to measure every result against"],
@@ -245,7 +241,7 @@ export const moveSteps = [
     link: "See AI Strategy",
   },
   {
-    letter: "O", title: "Prepare your data and systems", gain: "Give AI data it can trust and systems it can reach", time: "Weeks to a few months", route: "data-and-systems",
+    letter: "O", title: "Prepare your data and systems", gain: "Give AI data it can trust and systems it can reach", means: "Organise", route: "data-and-systems",
     problem: "Our data sits in a dozen systems.",
     text: "We connect those systems, clean the data and agree one set of business numbers, so AI works from facts your teams trust.",
     get: ["Your core systems connected, tested on live data", "Clean data that stays up to date", "One agreed set of business numbers"],
@@ -253,7 +249,7 @@ export const moveSteps = [
     link: "See how we prepare data and systems",
   },
   {
-    letter: "V", title: "Put AI to work", gain: "Prove it on live work with a small team first", time: "A few weeks to a few months", route: "put-ai-to-work",
+    letter: "V", title: "Put AI to work", gain: "Prove it on live work with a small team first", means: "Validate", route: "put-ai-to-work",
     problem: "We match invoices to orders by hand.",
     text: "We build AI that reads both and flags the mismatches, inside the tools your finance team already uses. A small group tries it on live work first.",
     get: ["AI working in the tools you already use", "A weekly report on time, cost and errors", "Controls your risk team can sign off"],
@@ -261,7 +257,7 @@ export const moveSteps = [
     link: "See how we put AI to work",
   },
   {
-    letter: "E", title: "Run and scale", gain: "Take it to more teams and keep the return growing", time: "Ongoing", route: "run-and-scale",
+    letter: "E", title: "Run and scale", gain: "Take it to more teams and keep the return growing", means: "Evolve", route: "run-and-scale",
     problem: "Our AI answers are drifting over time.",
     text: "We watch accuracy and running cost, fix drift early and bring more teams on board.",
     get: ["Rollout and training for more teams", "Regular reviews of accuracy, cost and use", "Support agreed for each system"],
