@@ -4,65 +4,7 @@
 html body #signs .stat>b{flex:none;white-space:nowrap}
 .plat li{white-space:nowrap}
 @media (min-width:981px) and (max-width:1240px){html body #offer .ui-pipe{grid-template-columns:96px minmax(28px,1fr) auto}}
-.csx-tools .chip{color:#8590A4}
 /* case study v2 (11 Dec 2026): case file with story rail and before/after readiness panel */
-.csx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px}
-.csx-head .h2{max-width:640px}
-.csx-note{margin:0;max-width:300px;font-size:14px;line-height:1.55;color:var(--mut)}
-.csx{overflow:hidden}
-.csx-top{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;padding:18px 32px;border-bottom:1px solid rgba(23,44,80,.08)}
-.csx-meta,.csx-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
-.csx-k{font:500 12px Inter,Arial,sans-serif;color:var(--mut);margin-right:4px}
-.csx-meta .csx-ph{font:500 14px Inter,Arial,sans-serif}
-.csx-dot{width:3px;height:3px;border-radius:50%;background:#C3CBDA}
-.csx-tools .chip{font-size:12px;padding:4px 9px}
-.csx-ph{color:#8590A4}
-.csx-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.csx-story{padding:40px 48px 40px 32px}
-.csx-h{margin:0 0 32px;font:500 clamp(26px,2.6vw,32px)/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.6px;color:var(--ink)}
-.csx-rail{position:relative;list-style:none;margin:0;padding:0 0 0 28px}
-.csx-rail::before,.csx-rail::after{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;border-radius:1px}
-.csx-rail::before{background:rgba(23,44,80,.08)}
-.csx-rail::after{background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform 1.4s var(--E)}
-.csx.in .csx-rail::after{transform:scaleY(1)}
-.csx-rail li{position:relative;padding-bottom:24px}
-.csx-rail li:last-child{padding-bottom:0}
-.csx-rail li::before{content:"";position:absolute;z-index:1;left:-28px;top:4px;width:10px;height:10px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid #D3DAE6;transition:background .3s,border-color .3s,box-shadow .3s}
-.csx.in .csx-rail li::before{background:#386AF8;border-color:#386AF8;box-shadow:0 0 0 4px rgba(56,106,248,.15)}
-.csx.in .csx-rail li:nth-child(2)::before{transition-delay:.45s}.csx.in .csx-rail li:nth-child(3)::before{transition-delay:.9s}
-.csx-st{display:block;margin-bottom:6px;font:500 13px Inter,Arial,sans-serif;color:var(--acc)}
-.csx-rail p{margin:0;font-size:16px;line-height:1.55}
-.csx-q{margin:32px 0 0;padding:24px 0 0;border-top:1px solid rgba(23,44,80,.08)}
-.csx-q blockquote{position:relative;margin:0;padding-left:36px;font:500 20px/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px}
-.csx-q blockquote::before{content:"\201C";position:absolute;left:0;top:-6px;font:500 44px/1 'Space Grotesk',Arial,sans-serif;background:var(--G);-webkit-background-clip:text;background-clip:text;color:transparent}
-.csx-q figcaption{margin-top:10px;padding-left:36px;font-size:14px;color:var(--mut)}
-.csx-story{display:flex;flex-direction:column}
-.csx-panel{display:flex;flex-direction:column;padding:32px;background:var(--grey);border-left:1px solid rgba(23,44,80,.06)}
-.csx-ph-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font:500 15px 'Space Grotesk',Arial,sans-serif;color:var(--ink)}
-.csx-tog{position:relative;display:inline-flex;padding:3px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1)}
-.csx-tog button{position:relative;z-index:1;min-width:58px;padding:5px 10px;border:0;background:none;cursor:pointer;font:500 12px Inter,Arial,sans-serif;color:var(--mut);transition:color .4s}.csx-tog button:hover{color:var(--ink)}.csx-tog button:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-radius:4px}
-.csx-tog::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:4px;background:var(--ink);transition:transform .5s var(--E)}
-.csx-tog .b,.csx-tog .b:hover{color:#fff}
-.csx.done .csx-tog::before{transform:translateX(100%)}
-.csx.done .csx-tog .b{color:var(--mut)}.csx.done .csx-tog .b:hover{color:var(--ink)}.csx.done .csx-tog .a{color:#fff}
-.csx-rows{list-style:none;margin:0;padding:0}
-.csx-rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(23,44,80,.08);font-size:15px;color:var(--ink)}
-.csx-rows li:first-child{border-top:0}
-.csx-rows .chip{position:relative;display:inline-grid;font-weight:500;background:#F9EEDA;color:#7A5410;transition:background .35s,color .35s}
-.csx-rows .chip em{grid-area:1/1;font-style:normal;text-align:center;transition:opacity .3s,transform .35s var(--E)}
-.csx-rows .chip .o{opacity:0;transform:translateY(6px)}
-.csx-rows li.ok .chip{background:#E5F4E4;color:#2F6B33}
-.csx-rows li.ok .chip .g{opacity:0;transform:translateY(-6px)}
-.csx-rows li.ok .chip .o{opacity:1;transform:none}
-.csx-res{margin-top:auto;padding-top:20px;border-top:1px solid rgba(23,44,80,.12);display:grid;gap:6px}
-.csx-big{font:500 48px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-1.5px;color:#C3CBDA;font-variant-numeric:tabular-nums}
-.csx-res .csx-ph{font-size:14px}
-.csx-foot{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 32px;border-top:1px solid rgba(23,44,80,.08)}
-.csx-foot .lk{margin:0}
-.csx-ill{font-size:12px;color:var(--mut)}
-@media (max-width:980px){.csx-head{flex-direction:column;align-items:flex-start;gap:16px}.csx-body{grid-template-columns:1fr}.csx-panel{border-left:0;border-top:1px solid rgba(23,44,80,.06)}.csx-story{padding:32px}}
-@media (max-width:640px){.csx-top,.csx-foot,.csx-story,.csx-panel{padding-left:20px;padding-right:20px}.csx-big{font-size:40px}}
-@media (prefers-reduced-motion:reduce){.csx-rail::after,.csx-rail li::before,.csx-tog::before,.csx-rows .chip,.csx-rows .chip em{transition:none!important}}
 .chk button>span:last-child{transition:transform .25s var(--E)}.chk button:hover>span:last-child{transform:translateX(4px)}
 /* site standards from the homepage (10 Dec 2026) */
 @media(min-width:1240px){html body .rk-hd{padding-left:calc((100% - 1080px)/2)!important;padding-right:calc((100% - 1080px)/2)!important}}

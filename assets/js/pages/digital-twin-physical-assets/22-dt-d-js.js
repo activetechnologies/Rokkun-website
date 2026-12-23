@@ -4,17 +4,6 @@ window.DT={"states": [["Now · 10:42", ["182", "2.1", "88", "41"], ["", "", "", 
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
 function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on();else if(off)off()})},{threshold:th||.3}).observe(el)}
 
-/* hero: the line is mirrored, a forecast shows a queue building, a what-if clears it */
-(function(){var c=$('#tw');if(!c)return;var rs=$$('.tw-r',c),hot=$('.tw-st li.hot',c),T=[],on=false,base=hot?hot.style.getPropertyValue('--l'):'';
- function set(l){if(!hot)return;hot.style.setProperty('--l',l);hot.querySelector('small').textContent=l}
- function reset(){c.classList.remove('fc','wf');rs.forEach(function(r){r.classList.remove('on')});set(base)}
- if(RM){rs.forEach(function(r){r.classList.add('on')});c.classList.add('wf');set('66%');return}
- function cycle(){T.forEach(clearTimeout);T=[];reset();rs[0].classList.add('on');
-  T.push(setTimeout(function(){rs[1].classList.add('on');c.classList.add('fc');set('100%')},1800));
-  T.push(setTimeout(function(){rs[2].classList.add('on');c.classList.remove('fc');c.classList.add('wf');set('66%')},4200));
-  T.push(setTimeout(function(){if(on)cycle()},9000))}
- seen(c,function(){if(!on){on=true;cycle()}},function(){on=false;T.forEach(clearTimeout)},.2)})();
-
 /* what a twin does: four modes, auto-advancing every 7s, pause on hover and with the control */
 (function(){var L=$('.tv-list');if(!L||!window.DT)return;var bs=$$('button',L),card=$('#twv'),fl=$$('.tv-fl li',card),tg=$$('.tv-tg li',card),lab=$('#tvLab'),ft=$('#tvF'),of=$('#tvOf'),pb=$('#tvP'),sgT=$('#tvSgT');
  var S=DT.states,n=bs.length,k=0,t0=0,acc=0,raf=0,hover=false,paused=false,vis=false,T=0,D=7000;
@@ -232,21 +221,6 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
   rows.forEach(function(x){var on=x===row&&open;x.classList.toggle('on',on);x.querySelector('.uhd-h').setAttribute('aria-expanded',on)})})})})();
 (function(){var r=document.getElementById('uhd');if(!r)return;if(!('IntersectionObserver' in window)){r.classList.add('in');return}
  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();setTimeout(function(){r.classList.add('in')},250)}})},{threshold:.25}).observe(r)})();
-/* v69 desktop How we work: step sheet above, rotating step tabs below (timer line, prev / pause / next, n of N) */
-(function(){var w=document.getElementById('hwd');if(!w)return;var rs=[].slice.call(w.querySelectorAll('.hwd-r')),ps=[].slice.call(w.querySelectorAll('.hwd-p')),ct=w.querySelector('.hwk-ct b'),pp=w.querySelector('.hwk-pp');
- var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=8000,cur=0,t0=0,el=0,paused=RM,hover=false,seen=false,raf=0;
- function set(k,f){cur=k;el=0;t0=performance.now();rs.forEach(function(r,i){r.classList.toggle('on',i===k);r.classList.toggle('dn',i<k);var b=r.querySelector('.hwd-b');b.setAttribute('aria-selected',i===k?'true':'false');b.tabIndex=i===k?0:-1;if(f&&i===k)b.focus();r.style.setProperty('--f',i===k&&paused?1:0)});ps.forEach(function(p,i){p.classList.toggle('on',i===k)});if(ct)ct.textContent=k+1}
- function stop(){paused=true;upd()}
- function upd(){pp.classList.toggle('pl',paused);pp.setAttribute('aria-label',paused?'Play':'Pause')}
- function tick(n){raf=requestAnimationFrame(tick);if(paused||hover||!seen){t0=n-el;return}el=n-t0;var f=Math.min(1,el/DUR);rs[cur].style.setProperty('--f',f);if(f>=1)set((cur+1)%rs.length)}
- rs.forEach(function(r,i){var b=r.querySelector('.hwd-b');b.addEventListener('click',function(){stop();set(i)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();set((i+d+rs.length)%rs.length,true)})});
- w.querySelectorAll('.hwd-nx2').forEach(function(b){b.addEventListener('click',function(){stop();set(+b.dataset.k)})});
- w.querySelector('.hwk-pv').addEventListener('click',function(){stop();set((cur-1+rs.length)%rs.length)});
- w.querySelector('.hwk-nx').addEventListener('click',function(){stop();set((cur+1)%rs.length)});
- pp.addEventListener('click',function(){paused=!paused;upd();if(paused)rs[cur].style.setProperty('--f',1);else set(cur)});
- var tr=w.querySelector('.hwk-rw');tr.addEventListener('mouseenter',function(){hover=true});tr.addEventListener('mouseleave',function(){hover=false});
- new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.35}).observe(w);
- set(0);upd();if(!RM)raf=requestAnimationFrame(tick)})();
 /* v73 desktop What a twin does: a machine dropdown and a segmented job switch; the drawing, readings and sample follow */
 (function(){var r=document.getElementById('t3');if(!r)return;var q=function(s,e){return [].slice.call((e||r).querySelectorAll(s))};
  var vs=q('.t3-v'),ds=q('.t3-d'),ms=q('.t3-m'),gss=q('.t3-gs'),k=0,mi=0,

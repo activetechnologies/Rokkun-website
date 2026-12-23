@@ -27,7 +27,7 @@ export const placeholders: Record<string, PlaceholderPage> = {
       { id: 'by-industry', title: 'By industry', text: 'Case studies grouped by the industry of the client. Coming soon.' },
       { id: 'by-service', title: 'By service', text: 'Case studies grouped by what we built. Coming soon.' },
     ],
-    cta: { label: 'Ask for a case study', href: '/contact' },
+    cta: { label: 'Discuss your project', href: '/contact' },
   },
   'white-papers': {
     kicker: 'Insights',

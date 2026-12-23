@@ -24,7 +24,7 @@ export default function Edge() {
             <span aria-hidden="true">{c.edge.on}
             </span>
           </h2>{" "}
-          <p className="wk-sub wk-sub2 wk-ld">{c.edge.experienceHasTaughtUs}
+          <p className="rk-lead wk-sub wk-sub2 wk-ld">{c.edge.experienceHasTaughtUs}
           </p>{" "}
           <p className="wk-sub wk-sub2">{c.edge.everyEngagementStarts}
           </p>{" "}

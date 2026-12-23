@@ -13,7 +13,7 @@ export default function Size() {
           </p>
           <h2 className="h2" data-rv="">{c.size.sizedForHowMid}
           </h2>
-          <p className="sz-p" data-rv="">{c.size.bigTwinSoftwareAssumes}
+          <p className="rk-lead sz-p" data-rv="">{c.size.bigTwinSoftwareAssumes}
           </p>
           <p className="sz-n" data-rv="">{c.size.veryLargePlantsWith}
           </p>

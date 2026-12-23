@@ -13,7 +13,7 @@ export default function Rokkun() {
           </p>
           <h2 className="h2">{c.rokkun.weEngineerWhatSits}
           </h2>
-          <p className="rkw-l">{c.rokkun.mostAIWorkStops}
+          <p className="rk-lead rkw-l">{c.rokkun.mostAIWorkStops}
           </p>
         </div>{" "}
         <ol className="rkw-cols">

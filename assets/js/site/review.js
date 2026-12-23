@@ -144,23 +144,5 @@
     }
     if (a === 'exit') { localStorage.removeItem(ON); host.remove(); stopPick(); }
   });
-  // Open facts (src/content/site/company.ts): outline them so reviewers see what is still unconfirmed.
-  (window.RK_OPEN_FACTS || []).forEach(function (f) {
-    var tip = 'Open fact (' + f.key + '): ' + f.note;
-    f.selectors.forEach(function (sel) {
-      document.querySelectorAll(sel).forEach(function (el) { el.style.outline = '2px dashed #E8B04B'; el.style.outlineOffset = '4px'; el.title = tip; });
-    });
-    if (!f.marks.length) return;
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [], n;
-    while ((n = walker.nextNode())) if (!host.contains(n) && f.marks.some(function (m) { return n.nodeValue.indexOf(m) >= 0; })) nodes.push(n);
-    nodes.forEach(function (t) {
-      var m = f.marks.filter(function (x) { return t.nodeValue.indexOf(x) >= 0; })[0];
-      var i = t.nodeValue.indexOf(m), after = t.splitText(i); after.splitText(m.length);
-      var mark = document.createElement('mark');
-      mark.style.cssText = 'background:#FFF3E2;color:inherit;outline:2px dashed #E8B04B;outline-offset:1px';
-      mark.title = tip; mark.className = 'rk-open-fact';
-      after.parentNode.replaceChild(mark, after); mark.appendChild(after);
-    });
-  });
   render();
 })();

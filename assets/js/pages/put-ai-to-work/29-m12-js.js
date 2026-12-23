@@ -109,23 +109,6 @@ var FL=[{"t": "Customer onboarding", "ind": "Fintech", "s": [["Read ID and docum
 var TK='<svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>';
 var PSN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.2" r="2.6"/><path d="M3 14c.6-2.8 2.6-4.2 5-4.2s4.4 1.4 5 4.2"/></svg>';
 
-/* hero must fit one screen with its facts band: drop the card when it can't */
-(function(){var c=$('#lpc');if(!c)return;function fit(){hx.classList.remove('tight');if(hx.offsetHeight>innerHeight+1)hx.classList.add('tight')}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-
-/* hero: live pilot. Cases arrive one by one and get their outcome; the card moves through three pilots (as desktop) */
-(function(){var c=$('#lpc');if(!c)return;
- var P=[{k:'Live pilot · Fintech',t:'Customer onboarding',n:[184,22],u:['today','sent to staff'],r:[['APP-4821','ID and address verified','Approved','ok'],['APP-4822','Name close to a sanctions entry','Sent to staff','hold'],['APP-4823','Proof of income missing','Details requested','ok']]},
-  {k:'Live pilot · Manufacturing',t:'Quality inspection',n:[2940,31],u:['parts today','sent to staff'],r:[['PART-7710','Within tolerance','Passed','ok'],['PART-7711','Surface scratch, 2.1 mm','Rejected','ok'],['PART-7712','Unclear image, glare','Sent to staff','hold']]},
-  {k:'Live pilot · Finance operations',t:'Invoice matching',n:[612,18],u:['invoices today','sent to staff'],r:[['INV-3307','Matched to PO and receipt','Matched','ok'],['INV-3308','Price differs from PO by 4%','Sent to staff','hold'],['INV-3309','Duplicate of INV-3290','Held','ok']]}];
- var l=$('#lpl'),K=$('#lpk'),Tt=$('#lpt'),N=$('#lpn'),pi=0,T;
- function fill(p,done){K.textContent=p.k;Tt.textContent=p.t;N.innerHTML='<b>'+p.n[0].toLocaleString('en-US')+'</b> '+p.u[0]+' · <b>'+p.n[1]+'</b> '+p.u[1];
-  l.innerHTML=p.r.map(function(r){return '<li class="'+(done?'':'in0')+'"><div class="nm"><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span class="tg2'+(done?' '+r[3]:'')+'">'+TK.replace('<svg','<svg aria-hidden="true"')+'<span>'+(done?r[2]:'Checking')+'</span></span></li>'}).join('')}
- if(RM){fill(P[0],true);return}
- function step(p,k){if(document.hidden){T=setTimeout(function(){step(p,k)},800);return}var li=$$('li',l);
-  if(k===li.length){T=setTimeout(function(){pi=(pi+1)%P.length;fill(P[pi],false);T=setTimeout(function(){step(P[pi],0)},500)},3200);return}
-  var x=li[k];x.classList.remove('in0');T=setTimeout(function(){x.classList.add('scan');var g=$('.tg2',x);g.className='tg2 '+p.r[k][3];$('span',g).textContent=p.r[k][2];T=setTimeout(function(){step(p,k+1)},650)},450)}
- fill(P[0],false);T=setTimeout(function(){step(P[0],0)},1600)})();
-
 /* why pilots stall: one card, In the demo / On live work. First view plays demo, then switches to live once */
 (function(){var d=$('#dl2');if(!d)return;var bs=$$('.sg2 button',d),auto=true;
  function set(m){d.dataset.m=m;bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===m)})}

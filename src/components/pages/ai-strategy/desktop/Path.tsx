@@ -14,7 +14,7 @@ export default function Path() {
             </p>{" "}
             <h2 className="h2" data-rv="">{c.path.strategyReadinessPutAI}
             </h2>{" "}
-            <p data-rv="" style={{ "margin": "22px 0 28px", "lineHeight": "1.65" }}>{c.path.readinessStartsOnceThe}
+            <p className="rk-lead" data-rv="" style={{ "margin": "22px 0 28px", "lineHeight": "1.65" }}>{c.path.readinessStartsOnceThe}
             </p>{" "}
             <a href="/ai-transformation/prepare-your-data-and-systems" className="lk">
               <span>{c.path.nextPrepareYourData}

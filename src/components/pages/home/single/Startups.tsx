@@ -18,7 +18,7 @@ export default function Startups() {
             </h2>
           </div>{" "}
           <div>
-            <p className="sz-lead">{c.startups.fintechHealthcareRealEstate}
+            <p className="rk-lead sz-lead">{c.startups.fintechHealthcareRealEstate}
             </p>
           </div>{" "}
         </div>{" "}

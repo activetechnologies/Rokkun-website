@@ -28,54 +28,6 @@ export default function Top() {
             </i>
           </a>
         </div>{" "}
-        <div className="lpc" id="lpc" data-unique="" aria-label={c.top.livePilotIllustrative}>{" "}
-          <div className="lpc-h">
-            <div>
-              <span id="lpk">{c.top.livePilotFintech}
-              </span>
-              <b id="lpt">{c.top.customerOnboarding}
-              </b>
-            </div>
-            <em id="lps">
-              <i />
-              <span>{c.proof.live}
-              </span>
-            </em>
-          </div>{" "}
-          <p className="lpc-k" id="lpn">
-            <b>{c.top.s184}
-            </b>{" "}{c.top.today}{" "}
-            <b>{c.top.s22}
-            </b>{" "}{c.top.sentToStaff2}
-          </p>{" "}
-          <ul className="lpc-l" id="lpl" />{" "}
-        </div>{" "}
-      </div>{" "}
-      <div className="fb">{" "}
-        <div className="rv" style={{ "--i": "0" }}>
-          <span>{c.top.howLong}
-          </span>
-          <b>{c.top.weeksToMonths}
-          </b>
-        </div>{" "}
-        <div className="rv" style={{ "--i": "1" }}>
-          <span>{c.top.howItsPriced}
-          </span>
-          <b>{c.top.outcomeDriven}
-          </b>
-        </div>{" "}
-        <div className="rv" style={{ "--i": "2" }}>
-          <span>{c.top.whereItStarts}
-          </span>
-          <b>{c.top.aPilotPlan}
-          </b>
-        </div>{" "}
-        <div className="rv" style={{ "--i": "3" }}>
-          <span>{c.top.whatYouOwn}
-          </span>
-          <b>{c.top.allCodeAndPrompts}
-          </b>
-        </div>{" "}
       </div>{" "}
     </section>
   );

@@ -2,16 +2,6 @@ window.OPS={"exp": [{"l": 0, "d": 0.0, "t": "Order entered", "p": "Sales enters 
 (function(){var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
 function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on();else if(off)off()})},{threshold:th||.3}).observe(el)}
-/* hero: the line is mirrored, a forecast shows a queue building, a what-if clears it */
-(function(){var c=$('#tw');if(!c)return;var rs=$$('.tw-r',c),hot=$('.tw-st li.hot',c),T=[],on=false,base=hot?hot.style.getPropertyValue('--l'):'';
- function set(l){if(!hot)return;hot.style.setProperty('--l',l);hot.querySelector('small').textContent=l}
- function reset(){c.classList.remove('fc','wf');rs.forEach(function(r){r.classList.remove('on')});set(base)}
- if(RM){rs.forEach(function(r){r.classList.add('on')});c.classList.add('wf');set('66%');return}
- function cycle(){T.forEach(clearTimeout);T=[];reset();rs[0].classList.add('on');
-  T.push(setTimeout(function(){rs[1].classList.add('on');c.classList.add('fc');set('100%')},1800));
-  T.push(setTimeout(function(){rs[2].classList.add('on');c.classList.remove('fc');c.classList.add('wf');set('66%')},4200));
-  T.push(setTimeout(function(){if(on)cycle()},9000))}
- seen(c,function(){if(!on){on=true;cycle()}},function(){on=false;T.forEach(clearTimeout)},.2)})();
 
 /* what we do samples (play when their panel is on screen) */
 (function(){var v1=$('.dv1');if(v1){var ems=$$('em',v1),n=$('#dv1n'),T=[],TK='<svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>';
@@ -145,10 +135,6 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
    its.forEach(function(it,i){it.dataset.s=keep[i]});L.style.height=mx+'px';void L.offsetHeight;c.classList.remove('aq-ms')}
   fit();if(document.fonts)document.fonts.ready.then(fit);var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(fit,150)});
   new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){fit();run=true;tm=setTimeout(step,600)}else if(!v&&run){run=false;clearTimeout(tm)}},{threshold:.3}).observe(c)})})();
-/* how we work: the AI engineering page swimlane; hovering a step lights its column */
-(function(){var g=document.getElementById('swl');if(!g)return;var cs=[].slice.call(g.querySelectorAll('[data-k]'));
-cs.forEach(function(c){c.addEventListener('mouseenter',function(){g.setAttribute('data-h',c.getAttribute('data-k'))})});
-g.addEventListener('mouseleave',function(){g.removeAttribute('data-h')})})();
 
 /* under the hood: select a part to see its tools; while on screen, each part lights up in turn as a record passes through */
 (function(){var g=document.getElementById('uh2');if(!g)return;var ns=[].slice.call(g.querySelectorAll('[data-i]')).filter(function(e){return e.tagName==='BUTTON'}),cps=[].slice.call(g.querySelectorAll('.uh2-cp')),k=0,tm=0,vis=false,

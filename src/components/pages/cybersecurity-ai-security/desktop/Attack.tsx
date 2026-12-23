@@ -138,14 +138,6 @@ export default function Attack() {
             </div>
           </div>{" "}
         </div>{" "}
-        <div className="qfoot ak-f" data-rv="">
-          <a href="/contact" className="lk">
-            <span>{c.attack.askForAnAttack}
-            </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>
-        </div>{" "}
       </div>{" "}
     </section>
   );

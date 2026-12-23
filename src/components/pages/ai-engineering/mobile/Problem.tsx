@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Problem() {
   return (
-    <section className="s wh" id="problem" data-ch="The gap after the demo">{" "}
+    <section className="s gy" id="problem" data-ch="The gap after the demo">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.problem.theGapAfterThe}

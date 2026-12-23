@@ -88,6 +88,11 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/ai-strategy/08-m12.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-hero-sky.css",
+      "id": "rk-hero-sky"
     }
   ],
   "body": [
@@ -108,6 +113,16 @@ export const plan: PagePlan = {
     },
     {
       "kind": "footer"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-wwd-clean.css",
+      "id": "rk-wwd-clean"
     },
     {
       "kind": "js",
@@ -347,11 +362,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-sky.css",
-      "id": "rk-hero-sky"
     }
   ]
 };

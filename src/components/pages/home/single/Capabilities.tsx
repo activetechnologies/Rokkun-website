@@ -16,7 +16,7 @@ export default function Capabilities() {
             <span style={{ "whiteSpace": "nowrap" }}>{c.capabilities.aIFirst}
             </span>{" "}{c.capabilities.enterprise}
           </h2>{" "}
-          <p className="sk-sub mv-in"><b>{c.capabilities.moveLead}</b>{" "}{c.capabilities.moveIntro}
+          <p className="rk-lead sk-sub mv-in"><b>{c.capabilities.moveLead}</b>{" "}{c.capabilities.moveIntro}
           </p>{" "}
           <p className="mv-how">
             <a className="mv-k" href={href('how-we-work', 'move')}>

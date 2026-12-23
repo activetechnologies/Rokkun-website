@@ -1,22 +1,22 @@
-/* careers · single · section "crDw". Words live in src/content/pages/careers.ts. */
+/* careers · single · section "crDw": the job panel. Words live in src/content/pages/careers.ts; 03-careers.js fills it. */
 import { content } from '@/content/pages/careers';
 
 const c = content.sections;
 
 export default function CrDw() {
   return (
-    <div className="cr-dw" id="crDw" aria-hidden="true">{" "}
-      <div className="cr-dw-s" />{" "}
-      <div className="cr-dw-p" role="dialog" aria-modal="true" aria-labelledby="crDwT">{" "}
+    <div className="cr-dw" id="crDw" aria-hidden="true">
+      <div className="cr-dw-s" />
+      <div className="cr-dw-p" role="dialog" aria-modal="true" aria-labelledby="crDwT">
         <div className="cr-dw-h">
-          <div>
-            <span className="cr-tm" id="crDwEb" />
-            <h3 id="crDwT" />
-          </div>
+          <button type="button" className="cr-bk" id="crBk" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>{c.crDw.backToTheRole}
+          </button>
           <button type="button" className="cr-x" id="crX" aria-label={c.crDw.close} />
-        </div>{" "}
-        <div className="cr-dw-b" id="crDwB" />{" "}
-      </div>{" "}
+        </div>
+        <div className="cr-dw-b" id="crDwB" />
+        <div className="cr-dw-f" id="crDwF" />
+      </div>
     </div>
   );
 }

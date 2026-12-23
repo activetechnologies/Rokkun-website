@@ -12,7 +12,7 @@ export default function Ai() {
           </p>
           <h2 className="h2" data-rv="">{c.ai.reportsCanWaitFor}
           </h2>{" "}
-          <p data-rv="">{c.ai.aIReadsAndActs}
+          <p className="rk-lead" data-rv="">{c.ai.aIReadsAndActs}
           </p>{" "}
         </div>{" "}
         <div className="cmp2 card" id="cmp2" data-rv="" data-in="" role="table" aria-label={c.ai.dataBuiltForReports}>{" "}

@@ -15,7 +15,7 @@ export default function Insights() {
             <h2 className="ix-h2">{c.insights.whereEngineeringIsHeading}
             </h2>
           </div>{" "}
-          <p className="ix-sub">{c.insights.researchEmergingTrendsAnd}
+          <p className="rk-lead ix-sub">{c.insights.researchEmergingTrendsAnd}
           </p>{" "}
         </div>{" "}
         <div className="ix-body">{" "}

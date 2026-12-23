@@ -14,7 +14,7 @@ export default function Top() {
             <i className="hl">{c.top.shipEveryDay}
             </i>
             <i className="hl">
-              <span>{c.top.sleepEveryNight}
+              <span>{c.top.runAtAnyScale}
               </span>
             </i>
           </h1>{" "}

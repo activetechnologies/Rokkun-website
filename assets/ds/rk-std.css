@@ -1,0 +1,28 @@
+/* Site standards used on every page: text beside a headline, cell hover, switches. */
+/* text beside or under a section headline; the two :not(#_) outrank older page rules that use ids */
+html body p.rk-lead:not(#_):not(#_){font:400 18px/1.55 Inter,Arial,sans-serif!important;letter-spacing:0!important;color:#4A5872!important}
+.rk-lead b,.rk-lead span{font-size:inherit!important}
+@media (max-width:980px){html body p.rk-lead:not(#_):not(#_){font-size:16px!important}}
+/* cells in a row of facts or short points: soft background, title moves 4px */
+:is(.hwy-st>div,.aq-fx>li,.rgx-og>li,.tm-st>li,.tiers>div){transition:background .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1)}
+:is(.hwy-st>div,.aq-fx>li,.rgx-og>li,.tm-st>li,.tiers>div) :is(b,h3){transition:transform .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+@media (min-width:981px){
+.hwy-st>div:nth-child(n),.aq-fx>li:nth-child(n),.rgx-og>li:nth-child(n){padding:20px}
+.aq-fx>li:nth-child(n){padding-inline:14px}
+.tm-st>li:nth-child(n){padding-block:16px}
+.rgx-og{border-bottom:1px solid rgba(23,44,80,.1)}
+}
+@media (hover:hover){
+:is(.aq-fx>li,.rgx-og>li):hover{background:#F7F8FB}
+:is(.hwy-st>div,.tm-st>li):hover{background:rgba(255,255,255,.75)}
+.tiers>div:hover{background:rgba(255,255,255,.75);box-shadow:0 0 0 10px rgba(255,255,255,.75)}
+:is(.hwy-st>div,.aq-fx>li,.rgx-og>li,.tm-st>li,.la-ways>li,.tiers>div):hover :is(b,h3){transform:translateX(4px);color:#172C50}
+}
+/* switch: grey group, white pill that slides, gradient line on top */
+#outcomes .roles [role=tablist]{align-items:center}
+#outcomes #roleBtns{position:relative;display:inline-flex!important;gap:2px;padding:4px;border-radius:8px;background:#fff;border:1px solid rgba(23,44,80,.08)}
+#outcomes #roleBtns .pill{position:relative;z-index:1;border:0!important;background:none!important;border-radius:6px!important;padding:10px 16px!important;color:#56627A!important;transition:color .25s cubic-bezier(.22,1,.36,1)}
+#outcomes #roleBtns .pill:hover,#outcomes #roleBtns .pill[aria-selected=true]{color:#172C50!important}
+#outcomes #roleBtns .pill-gl{overflow:hidden;border-radius:6px;background:#F2F4F7;transition:left .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),top .5s cubic-bezier(.22,1,.36,1)}
+#outcomes #roleBtns .pill-gl::before{content:"";position:absolute;top:0;left:2px;right:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}
+@media (prefers-reduced-motion:reduce){.pill-gl,.hwy-st *,.aq-fx *,.rgx-og *,.tm-st *,.tiers *{transition:none!important}}

@@ -12,51 +12,9 @@ function arrows(btns,pick){btns.forEach(function(b,i){b.addEventListener('keydow
 (function(){$$('[data-dtc]').forEach(function(el){var t=+el.dataset.dtc;if(!t||RM)return;el.textContent='0';var done=false;
  onScreen(el,function(){if(done)return;done=true;var t0=performance.now();(function f(n){var u=Math.min(1,(n-t0)/1200),e=1-Math.pow(1-u,3);el.textContent=Math.round(t*e);if(u<1)requestAnimationFrame(f)})(t0)})})})();
 
-/* ---------- hero: prototype versus release candidate, alternating until the visitor picks one ---------- */
-(function(){var h=$('#aeh');if(!h)return;var bs=$$('.aeh-seg button',h),vs=$$('.aeh-v',h),st=$('.aeh-st',h),S=JSON.parse(st.dataset.s),cur=1,t=null,user=false,hover=false;
- function set(k,anim){cur=k;h.dataset.m=k;bs.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false');b.tabIndex=i===k?0:-1});
-  vs.forEach(function(v,i){var tx=JSON.parse(v.dataset.v)[k],ok=JSON.parse(v.dataset.ok)[k],sp=v.querySelector('span');
-   function put(){sp.textContent=tx;v.classList.toggle('ok',ok);v.classList.toggle('no',!ok);v.classList.remove('sw')}
-   if(anim&&!RM){v.classList.add('sw');setTimeout(put,160+i*70)}else put()});
-  function ps(){st.querySelector('span').textContent=S[k];st.classList.toggle('ok',k===1)}
-  if(anim&&!RM)setTimeout(ps,160+vs.length*70);else ps()}
- bs.forEach(function(b,i){b.addEventListener('click',function(){user=true;clearInterval(t);set(i,true)})});
- arrows(bs,function(j){user=true;clearInterval(t);set(j,true)});
- h.addEventListener('mouseenter',function(){hover=true});h.addEventListener('mouseleave',function(){hover=false});
- set(0,false);
- if(!RM)onScreen(h,function(){clearInterval(t);if(!user){setTimeout(function(){if(!user)set(1,true)},900);t=setInterval(function(){if(!user&&!hover)set(cur?0:1,true)},4200)}},function(){clearInterval(t)});
- else set(1,false);
-})();
-
 /* ---------- problem cards: 'Where we start' opens the matching What we do card ---------- */
 $$('a.mfit[data-ok]').forEach(function(a){a.addEventListener('click',function(){var k=+a.dataset.ok,c=$('#offer-'+(k+1));if(!c)return;
  setTimeout(function(){c.classList.add('ae-hl');setTimeout(function(){c.classList.remove('ae-hl')},1600)},500)})});
-
-/* ---------- AI capabilities: the picked cell opens its detail strip under its own row ---------- */
-(function(){var g=$('#acp');if(!g)return;var D=JSON.parse(g.dataset.caps),cs=$$('.cp-c',g),d=$('#cpd'),cur=0;
- function cols(){return getComputedStyle(g).gridTemplateColumns.split(' ').length}
- function place(){var n=cols();cs.forEach(function(c,i){c.style.order=Math.floor(i/n)*10+(i%n)});d.style.order=Math.floor(cur/n)*10+9}
- function fill(k){var x=D[k];$('#cpdN').textContent=x.n;$('#cpdB').textContent=x.b;$('#cpdF').textContent=x.f;$('#cpdK').textContent=x.t;var ul=$('#cpdM');[].slice.call(ul.querySelectorAll('li')).forEach(function(li,i){li.querySelector('em').textContent=x.m[i][0];li.querySelector('.cpm8-x').textContent=x.m[i][1]});
-  var tl=$('#cpdT');tl.textContent='';x.tools.forEach(function(s){var i=document.createElement('i');i.textContent=s;tl.appendChild(i)});d.setAttribute('aria-labelledby','cpc'+k)}
- /* smooth switching: same row = the panel eases to its new height while the content swaps;
-    new row = the panel folds shut, moves under the chosen row and unfolds. The chosen cell is held still on screen. */
- var inr=$('.cpd-in',d),busy=0,tm=[];
- function T(f,ms){tm.push(setTimeout(f,ms))}
- function clr(){tm.forEach(clearTimeout);tm=[]}
- function hold(c,t0,ms){var end=performance.now()+ms;(function f(){var dy=c.getBoundingClientRect().top-t0;if(Math.abs(dy)>.5){window.scrollTo({top:scrollY+dy,behavior:'instant'})}if(performance.now()<end)requestAnimationFrame(f)})()}
- function open(){d.style.height=inr.offsetHeight+'px';d.classList.remove('sw');T(function(){d.style.height='';busy=0},420)}
- function set(k){if(k===cur)return;var n=cols(),same=Math.floor(k/n)===Math.floor(cur/n),c=cs[k];cur=k;
-  cs.forEach(function(x,i){x.classList.toggle('on',i===k);x.setAttribute('aria-expanded',i===k?'true':'false')});
-  if(RM){fill(k);place();return}
-  clr();d.style.height=d.offsetHeight+'px';void d.offsetHeight;d.classList.add('sw');
-  if(same){T(function(){fill(k);place();d.classList.remove('fold');open()},150);return}
-  d.classList.add('fold');var t0=c.getBoundingClientRect().top;
-  T(function(){d.style.height='0px';hold(c,t0,380)},60);
-  T(function(){fill(k);place();hold(c,t0,60);d.classList.remove('fold');void d.offsetHeight;open()},440)}
- cs.forEach(function(c,i){c.addEventListener('click',function(){set(i)})});
- arrows(cs,function(j){set(j)});
- place();addEventListener('resize',place);
-})();
 
 /* ---------- one feature: timeline scrubber (click, arrow keys, prev / next) ---------- */
 
@@ -108,30 +66,8 @@ $$('a.mfit[data-ok]').forEach(function(a){a.addEventListener('click',function(){
 
 
 
-/* How we work swimlane: hovering or focusing any cell lights up that step's whole column */
-(function(){var g=document.getElementById('swl');if(!g)return;var cs=[].slice.call(g.querySelectorAll('[data-k]'));
-cs.forEach(function(c){c.addEventListener('mouseenter',function(){g.setAttribute('data-h',c.getAttribute('data-k'))})});
-g.addEventListener('mouseleave',function(){g.removeAttribute('data-h')})})();
 
 
-/* case studies v2: tabs pick the featured story */
-(function(){var w=document.getElementById('csv');if(!w)return;var ts=[].slice.call(w.querySelectorAll('.csv-t')),ps=[].slice.call(w.querySelectorAll('.csv-p'));
- function go(k,f){ts.forEach(function(t,i){var on=i===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
-  ps.forEach(function(p,i){var on=i===k;if(on){p.hidden=false;requestAnimationFrame(function(){p.classList.add('on')})}else{p.classList.remove('on');p.hidden=true}});if(f)ts[k].focus()}
- ts.forEach(function(t,i){t.addEventListener('click',function(){go(i)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();go((i+n+ts.length)%ts.length,1)}})});
-})();
-/* case studies: the stories play in turn while on screen (8s each); hover pauses; a click or key stops it */
-(function(){var w=document.getElementById('csv');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var ts=[].slice.call(w.querySelectorAll('.csv-t')),stop=false,vis=false;
- function cur(){for(var i=0;i<ts.length;i++)if(ts[i].classList.contains('on'))return i;return 0}
- function restart(t){var p=t.querySelector('.csv-pg');p.style.animation='none';void p.offsetWidth;p.style.animation=''}
- ts.forEach(function(t){var p=t.querySelector('.csv-pg');
-  p.addEventListener('animationend',function(){if(stop||!t.classList.contains('on'))return;var n=ts[(cur()+1)%ts.length];n.click();stop=false;w.classList.add('play');restart(n)});
-  t.addEventListener('click',function(e){if(e.isTrusted){stop=true;w.classList.remove('play')}});
-  t.addEventListener('keydown',function(){stop=true;w.classList.remove('play')})});
- w.addEventListener('mouseenter',function(){w.classList.add('hold')});w.addEventListener('mouseleave',function(){w.classList.remove('hold')});
- new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!stop){if(!w.classList.contains('play')){w.classList.add('play');restart(ts[cur()])}}else if(!vis){w.classList.add('hold')}if(vis)w.classList.remove('hold')},{threshold:.4}).observe(w.querySelector('.csv-st'));
-})();
 
 /* Technologies section, shared component (20 Dec 2026). Desktop. */
 /* 4b · technologies filter: a radio group (click, arrow keys) that marks open source or commercial tools */

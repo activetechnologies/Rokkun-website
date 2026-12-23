@@ -5,4 +5,14 @@
     var f = e.target;
     if (f && f.hasAttribute && f.hasAttribute('data-rk-nosubmit')) e.preventDefault();
   });
+  // Footer: groups fold on phones, and the page being read is marked.
+  document.querySelectorAll('footer .rf-b').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-expanded', String(b.closest('.rf-g').classList.toggle('open')));
+    });
+  });
+  var here = location.pathname.replace(/\/$/, '') || '/';
+  document.querySelectorAll('footer .rf-l a').forEach(function (a) {
+    if (a.origin === location.origin && !a.hash && (a.pathname.replace(/\/$/, '') || '/') === here) a.setAttribute('aria-current', 'page');
+  });
 })();

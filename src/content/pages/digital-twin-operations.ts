@@ -478,8 +478,6 @@ export const content = {
       howWeWork: "How we work",
       fromFirstRecordsTo: "From first records to a tested decision.",
       oneWorkflowOneDecision: "One workflow, one decision, one measure. AI speeds up each step, and your process owner signs off each one.",
-      howWeWorkStep: "How we work, step by step",
-      step: "Step",
       startHere: "Start here",
       scope: "Scope",
       weAgreeTheWorkflow: "We agree the workflow, the decision to test and the measure of success, and record today’s baseline.",
@@ -504,9 +502,7 @@ export const content = {
       theEventLogAnd: "The event log and the route map",
       theModelTheReplay: "The model, the replay report and the scenarios",
       aDecisionNoteAnd: "A decision note and weekly tracking",
-      askAboutScopingA: "Ask about scoping a first twin",
       indicativePlanForOne: "Indicative plan for one workflow. We confirm the timing once we have seen the records.",
-      indicativePlanOneWorkflow: "Indicative plan · one workflow",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",

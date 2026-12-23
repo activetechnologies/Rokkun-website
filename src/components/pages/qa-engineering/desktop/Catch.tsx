@@ -291,14 +291,6 @@ export default function Catch() {
             </div>
           </div>{" "}
         </div>{" "}
-        <div className="qfoot ct-f" data-rv="">
-          <a href="/contact" className="lk">
-            <span>{c.catch.askForAReview}
-            </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>
-        </div>{" "}
       </div>{" "}
     </section>
   );

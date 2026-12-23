@@ -13,7 +13,7 @@ export default function Rokkun() {
           </p>
           <h2 className="h2">{c.rokkun.wePrepareDataFor}
           </h2>
-          <p className="rkw-l">{c.rokkun.dataWorkAndAI}
+          <p className="rk-lead rkw-l">{c.rokkun.dataWorkAndAI}
           </p>
         </div>{" "}
         <ol className="rkw-cols">

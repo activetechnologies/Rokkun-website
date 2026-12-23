@@ -13,7 +13,7 @@ export default function Signs() {
           </p>{" "}
           <h2 className="h2 xl" data-rv="">{c.signs.aIRarelyFailsBecause}
           </h2>{" "}
-          <p data-rv="" style={{ "margin": "24px 0 0", "fontSize": "18px", "lineHeight": "1.6" }}>{c.signs.itFailsWhenIt}
+          <p className="rk-lead" data-rv="" style={{ "margin": "24px 0 0", "fontSize": "18px", "lineHeight": "1.6" }}>{c.signs.itFailsWhenIt}
           </p>{" "}
           <div className="stat" data-rv="" data-in="">
             <b>

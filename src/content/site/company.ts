@@ -1,19 +1,15 @@
 /**
  * Company facts used across the site (footer, structured data, llms.txt).
- * A fact with `open: true` is not confirmed yet: staging marks it and the go-live check fails until it is confirmed.
+ * A fact with `open: true` is not confirmed yet: the go-live check fails until it is confirmed.
  */
-/**
- * `marks`: text as it appears on pages, highlighted in review mode while the fact is open.
- * `selectors`: page parts to outline in review mode while the fact is open.
- */
-export interface Fact<T> { value: T; open?: boolean; note?: string; marks?: string[]; selectors?: string[] }
+export interface Fact<T> { value: T; open?: boolean; note?: string }
 
 export const facts = {
-  foundedYear: { value: 2008, open: true, note: 'Pages say "since 2008" and "19 years"; confirm the founding year before go-live.', marks: ['19 years', 'Since 2008', 'founded in 2008', 'over 19 years'] } as Fact<number>,
+  foundedYear: { value: 2008, open: true, note: 'Pages say "since 2008" and "19 years"; confirm the founding year before go-live.' } as Fact<number>,
   teamSize: { value: '100+', open: false } as Fact<string>,
   officeAddresses: { value: 'India, United Kingdom, United States', open: false } as Fact<string>,
-  jobOpenings: { value: 'Sample roles', open: true, note: 'Careers lists sample roles from careers-data; replace with real openings before go-live.', selectors: ['#roles'] } as Fact<string>,
-  legalText: { value: 'Draft', open: true, note: 'The privacy policy and terms are drafts. A lawyer must approve the text in src/content/legal/ before go-live.', selectors: ['.lg-body'] } as Fact<string>,
+  jobOpenings: { value: 'Sample roles', open: true, note: 'Careers lists sample roles from careers-data; replace with real openings before go-live.' } as Fact<string>,
+  legalText: { value: 'Draft', open: true, note: 'The privacy policy and terms are drafts. A lawyer must approve the text in src/content/legal/ before go-live.' } as Fact<string>,
 };
 
 export const company = {
