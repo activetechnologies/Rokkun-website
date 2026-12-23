@@ -55,7 +55,7 @@ export const routes: RouteDef[] = [
   { id: 'contact', path: '/contact', title: 'Contact us', group: 'about', status: 'live', parent: 'home', summary: 'Tell Rokkun what you need in your own words, call, or find an office.' },
 
   { id: 'case-studies', path: '/insights/case-studies', title: 'Case studies', group: 'insights', status: 'placeholder', parent: 'home', summary: 'How projects went for other clients.' },
-  { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'placeholder', parent: 'home', summary: 'What to know before you start.' },
+  { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'live', parent: 'home', summary: 'What to know before you start.' },
   { id: 'industries', path: '/industries', title: 'Industries', group: 'industries', status: 'live', parent: 'home', summary: 'The industries Rokkun builds AI and software for, and the everyday problems they share.', sourceArtifact: 'e0540d3a-05bc-4abf-bbf2-1082d213f9f5' },
   // one page per industry, from the one list of industries
   ...industries.map((i): RouteDef => ({ id: industryRoute(i.id), path: `/industries/${i.id}`, title: i.name, group: 'industries', status: 'live', parent: 'industries', summary: i.summary })),

@@ -1,4 +1,5 @@
 /* modernise-existing-systems · desktop · section "faq". Words live in src/content/pages/modernise-existing-systems.ts. */
+import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/modernise-existing-systems';
 
 const c = content.sections;
@@ -50,6 +51,7 @@ export default function Faq() {
         </div>{" "}
         <div className="fq-list" id="faqList" />{" "}
       </div>{" "}
+      <PaperLink page="modernise-existing-systems" />
     </section>
   );
 }

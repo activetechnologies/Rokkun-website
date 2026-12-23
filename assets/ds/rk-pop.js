@@ -13,7 +13,7 @@ RK.pop = function (root, opt) {
   function open(back) {
     if (!isOpen()) last = back || document.activeElement;
     root.classList.add('on'); root.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden';
-    setTimeout(function () { if (x) x.focus(); }, 60);
+    setTimeout(function () { if (x && isOpen()) x.focus(); }, 60);
   }
   function close() {
     if (!isOpen()) return;

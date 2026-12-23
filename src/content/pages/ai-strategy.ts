@@ -262,7 +262,7 @@ export const content = {
       iSO: "ISO",
       s9001And27001: "9001 and 27001",
       howWeCompare: "How we compare",
-      eightQuestionsToAsk: "Eight questions to ask any AI partner",
+      eightQuestionsToAsk: "Questions to ask any AI partner",
       strategyFirm: "Strategy firm",
       buildVendor: "Build vendor",
       rokkun: "Rokkun",

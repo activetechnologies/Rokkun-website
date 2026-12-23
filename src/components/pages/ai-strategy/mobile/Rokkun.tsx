@@ -1,5 +1,6 @@
 /* ai-strategy · mobile · section "rokkun". Words live in src/content/pages/ai-strategy.ts. */
 import { content } from '@/content/pages/ai-strategy';
+import { href } from '@/lib/href';
 import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
@@ -327,7 +328,7 @@ export default function Rokkun() {
           </div>{" "}
         </div>{" "}
         <div className="lr">
-          <a className="tl" href="/contact">
+          <a className="tl" href={href('white-papers', 'built-with-ai')}>
             <span>{c.rokkun.eightQuestionsToAsk}
             </span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

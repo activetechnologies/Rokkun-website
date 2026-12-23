@@ -1,4 +1,5 @@
 /* ai-engineering · desktop · section "faq". Words live in src/content/pages/ai-engineering.ts. */
+import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/ai-engineering';
 
 const c = content.sections;
@@ -50,6 +51,7 @@ export default function Faq() {
         </div>{" "}
         <div className="fq-list" id="faqList" />{" "}
       </div>{" "}
+      <PaperLink page="ai-engineering" />
     </section>
   );
 }

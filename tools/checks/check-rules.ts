@@ -16,6 +16,8 @@ const PALETTE = new Set([
   '#ffffff', '#fff', '#f2f4f7', '#f7f8fb', '#f5f5f5', '#e5e5e5', '#d3dae6', '#c5cddb', '#c9d3e6', '#a9bffb', '#8a96ab',
   '#f2c894', '#7fd0d8', '#fff3e2', '#cdeff3', '#bfd5ff', '#ccddff', '#f7f6f2', '#eef2fa', '#f7f7f5', '#eef2f8', '#f4f7fe',
   '#e5f4e4', '#2f6b33', '#8a5a12', '#e8b04b', '#f5f8ff', '#000', '#000000',
+  // the four soft cover colours: About kit and white papers (approved 23 Dec 2026)
+  '#d5e1fe', '#fbe1bd', '#cdedf0', '#d9f0dc',
 ]);
 const FORBIDDEN_COLOURS = new Map([
   ['#0e1726', 'near-black ink: use navy #172C50'], ['#0a0a0a', 'near-black ink: use navy #172C50'],

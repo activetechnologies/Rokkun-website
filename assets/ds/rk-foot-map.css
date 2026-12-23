@@ -1,40 +1,35 @@
+/* Three clear levels: group title (Space Grotesk 20px), subsection title (bold navy), links (regular, softer blue-grey). */
 /* The footer's page map: every page, grouped as in the menu. Loaded on every page by PageShell. */
-html body footer.fz .rf-top{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:40px 0 36px}
-html body footer.fz .rf-side{display:flex;align-items:center;gap:16px}
-html body footer.fz .rf-side .ga-social,html body footer.fz .rf-side .ga-sub{margin-top:0}
-html body footer.fz .rf-side .ga-social a{width:44px;height:44px;background:#fff;box-shadow:inset 0 0 0 1px #E5E5E5}
-html body footer.fz .rf-side .ga-social svg{width:18px;height:18px}
-html body footer.fz .rf-side .ga-sub{width:264px;max-width:none;border-radius:4px}
-html body footer.fz .rf-map{display:grid;grid-template-columns:2.1fr 1.15fr .8fr .85fr;gap:0;border-top:1px solid #E5E5E5}
-html body footer.fz .rf-g{padding:32px 16px 40px 24px;border-left:1px solid #E5E5E5;min-width:0}
-html body footer.fz .rf-g:first-child{padding-left:0;border-left:0}
-html body footer.fz .rf-h{position:relative;margin:0 0 20px;font:600 16px/1.3 Inter,Arial,sans-serif;letter-spacing:0;color:#172C50}
-html body footer.fz .rf-ls{display:grid;gap:24px}
-html body footer.fz .rf-g.wide .rf-ls{grid-template-columns:1.1fr 1fr;column-gap:24px}
+html body footer.fz .rf-top{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:48px 0 40px}
+html body footer.fz .rf-top .ga-social{gap:4px;margin:0 -12px 0 0}
+html body footer.fz .rf-top .ga-social a{width:44px;height:44px;background:none}
+html body footer.fz .rf-top .ga-social svg{width:20px;height:20px}
+html body footer.fz .rf-map{--rf-gap:clamp(20px,calc(10.4vw - 78px),60px);display:flex;flex-wrap:nowrap;justify-content:space-between;gap:var(--rf-gap);padding:40px 0 56px;border-top:1px solid #E5E5E5}
+html body footer.fz .rf-g{min-width:0;margin:0;padding:0;border:0}
+html body footer.fz .rf-g:nth-child(n+3){flex:none}
+html body footer.fz .rf-h{position:relative;margin:0 0 20px;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:#172C50}
+html body footer.fz .rf-ls{display:grid;gap:32px;align-content:start}
+html body footer.fz .rf-g.wide .rf-ls{grid-template-columns:auto auto;grid-template-rows:auto 1fr;column-gap:var(--rf-gap)}
 html body footer.fz .rf-g.wide .rf-l:first-child{grid-row:span 2}
-html body footer.fz .rf-l h3{margin:0 0 6px;font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#56627A}
+html body footer.fz .rf-l h3{margin:0 0 6px;font:600 14px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#172C50}
 html body footer.fz .rf-l ul{list-style:none;margin:0;padding:0}
 html body footer.fz .rf-l li{margin:0;padding:0}
-html body footer.fz .rf-l a{display:inline-block;padding:6px 0;font:400 14px/1.35 Inter,Arial,sans-serif;color:#172C50;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 calc(100% - 4px)/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
-@media (hover:hover){html body footer.fz .rf-l a:hover{background-size:100% 1.5px}}
-html body footer.fz .rf-l a[aria-current=page]{font-weight:500;background-size:100% 1.5px}
+html body footer.fz .rf-l a{display:inline-block;padding:6px 0;font:400 14px/1.35 Inter,Arial,sans-serif;color:#4A5872;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 calc(100% - 4px)/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){html body footer.fz .rf-l a:hover{color:#172C50;background-size:100% 1.5px}}
+html body footer.fz .rf-l a[aria-current=page]{color:#172C50;font-weight:500;background-size:100% 1.5px}
 html body footer.fz .rf-b{display:none}
 @media (max-width:980px){
-html body footer.fz .rf-map{grid-template-columns:repeat(3,1fr)}
-html body footer.fz .rf-g{padding:28px 16px 28px 24px}
-html body footer.fz .rf-g.wide{grid-column:1/-1;border-bottom:1px solid #E5E5E5}
-html body footer.fz .rf-g.wide .rf-ls{grid-template-columns:repeat(3,1fr);column-gap:24px}
+html body footer.fz .rf-map{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;padding:32px 0 40px}
+html body footer.fz .rf-g.wide{grid-column:1/-1;padding-bottom:28px;border-bottom:1px solid #E5E5E5}
+html body footer.fz .rf-g.wide .rf-ls{grid-template-columns:repeat(3,1fr);grid-template-rows:auto;column-gap:24px}
 html body footer.fz .rf-g.wide .rf-l:first-child{grid-row:auto}
-html body footer.fz .rf-g:nth-child(2){padding-left:0;border-left:0}
 html body footer.fz .rf-l a{padding:12px 0;background-position:0 calc(100% - 8px)}
 }
 @media (max-width:760px){html body footer.fz .rf-top{flex-wrap:wrap}}
 @media (max-width:599px){
 html body footer.fz .rf-top{display:block;padding:36px 0 28px}
-html body footer.fz .rf-side{margin-top:20px;gap:12px}
-html body footer.fz .rf-side .ga-sub{flex:1;width:auto;min-width:0;height:48px}
-html body footer.fz .rf-side .ga-sub button{width:40px;height:40px;flex:none}
-html body footer.fz .rf-map{display:block;border-top:0}
+html body footer.fz .rf-top .ga-social{margin:16px 0 0 -12px}
+html body footer.fz .rf-map{display:block;padding:0;border-top:0}
 html body footer.fz .rf-map .rf-g{padding:0;border:0;border-top:1px solid #E5E5E5}
 html body footer.fz .rf-h{display:flex;align-items:center;min-height:56px;margin:0}
 html body footer.fz .rf-b{display:block;position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -47,4 +42,20 @@ html body footer.fz .rf-g.open .rf-ls{display:grid;gap:20px}
 html body footer.fz .rf-g.wide .rf-ls{grid-template-columns:1fr}
 html body footer.fz .rf-l a{display:block;width:fit-content;padding:12px 0}
 }
-@media (prefers-reduced-motion:reduce){html body footer.fz .rf-l a,html body footer.fz .rf-b::before,html body footer.fz .rf-b::after{transition:none}}
+/* Last row: copyright on the left, office and legal links on the right. */
+html body footer.fz .rf-end{display:flex;white-space:nowrap;align-items:center;gap:28px;border-top:1px solid #E5E5E5;padding:20px 0 24px;font:400 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
+html body footer.fz .rf-end p{margin:0;font:inherit;color:inherit}
+html body footer.fz .rf-end .rf-copy{margin-right:auto}
+html body footer.fz .rf-legal{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+html body footer.fz .rf-legal li{margin:0;padding:0}
+html body footer.fz .rf-legal a{display:inline-block;padding:6px 0;font:inherit;color:#56627A;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 calc(100% - 4px)/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){html body footer.fz .rf-legal a:hover{color:#172C50;background-size:100% 1.5px}}
+@media (max-width:980px){html body footer.fz .rf-legal a{padding:12px 0;background-position:0 calc(100% - 8px)}}
+@media (max-width:860px){
+html body footer.fz .rf-end{flex-wrap:wrap;gap:4px 24px;padding:16px 0 28px}
+html body footer.fz .rf-legal{order:-1;gap:24px;width:100%}
+}
+@media (max-width:599px){
+html body footer.fz .rf-end{display:grid;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){html body footer.fz .rf-l a,html body footer.fz .rf-legal a,html body footer.fz .rf-b::before,html body footer.fz .rf-b::after{transition:none}}
