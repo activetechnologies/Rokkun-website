@@ -75,7 +75,7 @@ window.CR_ROLES=[
  req:['design'],opt:['figma','research','react'],tags:['design','ux']},
 {id:'lead',title:'Engagement lead, AI solutions',team:'delivery',teamName:'Delivery',level:'Lead',years:[8,18],location:'Bengaluru office, with client travel',type:'Full time',
  line:'Lead AI engagements from first workshop to measured result.',
- about:'You will lead client engagements through Rokkun MOVE: framing the business problem, agreeing the metric and baseline, and guiding the team that builds and proves it.',
+ about:'You will lead client engagements through Rokkun MOVE™: framing the business problem, agreeing the metric and baseline, and guiding the team that builds and proves it.',
  do:['Run leadership interviews and use-case workshops','Agree outcome metrics and baselines with clients','Lead delivery teams and keep scope honest','Report results in plain language to executives'],
  bring:['8+ years in software delivery or consulting','Hands-on technical background','Experience leading client-facing teams','Sound grasp of what AI can and can\u2019t do'],
  nice:['Manufacturing or healthcare workflows','Pre-sales experience'],

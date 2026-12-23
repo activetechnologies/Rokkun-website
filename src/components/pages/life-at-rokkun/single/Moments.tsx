@@ -4,7 +4,8 @@ import { content } from '@/content/pages/life-at-rokkun';
 
 const c = content.sections;
 
-const photos = [
+/** File and description, used by the desktop and the phone layout. */
+export const photos = [
   ['m-festival-a', c.moments.theWholeTeamOn], ['m-cricket', c.moments.cricketNightUnderThe], ['m-onam', c.moments.kasavuMundusAndMarigolds],
   ['m-badminton', c.moments.badmintonAfterWork], ['m-festival-c', c.moments.dressedUpForThe], ['m-festival-b', c.moments.theOfficeDecoratedFor],
 ];
