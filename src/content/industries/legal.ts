@@ -732,26 +732,31 @@ export const legal: IndustryContent = {
     proof: 'We have worked on client management software (CRM) in the legal sector, and Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
+        kind: 'idea',
         need: 'We have an idea, but no product yet.',
         answer: 'We start with the riskiest part, usually whether the AI gets the law right, and test it with real documents and a lawyer. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
       {
+        kind: 'ai',
         need: 'Our customers are asking for AI.',
         answer: 'We find where AI saves your users real time and add it to the product you already sell, whether it is for law firms, companies, courts or people who need help. No rebuild.',
         link: { label: 'Add AI to your product', route: 'ai-engineering' },
       },
       {
+        kind: 'trust',
         need: 'One invented case, and nobody trusts us again.',
         answer: 'We build answers that come only from checked sources, tests written with lawyers, and an alarm when a new version gets worse. When the AI doesn’t know, it says so.',
         link: { label: 'Make your AI reliable', route: 'ai-engineering' },
       },
       {
+        kind: 'team',
         need: 'Our roadmap is growing faster than our team.',
         answer: 'AI, product and data engineers join your team and work in your tools. The first standup is within five business days, and you can scale up or down as you grow.',
         link: { label: 'Add engineers', route: 'remote-teams' },
       },
       {
+        kind: 'live',
         need: 'A large firm said yes. Now its IT team has questions.',
         answer: 'We act as your forward-deployed engineers. We connect your product to the firm’s document system, copy its access rights and answer the security review, while your team keeps building.',
         link: { label: 'Set up each customer', route: 'forward-deployment-engineering' },

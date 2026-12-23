@@ -67,6 +67,50 @@ for (const { id } of industries) {
   });
 }
 
+for (const { id } of industries) {
+  test(`${id} on a phone: player, drawer, inbox, systems and first steps`, async ({ page }) => {
+    const c = industryContent[id];
+    const items = c.useCases.teams.flatMap((t) => t.items);
+    const last = items.at(-1)!;
+    await page.setViewportSize({ width: 390, height: 844 });
+    // a link opens its use case in the drawer, and the player behind it shows the same one
+    await page.goto(`/industries/${id}#${caseAnchor(last.name)}`);
+    await expect(page.locator('#cs')).toHaveClass(/\bon\b/);
+    await expect(page.locator('#cs article:visible h3')).toHaveText(last.headline);
+    await page.locator('.cs-p').click();
+    await expect(page.locator('#cs article:visible h3')).toHaveText(items.at(-2)!.headline);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.pl-x h3')).toHaveText(items.at(-2)!.headline);
+    // every team has its own list, and the picked use case plays its sample
+    for (const [g, t] of c.useCases.teams.entries()) {
+      await page.locator('.pl-t button').nth(g).click();
+      await expect(page.locator('.pl-q.on button')).toHaveCount(t.items.length);
+      await page.locator('.pl-q.on button').last().click();
+      await expect(page.locator('.pl-x h3')).toHaveText(t.items.at(-1)!.headline);
+      await expect(page.locator('.pl-v .sm-h span').first()).toHaveText(t.items.at(-1)!.sample.title);
+    }
+    // a tap hands a piece of work to the team and opens the next one
+    await page.locator('.ib li').nth(0).locator('.ib-s').click();
+    await expect(page.locator('.ib li').nth(0)).toHaveClass(/\bdone\b/);
+    await expect(page.locator('.ib li').nth(1)).toHaveClass(/\bon\b/);
+    await page.locator('.or-m button').nth(4).click();
+    await expect(page.locator('.or-g .on h3')).toHaveText(c.systems.items[4].name);
+    await page.locator('.mv .rk-sw button').nth(1).click();
+    await expect(page.locator('.mv li p:visible')).toHaveText(c.start.steps.map((x) => x.text[1]));
+    // founders: the next card comes up, and a swipe to the right brings the first one back
+    await page.locator('.fk-x').click();
+    await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[1].need}”`);
+    const card = (await page.locator('.fk li.on').boundingBox())!;
+    await page.mouse.move(card.x + 60, card.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(card.x + 260, card.y + 60, { steps: 5 });
+    await page.mouse.up();
+    await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[0].need}”`);
+    await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
+    await expect(page.locator('#faqList .fq-i')).toHaveCount(c.faq.questions.length);
+  });
+}
+
 test('words that name a use case or a drawing match one that exists', () => {
   for (const { id } of industries) {
     const c = industryContent[id];
@@ -77,4 +121,27 @@ test('words that name a use case or a drawing match one that exists', () => {
     expect(c.systems.items, id).toHaveLength(6);
     expect(c.problem.cards, id).toHaveLength(4);
   }
+});
+
+/* A heading that shows, blinks off and fades back in is what made these pages feel broken on a phone. */
+test('nothing blinks off while a phone scrolls down the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/industries/healthcare');
+  const blinked = await page.evaluate(async () => {
+    const parts = [...document.querySelectorAll<HTMLElement>('main.im .rk-sh, main.im .hv li *, main.im .fq-i, main.im .rkw h2, main.im .nxc')];
+    const shown = new Set<HTMLElement>(), out = new Set<string>();
+    for (let last = -1; last !== scrollY; ) {
+      last = scrollY;
+      scrollBy({ top: 60, behavior: 'instant' });
+      await new Promise((r) => requestAnimationFrame(r));
+      for (const e of parts) {
+        const r = e.getBoundingClientRect(), o = Number(getComputedStyle(e).opacity);
+        if (r.bottom < 0 || r.top > innerHeight) shown.delete(e);
+        else if (o > 0.9) shown.add(e);
+        else if (o < 0.6 && shown.has(e)) out.add(e.className || e.tagName);
+      }
+    }
+    return [...out];
+  });
+  expect(blinked).toEqual([]);
 });

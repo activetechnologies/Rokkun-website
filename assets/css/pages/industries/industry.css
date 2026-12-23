@@ -1,4 +1,5 @@
-/* Industry pages, shared (23 Dec 2026). Loads after the shared ds files. Built by build/industry.py; edit in build/hc.css. */
+/* Industry pages (23 Dec 2026). Loads after the shared ds files. The sections of the desktop page, plus what both layouts use:
+   first screen, sample screens, software links, Why Rokkun, closing band. Phone and tablet sections: industry-m.css. */
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
 body{margin:0;font:400 16px/1.6 Inter,Arial,sans-serif;color:var(--body);background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -26,7 +27,7 @@ html body .hero>.wrap{width:100%}
 /* ---- 2 · the problem: the numbered hairline grid of the approved pages ---- */
 .mg4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(23,44,80,.12);border-bottom:1px solid rgba(23,44,80,.12)}
 .qc{display:flex;flex-direction:column;padding:28px 24px;border-left:1px solid rgba(23,44,80,.1)}
-@media (min-width:641px){.mg4{grid-template-rows:auto}.qc:nth-child(n){display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}.qc:nth-child(n) .mfit{margin-top:0}}
+.mg4{grid-template-rows:auto}.qc:nth-child(n){display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}.qc:nth-child(n) .mfit{margin-top:0}
 .qc:first-child{border-left:0}
 .qc:hover{background-color:rgba(255,255,255,.75)}
 .qi{display:block;margin-bottom:18px}
@@ -76,7 +77,7 @@ html body .hero>.wrap{width:100%}
 .uc-s{grid-row:2;grid-column:2;display:grid;align-items:center;min-height:280px;padding:24px;border-radius:12px;background:var(--hov)}
 .uc-c{padding-top:20px;border-top:1px solid rgba(23,44,80,.1)}
 .uc-c b{font-weight:500;color:var(--ink)}
-.sm{width:100%;max-width:440px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.sm:where(:not(.btn)){width:100%;max-width:440px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
 .sm-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(23,44,80,.08);font:600 13px/1.4 Inter,Arial,sans-serif;color:var(--ink)}
 .sm-h span:last-child{font-weight:400;color:var(--mut2)}
 .sm-b{padding:6px 18px 10px}
@@ -122,13 +123,6 @@ html body .hero>.wrap{width:100%}
 .sm-f i.h{background:#386AF8}
 .uc-i.play .sm-f i{animation:hcUp .6s var(--E) backwards;animation-delay:calc(var(--i)*50ms)}
 
-/* open and close control of the phone accordion */
-.uc-b i{display:none;position:relative;width:36px;height:36px;border-radius:4px;background:#F2F4F7;transition:background .25s var(--E)}
-.uc-b i::before,.uc-b i::after{content:"";position:absolute;left:12px;top:17.2px;width:12px;height:1.6px;background:var(--ink);transition:transform .4s var(--E),background .25s var(--E)}
-.uc-b i::after{transform:rotate(90deg)}
-.uc-i.on .uc-b i{background:var(--ink)}
-.uc-i.on .uc-b i::before,.uc-i.on .uc-b i::after{background:#fff}
-.uc-i.on .uc-b i::after{transform:none}
 /* the software itself: the shared What we build bento draws itself in #rk-bento */
 .sw-f,.sy-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 40px;padding-top:28px;font-size:15px}
 .sw-f p,.sy-f p{max-width:560px}.sw-f p{max-width:460px}
@@ -146,7 +140,6 @@ html body .hero>.wrap{width:100%}
 .dt tbody tr>:last-child{color:var(--ink);font-weight:500}
 .dt tbody tr:hover>*{background:var(--hov)}.dt tbody tr:hover>:last-child{background:#E9EFFE}
 .dtw::after{content:"";position:absolute;top:0;right:11px;width:calc(36.5% - 11px);height:2px;border-radius:0 2px 2px 0;background:var(--G)}
-.dt .m,.dt-m{display:none}
 .dn{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;margin-top:40px}
 .dn p{font-size:15px;line-height:1.55;max-width:460px}
 .dn b{display:block;margin-bottom:6px;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px;color:var(--ink)}
@@ -214,8 +207,8 @@ html body .st .rk-sw>button[aria-selected=true]:not(#_){background:#fff}
 .fn li:hover h3{transform:translateX(4px)}
 }
 .fn-f{max-width:760px;margin-top:32px;font-size:15px;line-height:1.6}
-@media (max-width:980px){.fn li{gap:12px 40px;padding:28px 0}}
-@media (max-width:760px){.fn li{grid-template-columns:minmax(0,1fr);padding:24px 0}.fn h3{font-size:20px}.fn .lk{min-height:36px;align-items:center;margin-top:6px}}
+
+
 
 /* ---- 7 · Why Rokkun: receipt on phone and tablet ---- */
 .rcp{display:none}
@@ -258,28 +251,12 @@ html body .st .rk-sw>button[aria-selected=true]:not(#_){background:#fff}
 @media (max-width:1100px){.uc-g{grid-template-columns:250px minmax(0,1fr);padding:28px 24px}.uc-b{padding:14px 12px 14px 18px}.uc-p{padding-left:28px}.ucx .rk-jt>button{padding:14px 16px;font-size:17px}.sg{gap:56px;padding:28px;grid-template-columns:minmax(0,1fr) 224px minmax(0,1fr)}}
 @media (max-width:980px){
  .h2{font-size:36px;letter-spacing:-1px}
- .rk-sh>p,.hc-l>.ld{font-size:16px}
- .hc-2{grid-template-columns:1fr;gap:32px}
- .hc-l>.ld,.hc-x{max-width:560px}
- .hc-st{position:static}
+ .rk-sh>p{font-size:16px}
  .rk-sh{margin-bottom:32px}
- .mg4{grid-template-columns:1fr 1fr}.qc:nth-child(odd){border-left:0}.qc:nth-child(n+3){border-top:1px solid rgba(23,44,80,.1)}
  .ucx .rk-jt{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)}
  .ucx .rk-jt>button{padding:12px;font-size:16px}
- .uc-g{grid-template-columns:200px minmax(0,1fr);padding:24px 16px}
- .uc-b{padding:14px 8px 14px 14px;font-size:16px;gap:8px}
- .uc-p{padding-left:24px}
- .uc-i.on .uc-p{grid-template-columns:minmax(0,1fr)}
- .uc-w,.uc-s{grid-row:auto;grid-column:1}
- .uc-s{min-height:0}
- .sg{grid-template-columns:1fr 1fr;gap:16px;padding:20px}
- .sg-l{display:none}
- .sg-c{grid-area:1/1/2/3}.sg-c ol{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
- .sg ul li{min-height:96px}
- .lw{grid-template-columns:1fr 1fr}.lw li:nth-child(odd){border-left:0}.lw li:nth-child(n+3){border-top:1.5px dashed var(--dash)}
- .sy-l{grid-template-columns:1fr;margin-top:48px}.sy-l h3{font-size:24px}
  .cl{padding:72px 0 104px}
- .sy-f .lk,.sw-f .lk,.rk-faq .fq-ask{min-height:36px;align-items:center}
+ .sw-f .lk,.rk-faq .fq-ask{min-height:36px;align-items:center}
 }
 @media (max-width:760px){
  .ucx{border-radius:0;overflow:visible;background:none;box-shadow:none}
@@ -287,41 +264,11 @@ html body .st .rk-sw>button[aria-selected=true]:not(#_){background:#fff}
  .ucx .rk-jt>button:last-child{--l:12px;--r:12px}
  .ucx .rk-jt>button{min-height:56px;padding:12px 14px;font-size:16px}
  .ucx .rk-jt>button:last-child{grid-column:1/-1}
- .ucx .uc-gs{margin-top:20px;padding:0 20px;border-radius:16px;background:#fff;box-shadow:var(--shadow)}
- .uc-g.on{display:block;padding:0}
- .uc-i{display:block;position:relative}
- .uc-i+.uc-i{border-top:1px solid rgba(23,44,80,.1)}
- .uc-i::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;border-radius:2px;background:var(--G);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
- .uc-i.on::before{transform:none}
- .uc-b::before,.uc-b::after{display:none}
- .uc-b{align-items:center;gap:12px;width:100%;min-height:68px;margin:0;padding:12px 0;border:0;font-size:18px;line-height:1.3;color:var(--ink)}
- .uc-b span{flex:1}
- .uc-b:hover,.uc-i.on .uc-b{background:none}.uc-b:hover span{transform:none}
- .uc-b i{display:block;flex:none}
- .uc-p{padding:4px 0 24px}
 }
 @media (max-width:640px){
  .h2{font-size:32px}
- .mg4{grid-template-columns:1fr}.qc,.qc:nth-child(n){padding:22px 0 20px;border-left:0}.qc+.qc{border-top:1px solid rgba(23,44,80,.1)}
- .qi{margin-bottom:12px}.qc small{margin-bottom:8px}.qc .mfit span{margin-top:14px;padding-top:12px}
- .uc-s{padding:12px}
  .sm-h,.sm-b,.sm-c{padding-left:14px;padding-right:14px}
- .dtw{border:0;border-radius:0;overflow:visible;background:none;box-shadow:none}.dtw::after{display:none}
- .dt,.dt tbody,.dt tr,.dt tbody th,.dt tbody td{display:block}
- .dt thead{display:none}
- .dt tbody tr{margin-top:12px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
- .dt tbody tr:first-child{margin-top:0}
- .dt tbody tr>*{padding:0 20px 16px;border:0}
- .dt tbody th{padding-top:18px;padding-bottom:10px;font:500 18px/1.3 'Space Grotesk',Arial,sans-serif}
- .dt tbody tr>:last-child{padding-top:14px}
- .dt .m{display:block;margin-bottom:2px;font:500 13px/1.4 Inter,Arial,sans-serif;color:var(--mut2)}
- .dt tr>:last-child .m{color:var(--acc)}
  .dn{grid-template-columns:1fr;margin-top:32px}
- .sg{grid-template-columns:1fr;gap:10px;padding:12px}
- .sg-c{grid-area:auto;order:-1}.sg-c>div{padding:20px 20px 12px}.sg-c ol{display:block}
- .sg ul{gap:10px;grid-auto-rows:auto;height:auto}.sg ul li{min-height:0;padding:14px}
- .lw{grid-template-columns:1fr}.lw li,.lw li:nth-child(n){padding:18px 0;border-left:0}.lw li+li{border-top:1.5px dashed var(--dash)}
- .st{padding:24px 20px 8px}.st .rk-sw{display:grid;grid-template-columns:1fr 1fr}
  .cl{padding:64px 0 88px}
  .nxc .btn{width:100%;justify-content:space-between}
 }
