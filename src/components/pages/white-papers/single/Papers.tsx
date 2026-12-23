@@ -9,7 +9,7 @@ const c = content.sections.paper;
 export default function Papers() {
   return papers.map((p) => (
     <dialog key={p.id} className="wp-d" id={p.id} aria-labelledby={`t-${p.id}`}>
-      <button type="button" className="wp-x" aria-label={c.close} />
+      <div className="wp-bar"><button type="button" className="wp-x" aria-label={c.close} /></div>
       <div className="wp-g">
         <div className="wp-m">
           <span className="ab-k">{p.topic}</span>
@@ -33,7 +33,7 @@ export default function Papers() {
             <label htmlFor={`e-${p.id}`}>{c.email}</label>
             <input id={`e-${p.id}`} name="email" type="email" autoComplete="email" placeholder={c.placeholder} required aria-describedby={`m-${p.id}`} />
             <label className="wp-ck"><input id={`n-${p.id}`} name="updates" type="checkbox" /><span>{c.optIn}</span></label>
-            <p className="wp-msg" id={`m-${p.id}`} role="status" data-bad={c.invalid} data-ok={c.previewDone} />
+            <p className="wp-msg" id={`m-${p.id}`} role="status" data-bad={c.invalid} data-own={c.workOnly} data-ok={c.previewDone} />
             <button type="submit" className="btn"><span className="btn-lb">{c.send}</span><Arrow /></button>
             <p className="ab-note">{c.note} <a href={href('privacy')}>{c.privacy}</a></p>
           </form>

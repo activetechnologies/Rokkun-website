@@ -1,10 +1,10 @@
-/** White papers: every word of the page. `papers` is the list on the stand, in shelf order: add one there and its cover, preview and form follow. */
+/** White papers: every word of the page. Add a paper to `papers` and its cover, preview and form follow; the newest comes first. */
 import type { PageContent } from '../types';
 
 export const content = {
   meta: {
     title: 'White papers · Rokkun',
-    description: 'Six white papers on putting AI to work: modernisation, pilots, cost, governance and data. Read the short version here, get the full paper by email.',
+    description: 'White papers on putting AI to work: agents, cost, pilots, governance and data. Read the short version here, get the full paper by email.',
   },
   sections: {
     stand: {
@@ -14,6 +14,8 @@ export const content = {
       lead: 'Read the short version of each paper here. The full one comes to you by email.',
       kind: 'White paper',
       open: 'Read',
+      latest: 'Latest paper',
+      openLatest: 'Read the short version',
     },
     paper: {
       close: 'Close',
@@ -28,6 +30,7 @@ export const content = {
       note: 'We use your address to send this paper.',
       privacy: 'Privacy policy',
       invalid: 'Enter an email address, such as name@company.com.',
+      workOnly: 'Please use your work email. We send papers to company addresses only.',
       previewDone: 'Design preview: nothing was sent. On the live site, the paper would now be on its way to {email}.',
     },
     contact: {
@@ -45,7 +48,11 @@ export interface Paper {
   title: string;
   /** One line under the title on the cover. */
   line: string;
+  /** Two lines for the homepage, which shows the latest three papers. */
+  summary: string;
   readers: string;
+  /** Month the paper was issued, YYYY-MM. It is on the cover and sets the order; the homepage shows the latest three. */
+  issued: string;
   short: string;
   figure: string;
   figureText: string;
@@ -59,11 +66,30 @@ export interface Paper {
 
 export const papers: readonly Paper[] = [
   {
+    id: 'beyond-tool-calling',
+    topic: 'Architecture',
+    title: 'Beyond Tool Calling',
+    line: 'Why AI agents are switching to code mode',
+    summary: 'Agents that write a short program do multi‑step work with fewer tokens than agents that call one tool at a time. When to use each.',
+    readers: 'For technology heads, architects and platform teams',
+    issued: '2026-12',
+    short: 'Most agents call one tool at a time and read every result, which gets slow and costly as the work grows. In code mode the agent writes one short program that calls the tools, and reads only the answer. It suits long, data‑heavy work. Simple jobs are still better with plain tool calls.',
+    figure: '11 of 14',
+    figureText: 'AI models matched or beat standard tool calling when they wrote code instead',
+    source: 'PwC research, August 2026',
+    sourceUrl: 'https://arxiv.org/abs/2608.06370',
+    steps: ['Choose the method by task: plain calls for simple jobs, code mode for long ones.', 'Run code written by AI in an isolated sandbox, with approval for risky actions.', 'Prove the gain on one workflow, with the model you will use, before you scale.'],
+    topics: ['Where one‑at‑a‑time tool calling breaks down', 'How code mode works with MCP', 'What the independent tests found', 'The effect on your AI bill', 'Security, sandboxes and approvals'],
+    tone: 'sky',
+  },
+  {
     id: 'pre-ai-to-ai-first',
     topic: 'Modernisation',
     title: 'From Pre‑AI to AI‑First',
     line: 'Modernising the software that runs your business',
+    summary: 'How a growing enterprise moves from scattered pilots to AI as the default way work gets done, and the order to do it in.',
     readers: 'For founders, operations leaders and technology heads',
+    issued: '2026-07',
     short: 'Most business software works well but was never designed for AI. Agents need connected data, clear interfaces and safe ways to act. You rarely need to rebuild everything to give them that. Decide system by system, and connect before you replace.',
     figure: '81%',
     figureText: 'of executives say technical debt is already limiting what they get from AI',
@@ -71,14 +97,16 @@ export const papers: readonly Paper[] = [
     sourceUrl: 'https://www.ibm.com/think/insights/reduce-technical-debt',
     steps: ['Pick the two or three customer or staff journeys where AI would matter most.', 'Give the systems behind them secure interfaces, so AI can use them now.', 'Modernise in small releases, with something useful live every few weeks.'],
     topics: ['What makes software pre‑AI', 'What AI‑first means in practice', 'Choosing a path for each system', 'A staged roadmap', 'Common failures and how to avoid them'],
-    tone: 'sky',
+    tone: 'mint',
   },
   {
     id: 'built-with-ai',
     topic: 'Software',
     title: 'Built with AI, Built for AI',
     line: 'How AI changes the way software is made and what it can do',
+    summary: 'Why software designed for AI from day one costs less to run and improve than AI added to systems built without it.',
     readers: 'For founders, product leaders and technology heads',
+    issued: '2026-10',
     short: 'AI now drafts a large share of new code, so a first version arrives quickly. Making it secure, tested and easy to run still takes engineering. The real decision is what you want to own and maintain for years, and what a specialist should build with you.',
     figure: '40%+',
     figureText: 'of pull requests on GitHub were opened by AI agents in September 2026, up from 17% in March',
@@ -93,7 +121,9 @@ export const papers: readonly Paper[] = [
     topic: 'Operations',
     title: 'Why most AI pilots never reach production',
     line: 'The gaps that stall good ideas, and how to close them',
+    summary: 'The model is rarely what fails. A look at the integration, evaluation and operations gaps that stall pilots, and how to close them.',
     readers: 'For CIOs and operations leaders',
+    issued: '2026-09',
     short: 'A pilot shows that AI can do a task once, on tidy examples. Production asks for more: real data, connected systems, testing on hard cases, and someone who owns the result. Plan for those from the first week and the pilot becomes the first release.',
     figure: '40%+',
     figureText: 'of agentic AI projects will be cancelled by the end of 2027, Gartner predicts',
@@ -108,7 +138,9 @@ export const papers: readonly Paper[] = [
     topic: 'Return',
     title: 'Measuring AI by cost per outcome',
     line: 'A better number than the price of a token',
+    summary: 'Tokens are the wrong unit. How to set a baseline and track what each correct result costs, so the return shows in your own numbers.',
     readers: 'For CEOs and CFOs',
+    issued: '2026-11',
     short: 'The price of a token says little about the return. What matters is what each correct result costs, including the time people spend checking it. Set that number before AI arrives, then track it every month.',
     figure: '37%',
     figureText: 'of people surveyed say AI has had any effect on their company’s profit, almost unchanged in a year',
@@ -123,7 +155,9 @@ export const papers: readonly Paper[] = [
     topic: 'Governance',
     title: 'Governance for AI agents',
     line: 'Control that matches what each agent is allowed to do',
+    summary: 'Owners, approvals and audit trails that match what each agent is allowed to do, without slowing delivery down.',
     readers: 'For CIOs, risk and security leaders',
+    issued: '2026-07',
     short: 'An agent that summarises documents and an agent that approves refunds need different rules. Applying one policy to both slows the first and under-protects the second. Sort agents by how much they can do alone, then match the checks to the level.',
     figure: '40%',
     figureText: 'of enterprises will scale back or switch off autonomous agents by 2027 over governance gaps, Gartner predicts',
@@ -138,7 +172,9 @@ export const papers: readonly Paper[] = [
     topic: 'Data',
     title: 'Is your data ready for AI?',
     line: 'What ready means, one use case at a time',
+    summary: 'You don’t need perfect data. How to find, fix and explain the data your first use case needs, then build from there.',
     readers: 'For CIOs and data leaders',
+    issued: '2026-08',
     short: 'You don’t need perfect data across the company. You need the right data for the first use case: findable, trusted, current and explained in your own business terms. Start there, and each use case leaves the foundation stronger for the next.',
     figure: '53%',
     figureText: 'of mid-sized companies with weaker AI pilots name data quality as the obstacle',
@@ -149,3 +185,11 @@ export const papers: readonly Paper[] = [
     tone: 'peach',
   },
 ];
+
+/** All papers, newest first. */
+export const newestFirst = [...papers].sort((a, b) => b.issued.localeCompare(a.issued));
+export const latestPapers = (n: number) => newestFirst.slice(0, n);
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** '2026-12' as 'Dec 2026'. */
+export const issuedText = (p: Paper) => `${MONTHS[Number(p.issued.slice(5)) - 1]} ${p.issued.slice(0, 4)}`;

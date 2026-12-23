@@ -4,16 +4,22 @@
 .wp-hd h1{margin-top:16px;font:500 clamp(48px,4.6vw,64px)/1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.04em}
 .wp-hd h1 span{display:block}
 
-/* the shelves: covers stand behind a white front rail; the rail runs unbroken along each row */
-.wp-shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 0;margin:0;padding:0;list-style:none}
-.wp-shelves a{display:block;color:inherit;text-decoration:none;outline-offset:6px}
-.wp-shelves .wp-cv{width:78%;margin:0 auto -8px;box-shadow:0 1px 2px rgba(23,44,80,.08),0 16px 32px rgba(23,44,80,.12);transition:transform .4s var(--E)}
-.wp-lip{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 11%;background:#fff;box-shadow:0 -1px 0 rgba(23,44,80,.1),0 12px 24px rgba(23,44,80,.06);clip-path:inset(-1px 0 -40px);font:500 15px/1.4 Inter,Arial,sans-serif;color:#172C50}
-.wp-shelves li:nth-child(3n+1) .wp-lip{border-radius:4px 0 0 4px}
-.wp-shelves li:nth-child(3n) .wp-lip{border-radius:0 4px 4px 0}
-.wp-shelves a:is(:hover,:focus-visible) .ab-lk span{background-size:100% 1.5px}
-.wp-shelves a:hover .ab-lk b{transform:translateX(4px)}
-@media (hover:hover){.wp-shelves a:hover .wp-cv{transform:translateY(-12px)}}
+/* the covers, face out */
+.wp-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 48px;margin:0;padding:0;list-style:none}
+.wp-wall li>a{display:block;color:inherit;text-decoration:none;outline-offset:8px}
+.wp-wall .wp-cv{box-shadow:0 1px 2px rgba(23,44,80,.08),0 16px 32px rgba(23,44,80,.1);transition:transform .4s var(--E),box-shadow .4s var(--E)}
+.wp-cap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:20px;font:400 15px/1.45 Inter,Arial,sans-serif;color:#4A5872}
+.wp-cap .ab-lk{flex:none}
+.wp-wall li>a:is(:hover,:focus-visible) .ab-lk span{background-size:100% 1.5px}
+.wp-wall li>a:hover .ab-lk b{transform:translateX(4px)}
+@media (hover:hover){.wp-wall li>a:hover .wp-cv{transform:translateY(-8px);box-shadow:0 1px 2px rgba(23,44,80,.08),0 24px 48px rgba(23,44,80,.14)}}
+
+/* the latest paper: its cover in the first column, its short version beside it */
+.wp-new{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+.wp-more{grid-column:2/-1;padding-left:16px}
+.wp-new .wp-cap{display:none}
+.wp-say{max-width:600px;margin-top:16px;font:400 18px/1.6 Inter,Arial,sans-serif}
+.wp-more .wp-fig{max-width:600px;margin:24px 0}
 
 /* a cover, A4 in proportion; type scales with its own width */
 .wp-cv{display:flex;flex-direction:column;aspect-ratio:210/297;overflow:hidden;border-radius:4px;background:#fff;container-type:inline-size;color:#172C50}
@@ -26,10 +32,7 @@
 .wp-cv.peach .wp-cv-a{background:var(--ab-peach)}
 .wp-cv.aqua .wp-cv-a{background:var(--ab-aqua)}
 .wp-cv.mint .wp-cv-a{background:var(--ab-mint)}
-.wp-cv-a svg{display:block;width:100%;height:100%;fill:none;stroke:#7FA6FB;stroke-width:1.2}
-.wp-cv-a .w{fill:#fff}
-.wp-cv-a .b{fill:#386AF8;stroke:#386AF8}
-.wp-cv-a .d{stroke:#143DB2;stroke-dasharray:4 4}
+.wp-cv-a svg{display:block;width:100%;height:100%}
 
 /* an opened paper */
 .wp-d{width:min(1040px,calc(100vw - 48px));max-width:none;max-height:min(860px,calc(100vh - 48px));padding:0;border:0;border-radius:20px;background:#fff;color:#4A5872;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 64px rgba(23,44,80,.2)}
@@ -37,6 +40,7 @@
 .wp-d[open]{animation:wpUp .46s cubic-bezier(.32,.72,0,1)}
 @keyframes wpUp{from{opacity:0;transform:translateY(24px)}}
 html:has(.wp-d[open]){overflow:hidden}
+.wp-bar{display:contents}
 .wp-x{position:sticky;z-index:2;float:right;top:20px;width:36px;height:36px;margin:20px 20px -56px 0;border:0;border-radius:4px;background:#172C50;cursor:pointer}
 .wp-x::before,.wp-x::after{content:"";position:absolute;left:12px;top:17px;width:12px;height:2px;background:#fff;transform:rotate(45deg)}
 .wp-x::after{transform:rotate(-45deg)}
@@ -44,6 +48,7 @@ html:has(.wp-d[open]){overflow:hidden}
 .wp-g{display:grid;grid-template-columns:360px minmax(0,1fr);min-height:100%}
 .wp-m{grid-area:1/2;padding:48px 72px 56px 48px}
 .wp-s{grid-area:1/1;padding:48px 40px;background:#F2F4F7}
+.wp-s .wp-cv-t small span{display:none}
 .wp-s .wp-cv{width:184px;margin:0 auto 32px;box-shadow:0 1px 2px rgba(23,44,80,.08),0 12px 24px rgba(23,44,80,.1)}
 .wp-m h2{margin-top:12px;font:500 36px/1.1 "Space Grotesk",Arial,sans-serif;letter-spacing:-1px;text-wrap:balance}
 .wp-for{margin-top:12px;font-size:15px;color:#56627A}
@@ -79,25 +84,38 @@ html:has(.wp-d[open]){overflow:hidden}
  .wp-hd{grid-template-columns:1fr;gap:16px;margin-bottom:40px}
  .wp-g{grid-template-columns:1fr}
  .wp-m,.wp-s{grid-area:auto;padding:32px 40px}
- .wp-s .wp-cv,.wp-shelves .wp-cv-l{display:none}
+ .wp-m{padding-top:0}
+ /* phones and tablets: the paper is a drawer from the bottom. It slides both ways and can be pulled down by its bar. */
+ .wp-d{width:100%;margin:auto 0 0;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);border-radius:20px 20px 0 0;transition:transform .3s cubic-bezier(.4,0,.6,1)}
+ .wp-d.out{transform:translateY(100%)!important}
+ .wp-d::backdrop{transition:opacity .3s}
+ .wp-d.out::backdrop{opacity:0}
+ .wp-d.drag{transition:none}
+ @keyframes wpUp{from{transform:translateY(100%)}}
+ .wp-bar{position:sticky;z-index:2;top:0;display:flex;align-items:center;justify-content:flex-end;height:64px;padding:0 40px;background:linear-gradient(#fff 80%,rgba(255,255,255,0));touch-action:none;cursor:grab}
+ .wp-bar::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#C5CDDB}
+ .wp-x{position:relative;top:0;margin:0;float:none}
+ .wp-s .wp-cv,.wp-cv-t small span{display:none}
+ .wp-wall{gap:40px 24px}
+ .wp-cap{flex-direction:column;gap:8px;margin-top:16px}
+ .wp-more{padding-left:0}
+ .wp-say{font-size:16px}
 }
 @media (max-width:640px){
  .wp-stand{padding:104px 0 64px}
  .wp-hd h1{font-size:min(11.5vw,46px)}
- .wp-shelves{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 0}
- .wp-shelves .wp-cv{width:calc(100% - 16px)}
- .wp-shelves .wp-cv b{letter-spacing:-.02em}
- .wp-cv-t small{display:none}
- .wp-cv .fz-logo{width:44cqw}
- .wp-lip{min-height:48px;padding:0 12px;font-size:13px}
- .wp-lip .ab-lk{font-size:13px}
- .wp-shelves li:nth-child(n) .wp-lip{border-radius:4px 0 0 4px}
- .wp-shelves li:nth-child(2n) .wp-lip{border-radius:0 4px 4px 0}
- /* the paper opens as a sheet from the bottom */
- .wp-d{width:100%;margin:auto 0 0;max-height:calc(100dvh - 40px);border-radius:20px 20px 0 0}
- @keyframes wpUp{from{transform:translateY(100%)}}
+ .wp-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+ .wp-more{display:none}
+ .wp-new>a{grid-column:1/-1}
+ .wp-new .wp-cap{display:flex}
+ .wp-wall li:not(.wp-new) .wp-cv-l{display:none}
+ .wp-cv .fz-logo{width:38cqw}
+ .wp-cap{font-size:13px}
+ .wp-cap .ab-lk{font-size:13px}
  .wp-m,.wp-s{padding:28px 20px}
- .wp-m h2{padding-right:48px;font-size:28px;letter-spacing:-.7px}
+ .wp-m{padding-top:0}
+ .wp-bar{padding:0 20px}
+ .wp-m h2{font-size:28px;letter-spacing:-.7px}
  .wp-s{padding-bottom:40px}
 }
-@media (prefers-reduced-motion:reduce){.wp-d[open]{animation:none}.wp-shelves .wp-cv{transition:none}}
+@media (prefers-reduced-motion:reduce){.wp-d[open]{animation:none;transition:none}.wp-wall .wp-cv{transition:none}}
