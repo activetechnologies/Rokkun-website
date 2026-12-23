@@ -103,7 +103,7 @@ a.go:hover svg,a:hover>.go svg,a:focus-visible>.go svg{transform:translateX(4px)
 .c3.flat>div{padding:0}.c3.flat>div:only-child,.span3{grid-column:1/-1}
 .pn .it:hover,.pn .it:focus-visible{background:none}
 /* four across, both zones on the same columns */
-.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}.c4.wide .it:nth-child(2){grid-column:span 2}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}.c4.wk>*{grid-column:span 2;align-self:center}
 /* two groups side by side, */
 .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 
@@ -184,6 +184,12 @@ a.tile:hover .lv span,a.tile:focus-visible .lv span{background-size:100% 2px}
 .sh .it>svg,.vs>svg{top:50%;margin-top:-7px;right:12px;opacity:.5;transform:none}
 .sh .it:active,.vs:active{background:var(--soft)}
 .mz.g .it:hover,.mz.g .it:focus-visible,.mz.g .it:active{background:#fff}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin:6px 10px 8px;padding:18px 20px 19px;border-radius:10px;background:#172C50}
+.cf .it-t{font-size:20px;color:#fff}.pn .cf .it-q,.cf .it-q{font-size:14px;color:#D6E2FE}
+.cf .go{flex:none;color:#fff}.cf .go svg{color:#fff}
+.cf:hover .it-t,.cf:focus-visible .it-t{transform:translateX(4px)}
+.sh .cf{margin:12px 10px 10px}
+@media (max-width:899px){.cf{flex-direction:column;align-items:flex-start;gap:14px}}
 .m2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
 /* narrow: names only, so every name stays on one line and the whole list fits one screen */
 @media (max-width:899px){.m2 .it-q{display:none}.m2 .it{min-height:44px}}
@@ -340,13 +346,15 @@ const D={
 const S=[
  {id:'ent',t:'For enterprises',b:'Make AI pay back across the business',w:1040,g:[{h:'AI transformation',num:1,it:D.stages,solo:[D.sov]},{h:'Digital twins',it:D.twins},{h:'AI-first software',it:D.soft}]},
  {id:'stu',t:'For tech startups',b:'Senior engineers who build with your team',w:1040,g:[{h:'Engineering',it:D.eng},{h:'Teams and deployment',it:D.ways}]},
- {id:'ins',t:'Insights',b:'Your industry, our work and our research',w:1040,g:[{h:'Industries',it:D.ind,two:1},{h:'Our work and research',it:D.ins}]},
+ {id:'ins',t:'Insights',b:'Case studies, industries and white papers',w:1040,g:[{h:'Industries',it:D.ind,two:1},{h:'Our work and research',it:D.ins,feat:1}]},
  {id:'abt',t:'About',b:'Applied AI engineering for growing enterprises, since 2008',w:940,g:[{h:'Company',it:D.co},{h:'People',it:D.ppl}]}];
 
 const $=i=>document.getElementById(i),Q=(s,r=document)=>[...r.querySelectorAll(s)];
 const idx=id=>S.findIndex(s=>s.id===id);
 const it=(r,n)=>`<a class="it" href="#"><span class="it-t">${n?`<span class="it-n">${n}</span>`:''}${r[0]}</span><span class="it-q">${r[1]}</span>${AR}</a>`;
 const gh=h=>`<a class="gh" href="#">${h}${AR}</a>`;
+/* the featured link: the one navy block in the menu */
+const cf=r=>`<a class="cf" href="#"><span><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span></span>${go('Read our case studies')}</a>`;
 const go=t=>`<span class="go"><span>${t}</span>${AR}</span>`;
 
 /* ---------- desktop panels ---------- */
@@ -361,7 +369,7 @@ ent:`<div class="zA up" style="--u:0"><div class="jr-h"><h3>AI transformation</h
 stu:`<div class="zA up" style="--u:0">${gh('Engineering')}<div class="c3">${D.eng.map(r=>`<div>${it(r)}</div>`).join('')}</div></div>
  <div class="zB up" style="--u:1">${gh('Teams and deployment')}<div class="c3">${D.ways.map(r=>`<div>${it(r)}</div>`).join('')}</div></div>`,
 ins:`<div class="zA up" style="--u:0">${gh('Industries')}<div class="c4">${D.ind.map(r=>it(r)).join('')}</div></div>
- <div class="zB up" style="--u:1">${gh('Our work and research')}<div class="c4 wide">${D.ins.map(r=>it(r)).join('')}</div></div>`,
+ <div class="zB up" style="--u:1">${gh('Our work and research')}<div class="c4 wk">${cf(D.ins[0])}${it(D.ins[1])}</div></div>`,
 abt:`<div class="zA c3 up" style="--u:0">
   <div>${gh('Company')}${D.co.map(r=>it(r)).join('')}</div>
   <div>${gh('People')}${D.ppl.map(r=>it(r)).join('')}</div>
@@ -424,7 +432,7 @@ document.addEventListener('focusin',e=>{if(!open)return;const p=e.composedPath()
 const shl=$('shl'),shr=$('shr'),sh=$('sh'),mb=$('mb'),ph=$('ph');
 const SEG=['#F2C894,#A5CDC1','#A5CDC1,#7FD0D8 50%,#67AEE3','#67AEE3,#386AF8'];
 const mgroup=g=>g.num?`<div class="sg"><span class="gh">${g.h}</span><div class="vp">${g.it.map((r,i)=>`<a class="vs" href="#" style="--seg:linear-gradient(180deg,${SEG[i]||SEG[2]});--vd:${.15+i*.12}s"><span class="vn">0${i+1}</span><span><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span></span>${AR}</a>`).join('')}</div>${g.solo.map(r=>`<a class="msv" href="#"><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span>${go('Explore private and sovereign AI')}</a>`).join('')}</div>`
- :`<div class="sg">${gh(g.h)}<div${g.two?' class="m2"':''}>${g.it.map(r=>it(r)).join('')}</div></div>`;
+ :`<div class="sg">${gh(g.h)}<div${g.two?' class="m2"':''}>${g.it.map((r,i)=>g.feat&&!i?cf(r):it(r)).join('')}</div></div>`;
 const MX={abt:`<div class="sg"><span class="gh">Rokkun</span><div class="mx"><div class="big">2008</div><small>Applied AI engineering for growing enterprises, since 2008.</small><div class="fx"><i>ISO 27001</i><i>ISO 9001</i><i>Bengaluru studio</i></div></div></div>`};
 const body=s=>{const n=MX[s.id]?s.g.length:1,A=s.g.slice(0,n).map(mgroup).join(''),
  B=s.g.slice(n).map(mgroup).join('')+(MX[s.id]||'');

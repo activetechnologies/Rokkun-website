@@ -87,6 +87,7 @@ const CONTACT=${JSON.stringify(routeById('contact').path)};
   for (const [a, b, n] of [
     ["const $=i=>document.getElementById(i),Q=(s,r=document)=>[...r.querySelectorAll(s)];", "const $=i=>root.getElementById(i),Q=(s,r=root)=>[...r.querySelectorAll(s)];", 1],
     ['const it=(r,n)=>`<a class="it" href="#">', 'const it=(r,n)=>`<a class="it" href="${r[4]||\'#\'}">', 1],
+    ['const cf=r=>`<a class="cf" href="#">', 'const cf=r=>`<a class="cf" href="${r[4]}">', 1],
     ['const gh=h=>`<a class="gh" href="#">${h}${AR}</a>`;', 'const gh=h=>HEAD[h]?`<a class="gh" href="${HEAD[h]}">${h}${AR}</a>`:`<span class="gh">${h}</span>`;', 1],
     ['`<a class="s" href="#">', '`<a class="s" href="${r[4]}">', 1],
     ['<a class="sv2" href="#">', '<a class="sv2" href="${D.sov[4]}">', 1],
