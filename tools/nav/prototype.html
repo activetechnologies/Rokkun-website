@@ -184,12 +184,25 @@ a.tile:hover .lv span,a.tile:focus-visible .lv span{background-size:100% 2px}
 .sh .it>svg,.vs>svg{top:50%;margin-top:-7px;right:12px;opacity:.5;transform:none}
 .sh .it:active,.vs:active{background:var(--soft)}
 .mz.g .it:hover,.mz.g .it:focus-visible,.mz.g .it:active{background:#fff}
-.cf{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin:6px 10px 8px;padding:18px 20px 19px;border-radius:10px;background:#172C50}
-.cf .it-t{font-size:20px;color:#fff}.pn .cf .it-q,.cf .it-q{font-size:14px;color:#D6E2FE}
-.cf .go{flex:none;color:#fff}.cf .go svg{color:#fff}
-.cf:hover .it-t,.cf:focus-visible .it-t{transform:translateX(4px)}
+.cf{--ct:calc(50% - 16px);--cb:calc(50% - 16px);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin:6px 10px 8px;padding:18px 20px 19px;border-radius:10px;background:#172C50}
+.cf .it-t{font-size:20px;color:#fff;transition:color .35s var(--E)}.pn .cf .it-q,.cf .it-q{font-size:14px;color:#D6E2FE;transition:color .35s var(--E)}
+/* the site button's hover: the arrow square grows into a white panel, the words turn navy */
+.cf::before{content:"";position:absolute;z-index:-1;top:var(--ct);right:20px;bottom:var(--cb);left:calc(100% - 52px);border-radius:2px;background:#fff;opacity:0;transition:top .5s var(--E),right .5s var(--E),bottom .5s var(--E),left .5s var(--E),border-radius .5s var(--E),opacity .2s var(--E)}
+.cf-go{display:flex;align-items:center;gap:14px;flex:none}
+.cf-go b{position:relative;font:500 14px/1.2 Inter,sans-serif;color:#fff;transition:color .35s var(--E)}
+.cf-go b::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--G);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--E) .12s}
+.cf-go i{display:grid;place-items:center;width:32px;height:32px;border-radius:2px;background:#F5F5F5;color:#386AF8;transition:background .35s var(--E),color .35s var(--E)}
+.cf-go i svg{display:block;width:16px;height:16px}
+.cf:is(:hover,:focus-visible)::before{opacity:1;top:1.5px;right:1.5px;bottom:1.5px;left:1.5px;border-radius:8.5px}
+.cf:is(:hover,:focus-visible) :is(.it-t,b){color:#172C50}
+.pn .cf:is(:hover,:focus-visible) .it-q,.cf:is(:hover,:focus-visible) .it-q{color:var(--body)}
+/* the left words wait for the panel to reach them, so they never go navy on navy */
+.cf:is(:hover,:focus-visible) :is(.it-t,.it-q){transition-delay:.13s}
+.cf:is(:hover,:focus-visible) b::after{transform:scaleX(1)}
+.cf:is(:hover,:focus-visible) i{background:#172C50;color:#fff}
+.cf:active::before{background:#F2F4F7}
 .sh .cf{margin:12px 10px 10px}
-@media (max-width:899px){.cf{flex-direction:column;align-items:flex-start;gap:14px}}
+@media (max-width:899px){.cf{--ct:calc(100% - 51px);--cb:19px;flex-direction:column;align-items:stretch;gap:10px}.cf-go{justify-content:space-between}}
 .m2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
 /* narrow: names only, so every name stays on one line and the whole list fits one screen */
 @media (max-width:899px){.m2 .it-q{display:none}.m2 .it{min-height:44px}}
@@ -354,7 +367,7 @@ const idx=id=>S.findIndex(s=>s.id===id);
 const it=(r,n)=>`<a class="it" href="#"><span class="it-t">${n?`<span class="it-n">${n}</span>`:''}${r[0]}</span><span class="it-q">${r[1]}</span>${AR}</a>`;
 const gh=h=>`<a class="gh" href="#">${h}${AR}</a>`;
 /* the featured link: the one navy block in the menu */
-const cf=r=>`<a class="cf" href="#"><span><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span></span>${go('Read our case studies')}</a>`;
+const cf=r=>`<a class="cf" href="#"><span><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span></span><span class="cf-go"><b>Read our case studies</b><i>${AR}</i></span></a>`;
 const go=t=>`<span class="go"><span>${t}</span>${AR}</span>`;
 
 /* ---------- desktop panels ---------- */
