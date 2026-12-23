@@ -18,6 +18,8 @@ const PALETTE = new Set([
   '#e5f4e4', '#2f6b33', '#8a5a12', '#e8b04b', '#f5f8ff', '#000', '#000000',
   // the four soft cover colours: About kit and white papers (approved 23 Dec 2026)
   '#d5e1fe', '#fbe1bd', '#cdedf0', '#d9f0dc',
+  // the inner page hero cream (approved 23 Dec 2026)
+  '#fcf3e1',
 ]);
 const FORBIDDEN_COLOURS = new Map([
   ['#0e1726', 'near-black ink: use navy #172C50'], ['#0a0a0a', 'near-black ink: use navy #172C50'],

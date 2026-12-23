@@ -14,6 +14,7 @@ const page = (css: BodyItem[], content: BodyItem[], js: string[]): PagePlan => (
     { kind: 'css', src: 'ds/rk-std.css', id: 'rk-std' },
     ...(css as PagePlan['head']),
     { kind: 'css', src: 'ds/rk-hero-sky.css', id: 'rk-hero-sky' },
+    { kind: 'css', src: 'ds/rk-hero-ribs.css', id: 'rk-hero-ribs' },
   ],
   body: [
     { kind: 'header', fixed: true },
@@ -25,6 +26,7 @@ const page = (css: BodyItem[], content: BodyItem[], js: string[]): PagePlan => (
     { kind: 'js', src: 'ds/rk-nav.js', id: 'rk-nav-js' },
     { kind: 'css', src: 'ds/btn-hover-6f4a.css', id: 'btn-hover-6f4a' },
     { kind: 'js', src: 'ds/btn-hover-6f4a.js', id: 'btn-hover-6f4a-js' },
+    { kind: 'js', src: 'ds/rk-hero-ribs.js', id: 'rk-hero-ribs-js' },
   ],
 });
 
