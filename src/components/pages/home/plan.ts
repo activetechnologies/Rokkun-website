@@ -71,6 +71,10 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/home/hero-ribs.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/home/hero-type.css"
     }
   ],
   "body": [
