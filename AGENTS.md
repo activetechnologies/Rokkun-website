@@ -29,8 +29,9 @@ scripts, kept exactly as approved. Read this file before changing anything.
 7. **There is one list of industries**: `src/content/site/industries.ts`. The menu, footer, homepage, Industries overview,
    industry pages and addresses, contact form, sitemap and llms.txt all read it. Never type a list of industries anywhere
    else. When an industry is added, every one of these updates by itself; see docs/INDUSTRIES.md for the three files it needs.
-8. **Rokkun MOVE™ and Rokkun ONICX™ always carry the ™ sign** wherever visitors read them, also without "Rokkun" in front.
-   The trademark applications are pending, so never use ®. No possessive: write "the ONICX™ integrations layer", not "ONICX's".
+8. **The trademarks are the full names: write Rokkun MOVE™ and Rokkun ONICX™**, always with "Rokkun" and the ™ sign, wherever
+   visitors read them. Never put ™ on MOVE or ONICX alone, and avoid the short names in page words. The applications are
+   pending, so never use ®. No possessive: write "the Rokkun ONICX™ integrations layer", not "Rokkun ONICX's".
 9. Never commit secrets. The site has none: it needs no API keys.
 
 ## Where things are

@@ -528,7 +528,7 @@ export const content = {
       canWeTakeIt: "Can we take it in-house later?",
       yesHandoverIncludesThe: "Yes. Handover includes the code, infrastructure as code, runbooks, test sets and training.",
       doYouOnlyRun: "Do you only run AI you built?",
-      noAgentsWeBuild: "No. Agents we build run on ONICX™. Agents from other vendors join its Govern rail through TrustModel, and report their traces where they support it.",
+      noAgentsWeBuild: "No. Agents we build run on Rokkun ONICX™. Agents from other vendors join its Govern rail through TrustModel, and report their traces where they support it.",
       whenDoesAnAgent: "When does an agent get more autonomy?",
       whenItsTracesShow: "When its traces show it meets the agreed quality bar at its current tier, and you sign off. It moves back if quality drops.",
       seeHowWeImprove: "See how we improve it",
