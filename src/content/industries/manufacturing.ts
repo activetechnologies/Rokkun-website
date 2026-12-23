@@ -779,26 +779,31 @@ export const manufacturing: IndustryContent = {
     proof: 'We built and deployed camera AI that watches moulding presses for an electronic-components maker in Malaysia.',
     needs: [
       {
+        kind: 'idea',
         need: 'We have an idea, but no product yet.',
         answer: 'We start with the riskiest part, usually the AI, and prove it on real factory data or pictures. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
       {
+        kind: 'device',
         need: 'Our hardware works. The software is behind.',
         answer: 'We build the app, the cloud and the AI around your sensor, robot or machine, so customers buy the answers and not only the device.',
         link: { label: 'Build the product around it', route: 'product-engineering' },
       },
       {
+        kind: 'demo',
         need: 'Our AI works in the demo, but not in a real plant.',
         answer: 'Dust, bad light, old machines and missing data break most demos. We train on real conditions, build the data pipelines, and make the AI run on site when the internet is down.',
         link: { label: 'Improve your AI', route: 'ai-engineering' },
       },
       {
+        kind: 'team',
         need: 'We need engineers who understand factories.',
         answer: 'AI, product and data engineers join your team and work in your tools. The first standup is within five business days, and you can scale up or down as you grow.',
         link: { label: 'Add engineers', route: 'remote-teams' },
       },
       {
+        kind: 'live',
         need: 'The first plant is live. The next ten are all different.',
         answer: 'We act as your forward-deployed engineers. We connect your product to each plant’s machines and systems, and answer the IT team’s security questions, while your team keeps building.',
         link: { label: 'Set up each customer', route: 'forward-deployment-engineering' },

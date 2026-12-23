@@ -39,7 +39,7 @@ export const shared = {
     tabs: 'Your organisation',
     more: 'See How we work',
   },
-  founders: { eyebrow: 'For tech startups and founders', yours: 'The code and the IP are yours from the first day.' },
+  founders: { eyebrow: 'For tech startups and founders', ask: 'Which one sounds like you?', of: 'of', yours: 'The code and the IP are yours from the first day.' },
   why: {
     eyebrow: 'Why Rokkun',
     receipt: 'Why leaders choose us',
@@ -61,6 +61,23 @@ export const shared = {
     ask: 'Still have a question? Ask a senior engineer',
     others: 'Working in more than one industry?',
     othersLink: 'See all industries',
+  },
+  /** Words only the phone and tablet layout needs. */
+  phone: {
+    today: 'Today',
+    open: 'See how it works',
+    pause: 'Pause',
+    play: 'Play',
+    previous: 'Previous',
+    next: 'Next',
+    waits: 'Waits for your team',
+    slide: 'Slide to hand it over',
+    handed: 'Handed to your team',
+    alone: 'Runs by itself',
+    chapters: {
+      gap: 'The problem', 'use-cases': 'What we can build', software: 'The software', decides: 'Who stays in control', systems: 'Your systems',
+      start: 'How we would start', founders: 'For founders', rokkun: 'Why Rokkun', faq: 'Questions',
+    },
   },
   closing: { eyebrow: 'Your next step', note: 'A 30-minute conversation with a senior engineer. No proposal, no commitment.' },
 };

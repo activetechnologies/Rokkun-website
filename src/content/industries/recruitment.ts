@@ -703,26 +703,31 @@ export const recruitment: IndustryContent = {
     proof: 'Our recruitment work includes applicant tracking systems and AI-based hiring tools.',
     needs: [
       {
+        kind: 'idea',
         need: 'We have an idea, but no product yet.',
         answer: 'We start with the riskiest part, usually whether the AI finds the right people and treats them fairly, and prove it on real data. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
       {
+        kind: 'ai',
         need: 'Our customers are asking for AI.',
         answer: 'We find where AI saves your users real time and add it to the product you already sell, whether it is for candidates, recruiters, employers or temporary staff. No rebuild.',
         link: { label: 'Add AI to your product', route: 'ai-engineering' },
       },
       {
+        kind: 'trust',
         need: 'Buyers ask us to prove our AI is fair.',
         answer: 'We build bias tests, reasons for every suggestion, human review and records into the product. Your customers get what their own legal team and an auditor will ask for.',
         link: { label: 'Make your AI explainable', route: 'ai-engineering' },
       },
       {
+        kind: 'team',
         need: 'We need engineers who understand hiring.',
         answer: 'AI, product and data engineers join your team and work in your tools. The first standup is within five business days, and you can scale up or down as you grow.',
         link: { label: 'Add engineers', route: 'remote-teams' },
       },
       {
+        kind: 'live',
         need: 'We signed a large employer. Its systems are a maze.',
         answer: 'We act as your forward-deployed engineers. We connect your product to the customer’s hiring, calendar and payroll systems and support the launch, while your team keeps building.',
         link: { label: 'Set up each customer', route: 'forward-deployment-engineering' },
