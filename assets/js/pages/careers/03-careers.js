@@ -138,22 +138,22 @@ function render(){
 grid.addEventListener('click',function(e){var b=e.target.closest('.cr-cb');if(b)openRole(b.dataset.id,b)});
 syncPills();render();
 
-/* ---------------- job sheet: a panel from the right with two views, the role and the application ---------------- */
-var dw=$('#crDw'),dwB=$('#crDwB'),dwF=$('#crDwF'),bk=$('#crBk'),lastFocus=null,cv0=null; /* cv0: the CV file, kept when the visitor moves between roles */
+/* ---------------- job pop-up: two views, the role and the application. A pop-up on desktop, a drawer from the bottom at 980px and below ---------------- */
+var dw=$('#crDw'),dwB=$('#crDwB'),dwF=$('#crDwF'),bk=$('#crBk'),dwN=$('#crDwN'),cv0=null; /* cv0: the CV file, kept when the visitor moves between roles */
 var PHONE='+91 98868 73001';
 function addList(cls,items){var u=el('ul',cls);items.forEach(function(t){u.appendChild(el('li',null,t))});return u}
 function navyBtn(label,type){var b=el('button','btn');b.type=type||'button';b.innerHTML='<span class="btn-lb"></span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>';b.firstChild.textContent=label;return b}
 function openRole(id,from){
- var r=id?roleById(id):null;lastFocus=from||document.activeElement;
+ var r=id?roleById(id):null;
  if(r)roleView(r);else applyView(null);
- dw.classList.add('on');dw.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
- if(r)history.replaceState(null,'','#role-'+r.id);setTimeout(function(){$('#crX').focus()},60)}
-function fresh(back){dwB.textContent='';dwF.textContent='';dwF.hidden=false;dwB.scrollTop=0;bk.hidden=!back;bk.onclick=back;
- if(!RM&&dw.classList.contains('on'))dwB.animate([{opacity:0,transform:'translateX('+(back?24:-24)+'px)'},{opacity:1,transform:'none'}],{duration:420,easing:E})}
+ pop.open(from);
+ if(r)history.replaceState(null,'','#role-'+r.id)}
+function fresh(back,step,note){dwB.textContent='';dwF.textContent='';dwF.hidden=false;dwB.scrollTop=0;bk.hidden=!back;bk.onclick=back;dw.dataset.step=step||2;dwN.textContent=note||'';dwN.hidden=!!back||!note;
+ if(!RM&&dw.classList.contains('on'))dwB.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,easing:E})}
 function title(kicker,text){var k=el('p','cr-sh-k',kicker),h=el('h3','cr-sh-t',text);h.id='crDwT';dwB.appendChild(k);dwB.appendChild(h)}
 
 function roleView(r){
- fresh(null);title(r.teamName,r.title);
+ fresh(null,1,'Open role');title(r.teamName,r.title);
  var dl=el('dl','cr-sh-f');[['Level',r.level],['Experience',r.years[0]?r.years[0]+'+ years':'0 to 1 year'],['Where',r.location],['Type',r.type]].forEach(function(x){var d=el('div');d.appendChild(el('dt',null,x[0]));d.appendChild(el('dd',null,x[1]));dl.appendChild(d)});dwB.appendChild(dl);
  if(state.match){var s=state.match.by[r.id],fit=el('div','cr-fit'),ft=el('div');fit.appendChild(ring(s.p));ft.appendChild(el('b','t','Your fit'));ft.appendChild(el('p',null,whyText(r)));fit.appendChild(ft);dwB.appendChild(fit)}
  dwB.appendChild(el('p','cr-sh-a',r.about));
@@ -182,7 +182,7 @@ function post(body){var c=new AbortController(),t=setTimeout(function(){c.abort(
  return fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw {status:r.status,error:j.error};return j})}).finally(function(){clearTimeout(t)})}
 
 function applyView(r){
- fresh(r?function(){roleView(r);$('.btn',dwF).focus({preventScroll:true})}:null);
+ fresh(r?function(){roleView(r);$('.btn',dwF).focus({preventScroll:true})}:null,2,'General application');
  title(r?'Apply':'General application',r?r.title:'Tell us what you\u2019d build');
  dwB.appendChild(el('p','cr-sh-i',r?'An engineer from the team reads every application.':'No opening fits yet? An engineer reads every profile, and we reach out when a role fits.'));
  var fm=el('form','cr-fm');fm.id='crFm';fm.noValidate=true;var err=el('p','cr-err');err.setAttribute('role','alert');
@@ -212,20 +212,15 @@ function applyView(r){
   .finally(function(){busy=false;b.disabled=false;b.firstChild.textContent='Send application'})})}
 
 function sentView(name,email,preview){
- fresh(null);dwF.hidden=true;var w=el('div','cr-sent');w.tabIndex=-1;w.setAttribute('role','status');
+ fresh(null,2,'Application');dwF.hidden=true;var w=el('div','cr-sent');w.tabIndex=-1;w.setAttribute('role','status');
  w.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M11 25l9 9 18-20"/></svg>';
  var h=el('h3','cr-sh-t',preview?'Preview only: nothing was sent.':'Thank you, '+name+'.');h.id='crDwT';w.appendChild(h);
  w.appendChild(el('p','cr-sh-i',preview?'This is the staging site, so your application was not sent. On the live site you would see a thank you here.':'We have your application. We\u2019ll reply to '+email+', whatever the outcome.'));
  var ol=el('ol');[['An engineer reads it','A person from the team, not a keyword filter.'],['Intro call','30 minutes on the role, the clients and your questions.'],['Technical conversation','A real problem from our work, talked through together.']].forEach(function(x){var li=el('li');li.appendChild(el('b',null,x[0]));li.appendChild(el('span',null,x[1]));ol.appendChild(li)});
  w.appendChild(el('h4',null,'What happens next'));w.appendChild(ol);dwB.appendChild(w);w.focus({preventScroll:true})}
 
-function closeRole(){if(!dw.classList.contains('on'))return;dw.classList.remove('on');dw.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';
- if(/^#role-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#roles');
- if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
-$('#crX').addEventListener('click',closeRole);$('.cr-dw-s',dw).addEventListener('click',closeRole);
-document.addEventListener('keydown',function(e){if(!dw.classList.contains('on'))return;if(e.key==='Escape')closeRole();
- if(e.key==='Tab'){var f=$$('button,input,textarea,a[href]',$('.cr-dw-p',dw)).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+/* the frame (open, close, Escape, backdrop, Tab, pull to close) is the shared pop-up: ds/rk-pop.js */
+var pop=RK.pop(dw,{onClose:function(){if(/^#role-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#roles')}});
 $$('[data-apply]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openRole(null,b)})});
 
 function fromHash(){var m=location.hash.match(/^#role-([\w-]+)$/);if(m&&roleById(m[1]))openRole(m[1])}

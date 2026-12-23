@@ -33,6 +33,11 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/rk-pop.css",
+      "id": "rk-pop"
+    },
+    {
+      "kind": "css",
       "src": "css/pages/careers/01-careers.css",
       "id": "careers"
     }
@@ -57,6 +62,11 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/rokkun-ds.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-pop.js",
+      "id": "rk-pop-js"
     },
     {
       "kind": "js",
