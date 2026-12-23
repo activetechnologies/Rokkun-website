@@ -96,6 +96,34 @@ test('each need asks its own question and can be changed; a job goes straight to
   await page.waitForURL(/\/careers/);
 });
 
+for (const [link, need, q] of [['Partner on client projects', 'Partnership', 'What would you like to deliver together?'], ['Invest in an idea', 'Investment', 'What would you like to invest in?']]) {
+  test(`${need}: the link opens the form on its own question and sends it under that name`, async ({ page }) => {
+    const sent = await api(page, { kind: 'enquiry', need: 'AI', summary: 'Wrong' }, { status: 200, body: { sent: true } });
+    await page.goto('/contact');
+    await expect(page.locator('#ctNeeds [data-other]:visible')).toHaveCount(0);
+    await page.click(`#others a:has-text("${link}")`);
+    await expect(page.locator('#ctMsgL')).toHaveText(q);
+    await expect(page.locator('#ctMsg')).toBeFocused();
+    await expect(page.locator('#ctMsgL')).toBeInViewport();
+    await page.fill('#ctMsg', 'We are writing about AI in hospitals and would like to talk next week.');
+    await page.click('#ctNext');
+    await page.fill('#ctName', 'Priya Rao');
+    await page.fill('#ctEmail', 'priya@example.com');
+    await page.click('#ctSend');
+    await expect(page.locator('#ctS3')).toContainText('Priya');
+    expect(sent[0]).toMatchObject({ need });
+    await page.click('#ctS3 button');
+    await expect(page.locator('#ctNeeds [data-other]:visible')).toHaveCount(0);
+    await expect(page.locator('#ctCardT')).toHaveText('Project enquiry');
+  });
+}
+
+test('the careers row opens the roles', async ({ page }) => {
+  await page.goto('/contact');
+  await page.click('#others a:has-text("Work at Rokkun")');
+  await page.waitForURL(/\/careers#roles/);
+});
+
 test('no email address in the page or its scripts', () => {
   const html = fs.readFileSync('out/contact.html', 'utf8');
   const js = fs.readdirSync('assets/js/pages/contact').map((f) => fs.readFileSync(`assets/js/pages/contact/${f}`, 'utf8')).join('');

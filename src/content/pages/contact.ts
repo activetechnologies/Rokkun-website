@@ -49,6 +49,10 @@ export const content = {
       ahead: '{t} ahead of you',
       behind: '{t} behind you',
     },
+    others: {
+      eyebrow: 'Other enquiries',
+      title: 'Careers, partners and investors.',
+    },
   },
 } as const satisfies PageContent;
 
@@ -57,6 +61,14 @@ export const offices = [
   { id: 'in', short: 'India', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', hq: true, at: [12.9, 77.6] },
   { id: 'uk', short: 'UK', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', hq: false, at: [51.5, -0.1] },
   { id: 'us', short: 'US', country: 'United States', city: 'Austin', lines: ['701 Tillery Street', 'Unit 12 1334', 'Austin, Texas 78702'], tz: 'America/Chicago', hq: false, at: [30.27, -97.74] },
+];
+
+/** Careers, partners and investors. `need` opens the form on that choice, so no email address is shown; without it the row opens the open roles.
+ * When the partner programme page exists, link `partners` to it in single/Others.tsx. */
+export const others: { id: string; title: string; text: string; need?: string }[] = [
+  { id: 'careers', title: 'Work at Rokkun', text: 'See our open roles, and add your CV to find the ones that fit.' },
+  { id: 'partners', title: 'Partner on client projects', text: 'For agencies and consultancies whose clients need AI or software.', need: 'Partnership' },
+  { id: 'investors', title: 'Invest in an idea or a startup', text: 'Tell us what you want to back, including startups we already work with.', need: 'Investment' },
 ];
 
 /** Words and rules the page's script uses. */
@@ -71,6 +83,9 @@ export const form = {
     { label: 'Add engineers', text: 'Remote teams for your roadmap', need: 'Engineers for your team', q: 'Which engineers do you need?', eg: 'For example: two data engineers with Python and AWS experience, for six months from February.' },
     { label: 'Something else', text: 'Data, cloud, testing, security', need: '', q: 'How can we help?', eg: 'For example: we need a security review before a customer audit in April.' },
     { label: 'Apply for a job', text: 'See open roles in Careers', need: '', q: '', eg: '', job: true },
+    /* `other`: not in the list of choices; opened by the links in the "others" section. */
+    { label: 'Partnership', text: '', need: 'Partnership', q: 'What would you like to deliver together?', eg: 'For example: we are a design agency, and a client needs a mobile app built by June. We are looking for an engineering partner.', other: true },
+    { label: 'Investment', text: '', need: 'Investment', q: 'What would you like to invest in?', eg: 'For example: we back early-stage healthcare software, and would like to meet founders building in this area.', other: true },
   ],
   labels: { need: 'Area', industry: 'Industry', timing: 'Timing', file: 'File', remove: 'Remove' },
   tooShort: 'Add a little more detail so we can pass this to the right specialist.',
