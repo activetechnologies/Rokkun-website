@@ -64,6 +64,7 @@
 .wp-ck{display:flex;gap:12px;margin:8px 0 12px;padding:8px 0;font-size:15px;line-height:1.45;cursor:pointer}
 .wp-ck input{appearance:none;flex:none;width:16px;height:16px;margin:4px 0 0;border:1.5px solid #6B7790;border-radius:4px;background:#fff;cursor:pointer}
 .wp-ck input:checked{border-color:#143DB2;background:#143DB2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 6.2l2.2 2.2 4.6-4.9'/%3E%3C/svg%3E") center/12px no-repeat}
+.wp-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .wp-msg{font:500 15px/1.5 Inter,Arial,sans-serif;color:#172C50}
 .wp-msg:not(:empty){margin-bottom:12px}
 .wp-msg.bad{color:#8A5A12}

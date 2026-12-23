@@ -1,12 +1,14 @@
 /**
- * The contact form's server side. Everything else on the site is a static file that Cloudflare serves without this Worker.
+ * The server side of the contact form and the white paper forms. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
+ *   POST /api/paper         has Deskmate email a white paper to a work address
  * Deskmate (Rokkun's internal platform) holds the Claude and email keys, sends the visitor's confirmation and reports a bounce.
  * This Worker holds one secret, the key it shows Deskmate. It is set in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
 import { form } from '../src/content/pages/contact';
+import { papers } from '../src/content/pages/white-papers';
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -23,6 +25,9 @@ const FILES = /\.(pdf|txt|docx?)$/i;
 const ADDRESS = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
 const PERSONAL = new RegExp(form.details.personal, 'i');
 const MAX_BODY = 6_000_000; // a 4 MB file grows by a third as base64
+
+/** Whether an address belongs to a person rather than a company, by its domain. */
+const personal = (email: string) => PERSONAL.test(email.slice(email.lastIndexOf('@') + 1));
 
 const reply = (body: object, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 /** One line of visitor text: no line breaks or control characters, cut to length. */
@@ -108,17 +113,30 @@ async function send(body: Record<string, unknown>, env: Env) {
   const need = line(body.need, 60);
   const r = await deskmate(env, 'enquiry', {
     ...(need === 'Job application' && env.CAREERS_INBOX ? { to: env.CAREERS_INBOX } : {}), // set here, never by the page
-    name, email, message, file, email_type: PERSONAL.test(email.slice(email.lastIndexOf('@') + 1)) ? 'Personal' : 'Work',
+    name, email, message, file, email_type: personal(email) ? 'Personal' : 'Work',
     company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need,
     industry: line(body.industry, 60), timing: line(body.timing, 60), question: line(body.question, 160), answer: line(body.answer, 400),
   }, 20000);
   return r?.ok && r.body.sent === true ? reply({ sent: true }) : reply({ error: 'unavailable' }, 502);
 }
 
+/** Emails a white paper. The visitor names a paper on our own list; its title and file come from that list, never from the request. */
+async function paper(body: Record<string, unknown>, env: Env) {
+  if (line(body.website, 10)) return reply({ sent: true }); // hidden field: only bots fill it in
+  const email = line(body.email, 200), p = papers.find((x) => x.id === body.paper);
+  if (!p || !ADDRESS.test(email)) return reply({ error: 'invalid' }, 400);
+  if (personal(email)) return reply({ error: 'work_only' }, 400);
+  if ((await takesMail(email)) === false) return reply({ error: 'email_domain' }, 400);
+  if (!env.DESKMATE_URL || !env.DESKMATE_KEY) return env.SITE_ENV === 'staging' ? reply({ sent: false, preview: true }) : reply({ error: 'unavailable' }, 503);
+  const r = await deskmate(env, 'paper', { file: p.file, title: p.title.replace(/‑/g, '-'), email, updates: body.updates === true }, 20000);
+  if (r?.ok && r.body.sent === true) return reply({ sent: true });
+  return r?.body.error === 'not_ready' ? reply({ error: 'not_ready' }, 409) : reply({ error: 'unavailable' }, 502);
+}
+
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send }[url.pathname];
+    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);
