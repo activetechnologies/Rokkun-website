@@ -11,10 +11,10 @@ const api = async (page: Page, read: object | null, send: { status: number; body
   await page.route('**/api/enquiry', (r) => { sent.push(r.request().postDataJSON()); return r.fulfill({ status: send.status, json: send.body }); });
   return sent;
 };
-/** Choose a need, which opens the message box. */
+/** Choose a need, which puts its own question on the message box. */
 const open = async (page: Page, need = 'Something else') => {
   await page.goto('/contact');
-  await page.click(`#ctNeeds button:has-text("${need}")`);
+  await page.click(`#ctNeeds label:has-text("${need}")`);
 };
 const toDetails = async (page: Page, text = TEXT) => {
   await open(page);
@@ -48,6 +48,29 @@ test('without the server the page still understands, and says plainly when sendi
   await page.click('#ctSend');
   await expect(page.locator('#ctErr2')).toContainText('98868 73001');
   await expect(page.locator('#ctName')).toHaveValue('Priya');
+});
+
+test('the first screen reads as a form, and works without choosing a topic', async ({ page }) => {
+  const sent = await api(page, null, { status: 200, body: { sent: true } });
+  await page.goto('/contact');
+  await expect(page.getByRole('form', { name: 'Send us an enquiry' })).toBeVisible();
+  await expect(page.getByRole('radio')).toHaveCount(5);
+  await expect(page.getByLabel('Tell us about your project')).toBeVisible();
+  await page.getByLabel('Add engineers').focus();
+  await page.keyboard.press('ArrowUp'); // the keyboard moves between choices and stays in the list
+  await expect(page.getByLabel('Modernise a system')).toBeFocused();
+  await page.reload();
+  await page.fill('#ctMsg', TEXT);
+  await page.click('#ctNext');
+  await expect(page.locator('#ctStep')).toHaveText('Step 2 of 2');
+  await page.click('#ctBack');
+  await expect(page.locator('#ctMsg')).toHaveValue(TEXT);
+  await page.click('#ctNext');
+  await page.fill('#ctName', 'Priya');
+  await page.fill('#ctEmail', 'priya@example.com');
+  await page.click('#ctSend');
+  await expect(page.locator('#ctS3')).toContainText('Priya');
+  expect(sent[0]).toMatchObject({ need: 'AI', industry: 'Healthcare' });
 });
 
 test('someone looking for a job goes to Careers with their words', async ({ page }) => {
@@ -86,13 +109,13 @@ for (const text of ['We need to hire three senior engineers for our team in Janu
   });
 }
 
-test('each need asks its own question and can be changed; a job goes straight to Careers', async ({ page }) => {
+test('each need asks its own question and can be changed; a job link goes to Careers', async ({ page }) => {
   await open(page, 'Add engineers');
   await expect(page.locator('#ctMsgL')).toHaveText('Which engineers do you need?');
-  await page.click('#ctNeeds button:has-text("Build a product")');
+  await page.click('#ctNeeds label:has-text("Build a product")');
   await expect(page.locator('#ctMsgL')).toHaveText('What do you want to build?');
   await page.reload();
-  await page.click('#ctNeeds button:has-text("Apply for a job")');
+  await page.click('#ctS1 a:has-text("See open roles")');
   await page.waitForURL(/\/careers/);
 });
 
@@ -114,7 +137,7 @@ for (const [link, need, q] of [['Partner on client projects', 'Partnership', 'Wh
     expect(sent[0]).toMatchObject({ need });
     await page.click('#ctS3 button');
     await expect(page.locator('#ctNeeds [data-other]:visible')).toHaveCount(0);
-    await expect(page.locator('#ctCardT')).toHaveText('Project enquiry');
+    await expect(page.locator('#ctCardT')).toHaveText('Send us an enquiry');
   });
 }
 

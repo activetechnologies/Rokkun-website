@@ -19,43 +19,49 @@ export default function Hero() {
         </div>
         <div className="ab-card ct-card" id="ctCard" data-step="1">
           <div className="ct-top">
-            <button type="button" className="ct-back" id="ctBack" hidden><i aria-hidden="true">←</i>{c.back}</button>
-            <b id="ctCardT">{c.card}</b>
+            <h2 id="ctCardT">{c.card}</h2>
+            <span id="ctStep" data-t={c.step}>{c.step.replace('{n}', '1')}</span>
           </div>
-          <form className="ct-s" id="ctS1" noValidate>
-            <h2 className="ct-h" id="ctH0">{c.start}</h2>
-            <div className="ct-needs" id="ctNeeds" role="group" aria-labelledby="ctH0">
-              {form.needs.map((n) => <button key={n.label} type="button" data-job={n.job ? '' : undefined} data-other={n.other ? '' : undefined}><b>{n.label}</b><span>{n.text}</span></button>)}
-            </div>
-            <div id="ctAsk" hidden>
-              <label className="ct-h" id="ctMsgL" htmlFor="ctMsg">{form.needs[4].q}</label>
-              <textarea className="ct-in" id="ctMsg" name="message" rows={6} maxLength={4000} placeholder={form.needs[4].eg} defaultValue="" aria-describedby="ctErr1" />
+          <form className="ct-s" id="ctS1" noValidate aria-labelledby="ctCardT">
+            <fieldset className="ct-needs" id="ctNeeds">
+              <legend>{c.start}</legend>
+              {form.needs.map((n, i) => (
+                <label key={n.label} data-other={'other' in n ? '' : undefined}>
+                  <input type="radio" name="need" value={i} />
+                  <span>{n.label}{'text' in n && <small>{n.text}</small>}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div className="ct-f">
+              <label id="ctMsgL" htmlFor="ctMsg">{c.message}</label>
+              <textarea className="ct-in" id="ctMsg" name="message" rows={4} maxLength={4000} placeholder={form.needs[0].eg} defaultValue="" aria-describedby="ctErr1" />
               <div className="ct-got" id="ctGot">
-                <span>{c.hint}</span>
-                {(['industry', 'timing'] as const).map((k) => <p key={k} data-k={k}><i aria-hidden="true" /><b>{L[k]}</b></p>)}
-              </div>
-              <div className="ct-job" id="ctJob" role="status" hidden>
-                <b>{c.jobTitle}</b>
-                <p>{c.jobText}</p>
-                <button type="button" className="ab-lk" id="ctJobNo"><span>{c.jobNo}</span></button>
-              </div>
-              <p className="ct-err" id="ctErr1" role="alert" />
-              <div className="ct-bar">
-                <div className="ct-fw">
-                  <label className="ct-file">
-                    <svg viewBox="0 0 16 16" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 7.5L8 12.5a3.2 3.2 0 0 1-4.5-4.5l5.2-5.2a2.1 2.1 0 0 1 3 3L6.6 11a1 1 0 0 1-1.5-1.5L9.6 5" /></svg>
-                    <span id="ctFn" data-t={c.attach}>{c.attach}</span>
-                    <input type="file" id="ctFile" accept=".pdf,.doc,.docx,.txt" />
-                  </label>
-                  <button type="button" className="ct-x" id="ctFx" aria-label={c.removeFile} hidden />
-                </div>
-                <button type="submit" className="btn" id="ctNext" data-a={c.next} data-b={c.toCareers}><span className="btn-lb">{c.next}</span><Arrow /></button>
+                <span>{c.hint}:</span>
+                {(['industry', 'timing'] as const).map((k) => <p key={k} data-k={k}><i aria-hidden="true" /><b>{L[k].toLowerCase()}</b></p>)}
               </div>
             </div>
+            <div className="ct-job" id="ctJob" role="status" hidden>
+              <b>{c.jobTitle}</b>
+              <p>{c.jobText}</p>
+              <button type="button" className="ab-lk" id="ctJobNo"><span>{c.jobNo}</span></button>
+            </div>
+            <p className="ct-err" id="ctErr1" role="alert" />
+            <div className="ct-bar">
+              <div className="ct-fw">
+                <label className="ct-file">
+                  <svg viewBox="0 0 16 16" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 7.5L8 12.5a3.2 3.2 0 0 1-4.5-4.5l5.2-5.2a2.1 2.1 0 0 1 3 3L6.6 11a1 1 0 0 1-1.5-1.5L9.6 5" /></svg>
+                  <span id="ctFn" data-t={c.attach}>{c.attach}</span>
+                  <input type="file" id="ctFile" accept=".pdf,.doc,.docx,.txt" />
+                </label>
+                <button type="button" className="ct-x" id="ctFx" aria-label={c.removeFile} hidden />
+              </div>
+              <button type="submit" className="btn" id="ctNext" data-a={c.next} data-b={c.toCareers}><span className="btn-lb">{c.next}</span><Arrow /></button>
+            </div>
+            <p className="ct-alt">{c.jobAsk} <a className="ab-lk" href={href('careers', 'roles')}><span>{c.jobLink}</span><b aria-hidden="true">→</b></a></p>
           </form>
-          <form className="ct-s" id="ctS2" noValidate hidden>
+          <form className="ct-s" id="ctS2" noValidate aria-labelledby="ctCardT" hidden>
             <div className="ct-br">
-              <div className="ct-bh"><span id="ctSumL">{form.summary}</span><button type="button" className="ab-lk" id="ctEdit"><span>{c.edit}</span></button></div>
+              <div className="ct-bh"><span id="ctSumL">{form.summary}</span></div>
               <p className="ct-sum" id="ctSum" />
               <blockquote className="ct-sum" id="ctQuote" />
               <div className="ct-chips" id="ctGot2" />
@@ -65,7 +71,7 @@ export default function Hero() {
                 <input className="ct-in" id="ctA" name="answer" maxLength={400} placeholder={form.orType} />
               </div>
             </div>
-            <h2 className="ct-h">{c.details}</h2>
+            <h3 className="ct-h">{c.details}</h3>
             <div className="ct-fs">
               <div className="ct-f"><label htmlFor="ctName">{c.name}</label><input className="ct-in" id="ctName" name="name" autoComplete="name" required maxLength={100} aria-describedby="ctErr2" /></div>
               <div className="ct-f"><label htmlFor="ctEmail">{c.email}</label><input className="ct-in" id="ctEmail" name="email" type="email" autoComplete="email" inputMode="email" required maxLength={200} aria-describedby="ctEmailN" /><p className="ct-n" id="ctEmailN" role="status" /></div>
@@ -83,9 +89,10 @@ export default function Hero() {
             <input className="ct-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <p className="ct-err" id="ctErr2" role="alert" />
             <div className="ct-bar">
-              <p className="ab-note">{c.privacyNote} <a href={href('privacy')}>{c.privacyLink}</a></p>
+              <button type="button" className="ab-lk ct-back" id="ctBack"><b aria-hidden="true">←</b><span>{c.back}</span></button>
               <button type="submit" className="btn" id="ctSend"><span className="btn-lb">{c.send}</span><Arrow /></button>
             </div>
+            <p className="ab-note ct-pn">{c.privacyNote} <a href={href('privacy')}>{c.privacyLink}</a></p>
           </form>
           <div className="ct-s ct-s3" id="ctS3" role="status" tabIndex={-1} hidden />
         </div>
