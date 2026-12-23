@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Loop() {
   return (
-    <section className="sec grey" id="loop">{" "}
+    <section className="sec" id="loop">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
         <div className="head">

@@ -10,12 +10,12 @@ export default function Top() {
         <span className="eb">{c.top.putAIToWork}
         </span>{" "}
         <h1>
-          <i>{c.top.aIOutOfThe}
+          <i>{c.top.proveAIOnReal}
           </i>
-          <i>{c.top.intoRealWork}
+          <i>{c.top.beforeYouScaleIt}
           </i>
         </h1>{" "}
-        <p className="ld">{c.top.weBuildAIInto}
+        <p className="ld">{c.top.weTakeOneUse}
         </p>{" "}
         <div className="cta">
           <a className="btn" href="#contact">
@@ -61,7 +61,7 @@ export default function Top() {
         <div className="rv" style={{ "--i": "1" }}>
           <span>{c.top.howItsPriced}
           </span>
-          <b>{c.top.fixedFeeOrTime}
+          <b>{c.top.outcomeDriven}
           </b>
         </div>{" "}
         <div className="rv" style={{ "--i": "2" }}>

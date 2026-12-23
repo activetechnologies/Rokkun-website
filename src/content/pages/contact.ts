@@ -4,7 +4,7 @@ import type { PageContent } from '../types';
 
 export const content = {
   meta: {
-    title: 'Contact us | Rokkun',
+    title: 'Contact us · Rokkun',
     description: 'Discuss an AI, software or data project with a Rokkun specialist. Offices in Bengaluru, London and the United States.',
   },
   sections: {

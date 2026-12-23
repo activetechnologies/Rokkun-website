@@ -2,7 +2,7 @@
 /* Problem section standard (9 Dec 2026), from page 6: split head, body (cards or a graphic), evidence strip */
 .pb-cards{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:1px solid rgba(23,44,80,.12)}
 .pb-c{display:flex;flex-direction:column;padding:28px 24px;border-left:1px solid rgba(23,44,80,.1);transition:background .25s cubic-bezier(.22,1,.36,1)}
-.pb-c:first-child{border-left:0;padding-left:0}
+.pb-c:first-child{border-left:0}
 .pb-c:hover{background:rgba(255,255,255,.75)}
 .pb-c .qi{display:block;width:44px;height:44px;margin-bottom:18px}
 .pb-c .qi svg{width:44px;height:44px;fill:none;stroke:#7FA6FB;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.22,1,.36,1)}
@@ -28,5 +28,5 @@ html body .pb-ev.n2>.stat,html body .pb-ev.n3>.stat{flex-direction:column;align-
 .pb-src{margin:12px 0 0;font:400 13px Inter,Arial,sans-serif;color:#56627A}.pb-src a{color:#143DB2}
 .pb-body{margin:56px 0 0}.pb-body+.pb-ev{margin-top:40px!important}
 
-@media(max-width:980px){.pb-cards{grid-template-columns:1fr 1fr}.pb-c{border-left:0;padding-left:0;border-bottom:1px solid rgba(23,44,80,.1)}.pb-c:nth-child(2n){border-left:1px solid rgba(23,44,80,.1);padding-left:24px}html body .pb-ev{grid-template-columns:1fr!important;gap:24px!important}}
-@media(max-width:640px){.pb-cards{grid-template-columns:1fr}.pb-c,.pb-c:nth-child(2n){padding:24px 0;border-left:0}.pb-c:last-child{border-bottom:0}html body .pb-ev>.stat{flex-direction:column;align-items:flex-start;gap:8px}html body .pb-ev>.stat>b{font-size:44px!important}}
+@media(max-width:980px){.pb-cards{grid-template-columns:1fr 1fr}.pb-c{border-left:0;padding-left:24px;border-bottom:1px solid rgba(23,44,80,.1)}.pb-c:nth-child(2n){border-left:1px solid rgba(23,44,80,.1);padding-left:24px}html body .pb-ev{grid-template-columns:1fr!important;gap:24px!important}}
+@media(max-width:640px){.pb-cards{grid-template-columns:1fr}.pb-c,.pb-c:nth-child(2n){padding:24px 16px;border-left:0}.pb-c:last-child{border-bottom:0}html body .pb-ev>.stat{flex-direction:column;align-items:flex-start;gap:8px}html body .pb-ev>.stat>b{font-size:44px!important}}

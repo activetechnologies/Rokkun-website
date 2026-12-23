@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Score() {
   return (
-    <section className="sec" id="score">{" "}
+    <section className="sec grey" id="score">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
         <div className="head">

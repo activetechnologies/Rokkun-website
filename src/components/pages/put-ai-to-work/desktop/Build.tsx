@@ -224,7 +224,7 @@ export default function Build() {
                 <div>
                   <p className="hb-full">{c.build.agentEngineeringAndOrchestration}
                   </p>
-                  <p className="ac-d">{c.build.weBuildAgentsMulti}
+                  <p className="ac-d">{c.build.agentsThatRunMulti}
                   </p>{" "}
                   <div className="ac-meta">
                     <div className="wm">
@@ -354,7 +354,7 @@ export default function Build() {
                 <div>
                   <p className="hb-full">{c.build.aIPlatformEngineeringDevOps}
                   </p>
-                  <p className="ac-d">{c.build.weSetUpWhere}
+                  <p className="ac-d">{c.build.whereYourAIRuns}
                   </p>{" "}
                   <div className="ac-meta">
                     <div className="wm">

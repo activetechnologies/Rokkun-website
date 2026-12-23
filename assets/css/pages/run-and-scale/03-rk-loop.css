@@ -1,3 +1,5 @@
+@media (min-width:981px){
+
 .lpx{margin:64px 0 48px}
 .lpx-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 18px;font:400 14px Inter,Arial,sans-serif;color:#6B7790}
 .lpx-h b{font:500 20px 'Space Grotesk',Arial,sans-serif;color:#172C50;letter-spacing:-.3px}
@@ -16,3 +18,5 @@
 .lpx li:hover b{color:#172C50}
 @media(max-width:980px){.lpx li small{padding-top:4px}.lpx ol{grid-template-columns:1fr;border-bottom:0}.lpx-tr{display:none}.lpx li{flex-direction:row;flex-wrap:wrap;column-gap:14px;padding:16px 0;border-top:1px solid rgba(23,44,80,.1)}.lpx li+li{border-left:0}.lpx li span{flex-basis:100%;padding-left:30px}.lpx-h{flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){.lpx li b{color:#172C50}.lpx li small{color:#143DB2}.lpx-tr i{transition:none}}
+
+}

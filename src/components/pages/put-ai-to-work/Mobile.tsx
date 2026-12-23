@@ -2,6 +2,7 @@
 import Top from './mobile/Top';
 import Gap from './mobile/Gap';
 import Flow from './mobile/Flow';
+import Stack from './mobile/Stack';
 import Loop from './mobile/Loop';
 import Prove from './mobile/Prove';
 import Offer from './mobile/Offer';
@@ -19,6 +20,7 @@ export function MobilePart0() {
       <Top />
       <Gap />
       <Flow />
+      <Stack />
       <Loop />
       <Prove />
       <Offer />

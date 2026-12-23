@@ -18,28 +18,28 @@
    "body": 55
   },
   "data-and-systems": {
-   "strings": 409,
+   "strings": 438,
    "groups": 15,
    "layouts": 2,
    "parts": 0,
-   "head": 17,
-   "body": 61
+   "head": 18,
+   "body": 62
   },
   "put-ai-to-work": {
-   "strings": 447,
-   "groups": 18,
+   "strings": 481,
+   "groups": 19,
    "layouts": 2,
    "parts": 0,
-   "head": 21,
-   "body": 60
+   "head": 25,
+   "body": 63
   },
   "run-and-scale": {
-   "strings": 375,
-   "groups": 13,
-   "layouts": 0,
-   "parts": 1,
-   "head": 13,
-   "body": 39
+   "strings": 560,
+   "groups": 16,
+   "layouts": 2,
+   "parts": 0,
+   "head": 22,
+   "body": 60
   },
   "private-and-sovereign-ai": {
    "strings": 389,
@@ -66,20 +66,20 @@
    "body": 57
   },
   "build-ai-first-software": {
-   "strings": 270,
-   "groups": 14,
-   "layouts": 0,
-   "parts": 1,
-   "head": 14,
-   "body": 37
+   "strings": 531,
+   "groups": 15,
+   "layouts": 2,
+   "parts": 0,
+   "head": 20,
+   "body": 56
   },
   "modernise-existing-systems": {
-   "strings": 316,
-   "groups": 12,
-   "layouts": 0,
-   "parts": 1,
-   "head": 14,
-   "body": 36
+   "strings": 592,
+   "groups": 13,
+   "layouts": 2,
+   "parts": 0,
+   "head": 21,
+   "body": 55
   },
   "ai-engineering": {
    "strings": 503,
@@ -238,5 +238,6 @@
   "ds/rk-hero-sky.v-47296398.css": "47296398",
   "ds/rk-about.v-8ee84523.css": "8ee84523"
  },
- "home-reimport": "2026-12-22T02:49:38.663Z"
+ "home-reimport": "2026-12-22T02:49:38.663Z",
+ "pages-reimport": "2026-12-23T02:05:04.635Z"
 }

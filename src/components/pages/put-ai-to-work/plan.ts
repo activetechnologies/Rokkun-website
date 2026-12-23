@@ -93,15 +93,31 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/put-ai-to-work/10-rk-props.css"
+      "src": "css/pages/put-ai-to-work/10-rk-gap-inv.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/put-ai-to-work/11-foot.css"
+      "src": "css/pages/put-ai-to-work/11-rk-pk-css.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/put-ai-to-work/12-m12.css"
+      "src": "css/pages/put-ai-to-work/12-rk-wwd-clean.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/put-ai-to-work/13-rk-props.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/put-ai-to-work/14-foot.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/put-ai-to-work/15-m12.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/put-ai-to-work/16-head.css"
     }
   ],
   "body": [
@@ -125,7 +141,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/13-body-script.js",
+      "src": "js/pages/put-ai-to-work/17-body-script.js",
       "gate": "d"
     },
     {
@@ -133,7 +149,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/put-ai-to-work/14-body.css"
+      "src": "css/pages/put-ai-to-work/18-body.css"
     },
     {
       "kind": "js",
@@ -142,7 +158,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/15-rk-faq-js.js",
+      "src": "js/pages/put-ai-to-work/19-rk-faq-js.js",
       "gate": "d",
       "id": "rk-faq-js"
     },
@@ -218,7 +234,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/16-lp-std-js.js",
+      "src": "js/pages/put-ai-to-work/20-lp-std-js.js",
       "gate": "d",
       "id": "lp-std-js"
     },
@@ -272,7 +288,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-wwd-mob.v-15d684e1.css",
+      "src": "ds/rk-wwd-mob.css",
       "media": "(min-width:981px)",
       "id": "rk-wwd-mob"
     },
@@ -293,7 +309,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/17-rk-wwd-head-js.js",
+      "src": "js/pages/put-ai-to-work/21-rk-wwd-head-js.js",
       "gate": "d",
       "id": "rk-wwd-head-js"
     },
@@ -314,7 +330,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/18-rk-sh-copy-js.js",
+      "src": "js/pages/put-ai-to-work/22-rk-sh-copy-js.js",
       "gate": "d",
       "id": "rk-sh-copy-js"
     },
@@ -329,7 +345,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/put-ai-to-work/19-body.css"
+      "src": "css/pages/put-ai-to-work/23-body.css"
     },
     {
       "kind": "css",
@@ -345,11 +361,11 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/put-ai-to-work/20-rk-decide2.css"
+      "src": "css/pages/put-ai-to-work/24-rk-decide2.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/21-rk-decide2-js.js",
+      "src": "js/pages/put-ai-to-work/25-rk-decide2-js.js",
       "gate": "d",
       "id": "rk-decide2-js"
     },
@@ -358,11 +374,11 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/put-ai-to-work/22-rk-decide3.css"
+      "src": "css/pages/put-ai-to-work/26-rk-decide3.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/23-rk-decide3-js.js",
+      "src": "js/pages/put-ai-to-work/27-rk-decide3-js.js",
       "gate": "d",
       "id": "rk-decide3-js"
     },
@@ -380,12 +396,24 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/24-m12-js.js",
+      "src": "js/pages/put-ai-to-work/28-body-script.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/put-ai-to-work/29-m12-js.js",
       "gate": "m",
       "id": "m12-js"
     },
     {
       "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/put-ai-to-work/30-body-script.js"
     },
     {
       "kind": "css",

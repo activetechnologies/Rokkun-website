@@ -84,6 +84,10 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/data-and-systems/07-m12.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/data-and-systems/08-head.css"
     }
   ],
   "body": [
@@ -107,7 +111,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/08-body-script.js",
+      "src": "js/pages/data-and-systems/09-body-script.js",
       "gate": "d"
     },
     {
@@ -115,11 +119,11 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/data-and-systems/09-body.css"
+      "src": "css/pages/data-and-systems/10-body.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/10-body-script.js",
+      "src": "js/pages/data-and-systems/11-body-script.js",
       "gate": "d"
     },
     {
@@ -132,7 +136,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/11-rk-faq-js.js",
+      "src": "js/pages/data-and-systems/12-rk-faq-js.js",
       "gate": "d",
       "id": "rk-faq-js"
     },
@@ -208,7 +212,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/12-lp-std-js.js",
+      "src": "js/pages/data-and-systems/13-lp-std-js.js",
       "gate": "d",
       "id": "lp-std-js"
     },
@@ -247,11 +251,11 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/data-and-systems/13-p2-yget.css"
+      "src": "css/pages/data-and-systems/14-p2-yget.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/14-p2-yget-js.js",
+      "src": "js/pages/data-and-systems/15-p2-yget-js.js",
       "gate": "d",
       "id": "p2-yget-js"
     },
@@ -260,7 +264,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-wwd-example.v-341a0bf5.css",
+      "src": "ds/rk-wwd-example.css",
       "media": "(min-width:981px)",
       "id": "rk-wwd-example"
     },
@@ -296,7 +300,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/15-rk-wwd-head-js.js",
+      "src": "js/pages/data-and-systems/16-rk-wwd-head-js.js",
       "gate": "d",
       "id": "rk-wwd-head-js"
     },
@@ -317,7 +321,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/16-rk-sh-copy-js.js",
+      "src": "js/pages/data-and-systems/17-rk-sh-copy-js.js",
       "gate": "d",
       "id": "rk-sh-copy-js"
     },
@@ -326,15 +330,15 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/data-and-systems/17-rk-pb-p2a.css"
+      "src": "css/pages/data-and-systems/18-rk-pb-p2a.css"
     },
     {
       "kind": "css",
-      "src": "css/pages/data-and-systems/18-rk-pb-p2b.css"
+      "src": "css/pages/data-and-systems/19-rk-pb-p2b.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/19-body-script.js",
+      "src": "js/pages/data-and-systems/20-body-script.js",
       "gate": "d"
     },
     {
@@ -351,7 +355,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/20-body-script.js",
+      "src": "js/pages/data-and-systems/21-body-script.js",
       "gate": "d"
     },
     {
@@ -359,12 +363,16 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/data-and-systems/21-m12-js.js",
+      "src": "js/pages/data-and-systems/22-m12-js.js",
       "gate": "m",
       "id": "m12-js"
     },
     {
       "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/data-and-systems/23-body-script.js"
     },
     {
       "kind": "css",

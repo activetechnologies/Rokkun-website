@@ -1,3 +1,5 @@
+@media (min-width:981px){
+
 /* Lower risk: flat white band like every other section (9 Dec 2026) */
 #ai{background:#fff!important;color:var(--body)!important}
 #ai .eb{color:var(--acc)!important}
@@ -13,3 +15,5 @@
 #ai .qt-r:not(.qt-hd):hover>.qk{background:#E3EBFF!important}
 #ai .qpull{color:var(--ink)!important}
 @media (max-width:860px){#ai .qt{background:none!important;border:0!important;box-shadow:none!important}#ai .qt-r{background:#fff!important;border:1px solid rgba(23,44,80,.1)!important}#ai .qt-r>span::before{color:#56627A!important}#ai .qt-r .qk::before{color:#143DB2!important}}
+
+}

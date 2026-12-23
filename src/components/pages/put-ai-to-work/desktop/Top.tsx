@@ -11,14 +11,14 @@ export default function Top() {
           <p className="eb" data-rv="">{c.top.putAIToWork}
           </p>{" "}
           <h1 className="rk-hl">
-            <i className="hl">{c.top.aIOutOfThe}
+            <i className="hl">{c.top.proveAIOnReal}
             </i>
             <i className="hl">
-              <span>{c.top.intoRealWork}
+              <span>{c.top.beforeYouScaleIt}
               </span>
             </i>
           </h1>{" "}
-          <p className="lead" data-rv="">{c.top.weBuildAIInto}
+          <p className="lead" data-rv="">{c.top.weTakeOneUse}
           </p>{" "}
           <div className="hbtns" data-rv="">
             <a href="#contact" className="btn">
@@ -168,7 +168,7 @@ export default function Top() {
             <span>{c.top.howItsPriced}
             </span>
             <p>
-              <b>{c.top.fixedFeeOrTime}
+              <b>{c.top.outcomeDriven}
               </b>
             </p>
           </div>

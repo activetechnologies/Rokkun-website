@@ -17,7 +17,8 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-accordion.css"
+      "src": "ds/rk-accordion.css",
+      "media": "(min-width:981px)"
     },
     {
       "kind": "css",
@@ -43,27 +44,60 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "ds/rk-emph.css",
+      "media": "(min-width:981px)",
       "id": "rk-emph"
     },
     {
       "kind": "css",
       "src": "ds/rk-marks.css",
+      "media": "(min-width:981px)",
       "id": "rk-marks"
     },
     {
       "kind": "css",
       "src": "ds/rk-stage.css",
+      "media": "(min-width:981px)",
       "id": "rk-stage"
     },
     {
       "kind": "css",
       "src": "ds/rk-pend.css",
+      "media": "(min-width:981px)",
       "id": "rk-pend"
     },
     {
       "kind": "css",
-      "src": "ds/rk-hero.v-e469077e.css",
+      "src": "ds/rk-hero.css",
+      "media": "(min-width:981px)",
       "id": "rk-hero"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/modernise-existing-systems/06-rk-std-1210.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/modernise-existing-systems/07-rk-yc4.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/modernise-existing-systems/08-rk-wwd-clean.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/modernise-existing-systems/09-rk-vine.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/modernise-existing-systems/10-rk-props.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/modernise-existing-systems/11-foot.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/modernise-existing-systems/12-m12.css"
     }
   ],
   "body": [
@@ -72,23 +106,38 @@ export const plan: PagePlan = {
       "fixed": false
     },
     {
-      "kind": "content",
-      "part": 0
+      "kind": "layout",
+      "variant": "desktop"
+    },
+    {
+      "kind": "layout",
+      "variant": "mobile"
+    },
+    {
+      "kind": "loader"
     },
     {
       "kind": "footer"
     },
     {
       "kind": "js",
-      "src": "js/pages/modernise-existing-systems/06-body-script.js"
+      "src": "js/pages/modernise-existing-systems/13-body-script.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
-      "src": "css/pages/modernise-existing-systems/07-body.css"
+      "src": "css/pages/modernise-existing-systems/14-body.css"
     },
     {
       "kind": "js",
-      "src": "js/pages/modernise-existing-systems/08-body-script.js"
+      "src": "js/pages/modernise-existing-systems/15-body-script.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "js",
@@ -108,130 +157,205 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/rk-emph.js",
+      "gate": "d",
       "id": "rk-emph-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/cx-tabs.css",
+      "media": "(min-width:981px)",
       "id": "cx-tabs"
     },
     {
       "kind": "js",
       "src": "ds/cx-tabs.js",
+      "gate": "d",
       "id": "cx-tabs-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/lp-std.css",
+      "media": "(min-width:981px)",
       "id": "lp-std"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-type.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-type"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-space.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-space"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-space-2.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-space"
     },
     {
       "kind": "js",
-      "src": "js/pages/modernise-existing-systems/09-lp-std-js.js",
+      "src": "js/pages/modernise-existing-systems/16-lp-std-js.js",
+      "gate": "d",
       "id": "lp-std-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-ux.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-ux"
     },
     {
       "kind": "js",
       "src": "ds/rk-wwd-ux.js",
+      "gate": "d",
       "id": "rk-wwd-ux-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-foot.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-foot"
     },
     {
       "kind": "js",
       "src": "ds/rk-wwd-foot.js",
+      "gate": "d",
       "id": "rk-wwd-foot-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-example.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-example"
     },
     {
       "kind": "js",
       "src": "ds/rk-wwd-example.js",
+      "gate": "d",
       "id": "rk-wwd-example-js"
     },
     {
+      "kind": "run"
+    },
+    {
       "kind": "css",
-      "src": "ds/rk-wwd-mob.v-15d684e1.css",
+      "src": "ds/rk-wwd-mob.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-mob"
     },
     {
       "kind": "js",
       "src": "ds/rk-wwd-mob.js",
+      "gate": "d",
       "id": "rk-wwd-mob-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-wwd-head.css",
+      "media": "(min-width:981px)",
       "id": "rk-wwd-head"
     },
     {
       "kind": "js",
-      "src": "js/pages/modernise-existing-systems/10-rk-wwd-head-js.js",
+      "src": "js/pages/modernise-existing-systems/17-rk-wwd-head-js.js",
+      "gate": "d",
       "id": "rk-wwd-head-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-sh-std.css",
+      "media": "(min-width:981px)",
       "id": "rk-sh-std"
     },
     {
       "kind": "css",
       "src": "ds/rk-sh-copy.css",
+      "media": "(min-width:981px)",
       "id": "rk-sh-copy"
     },
     {
       "kind": "js",
-      "src": "js/pages/modernise-existing-systems/11-rk-sh-copy-js.js",
+      "src": "js/pages/modernise-existing-systems/18-rk-sh-copy-js.js",
+      "gate": "d",
       "id": "rk-sh-copy-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
       "src": "ds/rk-pb-hover.css",
+      "media": "(min-width:981px)",
       "id": "rk-pb-hover"
     },
     {
       "kind": "css",
       "src": "ds/rk-pb-cells56.css",
+      "media": "(min-width:981px)",
       "id": "rk-pb-cells56"
     },
     {
       "kind": "js",
-      "src": "ds/rk-case-count.js"
+      "src": "ds/rk-case-count.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "js",
-      "src": "ds/rk-hero.v-4dfd87c0.js",
+      "src": "ds/rk-hero.js",
+      "gate": "d",
       "id": "rk-hero-js"
     },
     {
+      "kind": "run"
+    },
+    {
       "kind": "css",
-      "src": "css/pages/modernise-existing-systems/12-rk-tabline-p6.css"
+      "src": "css/pages/modernise-existing-systems/19-rk-tabline-p6.css"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/modernise-existing-systems/20-body-script.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/modernise-existing-systems/21-m12-js.js",
+      "gate": "m",
+      "id": "m12-js"
+    },
+    {
+      "kind": "run"
     },
     {
       "kind": "css",
