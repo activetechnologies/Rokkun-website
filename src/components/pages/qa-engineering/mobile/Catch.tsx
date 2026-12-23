@@ -1,5 +1,6 @@
 /* qa-engineering · mobile · section "catch". Words live in src/content/pages/qa-engineering.ts. */
 import { content } from '@/content/pages/qa-engineering';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -15,22 +16,11 @@ export default function Catch() {
           <p className="ld rv">{c.catch.pickABugSee}
           </p>
         </div>{" "}
-        <div className="rk-ct rv">
-          <div className="rk-ct-tr" tabIndex={-1} aria-label={c.catch.bugs}>
-            <article className="rk-ct-c" data-k="0">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"01"}
-                  </b>{" "}{c.catch.s05}
-                  <em className="rk-ct-tg">{c.catch.hospitality}
-                  </em>
+        <OpenRows>
+<OpenRow group="catch-1" n="01" title={c.catch.aDiscountCodeIs} tag={c.catch.hospitality} open>
+<p className="rk-ct-d">{c.catch.theTestThatCatches2}
                 </p>
-                <h3>{c.catch.aDiscountCodeIs}
-                </h3>
-                <p className="rk-ct-d">{c.catch.theTestThatCatches2}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -123,22 +113,11 @@ export default function Catch() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="1">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"02"}
-                  </b>{" "}{c.catch.s05}
-                  <em className="rk-ct-tg">{c.catch.healthAndFitness}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="catch-1" n="02" title={c.catch.loginFailsAfterAn} tag={c.catch.healthAndFitness}>
+<p className="rk-ct-d">{c.catch.theTestThatCatches3}
                 </p>
-                <h3>{c.catch.loginFailsAfterAn}
-                </h3>
-                <p className="rk-ct-d">{c.catch.theTestThatCatches3}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -231,22 +210,11 @@ export default function Catch() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="2">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"03"}
-                  </b>{" "}{c.catch.s05}
-                  <em className="rk-ct-tg">{c.catch.logisticsAndSupplyChain}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="catch-1" n="03" title={c.catch.theDashboardTimesOut} tag={c.catch.logisticsAndSupplyChain}>
+<p className="rk-ct-d">{c.catch.theTestThatCatches4}
                 </p>
-                <h3>{c.catch.theDashboardTimesOut}
-                </h3>
-                <p className="rk-ct-d">{c.catch.theTestThatCatches4}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -339,22 +307,11 @@ export default function Catch() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="3">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"04"}
-                  </b>{" "}{c.catch.s05}
-                  <em className="rk-ct-tg">{c.catch.fintech}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="catch-1" n="04" title={c.catch.aScreenReaderCant} tag={c.catch.fintech}>
+<p className="rk-ct-d">{c.catch.theTestThatCatches5}
                 </p>
-                <h3>{c.catch.aScreenReaderCant}
-                </h3>
-                <p className="rk-ct-d">{c.catch.theTestThatCatches5}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -447,22 +404,11 @@ export default function Catch() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="4">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"05"}
-                  </b>{" "}{c.catch.s05}
-                  <em className="rk-ct-tg">{c.catch.realEstate}
-                  </em>
+              </div></OpenRow>
+<OpenRow group="catch-1" n="05" title={c.catch.theAIAssistantQuotes} tag={c.catch.realEstate}>
+<p className="rk-ct-d">{c.catch.theTestThatCatches6}
                 </p>
-                <h3>{c.catch.theAIAssistantQuotes}
-                </h3>
-                <p className="rk-ct-d">{c.catch.theTestThatCatches6}
-                </p>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -555,24 +501,8 @@ export default function Catch() {
                     </dl>
                   </div>
                 </div>
-              </div>
-            </article>
-          </div>
-          <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.catch.previous}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M13 8H3M7 4L3 8l4 4" />
-              </svg>
-            </button>
-            <button type="button" className="rk-ct-nx" aria-label={c.offer.next}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </button>
-            <span className="rk-ct-cn">{c.catch.s1Of5}
-            </span>
-          </div>
-        </div>{" "}
+              </div></OpenRow>
+</OpenRows>{" "}
       </div>{" "}
     </section>
   );

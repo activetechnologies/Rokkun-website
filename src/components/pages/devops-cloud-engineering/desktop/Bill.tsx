@@ -33,7 +33,7 @@ export default function Bill() {
                 <em>{c.offer.sample}
                 </em>
               </p>
-              <ul className="rv-q" role="tablist" aria-orientation="vertical" aria-label={c.bill.securityQuestions}>
+              <ul className="rv-q rk-pick" role="tablist" aria-orientation="vertical" aria-label={c.bill.securityQuestions}>
                 <li role="presentation">
                   <button type="button" className="rv-b on" data-k="0" role="tab" id="rvt0" aria-selected="true" tabIndex={0} aria-controls="rvp">
                     <small>{"01"}

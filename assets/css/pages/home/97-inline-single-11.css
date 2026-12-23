@@ -26,4 +26,4 @@
 #edge .wk-row h3{font-size:23px;font-weight:600;margin:0 0 10px}
 #edge .wk-row p{font-size:15.5px;color:#4A5872}
 #edge .wk-fig{border-color:rgba(23,44,80,.1)}#edge .wk-fc{border-color:rgba(23,44,80,.1);transition:background .25s;cursor:default}#edge .wk-fc:first-child{padding-left:28px}#edge .wk-fc:hover{background:rgba(255,255,255,.75)}#edge .wk-fc b,#edge .wk-fc span{transition:color .25s}#edge .wk-fc span{color:#6B7790}#edge .wk-fc b{color:#4A5872}#edge .wk-fc:hover b{color:#172C50}#edge .wk-fc:hover span{color:#172C50}
-@media(max-width:980px){#edge .wk-list{padding-left:0}#edge .wk-rail{display:none}#edge .wk-row{opacity:1;transform:none}#edge .wk-side .h2{font-size:34px}}
+@media(max-width:980px){#edge .wk-list{padding-left:0}#edge .wk-rail{display:none}#edge .wk-row{opacity:1;transform:none}#edge .wk-side .h2{font-size:32px}}

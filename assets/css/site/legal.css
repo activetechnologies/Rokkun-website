@@ -62,12 +62,6 @@
 .lg-offices b { margin-bottom: 4px; color: var(--ink); font-weight: 500; }
 
 /* contact */
-.lg-end { padding: 72px 0; background: var(--grey); scroll-margin-top: 72px; }
-.lg-end .ab-w { display: flex; align-items: center; justify-content: space-between; gap: 32px 64px; }
-.lg-end h2 { margin-top: 16px; font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: -1.2px; text-wrap: balance; }
-.lg-end .ab-k + h2 + p { margin-top: 16px; max-width: 520px; }
-.lg-act { flex: none; }
-.lg-act p { margin-top: 16px; font-size: 15px; }
 
 @media (width <= 980px) {
   .lg-hero { padding: 136px 0 56px; }
@@ -89,10 +83,6 @@
   .lg-row dl div { grid-template-columns: 1fr; gap: 0; }
   .lg-row dl div + div { margin-top: 12px; }
   .lg-offices { grid-template-columns: 1fr; gap: 16px; }
-  .lg-end { padding: 64px 0; }
-  .lg-end .ab-w { flex-direction: column; align-items: stretch; }
-  .lg-end h2 { font-size: 34px; }
-  .lg-act .btn { width: 100%; justify-content: space-between; }
 }
 
 @media (prefers-reduced-motion: reduce) {

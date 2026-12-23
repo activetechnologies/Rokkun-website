@@ -128,7 +128,7 @@ export const content = {
       evidenceYouKeep: "Evidence you keep",
       theFiveChecks: "The five checks",
       s0Of5: "0 of 5",
-      confirmedSwipeToCheck: "confirmed · swipe to check each",
+      confirmedSwipeToCheck: "confirmed · open each to check",
       thenPutAITo: "Then: Put AI to work",
     },
     offer: {

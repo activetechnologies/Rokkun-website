@@ -23,7 +23,7 @@
 #flow .bmd-t[aria-selected="true"] .bmd-mx i.dn{opacity:1}
 #flow .bmd-t[aria-selected="true"] .bmd-mx i.on{opacity:1;transform:scaleY(1.6)}
 #flow .bmd{padding:28px 32px 32px;border-radius:0 0 20px 20px;background:#F7F8FB}
-#flow .bmd-h{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:400 14px/1.3 Inter,Arial,sans-serif;color:#56627A}
+#flow .bmd-h{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:400 15px/1.3 Inter,Arial,sans-serif;color:#56627A}
 #flow .bmd-h b{font:600 13px/1 Inter,Arial,sans-serif;color:#172C50;letter-spacing:.2px;margin-right:8px}
 #flow .bmd-h em{font-style:normal;font-size:13px}
 #flow .bmd-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:20px}

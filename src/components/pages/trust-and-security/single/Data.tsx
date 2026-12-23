@@ -21,7 +21,7 @@ export default function Data() {
           <div className="ts-j-l">
             <p className="ts-lbl">{c.data.theJourneyOfOne}
             </p>{" "}
-            <ol className="ts-j-list" role="tablist" aria-orientation="vertical" aria-label={c.data.stopsOnTheJourney}>
+            <ol className="ts-j-list rk-pick" role="tablist" aria-orientation="vertical" aria-label={c.data.stopsOnTheJourney}>
               <li>
                 <button type="button" role="tab" className="ts-j-s on" id="tsJt0" aria-selected="true" tabIndex={0} aria-controls="tsJp" data-k="0">
                   <span className="n">{"01"}

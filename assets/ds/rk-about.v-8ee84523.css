@@ -18,14 +18,14 @@ button{font:inherit}
  /* soft colours for feature panels: use one per panel, never as a whole band */
  --ab-peach:#FBE1BD;--ab-aqua:#CDEDF0;--ab-sky:#D5E1FE;--ab-mint:#D9F0DC;
  --ab-r-card:24px;--ab-r-in:16px;--ab-shadow:0 1px 2px rgba(23,44,80,.04),0 12px 32px rgba(23,44,80,.06)}
-.ab-w{max-width:1240px;margin:0 auto;padding:0 40px}
+.ab-w{max-width:1160px;margin:0 auto;padding:0 40px}
 .ab-band{position:relative;padding:112px 0;scroll-margin-top:72px}
 .ab-paper{background:var(--grey)}
 .ab-dark{background:var(--navy);color:#C9D3E6}
 .ab-dark h2,.ab-dark h3{color:#fff}
 .ab-k{display:block;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
-.ab-h2{margin-top:16px;font:500 56px/1.02 "Space Grotesk",Arial,sans-serif;letter-spacing:-2px;text-wrap:balance}
-.ab-intro{margin-top:20px;max-width:560px;font-size:18px;line-height:1.6}
+.ab-h2{margin-top:16px;font:500 48px/1.08 "Space Grotesk",Arial,sans-serif;letter-spacing:-1.3px;text-wrap:balance}
+.ab-intro{margin-top:20px;max-width:560px;font-size:18px;line-height:1.55}
 .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:end;gap:24px 64px;margin-bottom:56px}
 .ab-head .ab-intro{margin-top:0}
 .ab-hero{position:relative;min-height:100vh;min-height:100svh;padding:120px 0 72px;background:var(--paper);display:flex;align-items:center;overflow:hidden}
@@ -42,14 +42,15 @@ button{font:inherit}
 .ab-lk b{font-weight:500;transition:transform .25s var(--E)}
 .ab-lk:hover b{transform:translateX(4px)}
 .ab-tag{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1);font:500 13px Inter,Arial,sans-serif;color:#172C50}
-.ab-close{position:relative;overflow:hidden;padding:128px 0;background:var(--grey);text-align:center}
+.ab-close{position:relative;overflow:hidden;padding:128px 0;background:var(--grey)}
 .ab-close canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ab-close .ab-w{position:relative;z-index:1;max-width:820px}
-.ab-close h2{margin-top:20px;font:500 56px/1.02 "Space Grotesk",Arial,sans-serif;letter-spacing:-2px;text-wrap:balance}
-.ab-close .ab-intro{margin:20px auto 0}
-.ab-close .btn{margin-top:32px}
-.ab-close .ab-note{margin-top:16px}
-.rk-faq .wrap{max-width:1240px;padding:0 40px}
+/* the last block on every page: a white card, headline left, text and button right */
+.ab-close .ab-w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;max-width:920px;padding:40px 48px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
+.ab-close h2{margin-top:16px;font:500 32px/1.2 "Space Grotesk",Arial,sans-serif;letter-spacing:-.6px;text-wrap:balance}
+.ab-close .ab-intro{margin:0;max-width:none;font-size:15px;line-height:1.6}
+.ab-close .btn{margin-top:20px}
+.ab-close .ab-note{margin-top:14px}
+.rk-faq .wrap{max-width:1160px;padding:0 40px}
 @media (max-width:640px){
  .rk-faq .wrap{padding:0 20px}
 }
@@ -58,23 +59,26 @@ button{font:inherit}
 }
 @media (max-width:980px){
  .ab-band,.rk-faq.sec{padding:72px 0}
- .ab-h2,.ab-close h2{font-size:40px;letter-spacing:-1.2px}
+ .ab-h2{font-size:36px;letter-spacing:-1px}
  .ab-hero{padding:96px 0 56px}
  .ab-head{grid-template-columns:1fr;gap:16px}
  .ab-hero h1{font-size:min(9vw,72px)}
- .ab-close{padding:88px 0}
+ .ab-close{padding:88px 40px}
+ .ab-close .ab-w{grid-template-columns:1fr;max-width:640px;padding:32px}
+ .ab-close h2{font-size:28px;line-height:1.1;letter-spacing:-.7px}
 }
 @media (max-width:640px){
  .ab-w{padding:0 20px}
  .ab-band,.rk-faq.sec{padding:64px 0}
- .ab-h2,.ab-close h2{font-size:34px;letter-spacing:-1px}
- .ab-intro{font-size:17px}
+ .ab-h2{font-size:32px;line-height:1.1;letter-spacing:-.9px}
+ .ab-intro{font-size:16px}
  .ab-head{margin-bottom:32px}
  .ab-hero{padding:88px 0 calc(8svh + 24px)}
  .ab-hero h1{font-size:min(11.5vw,46px)}
  .ab-hb .btn{white-space:nowrap}
  .ab-hero h1 span{white-space:normal}
- .ab-close{padding:72px 0}
+ .ab-close{padding:64px 20px}
+ .ab-close .ab-w{padding:28px 24px}
  .ab-close .btn{width:100%;justify-content:space-between}
 }
 /* ---- shared small pieces ---- */
@@ -94,13 +98,13 @@ button{font:inherit}
 /* ---- About FAQ (21 Dec 2026): the standard FAQ list on a white band, warm surfaces instead of grey,
    and no 'right fit' card. Markup: section.sec.rk-faq.ab-faq > .wrap.fq-grid > .fq-left (kicker, .ab-h2, .fq-intro, a.ab-lk.fq-ask) + .fq-list ---- */
 .rk-faq.ab-faq{background:#fff}
-.rk-faq.ab-faq .fq-intro{margin-top:20px;font-size:18px;line-height:1.6;max-width:360px}
+.rk-faq.ab-faq .fq-intro{margin-top:20px;font-size:18px;line-height:1.55;max-width:360px}
 .rk-faq.ab-faq .fq-ask{margin-top:28px;min-height:36px;align-items:center}
 .rk-faq.ab-faq:not(.grey) .fq-b:hover,.rk-faq.ab-faq:not(.grey) .fq-i.open .fq-b,.rk-faq.ab-faq:not(.grey) .fq-a>div{background:var(--tint)}
 .rk-faq.ab-faq:not(.grey) .fq-c{background:var(--grey);box-shadow:none}
 .rk-faq.ab-faq:not(.grey) .fq-b:hover .fq-c,.rk-faq.ab-faq:not(.grey) .fq-i.open .fq-c{background:#172C50}
 .rk-faq.ab-faq .fq-a .lk{color:#143DB2}
-@media (max-width:640px){.rk-faq.ab-faq .fq-intro{font-size:17px}}
+@media (max-width:640px){.rk-faq.ab-faq .fq-intro{font-size:16px}}
 
 /* company pages (Our story, How we work, Trust and security): alternate bands use the lighter warm tone */
 .ab-paper.soft{background:var(--grey)}

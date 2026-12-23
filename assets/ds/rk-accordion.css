@@ -162,7 +162,7 @@ html body #insights .ix-rn,html body #insights .ix-rt,html body #offer .ac-lab,h
 .hbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#F7F8FB;border-bottom:1px solid rgba(23,44,80,.08)}
 .hb{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 22px 16px;border-left:1px solid rgba(23,44,80,.08);transition:background .25s}
 .hb:first-child{border-left:0}
-.hb::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+.hb::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
 .hb:hover{background:#FBFCFD}
 .hb-top{display:flex;align-items:center;gap:10px}
 .hb .ac-n{color:#A3ADBF;font:500 14px/1 'Space Grotesk',Arial,sans-serif;transition:color .3s}
@@ -172,7 +172,8 @@ html body #insights .ix-rn,html body #insights .ix-rt,html body #offer .ac-lab,h
 .hb-q{font:500 13px/1.4 Inter,Arial,sans-serif;color:#6B7790;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
 .hb:hover .ac-t{color:var(--ink);transform:translateX(4px)}
 .hb:hover .ac-plus{background:var(--ink);color:#fff}
-.hb.on{background:#fff}
+.hb.on{background:#fff;margin-bottom:-1px}
+.hb:first-child::after{left:12px}.hb:last-child::after{right:12px}
 .hb.on::after{transform:none}
 .hb.on .ac-n{color:#143DB2}.hb.on .ac-t{color:var(--ink);transform:none}.hb.on .hb-q{color:#143DB2}
 .hb.on .ac-plus{background:var(--ink);color:#fff}.hb.on .ac-plus i{transform:rotate(45deg)}

@@ -13,7 +13,7 @@
 .pb-c:hover h3{transform:translateX(4px)}
 .pb-c .mt{margin:0 0 20px;font:400 15px/1.55 Inter,Arial,sans-serif;color:#4A5872}
 .pb-c .pb-f{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:auto;padding-top:14px;border-top:1px solid rgba(23,44,80,.08);text-decoration:none}
-.pb-c .pb-f span{grid-column:1/-1;font:500 12px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
+.pb-c .pb-f span{grid-column:1/-1;font:500 13px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
 .pb-c .pb-f b{font:500 15px Inter,Arial,sans-serif;color:#143DB2}
 .pb-c .pb-f i{font-style:normal;color:#386AF8;transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .pb-c .pb-f:hover i{transform:translateX(4px)}

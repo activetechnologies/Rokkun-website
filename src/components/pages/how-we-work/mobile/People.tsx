@@ -1,5 +1,6 @@
 /* how-we-work · mobile · section "people". Words live in src/content/pages/how-we-work.ts. */
 import { content } from '@/content/pages/how-we-work';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -22,19 +23,9 @@ export default function People() {
           </button>
         </div>{" "}
         <div className="ppm-set" data-a="ent">
-          <div className="rk-ct rv">
-            <div className="rk-ct-tr" tabIndex={-1} aria-label={c.people.whoWorksWithWhom}>
-              <article className="rk-ct-c" data-k="0">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"01"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.businessSponsor}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.agreeTheOutcomeApprove}
+          <OpenRows>
+<OpenRow group="people-1" n="01" title={c.people.businessSponsor} tag={c.people.yourSide} open>
+<p className="rk-ct-d">{c.people.agreeTheOutcomeApprove}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -42,19 +33,9 @@ export default function People() {
                     <li>{c.people.engagementLead}
                     </li>
                   </ul>
-                </div>
-              </article>
-              <article className="rk-ct-c" data-k="1">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"02"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.processOwner}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.mapHowTheWork}
+</OpenRow>
+<OpenRow group="people-1" n="02" title={c.people.processOwner} tag={c.people.yourSide}>
+<p className="rk-ct-d">{c.people.mapHowTheWork}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -62,19 +43,9 @@ export default function People() {
                     <li>{c.people.businessAnalyst}
                     </li>
                   </ul>
-                </div>
-              </article>
-              <article className="rk-ct-c" data-k="2">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"03"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.iTAndDataOwners}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.grantAccessAgreeDefinitions}
+</OpenRow>
+<OpenRow group="people-1" n="03" title={c.people.iTAndDataOwners} tag={c.people.yourSide}>
+<p className="rk-ct-d">{c.people.grantAccessAgreeDefinitions}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -82,19 +53,9 @@ export default function People() {
                     <li>{c.people.dataAndIntegrationEngineers}
                     </li>
                   </ul>
-                </div>
-              </article>
-              <article className="rk-ct-c" data-k="3">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"04"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.riskAndCompliance}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.setTheGuardrailsThen}
+</OpenRow>
+<OpenRow group="people-1" n="04" title={c.people.riskAndCompliance} tag={c.people.yourSide}>
+<p className="rk-ct-d">{c.people.setTheGuardrailsThen}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -102,19 +63,9 @@ export default function People() {
                     <li>{c.people.securityAndGovernanceLead}
                     </li>
                   </ul>
-                </div>
-              </article>
-              <article className="rk-ct-c" data-k="4">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"05"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.teamsWhoUseThe}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.testEachAgentOn}
+</OpenRow>
+<OpenRow group="people-1" n="05" title={c.people.teamsWhoUseThe} tag={c.people.yourSide}>
+<p className="rk-ct-d">{c.people.testEachAgentOn}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -122,39 +73,13 @@ export default function People() {
                     <li>{c.people.aIEngineers}
                     </li>
                   </ul>
-                </div>
-              </article>
-            </div>
-            <div className="rk-ct-ctl">
-              <button type="button" className="rk-ct-pv" aria-label={c.move.previous}>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M13 8H3M7 4L3 8l4 4" />
-                </svg>
-              </button>
-              <button type="button" className="rk-ct-nx" aria-label={c.move.next}>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
-              </button>
-              <span className="rk-ct-cn">{c.people.s1Of5}
-              </span>
-            </div>
-          </div>
+</OpenRow>
+</OpenRows>
         </div>{" "}
         <div className="ppm-set" data-a="st" hidden>
-          <div className="rk-ct rv">
-            <div className="rk-ct-tr" tabIndex={-1} aria-label={c.people.whoWorksWithWhom}>
-              <article className="rk-ct-c" data-k="0">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"01"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.founderOrCTO}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.agreeTheOutcomeSet}
+          <OpenRows>
+<OpenRow group="people-2" n="01" title={c.people.founderOrCTO} tag={c.people.yourSide} open>
+<p className="rk-ct-d">{c.people.agreeTheOutcomeSet}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -162,19 +87,9 @@ export default function People() {
                     <li>{c.people.engagementLead}
                     </li>
                   </ul>
-                </div>
-              </article>
-              <article className="rk-ct-c" data-k="1">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"02"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.productOwner}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.setPrioritiesEverySprint}
+</OpenRow>
+<OpenRow group="people-2" n="02" title={c.people.productOwner} tag={c.people.yourSide}>
+<p className="rk-ct-d">{c.people.setPrioritiesEverySprint}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -182,19 +97,9 @@ export default function People() {
                     <li>{c.people.techLead}
                     </li>
                   </ul>
-                </div>
-              </article>
-              <article className="rk-ct-c" data-k="2">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"03"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.designer}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.turnDesignsIntoWorking}
+</OpenRow>
+<OpenRow group="people-2" n="03" title={c.people.designer} tag={c.people.yourSide}>
+<p className="rk-ct-d">{c.people.turnDesignsIntoWorking}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -202,19 +107,9 @@ export default function People() {
                     <li>{c.people.productEngineers}
                     </li>
                   </ul>
-                </div>
-              </article>
-              <article className="rk-ct-c" data-k="3">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"04"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.dataAndSystemOwners}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.grantAccessAgreeDefinitions}
+</OpenRow>
+<OpenRow group="people-2" n="04" title={c.people.dataAndSystemOwners} tag={c.people.yourSide}>
+<p className="rk-ct-d">{c.people.grantAccessAgreeDefinitions}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -222,19 +117,9 @@ export default function People() {
                     <li>{c.people.dataAndIntegrationEngineers}
                     </li>
                   </ul>
-                </div>
-              </article>
-              <article className="rk-ct-c" data-k="4">
-                <div className="rk-ct-t">
-                  <p className="rk-ct-n">
-                    <b>{"05"}
-                    </b>{" "}{c.people.s05}
-                    <em className="rk-ct-tg">{c.people.yourSide}
-                    </em>
-                  </p>
-                  <h3>{c.people.yourEngineers}
-                  </h3>
-                  <p className="rk-ct-d">{c.people.reviewEachOthersCode}
+</OpenRow>
+<OpenRow group="people-2" n="05" title={c.people.yourEngineers} tag={c.people.yourSide}>
+<p className="rk-ct-d">{c.people.reviewEachOthersCode}
                   </p>
                   <p className="rk-ct-ol">{c.people.worksWithAtRokkun}
                   </p>
@@ -242,24 +127,8 @@ export default function People() {
                     <li>{c.people.rokkunEngineers}
                     </li>
                   </ul>
-                </div>
-              </article>
-            </div>
-            <div className="rk-ct-ctl">
-              <button type="button" className="rk-ct-pv" aria-label={c.move.previous}>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M13 8H3M7 4L3 8l4 4" />
-                </svg>
-              </button>
-              <button type="button" className="rk-ct-nx" aria-label={c.move.next}>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
-              </button>
-              <span className="rk-ct-cn">{c.people.s1Of5}
-              </span>
-            </div>
-          </div>
+</OpenRow>
+</OpenRows>
         </div>{" "}
         <ul className="ppm-tl rv">
           <li>

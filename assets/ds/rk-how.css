@@ -11,7 +11,7 @@
 .rkh.grey .rkh-l>li:hover{background:rgba(255,255,255,.75)}
 .rkh .rkh-n{display:flex;align-items:center;gap:10px;min-height:22px;margin:0 0 14px;font:500 13px/1 Inter,Arial,sans-serif;color:#143DB2}
 .rkh .rkh-n b{font-weight:500}
-.rkh .rkh-n em{padding:4px 8px;border-radius:4px;background:#E9EFFE;font:500 12px/1.2 Inter,Arial,sans-serif;color:#143DB2}
+.rkh .rkh-n em{padding:4px 8px;border-radius:4px;background:#E9EFFE;font:500 13px/1.2 Inter,Arial,sans-serif;color:#143DB2}
 .rkh li h3{margin:0 0 10px;font:500 20px/1.25 "Space Grotesk",Arial,sans-serif;letter-spacing:-.3px;color:#172C50;transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .rkh .rkh-l>li:hover h3{transform:translateX(4px)}
 .rkh .rkh-t{margin:0 0 14px;font:400 15px/1.55 Inter,Arial,sans-serif;color:#4A5872}

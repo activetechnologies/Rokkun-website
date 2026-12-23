@@ -17,7 +17,7 @@ export default function Hours() {
             <p className="rk-lead hrx-in" data-rv="">{c.hours.ourEngineersInBengaluru}
             </p>{" "}
             <div data-rv="">
-              <ol className="hrx-l" role="tablist" aria-orientation="vertical" aria-label={c.hours.cities}>
+              <ol className="hrx-l rk-pick" role="tablist" aria-orientation="vertical" aria-label={c.hours.cities}>
                 <i className="hrx-rl" aria-hidden="true">
                   <i />
                 </i>

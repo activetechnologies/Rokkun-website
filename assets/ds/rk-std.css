@@ -26,3 +26,96 @@ html body p.rk-lead:not(#_):not(#_){font:400 18px/1.55 Inter,Arial,sans-serif!im
 #outcomes #roleBtns .pill-gl{overflow:hidden;border-radius:6px;background:#F2F4F7;transition:left .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),top .5s cubic-bezier(.22,1,.36,1)}
 #outcomes #roleBtns .pill-gl::before{content:"";position:absolute;top:0;left:2px;right:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}
 @media (prefers-reduced-motion:reduce){.pill-gl,.hwy-st *,.aq-fx *,.rgx-og *,.tm-st *,.tiers *{transition:none!important}}
+
+/* the last block on every page: a white card, headline left, text and button right */
+.nxc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;max-width:920px;margin:0 auto!important;padding:40px 48px}
+.nxc .eb{margin-bottom:16px}
+.nxc h2{margin:0;font:500 32px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.6px;color:#172C50;text-wrap:balance}
+.nxc-t{margin:0 0 20px;font-size:15px;line-height:1.6}
+.nxc-n{margin:14px 0 0;font-size:13px;line-height:1.5;color:#56627A}
+.nxc-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(23,44,80,.08);font-size:15px;color:#56627A}
+.nxc-k .lk{font-size:15px}
+@media (max-width:860px){.nxc{grid-template-columns:1fr;padding:30px 24px 32px}.nxc h2{font-size:28px}}
+@media (max-width:480px){.nxc-k{flex-direction:column;gap:10px}.nxc-k>span[aria-hidden]{display:none}}
+
+/* lists you pick from: the selected row is filled, the other names are dark enough to read. Add rk-pick to the tablist. */
+@media (min-width:981px){
+html body .rk-pick:not(#_):not(#_){display:grid;gap:4px;margin:0;padding:0;border:0}
+html body .rk-pick:not(#_):not(#_)>i,html body .rk-pick:not(#_):not(#_)::before,html body .rk-pick:not(#_):not(#_)::after{display:none}
+html body .rk-pick:not(#_):not(#_)>:is(li,button){margin:0;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;transition:background .25s cubic-bezier(.22,1,.36,1)}
+html body .rk-pick:not(#_):not(#_) [role=tab]{position:relative;display:flex!important;align-items:baseline;gap:14px;width:100%;min-height:0;margin:0;padding:16px 20px!important;border:0;border-radius:12px;background:none;box-shadow:none;text-align:left}
+html body .rk-pick:not(#_):not(#_) [role=tab]::before,html body .rk-pick:not(#_):not(#_) [role=tab]::after{display:none}
+html body .rk-pick:not(#_):not(#_) [role=tab]>:is(small,.n):first-child{flex:none;width:20px;margin:0;padding:0;font:500 13px/1.3 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
+html body .rk-pick:not(#_):not(#_) [role=tab] :is(b,.t){font:500 20px/1.3 "Space Grotesk",Arial,sans-serif!important;letter-spacing:-.3px;color:#4A5872;transform:none;transition:color .25s,transform .25s cubic-bezier(.22,1,.36,1)}
+html body .rk-pick:not(#_):not(#_) [role=tab]:is(:hover,[aria-selected=true]) :is(b,.t){color:#172C50}
+html body .rk-pick:not(#_):not(#_) [role=tab]:hover :is(b,.t){transform:translateX(4px)}
+html body .rk-pick:not(#_):not(#_)>:is(li,button):hover{background:#F7F8FB}
+html body .rk-pick:not(#_):not(#_)>:is(li:has(>[aria-selected=true]),button[aria-selected=true]){background:#F2F4F7}
+html body :is(.grey,.ab-paper) .rk-pick:not(#_):not(#_)>:is(li,button):hover,html body .rk-pick.rv-q:not(#_):not(#_)>li:hover{background:rgba(255,255,255,.6)}
+html body :is(.grey,.ab-paper) .rk-pick:not(#_):not(#_)>:is(li:has(>[aria-selected=true]),button[aria-selected=true]),html body .rk-pick.rv-q:not(#_):not(#_)>li:has(>[aria-selected=true]){background:#fff}
+.rk-pick .rv-b>i{margin-left:auto;align-self:center}
+}
+
+/* cards and cells: on hover a gradient line draws in along the top. It is a background layer, so it follows the corner and needs no extra element. */
+@media (hover:hover){
+html body :is(.pb-c,.pb-ev>.stat,.qproof-s,.qg6>div,.qalso>div,.rkw-c,.qs2>li,.gstats>.stat,.vg-c,.rk-cell,.qsteps>li,.qc,.dz-r>li,.rc-l>li,.wcx-c,.la-perks>li,.sit,.hwy-st>div,.aq-fx>li,.rgx-og>li,.tm-st>li,.tiers>div,.swl-c,.ct-of,.rk-hv):not(#_):not(#_){background-image:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)!important;background-repeat:no-repeat!important;background-position:var(--rl,0) 0!important;background-size:0 2px!important;transition:background-size .5s cubic-bezier(.22,1,.36,1),background-color .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1)}
+html body :is(.pb-c,.pb-ev>.stat,.qproof-s,.qg6>div,.qalso>div,.rkw-c,.qs2>li,.gstats>.stat,.vg-c,.rk-cell,.qsteps>li,.qc,.dz-r>li,.rc-l>li,.wcx-c,.la-perks>li,.sit,.hwy-st>div,.aq-fx>li,.rgx-og>li,.tm-st>li,.tiers>div,.swl-c,.ct-of,.rk-hv):not(#_):not(#_):hover{background-size:calc(100% - 2*var(--rl,0px)) 2px!important}
+}
+@media (prefers-reduced-motion:reduce){html body :is(.pb-c,.rkw-c,.vg-c,.rk-cell,.qc,.wcx-c,.sit):not(#_):not(#_){transition:none}}
+
+/* numbers on cards and steps: one small blue number everywhere */
+html body :is(.hwh-n,.la-hp-n,.pr-n,.ts-inc .n):not(#_):not(#_){display:block;height:auto;min-height:0;margin:0 0 12px;padding:0;font:500 13px/1.3 "Space Grotesk",Arial,sans-serif!important;letter-spacing:0!important;color:#143DB2!important;-webkit-text-stroke:0!important;background:none!important}
+html body :is(.hwh-c,.os-pr>li,.ts-inc li):not(#_):not(#_) :is(h3,b){margin-top:0}
+html body :is(#outcome .pl-n,#edge .wk-n){font-size:13px}
+
+/* rows that open: phones and tablets, in place of cards you swipe (src/components/shared/OpenRows.tsx) */
+.rk-rows{margin-top:28px;border-top:1px solid rgba(23,44,80,.12)}
+.rk-row{position:relative;border-bottom:1px solid rgba(23,44,80,.12)}
+.rk-row>summary{display:grid;grid-template-columns:28px minmax(0,1fr) 36px;gap:8px;align-items:center;min-height:68px;padding:16px 0;box-sizing:border-box;color:#172C50;cursor:pointer;list-style:none}
+.rk-row>summary::-webkit-details-marker{display:none}
+.rk-row>summary:focus-visible{outline:2px solid #386AF8;outline-offset:3px;border-radius:4px}
+.rk-row>summary>small{font:500 13px/1 "Space Grotesk",Arial,sans-serif;color:#143DB2}
+html body .rk-row-h h3:not(#_){margin:0;font:500 18px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.2px;color:#172C50}
+.rk-row-h em{display:block;margin-top:4px;font:400 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
+.rk-row-x{position:relative;width:36px;height:36px;border-radius:4px;background:#F2F4F7;transition:background .25s cubic-bezier(.22,1,.36,1)}
+.gy .rk-row-x{background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1)}
+.rk-row-x::before,.rk-row-x::after{content:"";position:absolute;left:12px;top:17px;width:12px;height:2px;background:#172C50;transition:transform .4s cubic-bezier(.22,1,.36,1),background .25s}
+.rk-row-x::after{transform:rotate(90deg)}
+.rk-row[open] .rk-row-x{background:#172C50;box-shadow:none}
+.rk-row[open] .rk-row-x::before,.rk-row[open] .rk-row-x::after{background:#fff}
+.rk-row[open] .rk-row-x::after{transform:none}
+.rk-row::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.rk-row[open]::before{transform:none}
+.rk-row-p{padding:0 0 20px}
+.rk-row-p :where(p,ul){margin:0;padding:0}
+.rk-row-p .rk-ct-d{font-size:15px;line-height:1.55}
+.rk-row-p .rk-ct-s{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.rk-row-x,.rk-row-x::before,.rk-row-x::after,.rk-row::before{transition:none}}
+.rk-row-h em{transition:color .4s}
+.rk-row.ok .rk-row-h em{color:#143DB2}
+.pl-rows{display:none}
+.pl-rows p{font:400 15px/1.55 Inter,Arial,sans-serif;color:#4A5872}
+.pl-rows p.pl-rk{margin:14px 0 4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
+@media (max-width:980px){html body #outcome .pl-rows{display:block}html body #outcome .pl-grid:not(#_){display:none!important}}
+.rk-row-p .ev{margin-top:16px}
+.rk-row-p .rgw{margin-top:14px}
+
+/* reusable pieces for new pages: put the class on, add nothing else. Hover line on a card: rk-hv (set --rl to the corner inset). */
+.rk-sw{display:inline-flex;gap:2px;max-width:100%;padding:4px;box-sizing:border-box;border-radius:8px;background:#F2F4F7}
+.rk-sw>button{position:relative;min-height:36px;padding:8px 16px;border:0;border-radius:6px;background:none;font:500 14px/1.3 Inter,Arial,sans-serif;color:#56627A;cursor:pointer;transition:color .25s cubic-bezier(.22,1,.36,1),background .25s cubic-bezier(.22,1,.36,1)}
+.rk-sw>button:is(:hover,[aria-selected=true],[aria-pressed=true]){color:#172C50}
+.rk-sw>button:is([aria-selected=true],[aria-pressed=true]){background:#fff}
+.gy .rk-sw,.grey .rk-sw,.ab-paper .rk-sw{background:#fff}
+:is(.gy,.grey,.ab-paper) .rk-sw>button:is([aria-selected=true],[aria-pressed=true]){background:#F2F4F7}
+.rk-jt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;border:1px solid rgba(23,44,80,.1);border-bottom:0;border-radius:12px 12px 0 0;background:rgba(23,44,80,.1);overflow:hidden}
+.rk-jt>button{position:relative;padding:16px 20px;border:0;background:#F7F8FB;font:500 17px/1.3 "Space Grotesk",Arial,sans-serif;color:#4A5872;text-align:left;cursor:pointer;transition:color .25s cubic-bezier(.22,1,.36,1),background .25s cubic-bezier(.22,1,.36,1)}
+.rk-jt>button:is(:hover,[aria-selected=true]){background:#fff;color:#172C50}
+.rk-jt+*{border:1px solid rgba(23,44,80,.1);border-top:0;border-radius:0 0 12px 12px;background:#fff}
+:is(.rk-sw,.rk-jt)>button::before{content:"";position:absolute;top:0;left:var(--l,0);right:var(--r,0);height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.rk-sw>button{--l:2px;--r:2px}
+.rk-jt>button:first-child{--l:5px}
+.rk-jt>button:last-child{--r:5px}
+:is(.rk-sw,.rk-jt)>button:is([aria-selected=true],[aria-pressed=true])::before{transform:none}
+:is(.rk-sw,.rk-jt)>button:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
+@media (max-width:980px){.rk-jt>button{padding:12px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){:is(.rk-sw,.rk-jt)>button,:is(.rk-sw,.rk-jt)>button::before{transition:none}}

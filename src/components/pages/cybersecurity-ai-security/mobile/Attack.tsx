@@ -1,5 +1,6 @@
 /* cybersecurity-ai-security · mobile · section "attack". Words live in src/content/pages/cybersecurity-ai-security.ts. */
 import { content } from '@/content/pages/cybersecurity-ai-security';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -71,19 +72,9 @@ export default function Attack() {
             </span>
           </li>
         </ol>{" "}
-        <div className="rk-ct rv">
-          <div className="rk-ct-tr" tabIndex={-1} aria-label={c.attack.anAttackStepBy}>
-            <article className="rk-ct-c" data-k="0">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"01"}
-                  </b>{" "}{c.attack.s05}
-                  <em className="rk-ct-tg">{c.attack.find}
-                  </em>
-                </p>
-                <h3>{c.attack.findAWayIn}
-                </h3>
-                <p className="rk-ct-d">{c.attack.mapYourDomainsOpen}
+        <OpenRows>
+<OpenRow group="attack-1" n="01" title={c.attack.findAWayIn} open>
+<p className="rk-ct-d">{c.attack.mapYourDomainsOpen}
                 </p>
                 <p className="rk-ct-ol">{c.attack.whatWePutIn}
                 </p>
@@ -95,8 +86,7 @@ export default function Attack() {
                   <li>{c.attack.anAPIInventoryWith}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -122,19 +112,9 @@ export default function Attack() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="1">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"02"}
-                  </b>{" "}{c.attack.s05}
-                  <em className="rk-ct-tg">{c.attack.trick}
-                  </em>
-                </p>
-                <h3>{c.attack.trickAPerson}
-                </h3>
-                <p className="rk-ct-d">{c.attack.writeAPersonalEmail}
+              </div></OpenRow>
+<OpenRow group="attack-1" n="02" title={c.attack.trickAPerson}>
+<p className="rk-ct-d">{c.attack.writeAPersonalEmail}
                 </p>
                 <p className="rk-ct-ol">{c.attack.whatWePutIn}
                 </p>
@@ -146,8 +126,7 @@ export default function Attack() {
                   <li>{c.attack.shortTrainingBuiltOn}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -173,19 +152,9 @@ export default function Attack() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="2">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"03"}
-                  </b>{" "}{c.attack.s05}
-                  <em className="rk-ct-tg">{c.attack.breakIn}
-                  </em>
-                </p>
-                <h3>{c.attack.breakIn}
-                </h3>
-                <p className="rk-ct-d">{c.attack.turnANewlyPublished}
+              </div></OpenRow>
+<OpenRow group="attack-1" n="03" title={c.attack.breakIn}>
+<p className="rk-ct-d">{c.attack.turnANewlyPublished}
                 </p>
                 <p className="rk-ct-ol">{c.attack.whatWePutIn}
                 </p>
@@ -197,8 +166,7 @@ export default function Attack() {
                   <li>{c.attack.anIndependentPenetrationTest}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -224,19 +192,9 @@ export default function Attack() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="3">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"04"}
-                  </b>{" "}{c.attack.s05}
-                  <em className="rk-ct-tg">{c.attack.move}
-                  </em>
-                </p>
-                <h3>{c.attack.moveInside}
-                </h3>
-                <p className="rk-ct-d">{c.attack.readYourCloudSettings}
+              </div></OpenRow>
+<OpenRow group="attack-1" n="04" title={c.attack.moveInside}>
+<p className="rk-ct-d">{c.attack.readYourCloudSettings}
                 </p>
                 <p className="rk-ct-ol">{c.attack.whatWePutIn}
                 </p>
@@ -248,8 +206,7 @@ export default function Attack() {
                   <li>{c.attack.alertsOnUnusualAccess}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -275,19 +232,9 @@ export default function Attack() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="4">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"05"}
-                  </b>{" "}{c.attack.s05}
-                  <em className="rk-ct-tg">{c.attack.take}
-                  </em>
-                </p>
-                <h3>{c.attack.takeDataOrDemand}
-                </h3>
-                <p className="rk-ct-d">{c.attack.sortStolenDataIn}
+              </div></OpenRow>
+<OpenRow group="attack-1" n="05" title={c.attack.takeDataOrDemand}>
+<p className="rk-ct-d">{c.attack.sortStolenDataIn}
                 </p>
                 <p className="rk-ct-ol">{c.attack.whatWePutIn}
                 </p>
@@ -299,8 +246,7 @@ export default function Attack() {
                   <li>{c.attack.anIncidentPlanYour}
                   </li>
                 </ul>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -326,24 +272,8 @@ export default function Attack() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-          </div>
-          <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.attack.previous}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M13 8H3M7 4L3 8l4 4" />
-              </svg>
-            </button>
-            <button type="button" className="rk-ct-nx" aria-label={c.offer.next}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </button>
-            <span className="rk-ct-cn">{c.attack.s1Of5}
-            </span>
-          </div>
-        </div>{" "}
+              </div></OpenRow>
+</OpenRows>{" "}
       </div>{" "}
     </section>
   );

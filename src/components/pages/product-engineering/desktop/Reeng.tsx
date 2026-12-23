@@ -19,7 +19,7 @@ export default function Reeng() {
           </p>
         </div>{" "}
         <div className="rgx" id="rgx" data-s="0">{" "}
-          <ol className="rgx-l" role="tablist" aria-label={c.reeng.stagesOfReEngineering} data-rv="">
+          <ol className="rgx-l rk-pick" role="tablist" aria-label={c.reeng.stagesOfReEngineering} data-rv="">
             <i className="rgx-rl" aria-hidden="true">
               <i />
             </i>

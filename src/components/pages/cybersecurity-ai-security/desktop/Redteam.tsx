@@ -17,7 +17,7 @@ export default function Redteam() {
             <p className="rk-lead rt-in" data-rv="">{c.redteam.weAttackYourAI}
             </p>{" "}
             <div data-rv="">
-              <ol className="rt-l" role="tablist" aria-orientation="vertical" aria-label={c.redteam.attacks}>
+              <ol className="rt-l rk-pick" role="tablist" aria-orientation="vertical" aria-label={c.redteam.attacks}>
                 <i className="rt-rl" aria-hidden="true">
                   <i />
                 </i>

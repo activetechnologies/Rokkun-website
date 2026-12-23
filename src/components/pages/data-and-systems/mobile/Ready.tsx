@@ -1,5 +1,6 @@
 /* data-and-systems · mobile · section "ready". Words live in src/content/pages/data-and-systems.ts. */
 import { content } from '@/content/pages/data-and-systems';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -105,24 +106,10 @@ export default function Ready() {
           </p>
         </div>{" "}
       </div>{" "}
-      <div className="ctr" id="ctr">{" "}
-        <article className="cc">
-          <div className="cc-t">
-            <span className="cc-n">{"01"}
-            </span>
-            <span className="cst">
-              <i>{c.ready.toCheck}
-              </i>
-              <i>
-                <svg viewBox="0 0 12 12">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>{c.proof.confirmed}
-              </i>
-            </span>
-          </div>
-          <h3>{c.ready.dataIsReachable}
-          </h3>
-          <p>{c.ready.aICanGetThe}
+      <div className="w">
+<OpenRows id="ctr" okText={c.proof.confirmed}>
+<OpenRow group="ready" n="01" title={c.ready.dataIsReachable} tag={c.ready.toCheck} open>
+<p>{c.ready.aICanGetThe}
           </p>
           <div className="ev">
             <span>{c.ready.evidenceYouKeep}
@@ -130,24 +117,9 @@ export default function Ready() {
             <p>{c.ready.aSourceMapAnd}
             </p>
           </div>
-        </article>{" "}
-        <article className="cc">
-          <div className="cc-t">
-            <span className="cc-n">{"02"}
-            </span>
-            <span className="cst">
-              <i>{c.ready.toCheck}
-              </i>
-              <i>
-                <svg viewBox="0 0 12 12">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>{c.proof.confirmed}
-              </i>
-            </span>
-          </div>
-          <h3>{c.ready.numbersAreAgreed}
-          </h3>
-          <p>{c.ready.eachKeyMetricHas}
+</OpenRow>
+<OpenRow group="ready" n="02" title={c.ready.numbersAreAgreed} tag={c.ready.toCheck}>
+<p>{c.ready.eachKeyMetricHas}
           </p>
           <div className="ev">
             <span>{c.ready.evidenceYouKeep}
@@ -155,24 +127,9 @@ export default function Ready() {
             <p>{c.ready.aSignedOffMetric}
             </p>
           </div>
-        </article>{" "}
-        <article className="cc">
-          <div className="cc-t">
-            <span className="cc-n">{"03"}
-            </span>
-            <span className="cst">
-              <i>{c.ready.toCheck}
-              </i>
-              <i>
-                <svg viewBox="0 0 12 12">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>{c.proof.confirmed}
-              </i>
-            </span>
-          </div>
-          <h3>{c.ready.dataIsProtected}
-          </h3>
-          <p>{c.ready.sensitiveFieldsAreMasked}
+</OpenRow>
+<OpenRow group="ready" n="03" title={c.ready.dataIsProtected} tag={c.ready.toCheck}>
+<p>{c.ready.sensitiveFieldsAreMasked}
           </p>
           <div className="ev">
             <span>{c.ready.evidenceYouKeep}
@@ -180,24 +137,9 @@ export default function Ready() {
             <p>{c.ready.anAccessAndData}
             </p>
           </div>
-        </article>{" "}
-        <article className="cc">
-          <div className="cc-t">
-            <span className="cc-n">{"04"}
-            </span>
-            <span className="cst">
-              <i>{c.ready.toCheck}
-              </i>
-              <i>
-                <svg viewBox="0 0 12 12">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>{c.proof.confirmed}
-              </i>
-            </span>
-          </div>
-          <h3>{c.ready.systemsConnect}
-          </h3>
-          <p>{c.ready.aICanReadFrom}
+</OpenRow>
+<OpenRow group="ready" n="04" title={c.ready.systemsConnect} tag={c.ready.toCheck}>
+<p>{c.ready.aICanReadFrom}
           </p>
           <div className="ev">
             <span>{c.ready.evidenceYouKeep}
@@ -205,24 +147,9 @@ export default function Ready() {
             <p>{c.ready.integrationTestsOnLive}
             </p>
           </div>
-        </article>{" "}
-        <article className="cc">
-          <div className="cc-t">
-            <span className="cc-n">{"05"}
-            </span>
-            <span className="cst">
-              <i>{c.ready.toCheck}
-              </i>
-              <i>
-                <svg viewBox="0 0 12 12">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>{c.proof.confirmed}
-              </i>
-            </span>
-          </div>
-          <h3>{c.ready.someoneOwnsIt}
-          </h3>
-          <p>{c.ready.aNamedOwnerFor}
+</OpenRow>
+<OpenRow group="ready" n="05" title={c.ready.someoneOwnsIt} tag={c.ready.toCheck}>
+<p>{c.ready.aNamedOwnerFor}
           </p>
           <div className="ev">
             <span>{c.ready.evidenceYouKeep}
@@ -230,8 +157,9 @@ export default function Ready() {
             <p>{c.ready.anOwnershipAndHandover}
             </p>
           </div>
-        </article>{" "}
-      </div>{" "}
+</OpenRow>
+</OpenRows>
+</div>{" "}
       <div className="w">{" "}
         <div className="gate" id="gate">{" "}
           <div className="gate-b" role="tablist" aria-label={c.ready.theFiveChecks}>

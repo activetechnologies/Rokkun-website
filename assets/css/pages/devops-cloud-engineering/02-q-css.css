@@ -552,7 +552,7 @@
 @media (prefers-reduced-motion:reduce){.mx-new{transition:none}.mx-wipe{display:none}}
 /* why now */
 .mg4 a.mfit{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:auto;padding-top:14px;border-top:1px solid rgba(23,44,80,.08);text-decoration:none}
-.mg4 a.mfit span{grid-column:1/-1;font:500 12px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
+.mg4 a.mfit span{grid-column:1/-1;font:500 13px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
 .mg4 a.mfit b{font:500 15px Inter,Arial,sans-serif;color:var(--acc)}
 .mg4 a.mfit i{font-style:normal;color:#386AF8;transition:transform .25s var(--E)}
 .mg4 a.mfit:hover i{transform:translateX(4px)}

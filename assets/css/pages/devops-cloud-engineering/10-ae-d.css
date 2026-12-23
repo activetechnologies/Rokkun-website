@@ -506,7 +506,7 @@
 /* ---------- cloud cost polish (21 Dec 2026): one surface, the bill on the left, the answer as a white sheet beside it ---------- */
 #rv.rvw{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:0;padding:8px;border-radius:24px;background:#F4F6FA;box-shadow:inset 0 0 0 1px rgba(23,44,80,.06);align-items:stretch}
 #rv .rv-doc{background:none;border:0;border-radius:0;padding:12px 8px 12px 8px}
-#rv .rv-dh{padding:6px 14px 18px;font-size:14px;color:#56627A}
+#rv .rv-dh{padding:6px 14px 18px;font-size:15px;color:#56627A}
 #rv .rv-dh b{font-weight:500}
 #rv .rv-di svg{stroke:#6B7790}
 #rv .rv-q{gap:2px}
@@ -517,7 +517,7 @@
 #rv .rv-p{margin:0;padding:40px 44px 36px;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 12px 32px rgba(23,44,80,.07)}
 #rv .rv-h{margin:0 0 12px;font-size:28px;line-height:1.2;letter-spacing:-.6px}
 #rv .rv-in>.rv-k:first-of-type{display:none}
-#rv .rv-c{margin:0 0 24px;font-size:17px;line-height:1.6;color:#4A5872}
+#rv .rv-c{margin:0 0 24px;font-size:15px;line-height:1.6;color:#4A5872}
 #rv .rv-fx{position:relative;margin:0 0 28px;padding:16px 20px 16px 22px;border-radius:4px 14px 14px 4px;background:#F5F8FF;font:400 15px/1.6 Inter,Arial,sans-serif;color:var(--ink);max-width:none}
 #rv .rv-fx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8)}
 #rv .rv-fx b{display:block;margin:0 0 4px;font:500 12px/1.3 Inter,Arial,sans-serif;letter-spacing:.2px;color:#143DB2}
@@ -589,7 +589,7 @@
 .tch[data-f=pr] .tch-t li[data-t=pr] .tx-d.pr{box-shadow:inset 0 0 0 1.5px #143DB2}
 @media (max-width:1180px){.tch{grid-template-columns:300px minmax(0,1fr);gap:40px}.tch-r{grid-template-columns:180px minmax(0,1fr);column-gap:20px}}
 @media (prefers-reduced-motion:reduce){.tch-t li{transition:none}}
-.tch-w{margin:0 0 12px;font:400 14px/1.45 Inter,Arial,sans-serif;color:#6B7790}
+.tch-w{margin:0 0 12px;font:400 15px/1.45 Inter,Arial,sans-serif;color:#6B7790}
 .tch-r{grid-template-columns:200px minmax(0,1fr);padding:26px 0}
 .tch-f{display:grid;grid-template-columns:auto auto auto;width:100%}
 .tch-f button{white-space:nowrap;justify-content:center;padding:8px 10px}
@@ -605,7 +605,7 @@
 .tch-ix ol{list-style:none;margin:0;padding:0}
 .tch-ix::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(23,44,80,.08)}
 .tch-rl{position:absolute;left:0;top:0;width:2px;height:0;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transition:transform .45s cubic-bezier(0.22,1,0.36,1),height .45s cubic-bezier(0.22,1,0.36,1)}
-.tch-ix a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;font:500 14px/1.35 Inter,Arial,sans-serif;color:#6B7790;transition:color .25s}
+.tch-ix a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;font:500 15px/1.35 Inter,Arial,sans-serif;color:#6B7790;transition:color .25s}
 .tch-ix a small{font:500 12px/1 Inter,Arial,sans-serif;color:#6B7790;transition:color .25s}
 .tch-ix a span{transition:transform .25s cubic-bezier(0.22,1,0.36,1)}
 .tch-ix a:hover{color:var(--ink)}
