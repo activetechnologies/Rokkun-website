@@ -43,7 +43,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `src/components/pages/<id>/plan.ts` | The page's CSS and scripts in their approved order (order matters: do not sort) |
 | `src/components/site/` | Page shell (head, SEO, structured data, layout loader), header, footer, holding pages |
 | `src/pages/` | One file per address; each renders `PageShell` |
-| `assets/ds/` | Shared design-system CSS and JS |
+| `assets/ds/` | Shared design-system CSS and JS. Every pop-up uses the frame `rk-pop.css` + `rk-pop.js` (`RK.pop`): a pop-up on desktop, a drawer from the bottom at 980px and below |
 | `assets/css/pages/<id>/`, `assets/js/pages/<id>/` | A page's own CSS and scripts |
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
 | `public/images/pages/<id>/` | Page images |
