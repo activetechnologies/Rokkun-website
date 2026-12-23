@@ -4,6 +4,8 @@
  * `npm run prebuild` turns this file plus the prototype into public/_assets/ds/rk-nav.*.js.
  * Links are route ids from src/config/routes.ts, so a moved page never leaves a broken menu link.
  */
+import { industries, industryRoute } from './industries';
+
 export type NavItem = [label: string, question: string, icon?: string, chips?: string[]];
 export interface NavLink { route: string; hash?: string }
 
@@ -23,17 +25,8 @@ export const navigation = {
     ['Build AI-first software', 'Need a new AI-first product?', 'build'],
     ['Modernise existing systems', 'Is an older system holding AI back?', 'renew'],
   ] as NavItem[],
-  /** Listed under Insights. */
-  ind: [
-    ['Manufacturing', 'Where are we losing output?'],
-    ['Healthcare', 'Can staff do less paperwork?'],
-    ['Fintech', 'How do we catch fraud sooner?'],
-    ['Real estate', 'Can we answer every enquiry?'],
-    ['Legal', 'Can contract review go faster?'],
-    ['Recruitment', 'How do we shortlist faster?'],
-    ['Education', 'Can teachers get time back?'],
-    ['Hospitality', 'Can we serve guests faster?'],
-  ] as NavItem[],
+  /** Listed under Insights. From the one list of industries (industries.ts): add or rename an industry there. */
+  ind: industries.map(({ name, question }): NavItem => [name, question]),
   eng: [
     ['AI engineering', 'Building AI into your product?', 'ai'],
     ['Product and software engineering', 'Need the product built end to end?', 'layers'],
@@ -67,16 +60,7 @@ export const navLinks: Record<string, NavLink[]> = {
   sov: [{ route: 'private-and-sovereign-ai' }],
   twins: [{ route: 'digital-twin-physical-assets' }, { route: 'digital-twin-operations' }],
   soft: [{ route: 'build-ai-first-software' }, { route: 'modernise-existing-systems' }],
-  ind: [
-    { route: 'industries', hash: 'manufacturing' },
-    { route: 'industries', hash: 'healthcare' },
-    { route: 'industries', hash: 'fintech' },
-    { route: 'industries', hash: 'real-estate' },
-    { route: 'industries', hash: 'legal' },
-    { route: 'industries', hash: 'recruitment' },
-    { route: 'industries', hash: 'education' },
-    { route: 'industries', hash: 'hospitality' },
-  ],
+  ind: industries.map(({ id }) => ({ route: industryRoute(id) })),
   eng: [{ route: 'ai-engineering' }, { route: 'product-engineering' }, { route: 'data-engineering' }, { route: 'devops-cloud-engineering' }, { route: 'qa-engineering' }, { route: 'cybersecurity-ai-security' }],
   ways: [{ route: 'forward-deployment-engineering' }, { route: 'remote-teams' }],
   ins: [{ route: 'case-studies' }, { route: 'white-papers' }],

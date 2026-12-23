@@ -3,7 +3,9 @@
  * Every internal link on the site, the navigation, the sitemap, llms.txt and the link check read from here.
  * `legacy` lists the file names the page had as a claude.ai artifact; the importer rewrites those links.
  */
-export type RouteGroup = 'home' | 'enterprise' | 'twins' | 'software' | 'startups' | 'about' | 'insights' | 'legal' | 'system';
+import { industries, industryRoute } from '../content/site/industries';
+
+export type RouteGroup = 'home' | 'enterprise' | 'twins' | 'software' | 'startups' | 'about' | 'insights' | 'industries' | 'legal' | 'system';
 export type RouteStatus = 'live' | 'placeholder' | 'system';
 
 export interface RouteDef {
@@ -54,7 +56,9 @@ export const routes: RouteDef[] = [
 
   { id: 'case-studies', path: '/insights/case-studies', title: 'Case studies', group: 'insights', status: 'placeholder', parent: 'home', summary: 'How projects went for other clients.' },
   { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'live', parent: 'home', summary: 'What to know before you start.' },
-  { id: 'industries', path: '/industries', title: 'Industries', group: 'insights', status: 'placeholder', parent: 'home', summary: 'The industries Rokkun knows.' },
+  { id: 'industries', path: '/industries', title: 'Industries', group: 'industries', status: 'live', parent: 'home', summary: 'The industries Rokkun builds AI and software for, and the everyday problems they share.', sourceArtifact: 'e0540d3a-05bc-4abf-bbf2-1082d213f9f5' },
+  // one page per industry, from the one list of industries
+  ...industries.map((i): RouteDef => ({ id: industryRoute(i.id), path: `/industries/${i.id}`, title: i.name, group: 'industries', status: 'live', parent: 'industries', summary: i.summary })),
   { id: 'privacy', path: '/privacy', title: 'Privacy policy', group: 'legal', status: 'live', parent: 'home', summary: 'How Rokkun handles personal data.', legacy: ['privacy.html'] },
   { id: 'terms', path: '/terms', title: 'Terms and conditions', group: 'legal', status: 'live', parent: 'home', summary: 'Terms for using this website.', legacy: ['terms.html'] },
   { id: 'not-found', path: '/404', title: 'Page not found', group: 'system', status: 'system', parent: 'home', summary: 'This page does not exist.' },

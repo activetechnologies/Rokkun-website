@@ -1,4 +1,5 @@
 /* home · single · section "startups". Words live in src/content/pages/home.ts. */
+import LinkedText from '@/components/shared/LinkedText';
 import { href } from '@/lib/href';
 import { content } from '@/content/pages/home';
 import { asset } from '@/lib/assets';
@@ -18,7 +19,7 @@ export default function Startups() {
             </h2>
           </div>{" "}
           <div>
-            <p className="rk-lead sz-lead">{c.startups.fintechHealthcareRealEstate}
+            <p className="rk-lead sz-lead"><LinkedText text={c.startups.fintechHealthcareRealEstate} />
             </p>
           </div>{" "}
         </div>{" "}

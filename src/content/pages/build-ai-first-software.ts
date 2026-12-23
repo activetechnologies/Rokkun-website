@@ -213,7 +213,7 @@ export const content = {
       saaSProductsWithUsage: "SaaS products with usage and cost tracked per account",
       everyAgentActionLogged: "Every agent action logged and tested on real cases",
       buildBuyOrConnect: "Build, buy or connect what you have?",
-      ifAProductAlready: "If a product already does the job well, we'll tell you.",
+      ifAProductAlready: "If a product already does the job well, we'll tell you. See the software we build for [your industry](industries).",
       prepareYourDataAnd: "Prepare your data and systems",
       moderniseExistingSystems: "Modernise existing systems",
       enterpriseWebAndMobile: "Enterprise, web and mobile apps, AI built in.",

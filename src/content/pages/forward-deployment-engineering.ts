@@ -314,7 +314,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       startupsThatWentLive: "Startups that went live at bigger customers, with their team still on the roadmap.",
-      oneForEachWay: "One for each way in. We work with startups in health and fitness, fintech, real estate, logistics and supply chain, and hospitality.",
+      oneForEachWay: "One for each way in. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
       clientLogo: "Client logo",
       s0Wk: "0 wk",
       metricEGSignature: "Metric, e.g. signature to go-live",

@@ -1,5 +1,6 @@
 /* home · single · section "capabilities". Words live in src/content/pages/home.ts. */
 import { content, moveSteps } from '@/content/pages/home';
+import { industries, industryRoute } from '@/content/site/industries';
 import { asset } from '@/lib/assets';
 import { href } from '@/lib/href';
 
@@ -87,30 +88,12 @@ export default function Capabilities() {
         <div className="ey-ind" id="industries-we-know">
           <span>{c.capabilities.industriesWeKnowWell}
           </span>
-          <a href={href('industries', 'manufacturing')}>{c.capabilities.manufacturing}
-            <i>{"→"}
-            </i>
-          </a>
-          <a href={href('industries', 'healthcare')}>{c.capabilities.healthcare}
-            <i>{"→"}
-            </i>
-          </a>
-          <a href={href('industries', 'fintech')}>{c.capabilities.fintech}
-            <i>{"→"}
-            </i>
-          </a>
-          <a href={href('industries', 'real-estate')}>{c.capabilities.realEstate}
-            <i>{"→"}
-            </i>
-          </a>
-          <a href={href('industries', 'legal')}>{c.capabilities.legal}
-            <i>{"→"}
-            </i>
-          </a>
-          <a href={href('industries', 'recruitment')}>{c.capabilities.recruitment}
-            <i>{"→"}
-            </i>
-          </a>
+          {industries.map(({ id, name }) => (
+            <a key={id} href={href(industryRoute(id))}>{name}
+              <i>{"→"}
+              </i>
+            </a>
+          ))}
         </div>{" "}
         <div className="ey-foot">
           <span>{c.capabilities.trustedByGrowingBusinesses}{" "}

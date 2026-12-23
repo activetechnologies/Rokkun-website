@@ -145,3 +145,8 @@ html body .rk-row-h h3:not(#_){margin:0;font:500 18px/1.3 "Space Grotesk",Arial,
 .rk-pa .b{fill:#386AF8;stroke:#386AF8}
 .rk-pa .l{stroke:#fff;stroke-width:2}
 .rk-pa .d{stroke:#143DB2;stroke-dasharray:4 4}
+
+/* a link inside a sentence (LinkedText): the words only, no arrow. On a phone the line under it is always there. */
+a.rk-il{display:inline;min-height:0;padding-bottom:2px;color:#143DB2;font:inherit;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 100%/100% 1.5px}
+a.rk-il:hover{color:#172C50}
+a.rk-il:focus-visible{outline:2px solid #386AF8;outline-offset:3px;border-radius:2px}
