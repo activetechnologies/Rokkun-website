@@ -62,5 +62,22 @@ export const shared = {
     others: 'Working in more than one industry?',
     othersLink: 'See all industries',
   },
+  /** Words only the phone and tablet layout needs. */
+  phone: {
+    today: 'Today',
+    open: 'See how it works',
+    pause: 'Pause',
+    play: 'Play',
+    previous: 'Previous',
+    next: 'Next',
+    waits: 'Waits for your team',
+    slide: 'Slide to hand it over',
+    handed: 'Handed to your team',
+    alone: 'Runs by itself',
+    chapters: {
+      gap: 'The problem', 'use-cases': 'What we can build', software: 'The software', decides: 'Who stays in control', systems: 'Your systems',
+      start: 'How we would start', founders: 'For founders', rokkun: 'Why Rokkun', faq: 'Questions',
+    },
+  },
   closing: { eyebrow: 'Your next step', note: 'A 30-minute conversation with a senior engineer. No proposal, no commitment.' },
 };

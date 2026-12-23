@@ -2,7 +2,12 @@
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,phone=matchMedia('(max-width:760px)');
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* questions: from the page's data (IndustryPage.tsx) */
+var data=JSON.parse($('#hcData').textContent);
+RK.faq($('#faqList'),data.faq,data.faqLinks);
+if(!$('.uc-t'))return; /* phones and tablets: industry-m.js */
 
 /* use cases */
 var tabs=$$('.uc-t button'),groups=$$('.uc-g');
@@ -20,19 +25,17 @@ tabs.forEach(function(t,i){
 });
 groups.forEach(function(g){g.addEventListener('click',function(e){
  var b=e.target.closest('.uc-b');if(!b)return;var it=b.parentElement;
- if(phone.matches){var was=b.getBoundingClientRect().top;open(g,it.classList.contains('on')?null:it);scrollBy({top:b.getBoundingClientRect().top-was,behavior:'instant'})}
- else open(g,it);
+ open(g,it);
 })});
 /* inside a tab, keep the height of its tallest use case, so nothing below jumps */
 function fit(){groups.forEach(function(g){
- g.style.minHeight='';if(phone.matches)return;
+ g.style.minHeight='';
  var shown=g.classList.contains('on'),it=$$('.uc-i',g),was=$('.uc-i.on',g),m=0;g.classList.add('on');
  it.forEach(function(x){it.forEach(function(y){y.classList.toggle('on',y===x)});m=Math.max(m,g.offsetHeight)});
  it.forEach(function(y){y.classList.toggle('on',y===was)});g.classList.toggle('on',shown);g.style.minHeight=m+'px';
 })}
 fit();if(document.fonts)document.fonts.ready.then(fit);
 var w=innerWidth;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;fit()});
-phone.addEventListener('change',function(){groups.forEach(function(g){if(!$('.uc-i.on',g))open(g,$('.uc-i',g))})});
 
 /* a link such as #use-contract-review opens that use case */
 function fromHash(){
@@ -67,7 +70,4 @@ swap($$('.sgm button'),$$('.st-p'));
  draw();addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(draw);
  if(!RM)new IntersectionObserver(function(e){e[0].isIntersecting?v.unpauseAnimations():v.pauseAnimations()}).observe(g);
 })();
-/* FAQ: questions come from the page's data (IndustryPage.tsx) */
-var data=JSON.parse($('#hcData').textContent);
-RK.faq($('#faqList'),data.faq,data.faqLinks);
 })();

@@ -19,6 +19,15 @@ an address. The type check and the build fail until its files exist, so a half-a
 4. Give it its own closing pattern: `assets/js/pages/industries/pattern-<id>.js` (never repeat one from another page).
 5. `npm run check && npm run test:site`, then add its pictures with `npm run test:visual -- --update-snapshots -g industries`.
 
+## Two layouts
+
+Desktop sections are in `src/components/pages/industry/`, phone and tablet sections (980px and below) in its `mobile/` folder,
+with `industry-m.css` and `industry-m.js`. Both read the same words, so a new industry gets both by itself. The first screen,
+the software section, Why Rokkun and the closing band are the same on both.
+
+On phones: the problem is a sheet that our answer slides over; use cases are a player with a drawer for each one; who stays in
+control is an inbox you hand over by sliding; systems sit around the assistant; the first steps spell MOVE; founders is text only.
+
 ## Rules for the words (Akshay, 23 Dec 2026)
 
 - Use the terms the audience uses (AML and KYC in fintech, RFQ and PPAP in manufacturing), explained by the sentence around them.

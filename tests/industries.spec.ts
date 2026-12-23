@@ -67,6 +67,41 @@ for (const { id } of industries) {
   });
 }
 
+for (const { id } of industries) {
+  test(`${id} on a phone: player, drawer, inbox, systems and first steps`, async ({ page }) => {
+    const c = industryContent[id];
+    const items = c.useCases.teams.flatMap((t) => t.items);
+    const last = items.at(-1)!;
+    await page.setViewportSize({ width: 390, height: 844 });
+    // a link opens its use case in the drawer, and the player behind it shows the same one
+    await page.goto(`/industries/${id}#${caseAnchor(last.name)}`);
+    await expect(page.locator('#cs')).toHaveClass(/\bon\b/);
+    await expect(page.locator('#cs article:visible h3')).toHaveText(last.headline);
+    await page.locator('.cs-p').click();
+    await expect(page.locator('#cs article:visible h3')).toHaveText(items.at(-2)!.headline);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.pl-x h3')).toHaveText(items.at(-2)!.headline);
+    // every team has its own list, and the picked use case plays its sample
+    for (const [g, t] of c.useCases.teams.entries()) {
+      await page.locator('.pl-t button').nth(g).click();
+      await expect(page.locator('.pl-q.on button')).toHaveCount(t.items.length);
+      await page.locator('.pl-q.on button').last().click();
+      await expect(page.locator('.pl-x h3')).toHaveText(t.items.at(-1)!.headline);
+      await expect(page.locator('.pl-v .sm-h span').first()).toHaveText(t.items.at(-1)!.sample.title);
+    }
+    // a tap hands a piece of work to the team and opens the next one
+    await page.locator('.ib li').nth(0).locator('.ib-s').click();
+    await expect(page.locator('.ib li').nth(0)).toHaveClass(/\bdone\b/);
+    await expect(page.locator('.ib li').nth(1)).toHaveClass(/\bon\b/);
+    await page.locator('.or-m button').nth(4).click();
+    await expect(page.locator('.or-g .on h3')).toHaveText(c.systems.items[4].name);
+    await page.locator('.mv .rk-sw button').nth(1).click();
+    await expect(page.locator('.mv li p:visible')).toHaveText(c.start.steps.map((x) => x.text[1]));
+    await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
+    await expect(page.locator('#faqList .fq-i')).toHaveCount(c.faq.questions.length);
+  });
+}
+
 test('words that name a use case or a drawing match one that exists', () => {
   for (const { id } of industries) {
     const c = industryContent[id];
