@@ -1,16 +1,16 @@
-/* rk-hero-ribs: inner page hero background (styles in rk-hero-ribs.css). Same ribbed glass as the homepage, in a warm honey yellow. */
+/* rk-hero-ribs: inner page hero background (styles in rk-hero-ribs.css). Same ribbed glass as the homepage, in apricot, flatter and with fainter ribs. */
 (function () {
   var box = document.querySelector('.hero,.hx'); if (!box || box.querySelector('.rk-ribs')) return;
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches, cv = document.createElement('canvas');
   cv.className = 'rk-ribs'; cv.setAttribute('aria-hidden', 'true');
   var gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) return;
-  var COLOURS = ['#FFF5DA', '#FFE9B3', '#FFD97F', '#FCC552', '#F8B748'], RIB = 84;
+  var COLOURS = ['#FFF3E4', '#FFE9D1', '#FFDBB6', '#FFCB9A', '#FDBA7D'], RIB = 84;
   var FS = 'precision highp float;uniform vec2 r;uniform float t,n,m;uniform vec3 c[5];' +
     'float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}' +
     'vec3 pal(float x){x=clamp(x,0.,1.)*4.;vec3 a=mix(c[0],c[1],smoothstep(0.,1.,x));a=mix(a,c[2],smoothstep(1.,2.,x));a=mix(a,c[3],smoothstep(2.,3.,x));return mix(a,c[4],smoothstep(3.,4.,x));}' +
-    'void main(){vec2 u=gl_FragCoord.xy/r;float f=fract(u.x*n),k=f-.5,x=u.x+k*.15+m*.05,y=u.y;' +
+    'void main(){vec2 u=gl_FragCoord.xy/r;float f=fract(u.x*n),k=f-.5,x=u.x+k*.08+m*.05,y=u.y;' +
     'float w=x*1.05+.22*sin(y*3.1+t*.32+x*2.2)+.13*sin(x*5.2-y*2.3-t*.24)+.10*(y-.5);' +
-    'vec3 o=pal((w+k*.04)*.95-.14);o*=1.+.035*k;o-=vec3(.012,.026,.050)*smoothstep(.88,1.,f);' +
+    'vec3 o=pal((w+k*.04)*.95-.14);o*=1.+.02*k;o-=.018*smoothstep(.90,1.,f);' +
     'o+=(h(gl_FragCoord.xy)-.5)*.012;gl_FragColor=vec4(o,1.);}';
   function shader(kind, src) { var s = gl.createShader(kind); gl.shaderSource(s, src); gl.compileShader(s); return s; }
   var p = gl.createProgram();

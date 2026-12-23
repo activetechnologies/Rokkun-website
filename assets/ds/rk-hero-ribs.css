@@ -1,7 +1,7 @@
-/* rk-hero-ribs: inner page hero background, the homepage's ribbed glass in a warm honey yellow.
+/* rk-hero-ribs: inner page hero background, the homepage's ribbed glass in a flatter apricot with faint ribs.
    rk-hero-ribs.js draws it; this gradient shows first and wherever the drawing is not supported.
    Load after rk-hero-sky.css, which keeps the layout and the navy text. */
-html body .hero,html body .hx{background:linear-gradient(105deg,#FFF3D2 0%,#FFE5A6 45%,#FDCB62 80%,#F8B748 100%)!important}
+html body .hero,html body .hx{background:linear-gradient(105deg,#FFF3E4 0%,#FFE9D1 35%,#FFDBB6 65%,#FDBA7D 100%)!important}
 html body .hero::before,html body .hx::before{display:none!important}
 html body .hero>canvas.rk-ribs,html body .hx:not(.hero)>canvas.rk-ribs{position:absolute;inset:0;z-index:0;display:block!important;width:100%;height:100%;pointer-events:none}
 /* the menu bar is 72px tall on tablets; pull the banner fully under it so no white strip shows */
