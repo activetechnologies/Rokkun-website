@@ -1,4 +1,4 @@
-/* life-at-rokkun: the single layout. Section order is the page order. */
+/* life-at-rokkun: the desktop layout. Section order is the page order. */
 import Top from './single/Top';
 import Studio from './single/Studio';
 import Habits from './single/Habits';
@@ -9,7 +9,7 @@ import Care from './single/Care';
 import Faq from './single/Faq';
 import Contact from './single/Contact';
 
-export function SinglePart0() {
+export function DesktopPart0() {
   return (
     <>
       <main id="main">
@@ -27,4 +27,4 @@ export function SinglePart0() {
   );
 }
 
-export const parts = [SinglePart0];
+export const parts = [DesktopPart0];

@@ -1,4 +1,4 @@
-/* careers: the single layout. Section order is the page order. */
+/* careers: the desktop layout. Section order is the page order. */
 import Svg0 from './single/Svg0';
 import Top from './single/Top';
 import Roles from './single/Roles';
@@ -9,7 +9,7 @@ import Faq from './single/Faq';
 import Contact from './single/Contact';
 import CrDw from './single/CrDw';
 
-export function SinglePart0() {
+export function DesktopPart0() {
   return (
     <>
       <main id="main">
@@ -27,4 +27,4 @@ export function SinglePart0() {
   );
 }
 
-export const parts = [SinglePart0];
+export const parts = [DesktopPart0];

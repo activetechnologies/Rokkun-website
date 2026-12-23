@@ -105,6 +105,11 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "css/pages/how-we-work/22-hw-m.css",
+      "media": "(max-width:980px)"
+    },
+    {
+      "kind": "css",
       "src": "ds/rk-hero-sky.v-47296398.css",
       "id": "rk-hero-sky"
     }
@@ -318,6 +323,14 @@ export const plan: PagePlan = {
       "src": "js/pages/how-we-work/21-m12-js.js",
       "gate": "m",
       "id": "m12-js"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/how-we-work/23-hw-m.js",
+      "gate": "m"
     },
     {
       "kind": "run"
