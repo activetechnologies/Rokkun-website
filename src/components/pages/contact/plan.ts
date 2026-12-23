@@ -15,6 +15,7 @@ export const plan: PagePlan = {
     { kind: 'header', fixed: true },
     { kind: 'content', part: 0 },
     { kind: 'footer' },
+    { kind: 'css', src: 'ds/rk-std.css', id: 'rk-std' },
     { kind: 'js', src: 'ds/rokkun-ds.js' },
     { kind: 'js', src: 'js/pages/contact/01-picker.js' },
     { kind: 'js', src: 'js/pages/contact/02-details.js' },

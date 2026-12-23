@@ -9,7 +9,6 @@ playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 .env*
-assets/js/site/open-facts.js
 
 .lighthouseci
 tests/baselines/a11y-run

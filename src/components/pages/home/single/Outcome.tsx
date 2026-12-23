@@ -16,7 +16,7 @@ export default function Outcome() {
             <h2 className="pl-h1">{c.outcome.resultsThatShowUp}
             </h2>
           </div>{" "}
-          <p className="pl-sub">{c.outcome.forAnEnterpriseThats}
+          <p className="rk-lead pl-sub">{c.outcome.forAnEnterpriseThats}
           </p>
         </div>{" "}
         <div className="pl-grid">

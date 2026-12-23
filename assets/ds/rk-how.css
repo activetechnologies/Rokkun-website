@@ -1,0 +1,46 @@
+/* How we work: one section for every page that shows steps (23 Dec 2026). Markup: src/components/shared/HowWeWork.tsx */
+.rkh .rkh-l,.rkh .rkh-v{list-style:none;padding:0;position:relative}
+.rkh .rkh-l{margin:48px 0 0;display:grid;grid-template-columns:repeat(var(--rkh-c),minmax(0,1fr));grid-template-rows:repeat(var(--rkh-rows),auto)}
+.rkh .rkh-l::before,.rkh .rkh-l::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(23,44,80,.08)}
+.rkh .rkh-l::after{background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.22,1,.36,1)}
+.rkh .rkh-l.in::after{transform:none}
+.rkh .rkh-l>li{display:grid;grid-row:span var(--rkh-rows);grid-template-rows:subgrid;align-content:start;margin:0;padding:28px 28px 24px;transition:background .25s cubic-bezier(.22,1,.36,1)}
+.rkh .rkh-l>li:first-child{padding-left:20px}
+.rkh .rkh-l>li+li{border-left:1px solid rgba(23,44,80,.1)}
+.rkh .rkh-l>li:hover{background:#F7F8FB}
+.rkh.grey .rkh-l>li:hover{background:rgba(255,255,255,.75)}
+.rkh .rkh-n{display:flex;align-items:center;gap:10px;min-height:22px;margin:0 0 14px;font:500 13px/1 Inter,Arial,sans-serif;color:#143DB2}
+.rkh .rkh-n b{font-weight:500}
+.rkh .rkh-n em{padding:4px 8px;border-radius:4px;background:#E9EFFE;font:500 12px/1.2 Inter,Arial,sans-serif;color:#143DB2}
+.rkh li h3{margin:0 0 10px;font:500 20px/1.25 "Space Grotesk",Arial,sans-serif;letter-spacing:-.3px;color:#172C50;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.rkh .rkh-l>li:hover h3{transform:translateX(4px)}
+.rkh .rkh-t{margin:0 0 14px;font:400 15px/1.55 Inter,Arial,sans-serif;color:#4A5872}
+.rkh .rkh-r{margin:0;padding:12px 0;border-top:1px solid rgba(23,44,80,.1);font:400 15px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.rkh .rkh-r span{display:block;margin-bottom:2px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
+.rkh .rkh-o{font-weight:500;color:#172C50}
+.rkh .rkh-f{margin:28px 0 0;font:400 15px/1.55 Inter,Arial,sans-serif;color:#56627A;text-wrap:pretty}
+.rkh .rkh-k{margin:0;font:500 15px/1.5 Inter,Arial,sans-serif}
+.rkh .rkh-k a{display:inline-flex;gap:6px;align-items:center;min-height:36px;color:#143DB2;text-decoration:none}
+.rkh .rkh-k span{background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) 0 100%/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
+.rkh .rkh-k i{font-style:normal;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.rkh .rkh-k a:hover span{background-size:100% 1.5px}
+.rkh .rkh-k a:hover i{transform:translateX(4px)}
+/* phone and tablet: the same steps down a vertical line */
+.rkh .rkh-v{margin:32px 0 0}
+.rkh .rkh-v>li{position:relative;margin:0;padding:0 0 32px 44px}
+.rkh .rkh-v>li:last-child{padding-bottom:0}
+.rkh .rkh-v>li::before,.rkh .rkh-v>li::after{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:rgba(23,44,80,.1)}
+.rkh .rkh-v>li::after{background:linear-gradient(180deg,#7FD0D8,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.rkh .rkh-v>li:first-child::after{background:linear-gradient(180deg,#F2C894,#7FD0D8)}
+.rkh .rkh-v>li.in::after{transform:none}
+.rkh .rkh-v>li:last-child::before,.rkh .rkh-v>li:last-child::after{display:none}
+.rkh .rkh-v .rkh-n{min-height:28px;margin:0 0 8px}
+.rkh .rkh-v .rkh-n b{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #143DB2;font-weight:600}
+.rkh .rkh-v li:not(:has(.rkh-n em)) .rkh-n,.rkh .rkh-v>li:not(:has(em)) .rkh-n{min-height:0;margin:0}
+.rkh .rkh-v>li:not(:has(em)) h3{padding-top:2px}
+.rkh .rkh-v .rkh-r:last-child{padding-bottom:0}
+.rkh .rkh-v .rkh-r{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0}
+.rkh .rkh-v .rkh-r span{margin:0;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.rkh *,.rkh .rkh-l::after,.rkh .rkh-v>li::after{transition:none!important}}
+.rkh :is(.qhead,.hd)>p a{color:#143DB2;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) 0 100%/100% 1.5px no-repeat}
+.rkh .rkh-f b{font-weight:600;color:#172C50}

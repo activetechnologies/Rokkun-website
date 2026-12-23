@@ -13,7 +13,7 @@ export default function Scope() {
           </p>
           <h2 className="h2" data-rv="">{c.scope.yourDataComesWith}
           </h2>{" "}
-          <p className="dz-p" data-rv="">{c.scope.dataIsUsuallyThe}
+          <p className="rk-lead dz-p" data-rv="">{c.scope.dataIsUsuallyThe}
           </p>{" "}
           <p className="dz-n" data-rv="">
             <b>{c.scope.afterCutover}

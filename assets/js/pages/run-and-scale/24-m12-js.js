@@ -107,23 +107,6 @@ $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','fals
 /* ================= page 4 parts ================= */
 var TK='<svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>';
 
-/* hero must fit one screen with its facts band: drop the card when it can't */
-(function(){var c=$('#lpc');if(!c)return;var hi=$('.hx-in',hx);function fit(){hx.classList.remove('tight');if((hi||hx).offsetHeight>innerHeight+1)hx.classList.add('tight')}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-
-/* hero: the control layer traces a run, holds a payment for approval, then releases a tested fix */
-(function(){var c=$('#lpc');if(!c)return;
- var P=[{n:[14,9412],r:[['Customer onboarding','Operations · 412 runs today','Traced','ok','Tracing'],['Supplier payment','Above its limit · Finance lead','Approved','ok','Waiting'],['Referral intake','Correction became a test','Fix released','ok','Testing']]},
-  {n:[14,9437],r:[['Lease enquiries','Sales · Routed to a small model','Traced','ok','Tracing'],['Helpdesk agent','Other vendor · New tool access','Approved','ok','Waiting'],['Quality inspection','Tested on past failures','Fix released','ok','Testing']]}];
- var l=$('#lpl'),N=$('#lpn'),pi=0,T,HMK='<i class="sm4" aria-hidden="true"><svg viewBox="0 0 16 16"><circle class="r" cx="8" cy="8" r="6"/><circle class="a" cx="8" cy="8" r="6" pathLength="100"/><path class="k" d="M5.2 8.3l1.9 1.9 3.8-4" pathLength="10"/></svg></i>';
- function fill(p,done){N.innerHTML='<b>'+p.n[0]+'</b> systems live · <b>'+p.n[1].toLocaleString('en-US')+'</b> runs traced today';
-  l.innerHTML=p.r.map(function(r){return '<li class="'+(done?'':'pd')+'"><div class="nm"><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span class="tg2'+(done?' '+r[3]:(r[4]==='Waiting'?' hold':''))+'">'+HMK+'<span>'+(done?r[2]:r[4])+'</span></span></li>'}).join('')}
- if(RM){fill(P[0],true);return}
- function step(p,k){if(document.hidden){T=setTimeout(function(){step(p,k)},800);return}var li=$$('li',l);
-  if(k===li.length){T=setTimeout(function(){pi=(pi+1)%P.length;fill(P[pi],false);T=setTimeout(function(){step(P[pi],0)},500)},3200);return}
-  var x=li[k],g=$('.tg2',x),d=p.r[k][4]==='Waiting'?1500:950;x.classList.remove('pd');g.style.setProperty('--d',d+'ms');g.classList.add('run');
-  T=setTimeout(function(){x.classList.add('scan');g.className='tg2 '+p.r[k][3];$('span',g).textContent=p.r[k][2];T=setTimeout(function(){step(p,k+1)},650)},d)}
- fill(P[0],false);T=setTimeout(function(){step(P[0],0)},1600)})();
-
 /* why scaling stalls: scrolling through the card grows one use case into twenty across four teams; each row turns to what it needs at scale */
 (function(){var d=$('#sp4');if(!d)return;var svg=$('#sp4g'),NS='http://www.w3.org/2000/svg',R=$$('.sp4-r li',d),N=$('#sp4n'),U=$('#sp4u'),Lc=$('#sp4l'),Rr=$('#sp4r'),last=-1;
  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}

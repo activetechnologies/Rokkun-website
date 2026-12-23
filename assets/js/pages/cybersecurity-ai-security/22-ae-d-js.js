@@ -109,30 +109,8 @@ $$('a.mfit[data-ok]').forEach(function(a){a.addEventListener('click',function(){
 
 
 
-/* How we work swimlane: hovering or focusing any cell lights up that step's whole column */
-(function(){var g=document.getElementById('swl');if(!g)return;var cs=[].slice.call(g.querySelectorAll('[data-k]'));
-cs.forEach(function(c){c.addEventListener('mouseenter',function(){g.setAttribute('data-h',c.getAttribute('data-k'))})});
-g.addEventListener('mouseleave',function(){g.removeAttribute('data-h')})})();
 
 
-/* case studies v2: tabs pick the featured story */
-(function(){var w=document.getElementById('csv');if(!w)return;var ts=[].slice.call(w.querySelectorAll('.csv-t')),ps=[].slice.call(w.querySelectorAll('.csv-p'));
- function go(k,f){ts.forEach(function(t,i){var on=i===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
-  ps.forEach(function(p,i){var on=i===k;if(on){p.hidden=false;requestAnimationFrame(function(){p.classList.add('on')})}else{p.classList.remove('on');p.hidden=true}});if(f)ts[k].focus()}
- ts.forEach(function(t,i){t.addEventListener('click',function(){go(i)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();go((i+n+ts.length)%ts.length,1)}})});
-})();
-/* case studies: the stories play in turn while on screen (8s each); hover pauses; a click or key stops it */
-(function(){var w=document.getElementById('csv');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var ts=[].slice.call(w.querySelectorAll('.csv-t')),stop=false,vis=false;
- function cur(){for(var i=0;i<ts.length;i++)if(ts[i].classList.contains('on'))return i;return 0}
- function restart(t){var p=t.querySelector('.csv-pg');p.style.animation='none';void p.offsetWidth;p.style.animation=''}
- ts.forEach(function(t){var p=t.querySelector('.csv-pg');
-  p.addEventListener('animationend',function(){if(stop||!t.classList.contains('on'))return;var n=ts[(cur()+1)%ts.length];n.click();stop=false;w.classList.add('play');restart(n)});
-  t.addEventListener('click',function(e){if(e.isTrusted){stop=true;w.classList.remove('play')}});
-  t.addEventListener('keydown',function(){stop=true;w.classList.remove('play')})});
- w.addEventListener('mouseenter',function(){w.classList.add('hold')});w.addEventListener('mouseleave',function(){w.classList.remove('hold')});
- new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!stop){if(!w.classList.contains('play')){w.classList.add('play');restart(ts[cur()])}}else if(!vis){w.classList.add('hold')}if(vis)w.classList.remove('hold')},{threshold:.4}).observe(w.querySelector('.csv-st'));
-})();
 
 /* ===== Cybersecurity and AI security · desktop behaviour for this page's own blocks (21 Dec 2026) ===== */
 (function(){

@@ -1,1 +1,0 @@
-(function(){var o=document.getElementById('qs2');if(!o)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){o.classList.add('in');return}new IntersectionObserver(function(e,ob){if(e[0].isIntersecting){o.classList.add('in');ob.disconnect()}},{threshold:.3}).observe(o)})();

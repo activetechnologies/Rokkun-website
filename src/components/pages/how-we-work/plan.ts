@@ -102,6 +102,11 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/how-we-work/13-m12.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-hero-sky.v-47296398.css",
+      "id": "rk-hero-sky"
     }
   ],
   "body": [
@@ -122,6 +127,11 @@ export const plan: PagePlan = {
     },
     {
       "kind": "footer"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
     },
     {
       "kind": "js",
@@ -271,11 +281,6 @@ export const plan: PagePlan = {
       "id": "rk-pb-cells56"
     },
     {
-      "kind": "js",
-      "src": "ds/rk-case-count.js",
-      "gate": "d"
-    },
-    {
       "kind": "run"
     },
     {
@@ -316,11 +321,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-sky.v-47296398.css",
-      "id": "rk-hero-sky"
     }
   ]
 };

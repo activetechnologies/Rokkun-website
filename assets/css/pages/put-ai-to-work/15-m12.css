@@ -1443,8 +1443,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
    Unique to this page: live pilot card, demo/live switch, workflow rail, go-live stage, scorecard and fork, pilot record. */
 
 /* lists on this page carry no default markers or indent */
-.dl2-r,.ag,.sc2 ol,.pr3-s{list-style:none;margin:0;padding:0}
-.pr3-s{padding-left:22px}
+.dl2-r,.ag,.sc2 ol{list-style:none;margin:0;padding:0}
 
 /* hero: this page's headline holds two lines on every phone */
 .hx h1{font-size:clamp(32px,9.3vw,44px)}
@@ -1717,27 +1716,10 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .sc2-g .ck{margin-top:0}
 
 /* 7 · case study: a pilot record with quiet placeholders */
-.pr3{padding:18px 16px;border-radius:20px;background:#fff;box-shadow:var(--sh)}
-.pr3-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--hl2)}
-.pr3-h em{flex-basis:100%;font:500 12px/1 var(--in);font-style:normal;color:var(--mu2)}
 .ph{display:inline-block;height:10px;border-radius:3px;background:repeating-linear-gradient(90deg,#E3E8F0 0 6px,transparent 6px 9px)}
 .ph.w60{width:52%}.ph.w40{width:30%}
 .ph-t{color:#9AA4B6;background-image:linear-gradient(90deg,#D3DAE6 50%,transparent 0);background-size:6px 1px;background-repeat:repeat-x;background-position:0 100%;padding-bottom:2px}
-.pr3-t{margin-top:14px;font:500 22px/1.25 var(--sg);letter-spacing:-.4px}
-.pr3-s{position:relative;margin-top:16px;padding-left:22px}
-.pr3-s::before{content:"";position:absolute;left:5px;top:6px;bottom:10px;width:2px;background:rgba(23,44,80,.08)}
-.pr3-s::after{content:"";position:absolute;left:5px;top:6px;bottom:10px;width:2px;background:var(--gradv);transform:scaleY(0);transform-origin:top;transition:transform 1.4s var(--ease)}
-.pr3.in .pr3-s::after{transform:none}
-.pr3-s li{position:relative;padding:0 0 14px;font:400 14px/1.45 var(--in)}
-.pr3-s li::before{content:"";position:absolute;left:-21px;top:3px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #C5CDDB}
-.pr3-s small{display:block;margin-bottom:4px;font:600 12px/1 var(--in);color:var(--bl)}
-.pr3-r{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hl2);border-bottom:1px solid var(--hl2)}
-.pr3-r>div{padding:12px 0}
-.pr3-r>div+div{padding-left:14px;border-left:1.5px dashed var(--dash)}
-.pr3-r small{display:block;font:500 12px/1.25 var(--in);color:var(--mu2)}
 .ph-n{display:block;margin-top:6px;font:500 30px/1 var(--sg);letter-spacing:-.8px;color:#C5CDDB}
-.pr3-q{margin-top:14px;font:400 15px/1.5 var(--in);font-style:italic}
-#proof .pr3+.tl{margin-top:12px}
 
 /* hover (mouse and trackpad) */
 @media (hover:hover){
@@ -1758,7 +1740,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
  .hx-in>.lpc{max-width:460px}
  .bm-s{padding:20px 24px 24px}
  .bm-n{height:124px;margin:18px 8px 8px}
- .dl2,.wf,.sc2,.fo3,.pr3,.xps{max-width:640px}
+ .dl2,.wf,.sc2,.fo3,.xps{max-width:640px}
  .ro{max-width:640px}
  .wf-tb{grid-template-columns:repeat(4,1fr)}
  .wf-tb button:nth-child(2){border-top-right-radius:0}.wf-tb button:nth-child(2)::after{right:0;border-radius:0}

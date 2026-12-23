@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Lyzr() {
   return (
-    <section className="s gy" id="lyzr" data-ch="Lyzr partnership">{" "}
+    <section className="s wh" id="lyzr" data-ch="Lyzr partnership">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.lyzr.partnership}

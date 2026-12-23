@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Tech() {
   return (
-    <section className="sec grey" id="tech">{" "}
+    <section className="sec" id="tech">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">
         <div className="tch" id="tch" data-f="all">{" "}

@@ -65,11 +65,6 @@ export const plan: PagePlan = {
       "src": "css/pages/put-ai-to-work/03-p3-case.css"
     },
     {
-      "kind": "js",
-      "src": "js/pages/put-ai-to-work/04-p3-case-js.js",
-      "id": "p3-case-js"
-    },
-    {
       "kind": "css",
       "src": "css/pages/put-ai-to-work/05-p3-beam.css"
     },
@@ -118,6 +113,11 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/put-ai-to-work/16-head.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-hero-sky.css",
+      "id": "rk-hero-sky"
     }
   ],
   "body": [
@@ -138,6 +138,21 @@ export const plan: PagePlan = {
     },
     {
       "kind": "footer"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-std.css",
+      "id": "rk-std"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-cases.css",
+      "id": "rk-cases"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-cases.js",
+      "id": "rk-cases-js"
     },
     {
       "kind": "js",
@@ -414,11 +429,6 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "js/pages/put-ai-to-work/30-body-script.js"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-sky.css",
-      "id": "rk-hero-sky"
     }
   ]
 };

@@ -23,12 +23,12 @@ export function DesktopPart0() {
       <Top />
       <Pnav />
       <Gap />
+      <Build />
       <Flow />
       <Stack />
       <Loop />
       <Score />
       <Decide />
-      <Build />
       <Proof />
       <Rokkun />
       <Faq />

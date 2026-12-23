@@ -107,20 +107,6 @@ $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','fals
 /* ================= page 5 parts ================= */
 function vis5(el,fn,th){if(!el)return;new IntersectionObserver(function(es){fn(es[0].isIntersecting)},{threshold:th||.3}).observe(el)}
 
-/* hero must fit one screen with its facts band: drop the card when it can't */
-(function(){var c=$('#lpc');if(!c)return;function fit(){hx.classList.remove('tight');if(hx.offsetHeight>innerHeight+1)hx.classList.add('tight')}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-
-/* hero: AI drafts a change to the delayed order; a person approves it (tap Approve, or it plays on its own) */
-(function(){var c=$('#lpc');if(!c)return;var b=$('#hx5b'),m=$('#hx5m'),s=$('#hx5s'),r=$('#hx5r'),a=$('#hx5a'),T,on=false,mine=false;
- var Q=m.textContent;
- function reset(){b.classList.remove('done');b.textContent='Approve';b.disabled=false;m.textContent=Q;s.className='tg2 hold';$('span',s).textContent='Delayed';r.classList.remove('scan');a.classList.remove('ok')}
- function ok(){b.classList.add('done');b.textContent='Approved';b.disabled=true;s.className='tg2 ok';$('span',s).textContent='Rescheduled';m.textContent='Approved by you. Customer emailed, change logged.';r.classList.add('scan');a.classList.add('ok')}
- b.addEventListener('click',function(){mine=true;clearTimeout(T);ok();buzz(6)});
- if(RM){ok();return}
- function loop(){clearTimeout(T);if(mine)return;if(document.hidden||!on){T=setTimeout(loop,900);return}
-  T=setTimeout(function(){if(mine)return;b.classList.add('press');setTimeout(function(){b.classList.remove('press');ok();T=setTimeout(function(){if(mine)return;reset();loop()},4200)},260)},2600)}
- vis5(c,function(v){on=v});loop()})();
-
 /* why now: as each row scrolls up, the old answer is struck through and the new one lands */
 (function(){var b=$('#tn5');if(!b)return;var li=$$('li',b);
  if(RM){li.forEach(function(x){x.classList.add('on')});return}
@@ -200,48 +186,7 @@ var VZ={};
  tb.forEach(function(x,i){x.addEventListener('click',function(){auto=false;clearTimeout(T);set(i);buzz(5)})});
  set(0);vis5(b,function(v){vis=v;loop()})})();
 
-/* in practice: the two cost lines draw when the chart comes on screen */
-(function(){var c=$('.cs5-ch');if(!c)return;if(RM){c.classList.add('on');return}vis5(c,function(v){if(v)c.classList.add('on')},.5)})();
 
-(function(){
- var R=document.getElementById('rwpk');if(!R)return;
- var C=function(n){return 'rw-'+n},Q=function(el,s){return el.querySelector(s.replace(/\.([a-z][\w-]*)/g,'.rw-$1'))},QA=function(el,s){return [].slice.call(el.querySelectorAll(s.replace(/\.([a-z][\w-]*)/g,'.rw-$1')))};
- var TK='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>';
- QA(R,'.ck').forEach(function(c){c.innerHTML=TK;c.setAttribute('aria-hidden','true')});
- var OK=['Approved','Approved','Accepted','Live'];
- var TH=[[0,.04,.16,.26,.32,.38,.44,.5,.6,.74],[0,.04,.16,.24,.32,.44,.52,.62],[0,.12,.2,.3,.38,.44,.52],[0,.1,.42,.5,.78,.84,.92]];
- var GATE=[[.62,.74],[.62,.74],[.6,.72],[.6,.76]];
- var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- function cl(x){return x<0?0:x>1?1:x}
- function ease(x){x=cl(x);return 1-Math.pow(1-x,3)}
- function fmt(n){return Math.round(n).toLocaleString('en-US')}
- function setPh(s,n){for(var i=0;i<12;i++)s.classList.toggle(C('p'+i),i<=n)}
- function scene(s,k,p){
-  var th=TH[k],n=-1;for(var i=0;i<th.length;i++)if(p>=th[i])n=i;
-  if(k===0&&p>=GATE[0][1])n=9;setPh(s,n);
-  var g=Q(s,'.gate');g.classList.toggle(C('in'),p>=GATE[k][0]);var ok=p>=GATE[k][1];g.classList.toggle(C('ok'),ok);
-  var gl=Q(g,'.gl');if(!g.dataset.l)g.dataset.l=gl.textContent;gl.textContent=ok?OK[k]:g.dataset.l;
-  Q(g,'.gb').style.setProperty('--rw-ar',cl((p-GATE[k][0])/(GATE[k][1]-GATE[k][0])));
-  if(k===2){var b=QA(s,'.ci b'),ps=QA(s,'.ci p');b[0].textContent=fmt(148*ease((p-.3)/.16));b[1].textContent=fmt(200*ease((p-.44)/.14));ps[0].classList.toggle(C('ok'),p>=.46);ps[1].classList.toggle(C('ok'),p>=.58);Q(s,'.rel b').textContent='Release '+(p<.2?1:p<.4?2:3)}
-  if(k===3){QA(s,'.tb').forEach(function(t,i){var a=.1+i*.1,e=ease((p-a)/.12);Q(t,'.v').textContent=fmt(+t.dataset.n*e);Q(t,'.m i').style.setProperty('--rw-v',e);t.classList.toggle(C('ok'),e>=1)})}
- }
- var runs=new Map();
- function play(card){var k=+card.dataset.k,s=Q(card,'.scn');if(runs.get(card))cancelAnimationFrame(runs.get(card));if(rm){scene(s,k,1);card.style.setProperty('--rw-p',1);return}var t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/4200);scene(s,k,p);card.style.setProperty('--rw-p',p);if(p<1)runs.set(card,requestAnimationFrame(f))}runs.set(card,requestAnimationFrame(f))}
- function done(card){var k=+card.dataset.k;if(runs.get(card))cancelAnimationFrame(runs.get(card));scene(Q(card,'.scn'),k,1);card.style.setProperty('--rw-p',1)}
- var t=document.getElementById('rw-pk'),cs=[].slice.call(t.children),cur=-1,started=false,c=Q(R,'.ctl'),pv=Q(c,'.pv'),nx=Q(c,'.nx'),cn=Q(c,'.cn');
- cs.forEach(done);
- function lab(i){cn.textContent=(i+1)+' of 4';pv.disabled=i===0;nx.disabled=i===3;cs.forEach(function(x,j){x.classList.toggle(C('act'),j===i);x.setAttribute('aria-hidden',j===i?'false':'true')})}
- function upd(){var L=t.getBoundingClientRect().left+parseFloat(getComputedStyle(t).scrollPaddingLeft||0),best=0,bd=1e9;
-  cs.forEach(function(x,i){var d=x.getBoundingClientRect().left-L;x.style.setProperty('--rw-v',Math.max(0,1-Math.abs(d)/x.offsetWidth));if(Math.abs(d)<bd){bd=Math.abs(d);best=i}});
-  if(t.scrollLeft+t.clientWidth>=t.scrollWidth-2)best=Math.max(best,cs.length-1);
-  if(best!==cur){cur=best;lab(cur);if(started)play(cs[cur])}}
- function go(i){i=Math.max(0,Math.min(3,i));t.scrollTo({left:cs[i].offsetLeft-cs[0].offsetLeft,behavior:rm?'auto':'smooth'})}
- pv.onclick=function(){go(cur-1)};nx.onclick=function(){go(cur+1)};
- cs.forEach(function(x,i){x.addEventListener('click',function(){if(i!==cur)go(i)})});
- t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
- t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
- new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();started=true;play(cs[cur])}})},{threshold:.35}).observe(t);
-})();
 /* Next step: data mosaic behind the card (same as page 2 desktop) */
 (function(){var sec=$('#contact'),cv=$('#mosaic');if(!cv||!cv.getContext)return;var cx=cv.getContext('2d');
  var C=['#FFE6C7','#F2C894','#CDEFF3','#7FD0D8','#CCDDFF','#A9C2FC','#7FA6FB','#386AF8'],S=14,G=8,W,H,tiles=[],t0=0,vis=false,raf=0;

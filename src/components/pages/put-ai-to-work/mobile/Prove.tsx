@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Prove() {
   return (
-    <section className="s gy" id="prove" data-ch="Prove and decide">{" "}
+    <section className="s wh" id="prove" data-ch="Prove and decide">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.prove.proveAndDecide}

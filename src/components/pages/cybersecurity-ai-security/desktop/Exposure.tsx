@@ -15,7 +15,7 @@ export default function Exposure() {
             </p>
             <h2 className="h2" data-rv="">{c.exposure.seeEveryRiskFix}
             </h2>
-            <p className="tw-in" data-rv="">{c.exposure.wePartnerWithThreatWorx}
+            <p className="rk-lead tw-in" data-rv="">{c.exposure.wePartnerWithThreatWorx}
             </p>{" "}
             <p className="tw-lk0" data-rv="">
               <span className="tw-k">{c.exposure.inPartnershipWith}

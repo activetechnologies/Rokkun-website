@@ -6,6 +6,7 @@ import Levels from './desktop/Levels';
 import Journey from './desktop/Journey';
 import Offer from './desktop/Offer';
 import Lyzr from './desktop/Lyzr';
+import Cases from './desktop/Cases';
 import Rokkun from './desktop/Rokkun';
 import Faq from './desktop/Faq';
 import Contact from './desktop/Contact';
@@ -20,6 +21,7 @@ export function DesktopPart0() {
       <Journey />
       <Offer />
       <Lyzr />
+      <Cases />
       <Rokkun />
       <Faq />
       <Contact />

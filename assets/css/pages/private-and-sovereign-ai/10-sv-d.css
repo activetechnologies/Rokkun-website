@@ -142,27 +142,15 @@
 .ucs{margin:0 0 28px}
 .ucs-l{margin:0 0 12px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
 .ucs-b{display:flex;flex-wrap:wrap;gap:8px}
-.uc{appearance:none;cursor:pointer;padding:9px 12px;border:0;border-radius:4px;background:#F2F4F7;font:500 14px/1.2 Inter,Arial,sans-serif;color:var(--body);transition:background .25s var(--E),color .25s,box-shadow .25s}
-.uc:hover{background:#E9EDF3;color:var(--ink)}
-.uc[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #143DB2}
+.uc{position:relative;overflow:hidden;appearance:none;cursor:pointer;padding:9px 12px;border:0;border-radius:4px;background:#F2F4F7;font:500 14px/1.2 Inter,Arial,sans-serif;color:var(--body);transition:background .25s var(--E),color .25s,box-shadow .25s}
+.uc::before{content:"";position:absolute;top:0;left:1px;right:1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.uc:hover::before,.uc[aria-pressed="true"]::before{transform:none}
+.uc:hover{background:#F7F8FB;color:var(--ink)}
+.uc[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(23,44,80,.16)}
 .uc:focus-visible{outline:2px solid #386AF8;outline-offset:3px}
 .ucs-n{margin:12px 0 0;font:400 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
 
 /* ---------- 4 · across the AI journey ---------- */
-.jr small{color:#143DB2}
-.jr-k{margin:14px 0 0!important;font-size:14px!important}
-.nw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;margin-top:56px;padding:36px 40px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);position:relative}
-.nw::before{content:"";position:absolute;top:0;left:12px;right:12px;height:2px;border-radius:2px;background:var(--G)}
-.nw-tg{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:5px 9px;border-radius:4px;background:#FFF3E2;font:600 12px/1 Inter,Arial,sans-serif;color:#8A5A12}
-.nw-tg i{width:7px;height:7px;border-radius:50%;background:#E8B04B;animation:nwP 1.8s ease-in-out infinite}
-@keyframes nwP{50%{opacity:.35}}
-.nw-l h3{font:500 24px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;color:var(--ink);margin:0 0 12px}
-.nw-l p:last-child{margin:0;font:400 15px/1.55 Inter,Arial,sans-serif;color:var(--body)}
-.nw-r{margin:0;display:grid;gap:0;align-content:center}
-.nw-r div{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(23,44,80,.08)}
-.nw-r div:first-child{border-top:0}
-.nw-r dt{font:500 13px/1.45 Inter,Arial,sans-serif;color:#56627A}
-.nw-r dd{margin:0;font:400 15px/1.45 Inter,Arial,sans-serif;color:var(--ink)}
 
 /* ---------- 6 · partnership with Lyzr ---------- */
 .lz{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:start}

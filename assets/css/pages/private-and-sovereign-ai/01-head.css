@@ -463,7 +463,6 @@ footer{position:relative;background:#F5F5F5;padding:72px 40px 28px;color:var(--i
 .blks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .blk{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:8px;font:500 13px Inter,Arial,sans-serif;opacity:0;transform:scale(.85);transition:opacity .4s var(--E),transform .4s var(--E)}
 .blk.on{opacity:1;transform:none}
-.blk.nw{background:var(--ink);color:#fff}
 .blk.ru{background:#EEF3FF;color:var(--acc);border:1px dashed #A9BFFB}
 .blk.ru svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
 .ulink{height:22px;margin:6px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
