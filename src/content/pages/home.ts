@@ -49,7 +49,7 @@ export const content = {
       enterprise: "enterprise.",
       moveLead: "We put AI to work in your business, and prove it pays.",
       moveIntro: "We find the right use cases, get your data ready, build AI into the tools your teams use and keep it running. You approve each step before the next begins.",
-      moveHow: "How Rokkun MOVE works",
+      moveHow: "How Rokkun MOVE™ works",
       moveYouDecide: "You decide",
       moveYouGet: "You get",
       industriesWeKnowWell: "Industries we know well",

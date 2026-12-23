@@ -6,7 +6,7 @@ const c = content.sections;
 
 export default function Move() {
   return (
-    <section className="s wh" id="move" data-ch="Rokkun MOVE">{" "}
+    <section className="s wh" id="move" data-ch="Rokkun MOVE™">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.move.rokkunMOVE}

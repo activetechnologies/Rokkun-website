@@ -147,7 +147,7 @@ export const content = {
       everyBuildStartsFrom2: "Every build starts from your workflow and your systems, and you own the code.",
     },
     stack: {
-      rokkunONICX: "Rokkun ONICX",
+      rokkunONICX: "Rokkun ONICX™",
       theWorkBuiltOn: "The work, built on your foundation.",
       theDecisionLayerAgents: "The decision layer, agents and the apps people use sit on the data layers from Get AI-ready. Tracing and testing start here, in the pilot.",
       builtInThePilot: "Built in the pilot",
