@@ -51,7 +51,7 @@ export const content = {
     },
     others: {
       eyebrow: 'Other enquiries',
-      title: 'Careers, partnerships and media.',
+      title: 'Careers, partners and investors.',
     },
   },
 } as const satisfies PageContent;
@@ -63,12 +63,12 @@ export const offices = [
   { id: 'us', short: 'US', country: 'United States', city: 'Austin', lines: ['701 Tillery Street', 'Unit 12 1334', 'Austin, Texas 78702'], tz: 'America/Chicago', hq: false, at: [30.27, -97.74] },
 ];
 
-/** Careers, partnerships and media. `need` opens the form on that choice, so no email address is shown; without it the card opens the open roles.
- * When the partner programme page exists, link Partnerships to it in single/Others.tsx. */
-export const others: { id: string; label: string; title: string; text: string; action: string; need?: string }[] = [
-  { id: 'careers', label: 'Careers', title: 'Find a role on our team.', text: 'See the open roles, or add your CV and we show which ones match your experience.', action: 'See open roles' },
-  { id: 'partners', label: 'Partnerships', title: 'Deliver projects together.', text: 'For agencies, consultancies and technology companies whose clients need AI or software engineering.', action: 'Discuss a partnership', need: 'Partnership' },
-  { id: 'media', label: 'Media', title: 'Request a comment or a speaker.', text: 'For journalists, analysts and event organisers who are writing about our work or planning a session.', action: 'Send a media request', need: 'Media request' },
+/** Careers, partners and investors. `need` opens the form on that choice, so no email address is shown; without it the row opens the open roles.
+ * When the partner programme page exists, link `partners` to it in single/Others.tsx. */
+export const others: { id: string; title: string; text: string; need?: string }[] = [
+  { id: 'careers', title: 'Work at Rokkun', text: 'See our open roles, and add your CV to find the ones that fit.' },
+  { id: 'partners', title: 'Partner on client projects', text: 'For agencies and consultancies whose clients need AI or software.', need: 'Partnership' },
+  { id: 'investors', title: 'Invest in an idea or a startup', text: 'Tell us what you want to back, including startups we already work with.', need: 'Investment' },
 ];
 
 /** Words and rules the page's script uses. */
@@ -85,7 +85,7 @@ export const form = {
     { label: 'Apply for a job', text: 'See open roles in Careers', need: '', q: '', eg: '', job: true },
     /* `other`: not in the list of choices; opened by the links in the "others" section. */
     { label: 'Partnership', text: '', need: 'Partnership', q: 'What would you like to deliver together?', eg: 'For example: we are a design agency, and a client needs a mobile app built by June. We are looking for an engineering partner.', other: true },
-    { label: 'Media request', text: '', need: 'Media request', q: 'What do you need, and by when?', eg: 'For example: a comment on AI in manufacturing for an article. Our deadline is 14 March.', other: true },
+    { label: 'Investment', text: '', need: 'Investment', q: 'What would you like to invest in?', eg: 'For example: we back early-stage healthcare software, and would like to meet founders building in this area.', other: true },
   ],
   labels: { need: 'Area', industry: 'Industry', timing: 'Timing', file: 'File', remove: 'Remove' },
   tooShort: 'Add a little more detail so we can pass this to the right specialist.',

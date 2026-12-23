@@ -96,7 +96,7 @@ test('each need asks its own question and can be changed; a job goes straight to
   await page.waitForURL(/\/careers/);
 });
 
-for (const [link, need, q] of [['Discuss a partnership', 'Partnership', 'What would you like to deliver together?'], ['Send a media request', 'Media request', 'What do you need, and by when?']]) {
+for (const [link, need, q] of [['Partner on client projects', 'Partnership', 'What would you like to deliver together?'], ['Invest in an idea', 'Investment', 'What would you like to invest in?']]) {
   test(`${need}: the link opens the form on its own question and sends it under that name`, async ({ page }) => {
     const sent = await api(page, { kind: 'enquiry', need: 'AI', summary: 'Wrong' }, { status: 200, body: { sent: true } });
     await page.goto('/contact');
@@ -118,9 +118,9 @@ for (const [link, need, q] of [['Discuss a partnership', 'Partnership', 'What wo
   });
 }
 
-test('the careers card opens the roles', async ({ page }) => {
+test('the careers row opens the roles', async ({ page }) => {
   await page.goto('/contact');
-  await page.click('#others a:has-text("See open roles")');
+  await page.click('#others a:has-text("Work at Rokkun")');
   await page.waitForURL(/\/careers#roles/);
 });
 

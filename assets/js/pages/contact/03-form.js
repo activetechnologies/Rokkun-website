@@ -47,7 +47,7 @@ var cardT=$('#ctCardT'),cardN=cardT.textContent;
 function choose(i,back){var n=F.needs[i],b=needs[i];if(n.job){location.href=F.careers+'#roles';return}
  needs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});pick=n;card.classList.toggle('other',!!n.other);cardT.textContent=n.other?n.label:cardN;$('#ctMsgL').textContent=n.q;msg.placeholder=n.eg;err1.textContent='';if(ask.hidden||back){ask.hidden=false;show(s1)}else rise($('#ctMsgL'));refresh();msg.focus({preventScroll:true})}
 needs.forEach(function(b,i){b.addEventListener('click',function(){choose(i)})});
-/* partnership and media links further down the page open the form on that choice */
+/* partner and investor links further down the page open the form on that choice */
 [].forEach.call(document.querySelectorAll('#others [data-need]'),function(a){a.addEventListener('click',function(e){e.preventDefault();for(var i=0;i<F.needs.length;i++)if(F.needs[i].need===a.dataset.need){choose(i,true);return}})});
 
 /* ---------- file: a CV goes to Careers, anything else travels with the enquiry ---------- */
