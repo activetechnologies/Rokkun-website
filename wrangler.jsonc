@@ -13,6 +13,6 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io" },
+  "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io" },
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }]
 }
