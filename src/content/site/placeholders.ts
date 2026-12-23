@@ -43,7 +43,7 @@ export const placeholders: Record<string, PlaceholderPage> = {
   industries: {
     kicker: 'Industries',
     title: 'Industries we know',
-    lead: 'We have built AI and software for these industries. A page for each is on its way.',
+    lead: 'We build AI and software for these industries. A page for each is on its way.',
     blocks: [
       { id: 'manufacturing', title: 'Manufacturing', text: 'Coming soon.' },
       { id: 'healthcare', title: 'Healthcare', text: 'Coming soon.' },
@@ -51,6 +51,8 @@ export const placeholders: Record<string, PlaceholderPage> = {
       { id: 'real-estate', title: 'Real estate', text: 'Coming soon.' },
       { id: 'legal', title: 'Legal', text: 'Coming soon.' },
       { id: 'recruitment', title: 'Recruitment', text: 'Coming soon.' },
+      { id: 'education', title: 'Education', text: 'Coming soon.' },
+      { id: 'hospitality', title: 'Hospitality', text: 'Coming soon.' },
     ],
     cta: contactCta,
   },

@@ -4,6 +4,7 @@
  * the panel, and keyboard focus moving out of the menu closes it.
  */
 import { test, expect, type Page } from '@playwright/test';
+import { navigation } from '../src/content/site/navigation';
 
 const START = '/ai-transformation/put-ai-to-work';
 
@@ -77,4 +78,21 @@ test('keyboard focus leaving the menu closes it', async ({ page }) => {
   await expect(tr).toHaveAttribute('aria-expanded', 'true');
   await page.locator('footer a').first().focus();
   await expect(tr).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Insights lists every industry, and case studies and white papers as single links', async ({ page }) => {
+  const industries = navigation.ind.map(([name]) => name);
+  const papers = ['Case studies', 'White papers'];
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await go(page);
+  await openPanel(page, 2);
+  await expect(page.locator('.dd.on .pn.on .it-t')).toHaveText([...industries, ...papers]);
+  await openPanel(page, 0);
+  await expect(page.locator('.dd.on .pn.on').getByText('Industries')).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await go(page);
+  await page.locator('#rk-hd #mb').click();
+  await page.locator('#rk-hd .p1', { hasText: 'Insights' }).click();
+  await expect(page.locator('#rk-hd .l2 .it-t')).toHaveText([...industries, ...papers]);
 });

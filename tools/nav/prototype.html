@@ -102,6 +102,10 @@ a.go:hover svg,a:hover>.go svg,a:focus-visible>.go svg{transform:translateX(4px)
 .c3{gap:0 24px}.c3>div{padding:0}
 .c3.flat>div{padding:0}.c3.flat>div:only-child,.span3{grid-column:1/-1}
 .pn .it:hover,.pn .it:focus-visible{background:none}
+/* four across, both zones on the same columns */
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}.c4.wide .it:nth-child(2){grid-column:span 2}
+/* two groups side by side, */
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 12px}
 .tile{position:relative;display:flex;flex-direction:column;padding:22px 22px 20px;border-radius:14px;background:#fff;overflow:hidden;isolation:isolate}
@@ -148,7 +152,6 @@ a.tile:hover .lv span,a.tile:focus-visible .lv span{background-size:100% 2px}
 .sv2>span:not(.go){font-size:14px;color:var(--mut)}
 .sv2 .go{margin-left:auto;align-self:center}
 .sv2:hover,.sv2:focus-visible{background:#ECEFF5}.sv2:hover b,.sv2:focus-visible b{transform:translateX(4px)}
-.i2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding-top:4px}.i2 .it{padding:8px 36px 8px 10px}.i2 .it-t{font:500 15px/1.35 Inter,sans-serif;color:var(--body);transition:transform .25s var(--E),color .25s}.i2 .it>svg{top:11px;width:12px;height:12px}.i2 .it:hover .it-t,.i2 .it:focus-visible .it-t{color:var(--ink)}
 .sl a{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(23,44,80,.08);font-size:14px;color:var(--body);transition:color .25s}
 .sl a svg{width:12px;height:12px;color:var(--blue);transition:transform .25s var(--E)}
 .sl a:hover{color:var(--ink)}.sl a:hover svg{transform:translateX(4px)}
@@ -181,7 +184,10 @@ a.tile:hover .lv span,a.tile:focus-visible .lv span{background-size:100% 2px}
 .sh .it>svg,.vs>svg{top:50%;margin-top:-7px;right:12px;opacity:.5;transform:none}
 .sh .it:active,.vs:active{background:var(--soft)}
 .mz.g .it:hover,.mz.g .it:focus-visible,.mz.g .it:active{background:#fff}
-.sh .i2{padding-top:0;gap:0 8px}.sh .i2 .it{padding:12px 30px 12px 10px}.sh .i2 .it>svg{top:50%;margin-top:-6px}
+.m2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+/* narrow: names only, so every name stays on one line and the whole list fits one screen */
+@media (max-width:899px){.m2 .it-q{display:none}.m2 .it{min-height:44px}}
+@media (max-width:359px){.sh .m2 .it{padding-right:4px}.sh .m2 .it>svg{display:none}}
 .vp{padding-top:4px}
 .vs{position:relative;display:flex;align-items:flex-start;gap:14px;padding:10px 36px 12px 10px;border-radius:10px;transition:background .25s}
 .vs>svg{position:absolute;width:14px;height:14px;color:var(--blue)}
@@ -194,7 +200,6 @@ a.tile:hover .lv span,a.tile:focus-visible .lv span{background-size:100% 2px}
 .msv .it-q{margin-bottom:12px}.msv:active,.msv:hover{background:#ECEFF5}
 .mx{padding:6px 10px 0}.mx p{margin:0;font:500 20px/1.3 'Space Grotesk',Inter,sans-serif;color:var(--ink)}.mx .go{margin-top:14px;min-height:44px}
 .mx small{display:block;margin-top:10px;font-size:14px;line-height:1.45;color:var(--body)}.mz.g .fx i{background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
-@media (min-width:641px) and (max-width:1023px){.sh .i2{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* phone drill-down */
 .ph{position:relative;height:100%;overflow:hidden;display:none}
 .l1,.l2{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;transition:transform .46s cubic-bezier(.32,.72,0,1)}
@@ -326,18 +331,16 @@ const D={
  sov:['Private and sovereign AI','Can our data never leave?','shield',['Guarded cloud AI','Private cloud','Fully sovereign']],
  twins:[['For physical assets','Can we see a breakdown coming?','twin'],['For operations','Can we test a decision first?','flow']],
  soft:[['Build AI-first software','Need a new AI-first product?','build'],['Modernise existing systems','Is an older system holding AI back?','renew']],
- ind:['Manufacturing','Healthcare','Fintech','Real estate','Legal','Recruitment'],
+ ind:[['Manufacturing','Where are we losing output?'],['Healthcare','Can staff do less paperwork?'],['Fintech','How do we catch fraud sooner?'],['Real estate','Can we answer every enquiry?'],['Legal','Can contract review go faster?'],['Recruitment','How do we shortlist faster?'],['Education','Can teachers get time back?'],['Hospitality','Can we serve guests faster?']],
  eng:[['AI engineering','Building AI into your product?','ai'],['Product and software engineering','Need the product built end to end?','layers'],['Data engineering','Need data your product can run on?','pipe'],['DevOps and cloud engineering','Need to ship reliably at scale?','cloud'],['QA engineering','Need confidence in every release?','check'],['Cybersecurity and AI security','Need to pass a customer security review?','lock']],
  ways:[['Forward deployment engineering','Need us to deploy at your customers?','deploy',['Custom deployment','Systems integration','Managed rollout']],['Build remote teams','Need senior engineers, fast?','team',['Top 5% vetted','Two weeks’ notice','Full IP ownership']]],
- ins:[['Case studies','How did it work for others?','cases',['By industry','By service']],['White papers','What should we know before we start?','book',['AI strategy','Data and systems','Running AI']]],
- cs:[['By industry','How did it work in our sector?'],['By service','How did a project like ours go?']],
- wp:[['AI strategy','Where should we start?'],['Data and systems','Is our data ready for AI?'],['Running AI','How do we keep it working?']],
+ ins:[['Case studies','How did it work for others?','cases'],['White papers','What should we know before we start?','book']],
  co:[['Our story','Who is Rokkun?','flag'],['How we work','What is it like to work with us?','route'],['Trust and security','Is our data safe with you?','shield']],
  ppl:[['Life at Rokkun','What is the team like?','smile'],['Careers','Want to build with us?','case']]};
 const S=[
- {id:'ent',t:'For enterprises',b:'Make AI pay back across the business',w:1040,g:[{h:'AI transformation',num:1,it:D.stages,solo:[D.sov]},{h:'Digital twins',it:D.twins},{h:'AI-first software',it:D.soft}],ind:D.ind},
+ {id:'ent',t:'For enterprises',b:'Make AI pay back across the business',w:1040,g:[{h:'AI transformation',num:1,it:D.stages,solo:[D.sov]},{h:'Digital twins',it:D.twins},{h:'AI-first software',it:D.soft}]},
  {id:'stu',t:'For tech startups',b:'Senior engineers who build with your team',w:1040,g:[{h:'Engineering',it:D.eng},{h:'Teams and deployment',it:D.ways}]},
- {id:'ins',t:'Insights',b:'What we have learned building AI for clients',w:700,g:[{h:'Case studies',it:D.cs},{h:'White papers',it:D.wp}]},
+ {id:'ins',t:'Insights',b:'Your industry, our work and our research',w:1040,g:[{h:'Industries',it:D.ind,two:1},{h:'Our work and research',it:D.ins}]},
  {id:'abt',t:'About',b:'Applied AI engineering for growing enterprises, since 2008',w:940,g:[{h:'Company',it:D.co},{h:'People',it:D.ppl}]}];
 
 const $=i=>document.getElementById(i),Q=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -351,18 +354,14 @@ const P={
 ent:`<div class="zA up" style="--u:0"><div class="jr-h"><h3>AI transformation</h3></div>
   <div class="jr-s" id="jr">${D.stages.map((r,i)=>`<a class="s" href="#"><span class="nd">0${i+1}</span><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span></a>`).join('')}</div>
   <a class="sv2" href="#"><b>${D.sov[0]}</b><span>${D.sov[1]}</span>${go('Explore private and sovereign AI')}</a></div>
- <div class="zB c3 up" style="--u:1">
+ <div class="zB pr up" style="--u:1">
   <div>${gh('Digital twins')}${D.twins.map(r=>it(r)).join('')}</div>
   <div>${gh('AI-first software')}${D.soft.map(r=>it(r)).join('')}</div>
-  <div>${gh('Industries')}<div class="i2">${D.ind.map(x=>`<a class="it" href="#"><span class="it-t">${x}</span>${AR}</a>`).join('')}</div></div>
  </div>`,
 stu:`<div class="zA up" style="--u:0">${gh('Engineering')}<div class="c3">${D.eng.map(r=>`<div>${it(r)}</div>`).join('')}</div></div>
  <div class="zB up" style="--u:1">${gh('Teams and deployment')}<div class="c3">${D.ways.map(r=>`<div>${it(r)}</div>`).join('')}</div></div>`,
-ins:`<div class="zA c3 up" style="--u:0">
-  <div>${gh('Case studies')}${D.cs.map(r=>it(r)).join('')}</div>
-  <div>${gh('White papers')}${D.wp.map(r=>it(r)).join('')}</div>
-  <div><span class="gh">Insights</span><div style="padding:8px 10px 0"><p style="margin:0;font:500 20px/1.3 'Space Grotesk',Inter,sans-serif;color:var(--ink)">What we have learned building AI for clients.</p><a class="go" href="#" style="margin-top:16px"><span>All insights</span>${AR}</a></div></div>
- </div>`,
+ins:`<div class="zA up" style="--u:0">${gh('Industries')}<div class="c4">${D.ind.map(r=>it(r)).join('')}</div></div>
+ <div class="zB up" style="--u:1">${gh('Our work and research')}<div class="c4 wide">${D.ins.map(r=>it(r)).join('')}</div></div>`,
 abt:`<div class="zA c3 up" style="--u:0">
   <div>${gh('Company')}${D.co.map(r=>it(r)).join('')}</div>
   <div>${gh('People')}${D.ppl.map(r=>it(r)).join('')}</div>
@@ -425,11 +424,10 @@ document.addEventListener('focusin',e=>{if(!open)return;const p=e.composedPath()
 const shl=$('shl'),shr=$('shr'),sh=$('sh'),mb=$('mb'),ph=$('ph');
 const SEG=['#F2C894,#A5CDC1','#A5CDC1,#7FD0D8 50%,#67AEE3','#67AEE3,#386AF8'];
 const mgroup=g=>g.num?`<div class="sg"><span class="gh">${g.h}</span><div class="vp">${g.it.map((r,i)=>`<a class="vs" href="#" style="--seg:linear-gradient(180deg,${SEG[i]||SEG[2]});--vd:${.15+i*.12}s"><span class="vn">0${i+1}</span><span><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span></span>${AR}</a>`).join('')}</div>${g.solo.map(r=>`<a class="msv" href="#"><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span>${go('Explore private and sovereign AI')}</a>`).join('')}</div>`
- :`<div class="sg">${gh(g.h)}${g.it.map(r=>it(r)).join('')}</div>`;
-const MX={ins:`<div class="sg"><span class="gh">Insights</span><div class="mx"><p>What we have learned building AI for clients.</p><a class="go" href="#"><span>All insights</span>${AR}</a></div></div>`,
- abt:`<div class="sg"><span class="gh">Rokkun</span><div class="mx"><div class="big">2008</div><small>Applied AI engineering for growing enterprises, since 2008.</small><div class="fx"><i>ISO 27001</i><i>ISO 9001</i><i>Bengaluru studio</i></div></div></div>`};
+ :`<div class="sg">${gh(g.h)}<div${g.two?' class="m2"':''}>${g.it.map(r=>it(r)).join('')}</div></div>`;
+const MX={abt:`<div class="sg"><span class="gh">Rokkun</span><div class="mx"><div class="big">2008</div><small>Applied AI engineering for growing enterprises, since 2008.</small><div class="fx"><i>ISO 27001</i><i>ISO 9001</i><i>Bengaluru studio</i></div></div></div>`};
 const body=s=>{const n=MX[s.id]?s.g.length:1,A=s.g.slice(0,n).map(mgroup).join(''),
- B=s.g.slice(n).map(mgroup).join('')+(s.ind?`<div class="sg">${gh('Industries')}<div class="i2">${s.ind.map(x=>`<a class="it" href="#"><span class="it-t">${x}</span>${AR}</a>`).join('')}</div></div>`:'')+(MX[s.id]||'');
+ B=s.g.slice(n).map(mgroup).join('')+(MX[s.id]||'');
  return `<div class="mz"><div class="mc">${A}</div></div><div class="mz g"><div class="mc">${B}</div></div>`};
 shl.insertAdjacentHTML('beforeend',S.map(s=>`<button class="st" data-s="${s.id}"><b>${s.t}</b><small>${s.b}</small></button>`).join('')+`<a class="rk-gt" href="#"><span class="btn-lb">Get in touch</span><b>${AR}</b></a>`);
 shr.innerHTML=S.map(s=>`<div class="sp" data-s="${s.id}">${body(s)}</div>`).join('');
