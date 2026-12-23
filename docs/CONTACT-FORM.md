@@ -1,40 +1,31 @@
 # Contact form
 
-`/contact` is a static page. The form needs three server steps, both in `worker/index.ts`, which Cloudflare runs only for `/api/*`.
+`/contact` is a static page. The form has three server steps in `worker/index.ts`, which Cloudflare runs only for `/api/*`.
 
 | Step | Address | What it does | Without it |
 |---|---|---|---|
-| Read | `POST /api/enquiry/read` | Claude reads the message and returns the need, industry, timing, a one-line summary and one question with answers to tap. Nothing is stored by the site. | The page uses its own rules (`form` in `src/content/pages/contact.ts`). Visitors see no error. |
+| Read | `POST /api/enquiry/read` | Deskmate has Claude read the message and returns the need, industry, timing, a one-line summary and one question with answers to tap. Nothing is stored by the site. | The page uses its own rules (`form` in `src/content/pages/contact.ts`). Visitors see no error. |
 | Check | `POST /api/enquiry/check` | Asks public DNS (Cloudflare) whether the email address's domain can receive mail. Only the domain is looked up. It cannot tell whether the person's own mailbox exists. Also returns the visitor's country when the browser cannot tell. | The address is accepted on its spelling alone. |
-| Send | `POST /api/enquiry` | Checks the form and emails it to Rokkun, with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
+| Send | `POST /api/enquiry` | Checks the form and hands it to Deskmate, which emails it to Rokkun with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
 
 Job seekers are recognised from their words or their file and go to Careers with what they wrote. That text stays in their browser tab.
 
-## Turning it on
+## How it is connected
 
-Set these on the Worker in Cloudflare (Settings, Variables and Secrets, type Secret). Never put them in this repo, in chat or in the page.
+The Worker calls Deskmate (`DESKMATE_URL` in `wrangler.jsonc`), server to server. Deskmate already has the Claude key and the email service
+(Resend), so the site needs no key of its own for either and no paid Cloudflare plan. The other side is `apps/deskmate/src/website.js` in the
+Deskmate repository, including the wording of the emails and the instructions to Claude.
 
-| Name | Value |
-|---|---|
-| `ANTHROPIC_API_KEY` | A Claude API key from the Claude Console. Turns on the read step. |
-| `CONTACT_TO` | The inbox that receives enquiries. |
-| `CONTACT_FROM` | The sending address, on a domain set up for Cloudflare Email Sending. |
+To turn it on, make one random password of 32 characters or more and save it in two places. Never put it in this repo, in chat or in the page.
 
-Then connect email: set the domain up under Email Sending in Cloudflare, uncomment `send_email` in `wrangler.jsonc` and deploy. The inbox
-address must be verified there, or the account must be on a plan that can send to any address.
+1. Deskmate, Settings, Integrations, Website contact form: Shared key. The same card can change the inbox that receives enquiries.
+2. Cloudflare, the `rokkun-website` Worker, Settings, Variables and Secrets: `DESKMATE_KEY`, type Secret.
+
 ### Confirmation email and bounce alerts
 
-Once email is connected, each visitor gets a short automatic confirmation (`confirmation` in `src/content/pages/contact.ts`). It never repeats
-what they typed. Sending to visitors needs the Workers Paid plan; on the free plan only verified addresses can receive mail. Use a sending
-address that is not a personal inbox for `CONTACT_FROM`, because visitors see it.
-
-To be told when a confirmation bounces:
-
-1. In Cloudflare, create two queues, `contact-mail-events` and `contact-mail-events-failed`.
-2. On `contact-mail-events`, add an event subscription for Email Sending on the sending domain, with the events bounced, failed and rejected.
-3. Uncomment `queues` in `wrangler.jsonc` and deploy. (A deploy fails if the queues do not exist yet.)
-
-A bounce then sends one email to `CONTACT_TO` with the address and the reason.
+Deskmate sends each visitor a short automatic confirmation that never repeats what they typed, at most 40 a day. It then looks each one up in
+Resend, and if it bounced, emails the enquiries inbox once with the visitor's phone number. The lookups need a Resend key with full access. The
+card in Deskmate says when the key can only send.
 
 In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
 
@@ -54,7 +45,3 @@ In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
 ## Try it locally
 
 `npm run build && npx wrangler dev`, with any secrets in `.dev.vars` (ignored by git). Tests: `npx playwright test tests/contact.spec.ts`.
-
-## Later: Deskmate
-
-Only `send()` in `worker/index.ts` changes: post the same fields to Deskmate instead of, or as well as, the email.
