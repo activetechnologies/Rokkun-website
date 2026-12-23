@@ -5,7 +5,7 @@ import type { PageContent } from '../types';
 export const content = {
   meta: {
     title: 'Contact us · Rokkun',
-    description: 'Discuss an AI, software or data project with a Rokkun specialist. Offices in Bengaluru, London and Austin.',
+    description: 'Discuss an AI, software or data project with a Rokkun specialist. Offices in Bengaluru, London and Fremont.',
   },
   sections: {
     hero: {
@@ -41,7 +41,7 @@ export const content = {
     },
     offices: {
       eyebrow: 'Our offices',
-      title: 'Bengaluru, London and Austin.',
+      title: 'Bengaluru, London and Fremont.',
       lead: 'Our headquarters are in Bengaluru, India. We work with clients in more than eight countries.',
       hq: 'Headquarters',
       day: 'Day',
@@ -63,7 +63,7 @@ export const content = {
 export const offices = [
   { id: 'in', short: 'India', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', hq: true, at: [12.9, 77.6] },
   { id: 'uk', short: 'UK', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', hq: false, at: [51.5, -0.1] },
-  { id: 'us', short: 'US', country: 'United States', city: 'Austin', lines: ['701 Tillery Street', 'Unit 12 1334', 'Austin, Texas 78702'], tz: 'America/Chicago', hq: false, at: [30.27, -97.74] },
+  { id: 'us', short: 'US', country: 'United States', city: 'Fremont', lines: ['38803 Altura Street', 'Fremont, CA 94536'], tz: 'America/Los_Angeles', hq: false, at: [37.55, -121.99] },
 ];
 
 /** Careers, partners and investors. `need` opens the form on that choice, so no email address is shown; without it the row opens the open roles.
