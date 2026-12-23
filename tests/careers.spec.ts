@@ -53,3 +53,30 @@ test('on staging without a key the panel says that nothing was sent', async ({ p
   await page.click('#crDwF .btn');
   await expect(page.locator('#crDwT')).toHaveText('Preview only: nothing was sent.');
 });
+
+test('the job panel is a pop-up on desktop and a drawer from the bottom on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/careers');
+  await page.locator('#crGrid .cr-cb').first().click();
+  const panel = page.locator('#crDw .rk-pop-p');
+  await expect(page.locator('#crDw')).toHaveClass(/\bon\b/);
+  await page.waitForTimeout(600);
+  const d = (await panel.boundingBox())!;
+  expect(d.x).toBeGreaterThan(100);
+  expect(d.y).toBeGreaterThan(0);
+  expect(d.y + d.height).toBeLessThan(900);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#crDw')).not.toHaveClass(/\bon\b/);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/careers');
+  await page.click('[data-apply]');
+  await page.waitForTimeout(600);
+  const m = (await panel.boundingBox())!;
+  expect(m.x).toBe(0);
+  expect(m.width).toBe(390);
+  expect(Math.round(m.y + m.height)).toBe(844);
+  expect(m.y).toBeGreaterThanOrEqual(40);
+  await page.click('#crX');
+  await expect(page.locator('#crDw')).not.toHaveClass(/\bon\b/);
+});
