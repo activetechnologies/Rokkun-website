@@ -80,19 +80,22 @@ test('keyboard focus leaving the menu closes it', async ({ page }) => {
   await expect(tr).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Insights lists every industry, and case studies and white papers as single links', async ({ page }) => {
-  const industries = navigation.ind.map(([name]) => name);
-  const papers = ['Case studies', 'White papers'];
+// one test per width: crossing 981px reloads the page, which would race with the next navigation
+const insights = [...navigation.ind.map(([name]) => name), 'Case studies', 'White papers'];
+
+test('Insights lists every industry, case studies and white papers on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await go(page);
   await openPanel(page, 2);
-  await expect(page.locator('.dd.on .pn.on .it-t')).toHaveText([...industries, ...papers]);
+  await expect(page.locator('.dd.on .pn.on .it-t')).toHaveText(insights);
   await openPanel(page, 0);
   await expect(page.locator('.dd.on .pn.on').getByText('Industries')).toHaveCount(0);
+});
 
+test('Insights lists every industry, case studies and white papers on phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await go(page);
   await page.locator('#rk-hd #mb').click();
   await page.locator('#rk-hd .p1', { hasText: 'Insights' }).click();
-  await expect(page.locator('#rk-hd .l2 .it-t')).toHaveText([...industries, ...papers]);
+  await expect(page.locator('#rk-hd .l2 .it-t')).toHaveText(insights);
 });
