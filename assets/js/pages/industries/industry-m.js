@@ -23,6 +23,9 @@
   addEventListener('resize', function () { if (innerWidth !== width) { width = innerWidth; size(); } });
   if (document.fonts) document.fonts.ready.then(size);
 
+  /* the problem: the line above our answer draws in */
+  once($$('.hv>li'), 0.6);
+
   /* use cases: the player, and the drawer with everything about one */
   (function () {
     var box = $('#pl'), tabs = $$('.pl-t button', box), lists = $$('.pl-q', box), screen = $('.pl-v', box), stage = $('.pl-m', box);
