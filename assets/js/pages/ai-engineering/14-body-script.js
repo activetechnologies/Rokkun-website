@@ -97,13 +97,6 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
   card.innerHTML=`<div class="ql-art"><div class="ql-ui" role="img" aria-label="Illustration">${v[0]}</div></div><ol class="ql-flow">${v[1].map((t,k)=>`<li><b>0${k+1}</b>${t}</li>`).join('')}</ol>`};
  bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)})();
 (()=>{const h=$$('.qt-hd span');$$('.qt-r:not(.qt-hd)').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.h=h[i].textContent}))})();
-
-/* hero glass columns (enterprise page theme, from page 1) */
-(()=>{const g=document.getElementById('glass');if(!g)return;let o='';const n=7,bx=110,by=760,w=76,step=112,h0=150,hs=70;
-for(let i=0;i<n;i++){const x=bx+i*step,y=by-i*18,h=h0+i*hs,d=w*.5;
- const f=[x,y,x+w,y+d*.58,x+w,y+d*.58-h,x,y-h],s=[x+w,y+d*.58,x+w+w*.7,y+d*.58-w*.4,x+w+w*.7,y+d*.58-w*.4-h,x+w,y+d*.58-h],t=[x,y-h,x+w,y+d*.58-h,x+w+w*.7,y+d*.58-w*.4-h,x+w*.7,y-w*.4-h];
- o+=`<g style="animation-delay:${i*90}ms"><polygon points="${f}" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".75"/><polygon points="${s}" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".6"/><polygon points="${t}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".85"/></g>`}
-g.innerHTML=o})();
 /* closing band, page 6: isometric blocks replaced slice by slice (strangler fig) */
 (()=>{const sec=document.getElementById('contact'),sv=document.getElementById('cubes');if(!sec||!sv)return;
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

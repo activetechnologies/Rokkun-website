@@ -113,6 +113,11 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/put-ai-to-work/16-head.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/rk-hero-sky.css",
+      "id": "rk-hero-sky"
     }
   ],
   "body": [
@@ -424,11 +429,6 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "js/pages/put-ai-to-work/30-body-script.js"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-sky.css",
-      "id": "rk-hero-sky"
     }
   ]
 };

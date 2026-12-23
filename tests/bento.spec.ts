@@ -5,7 +5,7 @@
 import { test, expect } from '@playwright/test';
 
 test.use({ reducedMotion: 'no-preference' });
-const PAGES = ['data-engineering', 'devops-and-cloud-engineering', 'qa-engineering', 'forward-deployment-engineering', 'remote-engineering-teams'];
+const PAGES = ['ai-engineering', 'data-engineering', 'devops-and-cloud-engineering', 'qa-engineering', 'forward-deployment-engineering', 'remote-engineering-teams'];
 
 for (const p of PAGES) {
   test(`${p}: switching boxes in the focus view does not blink`, async ({ page }) => {

@@ -74,11 +74,11 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {plan.head.map(headItem)}
+        <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {plan.body.map(body)}
       <script src={asset('js/site/site.js')} />
-      {!IS_PRODUCTION && <script src={asset('js/site/open-facts.js')} defer />}
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>
   );

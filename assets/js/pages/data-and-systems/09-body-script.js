@@ -53,12 +53,6 @@ if($('#subForm'))$('#subForm').addEventListener('submit',e=>{e.preventDefault();
 function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count);if(isNaN(end))return;const t0=performance.now();
  const f=n=>{const k=Math.min(1,(n-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
-/* 1. hero readiness console */
-(()=>{const con=$('#con');if(!con)return;const cnt=(el,to,ms)=>{if(RM){el.textContent=to.toLocaleString('en-US');return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- once(con,()=>{const li=$$('#con .con-src li'),st=$('#conSt');$$('#con [data-to]').forEach(b=>cnt(b,+b.dataset.to,2600));
-  li.forEach((l,i)=>setTimeout(()=>{l.classList.add('on');setTimeout(()=>{const p=l.querySelector('.spill');p.className='spill ok';p.innerHTML=CK+p.dataset.ok},RM?0:700)},RM?0:400+i*550));
-  setTimeout(()=>{st.classList.add('ok');st.querySelector('span').textContent='Ready';con.classList.add('done')},RM?0:400+li.length*550+700)},.3)})();
-
 /* 2. sign checklist */
 (()=>{const bs=$$('.chk button'),segs=$$('.segs i'),t=$('#mtext'),cta=$('#mcta');
  const msg=['Tick the ones you recognise.','One sign. Worth a closer look.','2 of 5. This stage is for you.','3 of 5. This stage is for you.','4 of 5. This stage is for you.','5 of 5. This stage is for you.'];

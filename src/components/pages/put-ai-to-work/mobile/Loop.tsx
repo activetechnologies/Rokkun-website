@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Loop() {
   return (
-    <section className="s wh" id="loop" data-ch="Go live">{" "}
+    <section className="s gy" id="loop" data-ch="Go live">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.loop.goLive}
@@ -268,13 +268,6 @@ export default function Loop() {
         </div>{" "}
         <p className="gl-no rv">{c.loop.aPilotRunsFrom}
         </p>{" "}
-        <a className="tl" href="/contact">
-          <span>{c.loop.askAboutAPilot}
-          </span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          </svg>
-        </a>{" "}
       </div>{" "}
     </section>
   );

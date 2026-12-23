@@ -120,13 +120,6 @@ export default function Offer() {
               <i>{c.offer.slack}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutAddingEngineers}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k1">
@@ -232,13 +225,6 @@ export default function Offer() {
               <i>{c.offer.aWS}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutADedicated}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k2">
@@ -332,13 +318,6 @@ export default function Offer() {
               <i>{c.offer.yourToolsAndProcesses}
               </i>
             </p>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutYourOwn}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
       </div>{" "}

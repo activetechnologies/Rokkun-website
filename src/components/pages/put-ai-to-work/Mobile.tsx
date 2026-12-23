@@ -19,11 +19,11 @@ export function MobilePart0() {
       <main className="m" id="m">
       <Top />
       <Gap />
+      <Offer />
       <Flow />
       <Stack />
       <Loop />
       <Prove />
-      <Offer />
       <Proof />
       <Rokkun />
       <Faq />

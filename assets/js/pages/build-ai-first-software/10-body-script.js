@@ -133,12 +133,6 @@ $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if
  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;cancelAnimationFrame(raf);last=0;if(vis||RM)raf=requestAnimationFrame(draw)}),{threshold:.05}).observe(sec);
 })();
 
-
-/* hero: try the approval */
-(()=>{const h=$('#qh');if(!h)return;const b=$('#qhAp'),st=$('#qhSt'),m=$('#qhMsg');
- const go=()=>h.classList.add('go');if(RM)go();else requestAnimationFrame(()=>setTimeout(go,250));
- b.addEventListener('click',()=>{if(b.classList.contains('done'))return;b.classList.add('done');b.textContent='Approved';st.className='ok';st.textContent='Rescheduled';m.textContent='Approved by you. Customer emailed, change logged.'})})();
-
 /* footer folding groups (phones), from the homepage */
 document.querySelectorAll('footer .ga-col h4').forEach(function(h){h.setAttribute('role','button');h.setAttribute('tabindex','0');
  function t(){if(!window.matchMedia('(max-width:599px)').matches)return;var c=h.parentElement;c.classList.toggle('open');h.setAttribute('aria-expanded',c.classList.contains('open'))}

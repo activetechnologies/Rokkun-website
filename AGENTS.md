@@ -67,7 +67,7 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 - **Add a menu item or page link**: add the route in `routes.ts` (status `placeholder` until designed), then link it
   in `navigation.ts` or `footer.ts`.
 - **Confirm an open fact** (founding year, job openings): update `company.ts` and set `open: false`. A production
-  build fails while any fact is open; staging marks open facts in review mode.
+  build fails while any fact is open. Facts are never highlighted on the site itself.
 - **Fix a review batch**: see docs/REVIEW.md.
 
 ## Adding a page

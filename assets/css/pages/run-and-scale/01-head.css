@@ -1345,7 +1345,6 @@ html body .logo sup{right:auto;left:178px;top:7px;font-size:11px}
 .mx-k{font:600 12px Inter,Arial,sans-serif;color:var(--mut2)}
 .mx-r p{margin:0;font:500 17px/1.4 'Space Grotesk',Arial,sans-serif;color:var(--ink);transition:opacity .25s,transform .25s var(--E)}
 .mx-r p.sw-o{opacity:0;transform:translateY(4px)}
-.mx.b .mx-r p{color:#8A5A12}
 .gstats.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gclose{margin:36px 0 0;max-width:760px;font:500 20px/1.45 'Space Grotesk',Arial,sans-serif;color:var(--ink)}
 

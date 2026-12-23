@@ -4,17 +4,6 @@ window.DT={"states": [["Now · 10:42", ["182", "2.1", "88", "41"], ["", "", "", 
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
 function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on();else if(off)off()})},{threshold:th||.3}).observe(el)}
 
-/* hero: the line is mirrored, a forecast shows a queue building, a what-if clears it */
-(function(){var c=$('#tw');if(!c)return;var rs=$$('.tw-r',c),hot=$('.tw-st li.hot',c),T=[],on=false,base=hot?hot.style.getPropertyValue('--l'):'';
- function set(l){if(!hot)return;hot.style.setProperty('--l',l);hot.querySelector('small').textContent=l}
- function reset(){c.classList.remove('fc','wf');rs.forEach(function(r){r.classList.remove('on')});set(base)}
- if(RM){rs.forEach(function(r){r.classList.add('on')});c.classList.add('wf');set('66%');return}
- function cycle(){T.forEach(clearTimeout);T=[];reset();rs[0].classList.add('on');
-  T.push(setTimeout(function(){rs[1].classList.add('on');c.classList.add('fc');set('100%')},1800));
-  T.push(setTimeout(function(){rs[2].classList.add('on');c.classList.remove('fc');c.classList.add('wf');set('66%')},4200));
-  T.push(setTimeout(function(){if(on)cycle()},9000))}
- seen(c,function(){if(!on){on=true;cycle()}},function(){on=false;T.forEach(clearTimeout)},.2)})();
-
 /* what a twin does: four modes, auto-advancing every 7s, pause on hover and with the control */
 (function(){var L=$('.tv-list');if(!L||!window.DT)return;var bs=$$('button',L),card=$('#twv'),fl=$$('.tv-fl li',card),tg=$$('.tv-tg li',card),lab=$('#tvLab'),ft=$('#tvF'),of=$('#tvOf'),pb=$('#tvP'),sgT=$('#tvSgT');
  var S=DT.states,n=bs.length,k=0,t0=0,acc=0,raf=0,hover=false,paused=false,vis=false,T=0,D=7000;

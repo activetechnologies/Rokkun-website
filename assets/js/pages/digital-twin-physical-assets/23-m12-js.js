@@ -109,16 +109,6 @@ var DT={"states": [["Now · 10:42", ["182", "2.1", "88", "41"], ["", "", "", ""]
 /* digital twin pages: phone and tablet parts. Uses the engine's $, $$, RM, buzz, deck and the page data DT. */
 function vist(el,fn,th){if(!el)return;new IntersectionObserver(function(es){fn(es[0].isIntersecting)},{threshold:th||.3}).observe(el)}
 
-/* hero must fit one screen with its facts band: drop the card when it can't */
-(function(){var c=$('#lpc');if(!c)return;function fit(){hx.classList.remove('tight');if(hx.offsetHeight>innerHeight+1)hx.classList.add('tight')}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
-
-/* hero: now, then the forecast, then the what-if */
-(function(){var c=$('#lpc');if(!c)return;var li=$$('#lpl li'),T=[],on=false;
- if(RM){li.forEach(function(l){l.classList.add('on')});return}
- function cycle(){T.forEach(clearTimeout);T=[];li.forEach(function(l){l.classList.remove('on')});li[0].classList.add('on');
-  li.forEach(function(l,i){if(i)T.push(setTimeout(function(){l.classList.add('on')},1600*i))});T.push(setTimeout(function(){if(on)cycle()},7600))}
- vist(c,function(v){if(v&&!on){on=true;cycle()}else if(!v){on=false;T.forEach(clearTimeout)}},.2)})();
-
 /* signs: tick the ones that apply; what helps collects underneath */
 (function(){var b=$('#sy6');if(!b)return;var rs=$$('.sy6-r',b),o=$('#sy6o'),hint=o.innerHTML;
  function upd(){var seen=[],h='';rs.forEach(function(r){if(r.getAttribute('aria-pressed')==='true'){var x=r.dataset.o;if(seen.indexOf(x)<0){seen.push(x);h+='<em>'+x+'</em>'}}});o.innerHTML=h||hint}

@@ -1,5 +1,15 @@
 /** The site footer: one footer for every page. Links are route ids so they never break. */
 import { company } from './company';
+import { navigation, navLinks } from './navigation';
+
+export interface FooterLink { label: string; route?: string; hash?: string; href?: string }
+export interface FooterGroup { heading: string; wide?: boolean; lists: { label: string; links: FooterLink[] }[] }
+
+/** One list of the menu as footer links. */
+const menu = (key: 'stages' | 'sov' | 'twins' | 'soft' | 'eng' | 'ways' | 'ins' | 'co' | 'ppl'): FooterLink[] => {
+  const items = key === 'sov' ? [navigation.sov] : navigation[key];
+  return items.map(([label], i) => ({ label, ...navLinks[key]![i]! }));
+};
 
 export const footer = {
   tagline: 'Global AI engineering, built in Bengaluru.',
@@ -8,38 +18,40 @@ export const footer = {
     linkedin: { href: company.linkedin, label: 'Rokkun on LinkedIn' },
     whatsapp: { href: company.whatsapp, label: 'WhatsApp Rokkun' },
   },
-  columns: [
+  /** Every page of the site, in the same groups and order as the menu. Pages come from navigation.ts, so the two cannot drift. */
+  groups: [
     {
-      heading: 'Explore',
-      nav: true,
-      links: [
-        { label: 'Offerings', route: 'home', hash: 'capabilities' },
-        { label: 'Why Rokkun', route: 'home', hash: 'edge' },
-        { label: 'Digital twins', route: 'digital-twin-physical-assets' },
-        { label: 'Industries', route: 'home', hash: 'industries-we-know' },
-        { label: 'Insights', route: 'home', hash: 'insights' },
+      heading: 'For enterprises',
+      wide: true,
+      lists: [
+        { label: 'AI transformation', links: [...menu('stages'), ...menu('sov')] },
+        { label: 'Digital twins', links: menu('twins') },
+        { label: 'AI-first software', links: menu('soft') },
       ],
     },
     {
-      heading: 'Company',
-      nav: true,
-      links: [
-        { label: 'For tech startups', route: 'home', hash: 'startups' },
-        { label: 'About', route: 'our-story' },
-        { label: 'Careers', route: 'careers' },
-        { label: 'Contact', route: 'contact' },
+      heading: 'For tech startups',
+      lists: [
+        { label: 'Engineering', links: menu('eng') },
+        { label: 'Ways to work with us', links: menu('ways') },
       ],
     },
     {
-      heading: 'Get in touch',
-      nav: false,
-      links: [
-        { label: company.phoneDisplay, href: `tel:${company.phone}` },
-        { label: 'LinkedIn', href: company.linkedin, external: true },
+      heading: 'Insights',
+      lists: [
+        { label: 'Our work', links: [...menu('ins'), { label: 'Industries', route: 'industries' }] },
       ],
     },
-  ],
+    {
+      heading: 'About',
+      lists: [
+        { label: 'Company', links: menu('co') },
+        { label: 'People', links: menu('ppl') },
+        { label: 'Get in touch', links: [{ label: 'Contact us', route: 'contact' }, { label: company.phoneDisplay, href: `tel:${company.phone}` }] },
+      ],
+    },
+  ] as FooterGroup[],
   copyright: `${company.copyrightYear} © ${company.legalName}. All rights reserved.`,
   legal: { label: 'Legal', links: [{ label: 'Privacy Policy', route: 'privacy' }, { label: 'Terms & Conditions', route: 'terms' }] },
   office: { label: 'Office', value: 'Bengaluru, India' },
-} as const;
+};

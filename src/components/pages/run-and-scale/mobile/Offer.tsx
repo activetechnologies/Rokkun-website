@@ -107,13 +107,6 @@ export default function Offer() {
                 </div>
               </div>
             </div>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutGovernance}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k1">
@@ -214,13 +207,6 @@ export default function Offer() {
                 </div>
               </div>
             </div>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutRollout}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
         <article className="oc2 k2">
@@ -292,13 +278,6 @@ export default function Offer() {
                 </div>
               </div>
             </div>
-            <a className="tl" href="/contact">
-              <span>{c.offer.askAboutOperations}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </article>{" "}
       </div>{" "}
@@ -329,8 +308,8 @@ export default function Offer() {
         <p className="wl-n rv">
           <b>{c.build.dataCantLeaveYour}
           </b>
-          <a className="tl" href="/contact">
-            <span>{c.offer.askAboutPrivateAnd}
+          <a className="tl" href={href('private-and-sovereign-ai')}>
+            <span>{c.build.privateAndSovereignAI}
             </span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 8h10M9 4l4 4-4 4" />

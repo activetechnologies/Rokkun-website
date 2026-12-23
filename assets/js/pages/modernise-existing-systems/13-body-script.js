@@ -78,12 +78,6 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
  const h=location.hash.match(/^#faq-(\d+)$/);if(h){const it=$('#faq-'+h[1]);if(it){set(it,true);setTimeout(()=>it.scrollIntoView({block:'center'}),300)}}
  if(!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();[...list.children].forEach((el,i)=>el.animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}),{threshold:.15});io.observe(list)}
 })();
-
-/* page 6: hero before/after toggle */
-(()=>{const m=$('#mx');if(!m)return;const bs=$$('.mx-seg button');let user=false;
- const set=v=>{m.dataset.v=v;bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v))};
- bs.forEach(b=>b.addEventListener('click',()=>{user=true;set(b.dataset.v)}));
- if(RM){set(1);return}setTimeout(()=>{if(!user)set(1)},1400)})();
 /* why now: jump to the matching option */
 (()=>{$$('a.mfit').forEach(a=>a.addEventListener('click',()=>{const b=$$('.ql-list button')[+a.dataset.opt];if(b)setTimeout(()=>b.click(),350)}))})();
 /* page 6: four options card */
@@ -97,13 +91,6 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
   card.innerHTML=`<div class="ql-art"><div class="ql-ui" role="img" aria-label="Illustration">${v[0]}</div></div><ol class="ql-flow">${v[1].map((t,k)=>`<li><b>0${k+1}</b>${t}</li>`).join('')}</ol>`};
  bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)})();
 (()=>{const h=$$('.qt-hd span');$$('.qt-r:not(.qt-hd)').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.h=h[i].textContent}))})();
-
-/* hero glass columns (enterprise page theme, from page 1) */
-(()=>{const g=document.getElementById('glass');if(!g)return;let o='';const n=7,bx=110,by=760,w=76,step=112,h0=150,hs=70;
-for(let i=0;i<n;i++){const x=bx+i*step,y=by-i*18,h=h0+i*hs,d=w*.5;
- const f=[x,y,x+w,y+d*.58,x+w,y+d*.58-h,x,y-h],s=[x+w,y+d*.58,x+w+w*.7,y+d*.58-w*.4,x+w+w*.7,y+d*.58-w*.4-h,x+w,y+d*.58-h],t=[x,y-h,x+w,y+d*.58-h,x+w+w*.7,y+d*.58-w*.4-h,x+w*.7,y-w*.4-h];
- o+=`<g style="animation-delay:${i*90}ms"><polygon points="${f}" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".75"/><polygon points="${s}" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".6"/><polygon points="${t}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".85"/></g>`}
-g.innerHTML=o})();
 /* closing band, page 6: isometric blocks replaced slice by slice (strangler fig) */
 (()=>{const sec=document.getElementById('contact'),sv=document.getElementById('cubes');if(!sec||!sv)return;
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

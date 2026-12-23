@@ -172,13 +172,6 @@ export default function Ready() {
               <em>{c.signs.aICantConnect}
               </em>
             </p>{" "}
-            <a className="tl" href="/contact">
-              <span>{c.ready.askWhichOptionFits}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </template>
         <template id="bn6s1">
@@ -236,13 +229,6 @@ export default function Ready() {
               <em>{c.signs.outOfSupport}
               </em>
             </p>{" "}
-            <a className="tl" href="/contact">
-              <span>{c.ready.askWhichOptionFits}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </template>
         <template id="bn6s2">
@@ -300,13 +286,6 @@ export default function Ready() {
               <em>{c.signs.payingForAPoor}
               </em>
             </p>{" "}
-            <a className="tl" href="/contact">
-              <span>{c.ready.askWhichOptionFits}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </template>
         <template id="bn6s3">
@@ -362,13 +341,6 @@ export default function Ready() {
               <em>{c.signs.payingForAPoor}
               </em>
             </p>{" "}
-            <a className="tl" href="/contact">
-              <span>{c.ready.askWhichOptionFits}
-              </span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </a>
           </div>
         </template>{" "}
         <p className="op8-n rv">{c.ready.youllKnowWhichOption2}{" "}

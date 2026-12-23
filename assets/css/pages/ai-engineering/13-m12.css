@@ -1531,30 +1531,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .nx6-k{margin-top:12px;font:400 14px/1.4 var(--in);color:var(--mu2)}
 
 /* 3 · AI capabilities: accordion, starts closed */
-.cpms{border-top:1px solid var(--hl)}
-.cpm{position:relative;border-bottom:1px solid var(--hl)}
-.cpm::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.cpm.on::before{transform:scaleX(1)}
-.cpm-h{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:12px;align-items:center;width:100%;padding:20px 0;text-align:left;background:none;border:0;cursor:pointer}
-.cpm-h small{display:block;font:500 13px/1 var(--in);color:var(--mu)}
-.cpm.on .cpm-h small{color:var(--bl)}
-.cpm-h b{display:block;margin-top:8px;font:500 20px/1.25 var(--sg);letter-spacing:-.3px;color:var(--ink)}
-.cpm-h em{display:block;margin-top:4px;font:400 14px/1.4 var(--in);font-style:normal;color:var(--mu)}
-.cpm.on .pm{background:var(--ink)}
-.cpm.on .pm::before,.cpm.on .pm::after{background:#fff}
-.cpm.on .pm::after{transform:rotate(0)}
-.cpm-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
-.cpm.on .cpm-b{grid-template-rows:1fr}
-.cpm-b>div{overflow:hidden}
-.cpm-in{padding:0 0 24px}
-.cpm-in>p:not(.rk-eg):not(.cpm-tl){font:400 15px/1.55 var(--in);color:var(--bd)}
-.cpm-l{margin-top:14px;font:500 13px/1.3 var(--in)!important;color:var(--mu2)!important}
-.cpm-l:first-child{margin-top:0}
-.cpm-l+p{margin-top:4px}
-.cpm-in .rk-eg{margin-top:16px}
-.cpm-tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.cpm-tl i{font-style:normal;padding:5px 8px;border-radius:4px;background:var(--gr);font:500 13px/1.2 var(--in);color:var(--ink)}
-.cpms+.nx6-k{margin-top:24px}
 
 /* 4 · one feature: who does what, inside each card's window */
 
@@ -1662,25 +1638,9 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 
 /* ===== capabilities: 'What we measure' card replaces the Example (20 Dec 2026) ===== */
-.cpm8{padding:18px 20px 20px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
-.cpm8-l{margin:0 0 12px!important;font:500 13px/1.3 Inter,Arial,sans-serif!important;color:#143DB2!important}
-.cpm8 ul{list-style:none;margin:0;padding:0}
-.cpm8 li{position:relative;padding:10px 0 10px 28px;font:400 14px/1.45 Inter,Arial,sans-serif;color:#172C50}
-.cpm8 li+li{border-top:1px dashed #D3DAE6}
 .cpm8 li:first-child{padding-top:0}.cpm8 li:last-child{padding-bottom:0}
-.cpm8-t{position:absolute;left:0;top:12px;display:grid;place-items:center;width:16px;height:16px;border-radius:2px;background:#E9EFFE}
-.cpm8 li:first-child .cpm8-t{top:2px}
-.cpm8-t svg{width:10px;height:10px;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cpm-in .cpm8{margin-top:16px}
-.cpm8{background:#F7F8FB;box-shadow:none}
 
 /* 'In a startup product' card (20 Dec 2026) */
-.cpm8 li{padding-left:0}
-.cpm8-t{display:none}
-.cpm8-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px!important;font:500 13px/1.3 Inter,Arial,sans-serif!important;color:#56627A!important}
-.cpm8-k em{font-style:normal;padding:3px 7px;border-radius:4px;background:#E9EFFE;color:#143DB2;font:500 12px/1.2 Inter,Arial,sans-serif}
-.cpm8-x{display:block}
-.cpm8 li+li{padding-top:14px}
 
 
 

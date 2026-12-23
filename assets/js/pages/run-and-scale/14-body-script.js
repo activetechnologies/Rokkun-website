@@ -67,23 +67,6 @@ if($('#subForm'))$('#subForm').addEventListener('submit',e=>{e.preventDefault();
 function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count);if(isNaN(end))return;const t0=performance.now();
  const f=n=>{const k=Math.min(1,(n-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
-
-/* 1. hero: control layer console */
-(()=>{const con=$('#con');if(!con)return;const st=$('#conSt'),tk=$('#tk'),rows=$$('#sys li');
- const cnt=(el,to,ms)=>{if(RM){el.textContent=to.toLocaleString('en-US');return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- const RUNS=[['RUN-30418','Referral intake',2,4],['RUN-30419','Customer onboarding',0,-1],['RUN-30420','Quality inspection',1,-1],['RUN-30421','Lease enquiries',3,2],['RUN-30422','Vendor agent: helpdesk',4,-1]];
- let vis=false,k=0,tm=null,n=30422;
- const tick=()=>{if(!vis){tm=setTimeout(tick,1200);return}const [id,nm,row,h]=RUNS[k%RUNS.length];k++;n++;
-  tk.classList.remove('done');tk.querySelector('.tk-id').textContent='RUN-'+n;tk.querySelector('.tk-n').textContent=nm;
-  const s=[...tk.querySelectorAll('.tk-s i')];s.forEach(x=>x.className='');rows.forEach(r=>r.classList.remove('ping'));rows[row].classList.add('ping');
-  s.forEach((x,i)=>setTimeout(()=>x.className=i===h?'hm':'on',RM?0:180*(i+1)));
-  setTimeout(()=>tk.classList.add('done'),RM?0:180*s.length+200);
-  const b=$$('#con .con-kpi b')[1];b.textContent=(+b.textContent.replace(/,/g,'')+1).toLocaleString('en-US');
-  tm=setTimeout(tick,2600)};
- new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting}),{threshold:.2}).observe(con);
- once(con,()=>{con.classList.add('lv');$$('#con [data-to]').forEach(b=>cnt(b,+b.dataset.to,2000));
-  setTimeout(()=>{st.classList.add('ok');st.querySelector('span').textContent='Live · 4 teams';con.classList.add('done');tick()},RM?0:1400)},.3)})();
-
 /* 2. one use case vs twenty */
 (()=>{const mx=$('#mx');if(!mx)return;const svg=$('#mxs'),sw=mx.querySelector('.sw'),bs=[...sw.querySelectorAll('button')],ps=$$('#mx .mx-r p');
  const NS='http://www.w3.org/2000/svg';const SY=['CRM','ERP','Documents','Data warehouse','Ticketing','Email'];
@@ -100,7 +83,7 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
    [[0,6],[3,9],[7,14],[11,17],[2,15],[5,18]].forEach(([a,b])=>{lines.push(el('path',{d:curve(A[a][0],A[a][1],A[b][0],A[b][1]),class:'ln x'},g))});
    A.forEach(([x,y])=>el('circle',{cx:x,cy:y,r:8,class:'agn'}));
    [[4,'Owner?'],[10,'Cost?'],[16,'Why?']].forEach(([i,t])=>{const [x,y]=A[i];el('rect',{x:x-24,y:y-30,width:48,height:17,rx:4,class:'qb'});el('text',{x:x,y:y-18,'text-anchor':'middle',class:'q'}).textContent=t});
-   el('text',{x:150,y:296,'text-anchor':'middle',class:'lab'}).textContent=`20 systems, ${L} direct connections, no shared rules`}
+   el('text',{x:12,y:296,class:'lab'}).textContent=`20 systems, ${L} direct connections, no shared rules`}
   SY.forEach((t,i)=>{const b=el('g',{class:'sysb'});el('rect',{x:sx,y:sy(i),width:104,height:28,rx:6},b);el('text',{x:sx+52,y:sy(i)+18,'text-anchor':'middle'},b).textContent=t});
   if(!RM)lines.forEach((p,i)=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset .9s cubic-bezier(.22,1,.36,1) ${i*(n===1?.15:.018)}s`;requestAnimationFrame(()=>p.style.strokeDashoffset=0)})};
  const set=n=>{const b=n===20;sw.classList.toggle('b',b);mx.classList.toggle('b',b);bs.forEach(x=>x.setAttribute('aria-selected',(+x.dataset.n===n)+''));draw(n);

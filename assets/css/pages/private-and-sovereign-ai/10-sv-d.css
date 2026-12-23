@@ -151,7 +151,6 @@
 .ucs-n{margin:12px 0 0;font:400 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
 
 /* ---------- 4 · across the AI journey ---------- */
-@keyframes nwP{50%{opacity:.35}}
 
 /* ---------- 6 · partnership with Lyzr ---------- */
 .lz{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:start}

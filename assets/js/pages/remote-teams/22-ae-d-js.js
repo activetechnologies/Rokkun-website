@@ -178,9 +178,6 @@ function pc(h){return (h/24*100).toFixed(3)+'%'}
  if(!RM){var k0=[you,us,ov];k0.forEach(function(e){e.dataset.w=e.style.width;e.style.width='0%'});seen(card,function(){setTimeout(function(){k0.forEach(function(e){e.style.width=e.dataset.w})},150)},.4)}
 })();
 
-/* What we do: the shared panel writes 'Ask about' + the tab name; give each its own wording (same as phone) */
-(function(){var A=["Ask about adding engineers", "Ask about a dedicated team", "Ask about your own centre"],n=0;(function fix(){var ls=document.querySelectorAll('#offer .lp-ask span');if(ls.length<A.length){if(++n<80)setTimeout(fix,150);return}
- [].forEach.call(ls,function(x,i){if(A[i])x.textContent=A[i]})})()})();
 
 /* closing band: this page's own pattern. A field of team seats; a soft band of daylight drifts across it (the hours a team
    shares), seats inside the band light up, and now and then a new seat joins a team with a short gradient outline */

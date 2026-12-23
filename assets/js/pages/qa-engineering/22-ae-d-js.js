@@ -159,9 +159,6 @@ function tabKeys(bs,go){bs.forEach(function(b,i){b.addEventListener('keydown',fu
  seen($('.cv-card',r),function(){if(!auto)return;r.classList.add('auto');vs[0].classList.remove('on');void vs[0].offsetWidth;go(0)},.45);
 })();
 
-/* What we do: the shared panel writes 'Ask about' + the tab name; give each its own wording (same as phone) */
-(function(){var A=["Ask about test automation", "Ask about release quality", "Ask about testing AI features"],n=0;(function fix(){var ls=document.querySelectorAll('#offer .lp-ask span');if(ls.length<A.length){if(++n<80)setTimeout(fix,150);return}
- [].forEach.call(ls,function(x,i){if(A[i])x.textContent=A[i]})})()})();
 
 /* closing band: this page's own pattern. Rows of test results fill in, left to right, like a test run;
    now and then one cell turns amber (a caught failure) and is fixed to blue a moment later */

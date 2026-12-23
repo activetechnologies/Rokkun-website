@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Stack() {
   return (
-    <section className="s gy" id="stack" data-ch="The stack">{" "}
+    <section className="s wh" id="stack" data-ch="The stack">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.stack.rokkunONICX}
