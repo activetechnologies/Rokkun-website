@@ -27,7 +27,7 @@
 #startups .es-ck{flex:none;width:16px;height:16px;background:#E9EFFE;color:var(--acc)}
 #capabilities .es-mr::before{content:"";position:absolute;z-index:1;left:0;right:0;top:-1px;height:2px;background:var(--H);pointer-events:none;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
 #capabilities .es-mr:hover::before,#capabilities .es-mr.on::before{transform:none}
-/* For enterprises: Rokkun MOVE runs from side line to side line; the letters stand in their own column */
+/* For enterprises: Rokkun MOVE, one step open at a time; the letters stand in their own column */
 #capabilities.es{padding-block:0!important}
 #capabilities .es-mh,#capabilities .es-mv,#capabilities .es-mt{width:min(1152px,100%);margin-inline:auto;position:relative}
 #capabilities .es-mh{padding:80px 36px 48px}
@@ -217,3 +217,8 @@
 @media (prefers-reduced-motion:reduce){#startups .es-sn,#startups .es-sn *{transition:none!important}}
 :is(#capabilities,#startups).es :is(.es-mh,.es-sx) .es-lead{color:var(--ink);font:500 20px/1.4 var(--sg);letter-spacing:-.4px;text-wrap:balance}
 @media (max-width:640px){:is(#capabilities,#startups).es :is(.es-mh,.es-sx) .es-lead{font-size:18px}}
+/* MOVE sits in a box as wide as the startups tabs, with the same soft shadow */
+#capabilities.es .es-mv{width:min(1080px,100% - var(--px)*2);margin-bottom:56px;border:1px solid var(--ln);background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 18px 48px rgba(23,44,80,.09)}
+#capabilities.es .es-mh{padding-bottom:40px}
+#capabilities .es-mv .es-mr:last-child{border-bottom:0}
+@media (max-width:980px){#capabilities.es .es-mv{margin-bottom:40px}#capabilities.es .es-mh{padding-bottom:32px}}
