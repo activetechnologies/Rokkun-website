@@ -32,6 +32,16 @@ card in Deskmate says when the key can only send.
 
 In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
 
+## White papers
+
+The forms on `/insights/white-papers` use the same Worker, key and Deskmate connection: `POST /api/paper` with the paper's `id`, the address and the
+tick box. The Worker accepts work addresses only (the same `personal` list as below), checks that the domain takes mail, and passes the paper's
+`file` and `title` from `src/content/pages/white-papers.ts` to Deskmate, which emails the PDF.
+
+The PDFs live in Deskmate, Documents, in the top folder **White papers**. This repository is public, so never add them here. To add a paper, upload it
+to that folder, mark it "Shareable with customers", and put the name of the uploaded file in the paper's `file`. A paper that is missing or not marked is not sent,
+and the visitor reads that it is not available yet. For a new edition, upload a new version of the same document; nothing changes here.
+
 ## Email, country and phone
 
 - Misspelt, personal and temporary addresses are recognised in the browser from `form.details` in `src/content/pages/contact.ts`. Personal addresses are accepted, and the email to Rokkun marks them as Personal or Work.

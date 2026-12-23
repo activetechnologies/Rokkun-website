@@ -15,7 +15,7 @@ export const privacy: LegalDoc = {
   lead: 'What we collect when you use this website, what we do with it, and the choices you have.',
   updated: '2026-12-23',
   short: [
-    'We collect what you choose to send us, such as an enquiry or a job application.',
+    'We collect what you choose to send us, such as an enquiry, a white paper request or a job application.',
     'We use it to reply to you, to discuss your project or to consider you for a role.',
     'We do not sell personal data, show adverts or run analytics on this website.',
     'You can ask to see, correct or delete your data at any time.',
@@ -25,19 +25,20 @@ export const privacy: LegalDoc = {
       id: 'who-we-are', title: 'Who we are', blocks: [
         `This website is run by ${company.legalName} (“Rokkun”, “we”, “us”). We decide how and why the personal data described here is used. In data protection law, that makes us the data fiduciary in India and the controller in the UK and the European Union.`,
         { offices: true },
-        'This policy covers this website, enquiries and job applications. When we handle personal data inside a client’s systems, we follow that client’s instructions and our contract with them, and the client’s own privacy policy applies.',
+        'This policy covers this website, enquiries, white paper requests and job applications. When we handle personal data inside a client’s systems, we follow that client’s instructions and our contract with them, and the client’s own privacy policy applies.',
       ],
     },
     {
       id: 'what-we-collect', title: 'What we collect and why', blocks: [
         { rows: [
           { title: 'Enquiries', what: 'Your message, any file you attach, your name and email address and, if you give them, your phone number, company and country. We also keep the topic, industry and timing taken from your message, and your answer to our follow-up question.', why: 'To understand what you need, reply to you and prepare a proposal.', keep: 'Up to 24 months after our last contact. If you become a client, for as long as our contract and the law require.' },
+          { title: 'White paper requests', what: 'Your work email address, the paper you asked for and whether you want to hear about new papers.', why: 'To email you the paper and, only if you ticked the box, to tell you when we publish a new one.', keep: 'Up to 12 months. If you asked to hear about new papers, until you tell us to stop.' },
           { title: 'Job applications', what: 'Your name, email address, phone number, profile link, CV and anything else you send us.', why: 'To consider you for a role and tell you the outcome.', keep: 'Up to 6 months after the decision, or up to 12 months if you ask us to keep your profile for future roles.' },
           { title: 'Calls and messages', what: 'Your contact details and what you tell us by phone, WhatsApp, LinkedIn or email.', why: 'To answer you and keep a record of what we agreed.', keep: 'The same as for enquiries.' },
           { title: 'Technical data', what: 'Your IP address, the country it suggests, browser type and the pages requested.', why: 'To deliver the website, suggest your country in the form, limit repeated requests and block abuse.', keep: 'For the short time our hosting provider keeps its security logs. We do not use this data to build a profile of you.' },
         ] },
         'Please leave out sensitive information, such as health, financial account or identity document details, unless we have asked for it.',
-        'You do not have to give us any personal data to read this website. We need a name and an email address to reply to an enquiry.',
+        'You do not have to give us any personal data to read this website. We need a name and an email address to reply to an enquiry, and a work email address to send you a white paper.',
       ],
     },
     {
@@ -68,7 +69,7 @@ export const privacy: LegalDoc = {
         'We do not sell personal data or share it for advertising. We use these providers to run the website and answer you:',
         { list: [
           '**Cloudflare** hosts this website, protects it and stores our encrypted backups.',
-          '**DigitalOcean** hosts our internal customer system.',
+          '**DigitalOcean** hosts our internal customer system, which also sends the white papers.',
           '**Anthropic** provides the AI model that reads contact form messages.',
           '**Resend** and our company email provider deliver our emails.',
           '**jsDelivr** delivers the tool that opens a PDF in your browser. It receives your IP address, but not your file.',
@@ -86,7 +87,7 @@ export const privacy: LegalDoc = {
       id: 'legal-grounds', title: 'Our legal grounds', blocks: [
         { list: [
           '**In India,** we use data that you give us voluntarily for the purpose you gave it, or with your consent.',
-          '**In the UK and the European Union,** we rely on steps you ask us to take before a contract, on our legitimate interests in answering enquiries, hiring and keeping the website secure, on our legal duties, and on your consent where we ask for it.',
+          '**In the UK and the European Union,** we rely on steps you ask us to take before a contract, on our legitimate interests in answering enquiries, sending the papers people ask for, hiring and keeping the website secure, on our legal duties, and on your consent where we ask for it.',
         ] },
         'Where we rely on consent, you can withdraw it at any time. This does not affect what we did before you withdrew it.',
       ],
