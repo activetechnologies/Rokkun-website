@@ -27,6 +27,8 @@ the software section, Why Rokkun and the closing band are the same on both.
 
 On phones: the problem is a sheet that our answer slides over; use cases are a player with a drawer for each one; who stays in
 control is an inbox you hand over by sliding; systems sit around the assistant; the first steps spell MOVE; founders is text only.
+Nothing on these pages is moved by a script on every scroll step: it judders on a phone. Use `position: sticky`, or add a class
+once (`once()` in `industry-m.js`) and let CSS move it.
 
 ## Rules for the words (Akshay, 23 Dec 2026)
 

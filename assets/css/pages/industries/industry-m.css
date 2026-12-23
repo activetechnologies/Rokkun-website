@@ -5,30 +5,22 @@
 .im-l{font:500 13px/1.4 Inter,Arial,sans-serif;color:var(--mut2)}
 #hcC{pointer-events:none}
 
-/* ---- the problem: their day on a sheet, our answer slides over it ---- */
-.hv{--k:0}
-.hv-n{display:flex;gap:4px;margin-bottom:12px}
-.hv-n i{flex:1;height:2px;border-radius:2px;overflow:hidden;background:rgba(23,44,80,.12)}
-.hv-n i::before{content:"";display:block;height:100%;background:var(--G);transform:scaleX(var(--p,0));transform-origin:left}
-.hv-l>li+li{margin-top:32px}
-.hv-a{position:relative;padding:24px 24px 56px;border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+/* ---- the problem: their day on a sheet, our answer slides over its foot ----
+   Sticky only, no script, so it stays with the finger. --m is how far the answer travels, --l how far it ends up over the sheet. */
+.hv{--m:64px;--l:40px}
+.hv>li+li{margin-top:40px}
+.hv-s::after{content:"";display:block;height:var(--m)}
+.hv-a{position:sticky;top:88px;padding:24px 24px 64px;border-radius:20px;background:#fff;box-shadow:var(--shadow)}
 .hv-a svg{display:block;width:72px;height:72px;margin-bottom:20px;fill:none;stroke:#7FA6FB;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .hv-a .f{fill:#fff}.hv-a .k{fill:#E9EFFE}.hv-a .kk{stroke:#386AF8}
 .hv-a h3{font:500 32px/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-1px}
 .hv-a .im-l{margin-top:16px}
 .hv-a p:last-child{margin-top:4px;font-size:16px;line-height:1.5}
-.hv-b{position:relative;margin:-32px 12px 0;padding:20px;border-radius:16px;background:#172C50;box-shadow:0 16px 36px rgba(23,44,80,.24)}
+.hv-b{position:relative;margin:calc(var(--l)*-1) 12px 0;padding:20px;border-radius:16px;background:#172C50;box-shadow:0 16px 36px rgba(23,44,80,.24)}
 .hv-b::before{content:"";position:absolute;left:9px;right:9px;top:0;height:2px;border-radius:2px;background:var(--G)}
 .hv-b .im-l{color:#A9BFFB}
 .hv-b p:last-child{margin-top:8px;font:500 18px/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px;color:#fff}
-/* held while the page moves on */
-.hv.live{height:calc(var(--h)*1px + var(--n)*var(--step)*1px)}
-.hv.live .hv-s{position:sticky;top:calc(64px + max(12px,(100svh - 64px - 84px - var(--h)*1px)/2))}
-.hv.live .hv-l{display:grid}
-.hv.live .hv-l>li{grid-area:1/1;margin:0;will-change:transform,opacity}
-.hv.live .hv-l>li:not(.on){visibility:hidden}
-.hv.live .hv-a{transform-origin:50% 0}
-@media (min-width:600px){.hv-s{max-width:560px;margin:0 auto}}
+@media (min-width:600px){.hv{max-width:560px;margin:0 auto}}
 
 /* ---- use cases: the player ---- */
 .pl-t{display:flex;gap:28px;margin:0 calc(var(--px)*-1) 20px;padding:0 var(--px);overflow-x:auto;scroll-padding:0 var(--px);scrollbar-width:none;overscroll-behavior-x:contain}
@@ -128,7 +120,7 @@
 .ib-s.go::before,.ib-s.go i{transition:transform .4s var(--E),width .4s var(--E)}
 .on .ib-s.hint :is(i,span){animation:ibN 1.2s var(--E) .6s 2}
 @keyframes ibN{40%{transform:translateX(20px)}}
-.done .ib-s{display:none}
+.done .ib-s{height:0;margin-bottom:0;opacity:0;visibility:hidden;transition:height .4s var(--E),margin .4s var(--E),opacity .3s,visibility 0s .4s}
 @media (max-width:359px){.ib-h small{flex-basis:100%;padding-left:28px}}
 
 /* ---- systems: around the assistant ---- */
@@ -188,7 +180,6 @@
 .la-f .lk{min-height:44px;align-items:center}
 
 /* ---- how we would start: MOVE ---- */
-.mv{--p:0}
 .mv .rk-sw{display:grid;grid-template-columns:1fr 1fr}
 .mv .rk-sw>button{min-height:44px;text-align:center}
 .mv-e{margin:16px 0 24px;font:500 13px/1.4 Inter,Arial,sans-serif;color:var(--mut2)}
@@ -198,7 +189,8 @@
 .mv li>b{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#F2F4F7;font:500 32px/1 'Space Grotesk',Arial,sans-serif;color:#8590A4;transition:color .5s var(--E),background .5s var(--E),transform .5s var(--E)}
 .mv li.on>b{background:#172C50;color:#fff}
 .mv li:not(:last-child)::before,.mv li:not(:last-child)::after{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:rgba(23,44,80,.1)}
-.mv li:not(:last-child)::after{background:var(--GV);transform:scaleY(var(--q,0));transform-origin:top}
+.mv li:not(:last-child)::after{background:var(--GV);transform:scaleY(0);transform-origin:top;transition:transform 1s var(--E) .2s}
+.mv li.on:not(:last-child)::after{transform:none}
 .mv h3{padding-top:12px;font:500 24px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px}
 .mv li p{margin-top:4px;font-size:16px;line-height:1.55}
 .mv-f{margin-top:32px;padding-top:20px;border-top:1px solid rgba(23,44,80,.12);font-size:15px;line-height:1.55}
@@ -209,8 +201,8 @@
 .ik>li{padding:28px 0;border-top:1px solid rgba(23,44,80,.12)}
 .ik>li:first-child{padding-top:0;border-top:0}
 .ik h3{font:500 26px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.7px;text-wrap:balance}
-.ik h3 span{color:#6B7790;transition:color .4s}
-.ik h3 .on{color:var(--ink)}
+.ik h3 span{color:#6B7790;transition:color .4s calc(var(--i)*60ms)}
+.ik .on h3 span{color:var(--ink)}
 .ik div{margin-top:12px}
 .ik p,.ik-f{font-size:15px;line-height:1.6}
 .ik .lk{min-height:44px;margin-top:4px;align-items:center}

@@ -1,5 +1,7 @@
 /* Industry pages on phones and tablets: what moves in each section. Runs only when that layout is on the page.
-   Uses RK.m (ds/rk-about-m.js: scroll, swap, keys, pick) and RK.pop (ds/rk-pop.js). Styles: industry-m.css. */
+   Uses RK.m (ds/rk-about-m.js: swap, keys, pick) and RK.pop (ds/rk-pop.js). Styles: industry-m.css.
+   Nothing here runs on every scroll step, on purpose: a phone scrolls ahead of its scripts, so anything tied to the
+   scroll position judders. Hold things with position: sticky, or add a class once and let CSS move it. */
 (function () {
   'use strict';
   var main = document.querySelector('main.im');
@@ -8,40 +10,18 @@
   var still = RK.m.still, clamp = RK.m.clamp;
   /** Calls fn(true) when el comes into view and fn(false) when it leaves. */
   function view(el, fn, t) { new IntersectionObserver(function (e) { fn(e[e.length - 1].isIntersecting); }, { threshold: t || 0.35 }).observe(el); }
+  /** Adds .on to each element once, when its top has come up to the given share of the screen. CSS does the moving. */
+  function once(els, share) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { root: document, rootMargin: '0px 0px -' + Math.round((1 - share) * 100) + '% 0px' });
+    els.forEach(function (x) { if (still) x.classList.add('on'); else io.observe(x); });
+  }
   var sizers = [];
   function size() { sizers.forEach(function (f) { f(); }); }
   var width = innerWidth;
   addEventListener('resize', function () { if (innerWidth !== width) { width = innerWidth; size(); } });
   if (document.fonts) document.fonts.ready.then(size);
-
-  /* the problem: scrolling brings our answer over each team's day, then the next team */
-  (function () {
-    if (still) return;
-    var box = $('#hv'), items = $$('.hv-l>li', box), marks = $$('.hv-n i', box), STEP = 300;
-    function measure() {
-      box.classList.remove('live');
-      var h = Math.max.apply(null, items.map(function (x) { return x.offsetHeight; })) + 14;
-      if (h > innerHeight - 100) return; /* too tall to hold still (a phone on its side): stays a list */
-      box.style.setProperty('--h', h); box.style.setProperty('--n', items.length); box.style.setProperty('--step', STEP);
-      box.classList.add('live'); draw();
-    }
-    function draw() {
-      if (!box.classList.contains('live')) { items.forEach(function (x) { x.style.cssText = ''; x.children[0].style.cssText = x.children[1].style.cssText = ''; }); return; }
-      var top = parseFloat(getComputedStyle(box.firstElementChild).top), at = (top - box.getBoundingClientRect().top) / STEP;
-      items.forEach(function (x, i) {
-        var p = at - i, last = i === items.length - 1, a = x.children[0], b = x.children[1];
-        var come = i ? clamp((p + 0.12) / 0.24) : 1, help = clamp((p - 0.2) / 0.3), leave = last ? 0 : clamp((p - 0.88) / 0.2);
-        marks[i].style.setProperty('--p', clamp(p));
-        x.classList.toggle('on', come > 0 && leave < 1);
-        x.style.opacity = Math.min(come, 1 - leave);
-        x.style.transform = 'translateY(' + ((1 - come) * 48 - leave * 48) + 'px)';
-        a.style.transform = 'scale(' + (1 - help * 0.03) + ')';
-        b.style.opacity = clamp(help * 2);
-        b.style.transform = 'translateY(' + (1 - help) * 72 + 'px)';
-      });
-    }
-    sizers.push(measure); measure(); RK.m.scroll(draw);
-  })();
 
   /* use cases: the player, and the drawer with everything about one */
   (function () {
@@ -189,7 +169,7 @@
     view(box, function (v) { seen = v; if (v && first) { first = false; show(cur); } else run(); });
   })();
 
-  /* how we would start: the line and the letters follow the scroll; the switch changes the example */
+  /* how we would start: each letter lights as it comes up the screen; the switch changes the example */
   (function () {
     var box = $('#mv'), tabs = $$('.rk-sw button', box), items = $$('li', box), words = $$('[data-o]', box);
     function pick(k) {
@@ -199,26 +179,17 @@
     }
     tabs.forEach(function (t, k) { t.addEventListener('click', function () { pick(k); }); });
     RK.m.keys(tabs[0].parentElement, pick);
-    if (still) { items.forEach(function (x) { x.classList.add('on'); x.style.setProperty('--q', 1); }); return; }
-    RK.m.scroll(function () {
-      var y = innerHeight * 0.6;
-      items.forEach(function (x) { var r = x.getBoundingClientRect(); x.classList.toggle('on', r.top < y); x.style.setProperty('--q', clamp((y - r.top - 56) / (r.height - 56))); });
-    });
+    once(items, 0.6);
   })();
 
   /* founders: each need inks in word by word as it comes up the screen */
   (function () {
     if (still) return;
-    var heads = $$('#ik h3');
-    heads.forEach(function (h) {
-      var words = h.textContent.split(' ');
-      h.replaceChildren.apply(h, words.reduce(function (l, w, i) { var s = document.createElement('span'); s.textContent = w; if (i) l.push(' '); l.push(s); return l; }, []));
+    var needs = $$('#ik>li');
+    needs.forEach(function (n) {
+      var h = $('h3', n), words = h.textContent.split(' ');
+      h.replaceChildren.apply(h, words.reduce(function (l, w, i) { var s = document.createElement('span'); s.textContent = w; s.style.setProperty('--i', i); if (i) l.push(' '); l.push(s); return l; }, []));
     });
-    RK.m.scroll(function () {
-      heads.forEach(function (h) {
-        var r = h.getBoundingClientRect(), k = clamp((innerHeight * 0.84 - r.top) / (innerHeight * 0.3)), n = h.children.length;
-        [].forEach.call(h.children, function (s, i) { s.classList.toggle('on', i < Math.ceil(k * n)); });
-      });
-    });
+    once(needs, 0.75);
   })();
 })();

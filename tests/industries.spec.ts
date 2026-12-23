@@ -113,3 +113,26 @@ test('words that name a use case or a drawing match one that exists', () => {
     expect(c.problem.cards, id).toHaveLength(4);
   }
 });
+
+/* A heading that shows, blinks off and fades back in is what made these pages feel broken on a phone. */
+test('nothing blinks off while a phone scrolls down the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/industries/healthcare');
+  const blinked = await page.evaluate(async () => {
+    const parts = [...document.querySelectorAll<HTMLElement>('main.im .rk-sh, main.im .hv li *, main.im .fq-i, main.im .rkw h2, main.im .nxc')];
+    const shown = new Set<HTMLElement>(), out = new Set<string>();
+    for (let last = -1; last !== scrollY; ) {
+      last = scrollY;
+      scrollBy({ top: 60, behavior: 'instant' });
+      await new Promise((r) => requestAnimationFrame(r));
+      for (const e of parts) {
+        const r = e.getBoundingClientRect(), o = Number(getComputedStyle(e).opacity);
+        if (r.bottom < 0 || r.top > innerHeight) shown.delete(e);
+        else if (o > 0.9) shown.add(e);
+        else if (o < 0.6 && shown.has(e)) out.add(e.className || e.tagName);
+      }
+    }
+    return [...out];
+  });
+  expect(blinked).toEqual([]);
+});
