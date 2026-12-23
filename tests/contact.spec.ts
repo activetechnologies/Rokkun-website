@@ -249,6 +249,8 @@ test('on a phone, choosing an office shows its card and moves the map', async ({
   await expect(cards.nth(1)).toBeVisible();
   await expect(cards.nth(1)).toContainText('160 City Road');
   await expect(cards.nth(0)).toBeHidden();
+  await page.locator('#ctTabs button').nth(2).click();
+  await expect(cards.nth(2)).toContainText('701 Tillery Street');
   expect(await place()).not.toBe(before);
   // the land is drawn, even though a small phone only ever shows part of the map
   await expect.poll(() => page.locator('#ctMap').evaluate((e) => {

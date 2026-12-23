@@ -5,7 +5,7 @@ import type { PageContent } from '../types';
 export const content = {
   meta: {
     title: 'Contact us · Rokkun',
-    description: 'Discuss an AI, software or data project with a Rokkun specialist. Offices in Bengaluru, London and the United States.',
+    description: 'Discuss an AI, software or data project with a Rokkun specialist. Offices in Bengaluru, London and Austin.',
   },
   sections: {
     hero: {
@@ -38,7 +38,7 @@ export const content = {
     },
     offices: {
       eyebrow: 'Our offices',
-      title: 'Bengaluru, London and the United States.',
+      title: 'Bengaluru, London and Austin.',
       lead: 'Our headquarters are in Bengaluru, India. We work with clients in more than eight countries.',
       hq: 'Headquarters',
       day: 'Day',
@@ -52,11 +52,11 @@ export const content = {
   },
 } as const satisfies PageContent;
 
-/** Offices. `lines` stays empty until the address is confirmed (open fact). `at` is latitude and longitude for the map; with no city it marks the country. */
+/** Offices. `at` is latitude and longitude for the map. */
 export const offices = [
-  { id: 'in', short: 'India', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', zone: '', hq: true, at: [12.9, 77.6] },
-  { id: 'uk', short: 'UK', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', zone: '', hq: false, at: [51.5, -0.1] },
-  { id: 'us', short: 'US', country: 'United States', city: '', lines: [] as string[], tz: 'America/New_York', zone: 'Eastern time', hq: false, at: [39, -97] },
+  { id: 'in', short: 'India', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', hq: true, at: [12.9, 77.6] },
+  { id: 'uk', short: 'UK', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', hq: false, at: [51.5, -0.1] },
+  { id: 'us', short: 'US', country: 'United States', city: 'Austin', lines: ['701 Tillery Street', 'Unit 12 1334', 'Austin, Texas 78702'], tz: 'America/Chicago', hq: false, at: [30.27, -97.74] },
 ];
 
 /** Words and rules the page's script uses. */
