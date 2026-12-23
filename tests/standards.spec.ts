@@ -3,8 +3,55 @@
  * check-rules.ts reads the stylesheets; this file reads the result, so a page style that wins over a shared one is caught too.
  * An exception needs a written reason in EXCEPTIONS and Akshay's approval.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { pages, widths } from './pages';
+
+/**
+ * Desktop: the two faint vertical lines must run down every section between the hero and the closing band, whichever
+ * stylesheet draws them. Read from the drawn page, so a new section or page type without them fails. Returns the sections without.
+ */
+async function sectionsWithoutGuides(page: Page): Promise<string[]> {
+  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand';
+  const count = await page.evaluate((hero) => {
+    const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
+      && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact');
+    all.forEach((s, i) => s.setAttribute('data-guide', String(i)));
+    return all.length;
+  }, HERO);
+  const missing: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const at = await page.evaluate((k) => {
+      const e = document.querySelector<HTMLElement>(`[data-guide="${k}"]`)!;
+      e.scrollIntoView({ behavior: 'instant', block: 'start' });
+      window.scrollBy({ top: -140, behavior: 'instant' });
+      const r = e.getBoundingClientRect();
+      return { name: e.id || e.className, top: Math.ceil(Math.max(140, r.top + 8)), bottom: Math.floor(Math.min(innerHeight - 8, r.bottom - 8)) };
+    }, i);
+    const height = at.bottom - at.top;
+    if (height < 20) continue;
+    await page.waitForTimeout(80);
+    for (const [side, x] of [['left', 136], ['right', 1288]] as const) {
+      const shot = (await page.screenshot({ clip: { x, y: at.top, width: 16, height } })).toString('base64');
+      const drawn = await page.evaluate(async (b64) => {
+        const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+        const canvas = new OffscreenCanvas(img.width, img.height);
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        const { data, width, height: rows } = ctx.getImageData(0, 0, img.width, img.height);
+        const light = (px: number, y: number) => data[(y * width + px) * 4] + data[(y * width + px) * 4 + 1] + data[(y * width + px) * 4 + 2];
+        let best = 0;
+        for (let px = 2; px < width - 2; px++) {
+          let n = 0;
+          for (let y = 0; y < rows; y++) if (Math.min(light(px - 2, y), light(px + 2, y)) - light(px, y) >= 9) n++;
+          best = Math.max(best, n);
+        }
+        return best / rows > 0.6;
+      }, shot);
+      if (!drawn) missing.push(`column-guides: #${at.name} (no ${side} line)`);
+    }
+  }
+  return missing;
+}
 
 /** "page path | check | selector the message names": reason */
 const EXCEPTIONS: Record<string, string> = {
@@ -144,6 +191,7 @@ for (const w of widths) {
       }, { size: SIZES[w.name as 'desktop' | 'phone'], phone: w.name === 'phone' });
 
       const found = await measure();
+      const guides = w.name === 'desktop' ? await sectionsWithoutGuides(page) : [];
       // open every tab, switch and row that opens, and measure again each time
       const n = await page.evaluate(() => {
         const all = [...document.querySelectorAll<HTMLElement>('section :is([role="tab"], button[aria-pressed], [role="radio"], summary, button[aria-expanded="false"])')]
@@ -177,7 +225,7 @@ for (const w of widths) {
       }
 
       const broken = found.filter((f) => !EXCEPTIONS[`${p.path} | ${f.check} | ${f.at}`]).map((f) => `${f.check}: ${f.at} (${f.saw})`);
-      expect([...new Set(broken)], 'see the rules at the top of tests/standards.spec.ts').toEqual([]);
+      expect([...new Set([...broken, ...guides])], 'see the rules at the top of tests/standards.spec.ts').toEqual([]);
     });
   }
 }

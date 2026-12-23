@@ -18,6 +18,10 @@
 .sec .sep{position:absolute;top:0;left:var(--px);right:var(--px);border-top:1.5px dashed var(--dash)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 var(--px)}
 @media (max-width:980px){.sec{padding:64px 0}}
+/* column guides: two faint vertical lines, 36px outside the content, on every section between the hero and the closing band.
+   Service and industry pages draw the same lines on .sec. tests/standards.spec.ts looks for them on every page. */
+.rk-ph-list,.lg-grid,.wp-wall{position:relative}
+@media (min-width:1240px){:is(.ab-band,.ab-faq,.rk-ph-list,.lg-grid,.wp-wall)::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 576px);width:1153px;box-sizing:border-box;border:solid rgba(23,44,80,.06);border-width:0 1px;pointer-events:none}.wp-wall::after{top:-28px;bottom:-112px}}
 /* ---------- text link ---------- */
 .lk{display:inline-flex;gap:6px;align-items:baseline;font:500 15px Inter,Arial,sans-serif;color:var(--acc);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .lk span{background:var(--G) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size .4s var(--E)}
