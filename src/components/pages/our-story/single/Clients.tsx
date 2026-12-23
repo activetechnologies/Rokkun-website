@@ -1,4 +1,5 @@
 /* our-story · single · section "clients". Words live in src/content/pages/our-story.ts. */
+import { href } from '@/lib/href';
 import { content } from '@/content/pages/our-story';
 import SvgPG2d4a3556 from '@/components/graphics/SvgPG2d4a3556';
 import SvgITCLimited3fe1b875 from '@/components/graphics/SvgITCLimited3fe1b875';
@@ -126,15 +127,15 @@ export default function Clients() {
             <span className="cw-il">{c.clients.industriesWeKnowBest}
             </span>
             <ul>
-              <li>{c.clients.realEstate}
+              <li><a className="rk-il" href={href('industry-real-estate')}>{c.clients.realEstate}</a>
               </li>
-              <li>{c.clients.fintech}
+              <li><a className="rk-il" href={href('industry-fintech')}>{c.clients.fintech}</a>
               </li>
-              <li>{c.clients.healthcare}
+              <li><a className="rk-il" href={href('industry-healthcare')}>{c.clients.healthcare}</a>
               </li>
               <li>{c.clients.supplyChain}
               </li>
-              <li>{c.clients.manufacturing}
+              <li><a className="rk-il" href={href('industry-manufacturing')}>{c.clients.manufacturing}</a>
               </li>
               <li>{c.clients.saaSAndAI}
               </li>

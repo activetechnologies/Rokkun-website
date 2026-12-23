@@ -37,6 +37,18 @@ Rokkun is based in Bengaluru, India. Contact: the contact page at /contact, or +
 - [Forward deployment engineering](https://www.rokkun.io/tech-startups/forward-deployment-engineering): Engineers who deploy your product at your customers.
 - [Build remote teams](https://www.rokkun.io/tech-startups/remote-engineering-teams): Senior remote engineers who join your team fast.
 
+## Industries
+
+- [Industries](https://www.rokkun.io/industries): The industries Rokkun builds AI and software for, and the everyday problems they share.
+- [Manufacturing](https://www.rokkun.io/industries/manufacturing): AI and software for manufacturers: quality checks, machine downtime, planning, quotes and a digital twin of a line.
+- [Healthcare](https://www.rokkun.io/industries/healthcare): AI and software for hospitals and clinics: insurance checks, visit notes, patient calls, early warnings and planning.
+- [Fintech](https://www.rokkun.io/industries/fintech): AI and software for lenders, banks and payment companies: fraud, AML, KYC, lending and customer support.
+- [Real estate](https://www.rokkun.io/industries/real-estate): AI and software for brokers, developers, owners and property managers: enquiries, leases, maintenance and new projects.
+- [Legal](https://www.rokkun.io/industries/legal): Private AI and software for law firms and in-house legal teams: contract review, research, intake and billing.
+- [Recruitment](https://www.rokkun.io/industries/recruitment): AI and software for recruitment agencies, staffing firms and hiring teams: sourcing, screening, scheduling and compliance.
+- [Education](https://www.rokkun.io/industries/education): AI and software for schools and universities: marking, admissions, student support and reports.
+- [Hospitality](https://www.rokkun.io/industries/hospitality): AI and software for hotels, resorts and restaurants: bookings, guest messages, pricing, housekeeping and events.
+
 ## About Rokkun
 
 - [Our story](https://www.rokkun.io/about/our-story): Who Rokkun is: an applied AI engineering studio in Bengaluru.

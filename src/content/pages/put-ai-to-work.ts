@@ -367,7 +367,7 @@ export const content = {
       environmentsInYourCloud: "Environments in your cloud, our cloud, or on your own hardware.",
       dataStaysInYour: "Data stays in your region, under your controls.",
       modelNeutral: "Model-neutral.",
-      weWorkWithOpenAI: "We work with OpenAI, Anthropic, Gemini and open models such as Llama, and choose by accuracy, speed and cost on your cases.",
+      weWorkWithOpenAI: "We work with OpenAI, Anthropic, Gemini and open models such as Llama, and choose by accuracy, speed and cost on your cases. See the use cases for [your industry](industries).",
       dataCantLeaveYour: "Data can't leave your environment?",
       privateAndSovereignAI: "Private and sovereign AI",
     },

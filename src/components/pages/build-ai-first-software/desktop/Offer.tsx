@@ -1,4 +1,5 @@
 /* build-ai-first-software · desktop · section "offer". Words live in src/content/pages/build-ai-first-software.ts. */
+import LinkedText from '@/components/shared/LinkedText';
 import { content } from '@/content/pages/build-ai-first-software';
 
 const c = content.sections;
@@ -292,7 +293,7 @@ export default function Offer() {
         <div className="bstrip" data-rv="">
           <p className="bs-vn">
             <b>{c.offer.buildBuyOrConnect}
-            </b>{" "}{c.offer.ifAProductAlready}
+            </b>{" "}<LinkedText text={c.offer.ifAProductAlready} />
           </p>
           <p className="bs-l">
             <a href="/ai-transformation/prepare-your-data-and-systems" className="lk">
