@@ -1,8 +1,7 @@
-/* rk-hero-ribs: inner page hero background (approved 23 Dec 2026): one flat, warm cream with faint glass ribs and a passing light.
-   rk-hero-ribs.js draws it; this cream shows first and wherever the drawing is not supported.
+/* rk-hero-ribs: the Horizon sky of rk-hero-sky.css behind faint glass ribs (approved 23 Dec 2026).
+   rk-hero-ribs.js draws it over the sky; where the drawing is not supported the sky shows as before.
    Load after rk-hero-sky.css, which keeps the layout and the navy text. */
-html body .hero,html body .hx,html body .ab-hero{background:#FCF3E1!important}
-html body .hero::before,html body .hx::before{display:none!important}
+html body .hero.rk-ribbed::before,html body .hx.rk-ribbed::before{display:none!important}
 html body .hero>canvas.rk-ribs,html body .ab-hero>canvas.rk-ribs,html body .hx:not(.hero)>canvas.rk-ribs{position:absolute;inset:0;z-index:0;display:block!important;width:100%;height:100%;pointer-events:none}
 /* How we work uses the About hero on phone and tablet */
 html body .ab-hero>.ab-w{position:relative;z-index:1}
