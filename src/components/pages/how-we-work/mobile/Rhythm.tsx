@@ -31,6 +31,7 @@ export default function Rhythm() {
       <div className="ab-w">
         <Head label={r.theRhythm} title={r.youSeeWorkingSoftware} intro={r.aSteadyRhythmSet} />
         <div className="hm-dl" id="hmD" data-rv="">
+          <p className="cp">{r.fourWorkingWeeks}<span>{r.sample}</span></p>
           <div className="dl">
             <svg viewBox="0 0 340 340" role="img" aria-label={r.illustrationFourWorkingWeeks2}>
               {Array.from({ length: 20 }, (_, d) => {

@@ -29,9 +29,10 @@ export default function Move() {
           <div className="hm-sg">
             <div className="hm-wd" role="tablist" aria-label={m.theFourStepsOf} id="hmW">
               {steps.map((s, i) => (
-                <button key={s.name} type="button" role="tab" id={`hmW${i}`} aria-controls={`hmP${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} aria-label={s.name}>
+                <button key={s.name} type="button" role="tab" id={`hmW${i}`} aria-controls={`hmP${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>
                   <b data-l={s.letter} aria-hidden="true">{s.letter}</b>
-                  <span aria-hidden="true"><i><svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg></i>{s.gate}</span>
+                  <em className="vh">{s.name}: </em>
+                  <span><i aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg></i>{s.gate}</span>
                 </button>
               ))}
             </div>
