@@ -1,6 +1,7 @@
 /**
  * The one "How we work" section, used on every page that shows steps (23 Dec 2026).
- * Desktop: columns under one gradient line. Phone and tablet: the same steps down a vertical line.
+ * Desktop: columns under one gradient line. Phone and tablet: one card that shows a step at a time, with a button
+ * that names the next step. Without JavaScript the card lists every step.
  * Styles and behaviour: assets/ds/rk-how.css and rk-how.js. A page passes its own words from its content file.
  */
 import type { CSSProperties, ReactNode } from 'react';
@@ -82,6 +83,54 @@ export function HowWeWorkDesktop({ children, ...p }: HowWeWorkProps & { children
   );
 }
 
+const ARROW = { next: 'M3 8h10M9 4l4 4-4 4', back: 'M13 8H3M7 4L3 8l4 4' };
+
+function Arrow({ to }: { to: keyof typeof ARROW }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d={ARROW[to]} />
+    </svg>
+  );
+}
+
+/** One step inside the phone card. */
+function CardStep({ step, i, of, ownLabel }: { step: HowStep; i: number; of: number; ownLabel: string }) {
+  return (
+    <li>
+      <p className="rkh-n">
+        <b>{`Step ${i + 1} of ${of}`}</b>
+        {step.tag && <em>{step.tag}</em>}
+      </p>
+      <h3>{step.title}</h3>
+      <p className="rkh-t">{step.text}</p>
+      {step.rows && (
+        <div className="rkh-two">
+          {step.rows.map((row) => (
+            <p key={row.label}>
+              <span>{row.label}</span> {row.text}
+            </p>
+          ))}
+        </div>
+      )}
+      <p className="rkh-own">
+        <i aria-hidden="true">
+          <svg viewBox="0 0 12 12">
+            <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+          </svg>
+        </i>
+        <span>
+          <small>{ownLabel}</small> {step.own}
+        </span>
+      </p>
+      {step.link && (
+        <p className="rkh-k">
+          <a href={step.link.href}><span>{step.link.label}</span> <i aria-hidden="true">→</i></a>
+        </p>
+      )}
+    </li>
+  );
+}
+
 export function HowWeWorkMobile({ children, ...p }: HowWeWorkProps & { children?: ReactNode }) {
   return (
     <section className={p.grey ? 's gy rkh' : 's wh rkh'} id={p.id} data-ch={p.eyebrow}>
@@ -91,9 +140,18 @@ export function HowWeWorkMobile({ children, ...p }: HowWeWorkProps & { children?
           <h2 className="h2 kt">{p.title}</h2>
           <p className="ld rv">{p.intro}</p>
         </div>
-        <ol className="rkh-v">
-          {p.steps.map((step, i) => <Step key={step.title} step={step} i={i} ownLabel={p.ownLabel} />)}
-        </ol>
+        <div className="rkh-c" style={{ '--n': p.steps.length } as CSSProperties}>
+          <div className="rkh-pg" aria-hidden="true">
+            {p.steps.map((step, i) => <i key={step.title} style={{ '--i': i } as CSSProperties} />)}
+          </div>
+          <ol className="rkh-v" aria-live="polite">
+            {p.steps.map((step, i) => <CardStep key={step.title} step={step} i={i} of={p.steps.length} ownLabel={p.ownLabel} />)}
+          </ol>
+          <div className="rkh-ft">
+            <button type="button" className="rkh-bk" aria-label="Previous step"><Arrow to="back" /></button>
+            <button type="button" className="rkh-nx"><span>{`Next: ${p.steps[1].title}`}</span><Arrow to="next" /></button>
+          </div>
+        </div>
         {p.note && <p className="rkh-f rv">{p.note}</p>}
         {children}
       </div>
