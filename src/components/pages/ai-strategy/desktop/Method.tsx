@@ -19,7 +19,7 @@ export default function Method() {
           <b style={{ "color": "var(--ink)", "fontWeight": "600" }}>{c.method.mostAIStrategiesStop}
           </b>{" "}{c.method.eachPhaseEndsIn}
         </p>{" "}
-        <p style={{ "margin": "20px 0 0", "fontSize": "14px", "color": "var(--mut2)" }}>{c.method.ideasOutsideScopeGo}
+        <p style={{ "margin": "20px 0 0", "fontSize": "13px", "color": "var(--mut2)" }}>{c.method.ideasOutsideScopeGo}
         </p>{" "}
         <div className="mpanel" role="tabpanel" id="mpanel" aria-live="polite" data-rv="" />{" "}
       </div>{" "}

@@ -1,6 +1,7 @@
 /* home · single · section "outcome". Words live in src/content/pages/home.ts. */
 import { content } from '@/content/pages/home';
 import { asset } from '@/lib/assets';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -110,7 +111,24 @@ export default function Outcome() {
               </span>{" "}
             </span>
           </button>
-        </div>{" "}
+        </div>
+<OpenRows className="pl-rows">
+<OpenRow group="outcome" n="01" title={c.outcome.builtToTheHighest} open>
+<p>{c.outcome.trustedByBayArea}</p>
+<p className="pl-rk">{c.outcome.whatItMeansFor}</p>
+<p>{c.outcome.bayAreaFoundersExpect}</p>
+</OpenRow>
+<OpenRow group="outcome" n="02" title={c.outcome.returnYouCanMeasure}>
+<p>{c.outcome.successMeasuresAgreedUp}</p>
+<p className="pl-rk">{c.outcome.whatItMeansFor}</p>
+<p>{c.outcome.weAgreeTheNumber}</p>
+</OpenRow>
+<OpenRow group="outcome" n="03" title={c.outcome.partnersForTheLong}>
+<p>{c.outcome.s37MonthAverageEngagement}</p>
+<p className="pl-rk">{c.outcome.whatItMeansFor}</p>
+<p>{c.outcome.clientsStayWithUs}</p>
+</OpenRow>
+</OpenRows>{" "}
       </div>
     </section>
   );

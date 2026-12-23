@@ -819,7 +819,7 @@ html body .logo sup{right:auto;left:178px;top:7px;font-size:11px}
 .bt .q{margin:0;font:500 16px/1.4 'Space Grotesk',Arial,sans-serif;color:var(--acc)}
 .bt-ui{flex:1;margin:22px 0 20px;min-height:190px}
 .bt-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px;padding-top:16px;border-top:1px solid rgba(23,44,80,.08)}
-.bw{margin:0;font:500 14px/1.5 Inter,Arial,sans-serif;color:var(--ink)}
+.bw{margin:0;font:500 13px/1.5 Inter,Arial,sans-serif;color:var(--ink)}
 .bw .lb{display:block;margin:0 0 2px;font-size:12px}
 .bw .more{color:var(--acc);white-space:nowrap}
 .bt-more{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 14px;border-radius:4px;border:1px solid rgba(23,44,80,.16);background:#fff;cursor:pointer;font:500 14px Inter,Arial,sans-serif;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
@@ -908,15 +908,6 @@ html body .logo sup{right:auto;left:178px;top:7px;font-size:11px}
 
 /* closing card sized like the homepage */
 .mos{padding:72px 20px!important}
-.nxc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;max-width:920px;margin:0 auto!important;padding:40px 48px}
-.nxc .eb{margin-bottom:16px}
-.nxc h2{margin:0;font:500 32px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.6px;color:var(--ink);text-wrap:balance}
-.nxc-t{margin:0 0 20px;font-size:15px;line-height:1.6}
-.nxc-n{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--mut2)}
-.nxc-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(23,44,80,.08);font-size:14px;color:var(--mut2)}
-.nxc-k .lk{font-size:14px}
-@media (max-width:860px){.nxc{grid-template-columns:1fr;padding:30px 24px 32px}.nxc h2{font-size:28px}}
-@media (max-width:480px){.nxc-k{flex-direction:column;gap:10px}.nxc-k>span[aria-hidden]{display:none}}
 /* closing data mosaic */
 .mos{position:relative;overflow:hidden;background:#fff;isolation:isolate}
 .mosaic{position:absolute;inset:0;width:100%;height:100%;z-index:0}

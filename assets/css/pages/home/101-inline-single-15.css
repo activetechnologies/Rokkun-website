@@ -2,7 +2,7 @@
 .wk-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;padding-top:96px;padding-bottom:96px;align-items:start}
 .wk-side{position:sticky;top:120px;align-self:start}
 .wk-side .h2{font-size:40px;margin:14px 0 18px}
-.wk-sub{font-size:16px;line-height:1.6;margin:0 0 40px;max-width:460px}
+.wk-sub{font-size:15px;line-height:1.6;margin:0 0 40px;max-width:460px}
 .wk-boutique{background:#172C50;border-radius:22px;padding:32px;color:#C9D3E6}
 .wk-bq{font:600 26px/1.2 Space Grotesk,Arial,sans-serif;color:#FFFFFF;margin-bottom:14px;letter-spacing:-.3px}
 .wk-bq span{color:#A9BFFB}

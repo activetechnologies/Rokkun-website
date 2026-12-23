@@ -8,10 +8,13 @@ export default function Contact() {
     <section className="ab-close" id="contact">{" "}
       <canvas id="crCv" aria-hidden="true" />{" "}
       <div className="ab-w" data-rv="">{" "}
+        <div>
         <span className="ab-k">{c.contact.yourNextStep}
         </span>{" "}
         <h2>{c.contact.noRoleThatFits}
-        </h2>{" "}
+        </h2>
+        </div>
+        <div>
         <p className="ab-intro">{c.contact.sendAShortNote}
         </p>{" "}
         <a href="#apply" className="btn" data-apply="">
@@ -25,6 +28,7 @@ export default function Contact() {
         </a>{" "}
         <p className="ab-note">{c.contact.fiveMinutesYourDetails}
         </p>{" "}
+        </div>
       </div>{" "}
     </section>
   );

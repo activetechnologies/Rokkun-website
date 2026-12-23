@@ -1,6 +1,6 @@
 /* Contact page: page-only components (prefix ct-). Theme and shared pieces: ds/rk-about css (About kit). */
 .ct-hero .ab-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(48vw,560px));gap:clamp(40px,4.4vw,64px);align-items:center}
-.ab-hero.ct-hero h1{font-size:clamp(44px,min(4.9vw,9.4vh),72px);line-height:1}
+.ab-hero.ct-hero h1{font-size:clamp(44px,min(4.3vw,9.4vh),62px);line-height:1}
 .ab-hero.ct-hero h1 span{display:block}
 .ab-hero.ct-hero .ab-lead{max-width:480px;text-wrap:balance}
 
@@ -16,6 +16,7 @@
 .ct-h{margin:0;font:500 20px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.3px}
 /* the choices: real radio buttons in boxes; the chosen one is filled with a darker name */
 .ct-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;margin:0 0 24px;padding:0;border:0}
+@media (min-width:981px){.ct-needs{grid-template-columns:minmax(224px,1fr) minmax(0,1fr)}}
 .ct-needs legend,.ct-f label{display:block;margin-bottom:8px;padding:0;font:500 15px/1.4 Inter,Arial,sans-serif;color:#172C50}
 .ct-needs label{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid #8590A4;border-radius:4px;background:#fff;font:400 15px/1.4 Inter,Arial,sans-serif;color:#4A5872;cursor:pointer;transition:background .25s var(--E),border-color .25s var(--E),color .25s var(--E)}
 .ct-needs label:has(small){grid-column:1/-1}
@@ -172,7 +173,6 @@ blockquote.ct-sum{max-height:120px;overflow:auto;white-space:pre-wrap}
 /* ---------- careers, partners and investors ---------- */
 .ct-ot.ab-band{padding:80px 0}
 .ct-ot .ab-w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px}
-#main .ab-h2{font-size:48px;line-height:1.08;letter-spacing:-1.3px}
 .ct-ot ul{margin:0;padding:0;list-style:none;border-top:1px solid rgba(23,44,80,.12)}
 .ct-ot li{border-bottom:1px solid rgba(23,44,80,.12)}
 .ct-ot a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px;color:#172C50;text-decoration:none;transition:background .25s var(--E)}
@@ -187,7 +187,6 @@ blockquote.ct-sum{max-height:120px;overflow:auto;white-space:pre-wrap}
 
 @media (max-width:980px){
  .ct-ot.ab-band{padding:64px 0}
- #main .ab-h2{font-size:36px;letter-spacing:-1px}
  .ct-ot .ab-w{grid-template-columns:minmax(0,1fr)}
  .ct-hero .ab-w{grid-template-columns:minmax(0,1fr);gap:48px}
  .ab-hero.ct-hero{padding-top:128px}
@@ -216,8 +215,6 @@ blockquote.ct-sum{max-height:120px;overflow:auto;white-space:pre-wrap}
 }
 @media (max-width:640px){
  .ct-needs small{display:block;margin-left:0}
- #main .ab-h2{font-size:32px;line-height:1.15;letter-spacing:-.8px}
- #main .ab-intro{font-size:16px}
  .ct-ot .ab-w{gap:24px}
  .ct-ot a{gap:16px;padding:16px 0}
  .ct-lock{overflow:hidden}

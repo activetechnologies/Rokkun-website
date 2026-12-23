@@ -1,5 +1,6 @@
 /* how-we-work · mobile · section "ways". Words live in src/content/pages/how-we-work.ts. */
 import { content } from '@/content/pages/how-we-work';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -15,20 +16,11 @@ export default function Ways() {
           <p className="ld rv">{c.ways.fourWaysToWork2}
           </p>
         </div>{" "}
-        <div className="rk-ct rv">
-          <div className="rk-ct-tr" tabIndex={-1} aria-label={c.ways.fourWaysToWork3}>
-            <article className="rk-ct-c" data-k="0">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"01"}
-                  </b>{" "}{c.move.s04}
-                  <em className="rk-ct-tg">{c.ways.forAITransformation}
-                  </em>
+        <OpenRows>
+<OpenRow group="ways-1" n="01" title={c.ways.outcomeBased} tag={c.ways.forAITransformation} open>
+<p className="wcm-w">{c.ways.growingEnterprises}
                 </p>
-                <p className="wcm-w">{c.ways.growingEnterprises}
-                </p>
-                <h3>{c.ways.outcomeBased}
-                </h3>
+                
                 <p className="rk-ct-d">{c.ways.youPayForAgents}
                 </p>
                 <div className="wcm-x">
@@ -60,18 +52,11 @@ export default function Ways() {
                     </svg>
                   </a>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="1">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"02"}
-                  </b>{" "}{c.move.s04}
+</OpenRow>
+<OpenRow group="ways-1" n="02" title={c.ways.fixedScopeProject}>
+<p className="wcm-w">{c.ways.aDefinedScope}
                 </p>
-                <p className="wcm-w">{c.ways.aDefinedScope}
-                </p>
-                <h3>{c.ways.fixedScopeProject}
-                </h3>
+                
                 <p className="rk-ct-d">{c.ways.scopeTimelineAndPrice}
                 </p>
                 <div className="wcm-x">
@@ -103,18 +88,11 @@ export default function Ways() {
                     </svg>
                   </a>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="2">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"03"}
-                  </b>{" "}{c.move.s04}
+</OpenRow>
+<OpenRow group="ways-1" n="03" title={c.ways.timeAndMaterials}>
+<p className="wcm-w">{c.ways.aMovingRoadmap}
                 </p>
-                <p className="wcm-w">{c.ways.aMovingRoadmap}
-                </p>
-                <h3>{c.ways.timeAndMaterials}
-                </h3>
+                
                 <p className="rk-ct-d">{c.ways.sprintBySprintWith}
                 </p>
                 <div className="wcm-x">
@@ -146,18 +124,11 @@ export default function Ways() {
                     </svg>
                   </a>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="3">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"04"}
-                  </b>{" "}{c.move.s04}
+</OpenRow>
+<OpenRow group="ways-1" n="04" title={c.ways.dedicatedTeam}>
+<p className="wcm-w">{c.ways.yourTeamMoreEngineers}
                 </p>
-                <p className="wcm-w">{c.ways.yourTeamMoreEngineers}
-                </p>
-                <h3>{c.ways.dedicatedTeam}
-                </h3>
+                
                 <p className="rk-ct-d">{c.ways.seniorEngineersInsideYour}
                 </p>
                 <div className="wcm-x">
@@ -189,24 +160,8 @@ export default function Ways() {
                     </svg>
                   </a>
                 </div>
-              </div>
-            </article>
-          </div>
-          <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.move.previous}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M13 8H3M7 4L3 8l4 4" />
-              </svg>
-            </button>
-            <button type="button" className="rk-ct-nx" aria-label={c.move.next}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </button>
-            <span className="rk-ct-cn">{c.move.s1Of4}
-            </span>
-          </div>
-        </div>{" "}
+</OpenRow>
+</OpenRows>{" "}
         <div className="obp" id="obp" data-s="y">{" "}
           <div className="obp-l">
             <span className="obp-tag">{c.ways.forGrowingEnterprisesOn}

@@ -20,7 +20,7 @@ export default function Rhythm() {
         </div>{" "}
         <div className="rhx" id="rhx" data-rh={"[{\"m\": \"demo\", \"w\": \"Your sponsor or product owner, our tech lead\", \"t\": \"The weekly report\"}, {\"m\": \"stand\", \"w\": \"The team, and your product owner when it helps\", \"t\": \"Blockers raised the same day\"}, {\"m\": \"plan\", \"w\": \"Your product owner, our tech lead and engineers\", \"t\": \"An agreed sprint plan\"}, {\"m\": \"rel\", \"w\": \"Our engineers, with your sign-off\", \"t\": \"Release notes your team can read in minutes\"}, {\"m\": \"steer\", \"w\": \"Your sponsor, our engagement lead\", \"t\": \"Decisions, logged\"}]"}>{" "}
           <div className="rhx-lf" data-rv="">
-            <ol className="rhx-l" role="tablist" aria-orientation="vertical" aria-label={c.rhythm.meetings}>
+            <ol className="rhx-l rk-pick" role="tablist" aria-orientation="vertical" aria-label={c.rhythm.meetings}>
               <i className="rhx-rl" aria-hidden="true">
                 <i />
               </i>

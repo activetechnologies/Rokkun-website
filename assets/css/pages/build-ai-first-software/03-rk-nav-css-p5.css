@@ -7,7 +7,7 @@
 .mg4 .qc h3{margin-bottom:10px}
 .mg4 .mt{margin:0 0 20px!important;display:block!important;font-size:15px;line-height:1.55;color:var(--body)}
 .mg4 .mfit{margin-top:auto!important;display:block!important;padding-top:14px;border-top:1px solid rgba(23,44,80,.08)}
-.mg4 .mfit span{display:block;font:500 12px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
+.mg4 .mfit span{display:block;font:500 13px Inter,Arial,sans-serif;color:#56627A;margin-bottom:2px}
 .mg4 .mfit b{font:500 15px Inter,Arial,sans-serif;color:var(--ink)}
 .mg4.mg3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .qproof-s b{white-space:nowrap}

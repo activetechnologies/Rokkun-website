@@ -4,7 +4,7 @@ html body .cs8{margin:56px 0 8px}
 html body .cs8-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 20px}
 html body .cs8-h p{margin:0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 html body .cs8-h b{font:500 20px 'Space Grotesk',Arial,sans-serif;color:var(--ink);letter-spacing:-.3px}
-html body .cs8-h p span{font:400 14px Inter,Arial,sans-serif;color:#6B7790}
+html body .cs8-h p span{font:400 15px Inter,Arial,sans-serif;color:#6B7790}
 html body .cs8-rp{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;font:500 14px Inter,Arial,sans-serif;color:#143DB2}
 html body .cs8-rp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 html body .cs8-rp:hover{text-decoration:underline;text-underline-offset:3px}
@@ -98,7 +98,7 @@ html body .cs8-sp li.dn::after{width:100%}
 html body .cs8-sp li.on::after{width:var(--f,0%)}
 html body .cs8-sp small{font:500 12px Inter,Arial,sans-serif;color:#8590A4}
 html body .cs8-sp b{font:500 18px 'Space Grotesk',Arial,sans-serif;color:#8590A4;transition:color .3s}
-html body .cs8-sp span{grid-column:2;margin-top:4px;font:400 14px/1.5 Inter,Arial,sans-serif;color:#6B7790}
+html body .cs8-sp span{grid-column:2;margin-top:4px;font:400 15px/1.5 Inter,Arial,sans-serif;color:#6B7790}
 html body .cs8-sp li.on small,html body .cs8-sp li.dn small{color:#143DB2}
 html body .cs8-sp li.on b,html body .cs8-sp li.dn b{color:var(--ink)}
 html body .cs8-sp li.on span{color:#4A5568}

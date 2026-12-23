@@ -95,7 +95,7 @@ footer nav{display:flex;gap:24px;flex-wrap:wrap}
 .nav ul{display:flex;align-items:center;gap:32px;list-style:none;margin:0;padding:0;font:500 15px/1 Inter,Arial,sans-serif;color:#172C50}
 @media (max-width:1000px){
  .g3,.g4,.hero-grid,.sec-grid,.edge-top,.steps,.papers,.pairs{grid-template-columns:1fr}
- .g2{grid-template-columns:1fr} h1{font-size:44px} .h2{font-size:34px}
+ .g2{grid-template-columns:1fr} h1{font-size:44px} .h2{font-size:32px}
  .nav ul li:not(:last-child){display:none}
 }
 /* Global consistency pass: one spacing scale, two heading tiers, one eyebrow style */
@@ -109,7 +109,7 @@ body section .h2{font-size:44px;line-height:1.1;margin:14px 0 16px}
 body section#startups .h2,body section#startups .sx-panel .h2,body section.cz .cz-top h2,body section#contact .cz-top h2{font-size:32px;line-height:1.15}
 body section#startups .sx-panel .h2{margin:8px 0 0}
 body .eyebrow{font-size:12px;letter-spacing:2px;line-height:1}
-@media (max-width:900px){body section{padding:56px 0}body section.hero{padding:56px 0 64px}body section .h2{font-size:34px}body section#startups .h2,body section.cz .cz-top h2{font-size:28px}}
+@media (max-width:900px){body section{padding:56px 0}body section.hero{padding:56px 0 64px}body section .h2{font-size:32px}body section#startups .h2,body section.cz .cz-top h2{font-size:28px}}
 body section#edge .h2{font-size:44px}
 body section#startups{padding:56px 0}
 body section.hero{padding:80px 0}

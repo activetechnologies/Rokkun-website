@@ -300,7 +300,6 @@ var VZ={};
  deck(o,function(i){act=i;sync()});
  new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v!==vis){vis=v;sync()}},{threshold:.3}).observe(o);
  if(RM){$('.vz-rank',o).classList.add('sorted');$$('.rr',o).forEach(function(r,i){r.style.setProperty('--r',i);$('b',r).style.setProperty('--g2',1)})}})();
-track($('#vtr'));
 
 /* ===== v6: tracing beam ===== */
 (function(){var bm=$('#bm');if(!bm)return;var t=$('.bm-t',bm),bi=$$('.bi',bm);

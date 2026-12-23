@@ -1,5 +1,6 @@
 /* product-engineering · mobile · section "reeng". Words live in src/content/pages/product-engineering.ts. */
 import { content } from '@/content/pages/product-engineering';
+import OpenRows, { OpenRow } from '@/components/shared/OpenRows';
 
 const c = content.sections;
 
@@ -15,17 +16,9 @@ export default function Reeng() {
           <p className="ld rv">{c.reeng.bigBangRewritesStall}
           </p>
         </div>{" "}
-        <div className="rk-ct rv">
-          <div className="rk-ct-tr" tabIndex={-1} aria-label={c.reeng.stagesOfReEngineering}>
-            <article className="rk-ct-c" data-k="0">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"01"}
-                  </b>{" "}{c.reeng.s04}
-                </p>
-                <h3>{c.reeng.map}
-                </h3>
-                <p className="rk-ct-d">{c.reeng.weReadTheCode}
+        <OpenRows>
+<OpenRow group="reeng-1" n="01" title={c.reeng.map} open>
+<p className="rk-ct-d">{c.reeng.weReadTheCode}
                 </p>
                 <div className="rgw">
                   <p>
@@ -41,8 +34,7 @@ export default function Reeng() {
                     </b>
                   </p>
                 </div>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -208,17 +200,9 @@ export default function Reeng() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="1">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"02"}
-                  </b>{" "}{c.reeng.s04}
-                </p>
-                <h3>{c.reeng.protect}
-                </h3>
-                <p className="rk-ct-d">{c.reeng.beforeAnythingMovesWe}
+              </div></OpenRow>
+<OpenRow group="reeng-1" n="02" title={c.reeng.protect}>
+<p className="rk-ct-d">{c.reeng.beforeAnythingMovesWe}
                 </p>
                 <div className="rgw">
                   <p>
@@ -234,8 +218,7 @@ export default function Reeng() {
                     </b>
                   </p>
                 </div>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -401,17 +384,9 @@ export default function Reeng() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="2">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"03"}
-                  </b>{" "}{c.reeng.s04}
-                </p>
-                <h3>{c.reeng.replace}
-                </h3>
-                <p className="rk-ct-d">{c.reeng.eachPainfulModuleIs}
+              </div></OpenRow>
+<OpenRow group="reeng-1" n="03" title={c.reeng.replace}>
+<p className="rk-ct-d">{c.reeng.eachPainfulModuleIs}
                 </p>
                 <div className="rgw">
                   <p>
@@ -427,8 +402,7 @@ export default function Reeng() {
                     </b>
                   </p>
                 </div>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -594,17 +568,9 @@ export default function Reeng() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-            <article className="rk-ct-c" data-k="3">
-              <div className="rk-ct-t">
-                <p className="rk-ct-n">
-                  <b>{"04"}
-                  </b>{" "}{c.reeng.s04}
-                </p>
-                <h3>{c.reeng.retire}
-                </h3>
-                <p className="rk-ct-d">{c.reeng.onceTheNewPart}
+              </div></OpenRow>
+<OpenRow group="reeng-1" n="04" title={c.reeng.retire}>
+<p className="rk-ct-d">{c.reeng.onceTheNewPart}
                 </p>
                 <div className="rgw">
                   <p>
@@ -620,8 +586,7 @@ export default function Reeng() {
                     </b>
                   </p>
                 </div>
-              </div>
-              <div className="rk-ct-s" aria-hidden="true">
+<div className="rk-ct-s" aria-hidden="true">
                 <div className="rk-ct-bar">
                   <span className="rk-ct-dots">
                     <i />
@@ -787,24 +752,8 @@ export default function Reeng() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </article>
-          </div>
-          <div className="rk-ct-ctl">
-            <button type="button" className="rk-ct-pv" aria-label={c.reeng.previous}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M13 8H3M7 4L3 8l4 4" />
-              </svg>
-            </button>
-            <button type="button" className="rk-ct-nx" aria-label={c.offer.next}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" />
-              </svg>
-            </button>
-            <span className="rk-ct-cn">{c.reeng.s1Of4}
-            </span>
-          </div>
-        </div>{" "}
+              </div></OpenRow>
+</OpenRows>{" "}
         <div className="rgo rv">
           <p className="rgo-h">{c.reeng.threeWaysToModernise}
           </p>

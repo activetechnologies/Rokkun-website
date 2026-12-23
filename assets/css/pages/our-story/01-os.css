@@ -8,7 +8,7 @@
 
 /* calm bands: white, one dashed separator between sections */
 .os-band{background:#fff}
-.os-band+.os-band::before{content:"";position:absolute;top:0;left:50%;width:min(1160px,calc(100% - 80px));transform:translateX(-50%);border-top:1.5px dashed #D3DAE6}
+.os-band+.os-band::before{content:"";position:absolute;top:0;left:50%;width:min(1080px,calc(100% - 80px));transform:translateX(-50%);border-top:1.5px dashed #D3DAE6}
 .rk-faq.os-band{position:relative}
 .os-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:40px;font:400 15px/1.4 Inter,Arial,sans-serif;color:#56627A}
 .os .ab-lk{min-height:36px;align-items:center}
@@ -31,8 +31,8 @@
 .rc-l b{grid-row:1/3;display:flex;align-items:baseline;gap:2px;font:500 56px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-2px;color:#4A5872;font-variant-numeric:tabular-nums;transition:color .25s var(--E)}
 .rc-l b em{font:500 26px/1 'Space Grotesk',Arial,sans-serif;font-style:normal;letter-spacing:0;color:var(--blue)}
 .rc-l li:hover b{color:var(--ink)}
-.rc-t{font:500 17px/1.35 Inter,Arial,sans-serif;color:var(--ink)}
-.rc-d{margin-top:4px;font:400 14px/1.45 Inter,Arial,sans-serif;color:var(--mut)}
+.rc-t{font:500 15px/1.35 Inter,Arial,sans-serif;color:var(--ink)}
+.rc-d{margin-top:4px;font:400 15px/1.45 Inter,Arial,sans-serif;color:var(--mut)}
 
 /* ---------- 3 · why we exist ---------- */
 .aw-g{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:72px;align-items:center}
@@ -103,12 +103,12 @@
 .ap-tx{display:flex;flex-direction:column;gap:4px}
 .ap-tx b{font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;color:var(--ink);transition:transform .25s var(--E)}
 .ap-c:hover .ap-tx b{transform:translateX(4px)}
-.ap-tx span{font:400 14px/1.45 Inter,Arial,sans-serif;color:var(--body)}
+.ap-tx span{font:400 15px/1.45 Inter,Arial,sans-serif;color:var(--body)}
 .ap-cn{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;aspect-ratio:4/5;padding:24px;border-radius:16px;background:#F7F8FB;box-shadow:inset 0 0 0 1px rgba(23,44,80,.06)}
 .ap-cn svg{width:64px;height:64px;margin-bottom:auto;fill:#fff;stroke:#7FA6FB;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ap-cn svg .k{fill:#E9EFFE;stroke:#386AF8}
 .ap-cn b{font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;color:var(--ink)}
-.ap-cn span{font:400 14px/1.5 Inter,Arial,sans-serif;color:var(--body)}
+.ap-cn span{font:400 15px/1.5 Inter,Arial,sans-serif;color:var(--body)}
 #people .os-more{margin-top:8px}
 
 /* ---------- 6 · what we believe ---------- */
@@ -160,8 +160,8 @@
 .zs-t small{font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#6B7790}
 .zs.c .zs-t small{color:var(--blue)}
 .zs-t b{font:500 18px/1.15 'Space Grotesk',Arial,sans-serif;color:var(--ink);text-wrap:balance}
-.zs-t em{font:500 12px/1.2 Inter,Arial,sans-serif;font-style:normal;color:var(--body)}
-.zs-d{font:400 14px/1.4 Inter,Arial,sans-serif;color:var(--body)}
+.zs-t em{font:500 13px/1.2 Inter,Arial,sans-serif;font-style:normal;color:var(--body)}
+.zs-d{font:400 15px/1.4 Inter,Arial,sans-serif;color:var(--body)}
 
 /* ---------- 10 · closing: kit frame on white, with the chain pattern ---------- */
 .os-close{background:#F2F4F7}
@@ -220,7 +220,7 @@
  .rc-t{font-size:15px}.rc-d{font-size:13px}
  .aw-ch{padding:16px}
  .as-c h3{font-size:26px;letter-spacing:-.5px}
- .as-d{font-size:16px}
+ .as-d{font-size:15px}
  .ap-l{gap:24px 16px}
  .ap-tx b{font-size:17px}.ap-tx span{font-size:13px}
  .ap-cn{padding:16px;aspect-ratio:auto}.ap-cn svg{width:44px;height:44px}.ap-cn b{font-size:17px}.ap-cn span{font-size:13px}
@@ -349,7 +349,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 #numbers .rc-big{margin-top:36px;align-items:flex-end;gap:18px}
 #numbers .rc-big>span{background:linear-gradient(100deg,#172C50 0%,#172C50 38%,#143DB2 70%,#386AF8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 #numbers .rc-big em{padding-bottom:14px;font-size:24px;line-height:1.15;color:#172C50}
-#numbers .rc-yl{margin-top:20px;max-width:400px;font-size:16px}
+#numbers .rc-yl{margin-top:20px;max-width:400px;font-size:15px}
 .rc-ru{margin-top:40px}
 .rc-tk{position:relative;display:flex;justify-content:space-between;align-items:flex-end;height:22px;border-bottom:1px solid rgba(23,44,80,.18)}
 .rc-tk i{width:1px;height:8px;background:rgba(23,44,80,.22);transition:background .4s var(--E) calc(var(--k) * 60ms),height .4s var(--E) calc(var(--k) * 60ms)}

@@ -113,21 +113,21 @@ export default function LegalPage({ routeId, doc }: { routeId: string; doc: Lega
           ))}
         </div>
       </div>
-      <section className="lg-end" id="contact">
+      <section className="ab-close lg-end" id="contact">
         <div className="ab-w">
           <div>
             <span className="ab-k">{L.contactKicker}</span>
             <h2>{doc.contact.title}</h2>
-            <p>{doc.contact.text}</p>
           </div>
           <div className="lg-act">
+            <p className="ab-intro">{doc.contact.text}</p>
             <a href={href('contact')} className="btn">
               <span className="btn-lb">{L.contactButton}</span>
               <i aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
               </i>
             </a>
-            <p>{L.call} <a href={`tel:${company.contactPhone}`}>{company.contactPhoneDisplay}</a></p>
+            <p className="ab-note">{L.call} <a href={`tel:${company.contactPhone}`}>{company.contactPhoneDisplay}</a></p>
           </div>
         </div>
       </section>

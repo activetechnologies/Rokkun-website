@@ -61,7 +61,7 @@ export default function Roles() {
           </div>{" "}
         </div>{" "}
         <div className="cr-tools">{" "}
-          <div className="cr-pills" id="crPills" role="group" aria-label={c.roles.team} />{" "}
+          <div className="cr-pills rk-sw" id="crPills" role="group" aria-label={c.roles.team} />{" "}
           <div className="cr-fs">{" "}
             <label className="vh" htmlFor="crQ">{c.roles.searchRoles}
             </label>

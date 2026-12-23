@@ -34,13 +34,3 @@
   });
  });
 })();
-/* outcomes carousel dots (tablet + phone) */
-(function(){
- var g=document.querySelector('#outcome .pl-grid'); if(!g) return;
- var cells=g.querySelectorAll('.pl-cell'), d=document.createElement('div'); d.className='pl-dots'; d.setAttribute('aria-hidden','true');
- cells.forEach(function(){ d.appendChild(document.createElement('i')); }); g.after(d);
- function upd(){ var i=Math.round(g.scrollLeft/Math.max(1,cells[0].offsetWidth)); i=Math.min(cells.length-1,Math.max(0,i));
-  if(g.scrollLeft+g.clientWidth>=g.scrollWidth-4) i=cells.length-1;
-  [].forEach.call(d.children,function(x,k){x.classList.toggle('on',k===i);}); }
- g.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
-})();

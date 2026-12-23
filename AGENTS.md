@@ -87,6 +87,7 @@ Build and approve the page as an artifact first (as every page so far). Then:
 npm run check          # types, ESLint + Stylelint, design rules, build, links, SEO
 npm run test:site      # every page: no script errors, right layout, one h1, no sideways scroll, menus, review tool
 npm run test:a11y      # axe-core, WCAG 2.2 AA, desktop and phone
+npm run test:standards # the 15 style choices measured on every page: sizes, switches, tabs, phone swipes, cut text
 npm run test:visual    # first screen of every page, desktop and phone
 npm run test:lighthouse
 ```

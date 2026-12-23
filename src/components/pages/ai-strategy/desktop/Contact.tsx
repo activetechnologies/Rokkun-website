@@ -7,14 +7,17 @@ export default function Contact() {
   return (
     <section className="close" id="contact" data-in="">{" "}
       <div className="bars" id="bars" aria-hidden="true" />{" "}
-      <div className="wrap card" data-rv="" style={{ "padding": "clamp(28px,5vw,56px)", "maxWidth": "880px", "marginBottom": "104px" }}>{" "}
+      <div className="wrap card nxc" data-rv="">
+        <div>
         <p className="eb">{c.contact.yourNextStep}
         </p>{" "}
-        <h2 className="h2" style={{ "fontSize": "clamp(30px,3.6vw,40px)" }}>{c.contact.bringUsTheAI}
-        </h2>{" "}
-        <p style={{ "fontSize": "17px", "lineHeight": "1.6", "margin": "20px 0 32px", "maxWidth": "620px" }}>{c.contact.wellShowYouWhere}
+        <h2>{c.contact.bringUsTheAI}
+        </h2>
+        </div>
+        <div>
+        <p className="nxc-t">{c.contact.wellShowYouWhere}
         </p>{" "}
-        <div style={{ "display": "flex", "gap": "24px", "flexWrap": "wrap", "alignItems": "center" }}>
+        <div className="nxc-a">
           <a href="/contact" className="btn">
             <span className="btn-lb">{c.top.discussYourAIInitiative}
             </span>
@@ -24,10 +27,9 @@ export default function Contact() {
               </svg>
             </i>
           </a>
-          <span style={{ "fontSize": "14px", "color": "var(--mut2)" }}>{c.contact.a30MinuteConversation}
-          </span>
-        </div>{" "}
-        <div style={{ "display": "flex", "gap": "28px", "flexWrap": "wrap", "marginTop": "28px", "paddingTop": "24px", "borderTop": "1px solid rgba(23,44,80,.1)" }}>
+        </div>
+        <p className="nxc-n">{c.contact.a30MinuteConversation}</p>
+        <p className="nxc-k">
           <a href="/industries" className="lk">
             <span>{c.contact.seeHowThisWorks}
             </span>{" "}
@@ -40,7 +42,8 @@ export default function Contact() {
             <b aria-hidden="true">{"→"}
             </b>
           </a>
-        </div>{" "}
+        </p>
+        </div>
       </div>{" "}
     </section>
   );

@@ -19,7 +19,7 @@ export default function Ready() {
           </p>
         </div>{" "}
         <div className="ql">{" "}
-          <div className="ql-list" role="tablist" aria-label={c.ready.fourLayersOfAI}>{" "}
+          <div className="ql-list rk-pick" role="tablist" aria-label={c.ready.fourLayersOfAI}>{" "}
             <button role="tab" aria-selected="true" aria-controls="qlp" data-i="0">
               <small>{"01"}
               </small>

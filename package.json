@@ -17,6 +17,7 @@
     "check:rules": "tsx tools/checks/check-rules.ts",
     "check:links": "tsx tools/checks/check-links.ts",
     "check:seo": "tsx tools/checks/check-seo.ts",
+    "test:standards": "playwright test tests/standards.spec.ts",
     "test:a11y": "playwright test tests/a11y.spec.ts",
     "test:visual": "playwright test tests/visual.spec.ts",
     "test:lighthouse": "lhci autorun",
