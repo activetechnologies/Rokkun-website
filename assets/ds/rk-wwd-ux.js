@@ -2,7 +2,7 @@
 function run(){var hbs=s.querySelector('.hbs'),tabs=[].slice.call(s.querySelectorAll('.hb')),wrap=s.querySelector('.hb-ps'),ps=s.querySelectorAll('.hb-p');if(!tabs.length||!s.querySelector('.lp'))return setTimeout(run,120);
 s.classList.add('ux');var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 4 ask links */
-[].forEach.call(ps,function(p,i){var L=p.querySelector('.lp');if(!L||L.querySelector('.lp-ask'))return;var nm=(tabs[i].querySelector('.cxt')||{}).textContent||'this offering';var a=document.createElement('a');a.className='lp-ask';a.href='#contact';a.dataset.offer=nm;a.innerHTML='<span>Ask about '+nm.charAt(0).toLowerCase()+nm.slice(1)+'</span><i aria-hidden="true">→</i>';
+[].forEach.call(ps,function(p,i){var L=p.querySelector('.lp');if(!L||L.querySelector('.lp-ask'))return;var nm=(tabs[i].querySelector('.cxt')||{}).textContent||'this offering';var a=document.createElement('a');a.className='lp-ask';a.href='/contact';a.dataset.offer=nm;a.innerHTML='<span>Ask about '+nm.charAt(0).toLowerCase()+nm.slice(1)+'</span><i aria-hidden="true">→</i>';
 if(/^[A-Z]{2}|^AI/.test(nm))a.firstChild.textContent='Ask about '+nm;
 a.addEventListener('click',function(){try{sessionStorage.setItem('rk-offer',nm)}catch(e){}});L.appendChild(a)});
 /* 1 smooth height */

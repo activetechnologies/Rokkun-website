@@ -122,7 +122,7 @@ export default function Offer() {
               <i>{c.offer.gitHubActions}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutTestAutomation}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -237,7 +237,7 @@ export default function Offer() {
               <i>{c.offer.jira}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutReleaseQuality}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -357,7 +357,7 @@ export default function Offer() {
               <i>{c.covlant.covlant}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutTestingAI}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

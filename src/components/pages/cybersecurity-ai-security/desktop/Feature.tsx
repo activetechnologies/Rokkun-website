@@ -123,7 +123,7 @@ export default function Feature() {
           </div>
         </div>{" "}
         <div className="qfoot" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.feature.askForASecurity}
             </span>{" "}
             <b aria-hidden="true">{"→"}

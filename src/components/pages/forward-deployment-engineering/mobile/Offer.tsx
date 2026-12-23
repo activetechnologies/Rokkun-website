@@ -120,7 +120,7 @@ export default function Offer() {
               <i>{c.offer.entraID}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutACustomer}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -235,7 +235,7 @@ export default function Offer() {
               <i>{c.offer.langGraph}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutCustomisation}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -355,7 +355,7 @@ export default function Offer() {
               <i>{c.offer.jira}
               </i>
             </p>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutRunningYour}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

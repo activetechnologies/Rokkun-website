@@ -318,7 +318,7 @@ export default function Ways() {
         <div className="lr rv hwm-lr">
           <p className="nx6-k">{c.ways.notSureWhichFits}
           </p>
-          <a className="tl" href="#contact">
+          <a className="tl" href="/contact">
             <span>{c.ways.talkItThroughWith}
             </span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

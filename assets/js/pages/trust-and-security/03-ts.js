@@ -56,7 +56,7 @@ function tabKeys(list,sel,go,vert){list.addEventListener('keydown',function(e){v
   $('#tsDn').textContent=c.length;$('#tsDw').textContent=c.length===1?'document':'documents';
   $('#tsDs').innerHTML=c.length?c.map(function(x){return '<li>'+TICK+'<span>'+esc(x)+'</span></li>'}).join(''):'<li class="e">Tick at least one document.</li>';
   var body='Hello Rokkun team,\n\nFor our security review, please send:\n'+c.map(function(x){return '- '+x}).join('\n')+'\n\nCompany:\nYour name and role:\n\nThank you.';
-  go.href='mailto:'+(D.mail||'hello@rokkun.io')+'?subject='+encodeURIComponent('Security review: document request')+'&body='+encodeURIComponent(body);
+  go.href='/contact';
   go.setAttribute('aria-disabled',c.length?'false':'true');go.style.opacity=c.length?'':'.5';go.style.pointerEvents=c.length?'':'none'}
  L.addEventListener('change',upd);upd();
 })();

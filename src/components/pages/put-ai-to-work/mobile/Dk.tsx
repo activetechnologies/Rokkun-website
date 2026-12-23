@@ -29,7 +29,7 @@ export default function Dk() {
           </span>
         </span>
       </button>
-      <a className="btn sm" href="#contact" tabIndex={-1}>
+      <a className="btn sm" href="/contact" tabIndex={-1}>
         <span className="btn-lb">{c.hdr.getInTouch}
         </span>
         <i aria-hidden="true">

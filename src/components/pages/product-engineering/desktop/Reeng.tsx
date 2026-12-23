@@ -334,7 +334,7 @@ export default function Reeng() {
           </ol>
         </div>{" "}
         <div className="qfoot rgx-f" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.reeng.askForACode}
             </span>{" "}
             <b aria-hidden="true">{"→"}

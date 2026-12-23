@@ -22,7 +22,7 @@ export default function Top() {
           <p className="lead" data-rv="">{c.top.aLiveModelOf}
           </p>{" "}
           <div className="hbtns" data-rv="">
-            <a href="#contact" className="btn">
+            <a href="/contact" className="btn">
               <span className="btn-lb">{c.top.discussYourProject}
               </span>
               <i aria-hidden="true">

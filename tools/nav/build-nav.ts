@@ -61,7 +61,7 @@ export function buildNav() {
   shell = rep(shell, '<header class="hd" id="hd">', '<div class="hd" id="hd">');
   shell = rep(shell, '</header>', '</div>');
   shell = shell.replace(/<a class="logo"[^>]*>[\s\S]*?<\/a>/, `<a class="logo" id="logo" href="${href(navHome)}" aria-label="Rokkun home"></a>`);
-  shell = rep(shell, '<a class="rk-gt" href="#">', '<a class="rk-gt" href="#contact">');
+  shell = rep(shell, '<a class="rk-gt" href="#">', `<a class="rk-gt" href="${routeById('contact').path}">`);
 
   // ---------------- script ----------------
   let js = cut('const sv=(d,vb=20', '/* demo buttons */') + cut('/* global */', '}\n</script>');
@@ -80,7 +80,7 @@ export function buildNav() {
   const dataBlock = `const D=${JSON.stringify(D)};
 /* where section labels and industries go; generated from src/content/site/navigation.ts */
 const HEAD=${JSON.stringify(HEAD)},IND=${JSON.stringify(IND)};
-const CONTACT='#contact',ALL_INSIGHTS=${JSON.stringify(href(navAllInsights))};
+const CONTACT=${JSON.stringify(routeById('contact').path)},ALL_INSIGHTS=${JSON.stringify(href(navAllInsights))};
 `;
   const dStart = js.indexOf('const D={'); const dEnd = js.indexOf('const S=[');
   if (dStart < 0 || dEnd < dStart) throw new Error('menu data block not found');

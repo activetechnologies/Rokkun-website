@@ -71,7 +71,7 @@ export default function Run() {
           </li>
         </ol>{" "}
         <div className="qf2" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.run.askAboutAData}
             </span>{" "}
             <b aria-hidden="true">{"→"}

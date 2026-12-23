@@ -293,7 +293,7 @@ export default function Ways() {
           </div>{" "}
         </div>{" "}
         <div className="qfoot" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.ways.talkItThroughWith}
             </span>{" "}
             <b aria-hidden="true">{"→"}

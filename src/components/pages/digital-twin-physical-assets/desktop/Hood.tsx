@@ -323,7 +323,7 @@ export default function Hood() {
           </div>
         </div>{" "}
         <p className="uhd-ask" data-rv="">
-          <a href="#contact" className="lk">
+          <a href="/contact" className="lk">
             <span>{c.hood.askHowATwin}
             </span>{" "}
             <b aria-hidden="true">{"→"}

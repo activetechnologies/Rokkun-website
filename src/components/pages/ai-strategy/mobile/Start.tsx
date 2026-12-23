@@ -83,7 +83,7 @@ export default function Start() {
           </div>{" "}
           <div className="tk-cut" aria-hidden="true" />{" "}
           <div className="tk-b">
-            <a className="tl" href="#contact" id="tka">
+            <a className="tl" href="/contact" id="tka">
               <span>{c.start.askAboutAFull}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

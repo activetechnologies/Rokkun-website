@@ -256,7 +256,7 @@ export default function Run() {
         </ol>{" "}
         <p className="hw-pn rv">{c.run.cutoverIsPlannedTo}
         </p>{" "}
-        <a className="tl" href="#contact">
+        <a className="tl" href="/contact">
           <span>{c.run.askAboutAModernisation}
           </span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

@@ -14,7 +14,7 @@ export default function Contact() {
         </h2>{" "}
         <p className="ab-intro">{c.contact.ourSecurityLeadWill}
         </p>{" "}
-        <a href="mailto:hello@rokkun.io?subject=Security%20review%3A%20our%20questionnaire" className="btn">
+        <a href="/contact" className="btn">
           <span className="btn-lb">{c.contact.discussYourProject}
           </span>
           <i aria-hidden="true">

@@ -107,7 +107,7 @@ export default function Offer() {
                 </div>
               </div>
             </div>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutGovernance}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -214,7 +214,7 @@ export default function Offer() {
                 </div>
               </div>
             </div>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutRollout}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -292,7 +292,7 @@ export default function Offer() {
                 </div>
               </div>
             </div>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutOperations}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -329,7 +329,7 @@ export default function Offer() {
         <p className="wl-n rv">
           <b>{c.build.dataCantLeaveYour}
           </b>
-          <a className="tl" href="#contact">
+          <a className="tl" href="/contact">
             <span>{c.offer.askAboutPrivateAnd}
             </span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

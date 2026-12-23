@@ -39,7 +39,7 @@ export default function Faq() {
               </ul>
             </div>{" "}
           </div>{" "}
-          <a className="lk fq-ask" href="#contact" data-rv="">
+          <a className="lk fq-ask" href="/contact" data-rv="">
             <span>{c.faq.stillHaveAQuestion}
             </span>{" "}
             <b aria-hidden="true">{"→"}

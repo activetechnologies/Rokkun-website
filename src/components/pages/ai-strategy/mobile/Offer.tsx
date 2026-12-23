@@ -74,7 +74,7 @@ export default function Offer() {
               <p>{c.offer.everyUseCaseCosted}
               </p>
             </div>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutStrategy}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -126,7 +126,7 @@ export default function Offer() {
               <p>{c.offer.workflowsDesignedForThe}
               </p>
             </div>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutWorkflowDesign}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -168,7 +168,7 @@ export default function Offer() {
               <p>{c.offer.aSharedFoundationSo}
               </p>
             </div>
-            <a className="tl" href="#contact">
+            <a className="tl" href="/contact">
               <span>{c.offer.askAboutArchitecture}
               </span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

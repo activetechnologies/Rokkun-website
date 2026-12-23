@@ -305,7 +305,7 @@ export default function Faq() {
             </div>
           </div>
         </div>{" "}
-        <a className="tl" href="#contact" style={{ "marginTop": "16px" }}>
+        <a className="tl" href="/contact" style={{ "marginTop": "16px" }}>
           <span>{c.faq.stillHaveAQuestion2}
           </span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
