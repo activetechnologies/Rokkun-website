@@ -3,13 +3,8 @@ import Svg0 from './single/Svg0';
 import Style0 from './single/Style0';
 import Hx from './single/Hx';
 import Section2 from './single/Section2';
-import Style3 from './single/Style3';
 import SecSep from './single/SecSep';
-import Outcome from './single/Outcome';
-import Style6 from './single/Style6';
-import Script7 from './single/Script7';
-import Style8 from './single/Style8';
-import Script9 from './single/Script9';
+import WhoWeAre from './single/WhoWeAre';
 import SecSep2 from './single/SecSep2';
 import Capabilities from './single/Capabilities';
 import Style12 from './single/Style12';
@@ -40,13 +35,8 @@ export function SinglePart0() {
       <Style0 />
       <Hx />
       <Section2 />
-      <Style3 />
       <SecSep />
-      <Outcome />
-      <Style6 />
-      <Script7 />
-      <Style8 />
-      <Script9 />
+      <WhoWeAre />
       <SecSep2 />
       <Capabilities />
       <Style12 />

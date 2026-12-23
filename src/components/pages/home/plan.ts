@@ -402,6 +402,10 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "js/pages/home/hero-ribs.js"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/home/who.js"
     }
   ]
 };

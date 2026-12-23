@@ -1,1 +1,0 @@
-document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.pl-cell').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')==='true'?'false':'true');});});});
