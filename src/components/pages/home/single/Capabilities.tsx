@@ -36,7 +36,7 @@ export default function Capabilities() {
                     <span className="mv-t">{s.title}</span>
                     <span className="mv-s">{s.gain}</span>
                   </span>
-                  <span className="mv-w">{s.time}</span>
+                  <span className="mv-w">{s.means}</span>
                   <span className="mv-x" aria-hidden="true" />
                 </button>
               </h3>
@@ -65,20 +65,6 @@ export default function Capabilities() {
               </div>
             </div>
           ))}
-        </div>
-        <div className="mv-r">
-          <div className="mv-ra">
-            <h3>{c.capabilities.movePriceTitle}</h3>
-            <a className="mv-k" href={href('how-we-work', 'obp')}>
-              <span>{c.capabilities.movePriceLink}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-            </a>
-          </div>
-          <ul className="mv-u">
-            {[c.capabilities.movePriceEnd, c.capabilities.movePriceCheck].map((t) => (
-              <li key={t}><svg viewBox="-3.6 -3.6 19.2 19.2" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg>{t}</li>
-            ))}
-          </ul>
         </div>
         <script src={asset("js/pages/home/move-rows.js")} />{" "}
         <link rel="stylesheet" href={asset("css/pages/home/92-inline-single-6.css")} />{" "}
