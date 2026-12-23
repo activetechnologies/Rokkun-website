@@ -13,6 +13,7 @@ export const facts = {
   teamSize: { value: '100+', open: false } as Fact<string>,
   officeAddresses: { value: 'India, United Kingdom, United States', open: true, note: 'The contact page has no US address yet. Add it in src/content/pages/contact.ts.', selectors: ['#offices .ct-ad:empty'] } as Fact<string>,
   jobOpenings: { value: 'Sample roles', open: true, note: 'Careers lists sample roles from careers-data; replace with real openings before go-live.', selectors: ['#roles'] } as Fact<string>,
+  legalText: { value: 'Draft', open: true, note: 'The privacy policy and terms are drafts. A lawyer must approve the text in src/content/legal/ before go-live.', selectors: ['.lg-body'] } as Fact<string>,
 };
 
 export const company = {

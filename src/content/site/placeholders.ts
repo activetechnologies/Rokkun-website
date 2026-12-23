@@ -54,20 +54,6 @@ export const placeholders: Record<string, PlaceholderPage> = {
     ],
     cta: contactCta,
   },
-  privacy: {
-    kicker: 'Legal',
-    title: 'Privacy policy',
-    lead: 'Placeholder: the approved privacy policy text goes here before launch.',
-    blocks: [],
-    cta: contactCta,
-  },
-  terms: {
-    kicker: 'Legal',
-    title: 'Terms and conditions',
-    lead: 'Placeholder: the approved terms text goes here before launch.',
-    blocks: [],
-    cta: contactCta,
-  },
   'not-found': {
     kicker: '404',
     title: 'This page does not exist',

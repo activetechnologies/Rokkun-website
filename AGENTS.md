@@ -11,6 +11,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 1. **Words live in content files, never in components.** Page words: `src/content/pages/<page-id>.ts`.
    Menu: `src/content/site/navigation.ts`. Footer: `src/content/site/footer.ts`. Company facts, contact details and
    unconfirmed facts: `src/content/site/company.ts`. Holding pages: `src/content/site/placeholders.ts`.
+   Privacy policy and terms: `src/content/legal/` (update them when a change alters what the site collects, stores or shares).
    Desktop and phone layouts read the same content file, so one change shows on every screen size.
 2. **Every internal link uses a route.** Routes are in `src/config/routes.ts`; link with `href('<route-id>', 'hash')`
    from `src/lib/href.ts`. Never write a path or an `.html` name by hand. `npm run check:links` fails on any broken
@@ -108,7 +109,7 @@ The contact form is the only server code: `worker/index.ts`, run for `/api/*` on
 ## Go-live checklist
 
 - [ ] Open facts confirmed in `company.ts` (production build fails until they are)
-- [ ] Privacy policy and terms text in place (`src/content/site/placeholders.ts` today)
+- [ ] Privacy policy and terms approved by a lawyer (drafts in `src/content/legal/`), then `legalText` set to `open: false`
 - [ ] Case studies, white papers and industries pages designed, or their links removed
 - [ ] Production project with `SITE_ENV=production` and the rokkun.io domain
 - [ ] Contact form connected and tested with a real message (`docs/CONTACT-FORM.md`)
