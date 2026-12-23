@@ -1,0 +1,14 @@
+@media (min-width:981px){
+
+/* How we work, desktop: page 6 layout (20 Dec 2026). One bar per step shows how far the build has come. */
+.mb{display:flex;gap:3px;height:8px;margin:18px 0 6px;background:rgba(23,44,80,.06);border-radius:3px}
+.mb i{height:100%;border-radius:3px;width:0;transition:width 1s var(--E)}
+.mb i.n{background:linear-gradient(90deg,#7FD0D8,#386AF8)}
+.qsteps.in .mb i{width:var(--w)}
+.qsteps.in li:nth-child(2) .mb i{transition-delay:.45s}
+.qsteps.in li:nth-child(3) .mb i{transition-delay:.9s}
+.qsteps.in li:nth-child(4) .mb i{transition-delay:1.35s}
+.mbl{margin:0!important;font:500 12px Inter,Arial,sans-serif!important;color:#56627A!important}
+#run .mtag{font-size:12px}
+
+}

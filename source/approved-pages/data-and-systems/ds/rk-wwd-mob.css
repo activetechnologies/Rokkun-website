@@ -36,3 +36,6 @@ html body section.sky.mob-3 .hbs .hb::after{display:block;left:0;right:0;top:0;b
 html body section.sky.mob-3 .hbs .hb.on .cxq{color:#4A5872}
 html body section.sky.mob-3 .mq{display:none}
 }
+
+/* Gradient line length rule (12 Dec 2026): end where the 12px corner curve meets the line */
+@media(max-width:640px){html body section.sky.mob-3 .hbs .hb::after{left:5px;right:5px;border-radius:2px}}

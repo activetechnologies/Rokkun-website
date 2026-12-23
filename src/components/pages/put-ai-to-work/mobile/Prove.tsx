@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Prove() {
   return (
-    <section className="s wh" id="prove" data-ch="Prove and decide">{" "}
+    <section className="s gy" id="prove" data-ch="Prove and decide">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.prove.proveAndDecide}
           </span>
           <h2 className="h2 kt">{c.score.judgedOnCostPer}
           </h2>
-          <p className="ld rv">{c.prove.weAgreeATarget}
+          <p className="ld rv">{c.prove.targetsAreSetBefore}
           </p>
         </div>{" "}
         <div className="sc2 rv" id="sc2">{" "}
@@ -162,10 +162,6 @@ export default function Prove() {
             </span>
           </div>{" "}
         </div>{" "}
-        <p className="cpc rv">
-          <b>{c.score.costPerCorrectOutcome}
-          </b>{" "}{c.prove.isEverythingItCosts}
-        </p>{" "}
         <div className="fo3 rv" id="fk">{" "}
           <p className="lab">{c.prove.atTheEndOf}
           </p>{" "}

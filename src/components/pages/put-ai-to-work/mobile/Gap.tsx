@@ -19,65 +19,65 @@ export default function Gap() {
           <div className="sg2" role="group" aria-label={c.gap.show}>
             <button type="button" aria-pressed="true" data-v="demo">{c.gap.inTheDemo}
             </button>
-            <button type="button" aria-pressed="false" data-v="live">{c.gap.onLiveWork}
+            <button type="button" aria-pressed="false" data-v="live">{c.gap.firstWeekLive}
             </button>
             <i aria-hidden="true" />
           </div>{" "}
           <p className="dl2-m">
-            <span className="d">{c.gap.s12SampleCases}
+            <span className="d">{c.gap.s12SampleInvoices}
             </span>
-            <span className="l">{c.gap.everyDayEveryCase}
+            <span className="l">{c.gap.everyInvoiceEveryDay}
             </span>
           </p>{" "}
           <ol className="dl2-r">{" "}
             <li style={{ "--k": "0" }}>
-              <span className="dmk">{c.gap.case1001}
+              <span className="dmk">{c.gap.invoice1001}
               </span>
               <span className="dmv">{c.gap.correct}
               </span>
-              <span className="lk2">{c.gap.inputs}
+              <span className="lk2">{c.gap.volume}
               </span>
-              <span className="lv">{c.gap.aBlurryScanWith}
+              <span className="lv">{c.gap.s2000InvoicesNot}
               </span>
             </li>{" "}
             <li style={{ "--k": "1" }}>
-              <span className="dmk">{c.gap.case1002}
+              <span className="dmk">{c.gap.invoice1002}
               </span>
               <span className="dmv">{c.gap.correct}
               </span>
-              <span className="lk2">{c.gap.cases}
+              <span className="lk2">{c.gap.messyInputs}
               </span>
-              <span className="lv">{c.gap.aCustomerNobodyPlanned}
+              <span className="lv">{c.gap.blurryScansPhotos}
               </span>
             </li>{" "}
             <li style={{ "--k": "2" }}>
-              <span className="dmk">{c.gap.case1003}
+              <span className="dmk">{c.gap.invoice1003}
               </span>
               <span className="dmv">{c.gap.correct}
               </span>
-              <span className="lk2">{c.gap.actions}
+              <span className="lk2">{c.gap.exceptions}
               </span>
-              <span className="lv">{c.gap.overTheLimitWho}
+              <span className="lv">{c.gap.noPOOrA}
               </span>
             </li>{" "}
             <li style={{ "--k": "3" }}>
-              <span className="dmk">{c.gap.case1004}
+              <span className="dmk">{c.gap.invoice1004}
               </span>
               <span className="dmv">{c.gap.correct}
               </span>
-              <span className="lk2">{c.gap.cost}
+              <span className="lk2">{c.gap.yourSystems}
               </span>
-              <span className="lv">{c.gap.s312CasesADay}
+              <span className="lv">{c.gap.mustPostToYour}
               </span>
             </li>{" "}
             <li style={{ "--k": "4" }}>
-              <span className="dmk">{c.gap.case1005}
+              <span className="dmk">{c.gap.invoice1005}
               </span>
               <span className="dmv">{c.gap.correct}
               </span>
-              <span className="lk2">{c.gap.owner}
+              <span className="lk2">{c.gap.yourPeople}
               </span>
-              <span className="lv">{c.gap.aWrongAnswerWhose}
+              <span className="lv">{c.gap.checkedUntilTrusted}
               </span>
             </li>{" "}
           </ol>{" "}
@@ -86,7 +86,7 @@ export default function Gap() {
               <b>{c.gap.s12Of12}
               </b>{" "}{c.gap.rightNobodyActedOn}
             </span>
-            <span className="l">{c.gap.fiveQuestionsADemo}
+            <span className="l">{c.gap.fiveThingsADemo}
             </span>
           </p>{" "}
         </div>{" "}

@@ -7,7 +7,7 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "Rokkun · Forward deployment engineering (preview)",
+    title: "Forward deployment engineering for tech startups · Rokkun",
     description: "Rokkun’s forward deployed engineers take your AI or SaaS product into each customer’s cloud, systems and security review, and run the rollout, so your core team stays on the roadmap.",
   },
   sections: {

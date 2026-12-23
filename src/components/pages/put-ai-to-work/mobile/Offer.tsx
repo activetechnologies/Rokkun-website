@@ -146,7 +146,7 @@ export default function Offer() {
           <div className="oc2-b">
             <h3>{c.build.canItActSafely}
             </h3>
-            <p>{c.build.weBuildAgentsMulti}
+            <p>{c.build.agentsThatRunMulti}
             </p>
             <div className="oc4-k">
               <div className="wb">
@@ -249,7 +249,7 @@ export default function Offer() {
           <div className="oc2-b">
             <h3>{c.build.willItRunReliably}
             </h3>
-            <p>{c.build.weSetUpWhere}
+            <p>{c.build.whereYourAIRuns}
             </p>
             <div className="oc4-k">
               <div className="wb">

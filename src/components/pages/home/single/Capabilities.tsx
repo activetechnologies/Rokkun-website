@@ -82,30 +82,46 @@ export default function Capabilities() {
         </div>
         <script src={asset("js/pages/home/move-rows.js")} />{" "}
         <link rel="stylesheet" href={asset("css/pages/home/92-inline-single-6.css")} />{" "}
+        <div className="ey-ind ey-also">
+          <span>{c.capabilities.alsoForEnterprises}
+          </span>
+          <a href={href('digital-twin-physical-assets')}>{c.capabilities.twinsPhysicalAssets}
+            <i>{"→"}
+            </i>
+          </a>
+          <a href={href('digital-twin-operations')}>{c.capabilities.twinsOperations}
+            <i>{"→"}
+            </i>
+          </a>
+          <a href={href('private-and-sovereign-ai')}>{c.capabilities.privateSovereignAI}
+            <i>{"→"}
+            </i>
+          </a>
+        </div>{" "}
         <div className="ey-ind" id="industries-we-know">
           <span>{c.capabilities.industriesWeKnowWell}
           </span>
-          <a href="#">{c.capabilities.manufacturing}
+          <a href={href('industries', 'manufacturing')}>{c.capabilities.manufacturing}
             <i>{"→"}
             </i>
           </a>
-          <a href="#">{c.capabilities.healthcare}
+          <a href={href('industries', 'healthcare')}>{c.capabilities.healthcare}
             <i>{"→"}
             </i>
           </a>
-          <a href="#">{c.capabilities.fintech}
+          <a href={href('industries', 'fintech')}>{c.capabilities.fintech}
             <i>{"→"}
             </i>
           </a>
-          <a href="#">{c.capabilities.realEstate}
+          <a href={href('industries', 'real-estate')}>{c.capabilities.realEstate}
             <i>{"→"}
             </i>
           </a>
-          <a href="#">{c.capabilities.legal}
+          <a href={href('industries', 'legal')}>{c.capabilities.legal}
             <i>{"→"}
             </i>
           </a>
-          <a href="#">{c.capabilities.recruitment}
+          <a href={href('industries', 'recruitment')}>{c.capabilities.recruitment}
             <i>{"→"}
             </i>
           </a>

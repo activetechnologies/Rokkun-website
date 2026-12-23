@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Loop() {
   return (
-    <section className="s gy" id="loop" data-ch="Go live">{" "}
+    <section className="s wh" id="loop" data-ch="Go live">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.loop.goLive}

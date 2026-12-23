@@ -5,6 +5,7 @@ import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Gap from './desktop/Gap';
 import Flow from './desktop/Flow';
+import Stack from './desktop/Stack';
 import Loop from './desktop/Loop';
 import Score from './desktop/Score';
 import Decide from './desktop/Decide';
@@ -23,6 +24,7 @@ export function DesktopPart0() {
       <Pnav />
       <Gap />
       <Flow />
+      <Stack />
       <Loop />
       <Score />
       <Decide />

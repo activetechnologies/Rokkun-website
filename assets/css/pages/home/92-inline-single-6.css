@@ -23,3 +23,4 @@
 #acList .ac-o .y.yc b{display:block;font:500 13px/1.4 Inter,Arial,sans-serif;color:#6B7790;margin:0 0 8px}
 #acList .ac-o .y.yc .yl{display:flex;flex-wrap:wrap;gap:6px}
 #acList .ac-o .y.yc em{font:500 13px/1 Inter,Arial,sans-serif;font-style:normal;color:#172C50;background:#fff;border:1px solid rgba(23,44,80,.1);border-radius:4px;padding:7px 10px}
+.ey-also+.ey-ind{margin-top:0}

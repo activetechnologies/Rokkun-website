@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Decide() {
   return (
-    <section className="sec grey" id="decide">{" "}
+    <section className="sec" id="decide">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
         <div className="qhead dch">
