@@ -4,6 +4,15 @@ import type { PagePlan } from '@/components/site/plan-types';
 export const plan: PagePlan = {
   "head": [
     {
+      "kind": "preconnect",
+      "href": "https://fonts.googleapis.com"
+    },
+    {
+      "kind": "preconnect",
+      "href": "https://fonts.gstatic.com",
+      "crossOrigin": true
+    },
+    {
       "kind": "ext-css",
       "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     },
