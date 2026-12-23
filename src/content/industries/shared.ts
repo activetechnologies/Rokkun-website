@@ -39,7 +39,7 @@ export const shared = {
     tabs: 'Your organisation',
     more: 'See How we work',
   },
-  founders: { eyebrow: 'For tech startups and founders', yours: 'The code and the IP are yours from the first day.' },
+  founders: { eyebrow: 'For tech startups and founders', ask: 'Which one sounds like you?', of: 'of', yours: 'The code and the IP are yours from the first day.' },
   why: {
     eyebrow: 'Why Rokkun',
     receipt: 'Why leaders choose us',

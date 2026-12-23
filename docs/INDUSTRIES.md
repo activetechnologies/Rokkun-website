@@ -26,7 +26,8 @@ with `industry-m.css` and `industry-m.js`. Both read the same words, so a new in
 the software section, Why Rokkun and the closing band are the same on both.
 
 On phones: the problem is a sheet that our answer slides over; use cases are a player with a drawer for each one; who stays in
-control is an inbox you hand over by sliding; systems sit around the assistant; the first steps spell MOVE; founders is text only.
+control is an inbox you hand over by sliding; systems sit around the assistant; the first steps spell MOVE; founders is
+a pile of cards to swipe. Each founder need has a `kind`, which picks its drawing in `graphics/industries/founders.tsx`.
 Nothing on these pages is moved by a script on every scroll step: it judders on a phone. Use `position: sticky`, or add a class
 once (`once()` in `industry-m.js`) and let CSS move it.
 
@@ -35,7 +36,7 @@ once (`once()` in `industry-m.js`) and let CSS move it.
 - Use the terms the audience uses (AML and KYC in fintech, RFQ and PPAP in manufacturing), explained by the sentence around them.
 - Use cases are what we would build, never client results. Never name a client. An outside figure needs its source as a link.
 - Samples hold made-up data and always say "Sample". No figures in the first screen.
-- The founders section is text only and speaks to founders about their product, not about running a clinic or a hotel.
+- The founders section is text only on desktop. It speaks to founders about their product, not about running a clinic or a hotel.
 - A use case's address comes from its name ("Contract review" is `#use-contract-review`). Renaming one breaks links to it;
   the link check finds them.
 

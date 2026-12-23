@@ -182,14 +182,45 @@
     once(items, 0.6);
   })();
 
-  /* founders: each need inks in word by word as it comes up the screen */
+  /* founders: swipe the top card away to the left, or pull the one before it back */
   (function () {
-    if (still) return;
-    var needs = $$('#ik>li');
-    needs.forEach(function (n) {
-      var h = $('h3', n), words = h.textContent.split(' ');
-      h.replaceChildren.apply(h, words.reduce(function (l, w, i) { var s = document.createElement('span'); s.textContent = w; s.style.setProperty('--i', i); if (i) l.push(' '); l.push(s); return l; }, []));
+    var box = $('#fk'), pile = $('ol', box), cards = $$('li', pile), back = $('.fk-p', box), next = $('.fk-x', box), num = $('.fk-c b', box);
+    var cur = 0, from = null, y0 = 0, by = 0, held = null;
+    function show(k) {
+      cur = k;
+      cards.forEach(function (c, i) {
+        var d = i - k;
+        c.className = d < 0 ? 'was' + (d === -1 ? ' was-1' : '') : d === 0 ? 'on' : d < 3 ? 'd' + d : '';
+        c.inert = d !== 0;
+      });
+      num.textContent = k + 1; back.disabled = k === 0; next.disabled = k === cards.length - 1;
+    }
+    function step(d) { if (cards[cur + d]) show(cur + d); }
+    back.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    pile.addEventListener('pointerdown', function (e) { if (e.isPrimary) { from = e.clientX; y0 = e.clientY; by = 0; held = null; } });
+    pile.addEventListener('pointermove', function (e) {
+      if (from === null) return;
+      var x = e.clientX - from;
+      if (!held) {
+        if (Math.abs(x) < 8 || Math.abs(x) < Math.abs(e.clientY - y0)) return;
+        held = x > 0 && cur ? cards[cur - 1] : cards[cur];
+        pile.setPointerCapture(e.pointerId); pile.classList.add('drag');
+      }
+      /* the first and the last card give a little and come back */
+      by = held === cards[cur] ? (x > 0 || cur === cards.length - 1 ? x * 0.2 : x) : Math.max(0, x);
+      held.style.setProperty('--x', by);
     });
-    once(needs, 0.75);
+    function drop() {
+      if (from === null) return;
+      from = null;
+      if (!held) return;
+      pile.classList.remove('drag'); held.style.removeProperty('--x');
+      if (held !== cards[cur]) { if (by > 56) step(-1); } else if (by < -56) step(1);
+    }
+    pile.addEventListener('pointerup', drop); pile.addEventListener('pointercancel', drop);
+    pile.addEventListener('click', function (e) { if (held) { e.preventDefault(); held = null; } }, true);
+    pile.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    show(0);
   })();
 })();

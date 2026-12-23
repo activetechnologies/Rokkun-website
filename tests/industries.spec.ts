@@ -97,6 +97,15 @@ for (const { id } of industries) {
     await expect(page.locator('.or-g .on h3')).toHaveText(c.systems.items[4].name);
     await page.locator('.mv .rk-sw button').nth(1).click();
     await expect(page.locator('.mv li p:visible')).toHaveText(c.start.steps.map((x) => x.text[1]));
+    // founders: the next card comes up, and a swipe to the right brings the first one back
+    await page.locator('.fk-x').click();
+    await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[1].need}”`);
+    const card = (await page.locator('.fk li.on').boundingBox())!;
+    await page.mouse.move(card.x + 60, card.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(card.x + 260, card.y + 60, { steps: 5 });
+    await page.mouse.up();
+    await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[0].need}”`);
     await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
     await expect(page.locator('#faqList .fq-i')).toHaveCount(c.faq.questions.length);
   });
