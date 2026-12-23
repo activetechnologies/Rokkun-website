@@ -23,6 +23,8 @@ export const company = {
   contactPhoneDisplay: '+91 98868 73001',
   whatsapp: 'https://wa.me/919886873001',
   linkedin: 'https://www.linkedin.com/company/rokkun',
+  /** Rokkun's Instagram page. Its footer icon shows once the address is filled in. */
+  instagram: '' as string,
   city: 'Bengaluru',
   country: 'IN',
   copyrightYear: 2027,

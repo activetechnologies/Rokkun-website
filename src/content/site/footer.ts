@@ -13,10 +13,10 @@ const menu = (key: 'stages' | 'sov' | 'twins' | 'soft' | 'eng' | 'ways' | 'ins' 
 
 export const footer = {
   tagline: 'Global AI engineering, built in Bengaluru.',
-  subscribe: { label: 'Email for insights', placeholder: 'Subscribe to insights', button: 'Subscribe' },
   social: {
-    linkedin: { href: company.linkedin, label: 'Rokkun on LinkedIn' },
     whatsapp: { href: company.whatsapp, label: 'WhatsApp Rokkun' },
+    linkedin: { href: company.linkedin, label: 'Rokkun on LinkedIn' },
+    instagram: { href: company.instagram, label: 'Rokkun on Instagram' },
   },
   /** Every page of the site, in the same groups and order as the menu. Pages come from navigation.ts, so the two cannot drift. */
   groups: [
@@ -39,8 +39,8 @@ export const footer = {
     {
       heading: 'Insights',
       lists: [
-        { label: 'Our work', links: [...menu('ins'), { label: 'All industries', route: 'industries' }] },
-        { label: 'Industries', links: menu('ind') },
+        { label: 'Our work', links: menu('ins') },
+        { label: 'Industries', links: [...menu('ind'), { label: 'All industries', route: 'industries' }] },
       ],
     },
     {
