@@ -23,7 +23,17 @@ export const navigation = {
     ['Build AI-first software', 'Need a new AI-first product?', 'build'],
     ['Modernise existing systems', 'Is an older system holding AI back?', 'renew'],
   ] as NavItem[],
-  ind: ['Manufacturing', 'Healthcare', 'Fintech', 'Real estate', 'Legal', 'Recruitment'],
+  /** Listed under Insights. */
+  ind: [
+    ['Manufacturing', 'Where are we losing output?'],
+    ['Healthcare', 'Can staff do less paperwork?'],
+    ['Fintech', 'How do we catch fraud sooner?'],
+    ['Real estate', 'Can we answer every enquiry?'],
+    ['Legal', 'Can contract review go faster?'],
+    ['Recruitment', 'How do we shortlist faster?'],
+    ['Education', 'Can teachers get time back?'],
+    ['Hospitality', 'Can we serve guests faster?'],
+  ] as NavItem[],
   eng: [
     ['AI engineering', 'Building AI into your product?', 'ai'],
     ['Product and software engineering', 'Need the product built end to end?', 'layers'],
@@ -37,17 +47,8 @@ export const navigation = {
     ['Build remote teams', 'Need senior engineers, fast?', 'team', ['Top 5% vetted', 'Two weeks’ notice', 'Full IP ownership']],
   ] as NavItem[],
   ins: [
-    ['Case studies', 'How did it work for others?', 'cases', ['By industry', 'By service']],
-    ['White papers', 'What should we know before we start?', 'book', ['AI strategy', 'Data and systems', 'Running AI']],
-  ] as NavItem[],
-  cs: [
-    ['By industry', 'How did it work in our sector?'],
-    ['By service', 'How did a project like ours go?'],
-  ] as NavItem[],
-  wp: [
-    ['AI strategy', 'Where should we start?'],
-    ['Data and systems', 'Is our data ready for AI?'],
-    ['Running AI', 'How do we keep it working?'],
+    ['Case studies', 'How did it work for others?', 'cases'],
+    ['White papers', 'What should we know before we start?', 'book'],
   ] as NavItem[],
   co: [
     ['Our story', 'Who is Rokkun?', 'flag'],
@@ -67,23 +68,24 @@ export const navLinks: Record<string, NavLink[]> = {
   twins: [{ route: 'digital-twin-physical-assets' }, { route: 'digital-twin-operations' }],
   soft: [{ route: 'build-ai-first-software' }, { route: 'modernise-existing-systems' }],
   ind: [
-    { route: 'industries', hash: 'manufacturing' }, { route: 'industries', hash: 'healthcare' }, { route: 'industries', hash: 'fintech' },
-    { route: 'industries', hash: 'real-estate' }, { route: 'industries', hash: 'legal' }, { route: 'industries', hash: 'recruitment' },
+    { route: 'industries', hash: 'manufacturing' },
+    { route: 'industries', hash: 'healthcare' },
+    { route: 'industries', hash: 'fintech' },
+    { route: 'industries', hash: 'real-estate' },
+    { route: 'industries', hash: 'legal' },
+    { route: 'industries', hash: 'recruitment' },
+    { route: 'industries', hash: 'education' },
+    { route: 'industries', hash: 'hospitality' },
   ],
   eng: [{ route: 'ai-engineering' }, { route: 'product-engineering' }, { route: 'data-engineering' }, { route: 'devops-cloud-engineering' }, { route: 'qa-engineering' }, { route: 'cybersecurity-ai-security' }],
   ways: [{ route: 'forward-deployment-engineering' }, { route: 'remote-teams' }],
   ins: [{ route: 'case-studies' }, { route: 'white-papers' }],
-  cs: [{ route: 'case-studies', hash: 'by-industry' }, { route: 'case-studies', hash: 'by-service' }],
-  wp: [{ route: 'white-papers', hash: 'ai-strategy' }, { route: 'white-papers', hash: 'data-and-systems' }, { route: 'white-papers', hash: 'running-ai' }],
   co: [{ route: 'our-story' }, { route: 'how-we-work' }, { route: 'trust-and-security' }],
   ppl: [{ route: 'life-at-rokkun' }, { route: 'careers' }],
 };
 
-/** Section labels that have a page of their own (none yet: AI transformation has no overview page). */
+/** Section labels that have a page of their own. Every other label is plain text (AI transformation has no overview page). */
 export const navHeadLinks: Record<string, NavLink> = {
   Industries: { route: 'industries' },
-  'Case studies': { route: 'case-studies' },
-  'White papers': { route: 'white-papers' },
 };
-export const navAllInsights: NavLink = { route: 'case-studies' };
 export const navHome: NavLink = { route: 'home' };
