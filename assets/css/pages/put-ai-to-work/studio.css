@@ -1,6 +1,7 @@
 /* Put AI to work in the studio theme (docs/STYLE.md). The page keeps its own sections, words and graphics; here they get the theme's colours,
    type, square corners and one white card per graphic. Shared parts, the --ds- values and Rokkun ONICX are in the ds/st- files. */
 :root{--pw-h:rgba(23,44,80,.12);--pw-i:Inter,Arial,sans-serif}
+@media (min-width:981px){html body #top .st-lead{--down:32px}}
 /* the five techniques, the same colours in every drawing of the page */
 html body #flow .t-doc{background:#7FA6FB}
 html body #flow .t-rules{background:#B7CCFF}
@@ -64,7 +65,7 @@ html.v-d body #gap .dv-demo li b{font:500 13px/1.4 var(--pw-i);color:#143DB2}
 html.v-d body #gap .dv-demo li svg{width:12px;height:12px}
 html.v-d body #gap .dv-s{margin:0;padding-top:16px;border-top:1px solid var(--pw-h)}
 html.v-d body #gap .dv-s b{font-weight:500;color:#172C50}
-html.v-d body #gap .dv-ar{align-self:center;color:#386AF8}
+html.v-d body #gap .dv-ar{align-self:center;color:#143DB2}
 html.v-d body #gap .dv-live{border-top:2px solid #386AF8;padding-top:26px}
 html.v-d body #gap .dv-body{flex:1;grid-template-columns:128px minmax(0,1fr);gap:32px;align-items:stretch}
 html.v-d body #gap .dv-scan{align-self:center;padding:20px 16px;border:1px solid #B7CCFF;background:#fff;box-shadow:0 8px 16px -4px rgba(23,44,80,.16)}
@@ -94,7 +95,7 @@ html.v-d body #flow .bmd-h b{font:500 13px/1.4 var(--pw-i)}
 html.v-d body #flow .bmd-g{gap:48px;margin:0;padding:16px 32px 32px}
 html.v-d body #flow .bmd-l .bmd-bs{stroke:#C9D9FF}
 html.v-d body #flow .bmd-l .bmd-bd{stroke:#7FA6FB}
-html.v-d body #flow .bmd-i{background:#fff;box-shadow:inset 0 0 0 1px #B7CCFF;color:#386AF8}
+html.v-d body #flow .bmd-i{background:#fff;box-shadow:inset 0 0 0 1px #B7CCFF;color:#143DB2}
 html.v-d body #flow .bmd-lb{background:#fff;color:#3D4C68}
 html.v-d body #flow :is(.bmd-d.dn,.bmd-d:hover) .bmd-i{background:#EAF0FF;color:#143DB2}
 html.v-d body #flow :is(.bmd-d.on,.bmd-d.ag.on) .bmd-i{background:var(--ds-d);color:#fff;box-shadow:0 12px 24px -8px rgba(20,61,178,.48)}
@@ -150,7 +151,7 @@ html.v-d body #loop .sx-lg li{color:#3D4C68}
 html.v-d body #loop .sx-ds{margin-top:auto;padding-top:24px}
 html.v-d body #loop .sx-ds i{height:4px}
 html.v-d body #loop .sx-ds i.on{background:#386AF8}
-html.v-d body #loop .ctls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:56px;padding:0;border:0}
+html.v-d body #loop .ctls{display:grid;align-items:stretch;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:56px;padding:0;border:0}
 html.v-d body #loop .ctls>span{grid-column:1/-1;padding-bottom:16px;font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
 html.v-d body #loop .ctls p{display:grid;align-content:start;gap:16px;padding:24px 20px;border:solid var(--pw-h);border-width:1px 0;font:400 16px/1.5 var(--pw-i);color:#4A5872}
 html.v-d body #loop .ctls p+p{border-left-width:1px}
@@ -227,6 +228,7 @@ html.v-d body section .rkc-t{font-size:16px;line-height:1.5}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body #gap .dv{grid-template-columns:minmax(0,4fr) 40px minmax(0,7fr)}
 html.v-d body #gap :is(.dv-demo,.dv-live){padding-inline:20px}
 html.v-d body #gap .dv-ar svg{width:28px}
+html.v-d body #gap .dv-scan::after{display:none}
 html.v-d body #stack .oxs-k{grid-template-columns:repeat(4,minmax(0,1fr))}
 html.v-d body #gap .dv-t{flex-wrap:wrap;gap:4px 12px}
 html.v-d body #gap .dv-body{grid-template-columns:104px minmax(0,1fr);gap:20px}
@@ -261,7 +263,7 @@ html.v-m body #gap .src{font-size:13px;color:#3D4C68}
 html.v-m body .rk-pk .pk-b{font:500 16px/1.5 var(--pw-i);color:#143DB2}
 html.v-m body .rk-pk .pk-b::after{background:var(--ds-a)}
 html.v-m body #flow .rk-pk{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--pw-h);font:400 16px/1.5 var(--pw-i)}
-html.v-m body .bm-i{box-shadow:inset 0 0 0 1px #B7CCFF;color:#386AF8}
+html.v-m body .bm-i{box-shadow:inset 0 0 0 1px #B7CCFF;color:#143DB2}
 html.v-m body .bm-d>.bm-lb{background:#fff;font-size:12px;color:#3D4C68}
 html.v-m body .bm-d.dn .bm-i{background:#EAF0FF;color:#143DB2}
 html.v-m body .bm-d.on .bm-i,html.v-m body .bm-d.bm-x.on .bm-i{background:var(--ds-d);color:#fff;box-shadow:0 8px 16px -4px rgba(20,61,178,.48)}
@@ -285,7 +287,7 @@ html.v-m body #offer .viz .ag li{color:#172C50}
 html.v-m body #offer .viz .ag li>i{background:#fff}
 html.v-m body #offer .viz .ag li.wt>i{background:#FFDC94}
 html.v-m body #offer .viz .ag-s i{background:#386AF8}
-html.v-m body #offer .viz .ag{min-height:152px}
+html.v-m body #offer .viz .ag{min-height:196px}
 .stb .tq{height:auto;padding:24px}
 html.v-m body .ro-wf i.c-p{background:#fff;box-shadow:inset 0 0 0 1px #7FA6FB}
 html.v-m body .ro-wf i.c-sd{background:#C9D9FF}

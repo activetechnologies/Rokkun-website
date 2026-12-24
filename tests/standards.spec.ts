@@ -105,7 +105,7 @@ for (const w of widths) {
           if (px(h) !== want) add('headline-size', h, `${px(h)}px, should be ${want}px`);
           if (!getComputedStyle(h).fontFamily.includes('Space Grotesk')) add('headline-font', h, getComputedStyle(h).fontFamily);
         }
-        for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .fq-intro, .ld')) {
+        for (const t of document.querySelectorAll('.st-lead, .rk-lead, .ab-intro, .fq-intro, .ld')) {
           if (!shown(t) || t.closest('#contact, #top')) continue;
           if (px(t) !== size.intro) add('intro-size', t, `${px(t)}px, should be ${size.intro}px`);
         }
@@ -124,7 +124,7 @@ for (const w of widths) {
         const text = studio ? [12, 13, 14, 16] : phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
         for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {
           if (!shown(t) || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
-          if (studio && px(t) === size.intro && t.matches('.rk-lead, .ld, .nxc-t, .rkh-hd > p, .head > p')) continue; // a lead line, on its own size
+          if (studio && px(t) === size.intro && t.matches('.st-lead, .rk-lead, .ld, .nxc-t, .rkh-hd > p, .head > p')) continue; // a lead line, on its own size
           const words = [...t.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue!.trim()).join(' ');
           if (words.length > 30 && !text.includes(px(t))) add('text-size', t, `${px(t)}px: "${words.slice(0, 40)}"`);
         }
