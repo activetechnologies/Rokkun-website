@@ -27,6 +27,10 @@ mq.addEventListener('change',function(){location.reload()});
 return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
 var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src?'<script'+id+' src="'+src+'"><\\/script>':'<script'+id+'>'+s.textContent+'<\\/script>')}}})();`;
 
+/** Moving pictures choose their own colours while they draw. In the dark theme a navy line becomes pale blue, and a pale resting mark a dark one. */
+const CANVAS = `(function(){var P=CanvasRenderingContext2D.prototype,M={'#eef3fe':'#14203f','#d3dae6':'#33446b'};['fillStyle','strokeStyle'].forEach(function(k){var d=Object.getOwnPropertyDescriptor(P,k);
+Object.defineProperty(P,k,{get:d.get,set:function(v){if(typeof v==='string'&&document.documentElement.dataset.theme==='dark'){var m=/^rgba\\(23, ?44, ?80, ?([^)]+)\\)$/.exec(v);v=m?'rgba(205,219,247,'+Math.min(1,m[1]*1.6)+')':M[v.toLowerCase()]||v}d.set.call(this,v)}})})})();`;
+
 /** Dark theme: the visitor's own choice, else the device's setting. Runs before the page is drawn, so it never flashes light first. */
 const DARK = (css: string) => `(function(){var e=document.documentElement,c;try{c=localStorage.getItem('rk-theme')}catch(x){}
 window.RKT={css:'${css}',words:${JSON.stringify(themeSwitch)}};
@@ -95,7 +99,7 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
         {bodyCss.map((it, i) => headItem(it, plan.head.length + i))}
         {studio && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
-        {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) }} />}
+        {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) + CANVAS }} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}

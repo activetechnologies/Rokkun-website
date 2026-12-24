@@ -18,10 +18,17 @@ const PAGES = path.join(ROOT, 'src/components/pages');
 const ON = '[data-theme=dark]';
 
 createRequire(import.meta.url)(path.join(ASSETS, 'ds/st-dark-map.js'));
-const map = (globalThis as unknown as { rkDarkMap: { declaration(prop: string, value: string, clip?: boolean): string | null } }).rkDarkMap;
+const map = (globalThis as unknown as { rkDarkMap: { declaration(prop: string, value: string, clip?: boolean, wide?: boolean): string | null } }).rkDarkMap;
 
 /** The deep blue hero looks the same in both themes, so its colours are repeated as they are. So are the buttons': their dark look is by hand in ds/st-dark.css. */
-const SAME = /\.(btn|rk-gt|nx-btn|btn-lb|fld|f-deep|hero|hrow|rate|hx-lead)\b/;
+const SAME = /\.(btn|rk-gt|nx-btn|btn-lb|fld|f-deep)\b/;
+/** What else stands on the homepage's hero. On other pages these names belong to a light hero, which does get dark. */
+const SAME_HOME = /\.(btn|rk-gt|nx-btn|btn-lb|fld|f-deep|hero|hrow|rate|hx-lead)\b/;
+/** A whole section, or the page itself. */
+const WIDE = /(^|[\s>+~])(html|body|main|section|header)(?![\w-])[^\s>+~]*$/;
+
+/** Yellow labels stay yellow, so the words on them stay navy. */
+const YELLOW = /^#(ffdc94|ffc44d|ffd27a|f7c65a)\b/i;
 
 /** `sel` under the dark theme, one attribute heavier. */
 const under = (sel: string) => {
@@ -31,28 +38,55 @@ const under = (sel: string) => {
   return `${ON} ${s}`;
 };
 
+/** Like a browser: a closing brace too many makes the rule after it invalid, and both are left out. */
+function valid(css: string): string {
+  let depth = 0;
+  for (let i = 0; i < css.length; i += 1) {
+    if (css.startsWith('/*', i)) { i = css.indexOf('*/', i) + 1; continue; }
+    if (css[i] === '{') depth += 1;
+    if (css[i] !== '}') continue;
+    if (depth) { depth -= 1; continue; }
+    const from = css.indexOf('{', i);
+    let end = from, open = 0;
+    do { if (css[end] === '{') open += 1; if (css[end] === '}') open -= 1; end += 1; } while (open);
+    return valid(css.slice(0, i) + css.slice(end));
+  }
+  return css;
+}
+
 function darken(css: string, file: string): string {
-  const root = postcss.parse(css, { from: file });
+  const root = postcss.parse(valid(css), { from: file });
   root.walkComments((c) => { c.remove(); });
   root.walkAtRules(/^(font-face|import|charset|-webkit-keyframes|keyframes)$/, (at: AtRule) => {
     if (/keyframes/.test(at.name) && /#[0-9a-f]{3,8}\b|rgba?\(/i.test(at.toString())) console.warn(`dark: ${file}: @keyframes ${at.params} sets a colour; write its dark version by hand`);
     at.remove();
   });
+  const fixed = file.includes('/homepage/') ? SAME_HOME : SAME;
   const rules: Rule[] = [];
   root.walkRules((r) => { rules.push(r); });
   for (const rule of rules) {
     const clip = rule.nodes.some((n) => n.type === 'decl' && /background-clip$/.test(n.prop) && n.value === 'text');
-    const make = (selectors: string[], same: boolean) => {
+    const make = (selectors: string[], same: boolean, wide = false) => {
       if (!selectors.length) return;
       const copy = rule.clone({ selectors: selectors.map(under) });
+      const yellow = !same && rule.nodes.some((n) => n.type === 'decl' && /^background(-color)?$/.test(n.prop) && YELLOW.test(n.value));
+      // white words on a blue blend: the blend keeps its strong blues, so the words stay readable
+      const strong = !same && !clip && rule.nodes.some((n) => n.type === 'decl' && n.prop === 'color' && /^(#fff|#ffffff|white)\b/i.test(n.value));
       copy.walkDecls((d) => {
-        const value = map.declaration(d.prop, d.value, clip);
+        if (strong && /^background(-image)?$/.test(d.prop) && /gradient\(/.test(d.value) && !/#f{3,6}\b|rgba/i.test(d.value)) return;
+        if (yellow && d.prop === 'color') return;
+        // words drawn in a picture take the colours of words
+        const prop = d.prop === 'fill' && rule.selectors.every((x) => /(^|[\s>+~])t(ext|span)(?![\w-])[^\s>+~]*$/.test(x.trim())) ? 'color' : d.prop;
+        const value = map.declaration(prop, d.value, clip, wide);
         if (value === null) d.remove(); else if (!same) d.value = value;
       });
+      if (yellow && !copy.nodes.some((n) => n.type === 'decl' && n.prop === 'color')) copy.append({ prop: 'color', value: '#172C50' });
       if (copy.nodes.length) rule.before(copy);
     };
-    make(rule.selectors.filter((s) => SAME.test(s)), true);
-    make(rule.selectors.filter((s) => !SAME.test(s)), false);
+    const own = rule.selectors.filter((s) => !fixed.test(s));
+    make(rule.selectors.filter((s) => fixed.test(s)), true);
+    make(own.filter((s) => WIDE.test(s.trim())), false, true);
+    make(own.filter((s) => !WIDE.test(s.trim())), false);
     rule.remove();
   }
   const prune = (c: Container) => { [...(c.nodes ?? [])].forEach((n) => { if (n.type === 'atrule' && n.nodes) { prune(n); if (!n.nodes.length) n.remove(); } }); };
@@ -60,10 +94,29 @@ function darken(css: string, file: string): string {
   return root.toString().replace(/\n\s*/g, '\n').trim();
 }
 
+/** Colours written on the elements themselves (fill="…", style="color:…") in a page's parts, scripts and pictures. */
+function inline(sources: string[]): string {
+  const rules = new Set<string>();
+  const say = (sel: string, prop: string, value: string, loud = '') => { const dark = map.declaration(prop, value); if (dark && dark.toLowerCase() !== value.toLowerCase()) rules.add(`${sel}{${prop}:${dark}${loud}}`); };
+  for (const text of sources) {
+    for (const [, prop, , value] of text.matchAll(/\b(fill|stroke)=(\\?["'])(#[0-9a-f]{3,6})\2/gi)) {
+      // white shapes are marks on a strong colour as often as sheets of paper: they stay, and a page says so itself where one should not
+      if (!/^#f{3,6}$/i.test(value)) say(`:where(${ON}) svg [${prop.toLowerCase()}="${value}" i]`, prop.toLowerCase(), value);
+    }
+    for (const [, prop, value] of text.matchAll(/["';\s{](color|background|border(?:-top|-bottom|-left|-right|Top|Bottom|Left|Right)?)"?: ?"?((?:[\d.]+px \w+ )?(?:#[0-9a-f]{3,6}|rgba?\([\d,.\s]+\)))(?=["';`}])/gi)) {
+      const p = prop.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+      say(['^="', '*=";', '*="; '].map((o) => `${ON} [style${o}${p}:${value}" i]`).join(','), p, value, '!important');
+    }
+  }
+  return [...rules].join('\n');
+}
+
 /** The dark stylesheets, by the name asset() finds them under. */
 export async function darkSheets(): Promise<Record<string, string>> {
   const sheets: Record<string, string> = {};
   const read = (rel: string) => fs.readFileSync(path.join(ASSETS, rel), 'utf8');
+  const tsx = (dir: string) => (fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.tsx')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')) : []);
+  const pictures = tsx(path.join(ROOT, 'src/components/graphics'));
   for (const id of fs.readdirSync(PAGES).sort()) {
     const file = path.join(PAGES, id, 'plan.ts');
     if (!fs.existsSync(file) || !/\bdark\b"?: ['"]/.test(fs.readFileSync(file, 'utf8'))) continue;
@@ -74,6 +127,7 @@ export async function darkSheets(): Promise<Record<string, string>> {
     const own = `css/pages/${id}/dark.css`;
     sheets[`css/dark/${id}.css`] = [
       ...css.map(({ src, media }) => { const d = darken(read(src), src); return media && d ? `@media ${media}{${d}}` : d; }),
+      inline([...pictures, ...tsx(path.join(PAGES, id)), ...[...plan.head, ...plan.body].flatMap((it) => (it.kind === 'js' ? [read(it.src)] : []))]),
       read('ds/st-dark.css'),
       fs.existsSync(path.join(ASSETS, own)) ? read(own) : '',
     ].filter(Boolean).join('\n');

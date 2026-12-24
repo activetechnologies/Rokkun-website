@@ -12,9 +12,15 @@
     bg: {
       '#ffffff': SURFACE, '#f7f8fb': '#18223A', '#f2f4f7': '#1A2540', '#f5f5f5': '#1A2540', '#f4f6f9': '#1A2540', '#eceff5': '#1E2A48', '#eef1f6': '#1E2A48', '#fafbfd': '#0B1120',
       '#172c50': '#2A3B60', '#143db2': '#5B86FF', '#c9d3e6': '#2C3A5A', '#dfe6f3': '#2C3A5A',
+      /* the blue tints, light to strong */
+      '#f1f6ff': '#0F182C', '#eaf0ff': '#162448', '#e6efff': '#162448', '#dae5ff': '#172750', '#c9d9ff': '#1C3166', '#b7ccff': '#233E80',
     },
+    /* drawn lines. White ones stand on strong colours and stay white */
+    mark: { '#ffffff': '#ffffff', '#172c50': '#F1F4FA', '#143db2': '#8FB0FF', '#1d4cd0': '#8FB0FF', '#2456de': '#8FB0FF', '#386af8': '#7FA5FF', '#4a5872': '#B9C4D8', '#3d4c68': '#C5CFE0', '#56627a': '#A3AFC6', '#6b7790': '#A3AFC6', '#eaf0ff': '#1C3166', '#dae5ff': '#233E80', '#c9d9ff': '#2C4A94', '#b7ccff': '#3A5DB0' },
+    /* a section that is as wide as the window stands on the page's own dark blue */
+    page: { '#ffffff': '#0B1120', '#fafbfd': '#0B1120' },
     line: { '#143db2': '#7FA5FF', '#2456de': '#5B86FF', '#ffffff': '#ffffff' },
-    art: { '#ffffff': SURFACE, '#172c50': '#F1F4FA' },
+    art: { '#ffffff': SURFACE, '#4a5872': '#B9C4D8', '#3d4c68': '#C5CFE0', '#56627a': '#A3AFC6', '#6b7790': '#A3AFC6', '#172c50': '#F1F4FA', '#eaf0ff': '#1C3166', '#dae5ff': '#233E80', '#c9d9ff': '#2C4A94', '#b7ccff': '#3A5DB0' },
   };
   const hex2 = (n) => Math.round(n).toString(16).padStart(2, '0');
   const parse = (t) => {
@@ -46,35 +52,52 @@
     /* see-through navy is a hairline or a faint tint, whatever property it stands in; see-through white on blue stays */
     if (navy && a < .95) return say('#CDDBF7', Math.min(.9, a * 1.25));
     if (white && a < .5) return token;
-    const hit = EXACT[job] && EXACT[job][key];
+    const hit = (EXACT[job] && EXACT[job][key]) || (job === 'page' && EXACT.bg[key]);
     if (hit) return say(hit, a);
     if (job === 'text') return l >= .7 ? token : say(rgb(h, Math.min(s, .7), Math.max(.68, 1 - l * .7)), a);
     if (job === 'line') return l > .75 && !(s > .9 && l < .8) ? say('#CDDBF7', a * .16) : l < .55 && h > 200 && h < 240 ? say('#8FB0FF', a) : token;
     /* surfaces and pictures: the lighter a tint, the closer it comes to the page's own dark blue. Strong colours stay */
     if (l <= (job === 'art' ? .87 : .8)) return token;
-    return say(rgb(h, h > 25 && h < 70 ? .42 : Math.min(s, .5), .11 + (.98 - l) * .95), a);
+    /* a pale yellow would turn brown: it becomes the same blue as its neighbours */
+    return say(rgb(h > 15 && h < 75 ? 222 : h, Math.min(s, .5), .11 + (.98 - l) * .95), a);
   };
 
   const TOKEN = /#[0-9a-f]{3,8}\b|rgba?\([^()]*\)|\bwhite\b|\bblack\b/gi;
-  const swap = (value, job) => value.replace(TOKEN, (t) => colour(t, job));
+  /* a small picture inside url(): its marks are read like text, and a white mark stays white */
+  const swap = (value, job) => value.replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)|#[0-9a-f]{3,8}\b|rgba?\([^()]*\)|\bwhite\b|\bblack\b/gi, (t) => (/^url/i.test(t)
+    ? (/data:image\/svg/.test(t) ? t.replace(/(%23|#)([0-9a-f]{6}|[0-9a-f]{3})\b/gi, (_, mark, h) => mark + colour('#' + h, 'text').slice(1)) : t)
+    : colour(t, job)));
   const FAMILY = /^(-webkit-)?(color|fill|stroke|background|border|outline|box-shadow|text-decoration|caret-color|accent-color|filter|stop-color|column-rule|text-fill-color)/;
   const parts = (v) => v.split(/,(?![^(]*\))/);
 
-  /** The dark value of one declaration; null when the declaration has nothing to do with colour. `clip`: the background shows through letters. */
-  const declaration = (prop, value, clip) => {
+  /** Each part by what it draws: a line around a box, the side of a raised plate (moved, not blurred), or a real shadow. */
+  const shadows = (value) => parts(value).map((p) => {
+    const plate = /(?:^|\s)[1-9]\d*px [1-9]\d*px 0(?:px)?(?=\s|$)/.test(p.trim());
+    /* a white ring sets a mark apart from the card it stands on, so it takes the card's colour */
+    if (/^0(px)? 0(px)? 0(px)? \d+(\.\d+)?px (#fff|#ffffff|white)$/i.test(p.trim())) return swap(p, 'bg');
+    return swap(p, plate ? 'art' : /inset|\b0(px)? 0(px)? 0(px)? \d/.test(p) ? 'line' : 'shadow');
+  }).join(',');
+
+  /** The dark value of one declaration; null when the declaration has nothing to do with colour. `clip`: the background shows through letters.
+      `wide`: the rule is about a whole section. */
+  const declaration = (prop, value, clip, wide) => {
     if (prop.startsWith('--')) {
       /* a value that points to another one is repeated too, or an earlier dark value would win over it */
       if (!/#[0-9a-f]{3,8}\b|rgba?\(|var\(--/i.test(value)) return null;
+      if (/^(inset )?-?\d[\w.]*( -?\d[\w.]*){2,3} (#|rgb)/.test(value.trim())) return shadows(value);
       return value.replace(TOKEN, (t) => { const c = parse(t), l = hsl(c)[2]; return colour(t, /gradient/.test(value) || l > .7 ? 'bg' : c[3] < .95 ? 'line' : 'text'); });
     }
     if (!FAMILY.test(prop) || /radius|collapse|spacing|-image-(slice|width|outset|repeat)/.test(prop)) return null;
     if (/^(color|caret-color|text-decoration|-webkit-text-fill-color)/.test(prop)) return swap(value, 'text');
-    if (/^(fill|stroke|stop-color)/.test(prop)) return swap(value, 'art');
+    if (prop === 'stroke') return swap(value, 'mark');
+    if (/^(fill|stop-color)/.test(prop)) return swap(value, 'art');
     if (/^(border|outline|column-rule)/.test(prop)) return swap(value, 'line');
     /* a shadow of no blur is a line */
-    if (prop.endsWith('box-shadow')) return parts(value).map((p) => swap(p, /inset|\b0(px)? 0(px)? 0(px)? \d/.test(p) ? 'line' : 'shadow')).join(',');
+    if (prop.endsWith('box-shadow')) return shadows(value);
     if (prop === 'filter') return swap(value, 'shadow');
-    return swap(value, clip ? 'text' : 'bg');
+    /* a strong blue that fills a box carries white words: it stays as deep as the light theme's lighter blue */
+    if (!clip && /^#143db2\b/i.test(value)) return value.replace(/#143db2/i, '#2456DE');
+    return swap(value, clip ? 'text' : wide ? 'page' : 'bg');
   };
   globalThis.rkDarkMap = { colour, declaration };
 })();

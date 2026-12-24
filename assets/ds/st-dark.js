@@ -105,6 +105,7 @@ ${over} .tg.tg{color:#fff}
       if (dark) html.dataset.theme = 'dark'; else delete html.dataset.theme;
       show();
       dispatchEvent(new Event('rk-theme'));
+      dispatchEvent(new Event('resize')); /* pictures that stand still draw themselves again */
     };
     const link = document.getElementById('rk-dark');
     if (!dark || link) { go(); return; }
