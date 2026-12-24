@@ -27,13 +27,17 @@ html.v-m .seat-l{background:#EAF0FF}
 html.v-m :is(#gap .sc,#gap .st,.pcs .pf,#start .tk){box-shadow:0 1px 2px rgba(23,44,80,.05),0 12px 32px rgba(23,44,80,.1)}
 html.v-m #gap .st{box-shadow:none}
 /* the engagement and the path: the headline runs across, then the words and the panel start on one line */
-@media (min-width:981px){html.v-d #engagement .row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:repeat(4,auto) 1fr;gap:0 48px!important;align-items:start!important}
+@media (min-width:981px){html.v-d #engagement .row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:repeat(5,auto) 1fr;gap:0 48px!important;align-items:start!important}
 html.v-d #engagement .row>div:first-child{display:contents}
 html.v-d #engagement .row>div:first-child>*{grid-column:1}
-html.v-d #engagement .row>div:first-child>:is(.eb,.h2){grid-column:1/-1}
-html.v-d #engagement .row>div:first-child>.h2{max-width:860px;margin-bottom:48px}
-html.v-d #engagement .row>.card{grid-column:2;grid-row:3/span 3;align-self:stretch;width:auto;height:auto;margin:0}
-html.v-d #engagement .rk-lead{margin:0 0 24px!important}
+html.v-d #engagement .row>div:first-child>:is(.eb,.h2,.st-lead){grid-column:1/-1}
+html.v-d #engagement .row>div:first-child>.eb{grid-row:1}
+html.v-d #engagement .row>div:first-child>.h2{grid-row:2}
+html.v-d #engagement .row>div:first-child>.st-lead{grid-row:3}
+html.v-d #engagement .row>div:first-child>.st-t{grid-row:4;margin-top:0!important}
+html.v-d #engagement .row>div:first-child>.lb{grid-row:5}
+html.v-d #engagement .row>div:first-child>#nots{grid-row:6}
+html.v-d #engagement .row>.card{grid-column:2;grid-row:4/span 3;align-self:stretch;width:auto;height:auto;margin:0}
 html.v-d #engagement .row>div:first-child>.lb{margin:0 0 12px!important}}
 /* next step: the field of squares behind the card (ds/st-squares.js) */
 html body #contact .nx-sq{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -77,10 +81,14 @@ html.v-d #waysList .way::after{background:linear-gradient(90deg,#143DB2,#386AF8)
 html.v-d body section#ways .sh1-r .scbtn>span{display:inline!important}
 html.v-d body section#ways#ways .sh1-r .scbtn>span>span{display:inline!important}
 html.v-d body section#ways#ways .sh1-r .scbtn>span>span+span{margin-left:8px}
-html.v-d #engagement{--up:0px}
+html.v-d #engagement{--down:48px}
+html.v-d #top{--down:36px}
+/* the line under "Three ways to start." stands where a lead line stands, so it looks like one */
+html.v-d body section#ways#ways .sh1-r .scbtn>span>span{font:500 18px/1.55 Inter,Arial,sans-serif!important;letter-spacing:-.01em!important}
+html.v-d body section#ways#ways .sh1-r .scbtn>span>span:first-child{color:#3D4C68!important}
 /* outcomes: the roles as joined square tabs */
-html.v-d #outcomes .media{padding:0!important;overflow:visible!important;background:none!important}
-html.v-d #outcomes .media .sheet{border:1px solid rgba(23,44,80,.08);box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
+html.v-d #outcomes .media{padding:32px!important;background:#EAF0FF!important}
+html.v-d #outcomes .media .sheet{border:0;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)}
 html.v-d #outcomes .leave{padding:12px 0;border-top:0;border-bottom:1px solid var(--ln);transition:none}
 html.v-d #outcomes .leave:hover{padding-left:0}
 html.v-d #outcomes .leave>span{padding-top:4px;font-weight:500}
@@ -88,7 +96,7 @@ html.v-d #outcomes .leave b{transition:color .3s}
 html.v-d #outcomes .leave p span{color:#4A5872!important}
 html.v-d #situations .sit .n{font-weight:500}
 html.v-d #situations .sit h3{transform:none!important}
-@media (min-width:981px){html.v-d #engagement .row>div:first-child>.rk-lead{margin:0!important}html.v-d #engagement .row>div:first-child>.lb{margin:32px 0 4px!important}html.v-d #engagement .row>.card{grid-row:3/span 4}}
+@media (min-width:981px){html.v-d #engagement .row>div:first-child>.rk-lead{margin:0!important}html.v-d #engagement .row>div:first-child>.lb{margin:32px 0 4px!important}}
 /* hovers: cells tint and draw a line; names in a list turn blue */
 @media (hover:hover){html.v-d #gap :is(.pb-c,.stat):hover{background-size:100% 2px!important;background-color:rgba(226,236,255,.55)!important}
 html.v-d #gap .pb-c:hover .pb-f i{transform:translateX(4px)}
@@ -96,7 +104,6 @@ html.v-d #engagement #nots>div:hover b,html.v-d #outcomes .leave:hover b{color:#
 html.v-d :is(#method .vcard>div:not(.vhead),#outcomes .kp){transition:background .3s}
 html.v-d #outcomes .kp:hover{background:#F1F6FF}
 }
-@media (min-width:981px){html.v-d #engagement .row{grid-template-rows:repeat(5,auto) 1fr}}
 html.v-d #gap .pb-c{padding-right:12px!important}
 html.v-d #gap .pb-c .mt{margin:12px 0 20px!important}
 html.v-d #gap .pb-f{display:flex;flex-wrap:wrap;gap:4px 0}

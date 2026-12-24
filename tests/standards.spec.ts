@@ -102,6 +102,13 @@ for (const w of widths) {
           const want = closing ? size.closing : size.headline;
           if (px(h) !== want) add('headline-size', h, `${px(h)}px, should be ${want}px`);
           if (!getComputedStyle(h).fontFamily.includes('Space Grotesk')) add('headline-font', h, getComputedStyle(h).fontFamily);
+          if (studio) {
+            const c = getComputedStyle(h);
+            if (c.fontWeight !== '500') add('headline-weight', h, c.fontWeight);
+            const eb = h.previousElementSibling;
+            const gap = eb?.matches('.eb') ? Math.round(h.getBoundingClientRect().top - eb.getBoundingClientRect().bottom) : null;
+            if (gap !== null && gap !== (phone ? 12 : 16)) add('headline-gap', h, `${gap}px under the small title, should be ${phone ? 12 : 16}px`);
+          }
         }
         for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .fq-intro, .ld')) {
           if (!shown(t) || t.closest('#contact, #top') || t.matches('.st-lead')) continue;
@@ -127,7 +134,15 @@ for (const w of widths) {
           if (b.top < a.bottom) add('lead-under', t, 'beside the headline, should be under it');
           const joined = t.previousElementSibling === h || t.parentElement!.matches('.st-head');
           const gap = Math.round(b.top - a.bottom);
-          if (joined && !t.closest('#engagement') && gap !== (phone ? 16 : 24)) add('lead-gap', t, `${gap}px below the headline, should be ${phone ? 16 : 24}px`);
+          if (joined && gap !== (phone ? 16 : 24)) add('lead-gap', t, `${gap}px below the headline, should be ${phone ? 16 : 24}px`);
+        }
+
+        // the FAQ moves on scroll: the headline column stays in place while the longer column of questions passes it
+        for (const l of studio && !phone ? document.querySelectorAll<HTMLElement>('#faq .fq-left') : []) {
+          if (!shown(l)) continue;
+          const list = l.closest('section')!.querySelector<HTMLElement>('.fq-list')!;
+          if (getComputedStyle(l).position !== 'sticky') add('faq-still', l, 'the headline column does not stay in place');
+          if (list.offsetHeight - l.offsetHeight < 200) add('faq-still', l, `only ${list.offsetHeight - l.offsetHeight}px of movement, should be 200px or more`);
         }
 
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between

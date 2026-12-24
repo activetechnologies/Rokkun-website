@@ -9,7 +9,7 @@
 .phz-h{position:absolute!important;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* the names are the headline; the lead line stands under them, below the line */
 .phz-n{grid-column:1/-1;grid-row:1;display:flex;gap:36px}
-.phz-n button{white-space:nowrap;color:#8590A4;font:500 52px/1.12 var(--sg);letter-spacing:-.04em;transition:color .3s}
+.phz-n button{white-space:nowrap;color:#8590A4;font:500 52px/1.12 var(--sg);letter-spacing:-.03em;transition:color .3s}
 .phz-n [aria-selected=true]{color:#172C50}
 .phz-l{grid-column:1/-1;grid-row:3;max-width:760px;margin-bottom:48px}
 .phz-k{position:relative;grid-column:1/-1;height:2px;margin:16px 0 24px}
@@ -27,10 +27,10 @@
 .phz .phz-x{margin-top:20px;color:#143DB2;text-decoration:none;font:500 16px/1.5 Inter,Arial,sans-serif}
 .phz-x span{padding-bottom:2px;background:linear-gradient(#386AF8,#386AF8) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
 .phz-x i{display:inline-block;margin-left:6px;font-style:normal;transition:transform .3s var(--E)}
-/* the samples change in one place, each on a white card with no colour behind it */
-.phz-v{min-height:440px}
-.phz-c{display:flex;align-items:flex-start}
-.phz .phz-s{width:100%;padding:24px;border:1px solid rgba(23,44,80,.08);background:#fff;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
+/* the samples change in one place, each on a white card on the light blue of the white paper card */
+.phz-v{min-height:440px;padding:32px;background:#EAF0FF}
+.phz-c{display:flex;align-items:center}
+.phz .phz-s{width:100%;padding:24px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)}
 .phz-s figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:16px;font:500 16px/1.5 var(--sg)}
 .phz-s :is(figcaption b,.phz-kv b){font-weight:500}
 .phz-s li{border-top:1px solid var(--ln)}
@@ -65,12 +65,14 @@
 .phz-b h3{font-size:24px;line-height:1.25;letter-spacing:-.03em}
 .phz-b h3+p{margin-top:12px}
 .phz-w{order:3}
-.phz-v{order:4;min-height:0;margin-top:32px}}
+.phz-v{order:4;min-height:0;margin-top:32px;padding:24px}}
 @media (max-width:599px){.phz-n{justify-content:space-between;gap:8px}
-.phz .phz-n button{padding:8px 0;font-size:28px}
+.phz .phz-n button{padding:8px 0;font-size:32px}
 .phz-k{margin-top:0}
+.phz-v{padding:16px}
 .phz .phz-s{padding:20px 16px}
 .phz-rk li{grid-template-columns:24px minmax(0,1fr) 64px}
 .phz-ts p{grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:12px}}
-@media (max-width:374px){.phz .phz-n button{font-size:24px}}
+@media (max-width:389px){.phz .phz-n button{font-size:28px}}
+@media (max-width:359px){.phz .phz-n button{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.phz *{transition:none!important}}

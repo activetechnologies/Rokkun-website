@@ -15,32 +15,6 @@ export default function Faq() {
           </h2>{" "}
           <p className="rk-lead fq-intro st-lead" data-rv="">{c.faq.straightAnswersToWhat}
           </p>{" "}
-          <div className="fq-card" data-rv="">{" "}
-            <div>
-              <p className="fq-lbl">{c.faq.theRightFitWhen}
-              </p>
-              <ul className="fq-ul">
-                <li>{c.faq.aSeniorSponsorOwns}
-                </li>
-                <li>{c.faq.thereIsABusiness}
-                </li>
-                <li>{c.faq.theTeamsWhoRun}
-                </li>
-              </ul>
-            </div>{" "}
-            <div className="fq-n">
-              <p className="fq-lbl">{c.faq.notTheRightFit}
-              </p>
-              <ul className="fq-ul n">
-                <li>{c.faq.youWantASpecific}
-                </li>
-                <li>{c.faq.aIIsTheGoal}
-                </li>
-                <li>{c.faq.leadershipCantTakePart}
-                </li>
-              </ul>
-            </div>{" "}
-          </div>{" "}
           <a className="lk fq-ask" href="/contact" data-rv="">
             <span>{c.faq.stillHaveAQuestion}
             </span>{" "}
@@ -48,9 +22,35 @@ export default function Faq() {
             </b>
           </a>{" "}
         </div>{" "}
-        <div>
+        <div className="fq-r">
           <div id="ftabs" hidden />
           <div className="fq-list" id="faqList" />
+        </div>{" "}
+        <div className="fq-card" data-rv="">{" "}
+          <div>
+            <p className="fq-lbl">{c.faq.theRightFitWhen}
+            </p>
+            <ul className="fq-ul">
+              <li>{c.faq.aSeniorSponsorOwns}
+              </li>
+              <li>{c.faq.thereIsABusiness}
+              </li>
+              <li>{c.faq.theTeamsWhoRun}
+              </li>
+            </ul>
+          </div>{" "}
+          <div className="fq-n">
+            <p className="fq-lbl">{c.faq.notTheRightFit}
+            </p>
+            <ul className="fq-ul n">
+              <li>{c.faq.youWantASpecific}
+              </li>
+              <li>{c.faq.aIIsTheGoal}
+              </li>
+              <li>{c.faq.leadershipCantTakePart}
+              </li>
+            </ul>
+          </div>{" "}
         </div>{" "}
       </div>{" "}
     </section>
