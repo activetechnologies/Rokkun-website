@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function See() {
   return (
-    <section className="s gy" id="see" data-ch="See it work">{" "}
+    <section className="s wh" id="see" data-ch="See it work">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.top.seeItWork}
           </span>
           <h2 className="h2 kt">{c.see.pickAWorkflowSee}
           </h2>
-          <p className="ld rv">{c.see.watchWorkMoveBetween}
+          <p className="ld rv st-lead">{c.see.watchWorkMoveBetween}
           </p>
         </div>{" "}
         <div className="se rv">
