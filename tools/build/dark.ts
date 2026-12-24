@@ -22,6 +22,8 @@ const map = (globalThis as unknown as { rkDarkMap: { declaration(prop: string, v
 
 /** The deep blue hero looks the same in both themes, so its colours are repeated as they are. So are the buttons': their dark look is by hand in ds/st-dark.css. */
 const SAME = /\.(btn|rk-gt|nx-btn|btn-lb|fld|f-deep)\b/;
+/** `:not(.btn)` speaks of everything but a button. */
+const bare = (sel: string) => sel.replace(/:not\([^()]*\)/g, '');
 /** What else stands on the homepage's hero. On other pages these names belong to a light hero, which does get dark. */
 const SAME_HOME = /\.(btn|rk-gt|nx-btn|btn-lb|fld|f-deep|hero|hrow|rate|hx-lead)\b/;
 /** A whole section, or the page itself. */
@@ -87,8 +89,8 @@ function darken(css: string, file: string): string {
       if (yellow && !copy.nodes.some((n) => n.type === 'decl' && n.prop === 'color')) copy.append({ prop: 'color', value: '#172C50' });
       if (copy.nodes.length) rule.before(copy);
     };
-    const own = rule.selectors.filter((s) => !fixed.test(s));
-    make(rule.selectors.filter((s) => fixed.test(s)), true);
+    const own = rule.selectors.filter((s) => !fixed.test(bare(s)));
+    make(rule.selectors.filter((s) => fixed.test(bare(s))), true);
     make(own.filter((s) => WIDE.test(s.trim())), false, true);
     make(own.filter((s) => !WIDE.test(s.trim())), false);
     rule.remove();
@@ -121,18 +123,19 @@ export async function darkSheets(): Promise<Record<string, string>> {
   const read = (rel: string) => fs.readFileSync(path.join(ASSETS, rel), 'utf8');
   const tsx = (dir: string) => (fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.tsx')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')) : []);
   const pictures = tsx(path.join(ROOT, 'src/components/graphics'));
-  const plans = [
-    ...fs.readdirSync(PAGES).sort().map((id) => ({ id, file: path.join(PAGES, id, 'plan.ts'), parts: path.join(PAGES, id), own: `css/pages/${id}/dark.css` })),
+  const files = [
+    ...fs.readdirSync(PAGES).sort().map((id) => ({ file: path.join(PAGES, id, 'plan.ts'), parts: path.join(PAGES, id), own: `css/pages/${id}/dark.css` })),
     // the plain pages: legal, page not found, pages still to come
-    ...['legal', 'placeholder'].map((id) => ({ id, file: path.join(ROOT, `src/components/site/${id}.plan.ts`), parts: '', own: 'css/site/plain-dark.css' })),
-  ];
-  for (const { id, file, parts, own } of plans) {
-    if (!fs.existsSync(file) || !/\bdark\b"?: ['"]/.test(fs.readFileSync(file, 'utf8'))) continue;
-    const { plan } = (await import(file)) as { plan: PagePlan };
+    ...['legal', 'placeholder'].map((id) => ({ file: path.join(ROOT, `src/components/site/${id}.plan.ts`), parts: '', own: 'css/site/plain-dark.css' })),
+  ].filter(({ file }) => fs.existsSync(file));
+  // one file can hold more than one plan (an industry, and the overview of all industries)
+  const plans = (await Promise.all(files.map(async (f) => Object.values((await import(f.file)) as Record<string, PagePlan>).map((plan) => ({ ...f, plan }))))).flat();
+  for (const { plan, parts, own } of plans) {
+    if (!plan.dark) continue;
     // the same order as PageShell: head, shared footer, body, theme
     const css = [...plan.head, { kind: 'css' as const, src: 'ds/rk-foot-map.css' }, ...plan.body.filter((b) => b.kind === 'css'), ...(plan.theme === 'studio' ? [{ kind: 'css' as const, src: 'ds/st-theme.css' }] : [])]
       .flatMap((it) => (it.kind === 'css' ? [{ src: it.src, media: 'media' in it ? it.media : undefined }] : []));
-    sheets[`css/dark/${id}.css`] = [
+    sheets[`css/dark/${plan.dark}.css`] = [
       ...css.map(({ src, media }) => { const d = darken(read(src), src); return media && d ? `@media ${media}{${d}}` : d; }),
       inline([...pictures, ...(parts ? tsx(parts) : []), ...[...plan.head, ...plan.body].flatMap((it) => (it.kind === 'js' ? [read(it.src)] : []))]),
       read('ds/st-dark.css'),

@@ -59,13 +59,27 @@ ${ON} .ar.ar.ar{--pb:#1B2C57}
 ${ON} .pn .s:nth-child(1),${ON} .vs:nth-child(1){--lc:#4A72DA}
 `;
   const sheet = document.createElement('style');
-  const paint = () => {
-    if (!isDark()) { sheet.remove(); return; }
-    sheet.remove();
-    sheet.textContent = [...root.querySelectorAll('style:not([data-own])')].map((s) => rules(s.sheet.cssRules)).join('\n') + BY_HAND;
-    root.append(sheet);
-  };
   sheet.dataset.own = '';
+  const made = (r) => [...r.querySelectorAll('style:not([data-own])')].map((s) => rules(s.sheet.cssRules)).join('\n');
+  /* parts of a page that keep their styles to themselves in the same way (the sample screens of What we build) */
+  const parts = [...document.querySelectorAll('body *')].filter((e) => e.shadowRoot && e !== host).map((e) => ({ e, sheet: document.createElement('style') }));
+  /* colours written on the elements themselves, also on those a sample screen draws later */
+  const INK = ['#172C50', '#143DB2', '#4A5872', '#56627A', '#6B7790', '#2F6B33', '#8A5A12'], TINT = ['#fff', '#F7F8FB', '#F2F4F7', '#EEF1F6', '#E9EFFE', '#EAF0FF', '#E5F4E4', '#FFF3E2'];
+  const ART = ['#BCCFFB', '#E9EFFE', '#EAF0FF', '#DAE5FF', '#C9D9FF', '#172C50', '#143DB2'];
+  const map = (prop, list, sel) => list.map((c) => `${sel(prop, c).map((x) => `${ON} ${x}`).join(',')}{${prop}:${window.rkDarkMap.declaration(prop, c)}!important}`);
+  const styled = (prop, c) => [`[style^="${prop}:${c}" i]`, `[style*=";${prop}:${c}" i]`, `[style*="; ${prop}:${c}" i]`];
+  const WRITTEN = [...map('color', INK, styled), ...map('background', TINT, styled), ...['fill', 'stroke'].flatMap((p) => map(p, ART, (prop, c) => [`[${prop}="${c}" i]`]))].join('\n');
+  const paint = () => {
+    const dark = isDark();
+    sheet.remove();
+    if (dark) { sheet.textContent = made(root) + BY_HAND; root.append(sheet); }
+    for (const p of parts) {
+      p.sheet.remove();
+      p.sheet.dataset.own = '';
+      if (dark) p.e.dataset.theme = 'dark'; else delete p.e.dataset.theme;
+      if (dark) { p.sheet.textContent = `${made(p.e.shadowRoot)}\n${WRITTEN}\n${ON}{color-scheme:dark}`; p.e.shadowRoot.append(p.sheet); }
+    }
+  };
 
   /* ---------- the switch ---------- */
   const over = `${host.classList.contains('rk-deep') ? '' : '.none '}.hd:not(.sc):not(.op)`;

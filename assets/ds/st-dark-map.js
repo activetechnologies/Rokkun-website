@@ -57,7 +57,10 @@
     if (job === 'text') return l >= .7 ? token : say(rgb(h, Math.min(s, .7), Math.max(.68, 1 - l * .7)), a);
     if (job === 'line') return l > .75 && !(s > .9 && l < .8) ? say('#CDDBF7', a * .16) : l < .55 && h > 200 && h < 240 ? say('#8FB0FF', a) : token;
     /* surfaces and pictures: the lighter a tint, the closer it comes to the page's own dark blue. Strong colours stay */
+    if (job === 'mark' && l < .5) return say(rgb(h, Math.min(s, .7), Math.max(.68, 1 - l * .7)), a);
     if (l <= (job === 'art' ? .87 : .8)) return token;
+    /* a pale green would turn into a loud one: it becomes a quiet sea green */
+    if (h >= 75 && h < 165) return say(rgb(168, Math.min(s, .36), .13 + (.98 - l) * .8), a);
     /* a pale yellow would turn brown: it becomes the same blue as its neighbours */
     return say(rgb(h > 15 && h < 75 ? 222 : h, Math.min(s, .5), .11 + (.98 - l) * .95), a);
   };

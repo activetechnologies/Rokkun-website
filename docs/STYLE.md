@@ -277,6 +277,8 @@ dark theme by itself. Never write a dark rule for something the map can do: corr
 - What is open or chosen is lighter than what surrounds it, never darker.
 - Yellow stays a bright accent in a picture. It is never a large dark tint or a glow: on dark blue it turns brown.
 - Words on a yellow label stay navy. White words on a blue blend: the blend keeps its strong blues (`#143DB2` to `#386AF8`).
+- A pale green panel becomes a quiet sea green, a pale yellow one a blue.
+- A part in its own shadow root (the sample screens of What we build) gets its dark styles in the browser, from `ds/st-dark.js`.
 - A closing section is `#0B1120` behind its picture; the card on it is `#131C30`.
 - An animation between colours is repeated under its own name in the dark stylesheet, which is switched off in the light theme.
 - Text meets WCAG AA; `tests/dark.spec.ts` measures it on every page that has the theme.
