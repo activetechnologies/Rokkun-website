@@ -230,7 +230,7 @@ const chapters = [
 export function PhonePage() {
   return (
     <main className="pk-m ph-ai" id="m">
-      <Hero stage={0} eyebrow={c.top.aIStrategy} title={`${c.top.knowWhereAI} ${c.top.movesYourPL}`} lead={c.top.findWhereAIPays} button={c.top.discussYourAIInitiative} />
+      <Hero eyebrow={c.top.aIStrategy} title={`${c.top.knowWhereAI} ${c.top.movesYourPL}`} lead={c.top.findWhereAIPays} button={c.top.discussYourAIInitiative} />
       <Gap />
       <Start />
       <Move />

@@ -238,7 +238,7 @@ export function PhonePage() {
   const { top: t, rokkun: r } = c;
   return (
     <main className="pk-m ph-pw" id="m">
-      <Hero stage={2} eyebrow={t.putAIToWork} step={t.stepOfMove} title={`${t.proveAIOnReal} ${t.beforeYouScaleIt}`} lead={t.weTakeOneUse} button={t.discussYourAIInitiative} />
+      <Hero eyebrow={t.putAIToWork} title={`${t.proveAIOnReal} ${t.beforeYouScaleIt}`} lead={t.weTakeOneUse} button={t.discussYourAIInitiative} />
       <Gap />
       <OfferSection />
       <Flow />

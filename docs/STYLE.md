@@ -275,7 +275,7 @@ The four pages have one layout for phones and upright tablets (980px and below),
 layouts, built from one set of parts: `src/components/phone/kit.tsx`, `ds/st-phone.css`, `ds/st-phone.js`; tested in `tests/move-phone.spec.ts`. A phone loads none of the
 page's other styles or scripts. The words come from the same content file as on desktop, in the same section order.
 
-- **Banner:** the stage's own letter, large, in the room the words leave. No row of the four stages under it (Akshay, 24 Dec 2026).
+- **Banner:** the small title, the headline, one sentence and the button, with room around them, and the next section showing below. No large letter, no step line, no row of the four stages: each made it crowded (Akshay, 24 Dec 2026).
 - **One card, one choice (`Deck`):** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list. All bodies share one place.
 - **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
 - **What we do (`Sheets`):** three sheets on top of each other, one open, its sample below the words. **Longer lists (`Rows`)** open where they stand and everything below glides.
