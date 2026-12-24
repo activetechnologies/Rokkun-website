@@ -7,7 +7,6 @@
     white: ['#FFFFFF', '#FAFAFB', '#F0F1F4', '#DCDFE5', '#F6F7F9'],
     aqua: ['#CDF3FB', '#B4EAF7', '#D9F7FD', '#9FE3F4', '#E6FAFE'],
     mist: ['#D4E8FF', '#BBDAFF', '#E0EFFF', '#A3CDFF', '#EBF5FF'],
-    sky: ['#FFF5DC', '#F1F6FF', '#CFE0FF', '#8FB4FF', '#A8E6F2'],
     sunrise: ['#FFCF5C', '#FFE59F', '#FFF9E9', '#D3E0FF', '#EEF3FF'],
   };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);

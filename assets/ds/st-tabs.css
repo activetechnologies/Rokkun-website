@@ -6,14 +6,14 @@
 .stb-t~.stb-t{border-left:1px solid var(--ln)}
 .stb-t::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-1px;height:2px;background:var(--act);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
 .stb-t.on::after{transform:none}
-.stb-t button{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;min-height:88px;padding:24px 32px;border:0;background:#fff;color:#4A5872;font:500 24px/1.25 var(--sg);letter-spacing:-.03em;text-align:left;cursor:pointer;transition:color .3s,background .3s}
+.stb-t button{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;min-height:88px;padding:24px 32px;border:0;background:#fff;color:#4A5872;font:500 20px/1.25 var(--sg);letter-spacing:-.03em;text-align:left;cursor:pointer;transition:color .3s,background .3s}
 .stb-t.on button{color:#172C50}
 .stb-t button:focus-visible{outline:2px solid #386AF8;outline-offset:-4px}
 .stb-x{display:none}
 .stb-p{grid-area:2/1/auto/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);visibility:hidden}
 .stb-p.on{visibility:visible;z-index:1}
 .stb-c{display:flex;flex-direction:column;align-items:flex-start;padding:40px 40px 32px 32px}
-.stb-c h4{font:500 28px/1.2 var(--sg);letter-spacing:-.03em;text-wrap:balance}
+.stb-c h4{font:500 24px/1.2 var(--sg);letter-spacing:-.03em;text-wrap:balance}
 .stb-c>p{margin-top:16px;color:#4A5872}
 .stb-c ul{width:100%;margin:24px 0 28px;border-top:1px solid var(--ln)}
 .stb-c li{transition:color .3s;position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--ln)}

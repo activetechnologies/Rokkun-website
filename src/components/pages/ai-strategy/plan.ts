@@ -242,7 +242,19 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/st-drift.css"
+    },
+    {
+      "kind": "css",
       "src": "ds/st-paper.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-phases.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-picker.css"
     },
     {
       "kind": "css",
@@ -254,15 +266,19 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "ds/st-field.js"
-    },
-    {
-      "kind": "js",
       "src": "ds/st-move.js"
     },
     {
       "kind": "js",
       "src": "ds/st-squares.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-phases.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-picker.js"
     }
   ]
 };

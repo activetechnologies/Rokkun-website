@@ -25,7 +25,7 @@ export default function Gap() {
             </h3>
             <p>{c.gap.theExperimentProvesThe}
             </p>
-            <a className="sc-f" href="#how" data-ph="2">
+            <a className="sc-f" href="#method" data-ph="2">
               <span>{c.gap.fixedIn}
               </span>
               <b>{c.gap.test}
@@ -44,7 +44,7 @@ export default function Gap() {
             </h3>
             <p>{c.gap.eachFunctionFundsIts}
             </p>
-            <a className="sc-f" href="#how" data-ph="1">
+            <a className="sc-f" href="#method" data-ph="1">
               <span>{c.gap.fixedIn}
               </span>
               <b>{c.gap.find}
@@ -63,7 +63,7 @@ export default function Gap() {
             </h3>
             <p>{c.gap.dataQualityAccessAnd}
             </p>
-            <a className="sc-f" href="#how" data-ph="0">
+            <a className="sc-f" href="#method" data-ph="0">
               <span>{c.gap.fixedIn}
               </span>
               <b>{c.gap.frame}
