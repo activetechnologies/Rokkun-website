@@ -8,7 +8,7 @@ import type { PageContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Digital twin for operations · Rokkun",
-    description: "We modernise PHP, .NET and Java applications in stages. The old system runs until the new one is proven, your data moves across checked, and you own the result.",
+    description: "A live model of how work moves across your teams and systems, built from records you already keep. See how work runs, and test a change first.",
   },
   sections: {
     top: {
