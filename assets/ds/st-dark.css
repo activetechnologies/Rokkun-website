@@ -1,0 +1,34 @@
+/* Dark theme, by hand: only what the colour map cannot know (docs/STYLE.md, "Dark theme"). Everything else in a page's dark
+   stylesheet is made by tools/build/dark.ts from the page's own styles. Loaded after them. */
+html[data-theme=dark]:root{color-scheme:dark;background:#0B1120}
+html[data-theme=dark] body{background:#0B1120}
+/* buttons: white with a blue square, as on the blue hero, because a blue button sinks into dark blue. On hover the blue grows over it */
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn),html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible){background:#fff!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn)::before{background:linear-gradient(112deg,#1D4CD0,#3565F2)!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn) .btn-lb.btn-lb{color:#143DB2}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn) :is(i,b,.b-ar){background:#2456DE!important;color:#fff!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible) .btn-lb.btn-lb{color:#fff!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible) :is(i,b,.b-ar){background:#fff!important;color:#2456DE!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn) .btn-lb::after{background:linear-gradient(90deg,#fff,#C9D9FF)}
+/* the line under a link on strong blue stays white */
+html[data-theme=dark] body .st-on-blue{--st-line:linear-gradient(90deg,#fff,#C9D9FF)}
+/* the logo keeps its white mark on the blue disc */
+html[data-theme=dark] body footer.fz.ga .fz-logo path[fill="#ffffff"]{fill:#fff!important}
+/* footer: the evening version of the pale sky. No yellow corner: on dark blue it turns brown */
+html[data-theme=dark] body footer.fz.ga{--ln:rgba(143,176,255,.18);background:radial-gradient(48% 60% at 100% 0,rgba(47,84,170,.5) 0,rgba(47,84,170,0) 100%),radial-gradient(60% 60% at 0 100%,rgba(40,72,150,.55) 0,rgba(40,72,150,0) 100%),#0D1529!important}
+html[data-theme=dark] body footer.fz.ga::after{opacity:.35}
+html[data-theme=dark] body footer.fz.ga .rf-top .ga-social a{background:rgba(143,176,255,.14)}
+html[data-theme=dark] .fmk path{fill:#8FB0FF;fill-opacity:.16}
+
+/* ---------- inner pages ---------- */
+/* What we do: the same sky at night, dark enough for small words. No yellow corner */
+html[data-theme=dark] body section.st-core.st-core{background:radial-gradient(60% 75% at 100% 0,#1E3F86 0,rgba(30,63,134,0) 100%),radial-gradient(55% 70% at 0 100%,#13444F 0,rgba(19,68,79,0) 100%),radial-gradient(55% 65% at 100% 100%,#1D3778 0,rgba(29,55,120,0) 100%),#101C3A!important}
+/* a line under a link on that sky is the light one, as on strong blue */
+html[data-theme=dark] body:not(#_):not(#_):not(#_) section.st-core :is(.stb-l>span,.rk-il,:is(.ab-lk,.lk,.tl) span){background-image:linear-gradient(90deg,#fff,#C9D9FF)!important}
+/* the banner: one dark blue, breathing like the light one */
+html[data-theme=dark] .st-drift{background:#162F7A}
+html[data-theme=dark] .st-drift::after{background:#1B3C9C}
+/* Your next step: the picture stands on the page's own dark blue, the card is lighter with a thin edge */
+html[data-theme=dark] body :is(#contact.close.close,.ab-close.ab-close),html[data-theme=dark] body section:is(.ab-band,.ab-faq,.ab-paper,.ab-soft,.soft,.ts-grey,.os-grey):not(.st-core,.st-quiet){background:#0B1120!important}
+html[data-theme=dark] body :is(#contact :is(.nxc,.nx-c),.ab-close.ab-close .ab-w){box-shadow:0 0 0 1px rgba(205,219,247,.09),0 20px 50px rgba(0,0,0,.35)!important}
+html[data-theme=dark] body section .bmd-a.bmd-a svg{stroke:#172C50}

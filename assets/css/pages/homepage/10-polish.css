@@ -45,7 +45,7 @@ html .B .ent .mwd li{border-color:rgba(20,61,178,.4)}
 html .B .sta .trl li{border-color:rgba(23,44,80,.2)}
 /* hover. cells: sky tint and a 2px blue line drawn along the top · links: blue underline drawn from the left, arrow 4px · cards: deeper shadow */
 html .B{--H:linear-gradient(90deg,#143DB2,#386AF8)}
-html .B :is(a.lk>span,.mwg span){background-image:linear-gradient(90deg,#143DB2,#386AF8)}
+html .B :is(a.lk>span,.mwg span){background-image:var(--st-line)}
 html .B .wall .sg-c{position:relative}
 html .B .wall .sg-c::after,html .B :is(.say,.why) :is(.gr>ul,.fx)>li::after{content:"";position:absolute;z-index:1;inset:-1px 0 auto;width:auto;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
 html .B .ins .inr b i{display:inline-block;transition:transform .3s cubic-bezier(.22,1,.36,1)}

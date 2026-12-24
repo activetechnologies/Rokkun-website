@@ -1,0 +1,3 @@
+/* Run and scale, dark theme: what the colour map cannot know. The rest is made from the page's own styles (tools/build/dark.ts). */
+/* the questions on the picture of twenty use cases: navy words on yellow */
+html[data-theme=dark] body .mx-v .q,html[data-theme=dark].v-m body .sp4-v .qt text{fill:#172C50}
