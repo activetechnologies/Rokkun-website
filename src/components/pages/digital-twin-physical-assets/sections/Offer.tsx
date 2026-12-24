@@ -12,7 +12,7 @@ const tabs: StudioTab[] = [
   {
     name: o.connectYourMachines, title: o.canWeSeeEvery, text: o.weBringTheReadings, pointsLabel: o.whatWeDeliver,
     points: [o.linksToYourPLCs, o.energyMaintenanceAndSpares, o.aMapOfEach, o.checksThatFlagA],
-    gets: [[o.youGet, [o.liveMachineFeeds, o.assetModel, o.dataChecks]]],
+    gets: [[o.youGet, [o.liveMachineFeeds, o.assetModel, o.dataChecks].join(' · ')], [o.builtWith, o.oPCUAMQTTPython.split(' · ')]],
     picture: (
       <Feeds label={o.illustrationDataFeedsInto} caption={o.dataFeedsSample} state={o.s5Of5Fresh} ok={o.fresh}
         rows={[[o.pLCTags, o.currentPressureRunHours], [twin.vibrationSensor, o.driveEndBearing], [o.energyMeter, o.kWhPerShift], [twin.maintenanceLog, o.jobsAndParts], [o.eRP, o.sparesInStock]]} />
@@ -21,7 +21,7 @@ const tabs: StudioTab[] = [
   {
     name: o.modelsThatUnderstandThem, title: o.howHealthyIsEach, text: o.weBuildModelsThat, pointsLabel: o.whatWeDeliver,
     points: [o.aHealthScoreAnd, o.processModelsThatLink, o.simulationsOfNewSettings, o.accuracyCheckedAgainstYour],
-    gets: [[o.youGet, [o.healthScores, o.processModels, o.accuracyReport]]],
+    gets: [[o.youGet, [o.healthScores, o.processModels, o.accuracyReport].join(' · ')], [o.builtWith, o.pythonScikitLearnPyTorch.split(' · ')]],
     picture: (
       <Lines label={o.illustrationAForecastLine} caption={o.bearingVibrationNext14} state={top.forecast}
         keys={[o.actual, top.forecast, o.likelyRange]} result={twin.alarmInAbout9} now={220}
@@ -33,7 +33,7 @@ const tabs: StudioTab[] = [
   {
     name: o.screensAlertsAndAgents, title: o.whoActsOnIt, text: o.wePutTheTwin, pointsLabel: o.whatWeDeliver,
     points: [o.aClearScreenFor, o.alertsThatReachThe, o.agentsThatSuggestThe, o.oneLiveViewAcross],
-    gets: [[o.youGet, [o.machineScreens, o.alertsAndAgents, o.multiPlantView]]],
+    gets: [[o.youGet, [o.machineScreens, o.alertsAndAgents, o.multiPlantView].join(' · ')], [o.builtWith, o.langGraphReactNodeJs.split(' · ')]],
     picture: (
       <Note label={o.illustrationAnAgentSuggests} caption={o.maintenanceAgentSample} state={o.needsApproval}
         title={o.changeTheDriveEnd} text={o.vibrationIsRisingAnd}

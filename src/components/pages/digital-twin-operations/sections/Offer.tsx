@@ -12,7 +12,7 @@ const tabs: StudioTab[] = [
   {
     name: o.workflowMapping, title: o.whereDoesTheWork, text: o.weJoinTheTime, pointsLabel: o.whatWeDeliver,
     points: [o.readOnlyConnectionsTo, o.oneEventLogCase, o.theRealRoutesWith, o.eachRouteCheckedWith],
-    gets: [[o.youGet, [o.eventLog, o.routeMap, o.ownerChecks]]],
+    gets: [[o.youGet, [o.eventLog, o.routeMap, o.ownerChecks].join(' · ')], [o.builtWith, o.pythonSQLDbtPM4Py.split(' · ')]],
     picture: (
       <Feeds label={o.illustrationFourSystemsRead} caption={o.recordsReadIntoThe} state={o.s4Of4Read} ok={o.read}
         rows={[[what.eRP, o.ordersAndInvoices], [what.helpdesk, o.ticketsAndHandoffs], [o.warehouseSystem, o.picksAndShipments], [what.hRSystem, o.joinersAndAccessRequests]]} />
@@ -21,7 +21,7 @@ const tabs: StudioTab[] = [
   {
     name: o.simulationAndForecasting, title: o.canWeTrustWhat, text: o.weTurnTheMap, pointsLabel: o.whatWeDeliver,
     points: [o.arrivalRatesRoutingRules, o.staffApproversAndWorking, o.aReplayOfLast, o.forecastsOfQueuesAnd],
-    gets: [[o.youGet, [o.simulationModel, o.replayCheck, o.forecasts]]],
+    gets: [[o.youGet, [o.simulationModel, o.replayCheck, o.forecasts].join(' · ')], [o.builtWith, o.pythonSimPyApromoreMLflow.split(' · ')]],
     picture: (
       <Lines label={o.illustrationTheModelsReplay} caption={o.ticketsResolvedPerDay} state={o.lastQuarter}
         keys={[o.actual, o.replay, o.likelyRange]} result={o.within3OfLast}
@@ -33,7 +33,7 @@ const tabs: StudioTab[] = [
   {
     name: o.decisionTestingAndTracking, title: o.whichChangeAndDid, text: o.weTestTheChanges, pointsLabel: o.whatWeDeliver,
     points: [o.scenariosForEachChange, o.aDecisionNoteYour, o.alertsWhenAQueue, o.weeklyTrackingOfThe],
-    gets: [[o.youGet, [o.scenarios, o.decisionNotes, o.trackingAgainstToday]]],
+    gets: [[o.youGet, [o.scenarios, o.decisionNotes, o.trackingAgainstToday].join(' · ')], [o.builtWith, o.pythonReactPowerBI.split(' · ')]],
     picture: (
       <Note label={o.illustrationATestedChange} caption={o.decisionNoteSample} state={o.needsSignOff}
         title={o.raiseTheApprovalLimit} text={o.simulatedOnLastQuarter}
