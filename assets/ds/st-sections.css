@@ -1,0 +1,33 @@
+/* Studio theme: section styles the stage pages share (docs/STYLE.md, "The inner page, section by section"): banner words, Why Rokkun, questions,
+   next step and one scale of sizes. Loaded after st-inner.css and the shared pieces, before the page's own studio.css. */
+/* next step: the field of squares behind the card (ds/st-squares.js) */
+html body #contact .nx-sq{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* why leaders choose us, on phones: a plain white panel, no paper receipt */
+html.v-m .rcp{margin-top:40px;padding:0}
+html.v-m .rcp-clip{margin:0;padding:0}
+html.v-m .rcp-p{padding:24px 20px;border:0;box-shadow:none}
+html.v-m .rcp-p::before,html.v-m .rcp-z{display:none}
+html.v-m .rcp-h{border-color:var(--ln);font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#143DB2}
+html.v-m .trk{margin:20px 0 4px}
+html.v-m #faq .fit,html.v-m #faq .fcard{box-shadow:none;border:1px solid var(--ln)}
+@media (min-width:600px){html.v-m #contact .nx-c{max-width:none}}
+html body #top :is(.lead,.ld){color:#172C50!important}
+html body .sh-p,html body .sh-p *{border-radius:0!important}
+html.v-d body #top .lead{font-size:20px!important}
+html.v-d body #rokkun .rkw-c>span{font-size:16px!important}
+html.v-m body #top .ld{font-size:18px!important}
+html.v-m body #rokkun .trk .od,html.v-m body #rokkun .trk i{font-size:32px!important}
+html.v-m body #faq button>span:not(.x){font-size:20px!important;letter-spacing:-.02em}
+html.v-m body main small.n,html.v-m body main span.n{font-weight:500!important}
+html.v-m body #rokkun :is(.rcp-i b,.rcp-t b){font-size:16px!important}
+html.v-m body .stb-c h4,html.v-m body #paper .stp-t>b{font-size:24px!important;line-height:1.2!important}
+html.v-m body #move h3,html.v-m body .stb-t button,html.v-m body #rokkun .trk-h b{font-size:20px!important}
+@media (min-width:981px){html.v-d body #contact.close{padding-block:96px!important}
+/* Why Rokkun: the lead line stands beside the headline, as in every section with a full-width row below */
+html.v-d body #rokkun .rkw-head{display:grid;width:100%;max-width:none;grid-template-columns:minmax(0,1fr) 380px;gap:0 24px;align-items:end}
+html.v-d body #rokkun .rkw-head .eb{grid-column:1/-1}
+html.v-d body #rokkun .rkw-head .rk-lead{margin:0!important}}
+/* the tabs inside StudioSection already stand on the page's side space */
+html.v-m .w>.stb{margin-inline:0}
+/* phone and tablet: one hairline between sections, never the old dashes */
+html.v-m body main section.s+section.s::before{border-top:0!important}

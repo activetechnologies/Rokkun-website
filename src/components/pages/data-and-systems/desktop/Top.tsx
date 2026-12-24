@@ -5,10 +5,11 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="hero hx" id="top">{" "}
+    <section className="hero hx" id="top">
+      <div className="st-drift" aria-hidden="true" />{" "}
       <div className="wrap hgrid">{" "}
         <div>{" "}
-          <p className="eb" data-rv="">{c.top.prepareYourDataAnd}
+          <p className="eb" data-rv="">{c.top.prepareYourDataAnd} <span className="ds-step">{c.top.stepOfMove}</span>
           </p>{" "}
           <h1 className="rk-hl">
             <i className="hl">{c.top.getYourDataReady}

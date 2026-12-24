@@ -5,8 +5,8 @@ const c = content.sections;
 
 export default function Contact() {
   return (
-    <section className="close mos" id="contact" data-in="">{" "}
-      <canvas className="mosaic" id="mosaic" aria-hidden="true" />{" "}
+    <section className="close" id="contact" data-in="">{" "}
+      <canvas className="nx-sq" data-squares="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
         <div className="nxc-l">
           <p className="eb">{c.contact.yourNextStep}
@@ -35,8 +35,6 @@ export default function Contact() {
               <span>{c.contact.backToAIStrategy}
               </span>
             </a>
-            <span aria-hidden="true">{"·"}
-            </span>
             <a href="/ai-transformation/put-ai-to-work" className="lk">
               <span>{c.contact.nextPutAITo}
               </span>{" "}
