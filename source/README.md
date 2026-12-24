@@ -7,3 +7,6 @@
 They are the record of what was signed off, and the input the importer used once to create the site. The site in
 `src/` and `assets/` is now the source of truth: edit there, never here. The visual comparison against these snapshots
 (`tools/compare`, see AGENTS.md) shows any drift from the approved look.
+
+AI strategy has no snapshot here: the page was redesigned on 24 Dec 2026 and the earlier design was deleted at Akshay's request.
+Its `sourceArtifact` is the preview of the new design.
