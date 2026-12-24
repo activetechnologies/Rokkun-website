@@ -93,14 +93,16 @@ html.v-m body .dcl::before{display:none}
 html.v-m body .st-core .stb-n{gap:20px}
 html.v-m body .stb-n>span{flex:0 0 100%}
 /* How we work, one step at a time */
-html.v-m body .rkh :is(.rkh-t,.rkh-own,.rkh-f,.rkh-ft button){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
+html.v-m body .rkh :is(p:not(.rkh-n),.rkh-t,.rkh-own,.rkh-f,.rkh-ft button){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
 html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
 html.v-m body .rkh .rkh-own{background:var(--ds-w)}
 html.v-m body .rkh .rkh-ft button{background:#EAF0FF}
 html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
 html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}}
 /* the phone's sheet: square, its line straight, a pale close button */
-html.v-m body #sh :is(.sh-p,.sh-p::after,.sh-x){border-radius:0}
+html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
 html.v-m body #sh .sh-p::after{height:2px;-webkit-mask:none;mask:none}
 html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}
+/* the banner and closing buttons are square, like every other button */
+html body :is(#top,#contact) a.btn{border-radius:0!important}

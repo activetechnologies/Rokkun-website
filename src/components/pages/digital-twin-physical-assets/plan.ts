@@ -137,10 +137,6 @@ export const plan: PagePlan = {
       "kind": "run"
     },
     {
-      "kind": "css",
-      "src": "css/pages/digital-twin-physical-assets/15-body.css"
-    },
-    {
       "kind": "run"
     },
     {

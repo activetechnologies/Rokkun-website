@@ -1,6 +1,7 @@
 /* Digital twins for operations in the studio theme (docs/STYLE.md). The page keeps its own sections, words and graphics. What it shares with the
    physical assets page is in ds/st-twin.css, the other shared parts in the ds/st- files. */
 @media (min-width:981px){
+html.v-d body #signs .mt{font-size:16px;line-height:1.5}
 /* what it is: the records on top, the twin's three parts under them */
 html.v-d body #what .wt-an{max-width:none;margin-top:32px;padding:24px 0;border:solid var(--ln);border-width:1px 0;background:none}
 html.v-d body #what .wt-an p{letter-spacing:-.02em}
@@ -64,3 +65,7 @@ html.v-m body #hood .uh2-ag .uh2-ic{background:var(--ds-d)}
 html.v-m body #hood .uh2-cp code{background:#fff}
 html.v-m body #hood .uh2-n[aria-pressed=true],html.v-m body #hood .uh2-src[aria-pressed=true]{box-shadow:inset 0 0 0 2px #386AF8}}
 @media (min-width:600px) and (max-width:980px){html.v-m body #hood .uh2,html.v-m body #what .wt-d{padding:32px}}
+/* smallest phones: the icon sits above the step name, so words stay whole */
+@media (max-width:359px){html.v-m body #see .xf-c{grid-template-columns:minmax(0,1fr) 100px}
+html.v-m body #see .xf-nd{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 10px}
+html.v-m body #see .xf-steps .xf-sb{height:100%}}
