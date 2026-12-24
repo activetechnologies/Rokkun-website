@@ -7,7 +7,7 @@ html[data-theme=dark] .cf .fld{background:none}
 html[data-theme=dark] .mwc>li:nth-child(1){--c:#121D3A}
 html[data-theme=dark] .mwc>li:nth-child(2){--c:#172750}
 html[data-theme=dark] .mwc>li:nth-child(3){--c:#1C3166}
-html[data-theme=dark] .mwc>li:nth-child(4){--c:#233E80}
+html[data-theme=dark] .mwc>li:nth-child(4){--c:#233E80;--st-line:linear-gradient(90deg,#fff,#C9D9FF)}
 /* its letter is the strongest blue, too close to the panel here */
 html[data-theme=dark] .mwc>li:nth-child(4) svg{filter:brightness(1.25)}
 /* For tech startups: the same sky at night */

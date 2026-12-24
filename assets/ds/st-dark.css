@@ -1,7 +1,17 @@
 /* Dark theme, by hand: only what the colour map cannot know (docs/STYLE.md, "Dark theme"). Everything else in a page's dark
    stylesheet is made by tools/build/dark.ts from the page's own styles. Loaded after them. */
-html[data-theme=dark]{color-scheme:dark;background:#0B1120}
+html[data-theme=dark]:root{color-scheme:dark;background:#0B1120}
 html[data-theme=dark] body{background:#0B1120}
+/* buttons: white with a blue square, as on the blue hero, because a blue button sinks into dark blue. On hover the blue grows over it */
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn),html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible){background:#fff!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn)::before{background:linear-gradient(112deg,#1D4CD0,#3565F2)!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn) .btn-lb.btn-lb{color:#143DB2}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn) :is(i,b,.b-ar){background:#2456DE!important;color:#fff!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible) .btn-lb.btn-lb{color:#fff!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible) :is(i,b,.b-ar){background:#fff!important;color:#2456DE!important}
+html[data-theme=dark] body :is(.btn,.rk-gt,.nx-btn) .btn-lb::after{background:linear-gradient(90deg,#fff,#C9D9FF)}
+/* the line under a link on strong blue stays white */
+html[data-theme=dark] body .st-on-blue{--st-line:linear-gradient(90deg,#fff,#C9D9FF)}
 /* the logo keeps its white mark on the blue disc */
 html[data-theme=dark] body footer.fz.ga .fz-logo path[fill="#ffffff"]{fill:#fff!important}
 /* footer: the evening version of the pale sky. No yellow corner: on dark blue it turns brown */

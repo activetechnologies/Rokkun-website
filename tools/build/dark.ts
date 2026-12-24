@@ -20,7 +20,7 @@ const ON = '[data-theme=dark]';
 createRequire(import.meta.url)(path.join(ASSETS, 'ds/st-dark-map.js'));
 const map = (globalThis as unknown as { rkDarkMap: { declaration(prop: string, value: string, clip?: boolean): string | null } }).rkDarkMap;
 
-/** Blue buttons and the deep blue hero look the same in both themes: their colours are repeated as they are. */
+/** The deep blue hero looks the same in both themes, so its colours are repeated as they are. So are the buttons': their dark look is by hand in ds/st-dark.css. */
 const SAME = /\.(btn|rk-gt|nx-btn|btn-lb|fld|f-deep|hero|hrow|rate|hx-lead)\b/;
 
 /** `sel` under the dark theme, one attribute heavier. */

@@ -129,6 +129,7 @@ Navy is for text. It is never a fill: not on buttons, tabs, tags or cards. The o
 | Page frame | two faint vertical lines at the edges of a 1152px frame; content sits 36px inside (1080px) |
 
 No plus signs where lines cross. Content never touches the vertical lines.
+- **The line under a link** is `var(--st-line)`, never a colour of its own. It is blue; on a strong blue surface it is white, in both themes, because blue on blue cannot be seen. Give the surface the class `st-on-blue` and every link in it follows (Akshay, 24 Dec 2026). `tests/hover-lines.spec.ts` measures every line on every page, also with the pointer on it.
 
 ## Type
 
@@ -259,8 +260,12 @@ dark theme by itself. Never write a dark rule for something the map can do: corr
 | Sentences; lead lines | `#4A5872`; `#3D4C68` | `#B9C4D8`; `#C5CFE0` |
 | Links, eyebrows, the active item | `#143DB2` | `#8FB0FF` |
 | Lines | navy at 12% | pale blue `#CDDBF7` at 15% |
-| Buttons, the deep blue hero | | the same in both |
+| Buttons | blue; on hover a white panel grows, blue words | white with a blue square; on hover a blue panel grows, white words |
+| Line under a link | blue; white on strong blue | lighter blue; white on strong blue |
+| The deep blue hero, with its white button | | the same in both |
 
+- Safari can darken a site by itself (Adaptive Dark Mode, Safari 27.3). `PageShell` tells it not to: a page with our dark theme shows ours,
+  every other page stays light until it has one. Plain `color-scheme:light` does not stop it, only `light only` does.
 - What is open or chosen is lighter than what surrounds it, never darker.
 - Yellow stays a bright accent in a picture. It is never a large dark tint or a glow: on dark blue it turns brown.
 - Words on a yellow label stay navy.

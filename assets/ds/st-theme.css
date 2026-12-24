@@ -1,5 +1,8 @@
 /* Studio theme, shared by every page that uses it (plan: theme 'studio'; docs/STYLE.md).
    Square corners, buttons in the brand blue, the sky footer. Loaded last, so it wins over the older shared files. */
+/* the line under a link, on hover or always. A strong blue surface (.st-on-blue) turns it white, because a blue line cannot be seen there */
+:root{--st-line:linear-gradient(90deg,#143DB2,#386AF8)}
+html body .st-on-blue{--st-line:linear-gradient(90deg,#fff,#C9D9FF)}
 html body :is(.btn,.rk-gt,.nx-btn),html body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible){background:linear-gradient(112deg,#1D4CD0,#3565F2)!important;border-radius:0!important}
 html body :is(.btn,.rk-gt,.nx-btn)::before,html body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible)::before{border-radius:0}
 html body :is(.btn,.rk-gt,.nx-btn) :is(i,b,.b-ar){background:#fff!important;color:#2456DE!important;border-radius:0!important}

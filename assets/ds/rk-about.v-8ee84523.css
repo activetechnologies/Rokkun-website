@@ -37,7 +37,7 @@ button{font:inherit}
 .ab-hero .ab-lead{margin-top:28px;max-width:600px;font:400 clamp(19px,2.7vh,22px)/1.55 Inter,Arial,sans-serif;color:#4A5872;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .ab-note{font-size:13px;line-height:1.5;color:#56627A}
 .ab-lk{display:inline-flex;gap:6px;align-items:baseline;padding:0;border:0;background:none;font:500 15px Inter,Arial,sans-serif;color:#143DB2;text-decoration:none;cursor:pointer}
-.ab-lk span{background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size .4s var(--E)}
+.ab-lk span{background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size .4s var(--E)}
 .ab-lk:hover span,.ab-lk:focus-visible span{background-size:100% 1.5px}
 .ab-lk b{font-weight:500;transition:transform .25s var(--E)}
 .ab-lk:hover b{transform:translateX(4px)}

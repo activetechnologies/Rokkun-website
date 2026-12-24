@@ -73,5 +73,7 @@ test('pages without a dark theme stay light on a device set to dark', async ({ p
     await page.goto(p.path, { waitUntil: 'domcontentloaded' });
     expect(await isDark(page), p.path).toBe(false);
     expect(await page.locator('#rk-hd .tg').count(), p.path).toBe(0);
+    // without "only", Safari's Adaptive Dark Mode may darken the page by itself
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), p.path).toContain('only');
   }
 });

@@ -10,7 +10,7 @@
   const isDark = () => html.dataset.theme === 'dark';
 
   /* ---------- colours of the header and menu ---------- */
-  /* the button, and the header while it lies over the deep blue hero, look the same in both themes */
+  /* the header looks the same in both themes while it lies over the deep blue hero; the button's dark look is written by hand below */
   const SAME = /\.(btn|rk-gt|btn-lb)\b|\.hd:not\(\.sc\):not\(\.op\)/;
   const ON = ':host([data-theme=dark])';
   const split = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim());
@@ -34,7 +34,17 @@
   }).filter(Boolean).join('\n');
 
   /* what the map cannot know */
+  const B = `${ON} :is(.hd,.hd:not(.sc):not(.op),.sh,.sh-l,.l1,.dd) :is(.rk-gt.rk-gt.rk-gt.rk-gt,.btn.btn.btn.btn)`, HOVER = `${B}:is(:hover,:focus-visible)`;
   const BY_HAND = `
+:host([data-theme=dark]){color-scheme:dark}
+/* the button is white, as in ds/st-dark.css */
+${B}{background:#fff!important}
+${B}::before{background:linear-gradient(112deg,#1D4CD0,#3565F2)}
+${B} .btn-lb.btn-lb.btn-lb{color:#143DB2!important}
+${B} :is(i,b){background:#2456DE!important;color:#fff!important}
+${HOVER} .btn-lb.btn-lb.btn-lb{color:#fff!important}
+${HOVER} :is(i,b){background:#fff!important;color:#2456DE!important}
+${B} .btn-lb.btn-lb::after{background:linear-gradient(90deg,#fff,#C9D9FF)}
 ${ON} .hd.sc{background:rgba(11,17,32,.86);border-bottom-color:rgba(205,219,247,.12)}
 ${ON} :is(.hd.op,.dd-c){background:#0F172A}
 ${ON} .cur{background:rgba(5,8,16,.66)}

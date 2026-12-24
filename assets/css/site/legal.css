@@ -33,7 +33,7 @@
 .lg-body { font-size: 17px; line-height: 1.7; }
 .lg-body strong { color: var(--ink); font-weight: 500; }
 .lg-body p + p, .lg-body ul + p, .lg-body p + ul, .lg-rows + p, .lg-offices + p { margin-top: 16px; }
-.lg-body a, .lg-act p a { padding-bottom: 1px; background: var(--G) no-repeat 0 100%/100% 1.5px; color: var(--acc); font-weight: 500; text-decoration: none; }
+.lg-body a, .lg-act p a { padding-bottom: 1px; background: linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/100% 1.5px; color: var(--acc); font-weight: 500; text-decoration: none; }
 .lg-body ul { margin: 0; padding: 0; list-style: none; }
 .lg-body li { position: relative; padding-left: 24px; }
 .lg-body li + li { margin-top: 10px; }

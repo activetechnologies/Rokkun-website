@@ -32,6 +32,10 @@ const DARK = (css: string) => `(function(){var e=document.documentElement,c;try{
 window.RKT={css:'${css}',words:${JSON.stringify(themeSwitch)}};
 if(c?c==='dark':matchMedia('(prefers-color-scheme:dark)').matches){e.setAttribute('data-theme','dark');document.write('<link rel="stylesheet" id="rk-dark" href="${css}">')}})();`;
 
+/** Safari can darken a site by itself ("Adaptive Dark Mode", Safari 27.3). It leaves alone a page that has a dark theme or says "light only".
+ *  Every page says so here; the pages' own `color-scheme:light` is weaker and would not stop it. */
+const SCHEME = 'html:root{color-scheme:light only}';
+
 function headItem(it: HeadItem, i: number) {
   switch (it.kind) {
     case 'css': return <link key={i} rel="stylesheet" href={asset(it.src)} media={it.media} id={it.id} />;
@@ -73,6 +77,8 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <title>{meta.title}</title>
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content={plan.dark ? 'light dark' : 'light only'} />
+        <style dangerouslySetInnerHTML={{ __html: SCHEME }} />
         <meta name="theme-color" content="#F7F6F2" />
         {IS_PRODUCTION
           ? <meta name="robots" content="index, follow" />
