@@ -12,7 +12,7 @@ export default function Ai() {
           </span>
           <h2 className="h2 kt">{c.ai.bigEnoughToCarry}
           </h2>
-          <p className="ld rv">{c.ai.aFailedCutoverOn2}
+          <p className="ld rv st-lead">{c.ai.aFailedCutoverOn2}
           </p>
         </div>{" "}
         <div className="rg8 rv" id="rg8" data-unique="">{" "}

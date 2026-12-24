@@ -16,15 +16,9 @@ function caseOf(id: IndustryId, name: string): UseCase {
   return u;
 }
 
-function Cover({ id, n }: { id: IndustryId; n: number }) {
-  const { colours, art } = industryGraphics[id].cover;
-  return (
-    <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><linearGradient id={`ig${n}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={colours[0]} /><stop offset=".55" stopColor={colours[1]} /><stop offset="1" stopColor={colours[2]} /></linearGradient></defs>
-      <rect width="560" height="300" fill={`url(#ig${n})`} /><g className="ic-a">{art}</g>
-    </svg>
-  );
-}
+const Cover = ({ id }: { id: IndustryId }) => (
+  <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g className="ic-a">{industryGraphics[id].cover}</g></svg>
+);
 
 /** The last tile fills the rest of its row, for any number of industries. */
 const rest = (columns: number) => columns - (industries.length % columns);
@@ -35,10 +29,10 @@ function Cards() {
       <div className="wrap">
         <Head {...c.cards} />
         <ul className="ig">
-          {industries.map(({ id, name }, n) => (
+          {industries.map(({ id, name }) => (
             <li key={id} id={id}>
               <a className="ic" href={href(industryRoute(id))}>
-                <span className="ic-p"><Cover id={id} n={n} /></span>
+                <span className="ic-p"><Cover id={id} /></span>
                 <div className="ic-b">
                   <h3>{name}</h3>
                   <span className="ic-w">{industryContent[id].overview.who}</span>
@@ -60,7 +54,7 @@ function Cards() {
 function Problems() {
   const p = c.problems;
   return (
-    <section className="sec sky" id="problems">
+    <section className="sec st-core" id="problems">
       <Sep />
       <div className="wrap">
         <Head {...p} />
@@ -88,24 +82,6 @@ function Problems() {
   );
 }
 
-/** Closing pattern: the industries' icons, lighting up one after another. */
-function Pattern() {
-  const rows = 4, columns = 16;
-  return (
-    <>
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-        {industries.map(({ id }, n) => <symbol key={id} id={`ci${n}`} viewBox="0 0 44 44">{industryGraphics[id].problem[0]}</symbol>)}
-      </svg>
-      <div className="ci" aria-hidden="true">
-        {Array.from({ length: rows * columns }, (_, i) => {
-          const r = Math.floor(i / columns), k = i % columns;
-          return <i key={i} style={{ '--d': `${((k * 5 + r * 7) % 16) / 2}s` } as CSSProperties}><svg><use href={`#ci${(k + r * 3) % industries.length}`} /></svg></i>;
-        })}
-      </div>
-    </>
-  );
-}
-
 export default function Overview() {
   return (
     <main id="main">
@@ -113,7 +89,7 @@ export default function Overview() {
       <Cards />
       <Problems />
       <Why {...c.why} />
-      <Closing {...c.closing} pattern={<Pattern />} />
+      <Closing {...c.closing} />
     </main>
   );
 }

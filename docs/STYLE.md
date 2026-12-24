@@ -23,6 +23,10 @@ First page done: AI strategy (approved 24 Dec 2026). Use it as the example: "The
 Styles that more than one stage page needs are in `ds/st-sections.css` (banner words, Why Rokkun, questions, next step, the size fixes). It loads
 after the other `st-` files and before the page's `studio.css`. When a page needs a style another page has, move it there; never copy it.
 
+Pages with one layout for every screen (White papers, the Industries overview) have no `v-d` or `v-m` class, so many rules of the shared files do not
+reach them. They add `ds/st-single.css` after `ds/st-sections.css`: the same headings, next step card and pop-ups, by screen width. The industry
+pages load it too; what the eight industries and their overview share is in `assets/css/pages/industries/studio.css`.
+
 Second page: Data and systems (approved 24 Dec 2026). Use it as the example for a page that has its own graphics. The sections, their
 order, the full text and the graphics stay as they are on staging; only colours, type, corners, lines and spacing change. It has no MOVE
 section: one line in the banner says which step this is.
@@ -41,9 +45,12 @@ The two digital twin pages (physical assets, operations) share `ds/st-twin.css`:
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
 `ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
-The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). Links to other pages always stand on the right, under the button and its note, never on the left (Akshay, 24 Dec 2026). Label, headline, text, button, note and links have the same sizes and places everywhere, with 96px above and below; a list goes bottom left, under the headline. Measured on the AI strategy page:
+The next step card has one size on every page, that of the MOVE pages: 1080 by 448, 64/48 inside, the content in the middle (Akshay, 24 Dec 2026). Label, headline, text, button and note have the same sizes and places everywhere, with 96px above and below; a list that is not links goes bottom left, under the headline. No extra links in the card: only the button and its note (Akshay, 24 Dec 2026). Measured on the AI strategy page:
 label 12px Inter 600; headline 36 (28 on phones), 16px under it; lead 18px Inter 500, level with the headline; button 24px under the lead with 16px words; note 13px, 14px under the button;
-links 16px Inter 500, the question before a link 16px Inter 400. What stands in the card is in its middle, with the same space above and below.
+What stands in the card is in its middle, with the same space above and below.
+
+The two AI-first software pages (Build, Modernise existing systems) share `ds/st-software.css` and `ds/st-software.js`: the columns with one figure under them, the list beside a sample (all samples stand on one place, so
+the page never moves), the six rows, the comparison table and the sample screens from staging. The hover rule for all boxes stands there in one place: tint `#F1F6FF`, the blue line over the full width, the name in blue. Small rows inside a sample or graphic have no hover; a hover background always leaves room around the text (Akshay, 24 Dec 2026).
 
 About pages (Our story, How we work, Trust and security, Life at Rokkun, Careers, Contact us): the shared About parts are restyled in `ds/st-about.css`; only these six pages load it.
 

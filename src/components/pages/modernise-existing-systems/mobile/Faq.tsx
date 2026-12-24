@@ -1,5 +1,4 @@
 /* modernise-existing-systems · mobile · section "faq". Words live in src/content/pages/modernise-existing-systems.ts. */
-import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/modernise-existing-systems';
 
 const c = content.sections;
@@ -13,7 +12,7 @@ export default function Faq() {
           </span>
           <h2 className="h2 kt">{c.faq.beforeYouModernise}
           </h2>
-          <p className="ld rv">{c.faq.straightAnswersToWhat}
+          <p className="ld rv st-lead">{c.faq.straightAnswersToWhat}
           </p>
         </div>{" "}
         <div className="fc rv" id="fc">{" "}
@@ -327,8 +326,7 @@ export default function Faq() {
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
-        </a>{" "}
-        <PaperLink page="modernise-existing-systems" />
+        </a>
       </div>{" "}
     </section>
   );

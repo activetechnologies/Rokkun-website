@@ -12,7 +12,7 @@ export default function Ready() {
           </span>
           <h2 className="h2 kt">{c.ready.aIHelpsBuildYour}
           </h2>
-          <p className="ld rv">{c.ready.weUseAITo}
+          <p className="ld rv st-lead">{c.ready.weUseAITo}
           </p>
         </div>{" "}
         <ol className="ly5 rv" id="ly5" data-unique="" aria-label={c.ready.fourLayersOfAI}>

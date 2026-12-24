@@ -5,28 +5,21 @@ const c = content.sections;
 
 export default function Signs() {
   return (
-    <section className="sec grey" id="signs">{" "}
+    <section className="sec" id="signs">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.signs.whyCustomSoftwareWhy}
             </p>
-            <h2 className="h2" data-rv="">{c.signs.theSoftwareYouCouldnt}
+            <h2 className="h2" data-rv="">{c.signs.softwareYouCouldntJustify}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.signs.aCustomToolFor}
+          <p className="st-lead" data-rv="">{c.signs.customToolsUsedTo}
           </p>
         </div>{" "}
         <div className="mg4 mg3" data-stagger="">{" "}
           <div className="qc">
-            <span className="qi" aria-hidden="true">
-              <svg viewBox="0 0 44 44">
-                <circle cx="22" cy="23" r="14" className="f" />
-                <circle cx="22" cy="23" r="10" className="k" />
-                <path d="M22 16v7l5 3M19 6h6M22 6v3" />
-              </svg>
-            </span>
             <small>{"01"}
             </small>
             <h3>{c.signs.timeToAWorking}
@@ -41,14 +34,6 @@ export default function Signs() {
             </div>
           </div>{" "}
           <div className="qc">
-            <span className="qi" aria-hidden="true">
-              <svg viewBox="0 0 44 44">
-                <rect x="7" y="9" width="30" height="26" rx="4" className="f" />
-                <path d="M7 17h30" />
-                <rect x="12" y="22" width="9" height="8" rx="2" className="k" />
-                <path d="M25 23h7M25 28h5" />
-              </svg>
-            </span>
             <small>{"02"}
             </small>
             <h3>{c.signs.howWellItFits}
@@ -63,13 +48,6 @@ export default function Signs() {
             </div>
           </div>{" "}
           <div className="qc">
-            <span className="qi" aria-hidden="true">
-              <svg viewBox="0 0 44 44">
-                <circle cx="15" cy="22" r="8" className="k" />
-                <circle cx="15" cy="22" r="3" className="f" />
-                <path d="M23 22h15M33 22v5M29 22v4" />
-              </svg>
-            </span>
             <small>{"03"}
             </small>
             <h3>{c.signs.whatYouPayOver}

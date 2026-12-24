@@ -28,7 +28,7 @@ export default function Systems({ c, data, icons }: { c: IndustryContent['system
           </div>
         </div>
         <div className="la" id="data">
-          <h3>{data.heading}</h3><p>{data.intro}</p>
+          <h3 className="h2">{data.heading}</h3><p className="st-lead">{data.intro}</p>
           <div>
             {data.laws.map((l) => <details key={l.region} name="laws"><summary><span><b>{l.law}</b><small>{l.region}</small></span><i aria-hidden="true" /></summary><p>{l.text}</p></details>)}
           </div>

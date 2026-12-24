@@ -8,14 +8,14 @@ export default function Ai() {
     <section className="sec" id="ai">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.ai.lowerRisk}
             </p>
             <h2 className="h2" data-rv="">{c.ai.bigEnoughToCarry}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.ai.aFailedCutoverOn}
+          <p className="st-lead" data-rv="">{c.ai.aFailedCutoverOn}
           </p>
         </div>{" "}
         <div className="qt" role="table" aria-label={c.ai.whosThereWhenIt} data-rv="" data-in="">{" "}

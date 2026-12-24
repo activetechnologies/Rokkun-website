@@ -3,7 +3,8 @@ import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Signs from './desktop/Signs';
 import Ready from './desktop/Ready';
-import Offer from './desktop/Offer';
+import Offer from './sections/Offer';
+import Paper from './sections/Paper';
 import Run from './desktop/Run';
 import Scope from './desktop/Scope';
 import Ai from './desktop/Ai';
@@ -19,11 +20,12 @@ export function DesktopPart0() {
       <Pnav />
       <Signs />
       <Ready />
-      <Offer />
+      <Offer v="d" />
       <Scope />
       <Ai />
       <Run />
       <Proof />
+      <Paper v="d" />
       <Rokkun />
       <Faq />
       <Contact />

@@ -12,7 +12,7 @@ export default function Ai() {
           </span>
           <h2 className="h2 kt">{c.ai.writingCodeIsEasy}
           </h2>
-          <p className="ld rv">{c.ai.theRiskIsWhat}
+          <p className="ld rv st-lead">{c.ai.theRiskIsWhat}
           </p>
         </div>{" "}
         <div className="vs5 rv" id="vs5" data-unique="">{" "}

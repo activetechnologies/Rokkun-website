@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Scope() {
   return (
-    <section className="sec grey" id="scope">{" "}
+    <section className="sec" id="scope">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap dz">{" "}
         <div className="dz-l">{" "}
@@ -13,7 +13,7 @@ export default function Scope() {
           </p>
           <h2 className="h2" data-rv="">{c.scope.builtRightOnceSo}
           </h2>{" "}
-          <p className="rk-lead dz-p" data-rv="">{c.scope.earlyChoicesInA}
+          <p className="rk-lead dz-p st-lead" data-rv="">{c.scope.earlyChoicesInA}
           </p>{" "}
           <p className="dz-n" data-rv="">
             <b>{c.scope.oneTeamMakesThese}
