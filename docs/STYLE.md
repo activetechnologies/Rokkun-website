@@ -23,7 +23,7 @@ First page done: AI strategy (approved 24 Dec 2026). Use it as the example: "The
 Styles that more than one stage page needs are in `ds/st-sections.css` (banner words, Why Rokkun, questions, next step, the size fixes). It loads
 after the other `st-` files and before the page's `studio.css`. When a page needs a style another page has, move it there; never copy it.
 
-Second page: Data and systems (24 Dec 2026, waiting for approval). Use it as the example for a page that has its own graphics. The sections, their
+Second page: Data and systems (approved 24 Dec 2026). Use it as the example for a page that has its own graphics. The sections, their
 order, the full text and the graphics stay as they are on staging; only colours, type, corners, lines and spacing change. It has no MOVE
 section: one line in the banner says which step this is.
 
@@ -35,7 +35,7 @@ What was sent back on AI strategy and Data and systems, so no page repeats it. T
 
 **Keep the page**
 - Restyle, never rebuild. The same sections, graphics and text as on staging, also the words left of a graphic.
-- Never shorten the text. Shorter text leaves holes in the layout.
+- Never shorten the text unless Akshay asks for it. Shorter text leaves holes in the layout.
 - No full section for a page's own step of Rokkun MOVE™ on the stages after the first: one line in the banner.
 - The style must not make the page raw. Compare each section with staging: if staging looks more polished, it is not finished.
 
@@ -50,6 +50,7 @@ What was sent back on AI strategy and Data and systems, so no page repeats it. T
 - White card behind a graphic. Blue and yellow behind graphics were both sent back; the site must not look "way too blue".
 - Text in a graphic, and the key that explains it, is smaller than the page's text.
 - Names of tools are chips.
+- What the client gets ("You get") stands directly under the text, not at the bottom of the column.
 
 **Movement and lines** (Steps, FAQ)
 - How it runs is clean and straight: one line in blues. No coloured steps, no wave.
