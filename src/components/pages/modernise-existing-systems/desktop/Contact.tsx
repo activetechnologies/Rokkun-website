@@ -15,23 +15,6 @@ export default function Contact() {
           </p>
           <h2>{c.contact.bringUsTheSystem}
           </h2>
-        </div>{" "}
-        <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.wellTellYouWhat}
-          </p>{" "}
-          <div className="nxc-a">
-            <a href="/contact" className="btn">
-              <span className="btn-lb">{c.top.discussYourSystem}
-              </span>
-              <i aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
-              </i>
-            </a>
-          </div>{" "}
-          <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
           <p className="nxc-k">
             <span>{c.contact.buildingSomethingNew}
             </span>
@@ -49,6 +32,23 @@ export default function Contact() {
               <b aria-hidden="true">{"→"}
               </b>
             </a>
+          </p>
+        </div>{" "}
+        <div>
+          <p className="nxc-t st-lead">{c.contact.wellTellYouWhat}
+          </p>{" "}
+          <div className="nxc-a">
+            <a href="/contact" className="btn">
+              <span className="btn-lb">{c.top.discussYourSystem}
+              </span>
+              <i aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </i>
+            </a>
+          </div>{" "}
+          <p className="nxc-n">{c.contact.a30MinuteConversation}
           </p>{" "}
         </div>{" "}
       </div>{" "}

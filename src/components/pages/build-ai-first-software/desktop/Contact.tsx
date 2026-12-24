@@ -10,14 +10,14 @@ export default function Contact() {
     <section className="close mos" id="contact" data-in="">{" "}
       <canvas className="mosaic" id="mosaic" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
-        <div className="nxc-l">
+        <div>
           <p className="eb">{c.contact.yourNextStep}
           </p>
           <h2>{c.contact.bringUsTheTool}
           </h2>
         </div>{" "}
-        <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.wellTellYouWhat}
+        <div>
+          <p className="nxc-t st-lead">{c.contact.wellTellYouWhat}
           </p>{" "}
           <div className="nxc-a">
             <a href="/contact" className="btn">
@@ -47,7 +47,7 @@ export default function Contact() {
               <b aria-hidden="true">{"→"}
               </b>
             </a>
-          </p>{" "}
+          </p>
         </div>{" "}
       </div>{" "}
     </section>

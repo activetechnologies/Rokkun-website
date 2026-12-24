@@ -8,7 +8,7 @@
   FILL=['rgba(255,230,199,.75)','rgba(205,239,243,.8)','rgba(204,221,255,.75)'],EDGE=['#F2C894','#7FD0D8','#7FA6FB'],GROW=6,RET=1.4;
  function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
  function ease(p){return p<0?0:p>1?1:1-Math.pow(1-p,3)}
- function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+ function rr(a,b,w,h){x.beginPath();x.rect(a,b,w,h)}
  function build(){var R=rnd(97),wide=W>=700,cw=wide?92:66,ch=wide?60:44,g=wide?22:14,cols=Math.max(3,Math.floor((W+g)/(cw+g))),rows=Math.max(4,Math.floor((H+g)/(ch+g))),
    ox=(W-(cols*(cw+g)-g))/2,oy=(H-(rows*(ch+g)-g))/2;parts=[];
   for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){if(R()<.38)continue;parts.push({x:ox+c*(cw+g),y:oy+r*(ch+g),w:cw,h:ch,k:Math.floor(R()*3),l:1+Math.floor(R()*3),at:2})}
@@ -21,9 +21,9 @@
  function size(){W=sec.clientWidth;H=sec.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);build();draw()}
  function draw(){x.clearRect(0,0,W,H);var p=RMv?1:ease(t/GROW),ret=RMv?1:Math.max(0,Math.min(1,(t-GROW)/RET));
   parts.forEach(function(o){var on=o.at<=1?Math.max(0,Math.min(1,(p-o.at)/.06)):0,off=o.at>1?ret:0;
-   if(on<1){x.globalAlpha=(1-on)*(1-off*.7);rr(o.x,o.y,o.w,o.h,6);x.lineWidth=1;x.strokeStyle='rgba(23,44,80,.16)';x.setLineDash([3,3]);x.stroke();x.setLineDash([]);
+   if(on<1){x.globalAlpha=(1-on)*(1-off*.7);rr(o.x,o.y,o.w,o.h);x.lineWidth=1;x.strokeStyle='rgba(23,44,80,.16)';x.setLineDash([3,3]);x.stroke();x.setLineDash([]);
     x.fillStyle='rgba(23,44,80,.09)';for(var l=0;l<o.l;l++)x.fillRect(o.x+10,o.y+10+l*9,o.w*(.55-l*.12),3)}
-   if(on>0){x.globalAlpha=on;rr(o.x,o.y,o.w,o.h,6);x.fillStyle=FILL[o.k];x.fill();x.lineWidth=1;x.strokeStyle=EDGE[o.k];x.stroke();
+   if(on>0){x.globalAlpha=on;rr(o.x,o.y,o.w,o.h);x.fillStyle=FILL[o.k];x.fill();x.lineWidth=1;x.strokeStyle=EDGE[o.k];x.stroke();
     x.fillStyle='rgba(20,61,178,.28)';for(l=0;l<o.l;l++)x.fillRect(o.x+10,o.y+10+l*9,o.w*(.55-l*.12)*on,3)}});
   x.globalAlpha=1;var gr=x.createLinearGradient(0,H,0,0);gr.addColorStop(0,'#F2C894');gr.addColorStop(.5,'#7FD0D8');gr.addColorStop(1,'#386AF8');
   x.strokeStyle=gr;x.fillStyle='#386AF8';x.lineWidth=1.6;x.lineCap='round';

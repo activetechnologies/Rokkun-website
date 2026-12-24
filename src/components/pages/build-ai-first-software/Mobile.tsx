@@ -2,7 +2,8 @@
 import Top from './mobile/Top';
 import Signs from './mobile/Signs';
 import Ready from './mobile/Ready';
-import Offer from './mobile/Offer';
+import Offer from './sections/Offer';
+import Paper from './sections/Paper';
 import Run from './mobile/Run';
 import Scope from './mobile/Scope';
 import Ai from './mobile/Ai';
@@ -20,11 +21,12 @@ export function MobilePart0() {
       <Top />
       <Signs />
       <Ready />
-      <Offer />
+      <Offer v="m" />
       <Scope />
       <Ai />
       <Run />
       <Proof />
+      <Paper v="m" />
       <Rokkun />
       <Faq />
       <Contact />

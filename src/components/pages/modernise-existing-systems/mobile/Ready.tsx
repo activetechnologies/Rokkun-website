@@ -12,7 +12,7 @@ export default function Ready() {
           </span>
           <h2 className="h2 kt">{c.ready.notEveryOldSystem}
           </h2>
-          <p className="ld rv">{c.ready.weLookAtEach}
+          <p className="ld rv st-lead">{c.ready.weLookAtEach}
           </p>
         </div>{" "}
         <p className="bn6-hint rv">{c.ready.tapAnOptionTo}

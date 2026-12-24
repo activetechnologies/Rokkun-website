@@ -6,6 +6,7 @@ const c = content.sections;
 
 export const howWeWork: HowWeWorkProps = {
   id: 'run',
+  under: true,
   eyebrow: c.run.howWeWork,
   title: c.run.fourStepsFromIdea,
   intro: c.run.weStartWithin2,

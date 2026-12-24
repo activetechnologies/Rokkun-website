@@ -147,6 +147,12 @@ export const content = {
       aFullRecordOf: "A full record of what every user and agent did",
     },
     offer: {
+      weDeliver: "We deliver",
+      aLiveWebOr: "A live web or mobile product, connected to your systems, with the code and designs yours.",
+      internalToolsAndSystem: "Internal tools and system modules your teams use every day, connected to your ERP and CRM.",
+      anAINativeProduct: "An AI-native product with every agent action logged, tested and costed per account.",
+      dataNotReadyYet: "Data not ready yet?",
+      replacingASystem: "Replacing a system?",
       whatWeBuild: "What we build",
       webMobileAndEnterprise: "Web, mobile and enterprise software, with AI built in.",
       designedBuiltTestedAnd: "Designed, built, tested and launched by one team.",

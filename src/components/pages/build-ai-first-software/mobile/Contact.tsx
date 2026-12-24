@@ -15,7 +15,7 @@ export default function Contact() {
           </span>
           <h2 className="h2 kt">{c.contact.bringUsTheTool}
           </h2>
-          <p className="ld">{c.contact.wellTellYouWhat}
+          <p className="ld st-lead">{c.contact.wellTellYouWhat}
           </p>
           <a className="btn" href="/contact">
             <span className="btn-lb">{c.top.discussYourAIInitiative}
