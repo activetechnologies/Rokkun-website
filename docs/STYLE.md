@@ -83,7 +83,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
 - Hero: deep ribbed blue on the homepage only. Inner pages have a flat banner in one very pale cream (`#FFFBF1`):
   no ribs, no gradient. The mustard before it was too bright (Akshay, 24 Dec 2026). The whole colour turns slowly towards pale apricot (`#FDF1E2` at half strength) and back (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
-- Closing section: white, with the page's own faint pattern behind a white card. Footer: pale sky on every page.
+- Closing section: white, with the page's own faint pattern behind a white card. Prepare your data and systems has the ribbed light instead of a pattern. Footer: pale sky on every page.
 
 ## Colour
 
@@ -201,7 +201,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Phones and tablets:** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
-- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on AI strategy (`ds/st-squares.js`), lines that arrive tangled and leave in order on Prepare your data and systems (`ds/st-streams.js`; Akshay asked for a better graphic there, 24 Dec 2026). A field should say what its page does. No bars.
+- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on AI strategy (`ds/st-squares.js`), ribbed light on Prepare your data and systems (`ds/st-ribs.css`): sky, cream and pale cyan drifting slowly behind upright glass ribs, like the homepage banner but pale. Akshay chose it on 24 Dec 2026 after sending back the squares and a field of lines. No bars.
 
 ## The inner page, section by section
 

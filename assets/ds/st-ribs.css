@@ -1,0 +1,10 @@
+/* Studio theme: ribbed light behind the closing card (docs/STYLE.md, "Next step"). Soft sky, cream and pale cyan drift slowly behind upright glass ribs.
+   Use: <div className="st-ribs" aria-hidden="true"><i /></div> first in the section. Only the colour moves, never the ribs. */
+.st-ribs{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#EAF0FF;--rib:64px}
+.st-ribs i{position:absolute;inset:-20% -30%;background:radial-gradient(38% 60% at 22% 78%,#8FB2FF,transparent),radial-gradient(36% 60% at 80% 22%,#A9C6FF,transparent),radial-gradient(30% 50% at 62% 92%,#BFE6F6,transparent),radial-gradient(26% 46% at 38% 12%,#FFE9C2,transparent)}
+.st-ribs::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.14) calc(var(--rib)*.47),rgba(255,255,255,.04) calc(var(--rib) - 1px),rgba(255,255,255,.5) var(--rib))}
+html body #contact:has(>.st-ribs){position:relative;isolation:isolate}
+html body #contact>.st-ribs{z-index:-1}
+@media (max-width:980px){.st-ribs{--rib:40px}}
+@media (prefers-reduced-motion:no-preference){.st-ribs i{animation:st-ribs 16s ease-in-out infinite alternate}}
+@keyframes st-ribs{to{transform:translate(9%,-6%) scale(1.08)}}
