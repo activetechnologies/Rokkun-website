@@ -8,7 +8,7 @@
  *
  * Pages designed for phones (the four MOVE pages, 24 Dec 2026) pass `phone` instead: the layout for 980px and below (phones and upright
  * tablets), with its own styles (ds/st-phone.css) and script (ds/st-phone.js). It takes the place of the older `mobile` layout, whose
- * scripts are left out, and it skips the page's other styles, except the few in PHONE_KEEPS.
+ * scripts are left out, and it skips the page's other styles, except the few in components/phone/styles.ts.
  */
 import Head from 'next/head';
 import type { ReactNode } from 'react';
@@ -22,13 +22,12 @@ import { isGoogleFonts, webFonts } from './web-fonts';
 import { asset } from '@/lib/assets';
 import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
 import { routeById } from '@/config/routes';
-import { fold } from '@/content/site/fold';
+import { PHONE_KEEPS } from '@/components/phone/styles';
 import { themeSwitch } from '@/content/site/theme';
+import { fold } from '@/content/site/fold';
 
 type Parts = (() => ReactNode)[];
 
-/** Styles a phone layout still needs from the page's plan: footer, header, buttons, the banner's colour and the white paper. */
-const PHONE_KEEPS = /(?:-foot|rk-nav-css|btn-hover-\w+|st-drift|st-paper)\.css$/;
 const NOT_PHONE = '(min-width:981px)';
 function skipOnPhone<T extends BodyItem>(it: T): T {
   if (it.kind !== 'css' || it.media || PHONE_KEEPS.test(it.src)) return it;

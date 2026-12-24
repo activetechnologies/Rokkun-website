@@ -271,6 +271,8 @@ dark theme by itself. Never write a dark rule for something the map can do: corr
 1. Set `dark: '<name of the page's folder>'` in its `plan.ts`. The tests then expect it: every page has the dark theme.
 2. Look at every section on desktop, tablet and phone, with hovers, tabs and pop-ups open.
 3. Write by hand only what the map cannot know: in `ds/st-dark.css` if more than one page has it, else in `assets/css/pages/<id>/dark.css`.
+   A page with a layout of its own on phones and upright tablets (`Phone.tsx`) gets a separate dark part for 980px and below, from `ds/st-phone.css` and by hand in `ds/st-phone-dark.css`.
+   The shared phone layer (`ds/st-fold.css`), the pop-up frame and the chapter bar are in every page's dark stylesheet, and the page behind an open drawer goes darker. A class that a script puts on `<html>` itself must be named in `under()` in `dark.ts`.
 4. A picture drawn on a canvas chooses its own colours: read `document.documentElement.dataset.theme` and listen for the `rk-theme` event (see `ds/st-field.js`).
    Navy lines in a picture turn pale blue by themselves (`CANVAS` in `PageShell.tsx`). A picture made for a white page is dimmed in the page's `dark.css`.
 

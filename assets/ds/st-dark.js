@@ -71,16 +71,19 @@ ${ON} .pn .s:nth-child(1),${ON} .vs:nth-child(1){--lc:#4A72DA}
   const rgb = (c) => `rgb(${(c.length === 4 ? [...c.slice(1)].map((x) => x + x) : c.slice(1).match(/../g)).map((x) => parseInt(x, 16)).join(', ')})`;
   const styled = (prop, c) => [`[style^="${prop}:${c}" i]`, `[style*=";${prop}:${c}" i]`, `[style*="; ${prop}:${c}" i]`, `[style^="${prop}: ${rgb(c)}"]`, `[style*="; ${prop}: ${rgb(c)}"]`];
   const WRITTEN = [...map('color', INK, styled), ...map('background', TINT, styled), ...['fill', 'stroke'].flatMap((p) => map(p, ART, (prop, c) => [`[${prop}="${c}" i]`]))].join('\n');
+  const paintPart = (p, dark) => {
+    p.sheet.remove();
+    p.sheet.dataset.own = '';
+    if (dark) p.e.dataset.theme = 'dark'; else delete p.e.dataset.theme;
+    if (dark) { p.sheet.textContent = `${made(p.e.shadowRoot)}\n${WRITTEN}\n${ON}{color-scheme:dark}`; p.e.shadowRoot.append(p.sheet); }
+  };
+  /* a part made later, such as the drawer of a What we build box (st-bento.js), says so itself */
+  addEventListener('rk-part', (e) => { const p = { e: e.detail, sheet: document.createElement('style') }; parts.push(p); paintPart(p, isDark()); });
   const paint = () => {
     const dark = isDark();
     sheet.remove();
     if (dark) { sheet.textContent = made(root) + BY_HAND; root.append(sheet); }
-    for (const p of parts) {
-      p.sheet.remove();
-      p.sheet.dataset.own = '';
-      if (dark) p.e.dataset.theme = 'dark'; else delete p.e.dataset.theme;
-      if (dark) { p.sheet.textContent = `${made(p.e.shadowRoot)}\n${WRITTEN}\n${ON}{color-scheme:dark}`; p.e.shadowRoot.append(p.sheet); }
-    }
+    parts.forEach((p) => paintPart(p, dark));
   };
 
   /* ---------- the switch ---------- */

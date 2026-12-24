@@ -70,8 +70,13 @@ async function faint(page: Page) {
   const bad: string[] = [];
   for (const l of (await lines(page)).filter((x) => x.contrast < LEAST)) {
     const el = page.locator(`[data-line="${l.id}"]`);
+    // on the phone layouts a closed row is blue and turns into a card once open, so the row is opened first
+    const row = page.locator('.pk-s', { has: el });
+    if (!(await el.isVisible()) && await row.count()) { await row.locator('.pk-sn button').first().click(); await expect(el).toBeVisible(); }
     // in a box that is still closed there is nothing to point at: the line counts as drawn, except on a button or box that a panel covers on hover
     if (!(await el.isVisible())) { if (!(await el.evaluate((e) => { const link = e.closest('a,button,summary')!, b = getComputedStyle(link, '::before'); return b.position === 'absolute' && b.content !== 'none'; }))) bad.push(`${l.name}: ${l.contrast}`); continue; }
+    // the chapter bar comes in from below once the page has moved
+    if (!(await el.evaluate((e) => e.getBoundingClientRect().top < innerHeight)) && await el.evaluate((e) => !!e.closest('.pk-dock,.abd'))) { await page.evaluate(() => scrollTo(0, innerHeight * 2)); await expect(el).toBeInViewport(); }
     await el.hover({ force: true, timeout: 3000 });
     await expect.poll(async () => (await lines(page)).filter((x) => x.id === l.id).some((x) => x.contrast >= LEAST), { timeout: 1500 }).toBe(true)
       .catch(async () => { bad.push(`${l.name}: ${(await lines(page)).filter((x) => x.id === l.id).map((x) => x.contrast).join(', ')}`); });

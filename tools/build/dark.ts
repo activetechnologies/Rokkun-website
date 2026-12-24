@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import postcss, { type AtRule, type Container, type Rule } from 'postcss';
+import { PHONE_KEEPS } from '../../src/components/phone/styles';
 import type { PagePlan } from '../../src/components/site/plan-types';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -30,13 +31,18 @@ const SAME_HOME = /\.(btn|rk-gt|nx-btn|btn-lb|fld|f-deep|hero|hrow|rate|hx-lead)
 const WIDE = /(^|[\s>+~])(html|body|main|section|header)(?![\w-])[^\s>+~]*$/;
 
 /** Yellow labels stay yellow, so the words on them stay navy. */
-const YELLOW = /^#(ffdc94|ffc44d|ffd27a|f7c65a)\b/i;
+const YELLOW = /^(#(ffdc94|ffc44d|ffd27a|f7c65a)\b|var\(--yel2?\))/i;
+
+/** The two strokes of a plus or a cross that opens and closes: a strong blue sinks into its dark square, so they take the light blue of links. */
+const PLUS = /(\.sf-b>i|\.stb-x|\.txg-i|\.pm|\.fq-c|\.rk-row-x|\.rf-b|\.sh-x|\.rk-pop-x)\)?::?(before|after)$/;
+const STRONG_BLUE = /^(#(143db2|1d4cd0|2456de)|var\(--blue\))$/i;
 
 /** `sel` under the dark theme, one attribute heavier. */
 const under = (sel: string) => {
   const s = sel.trim();
   if (s.startsWith(':root')) return `:root${ON}${s.slice(5)}`;
   if (/^html(?![\w-])/.test(s)) return `html${ON}${s.slice(4)}`;
+  if (/^\.(sfon|sfd|sfe|zoomed)\b/.test(s)) return `html${ON}${s}`; // classes the scripts put on <html> itself
   return `${ON} ${s}`;
 };
 
@@ -80,7 +86,8 @@ function darken(css: string, file: string): string {
       const strong = !same && !clip && rule.nodes.some((n) => n.type === 'decl' && n.prop === 'color' && /^(#fff|#ffffff|white)\b/i.test(n.value));
       copy.walkDecls((d) => {
         if (strong && /^background(-image)?$/.test(d.prop) && /gradient\(/.test(d.value) && !/#f{3,6}\b|rgba/i.test(d.value)) return;
-        if (yellow && d.prop === 'color') return;
+        if (yellow && d.prop === 'color') { if (d.value.startsWith('var(')) d.value = '#172C50'; return; }
+        if (!same && /^background(-color)?$/.test(d.prop) && STRONG_BLUE.test(d.value) && rule.selectors.every((x) => PLUS.test(x.trim()))) { d.value = '#8FB0FF'; return; }
         // words drawn in a picture take the colours of words
         const prop = d.prop === 'fill' && rule.selectors.every((x) => /(^|[\s>+~])t(ext|span)(?![\w-])[^\s>+~]*$/.test(x.trim())) ? 'color' : d.prop;
         const value = map.declaration(prop, d.value, clip, wide);
@@ -135,12 +142,21 @@ export async function darkSheets(): Promise<Record<string, string>> {
     // the same order as PageShell: head, shared footer, body, theme
     const css = [...plan.head, { kind: 'css' as const, src: 'ds/rk-foot-map.css' }, ...plan.body.filter((b) => b.kind === 'css'), ...(plan.theme === 'studio' ? [{ kind: 'css' as const, src: 'ds/st-theme.css' }] : [])]
       .flatMap((it) => (it.kind === 'css' ? [{ src: it.src, media: 'media' in it ? it.media : undefined }] : []));
-    sheets[`css/dark/${plan.dark}.css`] = [
-      ...css.map(({ src, media }) => { const d = darken(read(src), src); return media && d ? `@media ${media}{${d}}` : d; }),
+    const write = (list: typeof css) => list.map(({ src, media }) => { const d = darken(read(src), src); return media && d ? `@media ${media}{${d}}` : d; }).filter(Boolean).join('\n');
+    // a page with a layout of its own on phones and upright tablets: there the page's other styles are not loaded, so neither are their dark ones (PageShell)
+    const phone = parts !== '' && fs.existsSync(path.join(parts, 'Phone.tsx'));
+    // PageShell adds these to every page without a phone layout of its own; the chapter bar's file does nothing on a page without one
+    const folds = [{ src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/rk-about-m.css', media: '(max-width:980px)' }, { src: 'ds/st-fold.css', media: undefined }];
+    const page = [
+      write(phone ? css : [...css.filter(({ src }) => !folds.some((f) => f.src === src)), ...folds]),
       inline([...pictures, ...(parts ? tsx(parts) : []), ...[...plan.head, ...plan.body].flatMap((it) => (it.kind === 'js' ? [read(it.src)] : []))]),
       read('ds/st-dark.css'),
       fs.existsSync(path.join(ASSETS, own)) ? read(own) : '',
     ].filter(Boolean).join('\n');
+    sheets[`css/dark/${plan.dark}.css`] = !phone ? page : [
+      `@media (min-width:981px){${page}}`,
+      `@media (max-width:980px){${[write([...css.filter(({ src }) => PHONE_KEEPS.test(src) || /rk-foot-map|st-theme/.test(src)), { src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/st-phone.css', media: undefined }]), read('ds/st-dark.css'), read('ds/st-phone-dark.css')].join('\n')}}`,
+    ].join('\n');
   }
   return sheets;
 }
