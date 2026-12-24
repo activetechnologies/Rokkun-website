@@ -31,7 +31,7 @@ button{font:inherit}
 .ab-hero{position:relative;min-height:100vh;min-height:100svh;padding:120px 0 72px;background:var(--paper);display:flex;align-items:center;overflow:hidden}
 .ab-hero .ab-w{position:relative;width:100%}
 .ab-hb{margin-top:36px}
-.ab-hero h1{margin-top:24px;max-width:1000px;font:500 clamp(48px,min(7.4vw,12vh),112px)/.98 "Space Grotesk",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance;position:relative;z-index:0}
+.ab-hero h1{margin-top:24px;max-width:1000px;font:500 clamp(44px,min(6.6vw,10.4vh),92px)/1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance;position:relative;z-index:0}
 .ab-hero h1 span{position:relative;white-space:nowrap}
 .ab-hero h1 span::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:3px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);border-radius:2px;transform:scaleX(0);transform-origin:left;animation:crgrow 1s var(--E) .9s forwards}
 @keyframes crgrow{to{transform:none}}
@@ -64,7 +64,7 @@ button{font:inherit}
  .ab-h2{font-size:36px;letter-spacing:-1px}
  .ab-hero{padding:96px 0 56px}
  .ab-head{grid-template-columns:1fr;gap:16px}
- .ab-hero h1{font-size:min(9vw,72px)}
+ .ab-hero h1{font-size:min(7.4vw,56px);line-height:1.06}
  .ab-close{padding:88px 40px}
  .ab-close .ab-w{grid-template-columns:1fr;max-width:640px;padding:32px}
  .ab-close h2{font-size:28px;line-height:1.1;letter-spacing:-.7px}
@@ -76,7 +76,7 @@ button{font:inherit}
  .ab-intro{font-size:16px}
  .ab-head{margin-bottom:32px}
  .ab-hero{padding:88px 0 calc(8svh + 24px)}
- .ab-hero h1{font-size:min(11.5vw,46px)}
+ .ab-hero h1{font-size:min(10.6vw,42px)}
  .ab-hb .btn{white-space:nowrap}
  .ab-hero h1 span{white-space:normal}
  .ab-close{padding:64px 20px}
