@@ -245,7 +245,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/private-and-sovereign-ai/24-closing.js"
+      "src": "ds/st-mosaic.js"
     },
     {
       "kind": "js",

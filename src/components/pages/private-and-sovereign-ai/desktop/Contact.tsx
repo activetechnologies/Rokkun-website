@@ -8,7 +8,7 @@ const c = content.sections;
 export default function Contact() {
   return (
     <section className="close mos svc" id="contact" data-in="">{" "}
-      <canvas className="svc-c" id="svcC" aria-hidden="true" />{" "}
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
         <div className="nxc-l">
           <p className="eb">{c.contact.yourNextStep}
