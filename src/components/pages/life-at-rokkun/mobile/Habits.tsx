@@ -14,14 +14,14 @@ const habits = [
 
 export default function Habits() {
   return (
-    <section className="ab-band ab-paper soft" id="habits">
+    <section className="ab-band ab-paper soft st-core" id="habits">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{h.howWeWorkTogether}</span>
-            <h2 className="ab-h2">{h.fourHabitsYoullSee}</h2>
+            <span className="ab-k eb">{h.howWeWorkTogether}</span>
+            <h2 className="ab-h2 h2">{h.fourHabitsYoullSee}</h2>
           </div>
-          <p className="ab-intro">{h.theyShowUpIn}</p>
+          <p className="ab-intro st-lead">{h.theyShowUpIn}</p>
         </div>
         <div className="lm-hw" id="lmHw">
           <div className="wh" role="tablist" aria-label={h.howWeWorkTogether} aria-orientation="vertical" id="lmHt">

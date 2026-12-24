@@ -8,14 +8,14 @@ export default function Problem() {
     <section className="sec grey" id="problem">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.problem.whatWeHoldTo}
             </p>
             <h2 className="h2" data-rv="">{c.problem.fourHabitsBehindEvery}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.problem.whetherYouAreTransforming}
+          <p className="st-lead" data-rv="">{c.problem.whetherYouAreTransforming}
           </p>
         </div>{" "}
         <div className="hwh" id="hwh" data-stagger="">
@@ -80,7 +80,7 @@ export default function Problem() {
             </a>
           </article>
         </div>{" "}
-        <p className="rk-call dt-call" data-call="">{c.problem.wellTellYouWhat}
+        <p className="dt-call" data-call="">{c.problem.wellTellYouWhat}
         </p>{" "}
       </div>{" "}
     </section>

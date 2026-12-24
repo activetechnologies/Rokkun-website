@@ -11,11 +11,11 @@ const beliefs = [
 
 export default function Believe() {
   return (
-    <section className="ab-band os-band" id="believe">
+    <section className="ab-band os-band st-core" id="believe">
       <div className="ab-w">
-        <span className="ab-k" data-rv="">{b.whatWeBelieve}</span>
-        <p className="os-st">{b.weTakeResponsibilityFor} <span>{b.yourAIOutcome}</span></p>
-        <p className="ab-intro os-sti" data-rv="">{b.notForHoursBilled}</p>
+        <span className="ab-k eb" data-rv="">{b.whatWeBelieve}</span>
+        <h2 className="os-st h2">{b.weTakeResponsibilityFor} <span>{b.yourAIOutcome}</span></h2>
+        <p className="ab-intro st-lead os-sti" data-rv="">{b.notForHoursBilled}</p>
         <ol className="sm-bl">
           {beliefs.map(([title, text], i) => (
             <li key={title} style={{ '--i': i } as CSSProperties}>

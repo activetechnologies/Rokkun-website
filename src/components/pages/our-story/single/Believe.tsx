@@ -5,15 +5,15 @@ const c = content.sections;
 
 export default function Believe() {
   return (
-    <section className="ab-band os-band" id="believe">{" "}
+    <section className="ab-band os-band st-core" id="believe">{" "}
       <div className="ab-w">{" "}
-        <span className="ab-k" data-rv="">{c.believe.whatWeBelieve}
+        <span className="ab-k eb" data-rv="">{c.believe.whatWeBelieve}
         </span>{" "}
-        <p className="os-st">{c.believe.weTakeResponsibilityFor}{" "}
+        <h2 className="os-st h2">{c.believe.weTakeResponsibilityFor}{" "}
           <span>{c.believe.yourAIOutcome}
           </span>
-        </p>{" "}
-        <p className="ab-intro os-sti" data-rv="">{c.believe.notForHoursBilled}
+        </h2>{" "}
+        <p className="ab-intro st-lead os-sti" data-rv="">{c.believe.notForHoursBilled}
         </p>{" "}
         <ol className="os-pr" data-st="">
           <li>

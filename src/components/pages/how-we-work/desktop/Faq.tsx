@@ -13,7 +13,7 @@ export default function Faq() {
           </p>
           <h2 className="h2" data-rv="">{c.faq.beforeWeStartWorking}
           </h2>{" "}
-          <p className="rk-lead fq-intro" data-rv="">{c.faq.straightAnswersToWhat}
+          <p className="rk-lead fq-intro st-lead" data-rv="">{c.faq.straightAnswersToWhat}
           </p>{" "}
           <a className="lk fq-ask" href="/contact" data-rv="">
             <span>{c.faq.stillHaveAQuestion}

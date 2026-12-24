@@ -7,14 +7,14 @@ export default function Numbers() {
   return (
     <section className="ab-band os-band" id="numbers">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.numbers.inNumbers}
+            <span className="ab-k eb">{c.numbers.inNumbers}
             </span>
-            <h2 className="ab-h2">{c.numbers.aRecordBuiltOne}
+            <h2 className="ab-h2 h2">{c.numbers.aRecordBuiltOne}
             </h2>
           </div>
-          <p className="ab-intro">{c.numbers.steadyGrowthLongRelationships}
+          <p className="ab-intro st-lead">{c.numbers.steadyGrowthLongRelationships}
           </p>
         </div>{" "}
         <div className="os-rec">{" "}

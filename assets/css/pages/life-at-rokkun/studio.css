@@ -1,0 +1,38 @@
+/* life-at-rokkun in the studio theme (docs/STYLE.md): what only this page has. The shared part is ds/st-about.css. */
+/* what we look after: white cards, the pictures in blues */
+html body .la-care li{background:#fff;box-shadow:var(--ab-c)}
+html body .la-g>svg .p{fill:#fff;stroke:#143DB2}
+html body .la-g>svg .n{stroke:#143DB2}
+html body .la-g>svg .g{stroke:#143DB2}
+html body .la-care .kit .p{fill:#EAF0FF}
+html body .la-care .home .n{fill:#FFC44D}html body .la-care .home path.n{fill:none}
+html body .la-g-cal i{background:#DAE5FF}
+html body .la-g-cal .we{background:#F1F6FF}
+html body .la-g-cal .off{background:#386AF8}
+html body .la-g-hrs b{background:#F1F6FF}
+html body .la-g-card{box-shadow:0 0 0 1px var(--ln)}
+/* the week: the open day is pale blue */
+html body .la-wd1:not(.on){background:#F7F8FB}
+html body .la-wd1:not(.on):hover{background:#EAF0FF}
+html body .la-care li:is(.health,.leave,.home,.kit,.mentor,.hours){background:#fff}
+html body .la-g-hrs em{border:1px solid #143DB2}
+/* type on the shared scale */
+html body .la-ways h3{font-size:36px}
+@media (min-width:981px){html body :is(p,div,blockquote):has(>.la-wd){font-size:40px;line-height:1.2}html body .la-wd1.on .la-wk-t{font-size:52px}}
+@media (min-width:981px){html body .la-stats{gap:0;border:1px solid var(--ln)}
+html body .la-stats .rk-cell{border:0!important}
+html body .la-stats .rk-cell+.rk-cell{border-left:1px solid var(--ln)!important}}
+html body .la-hb-idx a{letter-spacing:-.03em;line-height:1.25}
+html body .la-hb-idx a:not(.on,:hover){color:#4A5872}
+html body .la-hb-idx a>span{letter-spacing:0}
+/* where, days, hours: cells like the four figures, with the same hover */
+@media (min-width:981px){html body .la-spec{border:1px solid var(--ln)}
+html body .la-spec>div,html body .la-spec>div+div{padding:28px 24px;background:var(--ab-a) no-repeat 0 0/0 2px;transition:background-size .5s cubic-bezier(.22,1,.36,1),background-color .3s}
+html body .la-spec p{transition:transform .3s cubic-bezier(.22,1,.36,1)}}
+@media (min-width:981px) and (hover:hover){html body .la-spec>div:hover{background-size:100% 2px;background-color:rgba(226,236,255,.55)}}
+@media (min-width:981px) and (hover:hover) and (prefers-reduced-motion:no-preference){html body .la-spec>div:hover p{transform:translateX(6px)}}
+/* benefits: white cards, so the shadow deepens and the name slides; the sentence stays still */
+@media (hover:hover){html body .la-care li{transition:box-shadow .3s}html body .la-care h3{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+html body .la-care li:hover{box-shadow:0 1px 2px rgba(23,44,80,.05),0 24px 56px rgba(23,44,80,.16)}
+html body section:not(#_):not(#_):not(#_) .la-care .leave:hover p{transform:none!important}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){html body .la-care li:hover h3{transform:translateX(6px)}}

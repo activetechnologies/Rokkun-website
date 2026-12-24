@@ -1,0 +1,3 @@
+/* contact in the studio theme (docs/STYLE.md): what only this page has. The shared part is ds/st-about.css. */
+html body .ct-ot svg{border-radius:0;stroke:#143DB2}
+html body .ct-ot a:hover svg{background:#2456DE;stroke:#fff}

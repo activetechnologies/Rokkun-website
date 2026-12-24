@@ -63,16 +63,20 @@ const SIZES = {
   phone: { headline: 32, intro: 16, closing: 28 },
 };
 
+/** The About menu, moved on 24 Dec 2026. */
+const ABOUT = ['/about/our-story', '/about/how-we-work', '/about/trust-and-security', '/about/life-at-rokkun', '/careers', '/contact'];
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale',
   '/digital-twins/physical-assets', '/digital-twins/operations',
-  '/ai-first-software/build', '/ai-first-software/modernise']);
+  '/ai-first-software/build', '/ai-first-software/modernise',
+  ...ABOUT]);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale',
   '/digital-twins/physical-assets', '/digital-twins/operations',
-  '/ai-first-software/build', '/ai-first-software/modernise']);
+  '/ai-first-software/build', '/ai-first-software/modernise',
+  ...ABOUT]);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
@@ -88,7 +92,7 @@ for (const w of widths) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
 
-      const measure = () => page.evaluate(({ size, phone, studio }) => {
+      const measure = () => page.evaluate(({ size, phone, studio, listName }) => {
         const out: { check: string; at: string; saw: string }[] = [];
         const shown = (e: Element) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 1;
         const name = (e: Element) => {
@@ -183,7 +187,7 @@ for (const w of widths) {
           if (other && !e.matches(':hover') && getComputedStyle(other).backgroundColor !== getComputedStyle(e).backgroundColor) add('tab-fill', e, `${getComputedStyle(e).backgroundColor}, the other tabs are ${getComputedStyle(other).backgroundColor}`);
         }
 
-        // lists you pick from: a line on the left of the picked row, no fill, names 18px
+        // lists you pick from: a line on the left of the picked row, no fill, names 18px (20 on the About pages, the size of the tabs: docs/STYLE.md, Tabs)
         for (const e of phone ? [] : document.querySelectorAll('.rk-pick [aria-selected="true"]')) {
           if (!shown(e)) continue;
           const row = e.parentElement!.matches('li') ? e.parentElement! : e;
@@ -191,7 +195,7 @@ for (const w of widths) {
           if (line.width !== '2px' || line.left !== '-2px' || line.transform !== 'none') add('list-line', e, `width ${line.width}, left ${line.left}, ${line.transform}`);
           if (!row.matches(':hover') && [row, e].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)')) add('list-fill', e, 'the picked row has a background');
           const b = e.querySelector('b, .t');
-          if (b && px(b) !== 18) add('list-name', e, `${px(b)}px, should be 18px`);
+          if (b && px(b) !== listName) add('list-name', e, `${px(b)}px, should be ${listName}px`);
         }
 
         // How we work on phones: one step showing at a time
@@ -242,7 +246,7 @@ for (const w of widths) {
           }
         }
         return out;
-      }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path) });
+      }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path), listName: ABOUT.includes(p.path) ? 20 : 18 });
 
       const found = await measure();
       const guides = w.name === 'desktop' ? await sectionsWithoutGuides(page) : [];

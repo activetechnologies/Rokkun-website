@@ -18,12 +18,12 @@ export default function Week() {
   return (
     <section className="ab-band" id="week">
       <div className="ab-w">
-        <div className="ab-head">
+        <div className="ab-head st-head">
           <div>
-            <span className="ab-k">{w.aWeekHere}</span>
-            <h2 className="ab-h2">{w.whatAWeekOn}</h2>
+            <span className="ab-k eb">{w.aWeekHere}</span>
+            <h2 className="ab-h2 h2">{w.whatAWeekOn}</h2>
           </div>
-          <p className="ab-intro">{w.everyTeamSetsIts}</p>
+          <p className="ab-intro st-lead">{w.everyTeamSetsIts}</p>
         </div>
         <div className="la-wk" id="laPlan" data-rv="">
           {days.map((d, i) => (

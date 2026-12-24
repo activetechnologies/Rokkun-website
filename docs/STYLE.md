@@ -41,10 +41,14 @@ The two digital twin pages (physical assets, operations) share `ds/st-twin.css`:
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
 `ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
-The next step card has one size on every page, that of the MOVE pages: 1080 by 448, 64/48 inside, the content in the middle (Akshay, 24 Dec 2026). Label, headline, text, button and note have the same sizes and places everywhere, with 96px above and below; a list that is not links goes bottom left, under the headline. No extra links in the card: only the button and its note (Akshay, 24 Dec 2026).
+The next step card has one size on every page, that of the MOVE pages: 1080 by 448, 64/48 inside, the content in the middle (Akshay, 24 Dec 2026). Label, headline, text, button and note have the same sizes and places everywhere, with 96px above and below; a list that is not links goes bottom left, under the headline. No extra links in the card: only the button and its note (Akshay, 24 Dec 2026). Measured on the AI strategy page:
+label 12px Inter 600; headline 36 (28 on phones), 16px under it; lead 18px Inter 500, level with the headline; button 24px under the lead with 16px words; note 13px, 14px under the button;
+What stands in the card is in its middle, with the same space above and below.
 
 The two AI-first software pages (Build, Modernise existing systems) share `ds/st-software.css` and `ds/st-software.js`: the columns with one figure under them, the list beside a sample (all samples stand on one place, so
 the page never moves), the six rows, the comparison table and the sample screens from staging. The hover rule for all boxes stands there in one place: tint `#F1F6FF`, the blue line over the full width, the name in blue. Small rows inside a sample or graphic have no hover; a hover background always leaves room around the text (Akshay, 24 Dec 2026).
+
+About pages (Our story, How we work, Trust and security, Life at Rokkun, Careers, Contact us): the shared About parts are restyled in `ds/st-about.css`; only these six pages load it.
 
 Read "Corrections" below before you start a page; each line was a round of changes on the first two pages.
 
@@ -198,7 +202,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 ## Components
 
 - **Button:** one label, one arrow square. Blue; white on the deep blue hero.
-- **Tabs of every kind:** the first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do; in Phases the names are the section's headline. In the homepage's case studies the results stand under the picture in two lines (figure, caption) and the industry stands above the story's headline.
+- **Tabs of every kind:** names in Space Grotesk 500, 20px, `#4A5872` until chosen, then navy. The first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do; in Phases the names are the section's headline. In the homepage's case studies the results stand under the picture in two lines (figure, caption) and the industry stands above the story's headline.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
 - **Startup tabs** (saved for inner pages, What we do): a row of joined tabs over one white panel on the sky gradient. Square, the open
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to

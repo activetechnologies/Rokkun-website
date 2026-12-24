@@ -72,7 +72,7 @@ if(window.RK&&RK.faq&&D.faq)RK.faq($('#faqList'),D.faq,D.faqL);
   x.strokeStyle=hot?'rgba(56,106,248,'+a+')':'rgba(23,44,80,'+(a*.55)+')';
   x.beginPath();x.rect(-s*.5,-s*.1,s,s*.72);x.stroke();
   var lift=(1-cl)*s*.28;x.beginPath();x.moveTo(-s*.3,-s*.1);x.lineTo(-s*.3,-s*.34-lift);x.arc(0,-s*.34-lift,s*.3,Math.PI,0);x.lineTo(s*.3,-s*.1-(cl<1?lift*.9:0));x.stroke();
-  if(cl>.98){x.beginPath();x.arc(0,s*.22,1.4,0,6.3);x.fillStyle=hot?'rgba(242,200,148,'+a+')':'rgba(23,44,80,'+(a*.4)+')';x.fill()}
+  if(cl>.98){x.beginPath();x.arc(0,s*.22,1.4,0,6.3);x.fillStyle=hot?'rgba(255,196,77,'+a+')':'rgba(23,44,80,'+(a*.4)+')';x.fill()}
   x.restore()}
  function frame(t){x.clearRect(0,0,W,H);var cx=W/2,cy=H/2,sw=((t/9000)%1)*(W+400)-200,nar=W<700;
   L.forEach(function(l){var d=Math.hypot((l.x-cx)/(W*(nar?.6:.34)),(l.y-cy)/(H*(nar?.5:.62))),fade=Math.max(0,Math.min(1,d-.55))*.9;if(fade<.02)return;

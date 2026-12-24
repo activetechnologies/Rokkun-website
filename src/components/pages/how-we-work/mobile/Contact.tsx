@@ -12,11 +12,11 @@ export default function Contact() {
       <canvas id="hmE" aria-hidden="true" />
       <div className="ab-w" data-rv="">
         <div>
-          <span className="ab-k">{c.yourNextStep}</span>
+          <span className="ab-k eb">{c.yourNextStep}</span>
           <h2>{c.startWithAConversation}</h2>
         </div>
         <div>
-          <p className="ab-intro">{c.tellUsWhatYou}</p>
+          <p className="ab-intro st-lead">{c.tellUsWhatYou}</p>
           <a className="btn" href="/contact"><span className="btn-lb">{content.sections.top.discussYourProject}</span><Arrow /></a>
           <p className="ab-note">{c.a30MinuteConversation}</p>
         </div>

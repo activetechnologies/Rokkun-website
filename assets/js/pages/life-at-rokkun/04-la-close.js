@@ -4,7 +4,7 @@
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function LA_CLOSE(c){if(!c)return;var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),on=false,raf=0,S=[],last=0,acc=0,wave=null,T=0;
- var COL=[[242,200,148],[127,208,216],[56,106,248]];
+ var COL=[[255,196,77],[127,166,251],[56,106,248]];
  function seed(){S=[];var n=W<700?4:5;for(var i=0;i<n;i++){var y0=H*(.1+i*(.8/(n-1))),sag=28+((i*37)%5)*9,x0=-40,x1=W+40,tilt=((i%2)?1:-1)*H*.06,b=[],step=W<700?26:34;
    for(var s=x0;s<=x1;s+=step){var t=(s-x0)/(x1-x0),y=y0+tilt*t+4*sag*t*(1-t);b.push({x:s,y:y,c:COL[(((Math.floor(s/step)+i)%3)+3)%3],ph:Math.random()*6.28,g:0})}
    S.push({y0:y0,sag:sag,tilt:tilt,x0:x0,x1:x1,b:b})}}

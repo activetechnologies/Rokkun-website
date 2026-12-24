@@ -24,14 +24,14 @@ export default function Clients() {
   return (
     <section className="ab-band os-band" id="clients">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.clients.whoWeWorkWith}
+            <span className="ab-k eb">{c.clients.whoWeWorkWith}
             </span>
-            <h2 className="ab-h2">{c.clients.techStartupsAndGrowing}
+            <h2 className="ab-h2 h2">{c.clients.techStartupsAndGrowing}
             </h2>
           </div>
-          <p className="ab-intro">{c.clients.theSameEngineersAnd}
+          <p className="ab-intro st-lead">{c.clients.theSameEngineersAnd}
           </p>
         </div>{" "}
         <div className="cw">

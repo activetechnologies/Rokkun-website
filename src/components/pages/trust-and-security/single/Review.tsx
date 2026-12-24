@@ -5,16 +5,16 @@ const c = content.sections;
 
 export default function Review() {
   return (
-    <section className="ab-band ts-grey" id="review">{" "}
+    <section className="ab-band ts-grey st-quiet" id="review">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.review.securityPack}
+            <span className="ab-k eb">{c.review.securityPack}
             </span>
-            <h2 className="ab-h2">{c.review.getTheDocumentsYour}
+            <h2 className="ab-h2 h2">{c.review.getTheDocumentsYour}
             </h2>
           </div>{" "}
-          <p className="ab-intro">{c.review.tickWhatYourTeam}
+          <p className="ab-intro st-lead">{c.review.tickWhatYourTeam}
           </p>
         </div>{" "}
         <div className="ts-pk" data-rv="">{" "}

@@ -14,12 +14,12 @@ export default function Moments() {
   return (
     <section className="ab-band" id="moments">
       <div className="ab-w">
-        <div className="ab-head">
+        <div className="ab-head st-head">
           <div>
-            <span className="ab-k">{c.moments.outsideTheSprint}</span>
-            <h2 className="ab-h2">{c.moments.festivalDaysAndCricket}</h2>
+            <span className="ab-k eb">{c.moments.outsideTheSprint}</span>
+            <h2 className="ab-h2 h2">{c.moments.festivalDaysAndCricket}</h2>
           </div>
-          <p className="ab-intro">{c.moments.weCelebrateTogetherAt}</p>
+          <p className="ab-intro st-lead">{c.moments.weCelebrateTogetherAt}</p>
         </div>
         <ul className="la-phs" id="laMo" data-st="">
           {photos.map(([file, alt]) => (

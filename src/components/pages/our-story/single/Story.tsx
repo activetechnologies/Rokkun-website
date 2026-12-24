@@ -5,16 +5,16 @@ const c = content.sections;
 
 export default function Story() {
   return (
-    <section className="ab-band os-band" id="story">{" "}
+    <section className="ab-band os-band st-quiet" id="story">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.story.howWeGotHere}
+            <span className="ab-k eb">{c.story.howWeGotHere}
             </span>
-            <h2 className="ab-h2">{c.story.everyChapterAddedA}
+            <h2 className="ab-h2 h2">{c.story.everyChapterAddedA}
             </h2>
           </div>
-          <p className="ab-intro">{c.story.eachStageOfOur}
+          <p className="ab-intro st-lead">{c.story.eachStageOfOur}
           </p>
         </div>{" "}
         <div className="as-g">{" "}
