@@ -16,12 +16,12 @@ export default function Numbers() {
   return (
     <section className="ab-band os-band" id="numbers">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{n.inNumbers}</span>
-            <h2 className="ab-h2">{n.aRecordBuiltOne}</h2>
+            <span className="ab-k eb">{n.inNumbers}</span>
+            <h2 className="ab-h2 h2">{n.aRecordBuiltOne}</h2>
           </div>
-          <p className="ab-intro">{n.steadyGrowthLongRelationships}</p>
+          <p className="ab-intro st-lead">{n.steadyGrowthLongRelationships}</p>
         </div>
         <div className="sm-num">
           <div className="rc-y" data-rv="">

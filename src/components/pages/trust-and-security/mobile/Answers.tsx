@@ -43,12 +43,12 @@ export default function Answers() {
   return (
     <section className="ab-band" id="answers">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{a.securityQuestionnaire}</span>
-            <h2 className="ab-h2">{a.theQuestionsYourSecurity}</h2>
+            <span className="ab-k eb">{a.securityQuestionnaire}</span>
+            <h2 className="ab-h2 h2">{a.theQuestionsYourSecurity}</h2>
           </div>
-          <p className="ab-intro">{a.the20QuestionsThat}</p>
+          <p className="ab-intro st-lead">{a.the20QuestionsThat}</p>
         </div>
         <div className="tm-q" id="tmQ">
           <div className="hd">

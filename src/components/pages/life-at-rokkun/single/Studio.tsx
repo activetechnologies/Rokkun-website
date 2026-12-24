@@ -7,14 +7,14 @@ export default function Studio() {
   return (
     <section className="ab-band" id="studio">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head">
+        <div className="ab-head st-head">
           <div>
-            <span className="ab-k">{c.studio.theStudio}
+            <span className="ab-k eb">{c.studio.theStudio}
             </span>
-            <h2 className="ab-h2">{c.studio.everyDisciplineInThe}
+            <h2 className="ab-h2 h2">{c.studio.everyDisciplineInThe}
             </h2>
           </div>
-          <p className="ab-intro">{c.studio.ourEngineeringOfficeIn}
+          <p className="ab-intro st-lead">{c.studio.ourEngineeringOfficeIn}
           </p>
         </div>{" "}
         <p className="la-say" id="laSay">

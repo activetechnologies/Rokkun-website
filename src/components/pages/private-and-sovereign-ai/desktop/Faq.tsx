@@ -13,34 +13,8 @@ export default function Faq() {
           </p>
           <h2 className="h2" data-rv="">{c.faq.beforeYouDecideWhere}
           </h2>{" "}
-          <p className="rk-lead fq-intro" data-rv="">{c.faq.straightAnswersToWhat}
+          <p className="rk-lead fq-intro st-lead" data-rv="">{c.faq.straightAnswersToWhat}
           </p>{" "}
-          <div className="fq-card" data-rv="">{" "}
-            <div>
-              <p className="fq-lbl">{c.faq.theRightFitWhen}
-              </p>
-              <ul className="fq-ul">
-                <li>{c.faq.youHaveAnAI}
-                </li>
-                <li>{c.faq.itInvolvesConfidentialPersonal}
-                </li>
-                <li>{c.faq.someoneCanMakeThe}
-                </li>
-              </ul>
-            </div>{" "}
-            <div className="fq-n">
-              <p className="fq-lbl">{c.faq.notTheRightFit}
-              </p>
-              <ul className="fq-ul n">
-                <li>{c.faq.youWantACertificate}
-                </li>
-                <li>{c.faq.noAIUseCase}{" "}
-                  <a className="fq-il" href="/ai-transformation/ai-strategy">{c.journey.aIStrategy}
-                  </a>{")"}
-                </li>
-              </ul>
-            </div>{" "}
-          </div>{" "}
           <a className="lk fq-ask" href="/contact" data-rv="">
             <span>{c.faq.stillHaveAQuestion}
             </span>{" "}
@@ -49,6 +23,34 @@ export default function Faq() {
           </a>{" "}
         </div>{" "}
         <div className="fq-list" id="faqList" />{" "}
+      </div>{" "}
+      <div className="wrap">
+        <div className="fq-card" data-rv="">{" "}
+          <div>
+            <p className="fq-lbl">{c.faq.theRightFitWhen}
+            </p>
+            <ul className="fq-ul">
+              <li>{c.faq.youHaveAnAI}
+              </li>
+              <li>{c.faq.itInvolvesConfidentialPersonal}
+              </li>
+              <li>{c.faq.someoneCanMakeThe}
+              </li>
+            </ul>
+          </div>{" "}
+          <div className="fq-n">
+            <p className="fq-lbl">{c.faq.notTheRightFit}
+            </p>
+            <ul className="fq-ul n">
+              <li>{c.faq.youWantACertificate}
+              </li>
+              <li>{c.faq.noAIUseCase}{" "}
+                <a className="fq-il" href="/ai-transformation/ai-strategy">{c.journey.aIStrategy}
+                </a>{")"}
+              </li>
+            </ul>
+          </div>{" "}
+        </div>
       </div>{" "}
     </section>
   );

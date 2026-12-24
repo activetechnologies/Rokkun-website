@@ -13,12 +13,12 @@ export default function Data() {
   return (
     <section className="ab-band" id="data">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{d.followYourData}</span>
-            <h2 className="ab-h2">{d.whereYourDataGoes}</h2>
+            <span className="ab-k eb">{d.followYourData}</span>
+            <h2 className="ab-h2 h2">{d.whereYourDataGoes}</h2>
           </div>
-          <p className="ab-intro">{d.oneCustomerRecordFrom}</p>
+          <p className="ab-intro st-lead">{d.oneCustomerRecordFrom}</p>
         </div>
         <p className="ts-lbl">{d.theJourneyOfOne}</p>
         <ol className="tm-rt" id="tmRt">

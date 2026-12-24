@@ -1,0 +1,42 @@
+/* case studies: each graphic is one still picture on pale sky, with plain notes beside it. No bars, tabs, boxed rows or
+   selected items: visitors took those for an app and clicked them (Akshay, 24 Dec 2026) */
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:40px;box-sizing:border-box;padding:32px;background:linear-gradient(150deg,#F1F5FF,#C3D5FF);color:#3D4C68;cursor:default;-webkit-user-select:none;user-select:none}
+.ig{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ig>p:first-child{display:flex;justify-content:space-between;gap:16px}
+.is{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.is>p{padding-bottom:20px;font-weight:600;color:var(--ink)}
+.is ul{display:grid;gap:20px}
+.is li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
+.is li b{font-weight:500}
+.is li[style]::after{content:"";width:100%;height:3px;margin-top:8px;background:linear-gradient(90deg,#8FB4FF,#8FB4FF) 0 0/calc(var(--v)*1%) 100% no-repeat rgba(255,255,255,.7)}
+.is li.lo::after{background-image:linear-gradient(90deg,#FFC44D,#FFC44D)}
+.is li.bst::after{background-image:linear-gradient(90deg,#2456DE,#2456DE)}
+.is li:is(.lo,.bst) :is(span,b){color:var(--ink);font-weight:600}
+.is li:not([style]){flex-direction:column}
+/* press */
+.cam{position:relative;flex:1;min-height:0;margin-top:12px;container-type:size}
+.cmi{position:absolute;left:50%;top:50%;width:min(140cqw,142cqh);aspect-ratio:360/290;transform:translate(-50%,-50%)}
+.cmi svg{display:block;width:100%;height:100%}
+.bx{position:absolute;left:64.5%;top:48%;width:14.5%;height:21%;border:2px solid #FFC44D}
+.bl{position:absolute;left:64.5%;top:calc(48% - 24px);padding:0 8px;background:#FFC44D;color:var(--ink);font:600 12px/24px Inter,Arial,sans-serif;white-space:nowrap}
+/* payment plan */
+.pb{flex:1;display:flex;align-items:flex-end;gap:4px;min-height:0;margin-top:24px}
+.pb i{flex:1;background:rgba(255,255,255,.55)}
+.pb .f{background:#2456DE;transform-origin:50% 100%}
+.ig ol{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:32px}
+.ig ol li{padding-top:10px;border-top:3px solid rgba(255,255,255,.75)}
+.ig ol .dn{border-color:#8FB4FF}
+.ig ol .on{border-color:#2456DE;color:var(--ink);font-weight:600}
+/* job portal */
+.sc .lg0{display:flex;gap:20px}
+.lg0 span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;background:#2456DE}
+.lg0 .kb::before{height:3px;vertical-align:3px;background:#E09A12}
+@media (max-width:1160px){.sc{grid-template-columns:minmax(0,1fr) 168px;gap:28px;padding:24px}}
+@media (max-width:640px){.sc{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:20px}
+.is{display:none}
+.is.zo{display:block}
+.is.zo>p{padding-bottom:10px}
+.is.zo ul{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.is.zo li{display:grid;font-size:12px}
+.ig ol{margin-top:20px}
+.ig ol li{font-size:12px;letter-spacing:-.2px;line-height:1.25}}

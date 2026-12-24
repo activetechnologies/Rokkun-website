@@ -7,7 +7,7 @@ const c = content.sections;
 
 export const howWeWork: HowWeWorkProps = {
   id: 'journey',
-  grey: true,
+  under: true,
   eyebrow: c.journey.partOfYourAI,
   title: c.journey.securityPlannedFromDay,
   intro: c.journey.privateAndSovereignAI,

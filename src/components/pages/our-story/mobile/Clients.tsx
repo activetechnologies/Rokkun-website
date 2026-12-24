@@ -67,12 +67,12 @@ export default function Clients() {
   return (
     <section className="ab-band os-band" id="clients">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.whoWeWorkWith}</span>
-            <h2 className="ab-h2">{c.techStartupsAndGrowing}</h2>
+            <span className="ab-k eb">{c.whoWeWorkWith}</span>
+            <h2 className="ab-h2 h2">{c.techStartupsAndGrowing}</h2>
           </div>
-          <p className="ab-intro">{c.theSameEngineersAnd}</p>
+          <p className="ab-intro st-lead">{c.theSameEngineersAnd}</p>
         </div>
         {groups.map((g) => (
           <article className="sm-cl" key={g.title} data-rv="">

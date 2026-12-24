@@ -5,16 +5,16 @@ const c = content.sections;
 
 export default function Grow() {
   return (
-    <section className="ab-band ab-paper" id="grow">{" "}
+    <section className="ab-band ab-paper st-quiet" id="grow">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.grow.yourFirstYear}
+            <span className="ab-k eb">{c.grow.yourFirstYear}
             </span>
-            <h2 className="ab-h2">{c.grow.learnByBuildingNext}
+            <h2 className="ab-h2 h2">{c.grow.learnByBuildingNext}
             </h2>
           </div>{" "}
-          <p className="ab-intro">{c.grow.youLearnFastestOn}
+          <p className="ab-intro st-lead">{c.grow.youLearnFastestOn}
           </p>
         </div>{" "}
         <div className="cr-fy s0" id="crFy" data-rv="">{" "}

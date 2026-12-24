@@ -9,17 +9,18 @@ export default function Levels() {
     <section className="sec" id="levels">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.levels.threeWaysToRun}
             </p>
             <h2 className="h2" data-rv="">{c.levels.notEveryUseCase}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.levels.theRightSetupDepends}
+          <p className="st-lead" data-rv="">{c.levels.theRightSetupDepends}
           </p>
         </div>{" "}
-        <div className="ucs" data-rv="">
+        <div className="sv-card" data-rv="">
+        <div className="ucs">
           <p className="ucs-l">{c.levels.pickAUseCase}
           </p>
           <div className="ucs-b" id="ucs">
@@ -45,7 +46,7 @@ export default function Levels() {
           <p className="ucs-n">{c.levels.usuallyNotAlwaysWe}
           </p>
         </div>{" "}
-        <div className="lv" id="lv" data-rv="">{" "}
+        <div className="lv" id="lv">{" "}
           <table className="lv-t">
             <thead>
               <tr>
@@ -163,7 +164,7 @@ export default function Levels() {
             </tbody>
           </table>{" "}
         </div>{" "}
-        <div className="lv-all" data-rv="">
+        <div className="lv-all">
           <p>{c.levels.builtInWhicheverYou}
           </p>
           <ul>
@@ -196,6 +197,7 @@ export default function Levels() {
               </span>{c.levels.testedForAttacksAnd}
             </li>
           </ul>
+        </div>
         </div>{" "}
       </div>{" "}
     </section>

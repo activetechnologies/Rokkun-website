@@ -9,13 +9,13 @@ export default function Contact() {
       <canvas id="laC" aria-hidden="true" />{" "}
       <div className="ab-w" data-rv="">{" "}
         <div>
-        <span className="ab-k">{c.contact.yourNextStep}
+        <span className="ab-k eb">{c.contact.yourNextStep}
         </span>{" "}
         <h2>{c.contact.likeWhatYouSee}
         </h2>
         </div>
         <div>
-        <p className="ab-intro">{c.contact.seeTheRolesOpen}
+        <p className="ab-intro st-lead">{c.contact.seeTheRolesOpen}
         </p>{" "}
         <a href="/careers" className="btn">
           <span className="btn-lb">{c.top.seeOpenRoles}
@@ -28,24 +28,28 @@ export default function Contact() {
         </a>{" "}
         <p className="ab-note">{c.contact.rolesAreBasedIn}
         </p>{" "}
-        <p className="la-close-k">
-          <span>{c.contact.wantTheLongerStory}
-          </span>{" "}
-          <a href="/about/our-story" className="ab-lk">
-            <span>{c.contact.ourStory}
+        <div className="ab-lks">
+          <p>
+            <span>{c.contact.wantTheLongerStory}
             </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>{" "}
-          <span>{c.contact.wantToJoin}
-          </span>{" "}
-          <a href="/careers" className="ab-lk">
-            <span>{c.contact.seeOpenRoles}
+            <a href="/about/our-story" className="ab-lk">
+              <span>{c.contact.ourStory}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
+          <p>
+            <span>{c.contact.wantToJoin}
             </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>
-        </p>{" "}
+            <a href="/careers" className="ab-lk">
+              <span>{c.contact.seeOpenRoles}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
+        </div>
         </div>
       </div>{" "}
     </section>

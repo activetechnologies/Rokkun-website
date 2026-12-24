@@ -7,14 +7,14 @@ export default function Grow() {
   return (
     <section className="ab-band ab-paper soft" id="grow">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head">
+        <div className="ab-head st-head">
           <div>
-            <span className="ab-k">{c.grow.learningAndGrowth}
+            <span className="ab-k eb">{c.grow.learningAndGrowth}
             </span>
-            <h2 className="ab-h2">{c.grow.youGrowByBuilding}
+            <h2 className="ab-h2 h2">{c.grow.youGrowByBuilding}
             </h2>
           </div>
-          <p className="ab-intro">{c.grow.everyEngineerGetsA}
+          <p className="ab-intro st-lead">{c.grow.everyEngineerGetsA}
           </p>
         </div>{" "}
         <div className="rk-stats la-stats" data-st="">

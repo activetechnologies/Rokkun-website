@@ -9,11 +9,11 @@ export default function Why() {
       <div className="ab-w">{" "}
         <div className="aw-g">{" "}
           <div className="aw-hd" data-rv="">
-            <span className="ab-k">{c.why.whyWeExist}
+            <span className="ab-k eb">{c.why.whyWeExist}
             </span>
-            <h2 className="ab-h2">{c.why.bigEnoughToCarry}
+            <h2 className="ab-h2 h2">{c.why.bigEnoughToCarry}
             </h2>{" "}
-            <p className="ab-intro">{c.why.growingCompaniesAndTech}
+            <p className="ab-intro st-lead">{c.why.growingCompaniesAndTech}
             </p>
           </div>{" "}
           <div className="aw-ch">
@@ -22,8 +22,7 @@ export default function Why() {
               </title>
               <defs>
                 <linearGradient id="awG" x1="0" x2="1">
-                  <stop offset="0" stopColor="#F2C894" />
-                  <stop offset=".5" stopColor="#7FD0D8" />
+                  <stop offset="0" stopColor="#143DB2" />
                   <stop offset="1" stopColor="#386AF8" />
                 </linearGradient>
               </defs>

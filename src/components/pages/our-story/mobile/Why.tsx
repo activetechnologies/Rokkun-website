@@ -14,12 +14,12 @@ export default function Why() {
   return (
     <section className="ab-band os-band" id="why">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{w.whyWeExist}</span>
-            <h2 className="ab-h2">{w.bigEnoughToCarry}</h2>
+            <span className="ab-k eb">{w.whyWeExist}</span>
+            <h2 className="ab-h2 h2">{w.bigEnoughToCarry}</h2>
           </div>
-          <p className="ab-intro">{w.growingCompaniesAndTech}</p>
+          <p className="ab-intro st-lead">{w.growingCompaniesAndTech}</p>
         </div>
         <div className="sm-why" id="smWhy" data-rv="">
           <p className="sm-lg">
@@ -30,8 +30,7 @@ export default function Why() {
             <svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="smG" x1="0" x2="1">
-                  <stop offset="0" stopColor="#F2C894" />
-                  <stop offset=".5" stopColor="#7FD0D8" />
+                  <stop offset="0" stopColor="#143DB2" />
                   <stop offset="1" stopColor="#386AF8" />
                 </linearGradient>
               </defs>

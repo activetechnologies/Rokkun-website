@@ -2,11 +2,11 @@
 /* Tab rule 12 Dec 2026: no navy fill, gradient line on top (phone and tablet) */
 @media(max-width:980px){
 .sw [aria-selected=true],.po-rv [aria-selected=true],.mx-seg [aria-selected=true]{color:#172C50!important}
-.sw .sw-k{background:#fff!important;border-radius:6px!important;box-shadow:0 1px 2px rgba(23,44,80,.08)!important;overflow:hidden}
-.sw .sw-k::after{content:"";position:absolute;left:2px;right:2px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}
-.po-rv button,.mx-seg button{position:relative;overflow:hidden;border-radius:6px!important}
+.sw .sw-k{background:#fff!important;border-radius:0!important;box-shadow:0 1px 2px rgba(23,44,80,.08)!important;overflow:hidden}
+.sw .sw-k::after{content:"";position:absolute;left:2px;right:2px;top:0;height:2px;border-radius:0;background:linear-gradient(90deg,#143DB2,#386AF8)}
+.po-rv button,.mx-seg button{position:relative;overflow:hidden;border-radius:0!important}
 .po-rv [aria-selected=true],.mx-seg [aria-selected=true]{background:#fff!important;box-shadow:0 1px 2px rgba(23,44,80,.08)!important}
-.po-rv button::after,.mx-seg button::after{content:"";position:absolute;left:2px;right:2px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.po-rv button::after,.mx-seg button::after{content:"";position:absolute;left:2px;right:2px;top:0;height:2px;border-radius:0;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .po-rv [aria-selected=true]::after,.mx-seg [aria-selected=true]::after{transform:none}
 }
 
