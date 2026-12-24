@@ -17,7 +17,7 @@ export default function Contact() {
           </h2>
         </div>{" "}
         <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.wellTellYouWhich}
+          <p className="nxc-t st-lead">{c.contact.wellTellYouWhich}
           </p>{" "}
           <div className="nxc-a">
             <a href="/contact" className="btn">

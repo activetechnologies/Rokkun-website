@@ -3,7 +3,7 @@ import Top from './mobile/Top';
 import Value from './mobile/Value';
 import Levels from './mobile/Levels';
 import Journey from './mobile/Journey';
-import Offer from './mobile/Offer';
+import Offer from './sections/Offer';
 import Lyzr from './mobile/Lyzr';
 import Cases from './mobile/Cases';
 import Rokkun from './mobile/Rokkun';
@@ -20,7 +20,7 @@ export function MobilePart0() {
       <Value />
       <Levels />
       <Journey />
-      <Offer />
+      <Offer v="m" />
       <Lyzr />
       <Cases />
       <Rokkun />

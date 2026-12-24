@@ -28,7 +28,7 @@
   }
   function draw(t) {
     x.clearRect(0, 0, W, H); x.lineCap = 'round'; x.lineWidth = W < 600 ? 1.6 : 2;
-    var g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#7FD0D8'); g.addColorStop(.35, '#7FA6FB'); g.addColorStop(1, '#386AF8'); x.strokeStyle = g;
+    var g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#7FA6FB'); g.addColorStop(.35, '#386AF8'); g.addColorStop(1, '#143DB2'); x.strokeStyle = g;
     ridges.forEach(function (o) {
       x.globalAlpha = o.fade * (.16 + .3 * (.5 + .5 * Math.sin(t / o.sp * 6.283 + o.ph)));
       x.beginPath(); o.p.forEach(function (p, i) { if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); x.stroke();

@@ -8,7 +8,7 @@ import type { PageContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Private and sovereign AI · Rokkun",
-    description: "We modernise PHP, .NET and Java applications in stages. The old system runs until the new one is proven, your data moves across checked, and you own the result.",
+    description: "We build AI that can safely use your contracts, customer files and financial records, in a secure cloud, your own cloud account or on your own servers.",
   },
   sections: {
     top: {
@@ -203,6 +203,7 @@ export const content = {
       illustrationADataFlow: "Illustration: a data-flow map that marks which parts stay in your control and which need a check",
       dataFlowMapSample: "Data-flow map · Sample",
       mapping: "Mapping",
+      s2ToCheck: "2 to check",
       documents: "Documents",
       yourSystems: "Your systems",
       yours: "Yours",
@@ -227,6 +228,7 @@ export const content = {
       illustrationADeploymentChecklist: "Illustration: a deployment checklist for a private assistant, each setting confirmed",
       deploymentSample: "Deployment · Sample",
       s0Of5Set: "0 of 5 set",
+      s5Of5Set: "5 of 5 set",
       region: "Region",
       yourChosenCountry: "Your chosen country",
       model: "Model",
@@ -247,6 +249,7 @@ export const content = {
       illustrationAnIndependentTest: "Illustration: an independent test report for an AI assistant, with every check passed",
       testReportSample: "Test report · Sample",
       running: "Running",
+      allPassed: "All passed",
       promptInjection: "Prompt injection",
       s48Of48Blocked: "48 of 48 blocked",
       answersOutsidePermissions: "Answers outside permissions",
@@ -275,7 +278,7 @@ export const content = {
       accessMap: "Access map",
       recommendedSetup: "Recommended setup",
       dataFlowMapping: "Data-flow mapping",
-      threatModelling: "threat modelling",
+      threatModelling: "Threat modelling",
       iSO27001Practices: "ISO 27001 practices",
       show02BuildAnd: "Show 02 · Build and deploy",
       build: "Build",

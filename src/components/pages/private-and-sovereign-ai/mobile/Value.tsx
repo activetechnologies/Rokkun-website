@@ -13,7 +13,7 @@ export default function Value() {
           </span>
           <h2 className="h2 kt">{c.value.theHardPartIsnt}
           </h2>
-          <p className="ld rv">{c.value.theAIWorthBuilding}
+          <p className="ld rv st-lead">{c.value.theAIWorthBuilding}
           </p>
         </div>{" "}
         <OpenRows>

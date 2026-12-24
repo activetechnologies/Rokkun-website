@@ -30,7 +30,7 @@ export default function Lyzr() {
           </p>
           <h2 className="h2 kt">{c.lyzr.privateAndSovereignAI}
           </h2>
-          <p className="ld rv">{c.lyzr.lyzrsSovereignAIStack}
+          <p className="ld rv st-lead">{c.lyzr.lyzrsSovereignAIStack}
           </p>
         </div>{" "}
         <div className="lzm rv">{" "}
