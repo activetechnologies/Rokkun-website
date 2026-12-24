@@ -8,14 +8,14 @@ export default function Value() {
     <section className="sec" id="value">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.value.whatYouGetBack}
             </p>
             <h2 className="h2" data-rv="">{c.value.saveFirstThenMake}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.value.mostPlantsStartWith}
+          <p className="st-lead" data-rv="">{c.value.mostPlantsStartWith}
           </p>
         </div>{" "}
         <p className="xp3-hint">{c.value.selectAStageTo}

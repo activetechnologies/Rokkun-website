@@ -5,7 +5,7 @@ import Signs from './desktop/Signs';
 import What from './desktop/What';
 import See from './desktop/See';
 import Act from './desktop/Act';
-import Offer from './desktop/Offer';
+import Offer from './sections/Offer';
 import Hood from './desktop/Hood';
 import Run from './desktop/Run';
 import Rokkun from './desktop/Rokkun';
@@ -21,7 +21,7 @@ export function DesktopPart0() {
       <What />
       <See />
       <Act />
-      <Offer />
+      <Offer v="d" />
       <Hood />
       <Run />
       <Rokkun />

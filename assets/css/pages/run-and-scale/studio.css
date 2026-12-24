@@ -91,7 +91,7 @@ html.v-d body #portfolio .po-dt,html.v-d body #run .rm-c i,html.v-d body #run .r
 html.v-d body #portfolio .po-f{margin-top:0;padding-top:16px;border-top:1px solid var(--ln);font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html.v-d body #portfolio .po-b{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;margin-top:48px}
 html.v-d body #portfolio .tiers{gap:20px 24px;align-content:start}
-html.v-d body #portfolio .tiers>div{background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
+html.v-d body #portfolio .tiers>div:not(#_):not(#_){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
 html.v-d body #portfolio .tiers-h,html.v-d body #run .notes h4{margin:0;font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em;color:#172C50}
 html.v-d body #portfolio .tiers b{margin-top:4px;font:500 16px/1.5 Inter,Arial,sans-serif}
 html.v-d body #portfolio :is(.tiers small,.tiers-n){margin:0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
