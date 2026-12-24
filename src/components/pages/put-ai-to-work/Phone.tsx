@@ -245,7 +245,7 @@ export function PhonePage() {
       <Why c={r} title={r.weEngineerWhatSits} lead={r.mostAIWorkStops} end={[r.judgedOn, c.score.costPerCorrectOutcome]}
         reasons={[[r.theRightTechniqueFor, r.rulesMachineLearningLanguage], [r.testedOnYourReal, r.everyReleaseIsScored], [r.judgedOnCostPer, r.weReportCostSpeed], [r.onePartnerFromData, r.theDataTheAI]]} />
       <Questions />
-      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheUse} lead={n.wellShowYouHow} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} next={{ label: n.nextRunAndScale, stage: 3 }} />
+      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheUse} lead={n.wellShowYouHow} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} />
     </main>
   );
 }

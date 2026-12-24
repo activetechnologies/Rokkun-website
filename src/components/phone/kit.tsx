@@ -197,9 +197,8 @@ export function Faq({ c, title, fit, items }: { c: FaqWords; title: string; fit:
   );
 }
 
-/** The next step: the card over the data mosaic, and the way to the next stage as its foot. */
-export function NextStep({ eyebrow, title, lead, button, note, next }: { eyebrow: string; title: string; lead: string; button: string; note: string; next: { label: string; stage: 0 | 1 | 2 | 3 } }) {
-  const s = w.stages[next.stage];
+/** The next step: the card over the data mosaic. Only the button and its note, no other links (docs/STYLE.md). */
+export function NextStep({ eyebrow, title, lead, button, note }: { eyebrow: string; title: string; lead: string; button: string; note: string }) {
   return (
     <section className="pk-nxt" id="contact">
       <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />
@@ -211,7 +210,6 @@ export function NextStep({ eyebrow, title, lead, button, note, next }: { eyebrow
           <Button>{button}</Button>
           <p className="pk-nt">{note}</p>
         </div>
-        <a className="pk-ns" href={href(s.route)}><i aria-hidden="true">{s.letter}</i><span>{next.label}</span><b aria-hidden="true">→</b></a>
       </div>
     </section>
   );

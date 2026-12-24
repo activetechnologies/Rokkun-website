@@ -2,7 +2,6 @@
 export const phoneWords = {
   move: 'Rokkun MOVE™',
   next: 'Next:',
-  nextStage: 'Next stage',
   backTo: 'Back to',
   onicxNote: 'One request runs bottom to top through the layers that are built',
   stages: [

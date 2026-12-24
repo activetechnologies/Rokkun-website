@@ -236,7 +236,7 @@ export function PhonePage() {
       <Why c={r} title={r.weStayAccountableAfter} lead={r.runningAIIsWhere} end={[r.judgedOn, t.costPerCorrectOutcome]}
         reasons={[[r.onePartnerTracedTo, r.whenSomethingBreaksWe], [r.engineeringUnderTheHood, r.fineTuningDistillationAnd], [r.secureByDefault, r.iSO27001CertifiedWith], [r.inItForThe, r.a37MonthAverage]]} />
       <Questions />
-      <NextStep eyebrow={n.yourNextStep} title={n.whereWillAIPay} lead={n.everyScaledUseCase} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} next={{ label: n.startTheNextCycle, stage: 0 }} />
+      <NextStep eyebrow={n.yourNextStep} title={n.whereWillAIPay} lead={n.everyScaledUseCase} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} />
     </main>
   );
 }

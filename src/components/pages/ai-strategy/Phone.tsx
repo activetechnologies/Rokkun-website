@@ -240,7 +240,7 @@ export function PhonePage() {
       <Section id="paper"><PaperFeature page="ai-strategy" /></Section>
       <Rokkun />
       <Questions />
-      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheAI} lead={n.wellShowYouWhere} button={c.top.discussYourAIInitiative} note={n.a30MinuteConversation2} next={{ label: c.offer.nextStage, stage: 1 }} />
+      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheAI} lead={n.wellShowYouWhere} button={c.top.discussYourAIInitiative} note={n.a30MinuteConversation2} />
     </main>
   );
 }

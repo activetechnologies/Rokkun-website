@@ -197,7 +197,7 @@ export function PhonePage() {
       <Why c={r} title={r.wePrepareDataFor} lead={r.dataWorkAndAI} end={[r.shapedFor, r.howAIReadsAnd]}
         reasons={[[r.preparedForLiveAI, r.weBuildTheAgents], [r.governedFromDayOne, r.accessControlsAuditTrails], [r.seniorEngineersLeadIt, r.theWorkIsLed], [r.builtToHandOver, r.documentedPipelinesRunbooksAnd]]} />
       <Questions />
-      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheAI} lead={n.wellMapTheData} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} next={{ label: n.nextPutAITo, stage: 2 }} />
+      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheAI} lead={n.wellMapTheData} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} />
     </main>
   );
 }
