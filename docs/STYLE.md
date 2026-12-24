@@ -281,11 +281,12 @@ page's other styles or scripts. The words come from the same content file as on 
 - **What we do (`Sheets`):** three sheets on top of each other, one open, its sample below the words. **Longer lists (`Rows`)** open where they stand and everything below glides.
 - **Save space, the right part for each job (Akshay, 24 Dec 2026, for the whole site):**
   - *Drawer (`Drawers`, `Sheet`)*: long lists, comparisons, large graphics and less important parts stand behind one row and rise from the bottom. A pop-up on desktop is always a drawer on a phone. It is the site's one pop-up frame, `RK.pop`.
-  - *Accordion (`Rows`)*: questions and short answers, opened in place.
+  - *Accordion (`Rows`)*: questions and short answers, opened in place. One open at a time: opening one closes the other, and the row that was tapped stays under the finger (Akshay, 24 Dec 2026).
   - *Swipe cards (`Swipe`)*: three to six equal points, such as the reasons in Why Rokkun. The next card always shows at the edge and a line follows. Nothing needed to understand the page stands only on a later card's end.
   - *Row of names that scrolls (`Deck` "scroll")*: four or more choices with names too long for one row.
   - *Names down the left (`Deck` "side")*: three to five steps with short names.
 - **Chapter bar (`Dock`), on every page on a phone (Akshay, 24 Dec 2026):** a ring with the number of the section you are in, "Chapters" (opens the list in a drawer) and Get in touch. It comes up when the banner leaves and goes away at the footer. The chapters are the page's sections, named by their small titles. Because Get in touch is always in reach, **a phone page has no closing next step section**; the desktop layout keeps it.
+- **Hand gestures (Akshay, 24 Dec 2026; `ds/st-swipe.js`):** a swipe on a card goes to the next or previous choice; the words and the line over the choices follow the finger. A swipe along the chapter bar goes to the next or previous chapter; a pull on a drawer's bar closes it. Every gesture is a shortcut: a button always does the same. Left to the phone: up and down (scroll), two fingers (zoom), the 24px at each edge (back). A card inside a card, and a zoomed page, answer to taps only.
 - **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
 - **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner follows the finger. With reduced motion nothing moves.
 
