@@ -64,6 +64,7 @@ What was sent back on AI strategy and Data and systems, so no page repeats it. T
 **Keep the page**
 - Restyle, never rebuild. The same sections, graphics and text as on staging, also the words left of a graphic.
 - Never shorten the text unless Akshay asks for it. Shorter text leaves holes in the layout.
+- The one place he asked (24 Dec 2026): the open text in a list you pick from is one short sentence, two at most, and what stands beside a label is two to six words.
 - No full section for a page's own step of Rokkun MOVE™ on the stages after the first: one line in the banner.
 - The style must not make the page raw. Compare each section with staging: if staging looks more polished, it is not finished.
 
