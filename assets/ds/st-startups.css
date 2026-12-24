@@ -94,7 +94,7 @@ html.v-d body section .rkc-b h3{font-size:24px;letter-spacing:-.03em}
 html body section.rkc :is(.rkc-t,.rkc-ch li){font-size:16px;line-height:1.5;color:#4A5872}
 html body section .st-lead a:not(#_){color:#143DB2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background-image:none!important}
 /* any old warm hover line left in these pages: the theme's blue one */
-html body section:not(#_):not(#_):not(#_) :is(.qc,.rgx-og>li,.tm-st>li){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
+@media (hover:hover){html body section:not(#_):not(#_):not(#_) :is(.qc,.rgx-og>li,.tm-st>li){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}}
 /* sentences 16px, never 15 */
 html body section :is(.mfit i,.tmx-f>p,.fx-f>p,.hrx-f>p,.rkc-lg,.rk-ct-d,.rk-ct-ol,.akm-w>p,.rtm-s,.rtm-c>span,.rtm b,.rgm-st>span):not(#_):not(#_){font-size:16px}
 /* next step: the box, sizes and places of AI strategy; in ds/st-inner.css */

@@ -1,0 +1,88 @@
+/* Phones and portrait tablets (980px and below), every page without a phone layout of its own: drawers, rows that open, cards to swipe and the chapter bar.
+   docs/STYLE.md, "Every other page on phones". Behaviour: st-fold.js, which adds the class "sfon" to <html>. */
+
+/* a closed row that opens a drawer */
+.sfon .sf-row{display:block;box-sizing:border-box;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;padding:0;border:0;background:none;list-style:none}
+.sfon .sf-row::before,.sfon .sf-row::after{content:none}
+.sfon .sf-row>button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:12px 0;border:solid rgba(23,44,80,.12);border-width:1px 0;border-radius:0;background:none;color:#172C50;font:500 18px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
+.sfon .sf-row>button:active{color:#143DB2}
+.sfon .sf-row>button:focus-visible,.sfon .sf-b:focus-visible,.sfon .sf-nav button:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
+.sfon .sf-row span{flex:1}
+.sfon .sf-row i{position:relative;flex:none;width:36px;height:36px;background:#EAF0FF}
+.sfon .sf-row i::before{content:"";position:absolute;left:13px;top:15px;width:9px;height:9px;border:solid #143DB2;border-width:1.6px 0 0 1.6px;transform:rotate(45deg)}
+/* the row closes a list that already has a line */
+.sfon :is(.fq2,.fq-list,.rg8-l,.hm-pr,.sp-p ul)>.sf-row>button{border-top:0}
+.sfon .stb-c>.sf-row,.sfon .lvm-c>.sf-row{margin-top:20px}
+.sfon .lzm-c{padding-block:0}
+.sfon .lzm-c>.sf-row>button{border:0}
+.sfon .lvm-all{padding-block:4px}
+.sfon .lvm-all>.sf-row>button{border:0}
+
+/* rows inside the page's own cards and lists */
+.sfon .fq-list>.sf-row>button{padding-inline:12px}
+.sfon #systems #data{margin-top:24px;padding:0;border:0}
+.sfon #scope .rc8-res+.sf-row{margin-top:24px}
+.sfon #scope .sf-row+.dt6-r{margin-top:24px}
+.sfon .rcp-i>li.sf-i{padding-block:2px;align-items:flex-start}
+.sfon .rcp-i>li.sf-i .ck{margin-top:20px}
+.sfon .rcp-i>li.sf-i .sf-h{display:block}
+.sfon .sm-bl{align-items:start}
+.sfon .sm-bl li{position:static;min-height:0;padding-bottom:0}
+.sfon .sm-ly li:not(.in)>*{opacity:.5!important;transform:none!important}
+/* many short choices: two rows that move sideways */
+.sfon .ucm-b{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;gap:8px;margin-inline:-20px;padding:2px 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.sfon .ucm-b::-webkit-scrollbar{display:none}
+
+/* the drawer */
+.sf-pop[popover]{width:auto;height:auto;margin:0;border:0;background:none;color:inherit;overflow:visible;max-width:none;max-height:none}
+.sf-pop[popover]:not(:popover-open){display:none}
+.sf-pop::backdrop{background:none}
+.sf-pop:not([popover]):not(.on){display:none}
+html .sf-pop .rk-pop-p,html .sf-pop .rk-pop-x,html .sf-pop .rk-pop-h::before{border-radius:0}
+html .sf-pop .rk-pop-x{background:#EAF0FF;padding:0}
+html .sf-pop .rk-pop-x::before,html .sf-pop .rk-pop-x::after{background:#143DB2}
+.sf-pop .rk-pop-b{padding-top:12px;padding-bottom:max(32px,env(safe-area-inset-bottom));font:400 16px/1.5 Inter,Arial,sans-serif;text-align:left}
+.sf-pop .sf-t{margin:0;font:500 20px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
+.sf-un{all:unset!important;display:block!important}
+.sf-un::before,.sf-un::after{content:none!important}
+
+/* rows that open where they stand */
+.sfon .sf-h{margin:0!important}
+.sfon .sf-b{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0;padding:10px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sfon .sf-b>i{position:relative;flex:none;width:16px;height:16px;margin-left:auto}
+.sfon .sf-b>i::before,.sfon .sf-b>i::after{content:"";position:absolute;inset:7px 0;background:#2456DE;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.sfon .sf-b>i::after{transform:rotate(90deg)}
+.sfon .sf-on>.sf-h i::after,.sfon .sf-on .sf-h i::after{transform:none}
+.sfon .sf-x{display:grid!important;grid-template-rows:0fr;width:auto;margin:0;padding:0;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),visibility 0s .4s}
+.sfon .sf-x>div{min-height:0;overflow:hidden}
+.sfon .sf-on .sf-x{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),visibility 0s}
+.sfon .sf-x>div::after{content:"";display:block;height:16px}
+
+/* cards to swipe: the next one always shows at the edge */
+.sfon .sf-sw{display:flex!important;gap:12px;height:auto!important;--g:20px;margin-inline:calc(var(--g)*-1)!important;padding:4px var(--g) 28px!important;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none}
+.sfon .sf-sw::-webkit-scrollbar{display:none}
+.sfon .sf-sw:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
+.sfon .sf-sw>*{position:relative!important;top:auto!important;flex:0 0 min(calc(100% - 28px),340px)!important;width:auto;min-width:0;min-height:0!important;margin:0!important;transform:none!important;opacity:1!important;scroll-snap-align:start}
+.sfon .sf-sw>*::after{opacity:0!important}
+.sfon .sf-nav{display:flex;align-items:center;gap:8px;margin-top:-8px}
+.sfon .sf-nav span{flex:1;font:500 13px/1 Inter,Arial,sans-serif;color:#56627A;font-variant-numeric:tabular-nums}
+.sfon .sf-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:#EAF0FF;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .3s}
+.sfon .sf-nav button:disabled{opacity:.4}
+.sfon .sf-nav svg{width:16px;height:16px;fill:none;stroke:#143DB2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* the chapter bar of a page with one layout is for phones only */
+.sf-dock{display:none}
+/* the chapter bar stands in for the closing section */
+
+@media (max-width:980px){
+.sf-dock{display:contents}
+.sf-dock :is(.abd,.abd-c,.abd-u,.rk-pop-p,.rk-pop-x,.rk-pop-h::before){border-radius:0}
+.sf-dock .abd{border:1px solid rgba(23,44,80,.12);background:#fff}
+.sf-dock .abd-u,.sf-dock .rk-pop-x{background:#EAF0FF}
+.sf-dock .rk-pop-x::before,.sf-dock .rk-pop-x::after{background:#143DB2}
+.sfd #contact{display:none!important}
+html.sfd.foot:not(.sfe) .dk.il.on{transform:translate(-50%,0)!important;opacity:1;visibility:visible;pointer-events:auto}
+html.sfd.sfe :is(.dk.il.on,.abd.on){transform:translate(-50%,calc(100% + 40px))!important;opacity:0;visibility:hidden;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.sfon .sf-x,.sfon .sf-b>i::after{transition:none!important}}
+@media (min-width:641px) and (max-width:980px){.sfon .sf-sw{--g:40px}}

@@ -1,0 +1,112 @@
+/** Phones and upright tablets, every page: nothing moves sideways, zoom does not disturb the layout, and drawers, rows, swipe cards and the chapter bar work. */
+import { expect, test, type Page } from '@playwright/test';
+import { pages } from './pages';
+
+const paths = pages.map((p) => p.path);
+const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+const ready = async (page: Page, path: string) => { await page.goto(path); await page.waitForLoadState('load'); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200); };
+/** Where every section stands, to compare before and after. */
+const layout = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('section, footer')].map((s) => `${s.id || s.className.slice(0, 20)} ${s.offsetWidth}x${s.offsetHeight}`).join('\n'));
+
+for (const path of paths) {
+  test(`${path}: no sideways movement, and two-finger zoom keeps the layout`, async ({ browser }) => {
+    for (const width of [320, 390, 820]) {
+      const context = await browser.newContext({ ...phone, viewport: { width, height: width > 640 ? 1180 : 844 }, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await ready(page, path);
+      const sideways = () => page.evaluate(() => { scrollTo({ left: 200, top: 300, behavior: 'instant' }); const x = scrollX; scrollTo({ left: 0, top: 0, behavior: 'instant' }); return x + document.documentElement.scrollWidth - document.documentElement.clientWidth; });
+      expect(await sideways(), `${width}px`).toBe(0);
+      if (width === 390) {
+        const before = await layout(page), cdp = await context.newCDPSession(page);
+        await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
+        await expect(page.locator('html')).toHaveClass(/\bzoomed\b/);
+        expect(await layout(page), 'zoomed in').toBe(before);
+        await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 });
+        await expect(page.locator('html')).not.toHaveClass(/\bzoomed\b/);
+        expect(await layout(page), 'zoomed back out').toBe(before);
+        expect(await sideways(), 'after zoom').toBe(0);
+        // a form field under 16px makes an iPhone zoom in by itself
+        const small = await page.evaluate(() => [...document.querySelectorAll('input:not([type=file],[type=range],[type=checkbox],[type=radio]),select,textarea')].filter((f) => parseFloat(getComputedStyle(f).fontSize) < 16).length);
+        expect(small, 'form fields under 16px').toBe(0);
+      }
+      expect(errors).toEqual([]);
+      await context.close();
+    }
+  });
+
+  test(`${path}: every drawer opens and closes, and the page stays where it was`, async ({ browser }) => {
+    const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await ready(page, path);
+    const rows = page.locator('.sf-row > button:visible');
+    for (let k = 0, n = await rows.count(); k < n; k++) {
+      const row = rows.nth(k);
+      await row.evaluate((b) => b.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const y = await page.evaluate(() => scrollY);
+      await row.click();
+      const panel = page.locator('.sf-pop.on .rk-pop-p');
+      await expect(panel).toHaveCount(1);
+      await expect(panel).toBeInViewport();
+      expect((await panel.locator('.rk-pop-b').innerText()).trim().length, 'the drawer has words').toBeGreaterThan(10);
+      expect(await panel.evaluate((p) => p.scrollWidth - p.clientWidth), 'nothing runs off the drawer').toBeLessThanOrEqual(0);
+      if (k % 2) await page.keyboard.press('Escape'); else await panel.locator('.rk-pop-x').click();
+      await expect(page.locator('.sf-pop.on')).toHaveCount(0);
+      expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThanOrEqual(1);
+      await expect(row).toBeFocused();
+    }
+    await context.close();
+  });
+}
+
+test('the chapter bar shows after the banner, opens its chapters and replaces the closing section', async ({ browser }) => {
+  const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
+  for (const [path, bar] of [['/', '.abd'], ['/industries', '.abd'], ['/about/our-story', '.abd'], ['/tech-startups/ai-engineering', '.dk'], ['/digital-twins/operations', '.dk'], ['/privacy', '.abd']]) {
+    const page = await context.newPage();
+    await ready(page, path);
+    await expect(page.locator('#contact')).toBeHidden();
+    await page.evaluate(() => scrollTo({ top: 2200, behavior: 'instant' }));
+    await expect(page.locator(bar).first()).toBeInViewport();
+    await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    await expect(page.locator(bar).first(), `${path}: the last lines of the footer are free`).toBeHidden();
+    await page.close();
+  }
+  await context.close();
+});
+
+test('What we build: one box at a time, its details in a drawer', async ({ browser }) => {
+  const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await ready(page, '/tech-startups/ai-engineering');
+  const box = page.locator('#rk-bento');
+  const tall = await box.evaluate((b) => b.offsetHeight);
+  await box.locator('.nxb').click();
+  await expect(box.locator('.nm button').nth(1)).toHaveAttribute('aria-current', 'true');
+  await expect(box.locator('.t.sel')).toHaveCount(1);
+  expect(await box.evaluate((b) => b.offsetHeight), 'a choice never changes the height').toBe(tall);
+  await box.locator('.t.sel .t-tx .pm').click();
+  await expect(page.locator('.sf-pop.on')).toHaveCount(1);
+  await expect(page.locator('.sf-pop.on .sheet .x-ul li').first()).toBeVisible();
+  await context.close();
+});
+
+test('cards to swipe say where you are', async ({ browser }) => {
+  const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await ready(page, '/tech-startups/ai-engineering');
+  const nav = page.locator('.sf-nav').first();
+  await expect(nav.locator('span')).toHaveText('1 of 4');
+  await nav.locator('button').nth(1).click();
+  await expect(nav.locator('span')).toHaveText('2 of 4');
+  await expect(nav.locator('button').first()).toBeEnabled();
+  await context.close();
+});
+
+test('a wide screen keeps the desktop page', async ({ page }) => {
+  await page.setViewportSize({ width: 1180, height: 820 });
+  await ready(page, '/tech-startups/ai-engineering');
+  await expect(page.locator('html')).not.toHaveClass(/\bsfon\b/);
+  await expect(page.locator('.sf-row, .sf-nav, .sf-dock .abd:visible')).toHaveCount(0);
+  await expect(page.locator('#contact')).toBeVisible();
+});

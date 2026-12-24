@@ -13,6 +13,7 @@ import Head from 'next/head';
 import type { ReactNode } from 'react';
 import type { BodyItem, HeadItem, PagePlan } from './plan-types';
 import type { PageMeta } from '@/content/types';
+import AboutDock, { type Chapter } from '@/components/shared/AboutDock';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import JsonLd from './JsonLd';
@@ -20,6 +21,7 @@ import { isGoogleFonts, webFonts } from './web-fonts';
 import { asset } from '@/lib/assets';
 import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
 import { routeById } from '@/config/routes';
+import { fold } from '@/content/site/fold';
 
 type Parts = (() => ReactNode)[];
 
@@ -47,11 +49,14 @@ function headItem(it: HeadItem, i: number) {
   }
 }
 
-export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single }: {
+export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters }: {
   routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; phone?: Parts; single?: Parts;
+  /** A page with one layout and no chapter bar of its own gets one on phones, in place of its closing section. */ chapters?: Chapter[];
 }) {
   const route = routeById(routeId);
   const plan: PagePlan = phone ? { ...approved, head: approved.head.map(skipOnPhone), body: approved.body.map(skipOnPhone) } : approved;
+  // Every page without its own phone layout: drawers, rows and swipe cards on phones (ds/st-fold.*), on the shared pop-up frame.
+  const hasPop = [...plan.head, ...plan.body].some((it) => it.kind === 'js' && it.src === 'ds/rk-pop.js');
   const url = SITE_URL + route.path;
   const description = meta.description || route.summary;
   // Studio pages: every stylesheet goes in the head, in the plan's order and the theme last. Left in the body, the page is first drawn
@@ -81,7 +86,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       <Head>
         <title>{meta.title}</title>
         <meta name="description" content={description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#F7F6F2" />
         {IS_PRODUCTION
           ? <meta name="robots" content="index, follow" />
@@ -98,12 +103,21 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
         {bodyCss.map((it, i) => headItem(it, plan.head.length + i))}
         {studio && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
+        {!phone && !hasPop && <link rel="stylesheet" href={asset('ds/rk-pop.css')} />}
+        {chapters && <link rel="stylesheet" href={asset('ds/rk-about-m.css')} media="(max-width:980px)" />}
+        {!phone && <link rel="stylesheet" href={asset('ds/st-fold.css')} />}
         {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:640px)" />}
+        <link rel="stylesheet" href={asset('ds/st-lock.css')} />
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
+      {!phone && <script type="application/json" id="foldW" dangerouslySetInnerHTML={{ __html: JSON.stringify(fold) }} />}
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}
       {phone && <script type="text/rk-p" src={asset('ds/st-phone.js')} />}
       {phone && body({ kind: 'run' }, -1)}
+      {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}
+      {chapters && <div className="sf-dock"><AboutDock chapters={chapters} /></div>}
+      {chapters && <script src={asset('ds/rk-about-m.js')} />}
+      {!phone && <script src={asset('ds/st-fold.js')} />}
       {studio && <script src={asset('ds/st-nav.js')} />}
       {studio && <script src={asset('ds/st-menu.js')} />}
       <script src={asset('js/site/site.js')} />
