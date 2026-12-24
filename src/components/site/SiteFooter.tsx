@@ -50,7 +50,7 @@ export default function SiteFooter({ wordmark = false }: { wordmark?: boolean })
           ))}
         </nav>
         <div className="rf-end">
-          <p className="rf-copy">{footer.copyright}</p>
+          <p className="rf-copy">{footer.copyright} <span>{footer.rights}</span></p>
           <p className="rf-office"><span className="vh">{footer.office.label}: </span>{footer.office.value}</p>
           <ul className="rf-legal" aria-label={footer.legal.label}>
             {footer.legal.links.map((l) => <li key={l.label}><a href={href(l.route)}>{l.label}</a></li>)}

@@ -23,7 +23,8 @@ html body footer.fz a[href^='tel:']{white-space:nowrap}
 /* tablet: the three lower groups get the same hairlines */
 @media (min-width:600px) and (max-width:980px){html body footer.fz .rf-map{gap:0}html body footer.fz .rf-g.wide{padding:0 0 28px}html body footer.fz .rf-g:not(.wide){padding:28px 20px 36px}html body footer.fz .rf-g:nth-child(2){padding-left:0}html body footer.fz .rf-g:last-child{padding-right:0}html body footer.fz .rf-g:nth-child(n+3){border-left:1px solid var(--ln)!important}html body footer.fz .rf-map{padding-bottom:0}html body footer.fz .rf-l a{padding:10px 0}}
 @media (hover:hover){html body footer.fz .rf-l a:hover,html body footer.fz .rf-legal a:hover{color:#143DB2}}
-@media (max-width:640px){.fmk{aspect-ratio:91.2/15.6;margin-bottom:16px}html body footer.fz.ga .ga-tag{font-size:18px}html body footer.fz .rf-top{padding:40px 0 28px}}
+/* phones: the wordmark runs off the lower edge as on desktop, and "All rights reserved." has its own line (Akshay, 24 Dec 2026) */
+@media (max-width:640px){html body footer.fz .rf-copy span{display:block}html body footer.fz.ga .ga-tag{font-size:18px}html body footer.fz .rf-top{padding:40px 0 28px}}
 @media (max-width:599px){html body footer.fz .rf-b::before,html body footer.fz .rf-b::after{background:#143DB2}html body footer.fz .rf-map{padding:0}html body footer.fz.ga .rf-top .ga-social{margin:20px 0 0}}
 /* one blue line under the label. On the blue hero the button is white and turns blue on hover */
 html body :is(.btn,.rk-gt,.nx-btn) .btn-lb::after{background:linear-gradient(90deg,#1D4CD0,#386AF8)}
