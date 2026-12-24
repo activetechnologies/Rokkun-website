@@ -54,6 +54,7 @@ What was sent back on AI strategy and Data and systems, so no page repeats it. T
 **Movement and lines** (Steps, FAQ)
 - How it runs is clean and straight: one line in blues. No coloured steps, no wave.
 - The FAQ moves on scroll.
+- The banner is a very pale cream, not a bright mustard.
 - A hairline between every two white sections, also before a graphic that starts a new subject.
 - Tabs change on a click only, and nothing on the page jumps when one is chosen.
 
@@ -76,8 +77,8 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 
 - At least one white section lies between the two coloured ones.
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
-- Hero: deep ribbed blue on the homepage only. Inner pages have a flat banner in one light mustard (`#FFF1CF`):
-  no ribs, no gradient. The whole colour turns slowly towards light apricot and back (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
+- Hero: deep ribbed blue on the homepage only. Inner pages have a flat banner in one very pale cream (`#FFFBF1`):
+  no ribs, no gradient. The mustard before it was too bright (Akshay, 24 Dec 2026). The whole colour turns slowly towards pale apricot (`#FDF1E2` at half strength) and back (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
 - Closing section: white, with the page's own faint pattern behind a white card. Footer: pale sky on every page.
 
 ## Colour
@@ -163,7 +164,7 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
-Inner page hero: one flat colour that turns from light mustard to light apricot and back, 9 seconds each way (`ds/st-drift.css`).
+Inner page hero: one flat colour that turns from pale cream to pale apricot and back, 9 seconds each way (`ds/st-drift.css`).
 
 Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row. Tabs still change only by click.
 
@@ -204,7 +205,7 @@ The order and the look of every stage page, from AI strategy. A page leaves out 
 
 | Section | Desktop | Phone and tablet |
 |---|---|---|
-| Banner | flat mustard that turns slowly to apricot, navy words, the lead line, one button | the same |
+| Banner | flat pale cream that turns slowly to pale apricot, navy words, the lead line, one button | the same |
 | The problem | three cells between hairlines (number 13, name 24, sentence 16), then a row of facts (40, words 16), then one closing line in 24 without a side bar | one white card, its three parts between hairlines; facts in two columns at 32 |
 | Where leaders start | rows with one hairline each: number, name 24, sentence 16 | rows that open, then the matching way to start on a white card |
 | MOVE steps | four letters in a row, this page's step in blue | the same, stacked |
