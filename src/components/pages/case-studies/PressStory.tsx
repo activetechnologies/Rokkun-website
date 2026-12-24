@@ -12,6 +12,7 @@ function Result() {
   const r = c.result;
   return (
     <section className="sec" id="result">
+      <span className="sep" aria-hidden="true" />
       <div className="ks-w ks-two">
         <div>
           <Head eyebrow={r.eyebrow} title={r.title} lead={r.lead} />
@@ -80,6 +81,7 @@ function Control() {
   const k = c.control;
   return (
     <section className="sec" id="control">
+      <span className="sep" aria-hidden="true" />
       <div className="ks-w">
         <Head eyebrow={k.eyebrow} title={k.title} lead={k.lead} />
         <table className="ks-tab">

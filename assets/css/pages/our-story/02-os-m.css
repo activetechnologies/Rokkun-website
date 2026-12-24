@@ -69,7 +69,7 @@
 .sm-sq i::after{content:"";position:absolute;inset:0;background:#386AF8;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .sm-sq i.on::after{transform:none}
 .sm-pg .ab-rb{display:none;width:44px;height:44px;border-radius:0;background:#fff}
-@media (max-height:619px),(max-width:349px){
+@media (max-height:619px),(max-width:980px){ /* phones never hold the page (Akshay, 24 Dec 2026) */
  .sm-tr{height:auto}
  .sm-sg{position:static;height:auto;padding-bottom:0}
  .sm-pg{margin-top:20px}

@@ -4,12 +4,17 @@
  *
  * Layouts: pages with a separate phone and tablet build keep both layouts in <template> elements.
  * The loader picks one by screen width (desktop from 981px, phone and tablet below) and runs only that layout's scripts;
- * crossing 981px reloads. This is the approved merge method (what-we-do/merge/merge.py), kept unchanged.
+ * crossing 981px reloads. This is the approved merge method (what-we-do/merge/merge.py).
+ *
+ * Pages designed for phones (the four MOVE pages, 24 Dec 2026) pass `phone` instead: the layout for 980px and below (phones and upright
+ * tablets), with its own styles (ds/st-phone.css) and script (ds/st-phone.js). It takes the place of the older `mobile` layout, whose
+ * scripts are left out, and it skips the page's other styles, except the few in components/phone/styles.ts.
  */
 import Head from 'next/head';
 import type { ReactNode } from 'react';
 import type { BodyItem, HeadItem, PagePlan } from './plan-types';
 import type { PageMeta } from '@/content/types';
+import AboutDock, { type Chapter } from '@/components/shared/AboutDock';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import JsonLd from './JsonLd';
@@ -17,13 +22,27 @@ import { isGoogleFonts, webFonts } from './web-fonts';
 import { asset } from '@/lib/assets';
 import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
 import { routeById } from '@/config/routes';
+import { PHONE_KEEPS } from '@/components/phone/styles';
 import { themeSwitch } from '@/content/site/theme';
+import { fold } from '@/content/site/fold';
 
 type Parts = (() => ReactNode)[];
 
-const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),v=mq.matches?'m':'d';document.documentElement.classList.add('v-'+v);
+const NOT_PHONE = '(min-width:981px)';
+function skipOnPhone<T extends BodyItem>(it: T): T {
+  if (it.kind !== 'css' || it.media || PHONE_KEEPS.test(it.src)) return it;
+  return { ...it, media: NOT_PHONE };
+}
+
+/** The older mobile layout and its scripts, each with the `run` that follows it. */
+const withoutMobile = (items: BodyItem[]) => {
+  const old = (it?: BodyItem) => it?.kind === 'js' && it.gate === 'm';
+  return items.filter((it, i) => !old(it) && !(it.kind === 'run' && old(items[i - 1])) && !(it.kind === 'layout' && it.variant === 'mobile'));
+};
+
+const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),pq=document.getElementById('rk-vp')&&matchMedia('(max-width:980px)'),v=pq&&pq.matches?'p':mq.matches?'m':'d';document.documentElement.classList.add('v-'+v);
 var t=document.getElementById('rk-v'+v);t.parentNode.insertBefore(t.content.cloneNode(true),t);
-mq.addEventListener('change',function(){location.reload()});
+[mq,pq].forEach(function(q){q&&q.addEventListener('change',function(){location.reload()})});
 return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
 var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src?'<script'+id+' src="'+src+'"><\\/script>':'<script'+id+'>'+s.textContent+'<\\/script>')}}})();`;
 
@@ -50,10 +69,14 @@ function headItem(it: HeadItem, i: number) {
   }
 }
 
-export default function PageShell({ routeId, meta, plan, desktop, mobile, single }: {
-  routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; single?: Parts;
+export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters }: {
+  routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; phone?: Parts; single?: Parts;
+  /** A page with one layout and no chapter bar of its own gets one on phones, in place of its closing section. */ chapters?: Chapter[];
 }) {
   const route = routeById(routeId);
+  const plan: PagePlan = phone ? { ...approved, head: approved.head.map(skipOnPhone), body: withoutMobile(approved.body).map(skipOnPhone) } : approved;
+  // Every page without its own phone layout: drawers, rows and swipe cards on phones (ds/st-fold.*), on the shared pop-up frame.
+  const hasPop = [...plan.head, ...plan.body].some((it) => it.kind === 'js' && it.src === 'ds/rk-pop.js');
   const url = SITE_URL + route.path;
   const description = meta.description || route.summary;
   // Studio pages: every stylesheet goes in the head, in the plan's order and the theme last. Left in the body, the page is first drawn
@@ -69,7 +92,10 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         const parts = it.variant === 'desktop' ? desktop : mobile;
         return <template key={i} id={it.variant === 'desktop' ? 'rk-vd' : 'rk-vm'}>{parts?.map((P, k) => <P key={k} />)}</template>;
       }
-      case 'loader': return <script key={i} id="rk-view" dangerouslySetInnerHTML={{ __html: LOADER }} />;
+      case 'loader': return [
+        phone && <template key="p" id="rk-vp">{phone.map((P, k) => <P key={k} />)}</template>,
+        <script key={i} id="rk-view" dangerouslySetInnerHTML={{ __html: LOADER }} />,
+      ];
       case 'run': return <script key={i} dangerouslySetInnerHTML={{ __html: 'RKV.run()' }} />;
       case 'content': { const P = single?.[it.part]; return P ? <P key={i} /> : null; }
       default: return headItem(it, i);
@@ -80,7 +106,7 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
       <Head>
         <title>{meta.title}</title>
         <meta name="description" content={description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
         <meta name="color-scheme" content={plan.dark ? 'light dark' : 'light only'} />
         <style dangerouslySetInnerHTML={{ __html: SCHEME }} />
         <meta name="theme-color" content="#F7F6F2" />
@@ -99,10 +125,27 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
         {bodyCss.map((it, i) => headItem(it, plan.head.length + i))}
         {studio && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
+        {!phone && !hasPop && <link rel="stylesheet" href={asset('ds/rk-pop.css')} />}
+        {chapters && <link rel="stylesheet" href={asset('ds/rk-about-m.css')} media="(max-width:980px)" />}
+        {!phone && <link rel="stylesheet" href={asset('ds/st-fold.css')} />}
+        {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
+        {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
+        <link rel="stylesheet" href={asset('ds/st-lock.css')} />
         {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) + CANVAS }} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
+      {!phone && <script type="application/json" id="foldW" dangerouslySetInnerHTML={{ __html: JSON.stringify(fold) }} />}
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}
+      {phone && <script type="text/rk-p" src={asset('ds/rk-pop.js')} />}
+      {phone && body({ kind: 'run' }, -2)}
+      {phone && <script type="text/rk-p" src={asset('ds/st-swipe.js')} />}
+      {phone && body({ kind: 'run' }, -3)}
+      {phone && <script type="text/rk-p" src={asset('ds/st-phone.js')} />}
+      {phone && body({ kind: 'run' }, -1)}
+      {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}
+      {chapters && <div className="sf-dock"><AboutDock chapters={chapters} /></div>}
+      {chapters && <script src={asset('ds/rk-about-m.js')} />}
+      {!phone && <script src={asset('ds/st-fold.js')} />}
       {studio && <script src={asset('ds/st-nav.js')} />}
       {studio && <script src={asset('ds/st-menu.js')} />}
       {plan.dark && <script src={asset('ds/st-dark-map.js')} />}

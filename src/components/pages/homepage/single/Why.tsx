@@ -6,7 +6,7 @@ const c = content.sections;
 
 export default function Why() {
   return (
-    <section className="why" aria-labelledby="wh">
+    <section className="why" id="why" aria-labelledby="wh">
       <div className="wy">
         <div className="wyh">
           <div>

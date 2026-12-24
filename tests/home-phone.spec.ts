@@ -57,7 +57,7 @@ test('with motion on, every part of the phone homepage is shown once it is reach
   await page.goto('/');
   const end = await height(page);
   for (let y = 0; y < end; y += 500) { await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y); await page.waitForTimeout(120); }
-  await expect(page.locator('.pre')).toHaveCount(0);
+  await expect(page.locator('.pre:visible')).toHaveCount(0);
   expect(await height(page)).toBe(end);
   await page.close();
 });

@@ -32,6 +32,10 @@ html[data-theme=dark] .st-drift::after{background:#1B3C9C}
 html[data-theme=dark] body :is(#contact.close.close,.ab-close.ab-close),html[data-theme=dark] body section:is(.ab-band,.ab-faq,.ab-paper,.ab-soft,.soft,.ts-grey,.os-grey):not(.st-core,.st-quiet){background:#0B1120!important}
 html[data-theme=dark] body :is(#contact :is(.nxc,.nx-c),.ab-close.ab-close .ab-w){box-shadow:0 0 0 1px rgba(205,219,247,.09),0 20px 50px rgba(0,0,0,.35)!important}
 html[data-theme=dark] body section .bmd-a.bmd-a svg{stroke:#172C50}
+/* the page behind an open pop-up, drawer or sheet goes darker, not misty */
+html[data-theme=dark] body :is(.rk-pop-s,.modal,.sh-bd){background:rgba(11,17,32,.74)}
+/* Our story on phones: the layers still to come are faded, but can be read */
+html[data-theme=dark].sfon .sm-ly li:not(.in)>*{opacity:.68!important}
 
 /* ---------- the sample screens of the case studies (ds/st-shots.css), on their own pages and on the offering pages ---------- */
 /* words on yellow stay navy */

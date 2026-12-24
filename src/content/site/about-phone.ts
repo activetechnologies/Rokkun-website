@@ -12,6 +12,7 @@ export const aboutPhone = {
   /** Our story */
   dragToCompare: 'Drag to compare partner sizes',
   partnerSize: 'Partner size',
+  storyIntro: 'Each stage of our work left us with skills we use on every project today. Go through the six stages and watch the stack grow.',
   /** Trust and security */
   change: 'Change',
   answered: '4 of 4 answered',

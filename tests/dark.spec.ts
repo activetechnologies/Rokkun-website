@@ -63,3 +63,18 @@ test('the menu is readable in the dark theme', async ({ page }) => {
     expect(r.violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')))).toEqual([]);
   }
 });
+
+test('the drawer behind a What we build box is dark too, also after the switch', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto('/tech-startups/ai-engineering', { waitUntil: 'networkidle' });
+  const box = page.locator('#rk-bento .t.sel');
+  await box.scrollIntoViewIfNeeded();
+  await box.locator('.t-tx .pm').click();
+  const drawer = page.locator('.sheet .t.open');
+  await expect(drawer).toBeVisible();
+  const light = () => drawer.evaluate((e) => (getComputedStyle(e).backgroundColor.match(/[\d.]+/g) ?? []).slice(0, 3).reduce((a, v) => a + Number(v), 0) / 3);
+  expect(await light()).toBeLessThan(80);
+  await page.evaluate(() => (document.querySelector('#rk-hd')!.shadowRoot!.querySelector('.tg') as HTMLElement).click());
+  await expect.poll(light).toBeGreaterThan(240);
+});

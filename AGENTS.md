@@ -66,6 +66,7 @@ Pages with separate desktop and phone builds keep both layouts in `<template id=
 `<template id="rk-vm">` (phone and tablet). A small loader in `PageShell` puts the right one in place for the screen
 width and runs only that layout's scripts (`type="text/rk-d"` / `text/rk-m` in the plan). Crossing 981px reloads the
 page. This is the approved merge method; keep it.
+The four MOVE pages have a third one, `<template id="rk-vp">`, for phones and upright tablets (980px and below): `Phone.tsx` beside `desktop/`. It replaces the `mobile/` layout, which these pages no longer load. Parts: `src/components/phone/kit.tsx`; rules: docs/STYLE.md, "The MOVE pages on phones". Every other page is shortened at 980px and below by `assets/ds/st-fold.*` (docs/STYLE.md, "Every other page on phones").
 
 Every page file sets `export const config = { unstable_runtimeJS: false }` so no React is shipped. Components must
 therefore be pure markup: no state, no effects, no event handlers. Behaviour goes in the page's scripts.

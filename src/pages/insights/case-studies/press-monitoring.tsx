@@ -1,4 +1,5 @@
 import PageShell from '@/components/site/PageShell';
+import { caseChapters } from '@/content/site/fold';
 import { content } from '@/content/pages/case-press-monitoring';
 import { plan } from '@/components/pages/case-studies/plan';
 import Story from '@/components/pages/case-studies/PressStory';
@@ -7,5 +8,5 @@ import Story from '@/components/pages/case-studies/PressStory';
 export const config = { unstable_runtimeJS: false };
 
 export default function Page() {
-  return <PageShell routeId="case-press-monitoring" meta={content.meta} plan={plan} single={[Story]} />;
+  return <PageShell routeId="case-press-monitoring" meta={content.meta} plan={plan} chapters={caseChapters('project', 'result', 'how', 'control', 'offerings', 'technologies', 'rollout', 'next')} single={[Story]} />;
 }

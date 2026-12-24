@@ -35,15 +35,16 @@ const STUDIO_PALETTE = new Set([
   '#3d4c68', '#33446b', '#3e4b66', '#1d2838', '#f4f7fd', '#f6f7f9', '#e6e8ed', '#dfe6f3', '#dce5f6', '#dce3ef', '#b9c4d6',
   '#fffbf1', '#fdf1e2', // inner page banner, pale cream and pale apricot (Akshay, 24 Dec 2026)
 ]);
-/** Dark theme (docs/STYLE.md, "Dark theme"): the colours set by hand. Allowed only in ds/st-dark.css and a page's dark.css. */
-const DARK_FILES = /^assets\/(ds\/st-dark|css\/pages\/[^/]+\/dark|css\/site\/plain-dark)\.css$/;
+/** Dark theme (docs/STYLE.md, "Dark theme"): the colours set by hand. Allowed only in ds/st-dark.css, ds/st-phone-dark.css and a page's dark.css. */
+const DARK_FILES = /^assets\/(ds\/st-(?:phone-)?dark|css\/pages\/[^/]+\/dark|css\/site\/plain-dark)\.css$/;
 const DARK_PALETTE = new Set([
   '#0b1120', '#0f182c', '#0d1529', '#101c3a', // the page, the quiet section, the footer, the core section
   '#121d3a', '#172750', '#1c3166', '#233e80', '#24365f', // panels, light to strong, and the open tab
   '#24489a', '#155463', // glows of the night sky
   '#1e3f86', '#13444f', '#1d3778', // the same glows, softer, on the inner pages
   '#162f7a', '#1b3c9c', // the banner of an inner page
-  '#4a6bb8', // a letter of MOVE not reached yet
+  '#4a6bb8', '#5576c6', // a letter of MOVE not reached yet, on the page and on the banner
+  '#131c30', '#18223a', '#b9c4d8', '#c5cfe0', '#a3afc6', // cards, near-white panels, sentences, lead lines, small labels
   '#8fb0ff', '#5b86ff', '#f1f4fa', '#f0b648', // links, active lines, headings, the yellow of a picture
 ]);
 const STUDIO_EASINGS = new Set(['.6,0,.12,1']); // two tiles trading places

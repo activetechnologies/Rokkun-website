@@ -1,0 +1,238 @@
+/* Phones and portrait tablets (980px and below), every page that has no layout of its own for phones: long and less important parts take less room.
+   docs/STYLE.md, "Every other page on phones". Styles: st-fold.css. Words: src/content/site/fold.ts. Drawers: rk-pop.js (RK.pop).
+     keep(list, n)    the first n stay, the rest stand in a drawer
+     drawer(nodes)    parts that back a section up stand in a drawer behind one row
+     rows(items)      names stay, their text opens in place
+     swipe(list)      cards of equal weight stand side by side, the next one always shows at the edge
+   Nodes are moved, never copied, so every script of the page keeps working on them. */
+(() => {
+  'use strict';
+  if (!matchMedia('(max-width:980px)').matches || !window.RK || !RK.pop) return;
+  const html = document.documentElement, $$ = (q, c = document) => [...c.querySelectorAll(q)], $ = q => document.querySelector(q);
+  const W = JSON.parse($('#foldW').textContent), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const say = (t, v) => t.replace(/\{(\w)\}/g, (m, k) => v[k]);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  html.classList.add('sfon');
+
+  /* ---- drawers ---- */
+  const pops = []; let ids = 0;
+  /* the parents of a part, without their looks: the page's own styles for the part still find it */
+  function shell(from, top) {
+    let outer = null, inner = null;
+    for (let p = from; p && p !== top; p = p.parentElement) {
+      const c = p.cloneNode(false); c.removeAttribute('id'); c.classList.add('sf-un'); c.classList.remove('rv', 'scb'); c.removeAttribute('style');
+      if (outer) c.append(outer); else inner = c;
+      outer = c;
+    }
+    return { outer, inner };
+  }
+  /* a row that opens a drawer; `parent` is where the parts stood */
+  function drawer(nodes, title, { before = null, parent = nodes[0].parentElement, note = '', tag = 'div', cls = '' } = {}) {
+    const sec = parent.closest('section') || parent, id = 'sf-' + (++ids);
+    const row = el(tag, 'sf-row ' + cls), b = el('button'), i = el('i'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog');
+    b.append(el('span', '', title)); if (note) b.append(el('small', '', note)); i.setAttribute('aria-hidden', 'true'); b.append(i); row.append(b);
+    parent.insertBefore(row, before || nodes[0]);
+    const root = el('div', 'rk-pop sf-pop'); root.setAttribute('aria-hidden', 'true'); if (root.showPopover) root.popover = 'manual';
+    const panel = el('div', 'rk-pop-p'), bar = el('div', 'rk-pop-h'), name = el('p', 'sf-t', title), x = el('button', 'rk-pop-x'), body = el('div', 'rk-pop-b');
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', id); name.id = id;
+    x.type = 'button'; x.setAttribute('aria-label', W.close); bar.append(name, x); panel.append(bar, body); root.append(el('div', 'rk-pop-s'), panel);
+    const s = shell(parent, sec); if (s.outer) { body.append(s.outer); s.inner.append(...nodes); } else body.append(...nodes);
+    sec.append(root);
+    let y = 0, timer = 0;
+    const pop = RK.pop(root, { onClose() {
+      scrollTo({ top: y, behavior: 'instant' }); /* a script of the page may have moved it behind the drawer */
+      timer = setTimeout(() => { if (root.popover) root.hidePopover(); }, calm ? 0 : 420);
+    } });
+    const open = back => { clearTimeout(timer); y = scrollY; if (root.popover && !root.matches(':popover-open')) root.showPopover(); body.scrollTop = 0; root.getBoundingClientRect(); pop.open(back); };
+    b.addEventListener('click', () => open(b));
+    root.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) pop.close(); });
+    pops.push({ root, open, b, body });
+    return { row, body, root };
+  }
+  const keep = (list, n, words, opt = {}) => {
+    if (!list) return; const rest = [...list.children].slice(n); if (rest.length < 3) return;
+    drawer(rest, say(words, { n: rest.length }), { parent: list, tag: /^[UO]L$/.test(list.tagName) ? 'li' : 'div', ...opt });
+  };
+
+  /* ---- rows that open in place ---- */
+  function rows(items, head, { open = -1 } = {}) {
+    items.forEach((it, k) => {
+      const h = it.querySelector(head); if (!h) return;
+      const home = h.parentElement, rest = [...home.childNodes].filter(n => n !== h && !(n.nodeType === 3 && !n.data.trim()));
+      const b = el('button', 'sf-b'), i = el('i'), box = el('div', 'sf-x'), inn = el('div'), id = 'sf-' + (++ids);
+      b.type = 'button'; i.setAttribute('aria-hidden', 'true'); b.append(...h.childNodes, i); h.append(b); h.classList.add('sf-h');
+      inn.append(...rest.filter(n => !(n.nodeType === 1 && n.matches('small,.n,[class$="-n"]') && n.compareDocumentPosition(h) & 4))); box.id = id; box.append(inn); home.append(box); b.setAttribute('aria-controls', id);
+      it.classList.add('sf-i');
+      const set = on => { it.classList.toggle('sf-on', on); b.setAttribute('aria-expanded', on); box.inert = !on; };
+      set(k === open); b.addEventListener('click', () => set(!it.classList.contains('sf-on')));
+    });
+  }
+
+  /* ---- cards to swipe ---- */
+  function swipe(list) {
+    if (!list) return; const items = [...list.children].filter(x => x.matches('article,li,button')); if (items.length < 2) return;
+    list.classList.add('sf-sw'); list.tabIndex = 0; if (!list.matches('ul,ol')) list.setAttribute('role', 'group'); list.setAttribute('aria-label', W.cards);
+    const bar = el('div', 'sf-nav'), n = el('span'), arrow = (t, d) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', t); b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`; return b; };
+    const back = arrow(W.previous, 'M10 3L5 8l5 5'), next = arrow(W.next, 'M6 3l5 5-5 5'); bar.append(n, back, next); list.after(bar);
+    let k = -1, due = false;
+    const at = i => items[i].offsetLeft - items[0].offsetLeft;
+    const read = () => {
+      due = false; let best = 0; items.forEach((x, i) => { if (Math.abs(at(i) - list.scrollLeft) < Math.abs(at(best) - list.scrollLeft)) best = i; });
+      if (list.scrollLeft + list.clientWidth >= list.scrollWidth - 4) best = items.length - 1;
+      if (best === k) return; k = best; n.textContent = say(W.of, { k: k + 1, n: items.length }); back.disabled = !k; next.disabled = k === items.length - 1;
+    };
+    const go = i => list.scrollTo({ left: at(i), behavior: calm ? 'instant' : 'smooth' });
+    back.addEventListener('click', () => go(Math.max(0, k - 1))); next.addEventListener('click', () => go(Math.min(items.length - 1, k + 1)));
+    list.addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(read); } }, { passive: true }); read();
+  }
+
+  /* ---- where each one stands ---- */
+  // every page
+  $$('#faq .fq2, #faqList, #hmF').forEach(l => keep(l, 4, W.moreQuestions));
+  $$('.stb-p>.stb-c').forEach(c => { const n = $$(':scope>.stb-pl,:scope>ul,:scope>dl', c); if (n.length) drawer(n, W.deliver); });
+  rows($$('.rcp-i>li'), 'div>b', { open: 0 });
+  // cards of equal weight
+  ['#stk', '#wgStk', '#ms6Stk', '#tn5', '#gap .hv', '#lmPh'].forEach(q => swipe($(q)));
+  // digital twins
+  $$('#uses .pb').forEach(p => rows($$(':scope>.pb-g', p), '.pb-gh', { open: 0 }));
+  $$('#hood .uhw-k').forEach(k => { const box = k.nextElementSibling; drawer([box], W.itSignsOff, { before: k }); k.remove(); });
+  // Private and sovereign AI
+  $$('#levels .lvm-r').forEach(d => { const r = [...d.children].slice(2); if (r.length) { const t = drawer(r, W.levelDetails, { parent: d }).row; d.after(t); } });
+  $$('#levels .lvm-all').forEach(a => { const p = a.querySelector('p'); drawer([a.querySelector('ul')], p.textContent.trim()); p.remove(); });
+  $$('#lyzr .lzm-c').forEach(c => { const p = c.querySelector('.lzm-h'); drawer([c.querySelector('ul')], p.textContent.trim()); p.remove(); });
+  // AI-first software
+  $$('#scope .rc8-sh').forEach(h => { drawer([h.nextElementSibling], h.textContent.trim(), { before: h }); h.remove(); });
+  $$('#ai .rg8-l').forEach(l => keep(l, 2, W.moreRisks));
+  // For tech startups
+  rows($$('#design .dsn-l>li'), 'h3', { open: 0 });
+  $$('#reeng .rgo').forEach(r => { const p = r.querySelector('.rgo-h'); drawer([r.querySelector('ol')], W.modernise); p.remove(); });
+  $$('#exposure .tw-rl').forEach(l => drawer([l], W.threatworx));
+  $$('#covlant .cv-fx').forEach(l => drawer([l], W.covlant));
+  // industries
+  $$('#systems #data').forEach(d => { const h = d.querySelector('h3'), n = [...d.children].filter(x => x !== h); drawer(n, h.textContent.trim(), { before: h }); h.remove(); });
+  $$('#problems .sp-p>ul').forEach(l => keep(l, 4, W.moreIndustries));
+  // case studies
+  $$('#offerings .ks-offers>ul').forEach(l => keep(l, 4, W.moreEngineered));
+  // About
+  rows($$('#believe .sm-bl>li'), 'h3', { open: 0 });
+  $$('#people .hm-pr').forEach(l => keep(l, 3, W.morePairs));
+  // privacy and terms
+  rows($$('.lg-sec'), 'h2');
+
+  /* the eight boxes of What we build ask for a drawer with their details (st-bento.js) */
+  RK.foldBox = (host, title) => { const d = drawer([el('div')], title, { parent: host.parentElement, before: host }); d.row.remove(); return { slot: d.body, open: back => pops.find(p => p.root === d.root).open(back) }; };
+
+  /* ---- the bar with Chapters and Get in touch replaces the closing section ---- */
+  if ($('#dk,#abD')) {
+    html.classList.add('sfd');
+    // Careers: a general application stands under the open roles
+    const send = $('#contact [data-apply]'), roles = $('#crGrid');
+    if (send && roles) { const ask = el('div', 'sf-ask'); ask.append(el('p', '', $('#contact h2').textContent.trim()), send); (roles.closest('.ab-w') || roles.parentElement).append(ask); }
+    $$('a[href="#contact"]').forEach(a => { a.href = '/contact'; });
+    const end = $('footer .rf-end'); /* the bar steps aside for the last lines of the footer */
+    if (end) new IntersectionObserver(es => { html.classList.toggle('sfe', es[0].isIntersecting || es[0].boundingClientRect.top < 0); dispatchEvent(new Event('scroll')); }, { rootMargin: '0px 0px -72px 0px' }).observe(end);
+  }
+
+  /* ---- accordions: one open at a time, and the row that was tapped stays under the finger while a longer one above it closes ---- */
+  const ROW = 'button[aria-expanded]:not([aria-haspopup])';
+  const others = b => { /* the open rows beside this one, not those inside its own text */
+    const own = document.getElementById(b.getAttribute('aria-controls') || '');
+    for (let p = b.parentElement; p && !p.matches('section,main,footer,.rk-pop-b'); p = p.parentElement) {
+      const list = $$(ROW, p.matches('.rf-g') ? p.parentElement : p).filter(x => x !== b && x.offsetWidth && !(own && own.contains(x)));
+      if (list.length) return list;
+    }
+    return [];
+  };
+  let pin = 0; const letGo = () => { cancelAnimationFrame(pin); };
+  ['touchstart', 'wheel'].forEach(t => addEventListener(t, letGo, { passive: true }));
+  let first = 0, closing = false;
+  document.addEventListener('click', e => { const b = !closing && e.target.closest && e.target.closest(ROW); if (b) first = b.getBoundingClientRect().top; }, true);
+  document.addEventListener('click', e => {
+    const b = !closing && e.target.closest && e.target.closest(ROW); if (!b || !b.closest('main,footer,.rk-pop') || b.getAttribute('aria-expanded') !== 'true') return;
+    closing = true; others(b).filter(x => x.getAttribute('aria-expanded') === 'true').forEach(x => x.click()); closing = false;
+    if (b.getAttribute('aria-expanded') !== 'true') return;
+    const box = b.closest('.rk-pop-b'), top = first, until = performance.now() + 600; letGo();
+    const hold = now => {
+      const by = b.getBoundingClientRect().top - top; if (Math.abs(by) > .5) { if (box) box.scrollTop += by; else scrollBy({ top: by, behavior: 'instant' }); }
+      if (now < until) pin = requestAnimationFrame(hold);
+    };
+    pin = requestAnimationFrame(hold);
+  });
+
+  /* ---- hand gestures: a sideways swipe on a block with tabs or steps opens the next or the previous one ----
+     48px or more, and more than twice the way up or down. Never on something that moves sideways itself, on a slider or a form
+     field, from the edge of the screen (there it means "go back") or while the page is zoomed. It stops at the first and the last one. */
+  const TABS = '[role=tablist],[role=radiogroup],[role=group]:not(.sf-sw,.ks-fil,.fk,.wh,.pwm-sg)';
+  const areas = new Map();
+  $$(TABS).filter(t => t.closest('main') && !t.closest('.rk-pop,.ks-fil,.fk') && t.querySelectorAll('button').length > 1).forEach(t => areas.set(t.closest('#rc8') || t.parentElement, () => $$('button', t).filter(b => b.offsetWidth)));
+  const picked = b => b.matches('[aria-selected=true],[aria-checked=true],[aria-pressed=true],[aria-current=true],.on');
+  const STEPS = [['.rkh-c', '.rkh-bk', '.rkh-nx'], ['.sm-sg', '#smB0', '#smB1'], ['.hm-dl', '#hmD0', '#hmD1']];
+  function stepper(path) { /* the innermost block that can turn, or nothing if another part answers to the finger first */
+    for (const n of path) {
+      if (n.nodeType !== 1) continue; if (n === document.body) return null;
+      if (n.matches('input,textarea,select,canvas,.rk-pop,[role=slider]')) return null;
+      const c = getComputedStyle(n); if (/none|pan-y/.test(c.touchAction) || /auto|scroll/.test(c.overflowX) && n.scrollWidth > n.clientWidth + 4) return null;
+      if (n.rkStep) return n.rkStep;
+      const s = STEPS.find(x => n.matches(x[0]));
+      if (s) return d => { const b = n.querySelector(d > 0 ? s[2] : s[1]); if (b && !b.disabled && b.offsetWidth) b.click(); };
+      if (areas.has(n)) return d => { const bs = areas.get(n)(), b = bs[bs.findIndex(picked) + d]; if (b && bs.some(picked)) b.click(); };
+    }
+    return null;
+  }
+  let touch = null;
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0]; touch = null;
+    if (e.touches.length > 1 || t.clientX < 24 || t.clientX > innerWidth - 24 || (window.visualViewport && visualViewport.scale > 1.05)) return;
+    const turn = stepper(e.composedPath()); if (turn) touch = { x: t.clientX, y: t.clientY, turn };
+  }, { passive: true });
+  document.addEventListener('touchcancel', () => { touch = null; });
+  document.addEventListener('touchend', e => {
+    if (!touch) return; const t = e.changedTouches[0], x = t.clientX - touch.x, y = t.clientY - touch.y, turn = touch.turn; touch = null;
+    if (Math.abs(x) >= 48 && Math.abs(x) > 2 * Math.abs(y)) turn(x < 0 ? 1 : -1);
+  });
+
+  /* the arrow of a link never stands alone on a line */
+  $$('main a>[aria-hidden]:last-child').forEach(b => { const t = b.previousSibling; if (t && t.nodeType === 3 && !t.data.trim()) t.data = '\u00a0'; });
+
+  /* ---- a choice never changes the height of the page: every panel is as tall as the tallest ---- */
+  function level() {
+    // tabs that name their panels
+    const sets = new Map();
+    $$('main [role=tab][aria-controls]').forEach(t => {
+      const p = document.getElementById(t.getAttribute('aria-controls')); if (!p || p.closest('.rk-pop')) return;
+      if (!sets.has(p.parentElement)) sets.set(p.parentElement, new Set()); sets.get(p.parentElement).add(p);
+    });
+    sets.forEach(set => {
+      const ps = [...set]; if (ps.length < 2) return; ps.forEach(p => { p.style.minHeight = ''; });
+      const on = ps.find(p => p.offsetHeight); if (!on) return; const look = getComputedStyle(on).display;
+      const put = (p, d) => p.style.setProperty('display', d, 'important');
+      ps.forEach(p => put(p, 'none')); let top = 0;
+      ps.forEach(p => { put(p, look); top = Math.max(top, p.offsetHeight); put(p, 'none'); });
+      ps.forEach(p => { p.style.removeProperty('display'); p.style.minHeight = top + 'px'; });
+    });
+    // one panel whose words change: each choice is tried once, before anyone reaches the section
+    ['#start .rk-sw', '#stage .sg-tr', '#people .rk-sw', '#scope .rc8-tb', '#ai .vs5-sg', '#offices .ct-tabs', '#grow .cr-fy-tk', '#hood .uh2-box'].forEach(q => {
+      const box = $(q), sec = box && box.closest('section'); if (!sec) return; sec.style.minHeight = '';
+      const bs = $$('button', box).filter(b => b.offsetWidth), y = scrollY; if (bs.length < 2 || sec.getBoundingClientRect().top < innerHeight) return;
+      const now = Math.max(0, bs.findIndex(b => b.matches('[aria-selected=true],[aria-checked=true],[aria-pressed=true],.on'))); let top = 0;
+      [...bs, bs[now]].forEach(b => { b.click(); top = Math.max(top, sec.offsetHeight); });
+      sec.style.minHeight = top + 'px'; if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
+    });
+    // the rehearsal of Modernise plays its runs: the first one is the tallest
+    const run = $('#scope .rc8'); if (run) { run.style.minHeight = ''; run.style.minHeight = run.offsetHeight + 'px'; }
+  }
+  let wide = innerWidth; const settle = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(level);
+  if (document.readyState === 'complete') settle(); else addEventListener('load', settle);
+  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; level(); } });
+
+  /* a link to something inside a drawer or a closed row opens it */
+  function reach(hash) {
+    let t = null; try { t = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
+    if (!t) return;
+    const p = pops.find(x => x.root.contains(t)); if (p) { p.open(p.b); t.scrollIntoView({ block: 'nearest' }); const q = t.querySelector('button[aria-expanded=false]'); if (q) q.click(); }
+    const r = t.closest('.sf-i'); if (r && !r.classList.contains('sf-on')) { r.querySelector('.sf-b').click(); if (!p) setTimeout(() => t.scrollIntoView(), 60); }
+  }
+  addEventListener('hashchange', () => reach(location.hash));
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) reach(a.hash); });
+  setTimeout(() => reach(location.hash), 700);
+})();

@@ -50,3 +50,8 @@ joined the client's own team also has `remote-teams`. Work that no longer runs i
 
 `src/content/pages/case-picks.ts` says which projects each offering page shows, two or three, best fit first. `src/components/shared/caseStories.ts` turns them into stories for the
 shared section: the product screen (`assets/ds/st-shots.css`), what we engineered for that very offering, the result and a link to the project's page. To change a page, change its line there.
+
+## Section colours
+
+At most two coloured sections, with a white one between them: How it works in the sky colours, and on startup pages What we engineered in pale blue.
+On enterprise pages What we engineered follows How it works, so it is white. The name request near the end is always white, between two hairlines.

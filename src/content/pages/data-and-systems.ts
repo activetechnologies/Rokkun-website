@@ -414,3 +414,6 @@ export const requestSteps = {
   "Data and ontology": "Matched to one supplier and PO record",
   "Context and knowledge": "The contract and coding rules are attached",
 };
+
+/** Phones (src/components/pages/data-and-systems/Phone.tsx): the title of the signs card, by how many are ticked. */
+export const signCounts = ['Signs your data needs work', 'One to sort out first', 'Two to sort out first', 'Three to sort out first', 'Four to sort out first', 'All five. A clear place to start'] as const;

@@ -1,5 +1,5 @@
-/* our-story · mobile · section "story": the screen stays still while you scroll; each chapter adds its layer to the stack.
-   On short screens it does not hold the page: the two arrows move through the chapters. Words live in src/content/pages/our-story.ts. */
+/* our-story · mobile · section "story": each chapter adds its layer to the stack.
+   It never holds the page: the two arrows move through the chapters. Words live in src/content/pages/our-story.ts. */
 import type { CSSProperties } from 'react';
 import { content } from '@/content/pages/our-story';
 import { aboutPhone as t } from '@/content/site/about-phone';
@@ -27,7 +27,7 @@ export default function Story() {
             <span className="ab-k eb">{s.howWeGotHere}</span>
             <h2 className="ab-h2 h2">{s.everyChapterAddedA}</h2>
           </div>
-          <p className="ab-intro st-lead">{s.eachStageOfOur}</p>
+          <p className="ab-intro st-lead">{t.storyIntro}</p>
         </div>
         <div className="sm-tr" id="smT">
           <div className="sm-sg">

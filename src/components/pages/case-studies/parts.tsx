@@ -117,10 +117,10 @@ export function Tech({ t }: { t: TechWords }) {
 }
 
 /** What we engineered: the kind of engineering, what it did in this project, and the offering it belongs to. */
-export function Offers({ item }: { item: CaseItem }) {
+export function Offers({ item, plain }: { item: CaseItem; plain?: boolean }) {
   const o = c.offers;
   return (
-    <section className="sec st-quiet" id="offerings">
+    <section className={plain ? 'sec' : 'sec st-quiet'} id="offerings">
       <div className="ks-w ks-offers">
         <Head eyebrow={o.eyebrow} title={o.title} lead={o.lead} />
         <ul>{offers[item.id].map(([r, name, how]) => <li key={name}><a href={href(r)}><b>{name}</b><span>{how}</span><small>{offerName(r)}</small><i aria-hidden="true">→</i></a></li>)}</ul>
@@ -134,13 +134,15 @@ export function End({ t, item, next }: { t: Record<string, string>; item: CaseIt
   const n = caseById(next);
   return (
     <>
-      <section className="ks-who st-quiet">
+      <section className="sec ks-who">
+        <span className="sep" aria-hidden="true" />
         <div className="ks-w">
           <div><h2>{t.ask}</h2><p>{t.askText}</p></div>
           <AskWho item={item} />
         </div>
       </section>
       <section className="sec ks-next" id="next">
+        <span className="sep" aria-hidden="true" />
         <div className="ks-w">
           <div className="ks-next-h"><p className="eb">{t.next}</p><Go to={href('case-studies')}>{t.all}</Go></div>
           <Card x={n} full />

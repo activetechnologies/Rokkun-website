@@ -54,7 +54,7 @@ for (const { id } of industries) {
     }
     // the eight software boxes and the questions
     await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
-    await expect(page.locator('#faqList .fq-i')).toHaveCount(c.faq.questions.length);
+    await expect(page.locator('#faq .fq-i')).toHaveCount(c.faq.questions.length);
     // links drawn by scripts are not seen by the link check
     const known = new Set(routes.map((r) => r.path));
     for (const h of await hrefs(page, '#faqList a, #rk-bento a')) {
@@ -106,7 +106,7 @@ for (const { id } of industries) {
     await page.mouse.up();
     await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[0].need}”`);
     await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
-    await expect(page.locator('#faqList .fq-i')).toHaveCount(c.faq.questions.length);
+    await expect(page.locator('#faq .fq-i')).toHaveCount(c.faq.questions.length);
   });
 }
 

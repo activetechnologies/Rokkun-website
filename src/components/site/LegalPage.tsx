@@ -113,5 +113,5 @@ export default function LegalPage({ routeId, doc }: { routeId: string; doc: Lega
       </section>
     </main>
   );
-  return <PageShell routeId={routeId} meta={doc.meta} plan={plan} single={[Body]} />;
+  return <PageShell routeId={routeId} meta={doc.meta} plan={plan} single={[Body]} chapters={doc.sections.map((x) => ({ id: x.id, label: x.title }))} />;
 }

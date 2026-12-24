@@ -6,7 +6,6 @@ import Build from './mobile/Build';
 import Fit from './mobile/Fit';
 import Loop from './mobile/Loop';
 import Feature from './mobile/Feature';
-import Cases from './mobile/Cases';
 import Rokkun from './mobile/Rokkun';
 import Faq from './mobile/Faq';
 import Contact from './mobile/Contact';
@@ -24,7 +23,6 @@ export function MobilePart0() {
       <Fit />
       <Loop />
       <Feature />
-      <Cases />
       <Rokkun />
       <Faq />
       <Contact />
