@@ -222,6 +222,10 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/st-graphic.css"
+    },
+    {
+      "kind": "css",
       "src": "css/pages/data-and-systems/studio.css"
     },
     {

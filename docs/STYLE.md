@@ -27,6 +27,9 @@ Second page: Data and systems (approved 24 Dec 2026). Use it as the example for 
 order, the full text and the graphics stay as they are on staging; only colours, type, corners, lines and spacing change. It has no MOVE
 section: one line in the banner says which step this is.
 
+What it shares with other pages is in `ds/st-graphic.css`: the `--ds-` values, the step in the banner (`.ds-step`), words left and graphic right
+(`.ds-g`, `.ds-w`, `.ds-stage card`) and the Rokkun ONICX™ graphic. Load it straight before the page's `studio.css`.
+
 Next: Put AI to work, and Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
 
 ## Corrections (Akshay, 24 Dec 2026)
