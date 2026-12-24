@@ -246,14 +246,14 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 
 - **Chosen by Akshay, 24 Dec 2026:** this is the first phone version he saw. Two others were turned down: everything edge to edge with one large statement (it read as static, running text), and the tablet components in one column with a scene that holds the scroll (it felt stuck). Sheets and cards keep their 20px margin.
 - **Who we are:** shorter than the screen and never held in place. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up.
-- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun.
+- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap draws the gradient line and the sky tint, because a phone has no hover (Akshay, 24 Dec 2026).
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
 - **Case studies:** the names stand above the picture.
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** no mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
-- **Footer:** the large wordmark runs off the lower edge as on desktop; "All rights reserved." has its own line.
+- **Footer:** the large wordmark runs off the lower edge as on desktop; "All rights reserved." has its own line with the office on the right of it; 20px under the links, 12px between the lines, 40px above the wordmark (Akshay: three lines close together felt crowded).
 - **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
   window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
 

@@ -72,3 +72,20 @@ test('Who we are scrolls freely and its figures end on their real value', async 
   await expect(figures).toHaveText([/^19\s*\+$/, /^9\.2\s*\/10$/, /^100\s*\+$/]);
   await page.close();
 });
+
+test('a tap on a figure draws its gradient line, one at a time', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.goto('/');
+  for (const row of ['.say .gr > ul > li', '.why .fx > li']) {
+    const cells = page.locator(row);
+    const line = (k: number) => cells.nth(k).evaluate((x) => { const s = getComputedStyle(x, '::after'); return s.transform === 'none' ? 1 : new DOMMatrix(s.transform).a; });
+    await expect(cells).toHaveCount(3);
+    expect(await line(0)).toBe(0);
+    await cells.nth(0).tap();
+    await expect.poll(() => line(0)).toBe(1);
+    await cells.nth(2).tap();
+    await expect.poll(() => line(2)).toBe(1);
+    await expect.poll(() => line(0)).toBe(0);
+  }
+  await page.close();
+});

@@ -57,6 +57,10 @@
     requestAnimationFrame(() => requestAnimationFrame(() => tr.classList.add('ready')));
   }
 
+  /* The figures in Who we are and Why Rokkun: a phone has no hover, so a tap draws the line; it stays until another tap */
+  const facts = [...document.querySelectorAll('.say .gr>ul>li,.why .fx>li')];
+  document.addEventListener('click', e => { if (phone.matches) { const hit = e.target.closest('.say .gr>ul>li,.why .fx>li'); facts.forEach(x => x.classList.toggle('tap', x === hit)); } });
+
   /* Entrances. Every headline comes up word by word, then its lead line and link; rows and cards follow as they are reached.
      Each plays once. What follows the scroll itself is in the CSS (animation-timeline), so the browser can run it on its own */
   if (phone.matches && !calm && 'IntersectionObserver' in window) {
