@@ -17,7 +17,7 @@ html.v-d body .ds-stage{display:grid;align-content:center;min-width:0;padding:40
 html.v-d body .ds-stage.deep{background:linear-gradient(135deg,#143DB2,#386AF8)}
 html.v-d body .ds-stage.pale{background:linear-gradient(160deg,#EAF0FF,#C9D9FF)}
 /* the readiness gap: the figure, and five signs to tick */
-.ds-f{margin-top:auto!important;padding-top:24px;border-top:1px solid var(--ln)}
+.ds-f{margin-top:32px!important;padding-top:24px;border-top:1px solid var(--ln)}
 .ds-f>b{display:block;font:500 92px/1 var(--ds-s);letter-spacing:-.05em;color:#1D4CD0}
 .ds-f p{margin:12px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 .ds-f a{color:#143DB2;font-weight:500}
