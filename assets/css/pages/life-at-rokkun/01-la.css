@@ -163,7 +163,6 @@ figure{margin:0}
 .la-ca-f .ab-lk b{display:inline-block}
 
 /* ---------- closing band: strings of festival lights (frame from the kit) ---------- */
-.la-close-k{display:grid;grid-template-columns:max-content max-content;gap:6px 10px;align-items:baseline;margin-top:20px;font-size:16px}
 
 @media (prefers-reduced-motion:reduce){.la-hp,.la-hb-idx a,.la-hb-idx a::before{transition:none}}
 

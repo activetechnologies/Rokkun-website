@@ -28,24 +28,28 @@ export default function Contact() {
         </a>{" "}
         <p className="ab-note">{c.contact.rolesAreBasedIn}
         </p>{" "}
-        <p className="la-close-k">
-          <span>{c.contact.wantTheLongerStory}
-          </span>{" "}
-          <a href="/about/our-story" className="ab-lk">
-            <span>{c.contact.ourStory}
+        <div className="ab-lks">
+          <p>
+            <span>{c.contact.wantTheLongerStory}
             </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>{" "}
-          <span>{c.contact.wantToJoin}
-          </span>{" "}
-          <a href="/careers" className="ab-lk">
-            <span>{c.contact.seeOpenRoles}
+            <a href="/about/our-story" className="ab-lk">
+              <span>{c.contact.ourStory}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
+          <p>
+            <span>{c.contact.wantToJoin}
             </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>
-        </p>{" "}
+            <a href="/careers" className="ab-lk">
+              <span>{c.contact.seeOpenRoles}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
+        </div>
         </div>
       </div>{" "}
     </section>

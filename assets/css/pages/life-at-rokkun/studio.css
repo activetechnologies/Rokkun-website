@@ -20,3 +20,6 @@ html body .la-g-hrs em{border:1px solid #143DB2}
 html body .la-ways h3{font-size:36px}
 @media (min-width:981px){html body :is(p,div,blockquote):has(>.la-wd){font-size:40px;line-height:1.2}html body .la-wd1.on .la-wk-t{font-size:52px}}
 html body .la-stats .rk-cell{border-style:solid!important;border-color:var(--ln)!important}
+html body .la-hb-idx a{letter-spacing:-.03em;line-height:1.25}
+html body .la-hb-idx a:not(.on,:hover){color:#4A5872}
+html body .la-hb-idx a>span{letter-spacing:0}

@@ -85,4 +85,3 @@
 }
 @media (prefers-reduced-motion:reduce){.lm-ph img{transform:none}.lm-hw *,.lm-dy *{transition:none!important}}
 /* the narrowest phones: each closing question above its link, so the card never grows past the screen */
-@media (max-width:379px){.la-close-k{grid-template-columns:minmax(0,1fr);gap:0}.la-close-k .ab-lk{margin-bottom:8px}}

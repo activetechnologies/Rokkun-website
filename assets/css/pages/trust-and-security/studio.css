@@ -2,3 +2,6 @@
 /* the certificate name says it: no emblem on top of the box */
 html body .ts-seal{display:none}
 html body .ts-it.big .ts-it-hd{justify-content:flex-start}
+@media (min-width:981px){html body .ts-q-tabs button{font:500 20px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em}
+html body .ts-q-tabs button span{font:500 13px/1 Inter,Arial,sans-serif;letter-spacing:0}}
+@media (min-width:981px) and (max-width:1180px){html body .ts-q-tabs button{padding:0 14px}}
