@@ -95,7 +95,7 @@ html body .ab-hero h1,html body #top h1{font-weight:500}
 @media (min-width:981px){
 html body .ab-close.ab-close .ab-w{box-sizing:border-box;max-width:min(1080px,100% - 160px);min-height:448px;gap:56px}
 html.v-d body #contact.close{padding:96px 40px!important}
-html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;min-height:448px}
+html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;padding-bottom:40px!important;min-height:448px}
 html.v-d body #contact.close .nxc-k{margin-top:12px;padding-top:12px;row-gap:2px}
 html.v-d body #contact.close .nxc-n{margin-top:10px}}
 @media (max-width:640px){html body .ab-close.ab-close .ab-w{padding:32px 24px}}
