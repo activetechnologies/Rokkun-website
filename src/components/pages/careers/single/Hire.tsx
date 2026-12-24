@@ -7,14 +7,14 @@ export default function Hire() {
   return (
     <section className="ab-band" id="hire">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.hire.howWeHire}
+            <span className="ab-k eb">{c.hire.howWeHire}
             </span>
-            <h2 className="ab-h2">{c.hire.fiveStepsRealProblems}
+            <h2 className="ab-h2 h2">{c.hire.fiveStepsRealProblems}
             </h2>
           </div>{" "}
-          <p className="ab-intro">{c.hire.youMeetTheEngineers}
+          <p className="ab-intro st-lead">{c.hire.youMeetTheEngineers}
           </p>
         </div>{" "}
         <div className="cr-hp" id="crHp" data-rv="">{" "}
@@ -22,8 +22,7 @@ export default function Hire() {
             <svg className="cr-hp-ln" aria-hidden="true" focusable="false">
               <defs>
                 <linearGradient id="crHpG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
-                  <stop offset="0" stopColor="#F2C894" />
-                  <stop offset=".5" stopColor="#7FD0D8" />
+                  <stop offset="0" stopColor="#143DB2" />
                   <stop offset="1" stopColor="#386AF8" />
                 </linearGradient>
               </defs>

@@ -13,12 +13,12 @@ export default function Grow() {
   return (
     <section className="ab-band ab-paper soft" id="grow">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{g.learningAndGrowth}</span>
-            <h2 className="ab-h2">{g.youGrowByBuilding}</h2>
+            <span className="ab-k eb">{g.learningAndGrowth}</span>
+            <h2 className="ab-h2 h2">{g.youGrowByBuilding}</h2>
           </div>
-          <p className="ab-intro">{g.everyEngineerGetsA}</p>
+          <p className="ab-intro st-lead">{g.everyEngineerGetsA}</p>
         </div>
         <ul className="abm-st" data-rv="">
           {figures.map(([to, unit, value, label]) => <li key={label}><b data-to={to} data-suf={unit}>{value}</b><span>{label}</span></li>)}

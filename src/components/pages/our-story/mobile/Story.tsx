@@ -20,14 +20,14 @@ const CHEVRON = { back: 'M10 3.5L5.5 8l4.5 4.5', next: 'M6 3.5L10.5 8 6 12.5' };
 
 export default function Story() {
   return (
-    <section className="ab-band os-band" id="story">
+    <section className="ab-band os-band st-quiet" id="story">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{s.howWeGotHere}</span>
-            <h2 className="ab-h2">{s.everyChapterAddedA}</h2>
+            <span className="ab-k eb">{s.howWeGotHere}</span>
+            <h2 className="ab-h2 h2">{s.everyChapterAddedA}</h2>
           </div>
-          <p className="ab-intro">{s.eachStageOfOur}</p>
+          <p className="ab-intro st-lead">{s.eachStageOfOur}</p>
         </div>
         <div className="sm-tr" id="smT">
           <div className="sm-sg">

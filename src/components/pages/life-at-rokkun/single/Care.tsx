@@ -49,14 +49,14 @@ const items: { key: string; wide?: boolean; title: string; text: string; art: Re
 
 export default function Care() {
   return (
-    <section className="ab-band ab-paper soft" id="care">
+    <section className="ab-band ab-paper soft st-quiet" id="care">
       <div className="ab-w">
-        <div className="ab-head">
+        <div className="ab-head st-head">
           <div>
-            <span className="ab-k">{c.care.whatWeLookAfter}</span>
-            <h2 className="ab-h2">{c.care.theBasicsLookedAfter}</h2>
+            <span className="ab-k eb">{c.care.whatWeLookAfter}</span>
+            <h2 className="ab-h2 h2">{c.care.theBasicsLookedAfter}</h2>
           </div>
-          <p className="ab-intro">{c.care.soYourEnergyGoes}</p>
+          <p className="ab-intro st-lead">{c.care.soYourEnergyGoes}</p>
         </div>
         <ul className="la-care" data-st="">
           {items.map((it) => (

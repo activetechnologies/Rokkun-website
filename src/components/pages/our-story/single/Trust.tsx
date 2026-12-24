@@ -8,11 +8,11 @@ export default function Trust() {
     <section className="ab-band os-band" id="trust">{" "}
       <div className="ab-w at-g">{" "}
         <div className="at-hd" data-rv="">
-          <span className="ab-k">{c.trust.certifiedAndCompliant}
+          <span className="ab-k eb">{c.trust.certifiedAndCompliant}
           </span>
-          <h2 className="ab-h2">{c.trust.checkedByOthersNot}
+          <h2 className="ab-h2 h2">{c.trust.checkedByOthersNot}
           </h2>{" "}
-          <p className="ab-intro">{c.trust.independentCertificationForHow}
+          <p className="ab-intro st-lead">{c.trust.independentCertificationForHow}
           </p>{" "}
           <p className="os-more">
             <a className="ab-lk" href="/about/trust-and-security">

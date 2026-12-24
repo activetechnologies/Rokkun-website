@@ -8,11 +8,11 @@ export default function Answers() {
     <section className="ab-band" id="answers">{" "}
       <div className="ab-w">{" "}
         <div data-rv="" className="ts-ah">
-          <span className="ab-k">{c.answers.securityQuestionnaire}
+          <span className="ab-k eb">{c.answers.securityQuestionnaire}
           </span>
-          <h2 className="ab-h2">{c.answers.theQuestionsYourSecurity}
+          <h2 className="ab-h2 h2">{c.answers.theQuestionsYourSecurity}
           </h2>{" "}
-          <p className="ab-intro">{c.answers.the20QuestionsThat}
+          <p className="ab-intro st-lead">{c.answers.the20QuestionsThat}
           </p>
         </div>{" "}
         <div className="ts-q" data-rv="">{" "}

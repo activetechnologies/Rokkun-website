@@ -8,14 +8,14 @@ export default function Checks() {
     <section className="sec" id="checks">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.checks.qualityAndSecurity}
             </p>
             <h2 className="h2" data-rv="">{c.checks.everyChangePassesThe}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.checks.aIWritesFasterThan}
+          <p className="st-lead" data-rv="">{c.checks.aIWritesFasterThan}
           </p>
         </div>{" "}
         <div className="ckx" id="ckx" data-ck={"[[\"Ticket\", \"Written with the acceptance criteria you agreed.\", \"Your product owner\"], [\"AI draft\", \"AI drafts the code, tests and notes inside your security rules. Your code is never used to train outside models.\", \"AI, set up by our engineers\"], [\"Engineer review\", \"A senior engineer reads every line, and a second engineer reviews the pull request.\", \"Our engineers\"], [\"Automated tests\", \"Unit, integration and regression tests run on every pull request. AI features are scored on the test set.\", \"The pipeline\"], [\"Security checks\", \"Dependencies, secrets and code are scanned, and access is checked against least privilege.\", \"The pipeline\"], [\"Demo and sign-off\", \"You see it working at the weekly demo and accept it.\", \"You\"], [\"Release\", \"Shipped with monitoring and a way to roll back.\", \"Our engineers\"]]"} data-rv="">{" "}

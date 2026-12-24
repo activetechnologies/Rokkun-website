@@ -7,11 +7,11 @@ const c = content.sections.others;
 
 export default function Others() {
   return (
-    <section className="ab-band ab-paper ct-ot" id="others">
+    <section className="ab-band ab-paper ct-ot st-quiet" id="others">
       <div className="ab-w">
         <div>
-          <span className="ab-k">{c.eyebrow}</span>
-          <h2 className="ab-h2">{c.title}</h2>
+          <span className="ab-k eb">{c.eyebrow}</span>
+          <h2 className="ab-h2 h2">{c.title}</h2>
         </div>
         <ul>
           {others.map(({ id, title, text, need }) => (
