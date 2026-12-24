@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Layer() {
   return (
-    <section className="s wh" id="layer" data-ch="ONICX">{" "}
+    <section className="s wh" id="layer" data-ch="Rokkun ONICX™">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.layer.theApproach}
