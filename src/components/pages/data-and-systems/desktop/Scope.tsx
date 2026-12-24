@@ -36,6 +36,7 @@ function UseCase({ label, name, kind, parts, start, step }: (typeof cases)[numbe
 export default function Scope() {
   return (
     <section className="sec" id="scope">
+      <span className="sep" aria-hidden="true" />
       <div className="wrap">
         <div className="ds-g">
           <div className="ds-w">
