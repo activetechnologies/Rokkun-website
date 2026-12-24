@@ -8,14 +8,14 @@ export default function Trace() {
     <section className="sec" id="trace">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "720px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.build.continuousImprovement}
             </p>
-            <h2 className="h2" data-rv="">{c.trace.everyRunIsRecorded}
+            <h2 className="h2" data-rv="">{c.trace.everyRunRecordedEvery}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.trace.tracingStartsInThe}
+          <p className="st-lead" data-rv="">{c.trace.tracingStartsInThe2}
           </p>
         </div>{" "}
         <div className="cs8" id="cs8" data-rv="">

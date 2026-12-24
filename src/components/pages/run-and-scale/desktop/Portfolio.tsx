@@ -5,17 +5,17 @@ const c = content.sections;
 
 export default function Portfolio() {
   return (
-    <section className="sec grey" id="portfolio">{" "}
+    <section className="sec" id="portfolio">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "700px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.portfolio.prove}
             </p>
             <h2 className="h2" data-rv="">{c.portfolio.isTheReturnGrowing}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.portfolio.everySystemOnThe}
+          <p className="st-lead" data-rv="">{c.portfolio.eachReviewShowsEvery}
           </p>
         </div>{" "}
         <div className="th" data-rv="">

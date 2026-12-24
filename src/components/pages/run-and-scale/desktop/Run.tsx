@@ -5,20 +5,17 @@ const c = content.sections;
 
 export default function Run() {
   return (
-    <section className="sec grey" id="run">{" "}
+    <section className="sec" id="run">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "700px" }}>
-            <p className="eb" data-rv="">{c.run.runItTogether}
-            </p>
-            <h2 className="h2" data-rv="">{c.run.youChooseWhoRuns}
-            </h2>
-          </div>{" "}
-          <p data-rv="">{c.run.yourPeopleAlwaysMake}
+        <div className="ds-g" id="rm" data-modes={"[[\"y\", \"r\", \"r\", \"r\", \"r\", \"b\"], [\"y\", \"y\", \"r\", \"r\", \"y\", \"b\"], [\"y\", \"y\", \"y\", \"y\", \"y\", \"y\"]]"}>
+          <div className="ds-w">
+          <p className="eb" data-rv="">{c.run.runItTogether}
           </p>
-        </div>{" "}
-        <div className="rm" id="rm" data-modes={"[[\"y\", \"r\", \"r\", \"r\", \"r\", \"b\"], [\"y\", \"y\", \"r\", \"r\", \"y\", \"b\"], [\"y\", \"y\", \"y\", \"y\", \"y\", \"y\"]]"}>{" "}
+          <h2 className="h2" data-rv="">{c.run.youChooseWhoRuns}
+          </h2>
+          <p className="st-lead" data-rv="">{c.run.yourPeopleAlwaysMake}
+          </p>
           <div className="rm-m rk-pick" role="tablist" aria-label={c.run.whoRunsIt}>
             <button role="tab" aria-selected="true" data-m="0">
               <span className="n">{"01"}
@@ -50,8 +47,9 @@ export default function Run() {
                 </small>
               </span>
             </button>
+          </div>
           </div>{" "}
-          <div className="rm-card">
+          <div className="rm-card ds-stage card">
             <div className="rm-st">
               <div className="rm-g">{" "}
                 <div className="rm-hd" aria-hidden="true">
