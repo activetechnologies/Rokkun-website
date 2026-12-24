@@ -200,3 +200,15 @@ html:not(.v-d) body .sx-c{box-shadow:none}
 html:not(.v-d) body .mt li i b{background:#386AF8}
 html:not(.v-d) body .gt li:nth-child(3) i{background:#C9D9FF}
 html:not(.v-d) body .gt li:nth-child(4) i{background:#FFC44D}
+/* the engagement: a wider, shorter panel, so that both columns end on one line */
+html.v-d #engagement .qrow p{font-size:18px;line-height:1.35}
+html.v-d #engagement .qrow{padding:12px 0}
+html.v-d #engagement .qrow:last-child{border-bottom:0}
+@media (min-width:981px){html.v-d #engagement .row{grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important}
+html.v-d #engagement #nots{align-self:stretch;display:flex;flex-direction:column}
+html.v-d #engagement #nots>div{flex:1 0 auto}
+html.v-d #engagement #nots>div:last-child{border-bottom:0}
+html.v-d #engagement .row>.card{display:flex;flex-direction:column}
+html.v-d #engagement #qs{flex:1;display:flex;flex-direction:column}
+html.v-d #engagement #qs>.qrow{flex:1 0 auto;align-content:center}
+html.v-d #engagement .card>p:last-child{margin:0!important;padding-top:16px;border-top:1px solid rgba(20,61,178,.4)}}
