@@ -23,6 +23,7 @@ import { asset } from '@/lib/assets';
 import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
 import { routeById } from '@/config/routes';
 import { fold } from '@/content/site/fold';
+import { themeSwitch } from '@/content/site/theme';
 
 type Parts = (() => ReactNode)[];
 
@@ -45,6 +46,19 @@ var t=document.getElementById('rk-v'+v);t.parentNode.insertBefore(t.content.clon
 [mq,pq].forEach(function(q){q&&q.addEventListener('change',function(){location.reload()})});
 return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
 var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src?'<script'+id+' src="'+src+'"><\\/script>':'<script'+id+'>'+s.textContent+'<\\/script>')}}})();`;
+
+/** Moving pictures choose their own colours while they draw. In the dark theme a navy line becomes pale blue, and a pale resting mark a dark one. */
+const CANVAS = `(function(){var P=CanvasRenderingContext2D.prototype,M={'#eef3fe':'#14203f','#d3dae6':'#33446b'};['fillStyle','strokeStyle'].forEach(function(k){var d=Object.getOwnPropertyDescriptor(P,k);
+Object.defineProperty(P,k,{get:d.get,set:function(v){if(typeof v==='string'&&document.documentElement.dataset.theme==='dark'){var m=/^rgba\\(23, ?44, ?80, ?([^)]+)\\)$/.exec(v);v=m?'rgba(205,219,247,'+Math.min(1,m[1]*1.6)+')':M[v.toLowerCase()]||v}d.set.call(this,v)}})})})();`;
+
+/** Dark theme: the visitor's own choice, else the device's setting. Runs before the page is drawn, so it never flashes light first. */
+const DARK = (css: string) => `(function(){var e=document.documentElement,c;try{c=localStorage.getItem('rk-theme')}catch(x){}
+window.RKT={css:'${css}',words:${JSON.stringify(themeSwitch)}};
+if(c?c==='dark':matchMedia('(prefers-color-scheme:dark)').matches){e.setAttribute('data-theme','dark');document.write('<link rel="stylesheet" id="rk-dark" href="${css}">')}})();`;
+
+/** Safari can darken a site by itself ("Adaptive Dark Mode", Safari 27.3). It leaves alone a page that has a dark theme or says "light only".
+ *  Every page says so here; the pages' own `color-scheme:light` is weaker and would not stop it. */
+const SCHEME = 'html:root{color-scheme:light only}';
 
 function headItem(it: HeadItem, i: number) {
   switch (it.kind) {
@@ -94,6 +108,8 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <title>{meta.title}</title>
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content={plan.dark ? 'light dark' : 'light only'} />
+        <style dangerouslySetInnerHTML={{ __html: SCHEME }} />
         <meta name="theme-color" content="#F7F6F2" />
         {IS_PRODUCTION
           ? <meta name="robots" content="index, follow" />
@@ -116,6 +132,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
         {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
+        {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) + CANVAS }} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {!phone && <script type="application/json" id="foldW" dangerouslySetInnerHTML={{ __html: JSON.stringify(fold) }} />}
@@ -130,6 +147,8 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {!phone && <script src={asset('ds/st-fold.js')} />}
       {studio && <script src={asset('ds/st-nav.js')} />}
       {studio && <script src={asset('ds/st-menu.js')} />}
+      {plan.dark && <script src={asset('ds/st-dark-map.js')} />}
+      {plan.dark && <script src={asset('ds/st-dark.js')} />}
       <script src={asset('js/site/site.js')} />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>

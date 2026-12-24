@@ -4,8 +4,9 @@ import type { BodyItem, PagePlan } from '@/components/site/plan-types';
 const PHONE = '(max-width:980px)';
 const DIR = 'pages/industries';
 
-const page = (css: BodyItem[], content: BodyItem[], js: string[]): PagePlan => ({
+const page = (dark: string, css: BodyItem[], content: BodyItem[], js: string[]): PagePlan => ({
   theme: 'studio',
+  dark,
   head: [
     { kind: 'preconnect', href: 'https://fonts.googleapis.com' },
     { kind: 'ext-css', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300..700&display=swap' },
@@ -40,6 +41,7 @@ const page = (css: BodyItem[], content: BodyItem[], js: string[]): PagePlan => (
 
 /** Two layouts: desktop, and phone and tablet (industry-m.*). The chapter bar and the drawer are shared with other pages. */
 export const industryPlan = page(
+  'industry',
   [
     { kind: 'css', src: `css/${DIR}/industry.css` },
     { kind: 'css', src: 'ds/rk-pop.css', id: 'rk-pop' },
@@ -51,6 +53,7 @@ export const industryPlan = page(
 );
 
 export const overviewPlan = page(
+  'industries-overview',
   [{ kind: 'css', src: `css/${DIR}/industry.css` }, { kind: 'css', src: `css/${DIR}/overview.css` }],
   [{ kind: 'content', part: 0 }],
   [`js/${DIR}/overview.js`],

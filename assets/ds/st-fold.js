@@ -111,6 +111,8 @@
   // industries
   $$('#systems #data').forEach(d => { const h = d.querySelector('h3'), n = [...d.children].filter(x => x !== h); drawer(n, h.textContent.trim(), { before: h }); h.remove(); });
   $$('#problems .sp-p>ul').forEach(l => keep(l, 4, W.moreIndustries));
+  // case studies
+  $$('#offerings .ks-offers>ul').forEach(l => keep(l, 4, W.moreEngineered));
   // About
   rows($$('#believe .sm-bl>li'), 'h3', { open: 0 });
   $$('#people .hm-pr').forEach(l => keep(l, 3, W.morePairs));

@@ -1,7 +1,8 @@
 /* put-ai-to-work: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/put-ai-to-work.ts. */
 import type { ReactNode } from 'react';
 import { agentRun, content, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows } from '@/content/pages/put-ai-to-work';
-import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
+import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swipe, Tick, Ticks, Why } from '@/components/phone/kit';
+import { storiesFor } from '@/components/shared/caseStories';
 import LinkedText from '@/components/shared/LinkedText';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
@@ -198,20 +199,16 @@ function Proof() {
   const p = c.proof;
   return (
     <Section id="proof">
-      <Head eyebrow={p.caseStudies} title={p.onePilotFromBaseline} lead={p.detailsAreAdded} />
-      <article className="pk-card ph-cs">
-        <div className="ph-csa">
-          <span>{p.sector}</span><b>{p.clientLogo}</b>
-          <svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 104 C70 100 90 70 150 66 S240 40 320 4" /></svg>
-        </div>
-        <ul className="pk-fx"><li><b>{p.s00}</b><em>{p.measuredResult}</em></li><li><b>{p.s00}</b><em>{p.costPerCorrectOutcome}</em></li></ul>
-        <div className="ph-csw">
-          <p className="pk-lb">{p.aiPilot} · {p.caseStudyToCome}</p>
-          <h3>{p.headlineTheOutcome}</h3>
-          <p>{p.theStoryInShort}</p>
-          <blockquote>{p.aShortQuoteFrom}<small>{p.nameRole}</small></blockquote>
-        </div>
-      </article>
+      <Head eyebrow={p.caseStudies} title={p.title} lead={p.intro} />
+      <Swipe label={p.caseStudies} items={storiesFor('put-ai-to-work').map((x) => (
+        <article key={x.title} className="ph-cs">
+          <p className="ph-csr"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
+          <p className="pk-lb">{x.name}</p>
+          <h3>{x.title}</h3>
+          <p>{x.text}</p>
+          <Go to={x.more!.href}>{x.more!.label}</Go>
+        </article>
+      ))} />
     </Section>
   );
 }

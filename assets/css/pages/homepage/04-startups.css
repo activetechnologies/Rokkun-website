@@ -15,7 +15,6 @@
 .tr li{padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent);font:400 16px/1.45 Inter,Arial,sans-serif;text-wrap:balance}
 .tr .lk{margin:0;font-size:16px;color:#143DB2}
 .tr2 .lk,.tr2 .lk b{color:#fff}
-.tr2 .lk>span{background-image:linear-gradient(#fff,#fff)}
 .tra{position:absolute;font:500 24px/1 Inter,Arial,sans-serif;transition:opacity .3s,transform .4s var(--Z)}
 .trt.on .tra{opacity:0}
 @media (min-width:981px){.B>section.sta.sta{--s:clamp(20px,calc((100svh - 600px)*.2),96px);--h:clamp(24px,calc((100svh - 560px)*.13),48px);padding-block:var(--s)!important}

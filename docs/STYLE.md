@@ -146,6 +146,7 @@ Navy is for text. It is never a fill: not on buttons, tabs, tags or cards. The o
 | Page frame | two faint vertical lines at the edges of a 1152px frame; content sits 36px inside (1080px) |
 
 No plus signs where lines cross. Content never touches the vertical lines.
+- **The line under a link** is `var(--st-line)`, never a colour of its own. It is blue; on a strong blue surface it is white, in both themes, because blue on blue cannot be seen. Give the surface the class `st-on-blue` and every link in it follows (Akshay, 24 Dec 2026). `tests/hover-lines.spec.ts` measures every line on every page, also with the pointer on it.
 
 ## Type
 
@@ -202,7 +203,7 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
 
-Boxes, cards, tabs, logos, table rows and numbered lists beside a graphic have a hover background you can see: pale sky, never white on white and never near-white grey. **Small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list) have none**: they are read, not chosen. The blue line belongs to boxes; rows of plain text, such as a numbered list, only tint. The tint never touches the words: at least 16px of room left and right, also in the first cell of a row (Akshay, 24 Dec 2026).
+Boxes, cards, tabs, logos, table rows and numbered lists beside a graphic have a hover background you can see: pale sky, never white on white and never near-white grey. **Small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list) have none**: they are read, not chosen. A step on a line (a square with a number and a name, such as How attacks work) is no box either: its square turns pale blue with a blue edge and the name turns blue, with no tint around them (Akshay, 24 Dec 2026). The blue line belongs to boxes; rows of plain text, such as a numbered list, only tint. The tint never touches the words: at least 16px of room left and right, also in the first cell of a row (Akshay, 24 Dec 2026).
 
 Names in a list you pick from (`.rk-pick`) are 20px on every page, also when the name is a sentence.
 
@@ -234,7 +235,11 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
   - *Homepage:* the same type. In For tech startups, Case studies and Insights, where a short headline stands above a full-width block, the lead line and its link stand on the right (`.st-side`), on the left edge of that block's last column and level with the headline's last line. Under the headline they left the right side empty (Akshay, 24 Dec 2026). Below 981px they stand under it. Why Rokkun and For enterprises have a graphic or list on the right, so there the lead line stays under the headline. The hero stands on deep blue, so its lead line is white (`.hx-lead`).
   - *Words:* a page moved to this theme keeps its full text; nothing is shortened to fit. A second, smaller sentence never stands right under a lead line, because the two read as one block with mixed sizes. It goes 32px below, between two hairlines, 16px, where a figure or a list would stand (Akshay, 24 Dec 2026).
 - **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, then 32px below it a figure, list or link if there is one. The right column holds the graphic. Two equal columns 64px apart (10 to 13 for a wide table); the shorter column is centred on the taller one. The headline never runs above the graphic, because that leaves the left column empty.
+  A list you pick from belongs to the left column too, and the same rule holds: equal columns, never a narrow one of 360 to 400px, where the headline breaks into four lines, the words run long and the graphic hangs too high (Akshay, 24 Dec 2026). In a graphic with many rows the 13px label stands above its answer. The standards test measures it.
 - **Behind a graphic:** no colour, neither blue nor yellow (Akshay, 24 Dec 2026). Every graphic stands on one white card: 1px navy line at 8%, soft shadow `0 24px 48px -16px rgba(23,44,80,.16)`, 32px inside. Groups inside it, and the sample beside a list, use the near-white `#F7F8FB`. Blue stays for the one thing that matters: the active block, the ticks, the thin line. A picture that fills its own sample screen, such as the press camera in the case studies, stands on the pale sky `#F1F5FF` to `#C3D5FF`, never on solid blue (Akshay, 24 Dec 2026). It never looks like an app: no title bar, tabs, boxed or selected rows, or checkboxes, because visitors click them. Notes beside it are plain names with a thin line for the score.
+- **Banner:** the button stands 32px under the lead line, on every page and screen (Akshay, 24 Dec 2026).
+- **A filter row** (Trust and security): the question, the choices and the result are one line, so all are 16px Inter; the question in navy 500, the result in 400.
+- **Questions** are Space Grotesk 400, 20px, on every page and screen; at 500 the list read as a stack of headlines (Akshay, 24 Dec 2026). Shared in `ds/st-inner.css`.
 - **FAQ, it moves on scroll (Akshay, 24 Dec 2026):** on desktop the headline, the lead line and the link stay in place, 176px from the top, while the questions pass beside them. That column holds nothing else, because it must be at least 200px shorter than the questions or nothing moves. The "right fit" card stands under both, in two columns, as its own block after the questions, so the headline never slides over it. Shared style `ds/st-faq.css`; the standards test measures it. Phones and tablets: one plain column.
 - **Chips** are for short names in a row, such as the tools under "Built with" (Akshay, 24 Dec 2026): 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
 - **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. At the page's own sizes a graphic looks crowded. The key beside or above a graphic (what each colour means) belongs to the graphic: names 14px, text 13px (Akshay, 24 Dec 2026).
@@ -250,6 +255,50 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
   hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template, and no arrow: people did not like it (Akshay, 24 Dec 2026). The
   name turns blue and a 1.5px blue line draws under it from the left, like every text link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
   item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
+
+## Dark theme
+
+On every page (24 Dec 2026). Layout, type, spacing, hovers and words are those of the light theme; only colours differ.
+
+**Who sees it.** The device decides, until the visitor presses the switch in the header (`ds/st-dark.js`); their choice is kept in the browser.
+A page without a dark theme stays light on every device and shows no switch.
+
+**How it is made.** `tools/build/dark.ts` reads a page's own stylesheets at build time and writes a dark copy of every colour rule, using the one
+colour map in `ds/st-dark-map.js`. The header and menu get theirs from the same map in the browser. So a change to a page's light styles reaches its
+dark theme by itself. Never write a dark rule for something the map can do: correct the map, and every page gains.
+
+**To give a page its dark theme**
+1. Set `dark: '<name of the page's folder>'` in its `plan.ts`. The tests then expect it: every page has the dark theme.
+2. Look at every section on desktop, tablet and phone, with hovers, tabs and pop-ups open.
+3. Write by hand only what the map cannot know: in `ds/st-dark.css` if more than one page has it, else in `assets/css/pages/<id>/dark.css`.
+4. A picture drawn on a canvas chooses its own colours: read `document.documentElement.dataset.theme` and listen for the `rk-theme` event (see `ds/st-field.js`).
+   Navy lines in a picture turn pale blue by themselves (`CANVAS` in `PageShell.tsx`). A picture made for a white page is dimmed in the page's `dark.css`.
+
+| Use | Light | Dark |
+|---|---|---|
+| Page and sections | white | `#0B1120` |
+| Quiet section | `#F1F6FF` | `#0F182C` |
+| White card | white | `#131C30`, with a thin light edge, because a shadow hardly shows |
+| Tinted panels, light to strong | `#EAF0FF` to `#B7CCFF` | `#162448`, `#172750`, `#1C3166`, `#233E80` |
+| Headings, names | navy | `#F1F4FA` |
+| Sentences; lead lines | `#4A5872`; `#3D4C68` | `#B9C4D8`; `#C5CFE0` |
+| Links, eyebrows, the active item | `#143DB2` | `#8FB0FF` |
+| Lines | navy at 12% | pale blue `#CDDBF7` at 15% |
+| Buttons | blue; on hover a white panel grows, blue words | white with a blue square; on hover a blue panel grows, white words |
+| Line under a link | blue; white on strong blue | lighter blue; white on strong blue |
+| Banner of an inner page | pale cream, turning to apricot | strong blue `#162F7A`, turning to `#1B3C9C`. A dark blue near the page's own looked like no banner at all; teal, violet, plum and graphite were tried and blue kept (Akshay, 24 Dec 2026) |
+| The deep blue hero, with its white button | | the same in both |
+
+- Safari can darken a site by itself (Adaptive Dark Mode, Safari 27.3). `PageShell` tells it not to: a page with our dark theme shows ours,
+  every other page stays light until it has one. Plain `color-scheme:light` does not stop it, only `light only` does.
+- What is open or chosen is lighter than what surrounds it, never darker.
+- Yellow stays a bright accent in a picture. It is never a large dark tint or a glow: on dark blue it turns brown.
+- Words on a yellow label stay navy. White words on a blue blend: the blend keeps its strong blues (`#143DB2` to `#386AF8`).
+- A pale green panel becomes a quiet sea green, a pale yellow one a blue.
+- A part in its own shadow root (the sample screens of What we build) gets its dark styles in the browser, from `ds/st-dark.js`.
+- A closing section is `#0B1120` behind its picture; the card on it is `#131C30`.
+- An animation between colours is repeated under its own name in the dark stylesheet, which is switched off in the light theme.
+- Text meets WCAG AA; `tests/dark.spec.ts` measures it on every page that has the theme.
 
 ## The homepage on phones (24 Dec 2026)
 

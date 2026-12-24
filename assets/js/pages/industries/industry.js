@@ -27,13 +27,12 @@ groups.forEach(function(g){g.addEventListener('click',function(e){
  var b=e.target.closest('.uc-b');if(!b)return;var it=b.parentElement;
  open(g,it);
 })});
-/* inside a tab, keep the height of its tallest use case, so nothing below jumps */
-function fit(){groups.forEach(function(g){
- g.style.minHeight='';
+/* every tab keeps the height of the tallest use case of all, so nothing below jumps when a tab or a use case is chosen */
+function fit(){var most=0;groups.forEach(function(g){g.style.minHeight=''});groups.forEach(function(g){
  var shown=g.classList.contains('on'),it=$$('.uc-i',g),was=$('.uc-i.on',g),m=0;g.classList.add('on');
  it.forEach(function(x){it.forEach(function(y){y.classList.toggle('on',y===x)});m=Math.max(m,g.offsetHeight)});
- it.forEach(function(y){y.classList.toggle('on',y===was)});g.classList.toggle('on',shown);g.style.minHeight=m+'px';
-})}
+ it.forEach(function(y){y.classList.toggle('on',y===was)});g.classList.toggle('on',shown);most=Math.max(most,m);
+});groups.forEach(function(g){g.style.minHeight=most+'px'})}
 fit();if(document.fonts)document.fonts.ready.then(fit);
 var w=innerWidth;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;fit()});
 

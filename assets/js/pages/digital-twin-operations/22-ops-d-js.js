@@ -95,6 +95,9 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
 
 /* v6: See it work: the workflow switcher (tabs on desktop, chips on phone) shows one four-step card at a time */
 (function(){var se=document.querySelector('.se');if(!se)return;var bs=[].slice.call(se.querySelectorAll('[data-se]'));
+ /* every workflow keeps the height of the tallest one, so nothing below moves */
+ function fit(){var h=0,ps=bs.map(function(b,i){return document.getElementById('seP'+i)}).filter(Boolean);ps.forEach(function(p){var was=p.hidden;p.hidden=false;p.style.minHeight='';h=Math.max(h,p.offsetHeight);p.hidden=was});ps.forEach(function(p){p.style.minHeight=h+'px'})}
+ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
  function show(k,focus){bs.forEach(function(b,i){var on=i===k;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;var p=document.getElementById('seP'+i);if(p)p.hidden=!on});
   var b=bs[k];if(focus)b.focus();if(b.scrollIntoView&&b.parentNode.scrollWidth>b.parentNode.clientWidth){var p=b.parentNode;p.scrollTo({left:b.offsetLeft-p.offsetLeft-20,behavior:'smooth'})}}
  bs.forEach(function(b,i){b.addEventListener('click',function(){show(i);if(typeof buzz==='function')buzz(5)});
@@ -141,6 +144,9 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
  red=matchMedia('(prefers-reduced-motion: reduce)').matches,order=[0,1,2,3,4,5];
  function show(i){ns.forEach(function(n){n.setAttribute('aria-pressed',n.dataset.i==i?'true':'false')});cps.forEach(function(c){c.hidden=c.dataset.i!=i})}
  ns.forEach(function(n){n.addEventListener('click',function(){show(n.dataset.i)})});
+ /* every part's text keeps the height of the longest one, so nothing below moves */
+ function fit(){var h=0;cps.forEach(function(c){var was=c.hidden;c.hidden=false;c.style.minHeight='';h=Math.max(h,c.offsetHeight);c.hidden=was});cps.forEach(function(c){c.style.minHeight=h+'px'})}
+ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
  function tick(){if(!vis)return;ns.forEach(function(n){n.classList.remove('hit')});var n=ns.filter(function(x){return x.dataset.i==order[k]})[0];if(n)n.classList.add('hit');k=(k+1)%order.length;tm=setTimeout(tick,k===0?1600:700)}
  if(red)return;new IntersectionObserver(function(es){vis=es[0].isIntersecting;clearTimeout(tm);if(vis)tick();else ns.forEach(function(n){n.classList.remove('hit')})},{threshold:.3}).observe(g)})();
 /* see it work: one gradient line slides under the chosen workflow name (top edge of the row) */

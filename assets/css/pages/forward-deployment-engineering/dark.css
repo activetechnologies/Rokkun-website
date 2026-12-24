@@ -1,0 +1,3 @@
+/* Forward deployment, dark theme: what the colour map cannot know. The rest is made from the page's own styles (tools/build/dark.ts). */
+/* the requests not reached yet stay readable */
+html[data-theme=dark] .rqm li:not(.on){opacity:.75}

@@ -15,6 +15,7 @@ export const fold = {
   moreIndustries: '{n} more industries',
   threatworx: 'How we work with ThreatWorx',
   covlant: 'What Covlant covers',
+  moreEngineered: '{n} more things we engineered',
   boxDetails: 'See what we build',
 } as const;
 
@@ -32,3 +33,10 @@ export const industriesChapters = [
   { id: 'problems', label: 'Shared problems' },
   { id: 'rokkun', label: 'Why Rokkun' },
 ];
+
+/** Chapters of a case study page. An enterprise story opens with the result, a startup story with the product. */
+const story = {
+  project: 'The project', result: 'The result', how: 'How it works', control: 'Who decides', product: 'The product', build: 'The build', offerings: 'What we engineered',
+  built: 'What we built', technologies: 'Technologies', decisions: 'The decisions', rollout: 'The rollout', today: 'What it runs today', next: 'Next case study',
+};
+export const caseChapters = (...ids: (keyof typeof story)[]) => ids.map((id) => ({ id, label: story[id] }));

@@ -1,0 +1,197 @@
+/* Pieces the overview and the stories share: the covered client name, the name request, the facts bar, the way to the next story and the next step. */
+import type { ReactNode } from 'react';
+import { caseById, content, type ArtId, type CaseItem } from '@/content/pages/case-studies';
+import { offers, offersOf } from '@/content/pages/case-offers';
+import { texts, textLabels } from '@/content/pages/case-texts';
+import { routes } from '@/config/routes';
+import { href } from '@/lib/href';
+import Arrow from '@/components/pages/contact/single/Arrow';
+import Shot from './Shot';
+
+const c = content.sections;
+export const offerName = (id: string) => routes.find((r) => r.id === id)!.title;
+
+export function Go({ to, children }: { to: string; children: ReactNode }) {
+  return <a className="ks-l" href={to}><span>{children}</span> <b aria-hidden="true">→</b></a>;
+}
+
+/** The client's name, covered. Pressing it opens the name request for that project. */
+export function AskWho({ item }: { item: CaseItem }) {
+  return (
+    <button type="button" className="ks-ask" data-ask={item.id} aria-haspopup="dialog" aria-label={`${c.list.ask}. ${c.list.askLabel} ${item.title}`}>
+      <span className="ks-bar" aria-hidden="true"><i /><i /></span>
+      <span className="ks-ask-t">{c.list.ask}</span>
+    </button>
+  );
+}
+
+/** One project: its product on screen, whose it is, what it is, the result, and the way to its story. `full` is the next case study at the end of a story: across the page, words on the left. */
+export function Card({ x, full, late }: { x: CaseItem; full?: boolean; late?: boolean }) {
+  const l = c.list;
+  return (
+    <article className={full ? 'ks-c full' : 'ks-c'} data-client={x.client} data-industry={x.sectors.join(' ')} data-offering={offersOf(x.id).join(' ')} data-late={late ? '' : undefined}>
+      {x.route ? <a className="ks-pic" href={href(x.route)} tabIndex={-1} aria-hidden="true"><Shot id={x.id} /></a> : <div className="ks-pic"><Shot id={x.id} /></div>}
+      <div className="ks-b">
+        <p className="ks-m">{x.industry}<span>{x.client === 'enterprise' ? l.forEnterprise : l.forStartup}</span></p>
+        <h3>{x.route ? <a href={href(x.route)}>{x.title}</a> : x.title}</h3>
+        {full && <p className="ks-t">{x.text}</p>}
+        <div className="ks-f">
+          <p className="ks-r"><b>{x.result}</b><span>{x.resultText}</span></p>
+          <div className="ks-do">{x.route && <Go to={href(x.route)}>{l.read}</Go>}</div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Banner of a story: the words, and beside them the project's record with the client's name covered. */
+export function Banner({ t, f, item }: { t: Record<'eyebrow' | 'line1' | 'line2' | 'lead' | 'button', string>; f: Record<string, string>; item: CaseItem }) {
+  return (
+    <section className="ks-top ks-story" id="top">
+      <div className="st-drift" />
+      <div className="ks-w ks-top-w">
+        <div>
+          <p className="eb"><a href={href('case-studies')}>{t.eyebrow}</a></p>
+          <h1>{t.line1} <span>{t.line2}</span></h1>
+          <p className="rk-lead st-lead">{t.lead}</p>
+          <a href={href('contact')} className="btn"><span className="btn-lb">{t.button}</span><Arrow /></a>
+        </div>
+        <div className="ks-id">
+          <p>{f.client}</p>
+          <AskWho item={item} />
+          <dl>{[1, 2, 3, 4, 5].filter((i) => f[`n${i}`]).map((i) => <div key={i}><dt>{f[`n${i}`]}</dt><dd>{f[`t${i}`]}</dd></div>)}<div><dt>{c.offers.row}</dt><dd><ul>{offersOf(item.id).map((r) => <li key={r}>{offerName(r)}</li>)}</ul></dd></div></dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Head({ eyebrow, title, lead, id }: { eyebrow: string; title: string; lead?: string; id?: string }) {
+  return (
+    <div className="rk-sh st-head">
+      <p className="eb">{eyebrow}</p>
+      <h2 className="h2" id={id}>{title}</h2>
+      {lead && <p className="st-lead">{lead}</p>}
+    </div>
+  );
+}
+
+/** The written story of the project, in words only: how it began, what we engineered and why. The idea behind it stays beside the text while it is read. */
+export function About({ id }: { id: ArtId }) {
+  const t = texts[id];
+  return (
+    <section className="sec" id="project">
+      <div className="ks-w">
+        <Head eyebrow={textLabels.eyebrow} title={t.title} />
+        <div className="ks-txt">
+          <div>
+            <p className="ks-txt-o">{t.open}</p>
+            {t.parts.map(([n, x]) => <div key={n}><h3>{n}</h3><p>{x}</p></div>)}
+          </div>
+          <p className="ks-txt-i"><small>{textLabels.idea}</small>{t.idea}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+type TechWords = { eyebrow: string; title: string; layers: { name: string; text: string; is: string[] }[] };
+/** What the product is built with, layer by layer, as chips. A tool that is not confirmed yet has a dashed line. */
+export function Tech({ t }: { t: TechWords }) {
+  return (
+    <section className="sec" id="technologies">
+      <span className="sep" aria-hidden="true" />
+      <div className="ks-w">
+        <Head eyebrow={t.eyebrow} title={t.title} />
+        <dl className="ks-tech">
+          {t.layers.map((l) => (
+            <div key={l.name}>
+              <dt>{l.name}<small>{l.text}</small></dt>
+              <dd><ul>{l.is.map((x) => <li key={x}>{x}</li>)}</ul></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** What we engineered: the kind of engineering, what it did in this project, and the offering it belongs to. */
+export function Offers({ item }: { item: CaseItem }) {
+  const o = c.offers;
+  return (
+    <section className="sec st-quiet" id="offerings">
+      <div className="ks-w ks-offers">
+        <Head eyebrow={o.eyebrow} title={o.title} lead={o.lead} />
+        <ul>{offers[item.id].map(([r, name, how]) => <li key={name}><a href={href(r)}><b>{name}</b><span>{how}</span><small>{offerName(r)}</small><i aria-hidden="true">→</i></a></li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
+/** After the story: the name request in one line, then the next story. */
+export function End({ t, item, next }: { t: Record<string, string>; item: CaseItem; next: ArtId }) {
+  const n = caseById(next);
+  return (
+    <>
+      <section className="ks-who st-quiet">
+        <div className="ks-w">
+          <div><h2>{t.ask}</h2><p>{t.askText}</p></div>
+          <AskWho item={item} />
+        </div>
+      </section>
+      <section className="sec ks-next" id="next">
+        <div className="ks-w">
+          <div className="ks-next-h"><p className="eb">{t.next}</p><Go to={href('case-studies')}>{t.all}</Go></div>
+          <Card x={n} full />
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function Contact({ t }: { t: Record<string, string> }) {
+  return (
+    <section className="close" id="contact">
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />
+      <div className="card nxc">
+        <div><p className="eb">{t.eyebrow}</p><h2>{t.title}</h2></div>
+        <div>
+          <p className="nxc-t st-lead">{t.text}</p>
+          <a href={href('contact')} className="btn"><span className="btn-lb">{t.button}</span><Arrow /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The name request. One pop-up for the whole page; the button that opens it says which project it is about. */
+export function AskPop({ items }: { items: CaseItem[] }) {
+  const a = c.ask;
+  return (
+    <div className="rk-pop ks-pop" id="ks-pop" aria-hidden="true"
+      data-cases={JSON.stringify(Object.fromEntries(items.map((i) => [i.id, [i.title, i.industry]])))}>
+      <div className="rk-pop-s" />
+      <div className="rk-pop-p" role="dialog" aria-modal="true" aria-labelledby="ks-pop-t">
+        <div className="rk-pop-h"><span className="ks-k">{a.eyebrow}</span><button type="button" className="rk-pop-x" aria-label={a.close} /></div>
+        <div className="rk-pop-b">
+          <h2 id="ks-pop-t">{a.title}</h2>
+          <p className="ks-pop-l">{a.text}</p>
+          <p className="ks-pop-c"><small>{a.about}</small><b data-title="" /><span data-industry="" /></p>
+          <form noValidate data-need={a.need} data-message={a.message} data-bad={a.bad} data-missing={a.missing} data-nomail={a.noMail} data-sending={a.sending} data-done={a.done} data-preview={a.preview} data-failed={a.failed}>
+            <p><label htmlFor="ks-n">{a.name}</label><input id="ks-n" name="name" autoComplete="name" required /></p>
+            <p><label htmlFor="ks-c">{a.company}</label><input id="ks-c" name="company" autoComplete="organization" /></p>
+            <p className="w"><label htmlFor="ks-e">{a.email}</label><input id="ks-e" name="email" type="email" autoComplete="email" required aria-describedby="ks-s" /></p>
+            <p className="w"><label htmlFor="ks-q">{a.why}</label><textarea id="ks-q" name="why" rows={3} placeholder={a.whyHint} maxLength={1500} /></p>
+            <input className="ks-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <div className="w ks-send">
+              <button type="submit" className="btn"><span className="btn-lb">{a.send}</span><Arrow /></button>
+              <p className="ks-note">{a.note} <a href={href('privacy')}>{a.privacy}</a></p>
+            </div>
+            <p className="w ks-s" id="ks-s" role="status" />
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}

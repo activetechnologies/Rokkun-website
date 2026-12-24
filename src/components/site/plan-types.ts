@@ -24,6 +24,8 @@ export type BodyItem =
 export interface PagePlan {
   /** 'studio': the theme of the new homepage (docs/STYLE.md): square corners, blue buttons, sky footer, wide menu. */
   theme?: 'studio';
+  /** The page has a dark theme (docs/STYLE.md): the name of the page's folder. Without it the page stays light, also on a device set to dark. */
+  dark?: string;
   head: HeadItem[];
   body: BodyItem[];
 }

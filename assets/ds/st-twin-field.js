@@ -7,7 +7,7 @@
   const g = c.getContext('2d'), card = s.querySelector('.nxc,.nx-c'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const WARM = ['#FFDDB0', '#F6CF9C', '#FFE6C7'], SEA = ['#A5E0E6', '#7FD0D8', '#CDEFF3'], SKY = ['#CCDDFF', '#A9C2FC', '#BFD3FF'], BLUE = ['#7FA6FB', '#386AF8', '#5C87FA'];
   const LAG = 0.7, REST = '#EEF3FE';
-  let W = 0, H = 0, tw, th, px, py, mid, cols = [], rows = 0, t0 = 0, last = 0, on = false, raf = 0;
+  let dim = 1, W = 0, H = 0, tw, th, px, py, mid, cols = [], rows = 0, t0 = 0, last = 0, on = false, raf = 0;
   const m = { x: 0, k: 0 }, a = { x: 0, k: 0 }, b = { x: 0, k: 0 };
   const pick = l => l[Math.floor(Math.random() * l.length)];
   const build = () => {
@@ -41,7 +41,7 @@
       for (let j = 0; j < rows; j++) {
         const y = py / 2 + j * py, f = Math.min(1, Math.max(0, (top - y) / py + 0.5)), yy = up ? mid - y - th / 2 : mid + y - th / 2;
         if (f < 1) { g.globalAlpha = 1; g.fillStyle = REST; g.fillRect(q.x - tw / 2, yy, tw, th); }
-        if (f > 0) { g.globalAlpha = f * Math.max(0.42, 1 - (top - y) / ((up ? mid : H - mid) * 0.75)); g.fillStyle = q.tiles[j]; g.fillRect(q.x - tw / 2, yy, tw, th); }
+        if (f > 0) { g.globalAlpha = dim * f * Math.max(0.42, 1 - (top - y) / ((up ? mid : H - mid) * 0.75)); g.fillStyle = q.tiles[j]; g.fillRect(q.x - tw / 2, yy, tw, th); }
       }
     }
     g.globalAlpha = 1;
@@ -51,12 +51,12 @@
     const t = calm ? 6 : (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
     const go = (p, q, v) => { const n = 1 - Math.exp(-dt * v); p.x += (q.x - p.x) * n; p.k += (q.k - p.k) * n; };
     if (!calm) { go(a, m, 7); go(b, a, 2.6); }
-    g.clearRect(0, 0, W, H);
+    g.clearRect(0, 0, W, H); dim = document.documentElement.dataset.theme === 'dark' ? 0.5 : 1;
     side(true, t, a, calm ? 1 : t / 1.4); side(false, t - (calm ? 0 : LAG), b, calm ? 1 : (t - LAG * 0.6) / 1.4);
   };
   const loop = now => { draw(now); if (on) raf = requestAnimationFrame(loop); };
   new ResizeObserver(() => { if (s.clientWidth === W && s.clientHeight === H) return; W = s.clientWidth; H = s.clientHeight; build(); if (calm || (t0 && !on)) draw(performance.now()); }).observe(s);
-  if (calm) return;
+  if (calm) { addEventListener('rk-theme', () => draw(performance.now())); return; }
   if (matchMedia('(hover:hover)').matches) {
     s.addEventListener('pointermove', e => { const x = e.clientX - s.getBoundingClientRect().left; if (m.k === 0 && a.k < 0.05) a.x = b.x = x; m.x = x; m.k = 1; });
     s.addEventListener('pointerleave', () => { m.k = 0; });

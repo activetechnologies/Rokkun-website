@@ -3,9 +3,10 @@ import type { PagePlan } from '@/components/site/plan-types';
 
 export const plan: PagePlan = {
   theme: 'studio',
+  dark: 'contact',
   head: [
     { kind: 'preconnect', href: 'https://fonts.googleapis.com' },
-    { kind: 'ext-css', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap' },
+    { kind: 'ext-css', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap' },
     { kind: 'css', src: 'ds/rokkun-ds.css', id: 'rokkun-ds' },
     { kind: 'css', src: 'ds/rk-nav-css.css', id: 'rk-nav-css' },
     { kind: 'css', src: 'ds/rk-foot.css', id: 'rk-foot' },

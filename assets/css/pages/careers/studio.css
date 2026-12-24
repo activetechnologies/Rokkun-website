@@ -15,3 +15,5 @@ html body .cr-fy-l{background:#DAE5FF!important}
 @media (max-width:980px){html body .cr-pn-c{background:none}html body .cr-hp-q>div{grid-template-columns:minmax(0,1fr)}}
 html body .cr-pn button:is(.p1,.p2,.p3){background:#fff}
 @media (min-width:981px){html body .cr-fy-when{font-size:min(7vw,92px)}}
+/* the year slider: easy to grab with a thumb */
+@media (max-width:980px){html body #crFyR{height:44px;margin-block:-8px}}

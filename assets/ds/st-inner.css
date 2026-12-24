@@ -23,7 +23,7 @@ html.v-m body main .eb::before{display:none!important}
 html.v-m body main .eb{padding-left:0!important}
 @media (min-width:600px) and (max-width:980px){html.v-m body main section:not(#contact) .h2{font-size:40px!important;line-height:1.1!important}html.v-m body main section:not(#top):not(#contact):not(#x) .hd .ld{font-size:20px!important}}
 /* text links: one blue line */
-html body section :is(.lk>span,.tl>span,.ul){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
+html body section :is(.lk>span,.tl>span,.ul){background-image:var(--st-line)!important}
 html body section :is(.lk,.tl){font-size:16px!important}
 /* the strip under the header, and the phone's dock */
 html body .pnav{border-top:0;background:#fff;backdrop-filter:none}
@@ -145,3 +145,5 @@ html.v-d body .rk-pick:not(#_):not(#_):not(#_) [role=tab] :is(b,.t),html.v-d bod
 html body section.rkc:not(#_) .rkc-ls li:hover{background-color:#F1F6FF;background-size:100% 2px;color:#172C50}}
 @media (hover:hover){html body section .rk-pick:not(#_):not(#_):not(#_)>:is(li:not(:has(>[aria-selected=true])),button:not([aria-selected=true])):hover{background-color:#F1F6FF}
 html body section .rk-pick:not(#_):not(#_):not(#_)>li:has(>[aria-selected=true]):hover{background:none}}
+/* the questions, on every screen: weight 400. At 500 a list of ten read as ten headlines (Akshay, 24 Dec 2026) */
+html body #faq:not(#_):not(#_):not(#_):not(#_) :is(.fq-b,.fq-q,.fa>button>span){font-weight:400!important}

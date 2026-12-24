@@ -1,0 +1,3 @@
+/* Data and systems, dark theme: what the colour map cannot know. The rest is made from the page's own styles (tools/build/dark.ts). */
+/* the arrow on the yellow row of the integration log */
+html[data-theme=dark] body .of-l li.pick i{color:#172C50}
