@@ -17,7 +17,7 @@ html.v-d body .ds-stage{display:grid;align-content:center;min-width:0;padding:0}
 html.v-d body .ds-stage.card{padding:32px;background:#fff;box-shadow:var(--ds-c)}
 /* the readiness gap: the figure, and five signs to tick */
 .ds-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:32px!important;padding:24px 0;border:solid var(--ln);border-width:1px 0}
-.ds-f>b{display:block;font:500 52px/1 var(--ds-s);letter-spacing:-.04em;color:#1D4CD0}
+.ds-f>b{display:block;font:500 40px/1.15 var(--ds-s);letter-spacing:-.04em;color:#1D4CD0}
 .ds-f p{margin:0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 .ds-f a{color:#143DB2;font-weight:500;white-space:nowrap}
 html.v-d body #signs .chk{padding:12px 32px 24px;background:#fff;box-shadow:var(--ds-c)}
@@ -92,7 +92,7 @@ html.v-d body .ikl em{color:#3D4C68}
 /* Rokkun ONICX under it */
 html.v-d body .oxs-sub{margin-top:96px;padding-top:0;border:0}
 html.v-d body .oxs-sub::before{content:"";display:block;height:1px;margin-bottom:96px;background:var(--ln)}
-html.v-d body .oxs-h3{max-width:none;font:500 36px/1.15 var(--ds-s);letter-spacing:-.03em}
+html.v-d body .oxs-h3{max-width:none;font:500 52px/1.12 var(--ds-s);letter-spacing:-.03em}
 html.v-d body .oxs{grid-template-columns:212px minmax(0,1fr);gap:40px;align-items:stretch;margin-top:40px}
 html.v-d body .oxs-k{align-content:start;gap:24px}
 html.v-d body .oxs-g{padding:32px;background:#fff;box-shadow:var(--ds-c)}}
@@ -154,7 +154,7 @@ html body .of{--sh:0 24px 48px -16px rgba(23,44,80,.24);position:relative;displa
 .of-o>div>ul li{position:absolute;left:0;right:0;top:calc(var(--y)*60px);display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 20px;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.08);transition:top .6s var(--ds-e),opacity .5s}
 .of-o>div>ul b{font:500 20px/1 var(--ds-s);letter-spacing:-.02em}
 .of-o>div>p{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;gap:12px 8px;padding:24px;background:linear-gradient(135deg,#143DB2,#386AF8);box-shadow:var(--sh);color:#fff;opacity:0;transform:scale(.94);transition:opacity .5s .3s,transform .6s .3s var(--ds-e)}
-.of-o>div>p b{width:100%;font:500 52px/1 var(--ds-s);letter-spacing:-.04em}
+.of-o>div>p b{width:100%;font:500 40px/1.15 var(--ds-s);letter-spacing:-.04em}
 .of-o>div>p span{padding:8px 12px;background:rgba(255,255,255,.2);font:500 13px/1.2 Inter,Arial,sans-serif}
 .of-o>div>p b+span{background:#FFDC94;color:#172C50}
 .of-o.one>div>p{opacity:1;transform:none}
@@ -188,7 +188,7 @@ html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.head,.r
 html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.head,.rkw-head)>:is(h2,.eyebrow){max-width:none}
 html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.head,.rkw-head)>p:last-child{max-width:760px!important;margin:24px 0 0!important;padding:0}
 html.v-d body #run .rkh-n em{background:#EAF0FF}
-html.v-d body #run li h3{letter-spacing:-.02em}
+html.v-d body #run li h3{font-size:24px;letter-spacing:-.03em}
 html.v-d body #run .rkh-t{margin-bottom:20px;font-size:16px;line-height:1.5}
 html.v-d body #run .rkh-r{font-size:16px}
 html.v-d body #run .rkh-f{max-width:48em;margin-top:32px;font-size:16px;line-height:1.5;color:#4A5872}
@@ -204,6 +204,7 @@ html.v-d body #ai .c2r:hover{background:#F7F8FB}
 @media (prefers-reduced-motion:no-preference){.of-p.run>svg .fl{animation:ds-flow 1.2s linear infinite}}
 @keyframes ds-flow{to{stroke-dashoffset:-20}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body section:not(#contact):not(#x):not(#y) .h2{font-size:40px!important}
+html.v-d body .oxs-h3{font-size:40px}
 html.v-d body section:not(#contact):not(#x):not(#y) .ds-g{gap:32px}
 html.v-d body .ds-stage.card,html.v-d body .oxs-g{padding:24px 16px}
 html.v-d body #ready .doc-l li{grid-template-columns:20px minmax(0,1fr) 116px}
@@ -223,7 +224,7 @@ html.v-m body .sg-h b{font-size:20px}
 html.v-m body .ev{background:var(--ds-w)}
 html.v-m body :is(.ev p,.gate-k,.gate-k b,.xp>button,.xp-p,.rkh .rkh-t,.rkh .rkh-own,.rkh .rkh-f,.rkh .rkh-ft button,.bfa-l p,.bfa-t button,.bfa-c b,.sg-f p){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
 html.v-m body :is(.bfa-l span,.bfa-c span,.uc-k){font-size:13px;line-height:1.4}
-html.v-m body .h3b{font-size:32px;line-height:1.12;letter-spacing:-.03em}
+html.v-m body .h3b{font-size:32px;line-height:1.1;letter-spacing:-.03em}
 html.v-m body #ready .rm .ld{margin-top:16px;font:500 18px/1.4 var(--ds-s);letter-spacing:-.02em;color:#172C50}
 html.v-m body #ready .rk-row-p>p{font-size:16px;line-height:1.5}
 html.v-m body .bfa-t{height:48px;background:#EAF0FF}

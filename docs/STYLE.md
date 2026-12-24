@@ -89,6 +89,8 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 | Eyebrow, capitals, 2px letter spacing | 12 | 12 | 12 |
 | Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 and 13 |
 
+**Same job, same size (Akshay, 24 Dec 2026).** Every headline with an eyebrow above it is a section headline (52 / 40 / 32), also the second one inside a section, such as Rokkun ONICX™. Names in a row of columns (steps, reasons, MOVE) are 24. Key figures are 40, also inside a graphic. Only the white paper and the next step card use 36.
+
 **Inner pages use fewer steps.** Desktop: 92 (hero), 52, 40 (facts), 36 (white paper, next step, open phase), 24 (names), 20 (small names), 18 (leads), 16, 13, 12.
 Phone: the hero, 32 (headlines and facts), 28 (next step and phase names), 24, 20, 18 (leads), 16, 13, 12. Nothing in between; the footer keeps its own 14px links.
 

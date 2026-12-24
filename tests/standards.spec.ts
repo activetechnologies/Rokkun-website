@@ -96,7 +96,7 @@ for (const w of widths) {
         // 1. headlines, and the text beside them (legal pages are documents with their own sizes)
         const legal = /^\/(privacy|terms)/.test(location.pathname);
         const contact = location.pathname.startsWith('/contact');
-        for (const h of document.querySelectorAll('section[id] h2')) {
+        for (const h of document.querySelectorAll(studio ? 'section[id] h2, section[id] .oxs-h3, section[id] h3.h2' : 'section[id] h2')) {
           if (!shown(h) || h.closest('header, footer, nav, form, li')) continue;
           if (h.closest('.ct-card')) continue; // the title of the enquiry form
           const closing = !contact && h.closest('#contact') !== null;
