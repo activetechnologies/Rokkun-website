@@ -8,9 +8,9 @@ export default function Start({ c }: { c: IndustryContent['start'] }) {
   return (
     <section className="sec" id="start">
       <Sep />
-      <div className="wrap hc-2 top">
+      <div className="wrap hc-2">
         <div className="hc-l hc-st" data-rv="">
-          <p className="eb">{s.eyebrow}</p><h2 className="h2">{s.heading}</h2><p className="ld">{c.intro}</p><p className="hc-x">{c.note}</p>
+          <p className="eb">{s.eyebrow}</p><h2 className="h2">{s.heading}</h2><p className="ld st-lead">{c.intro}</p><p className="hc-x">{c.note}</p>
           <MoreLink to={href('how-we-work')}>{s.more}</MoreLink>
         </div>
         <div className="hc-card st" data-rv="">

@@ -11,7 +11,7 @@ export default function Faq({ c }: { c: IndustryContent['faq'] }) {
       <Sep />
       <div className="wrap fq-grid">
         <div className="fq-left">
-          <p className="eb">{s.eyebrow}</p><h2 className="h2">{s.heading}</h2><p className="fq-intro">{s.intro}</p>
+          <p className="eb">{s.eyebrow}</p><h2 className="h2">{s.heading}</h2><p className="fq-intro st-lead">{s.intro}</p>
           <div className="ft">
             <details><summary><span>{s.fit}</span><i aria-hidden="true" /></summary><ul className="fq-ul">{c.fit.map((x) => <li key={x}>{x}</li>)}</ul></details>
             <details><summary><span>{s.notFit}</span><i aria-hidden="true" /></summary><ul className="fq-ul n"><li>{c.notFit}</li><li>{s.noTask}<a className="fq-il" href={href('ai-strategy')}>{s.noTaskLink}</a>)</li></ul></details>
