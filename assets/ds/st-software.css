@@ -68,8 +68,8 @@ html.v-d body #ai .qt-hd .qk:not(#_){box-shadow:inset 0 2px 0 #386AF8!important;
 html.v-d body #ai .qt-r:not(.qt-hd):hover>span{background:#F1F6FF!important}
 html.v-d body #ai .qt-r:not(.qt-hd):hover>.qk:not(#_){background:#DAE5FF!important}
 /* the closing line under it is one quiet sentence, no headline and no line under the words (Akshay, 24 Dec 2026) */
-html.v-d body #ai .qpull{margin-top:32px;font:400 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01em;color:#4A5872}
-html.v-d body #ai .qpull span{padding:0;background:none;color:#172C50}
+html.v-d body #ai .qpull{margin-top:32px;font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:-.01em;color:#4A5872}
+html.v-d body #ai .qpull span{padding:0;background:none;color:#172C50}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body .st-core .stb-n{flex-wrap:wrap;gap:20px 32px}
 html.v-d body .st-core .stb-n>span{flex:0 0 100%}
 html.v-d body #ready .ql,html.v-d body #scope .dz{gap:32px}
