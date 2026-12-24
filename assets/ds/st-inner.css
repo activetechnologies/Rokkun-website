@@ -145,3 +145,5 @@ html.v-d body .rk-pick:not(#_):not(#_):not(#_) [role=tab] :is(b,.t),html.v-d bod
 html body section.rkc:not(#_) .rkc-ls li:hover{background-color:#F1F6FF;background-size:100% 2px;color:#172C50}}
 @media (hover:hover){html body section .rk-pick:not(#_):not(#_):not(#_)>:is(li:not(:has(>[aria-selected=true])),button:not([aria-selected=true])):hover{background-color:#F1F6FF}
 html body section .rk-pick:not(#_):not(#_):not(#_)>li:has(>[aria-selected=true]):hover{background:none}}
+/* the questions, on every screen: weight 400. At 500 a list of ten read as ten headlines (Akshay, 24 Dec 2026) */
+html body #faq:not(#_):not(#_):not(#_):not(#_) :is(.fq-b,.fq-q,.fa>button>span){font-weight:400!important}

@@ -4,7 +4,7 @@ import type { PagePlan } from '@/components/site/plan-types';
 export const plan: PagePlan = {
   theme: 'studio',
   head: [
-    { kind: 'ext-css', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap' },
+    { kind: 'ext-css', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap' },
     { kind: 'css', src: 'css/pages/homepage/07-rk-nav.css' },
     { kind: 'css', src: 'ds/rk-foot.css' },
     { kind: 'css', src: 'ds/btn-hover-6f4a.css' },

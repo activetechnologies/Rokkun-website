@@ -168,6 +168,28 @@ for (const w of widths) {
           if (l.parentElement!.querySelector('.fq-card')) add('faq-still', l, 'the card stands in the same block, so the headline slides over it');
         }
 
+        // the questions are read, not scanned as headlines: weight 400 (Akshay, 24 Dec 2026)
+        for (const q of studio ? document.querySelectorAll('#faq .fq-q, #faq .fa > button > span') : []) {
+          if (shown(q) && getComputedStyle(q).fontWeight !== '400') add('question-weight', q, getComputedStyle(q).fontWeight);
+        }
+
+        // banner: the button never sits right under the lead line
+        const lead = document.querySelector('#top .st-lead'), cta = document.querySelector('#top .btn');
+        if (studio && lead && cta && shown(lead) && shown(cta)) {
+          const gap = Math.round(cta.getBoundingClientRect().top - lead.getBoundingClientRect().bottom);
+          if (gap >= 0 && gap < 28) add('banner-gap', cta, `${gap}px under the lead line, should be 32px`);
+        }
+
+        // words with a list on one side, a graphic on the other: both are centred on one line, so neither hangs too high
+        for (const e of studio && !phone ? document.querySelectorAll('.rk-pick, .tw-rl') : []) {
+          let g: Element | null = shown(e) ? e.parentElement : null;
+          while (g && !(getComputedStyle(g).display === 'grid' && g.children.length === 2 && g.querySelector('h2'))) g = g.parentElement;
+          if (!g || g.matches('section') || ![...g.children].some((x) => x.contains(e) && x.querySelector('h2'))) continue;
+          const [a, b] = [...g.children].map((x) => x.getBoundingClientRect());
+          const off = Math.round(Math.abs(a.top + a.height / 2 - b.top - b.height / 2));
+          if (off > 24) add('side-by-side', g, `the graphic is ${off}px off the middle of the words`);
+        }
+
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between
         const text = studio ? [12, 13, 14, 16] : phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
         for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {

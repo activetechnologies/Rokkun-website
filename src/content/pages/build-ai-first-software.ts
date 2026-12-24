@@ -224,7 +224,7 @@ export const content = {
       moderniseExistingSystems: "Modernise existing systems",
       enterpriseWebAndMobile: "Enterprise, web and mobile apps, AI built in.",
       show01CanCustomers: "Show 01 · Can customers, partners and field teams do more without calling you?",
-      customerApps: "Customer apps",
+      customerApps: "Web and mobile apps",
       customerPortalSample: "Customer portal · Sample",
       weDesignAndBuild: "We design and build web apps, portals and mobile apps that let customers, partners and field teams serve themselves.",
       customerAndPartnerPortals2: "Customer and partner portals",
