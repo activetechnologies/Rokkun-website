@@ -1,9 +1,0 @@
-/* CTA buttons, modelled on geekyants.com: tight 4px corners, label + light square holding the arrow */
-html body a.btn,html body .nx-btn{border-radius:4px!important;height:48px!important;padding:0 8px 0 20px!important;gap:14px!important;background:#172C50!important;color:#FFFFFF!important;font:500 15px/1 Inter,Arial,sans-serif!important;text-decoration:none!important;transform:none!important;transition:background-color .3s cubic-bezier(0.22,1,0.36,1)!important}
-html body header.nav a.btn{height:40px!important;padding:0 6px 0 16px!important;gap:10px!important;font-size:14px!important}
-html body a.btn .b-ar,html body .nx-btn .b-ar{display:grid;place-items:center;width:32px;height:32px;border-radius:2px;background:#F5F5F5;color:#386AF8;overflow:hidden;flex:none}
-html body header.nav a.btn .b-ar{width:26px;height:26px}
-.b-ar svg{width:16px;height:16px;display:block;transition:transform .3s cubic-bezier(0.22,1,0.36,1)}
-html body a.btn:hover,html body .nx-btn:hover{background:#26406B!important;transform:none!important}
-a.btn:hover .b-ar svg,.nx-btn:hover .b-ar svg{transform:translateX(2px)}
-html body a.btn:focus-visible,html body .nx-btn:focus-visible{outline:2px solid #386AF8;outline-offset:3px}

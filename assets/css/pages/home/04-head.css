@@ -1,7 +1,0 @@
-/* One hover style for every fact/stat/logo cell: cell turns white, figure and text darken to navy */
-#industries .il-stats article{transition:background .25s!important}
-#industries .il-stats article:hover{background:rgba(255,255,255,.75)!important}
-#industries .il-stat{color:#4A5872!important;font-weight:500}
-#industries .il-stats p,#industries .il-stats span{color:#6B7790!important;transition:color .25s}
-#industries .il-stats article:hover .il-stat,#industries .il-stats article:hover p,#industries .il-stats article:hover span{color:#172C50!important}
-.lg-cell:hover{background:rgba(255,255,255,.75)!important}

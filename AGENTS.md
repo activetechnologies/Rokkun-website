@@ -47,7 +47,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `assets/ds/` | Shared design-system CSS and JS. Every pop-up uses the frame `rk-pop.css` + `rk-pop.js` (`RK.pop`): a pop-up on desktop, a drawer from the bottom at 980px and below |
 | `assets/css/pages/<id>/`, `assets/js/pages/<id>/` | A page's own CSS and scripts |
 | `assets/ds/st-theme.css`, `st-nav.js` | The studio theme's shared pieces: corners, buttons, footer, header and menu (docs/STYLE.md) |
-| `src/components/pages/homepage/` | The homepage since 24 Dec 2026. `src/components/pages/home/` is the previous one: no page uses it |
+| `src/components/pages/homepage/` | The homepage since 24 Dec 2026. |
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
 | `public/images/pages/<id>/` | Page images |
 | `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt |

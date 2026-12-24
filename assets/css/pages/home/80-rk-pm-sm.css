@@ -1,7 +1,0 @@
-/* offering rows: same drawn plus/minus, smaller 28px box (white at rest, navy on hover or open) */
-html body #acList .ac-o button{grid-template-columns:36px 1fr 28px}
-html body #acList .ac-o .p{position:relative;width:28px;height:28px;border-radius:4px;background:#fff;font-size:0!important;color:#172C50;transform:none!important;transition:background .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
-html body #acList .ac-o .p::before,html body #acList .ac-o .p::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;margin:-.75px 0 0 -5px;background:currentColor;border-radius:1px;transition:transform .4s cubic-bezier(.22,1,.36,1)}
-html body #acList .ac-o .p::after{transform:rotate(90deg)}
-html body #acList .ac-o[aria-expanded="true"] .p::after{transform:rotate(0)}
-html body #acList .ac-o button:hover .p,html body #acList .ac-o[aria-expanded="true"] .p{background:#172C50;color:#fff}
