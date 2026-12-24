@@ -9,11 +9,11 @@ html body #flow .t-ml{background:#386AF8}
 html body #flow .t-llm{background:#FFC44D}
 html body #flow .t-agent{background:#143DB2}
 /* What we do: the techniques beside each offering, one open, every one as tall as the longest */
-.stb .tq{display:flex;flex-direction:column;height:100%;padding:24px 32px 32px}
+.stb .tq{display:flex;flex-direction:column;height:100%;background:var(--ds-w);padding:24px 32px 32px}
 .tq .tq-h{padding-bottom:16px;font:500 13px/1.4 var(--pw-i);color:#3D4C68}
 .stb .tq ol{margin:0;padding:0;list-style:none}
-.tq li{position:relative;border-top:1px solid rgba(20,61,178,.28);transition:background .3s}
-.tq li:last-child{border-bottom:1px solid rgba(20,61,178,.28)}
+.tq li{position:relative;border-top:1px solid var(--ln);transition:background .3s}
+.tq li:last-child{border-bottom:1px solid var(--ln)}
 .tq li.on{background:#fff}
 .tq li::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--ds-a);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ds-e)}
 .tq li.on::before{transform:none}
@@ -277,7 +277,7 @@ html.v-m body :is(.bm-o,#flow .bm-f,#flow .wf-n,.wf-k li,.gl-no,.fo3-o p){color:
 html.v-m body .bm-f b{font-weight:500}
 html.v-m body :is(.cb,#offer .cb){background:#EAF0FF;box-shadow:none;color:#143DB2}
 html.v-m body .cb:active{background:#1D4CD0;color:#fff}
-html.v-m body #offer .viz{min-height:0;margin:0;padding:24px;border:0;border-bottom:1px solid rgba(20,61,178,.28);background:#DAE5FF}
+html.v-m body #offer .viz{min-height:0;margin:0;padding:24px;border:0;border-bottom:1px solid var(--ln);background:var(--ds-w)}
 html.v-m body #offer .viz .vz-t{position:static;display:block;margin-bottom:16px;font:500 13px/1.4 var(--pw-i);color:#3D4C68}
 html.v-m body #offer .viz :is(li,li span,li em,.vz-n,.rl-c,.rl-s,.rl-o,.rl-o span,.rl-l){font-family:var(--pw-i);font-size:13px;line-height:1.4;color:#3D4C68}
 html.v-m body #offer .viz :is(.dc-x b,.rl-v,.rl-c b){font:500 16px/1.4 var(--pw-i);color:#172C50}
