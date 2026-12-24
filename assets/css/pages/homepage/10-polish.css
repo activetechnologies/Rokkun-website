@@ -17,7 +17,7 @@ html .B :is(.ent .mwi h3,.cs .se .tx h3){font-size:26px}
 html .B :is(.sta .trn h3 button,.why .wyl h3,.why .wyl h3 span,.ins .inp h3){font-size:22px}}
 @media (max-width:640px){html .B .say .a .s1.s1{font-size:clamp(28px,8.4vw,32px)}
 html .B .sta .trl .trh{font-size:28px}
-html .B .hero .lead.lead{font-size:18px}}
+}
 /* spacing: section edges 96 (64 below 981px), the two window-high sections share one rule; heading to content 48 (32); inside boxes 32 / 24 / 24 */
 @media (min-width:981px){html .B .ent.ent,html .B .sta.sta{--s:clamp(24px,calc((100svh - 600px)*.2),96px)}
 html .B .ent .mwi{padding-left:32px;padding-right:32px;padding-top:32px}
@@ -60,3 +60,9 @@ html .B .cs .pg button:not(.on):hover i{clip-path:inset(0 0 calc(100% - 2px))!im
 html .B .cs .pg button:not(.on):hover{background:rgba(226,236,255,.55)}
 html .B .wall .wp:hover{background:#2456DE;color:#fff}}
 html .B .ent .mwf .mwt{color:#3D4C68}
+/* lead lines: ds/st-lead.css. The hero stands on deep blue, so its own is white; type and size are the same */
+html .B .hero .hx-lead{margin:0 0 28px;max-width:none;font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01em;color:#fff;text-wrap:pretty}
+html .B .hero .hx-lead b{font:inherit;color:inherit}
+/* the link of a section stands below its lead line, on the same left edge */
+html .B :is(.csh,.wyh,.ins .top) a.lk{display:flex;width:max-content;margin-top:32px;font:500 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0}
+html .B .nx .nxr p{margin:-4px 0 24px;max-width:none}

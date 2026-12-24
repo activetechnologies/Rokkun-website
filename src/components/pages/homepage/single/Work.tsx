@@ -19,9 +19,7 @@ export default function Work() {
             <span>{c.work.afterWeShipped}
             </span>
           </h2>
-        </div>
-        <div>
-          <p className="lead">{c.work.realSystemsJudgedBy}
+          <p className="lead st-lead">{c.work.realSystemsJudgedBy}
           </p>
           <a className="lk" href={href('case-studies')}>
             <span>{c.work.seeAllCaseStudies}
