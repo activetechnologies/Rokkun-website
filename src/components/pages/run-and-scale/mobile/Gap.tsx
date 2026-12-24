@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Gap() {
   return (
-    <section className="s gy" id="gap" data-ch="Why scaling stalls">{" "}
+    <section className="s wh" id="gap" data-ch="Why scaling stalls">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.gap.whyScalingStalls}
           </span>
           <h2 className="h2 kt">{c.gap.oneUseCaseIs}
           </h2>
-          <p className="ld rv">{c.gap.mostCompaniesHaveAI}
+          <p className="ld rv st-lead">{c.gap.mostCompaniesHaveAI}
           </p>
         </div>{" "}
         <div className="sp4 rv" id="sp4" data-unique="">{" "}
