@@ -3,24 +3,52 @@
 (() => {
   const phone = matchMedia('(max-width:640px)'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, ease = 'cubic-bezier(.22,1,.36,1)';
 
-  /* For tech startups: three tiles. The chosen one opens and the tiles after it slide up or down to make room.
-     Every tile has its full height all the time and is cut off below its name while closed, so the section keeps one height */
+  /* Rokkun MOVE: one card, one step at a time. The letters choose; the button under the card names the next step */
+  const ent = document.querySelector('.ent'), list = ent && ent.querySelector('.mwc');
+  if (list) {
+    const steps = [...list.children], tabs = [...ent.querySelectorAll('.mwn button')], next = ent.querySelector('.mwx'), words = next.querySelector('span'), name = next.querySelector('b');
+    const ahead = words.textContent.trim(), back = next.dataset.last, names = tabs.map(t => t.querySelector('b').textContent.trim() + t.lastChild.textContent.trim());
+    let now = 0;
+    const show = (k, move) => {
+      const old = steps[now], el = steps[k], dir = k > now ? 1 : -1; now = k;
+      ent.style.setProperty('--k', k); ent.dataset.step = k;
+      tabs.forEach((t, i) => { t.classList.toggle('full', i <= k); t.setAttribute('aria-current', i === k); });
+      steps.forEach(s => { s.classList.toggle('vis', s === el); s.classList.toggle('old', move && s === old && s !== el); });
+      const last = k === steps.length - 1; words.textContent = last ? back : ahead; name.textContent = names[last ? 0 : k + 1];
+      if (!move || old === el) return;
+      const go = old.firstElementChild.nextElementSibling.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'both' });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }).onfinish = () => { old.classList.remove('old'); go.cancel(); };
+      [...el.querySelectorAll('.mwk,h3,.mwt,.mwd li,.mwg')].forEach((x, i) => x.animate([{ opacity: 0, transform: `translate3d(${dir * 32}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 60 + i * 35, easing: ease, fill: 'backwards' }));
+    };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { if (phone.matches && k !== now) show(k, !calm); }));
+    next.addEventListener('click', () => show((now + 1) % steps.length, !calm));
+    const set = () => { ent.classList.toggle('one', phone.matches); next.hidden = !phone.matches; if (phone.matches) show(0, false); else steps.forEach(s => s.classList.remove('vis', 'old')); };
+    set(); phone.addEventListener('change', set);
+    /* the first time the letters are seen they fill one after another; then only the open step stays filled */
+    if (phone.matches && !calm && tabs[0].getBoundingClientRect().top > innerHeight) {
+      const row = tabs[0].parentElement; row.classList.add('dry');
+      new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); row.classList.remove('dry'); row.classList.add('wave'); setTimeout(() => row.classList.remove('wave'), 1500); }, { rootMargin: '0px 0px -25% 0px' }).observe(row);
+    }
+  }
+
+  /* For tech startups: three sheets on top of each other. Choosing one slides the sheets after it up or down.
+     The stack keeps one height, so nothing below it moves */
   const tr = document.querySelector('.tr');
   if (tr) {
-    const GAP = 8, tiles = [...tr.children], part = tiles.map(s => ({ s, head: s.querySelector('.trn'), body: s.querySelector('.trl'), btn: s.querySelector('button') }));
+    const sheets = [...tr.children], part = sheets.map(s => ({ s, head: s.querySelector('.trn'), body: s.querySelector('.trl'), btn: s.querySelector('button') }));
     let open = 0, heads = [], body = 0, wide = 0;
-    const top = k => heads.slice(0, k).reduce((a, h) => a + h + GAP, 0) + (k > open ? body : 0);
-    const place = () => tiles.forEach((s, k) => { s.style.setProperty('--y', top(k) + 'px'); s.style.setProperty('--cut', (k === open ? 0 : body) + 'px'); });
+    const top = k => heads.slice(0, k).reduce((a, h) => a + h, 0) + (k > open ? body : 0);
+    const place = () => sheets.forEach((s, k) => s.style.setProperty('--y', top(k) + 'px'));
     const measure = () => {
-      if (!phone.matches) { if (tr.classList.contains('stk')) { tr.classList.remove('stk'); tr.removeAttribute('style'); tiles.forEach(s => s.removeAttribute('style')); } return; }
-      wide = innerWidth; open = Math.max(0, tiles.findIndex(s => s.classList.contains('on'))); tr.classList.add('stk');
+      if (!phone.matches) { if (tr.classList.contains('stk')) { tr.classList.remove('stk'); tr.removeAttribute('style'); sheets.forEach(s => s.removeAttribute('style')); } return; }
+      wide = innerWidth; open = Math.max(0, sheets.findIndex(s => s.classList.contains('on'))); tr.classList.add('stk');
       heads = part.map(p => p.head.offsetHeight); body = Math.max(...part.map(p => p.body.offsetHeight));
-      tiles.forEach((s, k) => s.style.height = heads[k] + body + 'px'); tr.style.height = heads.reduce((a, h) => a + h + GAP, body - GAP) + 'px'; place();
+      sheets.forEach((s, k) => s.style.height = heads[k] + body + 200 + 'px'); /* 200 more than is seen: a sheet that is still arriving leaves no gap */ tr.style.height = heads.reduce((a, h) => a + h, body) + 'px'; place();
     };
-    tiles.forEach((s, k) => s.addEventListener('click', () => {
+    sheets.forEach((s, k) => s.addEventListener('click', () => {
       if (!phone.matches || k === open) return; open = k;
       part.forEach((p, i) => { p.s.classList.toggle('on', i === k); p.btn.setAttribute('aria-expanded', i === k); }); place();
-      /* the chosen tile may end up behind the header: the page follows it */
+      /* the chosen sheet may end up behind the header: the page follows it */
       const y = tr.getBoundingClientRect().top + top(k), min = 80; if (y < min) scrollBy({ top: y - min, behavior: calm ? 'instant' : 'smooth' });
     }));
     measure(); document.fonts.ready.then(measure); phone.addEventListener('change', measure);
@@ -48,8 +76,8 @@
     all('section h2').forEach(h => { const s = h.closest('section'), before = s.querySelector('.k'), after = [...s.querySelectorAll('.st-lead,.csh a.lk,.wyh a.lk,.top a.lk,.nxr .btn')], w = words(h);
       add(h, [h, before, ...after], () => { up(before, 0, 16, 600); w.forEach((x, i) => word(x, 60 + i * 55)); after.forEach((x, i) => up(x, 260 + w.length * 30 + i * 100)); }); });
     all('.wall .sg-l,.wall .sg-m,.ent .obl,.wyl li>*,.fx li>*,.cs .pg').forEach(x => add(x, [x], n => up(x, n * 80)));
-    /* MOVE: the words of a sheet arrive one after another once the sheet is there */
-    all('.mwc>li').forEach(s => { const p = [...s.querySelectorAll('.mwk,h3,.mwt,.mwd li,.mwg')]; add(s, p, () => p.forEach((x, i) => up(x, 60 + i * 55, 36))); });
+    /* MOVE: the open step's words arrive one after another with the card */
+    all('.mwc').forEach(c => { const p = [...c.querySelectorAll('.vis :is(h3,.mwt,.mwd li,.mwg)')]; add(c, [], () => p.forEach((x, i) => up(x, 80 + i * 70, 32))); });
     all('.inp a').forEach(a => { const p = [a.querySelector('.ina'), a.querySelector('.int')]; add(a, p, n => { p.forEach((x, i) => x.animate([{ opacity: 0, transform: `translate3d(${i ? 40 : -24}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 850, delay: n * 90 + i * 70, easing: ease, fill: 'backwards' })); }); });
   }
 })();
