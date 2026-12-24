@@ -55,12 +55,19 @@ async function sectionsWithoutGuides(page: Page): Promise<string[]> {
 
 /** "page path | check | selector the message names": reason */
 const EXCEPTIONS: Record<string, string> = {
-  '/ | card-swipe | div.lg-mq': 'client logos drift by on their own; there is nothing to swipe',
+  '/ | card-swipe | #clients div.sg-m': 'client logos drift by on their own; there is nothing to swipe',
 };
 
 const SIZES = {
   desktop: { headline: 48, intro: 18, closing: 32 },
   phone: { headline: 32, intro: 16, closing: 28 },
+};
+
+/** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
+const STUDIO = new Set(['/']);
+const STUDIO_SIZES = {
+  desktop: { headline: 52, intro: 20, closing: 36 },
+  phone: { headline: 32, intro: 18, closing: 28 },
 };
 
 for (const w of widths) {
@@ -73,7 +80,7 @@ for (const w of widths) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
 
-      const measure = () => page.evaluate(({ size, phone }) => {
+      const measure = () => page.evaluate(({ size, phone, studio }) => {
         const out: { check: string; at: string; saw: string }[] = [];
         const shown = (e: Element) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 1;
         const name = (e: Element) => {
@@ -102,9 +109,9 @@ for (const w of widths) {
         }
 
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between
-        const text = phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
+        const text = studio ? [12, 13, 14, 16] : phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
         for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {
-          if (!shown(t) || t.closest('#top, .hx, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
+          if (!shown(t) || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
           const words = [...t.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue!.trim()).join(' ');
           if (words.length > 30 && !text.includes(px(t))) add('text-size', t, `${px(t)}px: "${words.slice(0, 40)}"`);
         }
@@ -188,7 +195,7 @@ for (const w of widths) {
           }
         }
         return out;
-      }, { size: SIZES[w.name as 'desktop' | 'phone'], phone: w.name === 'phone' });
+      }, { size: (STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], phone: w.name === 'phone', studio: STUDIO.has(p.path) });
 
       const found = await measure();
       const guides = w.name === 'desktop' ? await sectionsWithoutGuides(page) : [];

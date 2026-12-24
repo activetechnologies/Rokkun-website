@@ -11,13 +11,12 @@ const names = industries.map((i) => i.name) as string[];
 const paths = industries.map((i) => `/industries/${i.id}`);
 const hrefs = (page: Page, selector: string) => page.locator(selector).evaluateAll((l) => l.map((a) => a.getAttribute('href')));
 
-test('every industry of the list is on the overview, the homepage, the footer and the contact form', async ({ page }) => {
+test('every industry of the list is on the overview, the footer and the contact form', async ({ page }) => {
   for (const i of industries) expect(routes.find((r) => r.id === industryRoute(i.id))?.path).toBe(`/industries/${i.id}`);
   await page.goto('/industries');
   expect(await hrefs(page, '.ig a.ic')).toEqual(paths);
   await expect(page.locator('.ig a.ic h3')).toHaveText(names);
   await page.goto('/');
-  expect(await hrefs(page, '#industries-we-know a')).toEqual(paths);
   expect((await hrefs(page, 'footer a')).filter((h) => h?.startsWith('/industries/'))).toEqual(paths);
   await page.goto('/contact');
   const form = JSON.parse((await page.locator('#ctData').textContent())!);

@@ -6,7 +6,7 @@ Rokkun is based in Bengaluru, India. Contact: the contact page at /contact, or +
 
 ## Start here
 
-- [Home](https://www.rokkun.io/): Rokkun: AI transformation and applied AI engineering for growing enterprises.
+- [Home](https://www.rokkun.io/): Rokkun: AI transformation and applied AI engineering for enterprises and startups.
 
 ## For enterprises: AI transformation
 

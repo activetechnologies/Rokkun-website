@@ -1,0 +1,33 @@
+.wy{width:min(1080px,100% - 2*var(--px));margin-inline:auto;padding-top:var(--s);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,476px);gap:80px}
+.wyh{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:0}
+.B .wyh h2{margin:20px 0 0;max-width:none;font:500 clamp(40px,4.7vw,52px)/1.12 var(--sg);letter-spacing:-.03em;color:var(--ink)}
+.wyh h2 span{display:block}
+.B .wyh .lead{margin:0;max-width:16em;color:var(--ink);font:500 20px/1.4 var(--sg);letter-spacing:-.4px;text-wrap:balance}
+.wyh .lk{display:inline-flex;margin-top:14px;font:500 16px/1.5 Inter,Arial,sans-serif}
+.wyl{--y:0px;--k:120px;position:relative;list-style:none;margin:0;padding:0 0 0 32px}
+.wyl li{position:relative;padding:20px 0}
+.wyl li:first-child{padding-top:0}
+.wyl li:last-child{padding-bottom:0}
+.wyl li+li::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ln);transform-origin:0 50%;transition:transform 1s var(--E) calc(var(--n)*.12s)}
+.wyl::before,.wyl::after{content:"";position:absolute;left:0;top:0;width:2px}
+.wyl::before{height:100%;background:rgba(23,44,80,.08)}
+/* the marker: one short line that glides to the reason being read */
+.wyl::after{height:var(--k);background:linear-gradient(180deg,#8FB4FF,#2456DE 45%,#143DB2);transform:translateY(var(--y));transition:transform .75s var(--E),height .75s var(--E)}
+.B .wyl h3{margin:0;font:500 24px/1.25 var(--sg);letter-spacing:-.035em;color:var(--ink);transition:color .4s}
+.B .wyl p{margin:8px 0 0;max-width:none;font:400 16px/1.5 Inter,Arial,sans-serif;color:var(--body);text-wrap:pretty;transition:color .4s}
+.wyl h3 span{display:inline-block}
+.wyl .now h3{color:#143DB2}
+.B .wyl .now p{color:var(--ink)}
+.wyl li>*{transition:color .4s,opacity .7s calc(var(--n)*.12s + .1s),transform .9s var(--E) calc(var(--n)*.12s + .1s)!important}
+.wyl.wait li>*{opacity:0;transform:translateY(22px)}
+.wyl.wait li::after{transform:scaleX(0)}
+.wyl.wait::after{height:0}
+.B>section.why .fx{margin-top:var(--a)}
+@media (max-width:1160px){.wy{grid-template-columns:minmax(0,1fr) minmax(0,51%);gap:56px}}
+@media (max-width:980px){.wy{grid-template-columns:minmax(0,1fr);gap:var(--h)}
+.B .wyh .lead{margin-top:18px;max-width:none}}
+@media (max-width:640px){.B .wyh h2{font-size:clamp(28px,8.4vw,32px);margin-top:16px}
+.B .wyh .lead{font-size:18px}
+.wyl{padding-left:22px}
+.B .wyl h3{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.wyl::after,.wyl li::after,.wyl li>*{transition:none!important}}

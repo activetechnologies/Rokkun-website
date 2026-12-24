@@ -1,0 +1,3 @@
+/* For tech startups: the chosen tile and the large one trade places; the third stays where it is */(()=>{const w=document.querySelector('.tr');if(!w)return;const l=[...w.children];
+const go=x=>{const o=w.querySelector('.on');if(x===o)return;const p=x.classList.contains('a')?'a':'b',y=x.getBoundingClientRect().top;l.forEach(t=>t.classList.remove('out'));o.classList.remove('on');o.classList.add(p,'out');x.classList.remove(p);x.classList.add('on');l.forEach(t=>t.querySelector('button').setAttribute('aria-expanded',t===x));if(innerWidth<=980)scrollBy({top:x.getBoundingClientRect().top-y,behavior:'instant'})};
+l.forEach(x=>x.addEventListener('click',()=>go(x)))})()

@@ -1,13 +1,14 @@
 /* The one site footer (GeekyAnts style, approved). Words and links live in src/content/site/footer.ts. */
 import FooterPattern from '@/components/graphics/FooterPattern';
 import RokkunLogoMark from '@/components/graphics/RokkunLogoMark';
+import RokkunWordmark from '@/components/graphics/RokkunWordmark';
 import { footer, type FooterLink } from '@/content/site/footer';
 import { href } from '@/lib/href';
 
 const linkHref = (l: FooterLink) => l.href ?? href(l.route, l.hash);
 
 /** No email address is shown anywhere on the site (Akshay, 23 Dec 2026). `contactPage`: no WhatsApp link there. */
-export default function SiteFooter({ contactPage = false }: { contactPage?: boolean }) {
+export default function SiteFooter({ contactPage = false, wordmark = false }: { contactPage?: boolean; wordmark?: boolean }) {
   const s = footer.social;
   return (
     <footer className="fz ga">
@@ -58,6 +59,7 @@ export default function SiteFooter({ contactPage = false }: { contactPage?: bool
           </ul>
         </div>
       </div>
+      {wordmark && <div className="fmk" aria-hidden="true"><RokkunWordmark /></div>}
     </footer>
   );
 }

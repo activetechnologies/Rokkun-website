@@ -24,7 +24,7 @@ export interface RouteDef {
 }
 
 export const routes: RouteDef[] = [
-  { id: 'home', path: '/', title: 'Home', group: 'home', status: 'live', summary: 'Rokkun: AI transformation and applied AI engineering for growing enterprises.', legacy: ['home.html', 'index.html', 'homepage-v6.html'], sourceArtifact: 'a9478194-cd7c-4c6c-abc8-b7af910f1b74' },
+  { id: 'home', path: '/', title: 'Home', group: 'home', status: 'live', summary: 'Rokkun: AI transformation and applied AI engineering for enterprises and startups.', legacy: ['home.html', 'index.html', 'homepage-v6.html'], sourceArtifact: 'a9478194-cd7c-4c6c-abc8-b7af910f1b74' },
 
   { id: 'ai-strategy', path: '/ai-transformation/ai-strategy', title: 'AI strategy', group: 'enterprise', status: 'live', parent: 'home', summary: 'Find where AI pays back first and build the plan to get there.', legacy: ['p1.html', 'strategy-v2.html'], sourceArtifact: 'd8457159-ab56-4378-b965-1370b39534e3' },
   { id: 'data-and-systems', path: '/ai-transformation/prepare-your-data-and-systems', title: 'Prepare your data and systems', group: 'enterprise', status: 'live', parent: 'home', summary: 'Get your data and systems ready so AI can run on them.', legacy: ['p2.html', 'data-systems-preview.html'], sourceArtifact: '048bfa9d-22f9-46d7-a626-6a2f4cff21f4' },
