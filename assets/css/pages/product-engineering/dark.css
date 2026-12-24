@@ -1,0 +1,4 @@
+/* Product and software engineering, dark theme: what the colour map cannot know (docs/STYLE.md, "Dark theme"). */
+/* the panel of an API: the deeper blue, so its small light blue words can be read */
+html[data-theme=dark] #build .fx-api{background:#143DB2}
+html[data-theme=dark] #build :is(.fa-h em,.pqs2,.pqm.pqg){color:#C9D9FF}
