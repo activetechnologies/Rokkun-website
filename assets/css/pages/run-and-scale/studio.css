@@ -50,7 +50,7 @@ html.v-d body #gap .rk-call{max-width:none;padding:0;font:500 24px/1.35 var(--ds
 html.v-d body #gap .rk-call::before{display:none}
 /* what we do: the five things we build, one open at a time */
 .stb .bd{height:100%;padding:32px;background:var(--ds-w)}
-.stb .bd-k,.rs-sm figcaption{margin:0 0 12px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.stb .bd-k{margin:0 0 12px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
 .bd-i{border-top:1px solid var(--ln)}
 .bd-i:last-child{border-bottom:1px solid var(--ln)}
 .bd-i button{display:grid;grid-template-columns:20px minmax(0,1fr) 12px;gap:16px;align-items:center;width:100%;min-height:56px;padding:8px 0;border:0;background:none;color:#172C50;font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:color .3s}
@@ -65,8 +65,6 @@ html.v-d body #gap .rk-call::before{display:none}
 .bd-a li{padding:6px 10px;border:1px solid var(--ln);background:#fff;font:500 13px/1.4 Inter,Arial,sans-serif}
 #build .stb-c{padding:32px}
 #build .stb-c dl{margin:24px 0}
-#build .stb-c .rs-sm{align-self:stretch;margin-top:auto}
-#build .stb-c .rs-sm-b{padding-top:24px}
 /* is the return growing: where this step stands, the scorecard, and how autonomy is earned */
 html.v-d body #portfolio .th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:48px 0 0;border:solid var(--ln);border-width:1px 0}
 html.v-d body #portfolio .th>i{display:none}
@@ -165,40 +163,6 @@ html.v-d body #run .notes{gap:48px;margin-top:40px;padding-top:0;border:0}
 html.v-d body #run .notes p{margin-top:12px;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-d body #run .notes .own3{gap:0;margin-top:4px}
 html.v-d #contact .nxc-k{display:flex;flex-flow:row wrap;gap:8px 32px}}
-/* the samples of What we do */
-html body .rs-sm{margin:0;padding:20px;border:1px solid var(--ln);background:var(--ds-w);color:#172C50;font:500 13px/1.4 Inter,Arial,sans-serif}
-.rs-sm :is(b,em){font-style:normal;font-weight:500}
-.rs-sm small{font:400 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
-.stb-c .rs-sm ul{margin:0;border:0}
-.rs-sm li,.stb-c .rs-sm li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--ln);border-bottom:0;transform:none!important}
-.rs-sm li::before{display:none}
-.rs-sm-g li span{display:grid}
-.rs-sm-g li em{flex:none;font-weight:400;color:#4A5872}
-.rs-sm .rs-sm-q{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding:10px 12px;background:#fff;box-shadow:0 0 0 1px var(--ln);font-weight:400}
-.rs-sm-q em{padding:4px 8px;background:#FFDC94}
-.rs-sm-q em:not([class]):not(:only-child){transition:background .3s}
-.rs-sm.run .rs-sm-q em[class=""]{background:#EAF0FF}
-.rs-sm-q em.ok{background:#DAE5FF;color:#143DB2}
-.rs-sm .rs-sm-h,.rs-sm-r li,.stb-c .rs-sm-r li{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:4px 6px}
-.rs-sm .rs-sm-h{margin-bottom:8px;font-weight:400;color:#4A5872}
-.rs-sm-r li{min-height:44px}
-.rs-sm-r li i{height:8px;background:linear-gradient(#7FA6FB,#7FA6FB) no-repeat 0 0/100% 100%,#DAE5FF;transition:background-size .5s var(--ds-e)}
-.rs-sm-r li i:nth-of-type(3){background-image:linear-gradient(#1D4CD0,#1D4CD0)}
-.rs-sm-r li i.off{background-size:0 100%,auto}
-.rs-sm-r li small{grid-column:2/-1;transition:opacity .4s}
-.rs-sm-c svg{display:block;width:100%;height:auto;overflow:visible}
-.rs-sm-c .ax{stroke:#B7CCFF}
-.rs-sm-c .ln{fill:none;stroke:#1D4CD0;stroke-width:2;stroke-dasharray:1}
-.rs-sm-c circle{stroke:#fff;stroke-width:1.5}
-.rs-sm-c circle.al{fill:#FFC44D}
-.rs-sm-c circle.fx{fill:#1D4CD0}
-.rs-sm-c :is(.al,.fx){transition:opacity .4s}
-.rs-sm .rs-sm-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.rs-sm-l span{padding:4px 8px;background:#FFDC94}
-.rs-sm-l .fx{background:#DAE5FF;color:#143DB2}
-.rs-sm .off:not(i){opacity:0}
-@media (prefers-reduced-motion:no-preference){.rs-sm-c.run .ln{animation:rs-draw 2.8s ease-in-out}}
-@keyframes rs-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (hover:hover){.bd-i button:hover{color:#143DB2}
 html.v-d body #portfolio .po-l li:hover{background:var(--ds-w)}
 html.v-d body section :is(.rvw,.own3) li:hover{color:#143DB2}
@@ -211,7 +175,6 @@ html.v-d body #run :is(.rm-hd,.rm-r){grid-template-columns:minmax(0,1fr) 72px 60
 @media (max-width:980px){html.v-m body{--grad:var(--ds-a);--gradv:linear-gradient(180deg,#143DB2,#386AF8)}
 html.v-m body #top h1 i{display:inline!important}
 html.v-m body #top.hx .cta{margin-top:32px}
-html.v-m body .stb figure.rs-sm figcaption{margin-bottom:12px}
 html.v-m body :is(.sp4,.rm4,.sh4){margin-top:0;padding:24px 20px;border:0;background:#fff;box-shadow:var(--ds-c)}
 html.v-m body :is(.sp4-c em,.rm4-h em,.sh4-f em,.sp4-k,.sp4-r .k,.rm4-y li,.rm4-x,.rm4-l small,.sh4-k .sh4-st,.sh4-r p span,.sh4-t){font-size:13px;line-height:1.4;color:#4A5872}
 html.v-m body .sp4-sw{border:1px solid var(--ln);background:var(--ds-w)}
@@ -245,7 +208,6 @@ html.v-m body .st4 b{font-size:32px;letter-spacing:-.04em}
 html.v-m body .call4{max-width:640px;margin-top:40px;padding-left:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em}
 html.v-m body .call4::before{display:none}
 html.v-m body .c4-note{margin-top:32px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-html.v-m body .stb-v .rs-sm{width:100%;border:0;padding:24px 20px}
 html.v-m body .rm4-g{margin-top:20px}
 html.v-m body .rm4-y li{border-top:1px solid var(--ln)}
 html.v-m body .rm4-y li:first-child{border-top:0}
@@ -282,6 +244,7 @@ html.v-m body .nt4{border-color:var(--ln);padding-top:24px}
 html.v-m body .nd4{border-top:1px solid var(--ln)}
 /* the two sheets: example trace and the improvement loop */
 html.v-m body :is(.tr4-h small,.tr4-h em,.tr4-l .ty,.tr4-l .tm,.tr4-d small,.tr4-d dt,.tr4-f,.rn4-h small,.rn4-v,.rn4-l small,.rn4-f){font-size:13px;line-height:1.4;font-weight:500}
+html.v-m #offer .stb-c dl{margin-bottom:0}
 html.v-m body :is(.tr4-l .nm,.tr4-d dl,.tr4-d p,.rn4-l p){font-size:16px;line-height:1.5}
 html.v-m body :is(.tr4-h b,.rn4-h div b,.tr4-d h3){font-size:20px;letter-spacing:-.02em}
 html.v-m body :is(.tr4-l .hum .ty,.tr4-l .hum .ty *){background:#FFDC94;color:#172C50}
@@ -297,5 +260,4 @@ html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16p
 html.v-m body #rokkun .rcp-t b{background-image:var(--ds-a)}
 html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}}
 @media (min-width:600px) and (max-width:980px){html.v-m body :is(.sp4,.rm4,.sh4,.rn4,.tr4){max-width:none;padding:32px}
-html.v-m body :is(.st4,.yo4,.nd4,.nt4,.ci4){max-width:none}
-html.v-m body .stb-v .rs-sm{padding:32px}}
+html.v-m body :is(.st4,.yo4,.nd4,.nt4,.ci4){max-width:none}}

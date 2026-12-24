@@ -1,17 +1,16 @@
-/* run-and-scale · What we do: the three offerings, in the shared tabs. On desktop the five things we build open one at a time beside the words, with
-   the sample under them; on phones and tablets the five are a list and the sample follows. Behaviour: assets/js/pages/run-and-scale/studio.js. */
+/* run-and-scale · What we do: the three offerings, in the shared tabs. On desktop the five things we build open one at a time beside the words;
+   on phones and tablets the five are a list. Behaviour: assets/js/pages/run-and-scale/studio.js. */
 import StudioSection, { type Layout } from '@/components/shared/StudioSection';
 import StudioTabs from '@/components/shared/StudioTabs';
 import { content } from '@/content/pages/run-and-scale';
 import { href } from '@/lib/href';
-import { Corrections, Registry, Rollout } from './OfferSamples';
 
 const { build: b, offer: o, gap, top } = content.sections;
 
 type Item = { name: string; text: string; parts: readonly string[] };
-const offerings: { name: string; title: string; text: string; gets: readonly string[]; items: readonly Item[]; sample: React.ReactNode }[] = [
+const offerings: { name: string; title: string; text: string; gets: readonly string[]; items: readonly Item[] }[] = [
   {
-    name: b.governance, title: b.canWeTrustIt, text: o.everyAISystemGets, sample: <Registry />,
+    name: b.governance, title: b.canWeTrustIt, text: o.everyAISystemGets,
     gets: [o.riskRegister, o.assuranceReports, o.releaseCriteria],
     items: [
       { name: b.agentRegistry, text: b.oneListOfEvery, parts: [b.owner, b.version, b.whatItCanReach, b.autonomyLevel] },
@@ -22,7 +21,7 @@ const offerings: { name: string; title: string; text: string; gets: readonly str
     ],
   },
   {
-    name: b.rollout, title: b.howDoesTheNext, text: o.aIRolledOutTeam, sample: <Rollout />,
+    name: b.rollout, title: b.howDoesTheNext, text: o.aIRolledOutTeam,
     gets: [o.rolloutPlan, o.trainingMaterials, o.handoverDocuments],
     items: [
       { name: b.sharedPlatform, text: b.connectorsMCPServersRetrieval, parts: [b.connectors, b.mCPServers, b.retrieval, b.testSets, b.deploymentTemplates] },
@@ -33,7 +32,7 @@ const offerings: { name: string; title: string; text: string; gets: readonly str
     ],
   },
   {
-    name: top.operations, title: b.howDoWeSee, text: o.everyStepOfEvery, sample: <Corrections />,
+    name: top.operations, title: b.howDoWeSee, text: o.everyStepOfEvery,
     gets: [o.liveDashboardsPerUse, o.aIGatewayInYour, o.improvementBacklog],
     items: [
       { name: b.tracingAndObservability, text: b.everyRunRecordedStep, parts: [b.inputs, b.sources, b.modelAndToolCalls, b.approvals, gap.cost, b.time, b.outcome] },
@@ -62,12 +61,11 @@ function Builds({ items, id }: { items: readonly Item[]; id: string }) {
 
 export default function Offer({ v }: { v: Layout }) {
   const d = v === 'd';
-  const tabs = offerings.map(({ name, title, text, gets, items, sample }, i) => ({
+  const tabs = offerings.map(({ name, title, text, gets, items }, i) => ({
     name, title, text, gets: [[o.youGet, gets]] as const,
     points: d ? [] : items.map((x) => x.name),
     pointsLabel: d ? undefined : b.whatWeBuild,
-    sample: d ? sample : undefined,
-    picture: d ? <Builds items={items} id={`builds-${i + 1}`} /> : sample,
+    picture: d ? <Builds items={items} id={`builds-${i + 1}`} /> : undefined,
   }));
   return (
     <StudioSection v={v} id={d ? 'build' : 'offer'} core chapter={b.whatWeDo} eyebrow={b.whatWeDo} title={o.takeAIFromOne} lead={o.scalingAIBreaksIn}>
