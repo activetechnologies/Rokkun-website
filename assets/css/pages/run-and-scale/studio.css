@@ -271,3 +271,5 @@ html.v-m body #rokkun .rcp-t b{background-image:var(--ds-a)}
 html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}}
 @media (min-width:600px) and (max-width:980px){html.v-m body :is(.sp4,.rm4,.sh4,.rn4,.tr4){max-width:none;padding:32px}
 html.v-m body :is(.st4,.yo4,.nd4,.nt4,.ci4){max-width:none}}
+/* small laptops: the picture is drawn smaller, so its words are set larger */
+@media (min-width:981px) and (max-width:1180px){html.v-d body #gap #mxs text{font-size:13.5px;letter-spacing:-.35px}}

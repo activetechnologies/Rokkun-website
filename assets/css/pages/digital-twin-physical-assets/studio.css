@@ -100,3 +100,5 @@ html.v-m body #uses .pb-go{background:#EAF0FF}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body #hood .uhd-h{grid-template-columns:40px minmax(0,1fr) auto 36px}
 html.v-d body #value .xp3-b,html.v-d body #value .xp3-tz{padding-inline:24px}}
 @media (min-width:1181px){html.v-d body #hood .uhd-g{min-height:202px}}
+/* hover: the tint keeps 16px of room beside the words, which stay on the same left edge */
+html.v-d body #twin .t3-ddb{margin-left:-16px;padding-left:16px}

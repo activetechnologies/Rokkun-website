@@ -7,3 +7,5 @@ html.v-d body section .fx-card,html.v-d body section :is(.rq-in,.rq-bin){box-sha
 html.v-d body section .rq-bin{transition:background-color .3s}
 @media (hover:hover) and (min-width:981px){html.v-d body section .rq-bin:hover{background-color:#F1F6FF}
 html.v-d body section .fx-i>button:hover b{color:#143DB2}}
+/* hover: the tint keeps 16px of room beside the words */
+html.v-d body #loop .rq-c{padding-inline:16px}
