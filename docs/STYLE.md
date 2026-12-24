@@ -34,8 +34,8 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 
 - At least one white section lies between the two coloured ones.
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
-- Hero: deep ribbed blue on the homepage only. Inner pages have a flat light apricot banner (`#FFF1CF`), without ribs, over
-  which cream, mustard and deeper apricot washes keep moving (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
+- Hero: deep ribbed blue on the homepage only. Inner pages have a flat light apricot banner (`#FFF7E6`), without ribs, over
+  which white, mustard and deeper apricot washes keep moving (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
 - Closing section: white, with the page's own faint pattern behind a white card. Footer: pale sky on every page.
 
 ## Colour
