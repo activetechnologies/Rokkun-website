@@ -1,4 +1,4 @@
-/** The homepage on phones: MOVE, For tech startups and the case studies change in place, and the page never moves by itself. */
+/** The homepage on phones: For tech startups and the case studies change in place, and the page never moves by itself. */
 import { expect, test, type Page } from '@playwright/test';
 
 const height = (page: Page) => page.evaluate(() => document.documentElement.scrollHeight);
@@ -10,15 +10,6 @@ for (const [width, tall] of [[320, 640], [390, 844], [430, 932]] as const) {
     await page.evaluate(() => document.fonts.ready);
     const start = await height(page);
 
-    const steps = page.locator('.mwn button'), open = page.locator('.mwc > li.vis');
-    await steps.nth(2).click();
-    await expect(open).toHaveCount(1);
-    await expect(open.locator('h3')).toHaveText('Prove it on live work.');
-    await expect(steps.nth(2)).toHaveAttribute('aria-current', 'true');
-    await page.locator('.mwx').click();
-    await expect(open.locator('h3')).toHaveText('Scale what works.');
-    await expect(page.locator('.mwx')).toContainText('Back to Measure');
-
     for (const k of [2, 1, 0]) {
       const name = page.locator('.trt h3 button').nth(k);
       await name.click();
@@ -27,8 +18,7 @@ for (const [width, tall] of [[320, 640], [390, 844], [430, 932]] as const) {
       await expect(page.locator('.trt').nth(k).locator('a.lk')).toBeVisible();
     }
 
-    const tabs = page.locator('#work .pg'), story = page.locator('#work .fr');
-    expect((await tabs.boundingBox())!.y).toBeLessThan((await story.boundingBox())!.y);
+    const tabs = page.locator('#work .pg');
     await tabs.locator('button').nth(1).click();
     await expect(page.locator('#work .se.vis h3')).toHaveText('A CRM the firm owns, in place of one it rented.');
     await expect(page.locator('#work .se.vis')).toHaveCount(1);
@@ -59,5 +49,17 @@ test('with motion on, every part of the phone homepage is shown once it is reach
   for (let y = 0; y < end; y += 500) { await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y); await page.waitForTimeout(120); }
   await expect(page.locator('.pre')).toHaveCount(0);
   expect(await height(page)).toBe(end);
+  await page.close();
+});
+
+test('Who we are: the figures count up and end on their real value', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const who = page.locator('#who'), figures = who.locator('.fc b');
+  const go = (part: number) => who.evaluate((s: HTMLElement, p) => scrollTo({ top: s.offsetTop + p * (s.offsetHeight - innerHeight), behavior: 'instant' }), part);
+  await go(0);
+  await expect(figures.nth(2)).toHaveText(/^0\s*\+$/);
+  await go(1);
+  await expect(figures).toHaveText([/^19\s*\+$/, /^9\.2\s*\/10$/, /^100\s*\+$/]);
   await page.close();
 });

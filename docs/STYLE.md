@@ -234,20 +234,18 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 
 ## The homepage on phones (24 Dec 2026)
 
-Designed for phones (640px and below), not the desktop layout made narrow. Tablets keep their own layout. Files: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js`,
-and the phone part of the case studies in `12-page.js`; tested in `tests/home-phone.spec.ts`. The words are the same as on desktop.
+The same components as on tablets, in one column; what is special to phones is the movement. Files: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js` and the phone
+parts of `12-page.js`; tested in `tests/home-phone.spec.ts`. A version with other components for phones (one MOVE card with letters, startup sheets without gaps, facts in one row)
+was built and turned down: it read as running text (Akshay, 24 Dec 2026).
 
-- **Edge to edge (Akshay, 24 Dec 2026):** Who we are, the MOVE card and the three startup sheets run from one side of the screen to the other; their words keep 20px from the side. No dashed line around these sections.
-- **Who we are:** one screen, the statement as large as the screen is wide (9.6vw, 42px at most). Its words come in as the visitor scrolls, without holding the page.
-- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun.
-- **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
-- **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
-- **Case studies:** the names stand above the picture.
-- **Insights:** one white sheet, one paper per row.
-- **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the large MOVE letter, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
+- **Edge to edge (Akshay, 24 Dec 2026):** Who we are and the MOVE sheets run from one side of the screen to the other; their words keep 20px from the side. The three startup tiles have 8px around and between them, so they still read as tiles. No dashed line around these sections.
+- **Who we are:** the scene holds while the visitor scrolls: words rise one by one, the blue runs through them, the picture drifts behind, the facts come in from the side and count up.
+- **Rokkun MOVE™:** each sheet steps back while the next one covers it, and its large letter climbs up.
+- **For tech startups:** the tiles arrive one after another; the chosen one opens in place and the others slide.
+- **Everywhere else:** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** no mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
 - **Footer:** the large wordmark runs off the lower edge as on desktop; "All rights reserved." has its own line.
-- **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
+- **How to move things:** animate position and opacity (`transform`, `opacity`); the cut edge of a startup tile is the one exception. A choice never changes the height of the page. Never size anything from the
   window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
 
 ## The inner page, section by section
