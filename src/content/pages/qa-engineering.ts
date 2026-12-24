@@ -301,12 +301,10 @@ export const content = {
       signedContractToFirst: "Signed contract to first standup in five business days. A fixed fee for a scoped automation build, or a monthly QA team that tests every release with you.",
     },
     contact: {
-      relatedLead: "Releases slowed by infrastructure?",
       yourNextStep: "Your next step",
       bringUsYourNext: "Bring us your next release, or the bug that got away.",
       aQASpecialistWill: "A QA specialist will look at how you ship today, what we'd automate first and what it would take to release with confidence. If your tests are in better shape than you think, we'll say so.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      needTheProductBuilt: "Need the product built as well?",
     },
     dk: {
       openChapters: "Open chapters",

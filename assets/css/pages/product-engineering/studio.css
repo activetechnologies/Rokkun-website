@@ -9,7 +9,7 @@ html.v-d body #design :is(.dsn-w,.rgx-c){box-shadow:var(--ds-c)}
 html.v-d body #reeng .rgx-l{padding-left:0}
 html.v-d body #reeng .rgx-s{border-color:var(--ln)}
 html.v-d body #reeng .rgx-s>button{padding-inline:24px 12px}
-html.v-d body #reeng .rgx-d>div{padding-left:60px}
-@media (hover:hover) and (min-width:981px){html.v-d body section :is(.dsn-l li,.rgx-s>button):hover{background-color:#F1F6FF}
+html.v-d body #reeng .rgx-d>div{padding-left:52px}
+@media (hover:hover) and (min-width:981px){html.v-d body section .rgx-s>button:hover{background-color:#F1F6FF}
 html.v-d body section :is(.dsn-l li:hover h3,.rgx-s>button:hover b){color:#143DB2}}
 @media (min-width:600px) and (max-width:980px){html.v-m body :is(#build .pwm,#design .dsn-w){max-width:none}}

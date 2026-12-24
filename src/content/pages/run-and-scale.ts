@@ -549,8 +549,6 @@ export const content = {
       whereWillAIPay: "Where will AI pay back next?",
       everyScaledUseCase: "Every scaled use case points to the next one. Bring us the next process, and we'll measure it against the same baseline.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      backToPutAI: "Back to Put AI to work",
-      startTheNextCycle: "Start the next cycle: AI strategy",
     },
     offer: {
       takeAIFromOne: "Take AI from one team to many, safely.",

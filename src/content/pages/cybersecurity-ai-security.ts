@@ -441,12 +441,10 @@ export const content = {
       signedContractToFirst: "Signed contract to first standup in five business days. A fixed fee for a scoped review or audit readiness, or a monthly team that keeps you secure as you grow.",
     },
     contact: {
-      relatedLead: "How we protect client work?",
       yourNextStep: "Your next step",
       bringUsTheQuestionnaire: "Bring us the questionnaire, or the feature that worries you.",
       aSecuritySpecialistWill: "A security specialist will tell you where you are exposed, what we'd fix first and what it would take to pass your next review. If you are in better shape than you think, we'll say so.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      buildingTheAIFeature: "Building the AI feature as well?",
     },
     dk: {
       openChapters: "Open chapters",

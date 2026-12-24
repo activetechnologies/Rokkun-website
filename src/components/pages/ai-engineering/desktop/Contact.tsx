@@ -1,7 +1,5 @@
 /* ai-engineering · desktop · section "contact". Words live in src/content/pages/ai-engineering.ts. */
 import { content } from '@/content/pages/ai-engineering';
-import { href } from '@/lib/href';
-import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -31,28 +29,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span className="nxc-q">
-              <span>{c.contact.isYourDataThe}
-              </span>{" "}
-              <a href="/tech-startups/data-engineering" className="lk">
-                <span>{c.offer.dataEngineering}
-                </span>{" "}
-                <b aria-hidden="true">{"→"}
-                </b>
-              </a>
-            </span>
-            <span className="nxc-q">
-              <span>{c.contact.relatedLead}
-              </span>{" "}
-              <a href={href('qa-engineering')} className="lk">
-                <span>{routeById('qa-engineering').title}
-                </span>{" "}
-                <b aria-hidden="true">{"→"}
-                </b>
-              </a>
-            </span>
           </p>{" "}
         </div>{" "}
       </div>{" "}

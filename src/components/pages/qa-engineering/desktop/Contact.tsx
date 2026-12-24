@@ -1,7 +1,5 @@
 /* qa-engineering · desktop · section "contact". Words live in src/content/pages/qa-engineering.ts. */
 import { content } from '@/content/pages/qa-engineering';
-import { href } from '@/lib/href';
-import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -31,28 +29,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span className="nxc-q">
-              <span>{c.contact.needTheProductBuilt}
-              </span>{" "}
-              <a href="/tech-startups/product-and-software-engineering" className="lk">
-                <span>{c.offer.productAndSoftwareEngineering}
-                </span>{" "}
-                <b aria-hidden="true">{"→"}
-                </b>
-              </a>
-            </span>
-            <span className="nxc-q">
-              <span>{c.contact.relatedLead}
-              </span>{" "}
-              <a href={href('devops-cloud-engineering')} className="lk">
-                <span>{routeById('devops-cloud-engineering').title}
-                </span>{" "}
-                <b aria-hidden="true">{"→"}
-                </b>
-              </a>
-            </span>
           </p>{" "}
         </div>{" "}
       </div>{" "}

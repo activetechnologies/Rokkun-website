@@ -41,7 +41,7 @@ The two digital twin pages (physical assets, operations) share `ds/st-twin.css`:
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
 `ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
-The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). Label, headline, text, button, note and links have the same sizes and places everywhere, with 96px above and below; a list goes bottom left, under the headline.
+The next step card has one size on every page, that of the MOVE pages: 1080 wide, 448 high, 64/48 inside (Akshay, 24 Dec 2026). It holds the button and its note and no other links (Akshay, 24 Dec 2026). Label, headline, text, button and note have the same sizes and places everywhere, with 96px above and below; a list goes bottom left, under the headline.
 
 The eight For tech startups pages (24 Dec 2026) keep every section, word and graphic of staging. What they share:
 - **What we do** (`StartupOffer.tsx`): the joined tabs, each with one small sample screen, then one line and two ways on. The words are `offer` in the
@@ -190,7 +190,9 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
 
-Every box, row and tab has a hover background you can see: pale sky, never white on white and never near-white grey. The first cell of a row keeps the same space inside as the others (Akshay, 24 Dec 2026).
+Boxes, cards, tabs, logos, table rows and numbered lists beside a graphic have a hover background you can see: pale sky, never white on white and never near-white grey. **Small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list) have none**: they are read, not chosen. The blue line belongs to boxes; rows of plain text, such as a numbered list, only tint. The tint never touches the words: at least 16px of room left and right, also in the first cell of a row (Akshay, 24 Dec 2026).
+
+Names in a list you pick from (`.rk-pick`) are 20px on every page, also when the name is a sentence.
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 

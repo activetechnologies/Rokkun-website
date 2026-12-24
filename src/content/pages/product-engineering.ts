@@ -577,7 +577,6 @@ export const content = {
       seeSecurityAndCompliance: "See security and compliance",
     },
     contact: {
-      relatedLead: "Testing as you ship?",
       yourNextStep: "Your next step",
       bringUsTheIdea: "Bring us the idea, the roadmap or the codebase.",
       aSpecialistWillTell: "A specialist will tell you what it would take, what we'd build first and how we'd keep it fast to change. If you don't need us, we'll say so.",

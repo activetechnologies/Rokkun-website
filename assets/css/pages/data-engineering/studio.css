@@ -2,5 +2,5 @@
 /* Stage by stage: three joined tabs on white, the blue line under the chosen one over its full width */
 html.v-d body section .sg-s{background:#fff}
 html.v-d body section .sg-s:is(:first-of-type,:last-of-type)::before{left:0;right:0}
-@media (hover:hover) and (min-width:981px){html.v-d body section .sg-s:hover,html.v-d body section .sg-ls li:hover{background-color:#F1F6FF}
+@media (hover:hover) and (min-width:981px){html.v-d body section .sg-s:hover{background-color:#F1F6FF}
 html.v-d body section .sg-s:hover b{color:#143DB2}}

@@ -306,12 +306,10 @@ export const content = {
       signedContractToFirst: "Signed contract to first standup in five business days. A fixed fee for a scoped build, or a monthly team for a platform that keeps growing.",
     },
     contact: {
-      relatedLead: "Securing it too?",
       yourNextStep: "Your next step",
       bringUsYourSetup: "Bring us your setup and the release you are worried about.",
       aCloudSpecialistWill: "A cloud specialist will tell you what it would take, what we'd fix first and what it would cost to run. If your current setup will do for now, we'll say so.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      runningAIFeaturesOn: "Running AI features on this platform?",
     },
     dk: {
       openChapters: "Open chapters",
