@@ -265,6 +265,15 @@ export const plan: PagePlan = {
       "src": "css/pages/ai-strategy/studio.css"
     },
     {
+      "kind": "css",
+      "src": "ds/st-lead.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-faq.css",
+      "media": "(min-width:981px)"
+    },
+    {
       "kind": "js",
       "src": "ds/st-tabs.js"
     },
@@ -274,7 +283,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "ds/st-squares.js"
+      "src": "ds/st-mosaic.js"
     },
     {
       "kind": "js",

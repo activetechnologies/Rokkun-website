@@ -68,7 +68,7 @@ export default function Offer({ v }: { v: Layout }) {
     picture: d ? <Builds items={items} id={`builds-${i + 1}`} /> : undefined,
   }));
   return (
-    <StudioSection v={v} id={d ? 'build' : 'offer'} core chapter={b.whatWeDo} eyebrow={b.whatWeDo} title={o.takeAIFromOne} lead={o.scalingAIBreaksIn}>
+    <StudioSection v={v} id={d ? 'build' : 'offer'} core under chapter={b.whatWeDo} eyebrow={b.whatWeDo} title={o.takeAIFromOne} lead={o.scalingAIBreaksIn}>
       <StudioTabs tabs={tabs} />
       <p className="stb-n">
         <span><b>{b.sizedToWhereYou}</b> {b.mostClientsStartWith}</span>

@@ -1,6 +1,6 @@
 /* Studio theme: section styles the stage pages share (docs/STYLE.md, "The inner page, section by section"): banner words, Why Rokkun, questions,
    next step and one scale of sizes. Loaded after st-inner.css and the shared pieces, before the page's own studio.css. */
-/* next step: the field of squares behind the card (ds/st-squares.js) */
+/* next step: the data mosaic behind the card (ds/st-mosaic.js) */
 html body #contact .nx-sq{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* why leaders choose us, on phones: a plain white panel, no paper receipt */
 html.v-m .rcp{margin-top:40px;padding:0}
