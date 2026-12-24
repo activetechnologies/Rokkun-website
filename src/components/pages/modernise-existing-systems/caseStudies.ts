@@ -6,6 +6,7 @@ const c = content.sections;
 
 export const caseStudies: CaseStudiesProps = {
   id: 'proof',
+  studio: true,
   eyebrow: c.proof.caseStudies,
   title: c.proof.oldSystemsReplaced,
   intro: c.proof.aCRMRebuilt,
