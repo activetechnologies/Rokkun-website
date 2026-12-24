@@ -22,8 +22,8 @@ Styles that more than one stage page needs are in `ds/st-sections.css` (banner w
 after the other `st-` files and before the page's `studio.css`. When a page needs a style another page has, move it there; never copy it.
 
 Second page: Data and systems (24 Dec 2026, waiting for approval). It shows how a page keeps its own graphics: the words, the layout with text beside
-the graphic, and the graphics themselves stay as they were; only colours, type, corners and stages change. A graphic stands on a blue stage (`.ds-stage`:
-sky, deep or pale), and the headline and words stand beside it. It has no MOVE section: one line in the banner
+the graphic, and the graphics themselves stay as they were; only colours, type, corners and stages change. The headline and words stand beside
+the graphic, which is a white card or stands on pale cream. It has no MOVE section: one line in the banner
 says which step this is. These styles are the page's own until approved.
 
 ## Character
@@ -95,7 +95,7 @@ Phone: the hero, 32 (headlines and facts), 28 (next step and phase names), 24, 2
 The lead line beside a headline is Space Grotesk 500 in navy. Beside a graphic, the headline stands
 in the left column with the words (see "Side by side").
 
-Text is left aligned. Text beside a panel starts at the panel's top, never centred against it.
+Text is left aligned. In a side by side section the words are centred on the graphic; elsewhere text beside a panel starts at the panel's top.
 
 ## Spacing
 
@@ -149,7 +149,9 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Picker (`Picker.tsx`, `ds/st-picker.css`, `ds/st-picker.js`):** one short answer for each of a few choices, such as what the CEO, CFO, CMO, CTO and COO each get (approved 24 Dec 2026). The answer stands on a `#EAF0FF` panel: a 13px label, then one sentence of about ten words in the 24px name size (20 on phones). The choices are joined in one row under it, on white with hairlines, in 20px (16 on phones). The chosen one is solid button blue with white words, and the blue slides from one to the next. All answers share one height. Use it for three to five short names, one sentence each; anything longer is Phases or rows.
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
 - **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
-- **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, one sentence, then 32px below it a figure, list or link if there is one. The right column holds the graphic. Columns 10 to 13, 48px apart, both starting on one line. The headline never runs above the graphic, because that leaves the left column empty.
+- **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, one sentence, then 32px below it a figure, list or link if there is one. The right column holds the graphic. Two equal columns 64px apart (10 to 13 for a wide table); the shorter column is centred on the taller one. The headline never runs above the graphic, because that leaves the left column empty.
+- **Behind a graphic:** never blue. A graphic that is a sheet or a table is a white card: 1px navy line at 8%, soft shadow `0 24px 48px -16px rgba(23,44,80,.16)`, no frame around it. A graphic made of blocks stands on the pale cream `#FFF7E6`, a lighter tone of the banner. Blue stays for the one thing that matters: the active block, the ticks, the thin line.
+- **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. At the page's own sizes a graphic looks crowded.
 - **Steps (How it runs):** one flow on white. A single blue line runs through the steps, with a small square where each one starts. No coloured panels.
 - **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.
 - **Facts row:** three equal cells between two lines. The same on every page.

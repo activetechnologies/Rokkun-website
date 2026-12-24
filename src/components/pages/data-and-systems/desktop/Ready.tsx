@@ -30,7 +30,7 @@ export default function Ready() {
               <li><b>{c.theGate}</b> {c.toTheNextStage} <a href={href('put-ai-to-work')} className="lk"><span>{c.putAIToWork}</span> <b aria-hidden="true">→</b></a></li>
             </ul>
           </div>
-          <div className="ds-stage deep">
+          <div className="ds-stage">
             <div className="doc" id="doc" role="group" aria-label={c.readinessSignOffWith}>
               <ol className="doc-l">
                 {conditions.map(([name, text, evidence]) => (

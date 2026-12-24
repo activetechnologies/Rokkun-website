@@ -45,7 +45,7 @@ export default function Scope() {
             <p className="st-t" data-rv="">{c.weDontStartWith}</p>
             <p className="st-t" data-rv="">{c.theSecondUseCase}</p>
           </div>
-          <div className="ds-stage pale">
+          <div className="ds-stage warm">
             <div className="ig" id="ig" role="group" aria-label={c.illustrationUseCase1}>
               <UseCase {...cases[0]} />
               <div className="ig-links" aria-hidden="true"><i /><i /><i /></div>
