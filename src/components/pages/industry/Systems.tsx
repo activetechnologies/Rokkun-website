@@ -22,9 +22,9 @@ export default function Systems({ c, data, icons }: { c: IndustryContent['system
           <div className="sg-c"><div><p className="sg-t">{s.assistant}</p><ol>{s.steps.map((x) => <li key={x}>{x}</li>)}</ol></div></div>
           {side(3)}
         </div>
-        <div className="sy-l" id="data"><h3>{data.heading}</h3><p>{data.intro}</p></div>
+        <div className="sy-l" id="data"><h3 className="h2">{data.heading}</h3><p className="st-lead">{data.intro}</p></div>
         <ul className="lw" style={{ '--c': data.laws.length } as CSSProperties} data-st="">
-          {data.laws.map((l) => <li key={l.region} className="rk-hv"><h3>{l.law}</h3><p className="hc-lbl">{l.region}</p><p>{l.text}</p></li>)}
+          {data.laws.map((l) => <li key={l.region} className="st-cell"><h3>{l.law}</h3><p className="hc-lbl">{l.region}</p><p>{l.text}</p></li>)}
         </ul>
         <div className="sy-f"><p>{s.note}</p><div><MoreLink to={href('private-and-sovereign-ai')}>{s.sovereign}</MoreLink><MoreLink to={href('trust-and-security')}>{s.trust}</MoreLink></div></div>
       </div>

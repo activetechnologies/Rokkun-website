@@ -23,6 +23,10 @@ First page done: AI strategy (approved 24 Dec 2026). Use it as the example: "The
 Styles that more than one stage page needs are in `ds/st-sections.css` (banner words, Why Rokkun, questions, next step, the size fixes). It loads
 after the other `st-` files and before the page's `studio.css`. When a page needs a style another page has, move it there; never copy it.
 
+Pages with one layout for every screen (White papers, the Industries overview) have no `v-d` or `v-m` class, so many rules of the shared files do not
+reach them. They add `ds/st-single.css` after `ds/st-sections.css`: the same headings, next step card and pop-ups, by screen width. The industry
+pages load it too; what the eight industries and their overview share is in `assets/css/pages/industries/studio.css`.
+
 Second page: Data and systems (approved 24 Dec 2026). Use it as the example for a page that has its own graphics. The sections, their
 order, the full text and the graphics stay as they are on staging; only colours, type, corners, lines and spacing change. It has no MOVE
 section: one line in the banner says which step this is.

@@ -37,7 +37,6 @@ function pageData(id: IndustryId) {
 const Data = ({ id }: { id: IndustryId }) => (
   <script type="application/json" id="hcData" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageData(id)).replace(/</g, '\\u003c') }} />
 );
-const pattern = <canvas id="hcC" aria-hidden="true" />;
 
 export function DesktopIndustry({ id }: { id: IndustryId }) {
   const c = industryContent[id];
@@ -46,7 +45,7 @@ export function DesktopIndustry({ id }: { id: IndustryId }) {
     <>
       <main id="main">
         <Hero name={c.name} {...c.hero} />
-        <Problem c={c.problem} icons={g.problem} />
+        <Problem c={c.problem} />
         <UseCases c={c.useCases} drawings={g.drawings} />
         <Software c={c.software} />
         <Control c={c.control} />
@@ -55,7 +54,7 @@ export function DesktopIndustry({ id }: { id: IndustryId }) {
         <Founders c={c.founders} />
         <Why {...c.why} />
         <Faq c={c.faq} />
-        <Closing {...c.closing} pattern={pattern} />
+        <Closing {...c.closing} />
       </main>
       <Data id={id} />
     </>
@@ -71,7 +70,7 @@ export function MobileIndustry({ id }: { id: IndustryId }) {
     <>
       <main id="main" className="im">
         <Hero name={c.name} {...c.hero} />
-        <MobileProblem c={c.problem} icons={g.problem} />
+        <MobileProblem c={c.problem} />
         <MobileUseCases c={c.useCases} />
         <Software c={c.software} />
         <MobileControl c={c.control} />
@@ -80,7 +79,7 @@ export function MobileIndustry({ id }: { id: IndustryId }) {
         <MobileFounders c={c.founders} />
         <Why {...c.why} />
         <MobileFaq c={c.faq} />
-        <Closing {...c.closing} pattern={pattern} />
+        <Closing {...c.closing} />
       </main>
       <CaseDrawer c={c.useCases} drawings={g.drawings} />
       <ChapterBar chapters={chapters} />
