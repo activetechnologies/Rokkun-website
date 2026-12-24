@@ -7,7 +7,7 @@
 .tl::after{display:none}
 .B .tl .lk{color:#143DB2}
 .B .tx h3,.B .pin .tx h3{font-size:30px;letter-spacing:-.035em;line-height:1.16}
-@media (min-width:981px){.cfm.pin .fr::after{content:"";position:absolute;z-index:4;top:0;bottom:0;left:calc((100% + 16px)/3);width:1px;background:var(--hl)}}
+@media (min-width:981px){.cfm.pin .fr::after{content:"";position:absolute;z-index:4;top:0;bottom:0;left:calc((100% - 16px)/3 + 8px);width:1px;background:var(--hl)}}
 @media (max-width:1160px){.B .tx h3,.B .pin .tx h3{font-size:26px}
 .B .tx>div:first-child,.B .pin .tx>div:first-child{padding:26px 22px 0 26px}
 .B .tx .tl,.B .pin .tx .tl{padding:0 22px 26px 26px}}

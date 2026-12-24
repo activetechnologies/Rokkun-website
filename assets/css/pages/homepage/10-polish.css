@@ -71,6 +71,6 @@ html .B .st-side{margin-top:16px}
 @media (min-width:981px){html .B :is(.sx,.csh,.ins .top){display:grid;grid-template-columns:minmax(0,1fr) calc((100% - var(--gaps))/3);align-items:end}
 html .B .st-side{margin:0 0 6px}
 html .B .sx{--gaps:12px}
-html .B .csh{--gaps:32px}
+html .B .csh{--gaps:-8px}
 html .B .ins .top{--gaps:48px}
 html .B .st-side a.lk{margin-top:16px}}
