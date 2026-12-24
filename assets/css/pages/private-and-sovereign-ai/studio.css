@@ -49,7 +49,7 @@ html.v-d body #value .vg-t ul{gap:8px}
 html.v-d body #value .vg-t li{padding:6px 10px;border:1px solid var(--ln);background:var(--ds-w);box-shadow:none;line-height:1.4}
 html.v-d body #value .rk-stats{margin-top:64px;border-color:var(--ln)}
 html.v-d body #value .rk-cell{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:28px 32px}
-html.v-d body #value .rk-cell:first-child{padding-left:0}
+html.v-d body #value .rk-cell:first-child{padding-left:24px}
 html.v-d body #value .rk-cell+.rk-cell{border-left:1px solid var(--ln)}
 html.v-d body #value .rk-cell b{font:500 40px/1.15 var(--ds-s);letter-spacing:-.04em;color:#1D4CD0}
 html.v-d body #value .rk-cell b span{color:inherit}
@@ -75,6 +75,7 @@ html.v-d body #levels .lv-t thead th small{margin-bottom:12px;color:#3D4C68}
 html.v-d body #levels .lv-t thead th b{font-size:24px;line-height:1.2;letter-spacing:-.03em}
 html.v-d body #levels .lv-t thead th span{margin-top:12px;font-size:16px;color:#4A5872}
 html.v-d body #levels .lv-t tbody :is(th,td){padding-block:16px;padding-right:24px;border-top-color:var(--ln);font-size:16px;line-height:1.5}
+html.v-d body #levels .lv-t tbody :is(th,td){transition:background-color .3s}
 html.v-d body #levels .lv-t tbody td{padding-left:24px;color:#4A5872}
 html.v-d body #levels .lv-t :is(tbody td+td,thead th+th){border-left:1px solid var(--ln)}
 html.v-d body #levels .lv-t [data-c].on{background:#F1F6FF}
@@ -89,6 +90,7 @@ html.v-d body #levels .tk{top:3px;width:18px;height:18px;background:#1D4CD0;colo
 /* your AI journey */
 html.v-d body #journey .rkh-l{margin-top:48px}
 html.v-d body #journey .rkh-n em{background:#EAF0FF}
+html.v-d body #journey .rkh-l>li{transition:background-color .3s}
 html.v-d body #journey li h3{font-size:24px;line-height:1.2;letter-spacing:-.03em}
 html.v-d body #journey .rkh-t{margin-bottom:20px;font-size:16px;line-height:1.5}
 html.v-d body #journey .rkh-r{font-size:16px}
@@ -113,7 +115,13 @@ html.v-d #contact .nxc-k{display:grid;grid-template-columns:auto 1fr;gap:0 16px;
 html.v-d body #contact.close .nxc{min-height:448px;align-content:center}
 html.v-d body #contact{padding-inline:40px!important}}
 @media (hover:hover) and (min-width:981px){
-html.v-d body #value .vg-c:hover{background-color:#F1F6FF;background-size:100% 2px}
+/* one hover on the whole page. A cell: sky tint, blue line along the top, its name slides. A row or list point: its words turn blue and slide */
+html.v-d body #value .vg-c:hover,html.v-d body section#value .rk-cell.rk-cell:hover,html.v-d body #journey .rkh-l>li:hover{background-color:rgba(226,236,255,.55)}
+html.v-d body #value .vg-c:hover{background-size:100% 2px}
+html.v-d body section:not(#_):not(#_):not(#_) .vg-c{background-image:var(--ds-a)!important}
+html.v-d body #journey .rkh-l>li:hover h3{transform:translateX(6px)}
+html.v-d body #levels .lv-t tbody tr:hover :is(th,td:not(.on)){background:rgba(226,236,255,.55)}
+html.v-d body #levels .lv-t .rk-il:hover{color:#143DB2}
 html.v-d body #value .vg-c:hover h3{transform:translateX(6px)}
 html.v-d body #levels .uc:not([aria-pressed=true]):hover{background:#EAF0FF}
 html.v-d body #lyzr .lz-col li:hover b{transform:translateX(6px);color:#143DB2}}
