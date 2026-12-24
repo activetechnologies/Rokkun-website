@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="hero" id="top">{" "}
+    <section className="hero" id="top" data-field="sky" data-rib="84">{" "}
       <div className="wrap" style={{ "display": "flex", "flexWrap": "wrap", "gap": "48px", "alignItems": "flex-start" }}>{" "}
         <div style={{ "flex": "1 1 520px", "paddingBottom": "0" }}>{" "}
           <p className="eb" data-rv="">{c.top.aIStrategy}

@@ -127,12 +127,21 @@ var SMP=[
  ['Find · sample','<span class="tg">Sample</span><div class="sx"><div class="sx-c"><h4>Use-case portfolio, ranked</h4><ul class="rk"><li><small>1</small><span>Customer enquiry triage</span></li><li><small>2</small><span>Invoice processing</span></li><li><small>3</small><span>Sales forecasting</span></li><li><small>4</small><span>Contract review</span></li><li class="sk"><small>5</small><span>Chatbot for HR policy</span></li></ul></div></div><p class="fn">Struck from the list: anything the data can\'t support.</p>'],
  ['Test · sample','<span class="tg">Illustrative</span><div class="sx"><div class="sx-c"><h4>Tested on 200 of your past cases</h4><ul class="mt"><li>Business rules<i><b style="--w:38%"></b></i></li><li>ML model<i><b style="--w:62%"></b></i></li><li>Small LLM<i><b style="--w:78%"></b></i></li><li>Frontier LLM<i><b style="--w:92%"></b></i></li></ul><div class="mt"><div class="lg"><span>Accuracy: lower</span><span>higher</span></div></div></div></div><p class="fn">Compared on accuracy and cost per correct result. Routine cases go to a small model; hard cases to a frontier model or a person.</p>'],
  ['Fund · sample','<span class="tg">Illustrative</span><div class="sx"><div class="sx-c"><h4>Board investment case</h4><div class="kv"><div><span>Priority use case</span><b style="font-size:16px">Enquiry triage</b></div><div><span>Investment and return</span><b style="font-size:16px">Costed per stage</b></div><div><span>Payback window</span><b style="font-size:16px">Against baseline</b></div><div><span>Decision</span><b style="font-size:16px">Fund the pilot</b></div></div><h4 style="margin-top:16px">Staged roadmap</h4><ul class="gt"><li>Pilot<i style="--l:0%;--w:34%"></i></li><li>Data fixes<i style="--l:10%;--w:40%"></i></li><li>Scale-up<i style="--l:36%;--w:50%"></i></li><li>Next use case<i style="--l:62%;--w:38%"></i></li></ul></div></div><p class="fn">One decision for the board: what to fund first, and in what sequence.</p>']];
+/* the opened sample plays once, as on the desktop: figures come in row by row, the loose list sorts itself into a ranking, bars grow */
+function playSample(){
+ var EZ='cubic-bezier(.22,1,.36,1)',go=function(e,k,o){e.animate(k,Object.assign({duration:900,easing:EZ,fill:'backwards'},o))};
+ $$('.kv>div',shp).forEach(function(e,j){go(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:j*120,duration:600})});
+ $$('.mt li b,.gt li i',shp).forEach(function(e,j){go(e,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{delay:250+j*200})});
+ var r=$$('ul.rk li',shp),from=[3,1,4,0,2];
+ r.forEach(function(e,j){var y='translateY('+(r[from[j]].offsetTop-e.offsetTop)+'px)';
+  go(e,[{transform:y,opacity:0},{transform:y,opacity:1,offset:.16},{transform:y,opacity:1,offset:.5,easing:'cubic-bezier(.6,0,.2,1)'},{transform:'none',opacity:1}],{duration:1900,easing:'linear'});
+  go($('small',e),[{opacity:0},{opacity:1}],{delay:1750,duration:350})})}
 $$('.smp').forEach(function(b){b.addEventListener('click',function(){var s=SMP[+b.dataset.smp],card=b.closest('.mc')||b.closest('.pf')||b;
  if(RM){openSheet(s[0],s[1],b);return}
  var r=card.getBoundingClientRect(),mp=document.createElement('div');mp.className='mph';mp.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:20px';document.body.appendChild(mp);
  sh.classList.add('inst');openSheet(s[0],s[1],b);var pr=shp.getBoundingClientRect();shp.style.opacity=0;
  var an=mp.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'20px'},{left:pr.left+'px',top:pr.top+'px',width:pr.width+'px',height:pr.height+'px',borderRadius:'20px 20px 0 0'}],{duration:520,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'});
- an.onfinish=function(){shp.style.opacity='';shp.animate([{opacity:0},{opacity:1}],{duration:160});setTimeout(function(){mp.remove();sh.classList.remove('inst')},170)}})});
+ an.onfinish=function(){shp.style.opacity='';playSample();shp.animate([{opacity:0},{opacity:1}],{duration:160});setTimeout(function(){mp.remove();sh.classList.remove('inst')},170)}})});
 
 /* ===== role drum ===== */
 (function(){var d=$('#drum');if(!d)return;var li=$$('li',d),T=['Where AI moves the P&L, with a board-ready plan.','Investment case per priority, baseline metrics, and build-and-run costs.','Where AI lifts pipeline, conversion and customer experience.','Target architecture that scales from one agent to hundreds.','Redesigned workflows with clear human review and handoff points.'],cur=0,tm,p=$('#rlt');

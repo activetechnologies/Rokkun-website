@@ -129,3 +129,7 @@ html body section:not(#_):not(#_):not(#_) :is(.sit,.rk-pl){background-image:none
 html.v-d body section .pb-ev>.stat+.stat,html.v-d body .rkw-c{border-left:1px solid var(--ln)!important}
 html.v-d body section:not(#_):not(#_) .pill{border-radius:0!important}
 html body .hero:not(#_) h1 .hl:last-child::after{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
+/* names slide 6px to the right when their row or cell is pointed at; sentences, figures and headlines stay still */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+html.v-d body section:not(#_):not(#_):not(#_) :is(.sit h3,.qrow p,#nots p,.leave p,.fq-q,.rkw-cols h3,.pb-c h3,.way h3,.stm h3,.stb-c li,.fq-ul li){transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s!important}
+html.v-d body section:not(#_):not(#_):not(#_) :is(.sit:hover h3,.qrow:hover p,.leave:hover p,#nots>div:hover p,.fq-b:hover .fq-q,.rkw-cols li:hover h3,.pb-c:hover h3,.way:hover h3,.stm a:hover h3,.stb-c li:hover,.fq-ul li:hover){transform:translateX(6px)!important}}

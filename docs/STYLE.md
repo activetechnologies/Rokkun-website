@@ -113,6 +113,12 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
 
+Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
+
+Inner page hero: the homepage's bands of light in the pale sky colours (`data-field="sky"`, `ds/st-field.js`), leaning gently with the mouse.
+
+Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row. Tabs still change only by click.
+
 Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Everything that moves has a still version for people who ask for
 less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the page, also after a click on a tab or the menu.
 
@@ -125,7 +131,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
   edge. On phones and tablets the tabs become rows that open.
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each.
-- **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow.
+- **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`).
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
 - **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
 - **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.

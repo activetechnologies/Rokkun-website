@@ -193,3 +193,14 @@ html.v-m #faq .fit,html.v-m #faq .fcard{box-shadow:none;border:1px solid var(--l
 @media (min-width:600px){html.v-m #contact .nx-c{max-width:none}}
 html.v-m .pcs .pf .ans{margin-top:20px}
 html.v-d #outcomes #rtext{text-wrap:balance}
+/* hero: the homepage's bands of light in the sky colours (ds/st-field.js); the still sky shows where it cannot be drawn */
+html body #top.hero>canvas,html body #top.hx:not(.hero)>canvas{position:absolute;inset:0;z-index:0;display:block!important;width:100%;height:100%;pointer-events:none}
+html body #top :is(.lead,.ld){color:#172C50!important}
+html.v-d #method .mviz.wait .vcard>:not(.vhead){opacity:0}
+/* phone: the sample sheets in the theme: square, flat, blues with one yellow */
+html:not(.v-d) body :is(.sh-p,.mph,.sh-p .tg,.sx,.sx-c,.mt li i,.mt li i b,.gt li i){border-radius:0!important}
+html:not(.v-d) body .sx{background:#EAF0FF}
+html:not(.v-d) body .sx-c{box-shadow:none}
+html:not(.v-d) body .mt li i b{background:#386AF8}
+html:not(.v-d) body .gt li:nth-child(3) i{background:#C9D9FF}
+html:not(.v-d) body .gt li:nth-child(4) i{background:#FFC44D}

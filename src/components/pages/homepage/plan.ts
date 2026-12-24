@@ -25,7 +25,7 @@ export const plan: PagePlan = {
     { kind: 'footer' },
     { kind: 'js', src: 'ds/rk-nav.js' },
     { kind: 'js', src: 'ds/btn-hover-6f4a.js' },
-    { kind: 'js', src: 'js/pages/homepage/11-field.js' },
+    { kind: 'js', src: 'ds/st-field.js' },
     { kind: 'js', src: 'js/pages/homepage/12-page.js' },
     { kind: 'js', src: 'js/pages/homepage/13-move.js' },
     { kind: 'js', src: 'js/pages/homepage/14-startups.js' },
