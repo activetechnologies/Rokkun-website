@@ -200,10 +200,12 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Insights papers:** three white sheets rising from the lower edge.
 - **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on stage pages (`ds/st-squares.js`). No bars.
 
-- **Menu (`ds/st-menu.js`, proposed 24 Dec 2026):** the same items, words and links, with one picture in each menu. For enterprises: the four letters of
-  Rokkun MOVE, 84px, light to strong, fill from the bottom when the menu opens and up to the step you point at. The box of each menu carries a small
-  picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between hairlines; the one
-  you point at gets the pale tint and a 2px blue line on top. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
+- **Menu (`ds/st-menu.js`, Akshay, 24 Dec 2026):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
+  Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
+  each menu carries a picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between
+  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template: the name turns blue and one small arrow
+  square travels from link to link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
+  item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
 
 ## The inner page, section by section
 
