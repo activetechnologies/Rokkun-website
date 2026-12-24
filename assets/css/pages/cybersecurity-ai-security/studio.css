@@ -1,0 +1,14 @@
+/* cybersecurity-ai-security in the studio theme (docs/STYLE.md): this page's own sections. What the For tech startups pages share is in ds/st-startups.css. */
+/* How attacks work: five steps on one line; the answer under them in one white panel, its blue line over the full width */
+html.v-d body #attack .ak-p{box-shadow:var(--ds-c)}
+html.v-d body #attack .ak-p::before{left:0;right:0}
+html.v-d body #attack .ak-s{padding-top:12px;transition:background-color .3s}
+html.v-d body #attack .ak-nd{transition:background-color .3s}
+/* Exposure and red teaming: words on one side, the sample on the other */
+html.v-d body #exposure .tw-rl li{padding-inline:16px;border-bottom:1px solid var(--ln);transition:background-color .3s}
+html.v-d body #redteam :is(.rt-l,.rt-i){border-color:var(--ln)}
+html.v-d body #redteam .rt-card{box-shadow:var(--ds-c)}
+html.v-d body #trust .tm-ul li{transition:background-color .3s}
+@media (hover:hover) and (min-width:981px){html.v-d body section :is(.ak-s,.tw-rl li):hover{background-color:#F1F6FF}
+html.v-d body section :is(.ak-s:hover b,.tw-rl li:hover b,.rt-i>button:hover b,.tm-st li:hover b){color:#143DB2}}
+@media (max-width:980px){html.v-m body #redteam a.rk-src{display:inline;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;line-height:1.7}}

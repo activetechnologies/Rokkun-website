@@ -14,7 +14,7 @@ export default function Design() {
             </p>
             <h2 className="h2" data-rv="">{c.design.screensYourUsersGet}
             </h2>
-            <p className="dsn-i" data-rv="">{c.design.ourDesignersWorkIn}
+            <p className="dsn-i st-lead" data-rv="">{c.design.ourDesignersWorkIn}
             </p>{" "}
             <div data-rv="">
               <ol className="dsn-l">
@@ -116,7 +116,7 @@ export default function Design() {
                 </span>
               </div>
               <div className="dsn-st">
-                <div className="dsn-ph" aria-hidden="true">
+                <div className="dsn-ph st-ph" aria-hidden="true">
                   <div className="dsn-sc dsn-wf" aria-hidden="true">
                     <div className="dsn-top">
                       <span className="dsn-logo">

@@ -1,0 +1,8 @@
+/* qa-engineering in the studio theme (docs/STYLE.md): this page's own sections. What the For tech startups pages share is in ds/st-startups.css. */
+/* Where bugs get caught, and the pull request with Covlant: white cards with the theme's line and shadow */
+html.v-d body section :is(.ct-card,.cv-card){box-shadow:var(--ds-c)}
+html.v-d body section .cv-side li{transition:background-color .3s}
+@media (hover:hover) and (min-width:981px){html.v-d body section :is(.cv-side li,.ct-ln):hover{background-color:#F1F6FF}
+html.v-d body section :is(.ct-i>button:hover b,.cv-t:hover b){color:#143DB2}}
+@media (min-width:981px) and (max-width:1180px){html.v-d body section .ct-stg{padding-bottom:20px}
+html.v-d body section .ct-sl span{width:64px;text-align:center;white-space:normal;line-height:16px}}

@@ -1,5 +1,4 @@
 /* product-engineering · mobile · section "faq". Words live in src/content/pages/product-engineering.ts. */
-import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/product-engineering';
 
 const c = content.sections;
@@ -13,7 +12,7 @@ export default function Faq() {
           </span>
           <h2 className="h2 kt">{c.faq.beforeYouBringIn}
           </h2>
-          <p className="ld rv">{c.faq.straightAnswersToWhat}
+          <p className="ld rv st-lead">{c.faq.straightAnswersToWhat}
           </p>
         </div>{" "}
         <div className="fc rv" id="fc">{" "}
@@ -396,7 +395,6 @@ export default function Faq() {
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>{" "}
-        <PaperLink page="product-engineering" />
       </div>{" "}
     </section>
   );

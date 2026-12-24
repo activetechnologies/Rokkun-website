@@ -49,29 +49,6 @@ function track(el,onActive){if(!el)return;var cs=$$(':scope>article',el),ctl=$('
  ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
  upd();return{get cur(){return cur},go:go}}
 
-/* folder deck (What we do) */
-function deck(el,onActive){if(!el)return;var cs=$$(':scope>article',el),N=cs.length,ctl=$('.tc[data-t="'+el.id+'"]'),of=ctl&&$('.of',ctl),ds=ctl?$$('.dsh i',ctl):[],ord=cs.map(function(_,k){return k}),W=function(){return el.clientWidth};
- fitH(el,cs);
- function pos(r){return 'translate3d(0,'+(r*10)+'px,0) scale('+(1-r*.045).toFixed(3)+',1)'}
- function lay(){ord.forEach(function(k,r){var c=cs[k];c.style.zIndex=N-r;c.dataset.r=r;c.style.transform=pos(r);c.style.removeProperty('--rv');var b=$('.oc2-b',c);if(b)b.inert=r>0;c.setAttribute('aria-current',r?'false':'true')});
-  var f=ord[0];if(of)of.textContent=(f+1)+' of '+N;ds.forEach(function(d,k){d.classList.toggle('on',k===f)});onActive&&onActive(f)}
- function cyc(k){ord=[];for(var i=0;i<N;i++)ord.push((k+i)%N)}
- function go(k){k=(k+N)%N;if(k===ord[0])return;cyc(k);var f=cs[k];f.classList.remove('swap');f.offsetWidth;f.classList.add('swap');lay();buzz(5)}
- $$('.fold',el).forEach(function(b,k){b.addEventListener('click',function(e){if(moved){e.preventDefault();return}go(k)})});
- if(ctl)$$('[data-d]',ctl).forEach(function(b){b.addEventListener('click',function(){go(ord[0]+(+b.dataset.d))})});
- ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
- var sx=0,sy=0,dx=0,lock=0,st=0,moved=false,act=null;
- el.addEventListener('pointerdown',function(e){var c=e.target.closest('.oc2');if(!c||c!==cs[ord[0]]||e.target.closest('a'))return;act=c;sx=e.clientX;sy=e.clientY;dx=0;lock=0;moved=false;st=performance.now()});
- addEventListener('pointermove',function(e){if(!act)return;var x=e.clientX-sx,y=e.clientY-sy;if(!lock){if(Math.abs(x)<8&&Math.abs(y)<8)return;lock=Math.abs(x)>Math.abs(y)?1:2;if(lock===1){moved=true;act.classList.add('drag')}}
-  if(lock!==1)return;dx=x;act.style.transform='translate3d('+(dx*.25).toFixed(1)+'px,0,0)'},{passive:true});
- function up(){if(!act)return;var c=act;act=null;if(lock!==1){c.classList.remove('drag');return}var v=dx/Math.max(1,performance.now()-st),th=W()*.18;
-  c.classList.remove('drag');if(dx<-th||v<-.45)go(ord[1]);else if(dx>th||v>.45)go(ord[N-1]);else lay();
-  setTimeout(function(){moved=false},50)}
- addEventListener('pointerup',up);addEventListener('pointercancel',up);
- el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
- el.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(ord[1])}else if(e.key==='ArrowLeft'){go(ord[N-1])}});
- lay();return{get cur(){return ord[0]}}}
-
 /* collapsible rows */
 $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',function(){var on=!x.classList.contains('on');x.classList.toggle('on',on);b.setAttribute('aria-expanded',on)})});
 
@@ -111,59 +88,11 @@ function q(s,r){return (r||document).querySelector(s)}
 function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function seen(el,on,off){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on():(off&&off())})},{threshold:.25}).observe(el)}
 
-/* hero sample (tablet): prototype versus release candidate, alternating until tapped */
-(function(){var h=q('#aeh');if(!h)return;var bs=qa('.aeh-seg button',h),vs=qa('.aeh-v',h),st=q('.aeh-st',h),S=JSON.parse(st.dataset.s),cur=1,t=null,user=false;
- function set(k,anim){cur=k;bs.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false')});
-  vs.forEach(function(v){var tx=JSON.parse(v.dataset.v)[k],ok=JSON.parse(v.dataset.ok)[k],sp=v.querySelector('span');
-   function put(){sp.textContent=tx;v.classList.toggle('ok',ok);v.classList.toggle('no',!ok);v.classList.remove('sw')}
-   if(anim&&!RM){v.classList.add('sw');setTimeout(put,200)}else put()});
-  st.querySelector('span').textContent=S[k];st.classList.toggle('ok',k===1)}
- bs.forEach(function(b,i){b.addEventListener('click',function(){user=true;clearInterval(t);set(i,true)})});
- set(0,false);
- if(!RM&&h.offsetParent)seen(h,function(){clearInterval(t);if(!user){setTimeout(function(){if(!user)set(1,true)},900);t=setInterval(function(){if(!user)set(cur?0:1,true)},4200)}},function(){clearInterval(t)});
- else set(1,false);
-})();
-
-/* what we do: the shared deck from the engine */
-(function(){var o=q('#otr');if(o&&typeof deck==='function')deck(o,function(){})})();
-
 /* AI capabilities: accordion rows, all closed at first; one open at a time */
 (function(){var rows=qa('.cpm');rows.forEach(function(r){var b=q('.cpm-h',r);b.addEventListener('click',function(){var on=!r.classList.contains('on');
  rows.forEach(function(x){x.classList.remove('on');q('.cpm-h',x).setAttribute('aria-expanded','false')});
  if(on){r.classList.add('on');b.setAttribute('aria-expanded','true')}})})})();
-
-/* before release: the switch picks an input; the card replays top to bottom */
-(function(){var e=q('#evm');if(!e)return;var bs=qa('.evm-seg button',e),cs=qa('.evm-c',e);
- function set(k){bs.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false')});
-  cs.forEach(function(c,i){c.hidden=i!==k;c.classList.toggle('on',i===k);c.classList.remove('play')});
-  if(!RM){void cs[k].offsetWidth;cs[k].classList.add('play')}}
- bs.forEach(function(b,i){b.addEventListener('click',function(){set(i)})});
 })();
-
-/* next step: a stream of tokens; cited tokens light up and link down to their source */
-(function(){var c=q('#aecC');if(!c)return;var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),on=false,raf=0,rows=[];
- function seed(){rows=[];var gap=24,n=Math.ceil(H/gap)+1;for(var r=0;r<n;r++){var toks=[],px=-Math.random()*120;
-  while(px<W+200){var w=8+Math.random()*36;toks.push({x:px,w:w,c:Math.random()<.07});px+=w+7+Math.random()*8}
-  rows.push({y:r*gap+6,s:(r%2?.14:.09)+Math.random()*.05,t:toks})}}
- function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
- function frame(t){x.clearRect(0,0,W,H);
-  rows.forEach(function(row){var off=(t*row.s/16)%(W+200);row.t.forEach(function(k){var px=((k.x+off)%(W+200))-100;rr(px,row.y,k.w,5,2.5);
-   if(k.c){x.fillStyle='rgba(56,106,248,.45)';x.fill();x.beginPath();x.arc(px+k.w/2,row.y+13,1.8,0,6.3);x.fillStyle='rgba(242,200,148,.9)';x.fill()}
-   else{x.fillStyle='rgba(23,44,80,.06)';x.fill()}})})}
- function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);seed();if(RM||!on)frame(0)}
- function loop(t){if(!on)return;frame(t);raf=requestAnimationFrame(loop)}
- addEventListener('resize',size);size();if(!RM)seen(c,function(){if(!on){on=true;raf=requestAnimationFrame(loop)}},function(){on=false;cancelAnimationFrame(raf)});
-})();
-})();
-
-
-
-
-
-/* case studies (phone): tabs over one display card */
-(function(){var w=document.getElementById('csmx');if(!w)return;var bs=[].slice.call(w.querySelectorAll('.csm-ch button')),cs=[].slice.call(w.querySelectorAll('.csm-c'));
-function set(i,f){bs.forEach(function(b,j){var on=j===i;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;cs[j].hidden=!on});if(f)bs[i].focus()}
-bs.forEach(function(b,i){b.addEventListener('click',function(){set(i)});b.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=(i+1)%bs.length;else if(e.key==='ArrowLeft')n=(i-1+bs.length)%bs.length;if(n!==null){e.preventDefault();set(n,true)}})})})();
 
 /* gap after the demo: stacking cards rise and stack as you scroll */
 (function(){var st=$('#stk');if(!st)return;var cs=$$(':scope>article',st),N=cs.length,TOP=88;
@@ -171,25 +100,6 @@ bs.forEach(function(b,i){b.addEventListener('click',function(){set(i)});b.addEve
  $$('.sc-f[data-ok]',st).forEach(function(a){a.addEventListener('click',function(){var t=$$('#offer button.fold')[+a.dataset.ok];if(t)setTimeout(function(){t.click()},400)})});
  if(RM)return;
  job(st,function(){for(var i=0;i<N-1;i++){var depth=0;for(var j=i+1;j<N;j++){var t=cs[j].getBoundingClientRect().top,stick=TOP+j*14;depth+=CL((VH*.85-t)/(VH*.85-stick))}cs[i].style.setProperty('--s',(1-depth*.05).toFixed(4));cs[i].style.setProperty('--dk',(depth*.04).toFixed(3))}})})();
-
-/* ===== Product and software engineering · phone and tablet behaviour (runs inside the phone engine: $, $$, openSheet) ===== */
-/* what we build: a tile opens the shared bottom sheet with what we build, where AI helps, an example and next / previous parts */
-(function(){var g=document.getElementById('pmg');if(!g||typeof openSheet!=='function')return;
- var D=JSON.parse(g.getAttribute('data-pm')),L=JSON.parse(g.getAttribute('data-l')),op=null;
- function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- var AR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',AL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg>';
- function body(k){var x=D[k],h='<div class="pmsh"><p class="pmsh-l">'+esc(x.l)+'</p>'+
-  '<div class="pmsh-r"><p class="pmsh-k">'+esc(L.build)+'</p><p>'+esc(x.b)+'</p></div>'+
-  '<div class="pmsh-r"><p class="pmsh-k">'+esc(L.ai)+'</p><p>'+esc(x.a)+'</p></div>'+
-  '';
-  if(x.h)h+='<a class="tl" href="'+esc(x.h)+'"><span>'+esc(x.t)+'</span>'+AR+'</a>';
-  h+='<div class="tsh-nx">';if(k>0)h+='<button type="button" data-go="'+(k-1)+'">'+AL+'<span><small>Previous</small>'+esc(D[k-1].n)+'</span></button>';
-  if(k<D.length-1)h+='<button type="button" class="nx" data-go="'+(k+1)+'"><span><small>Next</small>'+esc(D[k+1].n)+'</span>'+AR+'</button>';return h+'</div></div>'}
- function open(k,opener){openSheet(D[k].n,body(k),opener||op);op=opener||op;var c=document.getElementById('shc');
-  [].slice.call(c.querySelectorAll('[data-go]')).forEach(function(b){b.addEventListener('click',function(){open(+b.getAttribute('data-go'))})});
-  [].slice.call(c.querySelectorAll('a.tl')).forEach(function(a){a.addEventListener('click',function(){var x=document.querySelector('#sh [data-x]');if(x)x.click()})})}
- [].slice.call(g.querySelectorAll('.pmg-b')).forEach(function(b){b.addEventListener('click',function(){op=b;open(+b.getAttribute('data-k'),b)})});
-})();
 
 /* What we build · product window (generated by pw_build.py) */
 (function(){var R=document.getElementById('pwr');if(!R)return;var PARTS=JSON.parse(R.dataset.pm);
@@ -257,17 +167,6 @@ if(document.fonts)document.fonts.ready.then(fit);fit();addEventListener('resize'
  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();setTimeout(sweep,500)}})},{threshold:.5}).observe(st);
  addEventListener('resize',function(){fit();set(p)});fit();set(30);if(document.fonts)document.fonts.ready.then(function(){set(p)});
 })();
-
-/* Technologies section, shared component (20 Dec 2026). Phone: needs the phone engine (openSheet, $, $$) in scope; append inside the engine IIFE. */
-/* 4b · technologies: filter radio group and area accordion (one open at a time) */
-(function(){var t=document.getElementById('tcx');if(!t)return;var bs=[].slice.call(t.querySelectorAll('.tch-f button'));
-function set(i,f){bs.forEach(function(b,j){var on=j===i;b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=on?0:-1});t.setAttribute('data-f',bs[i].getAttribute('data-f'));if(f)bs[i].focus()}
-bs.forEach(function(b,i){b.addEventListener('click',function(){set(i)});b.addEventListener('keydown',function(e){var k=e.key,n=null;
-if(k==='ArrowRight'||k==='ArrowDown')n=(i+1)%bs.length;else if(k==='ArrowLeft'||k==='ArrowUp')n=(i-1+bs.length)%bs.length;
-if(n!==null){e.preventDefault();set(n,true)}})});
-var rows=[].slice.call(t.querySelectorAll('.tcm'));rows.forEach(function(r){var h=r.querySelector('.tcm-h');h.addEventListener('click',function(){var on=!r.classList.contains('on');
-rows.forEach(function(x){x.classList.remove('on');x.querySelector('.tcm-h').setAttribute('aria-expanded','false')});
-if(on){r.classList.add('on');h.setAttribute('aria-expanded','true')}})})})();
 /* technologies (phone): tile opens the shared bottom sheet; the filter choice is kept between areas */
 (function(){var g=document.getElementById('txg');if(!g||typeof openSheet!=='function')return;
  var D=JSON.parse(g.getAttribute('data-tx')),F=JSON.parse(g.getAttribute('data-f')),f='all';
@@ -359,12 +258,3 @@ var $=window.$||function(s,r){return (r||document).querySelector(s)},
  new MutationObserver(fit).observe(l,{childList:true,characterData:true,subtree:true});
  addEventListener('resize',fit);fit()})();
 })();
-
-/* 16 Dec 2026: What we do deck eases to the front card's own height when it changes */
-(function(){document.querySelectorAll('.otr.deck').forEach(function(d){var h=d.offsetHeight,q=false,
- rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function fit(){q=false;d.style.height='';var n=d.offsetHeight;if(rm||Math.abs(n-h)<2){h=n;return}
-  d.style.height=h+'px';d.offsetHeight;d.style.height=n+'px';h=n;
-  clearTimeout(d._hT);d._hT=setTimeout(function(){d.style.height=''},450)}
- new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(fit)}}).observe(d,{subtree:true,attributes:true,attributeFilter:['data-r']});
- addEventListener('resize',function(){if(!d.style.height)h=d.offsetHeight})})})();

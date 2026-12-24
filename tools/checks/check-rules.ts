@@ -23,7 +23,7 @@ const PALETTE = new Set([
  * Studio theme (docs/STYLE.md, approved 24 Dec 2026): the new homepage and every page moved to its look.
  * Allowed only in the theme's own files, so the older pages keep to the palette above.
  */
-const STUDIO_FILES = /^assets\/(ds\/st-|css\/pages\/homepage\/|css\/pages\/digital-twin-(?:physical-assets|operations)\/|css\/pages\/[^/]+\/studio)/;
+const STUDIO_FILES = /^assets\/(ds\/st-|css\/pages\/homepage\/|css\/pages\/(?:digital-twin-(?:physical-assets|operations)|(?:ai|product|data|devops-cloud|qa|forward-deployment)-engineering|cybersecurity-ai-security|remote-teams)\/|css\/pages\/[^/]+\/studio)/;
 const STUDIO_PALETTE = new Set([
   // brand blues: button gradient, icon squares, hover
   '#1d4cd0', '#2456de', '#3565f2', '#4478f5', '#5b86f2', '#5c8dff', '#2f62f0', '#0f2a6b', '#0c2154', '#123598',

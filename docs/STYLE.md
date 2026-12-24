@@ -43,6 +43,14 @@ the facts row, How we work and the phone cards. Only what one page needs is in i
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
 The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). Label, headline, text, button, note and links have the same sizes and places everywhere, with 96px above and below; a list goes bottom left, under the headline.
 
+The eight For tech startups pages (24 Dec 2026) keep every section, word and graphic of staging. What they share:
+- **What we do** (`StartupOffer.tsx`): the joined tabs, each with one small sample screen, then one line and two ways on. The words are `offer` in the
+  page's content file. The samples play while they are in view (`ds/st-startups.js`); tabs change on a click only.
+- **What we build** (`ds/st-bento.js`): one bento for six pages. A page gives only its boxes and samples, in its own `bento.js`.
+- **Everything else they share** is in `ds/st-startups.css`: problem columns, Technologies, case studies, the next step, lists you pick from
+  (`.rk-pick`), the switch (`.st-sw`, the one of Run and scale) and pictures of a phone (`.st-ph`: white frame, thin line).
+- Only what one page needs is in its own `studio.css`.
+
 Read "Corrections" below before you start a page; each line was a round of changes on the first two pages.
 
 ## Corrections (Akshay, 24 Dec 2026)

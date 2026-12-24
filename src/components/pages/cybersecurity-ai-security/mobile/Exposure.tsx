@@ -13,7 +13,7 @@ export default function Exposure() {
           </span>
           <h2 className="h2 kt">{c.exposure.seeEveryRiskFix}
           </h2>
-          <p className="ld rv">{c.exposure.wePartnerWithThreatWorx}
+          <p className="ld rv st-lead">{c.exposure.wePartnerWithThreatWorx}
           </p>
         </div>{" "}
         <div className="tw twm" id="tw">{" "}

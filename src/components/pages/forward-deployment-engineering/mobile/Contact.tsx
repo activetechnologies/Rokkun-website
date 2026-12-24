@@ -7,15 +7,15 @@ const c = content.sections;
 
 export default function Contact() {
   return (
-    <section className="nx aec-m dcc-m" id="contact" data-ch="Your next step">{" "}
-      <canvas className="aec-c" id="fdC" aria-hidden="true" />{" "}
+    <section className="nx" id="contact" data-ch="Your next step">{" "}
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />{" "}
       <div className="w">
         <div className="nx-c rv">
           <span className="eb">{c.contact.yourNextStep}
           </span>
           <h2 className="h2 kt">{c.contact.bringUsTheCustomer}
           </h2>
-          <p className="ld">{c.contact.aSpecialistWillLook}
+          <p className="ld st-lead">{c.contact.aSpecialistWillLook}
           </p>
           <a className="btn" href="/contact">
             <span className="btn-lb">{c.top.discussYourProject}

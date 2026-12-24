@@ -1,7 +1,7 @@
 /* devops-cloud-engineering: the mobile layout. Section order is the page order. */
 import Top from './mobile/Top';
 import Problem from './mobile/Problem';
-import Offer from './mobile/Offer';
+import Offer from './sections/Offer';
 import Build from './mobile/Build';
 import Bill from './mobile/Bill';
 import Tech from './mobile/Tech';
@@ -19,7 +19,7 @@ export function MobilePart0() {
       <main className="m" id="m">
       <Top />
       <Problem />
-      <Offer />
+      <Offer v="m" />
       <Build />
       <Bill />
       <Tech />

@@ -9,14 +9,14 @@ export default function Trust() {
     <section className="sec" id="trust">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.trust.aIGovernanceAndAssurance}
             </p>
             <h2 className="h2" data-rv="">{c.trust.proofYourAIIs}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.trust.wePartnerWithTrustModel}
+          <p className="st-lead" data-rv="">{c.trust.wePartnerWithTrustModel}
           </p>
         </div>{" "}
         <div className="tm" id="tm">{" "}
@@ -59,7 +59,7 @@ export default function Trust() {
           </div>{" "}
           <div className="tm-g">{" "}
             <div className="tm-lf" data-rv="">
-              <div className="tm-sw" role="tablist" aria-label={c.trust.whoItIsFor}>
+              <div className="tm-sw st-sw" role="tablist" aria-label={c.trust.whoItIsFor}>
                 <button type="button" className="on" role="tab" id="tmt0" aria-selected="true" tabIndex={0} aria-controls="tmp0" data-k="0">{c.trust.forStartups}
                 </button>
                 <button type="button" className="" role="tab" id="tmt1" aria-selected="false" tabIndex={-1} aria-controls="tmp1" data-k="1">{c.trust.forEnterprises}
@@ -167,8 +167,8 @@ export default function Trust() {
                       <circle cx="42" cy="42" r="34" className="tm-rf" style={{ "--c": "213.6", "--v": "85" }} />
                       <defs>
                         <linearGradient id="tmG" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0" stopColor="#F2C894" />
-                          <stop offset=".5" stopColor="#7FD0D8" />
+                          <stop offset="0" stopColor="#143DB2" />
+                          <stop offset=".5" stopColor="#2653D5" />
                           <stop offset="1" stopColor="#386AF8" />
                         </linearGradient>
                       </defs>

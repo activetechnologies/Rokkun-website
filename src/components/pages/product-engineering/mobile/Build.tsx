@@ -12,7 +12,7 @@ export default function Build() {
           </span>
           <h2 className="h2 kt">{c.build.everyLayerOfYour}
           </h2>
-          <p className="ld rv">{c.build.oneFullStackTeam}
+          <p className="ld rv st-lead">{c.build.oneFullStackTeam}
           </p>
         </div>{" "}
         <div className="rv">
@@ -131,7 +131,7 @@ export default function Build() {
                           </div>
                         </div>
                       </div>{" "}
-                      <div className="fw-ph">
+                      <div className="fw-ph st-ph">
                         <div className="fw-pgm">
                           <div className="fw-hero pqs">
                             <p>{c.build.rentDueIn3}
@@ -155,7 +155,7 @@ export default function Build() {
                   </div>
                   <div className="pwm-sc" data-k="1">
                     <div className="fx fx-mob">
-                      <div className="fm-ph">
+                      <div className="fm-ph st-ph">
                         <div className="fm-sb">
                           <b>{c.build.s941}
                           </b>
@@ -977,7 +977,7 @@ export default function Build() {
                             </div>
                           </div>
                         </div>{" "}
-                        <div className="fw-ph">
+                        <div className="fw-ph st-ph">
                           <div className="fw-pgm">
                             <div className="fw-hero pqs">
                               <p>{c.build.rentDueIn3}
@@ -1001,7 +1001,7 @@ export default function Build() {
                     </div>
                     <div className="pw-sc" data-k="1">
                       <div className="fx fx-mob">
-                        <div className="fm-ph">
+                        <div className="fm-ph st-ph">
                           <div className="fm-sb">
                             <b>{c.build.s941}
                             </b>

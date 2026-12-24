@@ -14,7 +14,7 @@ export default function Tech() {
             </p>
             <h2 className="h2" data-rv="">{c.tech.ourSecurityStack}
             </h2>
-            <p className="tch-i" data-rv="">{c.tech.openSourceWhereIt}
+            <p className="tch-i st-lead" data-rv="">{c.tech.openSourceWhereIt}
             </p>{" "}
             <div className="tch-f" role="radiogroup" aria-label={c.tech.showTools} data-rv="">
               <span className="tch-fi" aria-hidden="true" />

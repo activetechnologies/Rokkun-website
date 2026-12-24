@@ -1,0 +1,12 @@
+/* remote-teams in the studio theme (docs/STYLE.md): this page's own sections. What the For tech startups pages share is in ds/st-startups.css. */
+/* Shape your team: the goal is a white card like the people beside it, on near-white */
+html.v-d body section .tmx-goal{border:0;background:#fff;box-shadow:var(--ds-c)}
+html.v-d body section .tmx-cp .tmx-n{box-shadow:var(--ds-c)}
+/* Time zones: the list's rows tint across their full width */
+html.v-d body section .hrx-l{padding-left:0}
+html.v-d body section .hrx-i>button{padding:14px 12px 14px 24px}
+html.v-d body section .hrx-card{box-shadow:var(--ds-c)}
+html.v-d body section .hrx-ev li{transition:background-color .3s}
+@media (hover:hover) and (min-width:981px){html.v-d body section :is(.tmx-cp .tmx-n,.hrx-ev li,.tmx-wh p):hover{background-color:#F1F6FF}
+html.v-d body section :is(.hrx-i>button:hover b,.tmx-cp .tmx-n:hover b){color:#143DB2}}
+@media (max-width:980px){html.v-m body #team .tmx-goal{border:0;background:#fff;box-shadow:var(--ds-c)}}

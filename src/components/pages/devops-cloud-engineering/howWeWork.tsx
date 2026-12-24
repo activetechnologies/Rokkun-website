@@ -5,6 +5,7 @@ import type { HowWeWorkProps } from '@/components/shared/HowWeWork';
 const c = content.sections;
 
 export const howWeWork: HowWeWorkProps = {
+  under: true,
   id: 'feature',
   eyebrow: c.feature.howWeWork,
   title: c.feature.fourStepsFromA,

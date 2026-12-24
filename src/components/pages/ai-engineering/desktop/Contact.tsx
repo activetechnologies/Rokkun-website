@@ -7,17 +7,17 @@ const c = content.sections;
 
 export default function Contact() {
   return (
-    <section className="close mos aec" id="contact" data-in="">{" "}
-      <canvas className="aec-c" id="aecC" aria-hidden="true" />{" "}
+    <section className="close" id="contact" data-in="">{" "}
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
-        <div className="nxc-l">
+        <div>
           <p className="eb">{c.contact.yourNextStep}
           </p>
           <h2>{c.contact.bringUsTheFeature}
           </h2>
         </div>{" "}
-        <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.anAISpecialistWill}
+        <div>{" "}
+          <p className="nxc-t st-lead">{c.contact.anAISpecialistWill}
           </p>{" "}
           <div className="nxc-a">
             <a href="/contact" className="btn">
@@ -33,22 +33,26 @@ export default function Contact() {
           <p className="nxc-n">{c.contact.a30MinuteConversation}
           </p>{" "}
           <p className="nxc-k">
-            <span>{c.contact.isYourDataThe}
+            <span className="nxc-q">
+              <span>{c.contact.isYourDataThe}
+              </span>{" "}
+              <a href="/tech-startups/data-engineering" className="lk">
+                <span>{c.offer.dataEngineering}
+                </span>{" "}
+                <b aria-hidden="true">{"→"}
+                </b>
+              </a>
             </span>
-            <a href="/tech-startups/data-engineering" className="lk">
-              <span>{c.offer.dataEngineering}
+            <span className="nxc-q">
+              <span>{c.contact.relatedLead}
               </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('qa-engineering')} className="lk">
-              <span>{routeById('qa-engineering').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
+              <a href={href('qa-engineering')} className="lk">
+                <span>{routeById('qa-engineering').title}
+                </span>{" "}
+                <b aria-hidden="true">{"→"}
+                </b>
+              </a>
+            </span>
           </p>{" "}
         </div>{" "}
       </div>{" "}

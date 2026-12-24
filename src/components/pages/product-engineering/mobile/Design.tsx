@@ -12,7 +12,7 @@ export default function Design() {
           </span>
           <h2 className="h2 kt">{c.design.screensYourUsersGet}
           </h2>
-          <p className="ld rv">{c.design.ourDesignersWorkIn}
+          <p className="ld rv st-lead">{c.design.ourDesignersWorkIn}
           </p>
         </div>{" "}
         <div className="rv">
@@ -26,7 +26,7 @@ export default function Design() {
               </span>
             </div>
             <div className="dsn-st">
-              <div className="dsn-ph" aria-hidden="true">
+              <div className="dsn-ph st-ph" aria-hidden="true">
                 <div className="dsn-sc dsn-wf" aria-hidden="true">
                   <div className="dsn-top">
                     <span className="dsn-logo">

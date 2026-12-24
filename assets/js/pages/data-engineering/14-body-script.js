@@ -16,8 +16,7 @@ function cols(n,bx,by,w,step,h0,hs){let o='';for(let i=0;i<n;i++){const x=bx+i*s
  const f=[x,y,x+w,y+d*.58,x+w,y+d*.58-h,x,y-h],s=[x+w,y+d*.58,x+w+w*.7,y+d*.58-w*.4,x+w+w*.7,y+d*.58-w*.4-h,x+w,y+d*.58-h],t=[x,y-h,x+w,y+d*.58-h,x+w+w*.7,y+d*.58-w*.4-h,x+w*.7,y-w*.4-h];
  o+=`<g><polygon points="${f}" fill="none" stroke="#D3DAE6"/><polygon points="${s}" fill="none" stroke="#D3DAE6"/><polygon points="${t}" fill="none" stroke="#D3DAE6"/></g>`}return o}
 if($('#fglass'))$('#fglass').innerHTML=cols(5,260,400,60,120,60,40);
-const bc=['#FFF3E2','#FFF3E2','#FBEFE0','#CDEFF3','#CDEFF3','#CCDDFF','#CCDDFF','#A9C2FC','#A9C2FC','#CCDDFF','#CDEFF3','#CDEFF3','#FFF3E2','#FFF3E2'];
-
+const bc=['#FFF1CF','#FFF1CF','#FBEFE0','#EAF0FF','#EAF0FF','#CCDDFF','#CCDDFF','#A9C2FC','#A9C2FC','#CCDDFF','#EAF0FF','#EAF0FF','#FFF1CF','#FFF1CF'];
 
 $('#pnav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-sec="${n[0]}">${n[1]}</a>`).join('');
 const hdr=$('#hdr'),prog=$('#prog'),links=$$('#pnav a');
@@ -29,47 +28,6 @@ if($('#subForm'))$('#subForm').addEventListener('submit',e=>{e.preventDefault();
 function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count);if(isNaN(end))return;const t0=performance.now();
  const f=n=>{const k=Math.min(1,(n-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
-/* 1. hero readiness console */
-(()=>{const con=$('#con');if(!con)return;const cnt=(el,to,ms)=>{if(RM){el.textContent=to.toLocaleString('en-US');return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- once(con,()=>{const li=$$('#con .con-src li'),st=$('#conSt');$$('#con [data-to]').forEach(b=>cnt(b,+b.dataset.to,2600));
-  li.forEach((l,i)=>setTimeout(()=>{l.classList.add('on');setTimeout(()=>{const p=l.querySelector('.spill');p.className='spill ok';p.innerHTML=CK+p.dataset.ok},RM?0:700)},RM?0:400+i*550));
-  setTimeout(()=>{st.classList.add('ok');st.querySelector('span').textContent='Ready';con.classList.add('done')},RM?0:400+li.length*550+700)},.3)})();
-
-/* 2. sign checklist */
-(()=>{const bs=$$('.chk button'),segs=$$('.segs i'),t=$('#mtext'),cta=$('#mcta');
- const msg=['Tick the ones you recognise.','One sign. Worth a conversation.','2 of 5. Custom software is likely to pay back.','3 of 5. Custom software is likely to pay back.','4 of 5. Custom software is likely to pay back.','5 of 5. Custom software is likely to pay back.'];
- bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');const k=bs.filter(x=>x.getAttribute('aria-checked')==='true').length;segs.forEach((s,i)=>s.classList.toggle('on',i<k));t.textContent=msg[k];cta.classList.toggle('show',k>=2)}))})();
-
-/* 4. bento offerings */
-(()=>{const tiles=$$('#bento .bt');
- tiles.forEach(t=>new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){t.classList.add('seen');ob.disconnect()}}),{threshold:.3}).observe(t));
- tiles.forEach(t=>{t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
-  const btn=t.querySelector('.bt-more'),x=t.querySelector('.bt-x');
-  const set=o=>{t.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('i').textContent=o?'−':'+';if(o&&innerWidth>760)setTimeout(()=>x.focus(),300)};
-  btn.addEventListener('click',()=>set(!t.classList.contains('open')));x.addEventListener('click',()=>{set(false);btn.focus()});
-  t.addEventListener('keydown',e=>{if(e.key==='Escape'&&t.classList.contains('open')){set(false);btn.focus()}})});
- const vis=new Map();const watch=(el,on,off)=>el&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vis.get(el)){vis.set(el,1);on()}else if(!e.isIntersecting&&vis.get(el)){vis.set(el,0);off&&off()}}),{threshold:.2}).observe(el);
- const count=(el,to,ms)=>{if(RM){el.textContent=(+to).toLocaleString('en-US');return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- /* 01 system map: options appear */
- const m1=$('.m1'),tags=$$('.m1-n em');let m1t=[];
- watch(m1,()=>{m1t.forEach(clearTimeout);m1t=[];tags.forEach(t=>t.classList.remove('on'));if(RM){tags.forEach(t=>t.classList.add('on'));return}tags.forEach((t,i)=>m1t.push(setTimeout(()=>t.classList.add('on'),400+i*450)))},()=>m1t.forEach(clearTimeout));
- /* 02 old vs new: tests counting */
- const m2=$('.m2'),m2t=$('#m2T');watch(m2,()=>count(m2t,412,1800),()=>{m2t.textContent='0'});
- /* 03 reconciliation: one flag fixed */
- const m3=$('.m3'),r3=$('#m3Row'),n3=$('#m3New'),s3=$('#m3St');let m3t=[];
- const m3run=()=>{m3t.forEach(clearTimeout);m3t=[];n3.textContent='382,114';s3.className='bad';s3.textContent='1 flagged';r3.classList.add('fl');
-  if(RM){n3.textContent='382,115';s3.className='ok';s3.textContent='Match';r3.classList.remove('fl');return}
-  m3t.push(setTimeout(()=>{s3.textContent='Fixing';},1400));
-  m3t.push(setTimeout(()=>{n3.textContent='382,115';s3.className='ok';s3.textContent='Match';r3.classList.remove('fl')},2600));
-  m3t.push(setTimeout(m3run,7000))};
- watch(m3,m3run,()=>m3t.forEach(clearTimeout));
-})();
-
-/* 6. reuse blocks */
-(()=>{const r=$('#ig');if(!r)return;once(r,()=>r.classList.add('in'),.3)})();
-
-
-
 /* 9. faq (A1.2): one list, onward links, shareable answers */
 (()=>{const L=[["See the stack for your stage", "#stage"], ["See data for AI features", "#build"], ["See what you get", "#offer"], ["See our stack", "#tech"], ["See real-time data", "#build"], ["See scale what you have", "#offer"], ["See privacy and compliance", "#build"], ["See who decides what", "#feature"], ["Product and software engineering", "/tech-startups/product-and-software-engineering"], ["Discuss your project", "/contact"]];const list=$('#faqList');if(!list)return;const Q=FQ.flatMap(x=>x[1]);
  list.innerHTML=Q.map((f,i)=>`<div class="fq-i" id="faq-${i+1}"><button class="fq-b" aria-expanded="false" aria-controls="fqa${i}" id="fqb${i}"><span class="fq-q">${f[0]}</span><span class="fq-c" aria-hidden="true"></span></button><div class="fq-a" id="fqa${i}" role="region" aria-labelledby="fqb${i}"><div><p>${f[1]}</p>${L[i]?`<a class="lk" href="${L[i][1]}"><span>${L[i][0]}</span> <b aria-hidden="true">→</b></a>`:''}</div></div></div>`).join('');
@@ -78,52 +36,9 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
  const h=location.hash.match(/^#faq-(\d+)$/);if(h){const it=$('#faq-'+h[1]);if(it){set(it,true);setTimeout(()=>it.scrollIntoView({block:'center'}),300)}}
  if(!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();[...list.children].forEach((el,i)=>el.animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}),{threshold:.15});io.observe(list)}
 })();
-
-/* page 6: hero before/after toggle */
-(()=>{const m=$('#mx');if(!m)return;const bs=$$('.mx-seg button');let user=false;
- const set=v=>{m.dataset.v=v;bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v))};
- bs.forEach(b=>b.addEventListener('click',()=>{user=true;set(b.dataset.v)}));
- if(RM){set(1);return}setTimeout(()=>{if(!user)set(1)},1400)})();
 /* why now: jump to the matching option */
-(()=>{$$('a.mfit').forEach(a=>a.addEventListener('click',()=>{const b=$$('.ql-list button')[+a.dataset.opt];if(b)setTimeout(()=>b.click(),350)}))})();
-/* page 6: four options card */
-(()=>{const card=$('#qlp');if(!card)return;const bs=$$('.ql-list button');
- const V=[
- ['<div class="mo"><div class="bx old">Billing system<small>.NET, stays as it is</small></div><span class="ln"></span><span class="api">Secure API</span><span class="ln"></span><div class="bx ai">AI agent<small>reads and writes safely</small></div></div>',['Fits when it\'s stable, still supported and does the job','Every read and write is permission-checked and logged','You end up with AI working on the system you already have']],
- ['<div class="mo"><div class="mo-grid"><i class="n"></i><i class="n"></i><i class="c"></i><i></i><i></i><i></i></div></div>',['Fits when it\'s central to the business, but every change is slow','The part that hurts most goes first; the rest keeps running','You end up with a modern system, built in safe steps']],
- ['<div class="mo"><div class="bx old strk">SaaS CRM<small>per seat, rising</small></div><span class="ln"></span><div class="bx new">Your own CRM<small>your code and IP</small></div></div>',['Fits when it no longer fits how you work, or licences keep rising','Rebuilt as your own software, or moved to a product that fits','You end up owning software built around your workflows']],
- ['<div class="mo"><div class="bx old strk">Duplicate system<small>after a merger</small></div><span class="ln"></span><div class="bx">Main system<small>keeps the job</small></div><span class="arc">Old data archived</span></div>',['Fits when another system already does the same job','What\'s still needed moves across; the rest is archived','You end up with one system to run, and lower running cost']]];
- const set=i=>{bs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));const v=V[i];
-  card.innerHTML=`<div class="ql-art"><div class="ql-ui" role="img" aria-label="Illustration">${v[0]}</div></div><ol class="ql-flow">${v[1].map((t,k)=>`<li><b>0${k+1}</b>${t}</li>`).join('')}</ol>`};
- bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)})();
+(()=>{})();
 (()=>{const h=$$('.qt-hd span');$$('.qt-r:not(.qt-hd)').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.h=h[i].textContent}))})();
-
-/* hero glass columns (enterprise page theme, from page 1) */
-(()=>{const g=document.getElementById('glass');if(!g)return;let o='';const n=7,bx=110,by=760,w=76,step=112,h0=150,hs=70;
-for(let i=0;i<n;i++){const x=bx+i*step,y=by-i*18,h=h0+i*hs,d=w*.5;
- const f=[x,y,x+w,y+d*.58,x+w,y+d*.58-h,x,y-h],s=[x+w,y+d*.58,x+w+w*.7,y+d*.58-w*.4,x+w+w*.7,y+d*.58-w*.4-h,x+w,y+d*.58-h],t=[x,y-h,x+w,y+d*.58-h,x+w+w*.7,y+d*.58-w*.4-h,x+w*.7,y-w*.4-h];
- o+=`<g style="animation-delay:${i*90}ms"><polygon points="${f}" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".75"/><polygon points="${s}" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".6"/><polygon points="${t}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".85"/></g>`}
-g.innerHTML=o})();
-/* closing band, page 6: isometric blocks replaced slice by slice (strangler fig) */
-(()=>{const sec=document.getElementById('contact'),sv=document.getElementById('cubes');if(!sec||!sv)return;
- const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const PAL=[['#F2F5FE','#DCE6FE','#C9D7FB'],['#F2F5FE','#DCE6FE','#C9D7FB'],['#F2F5FE','#DCE6FE','#C9D7FB'],['#E9EFFE','#C9D7FB','#A9C2FC'],['#F1FAFB','#DDF3F5','#BFE6EA'],['#FFF8EF','#FCEBD6','#F5D8B0']];
- let cols=[],ci=0,tm=0,vis=false;
- function build(){const W=sec.clientWidth,H=sec.clientHeight,s=W<640?16:22,a=s*Math.cos(Math.PI/6);
-  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);let o='';const byCol=new Map();
-  for(let row=0,y=-s;y<H+s;row++,y+=1.5*s){const off=row%2?a:0;
-   for(let x=-a+off,c=0;x<W+a;x+=2*a,c++){const p=PAL[Math.floor(Math.random()*PAL.length)];
-    const t=[[x,y-s],[x+a,y-s/2],[x,y],[x-a,y-s/2]],l=[[x-a,y-s/2],[x,y],[x,y+s],[x-a,y+s/2]],r=[[x,y],[x+a,y-s/2],[x+a,y+s/2],[x,y+s]];
-    const k=Math.round((x+a)/a);o+=`<g data-k="${k}" style="--t:${p[0]};--l:${p[1]};--r:${p[2]}"><polygon class="t" points="${t}"/><polygon class="l" points="${l}"/><polygon class="r" points="${r}"/></g>`}}
-  sv.innerHTML=o;const gs=[...sv.querySelectorAll('g')];
-  gs.forEach(g=>{const k=+g.dataset.k;if(!byCol.has(k))byCol.set(k,[]);byCol.get(k).push(g)});
-  cols=[...byCol.keys()].sort((p,q)=>p-q).map(k=>byCol.get(k));
-  if(RM){gs.forEach(g=>g.classList.add('n'))}else{ci=0}}
- function step(){clearTimeout(tm);if(!vis||RM)return;
-  if(ci<cols.length){const slice=cols.slice(ci,ci+3);slice.flat().forEach(g=>g.classList.add('n','f'));setTimeout(()=>slice.flat().forEach(g=>g.classList.remove('f')),420);ci+=3;tm=setTimeout(step,260)}
-  else{tm=setTimeout(()=>{sv.querySelectorAll('g').forEach(g=>g.classList.remove('n'));ci=0;tm=setTimeout(step,1400)},3200)}}
- build();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();step()},200)});
- new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)step();else clearTimeout(tm)}),{threshold:.1}).observe(sec)})();
 
 /* ===== rk-why: reusable "Why Rokkun" block · v1, 9 Dec 2026 ===== */
 (()=>{const s=document.querySelector('.rkw');if(!s)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -134,7 +49,6 @@ g.innerHTML=o})();
    s.querySelectorAll('.rkw-cols li,.rkw-c').forEach((el,i)=>el.animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:700,delay:200+(i%5)*90,easing:E,fill:'backwards'}))}
   s.querySelectorAll('[data-to]').forEach(count)}),{threshold:.2}).observe(s)})();
 /* ===== /rk-why ===== */
-
 
 /* footer folding groups (phones), from the homepage */
 document.querySelectorAll('footer .ga-col h4').forEach(function(h){h.setAttribute('role','button');h.setAttribute('tabindex','0');
@@ -149,11 +63,4 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)retu
  if(el.hasAttribute('data-stagger'))[...el.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*90,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
 }),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 $$('[data-rv],[data-stagger],[data-in]').forEach(el=>io.observe(el));
-
-/* stepper: this page is stage 02 */
-(()=>{const pf=$('#steps');if(!pf)return;const _x=0,li=$$('#steps .pf-st li'),ns=$$('#steps .pf-n'),gs=$$('#steps .pf-g:not(.pf-on)');const CUR=1;let ran=false;
-const at=k=>{li.forEach((l,i)=>{l.classList.toggle('on',i<=k);l.classList.toggle('cur',i===k)});ns.forEach((n,i)=>{n.classList.toggle('on',i<=k);n.classList.toggle('cur',i===k)})};
-const run=()=>{if(ran)return;ran=true;if(RM){pf.style.setProperty('--p',CUR*.25);gs.slice(0,CUR).forEach(g=>g.classList.add('on'));at(CUR);pf.classList.add('settled');return}
- at(0);[...Array(CUR).keys()].forEach(k=>setTimeout(()=>{pf.style.setProperty('--p',(k+1)*.25);setTimeout(()=>gs[k].classList.add('on'),450);setTimeout(()=>{at(k+1);if(k===CUR-1)pf.classList.add('settled')},950)},500+k*1300))};
-new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){run();o.disconnect()}}),{threshold:.6}).observe(pf)})();
 }
