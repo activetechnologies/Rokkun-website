@@ -108,8 +108,9 @@ html.v-d body #lyzr .lz-col li b{margin-bottom:4px;transition:transform .4s var(
 html.v-d body #lyzr .lz-col li span{font-size:13px;line-height:1.5;color:#4A5872}
 html.v-d body #cases .rkc-w{margin-top:48px}
 html.v-d body #cases .rkc-b h3{font-size:24px;letter-spacing:-.03em}
-html.v-d #contact .nxc-k{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:baseline}
-/* the next step box: the size it has on the MOVE pages */
+html.v-d #contact .nxc-k{display:grid;grid-template-columns:auto 1fr;gap:0 16px;grid-auto-rows:25px;align-items:baseline}
+/* the next step box: size, type and placement as on the MOVE pages (measured against AI strategy) */
+html.v-d body #contact.close .nxc{min-height:448px;align-content:center}
 html.v-d body #contact{padding-inline:40px!important}}
 @media (hover:hover) and (min-width:981px){
 html.v-d body #value .vg-c:hover{background-color:#F1F6FF;background-size:100% 2px}
@@ -190,7 +191,7 @@ html.v-m body #lyzr .lzm-c li{padding:12px 0;border-color:var(--ln)}
 html.v-m body #lyzr .lzm-c li span{margin-top:4px;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-m body #lyzr .lzm-n{max-width:none;margin-top:32px;padding:20px 0;border:solid var(--ln);border-width:1px 0;font-size:16px;line-height:1.5;color:#4A5872}
 /* the next step box: the size it has on the MOVE pages, so each link stands close under its label and the label is part of the tap area */
-html.v-m body #contact .lr .nx6-k{margin:0;padding-top:4px;font-size:13px;line-height:18px;color:#3D4C68}
+html.v-m body #contact .lr .nx6-k{margin:0;padding-top:2px;font-size:13px;line-height:18px;color:#3D4C68}
 html.v-m body #contact .lr .tl{position:relative;min-height:22px;line-height:22px}
 html.v-m body #contact .lr .tl::before{content:"";position:absolute;inset:-22px 0 0}
 html.v-m body #cases .rkc-b h3{font-size:24px;letter-spacing:-.03em}
@@ -214,3 +215,4 @@ html.v-m body #value .src a{background:none;text-decoration:underline;text-under
 .svs li span{grid-row:2;margin-top:-4px}
 .svs li span+em{grid-area:1/2/3/3}}
 html body :is(#top,#contact) a.btn{border-radius:0!important}
+html body #contact a.btn,html body #contact .btn-lb{font-size:16px}
