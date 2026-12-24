@@ -197,7 +197,7 @@ blockquote.ct-sum{max-height:120px;overflow:auto;white-space:pre-wrap}
  .ct-ot .ab-w{grid-template-columns:minmax(0,1fr)}
  .ct-hero .ab-w{grid-template-columns:minmax(0,1fr);gap:48px}
  .ab-hero.ct-hero{padding-top:128px}
- .ab-hero.ct-hero h1{font-size:min(9vw,72px)}
+ .ab-hero.ct-hero h1{font-size:min(7.4vw,56px)}
 }
 @media (max-width:820px){
  .ct-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:16px;padding:4px;border-radius:8px;background:#F2F4F7}

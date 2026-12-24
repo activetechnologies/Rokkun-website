@@ -7,7 +7,7 @@ var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
 if(!RM){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);var t=en.target;
   if(t.hasAttribute('data-rv'))t.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:700,easing:E,fill:'backwards'});
-  if(t.hasAttribute('data-st'))[].slice.call(t.children).forEach(function(c,i){c.animate([{opacity:0,transform:'translateY(20px) scale(.98)'},{opacity:1,transform:'none'}],{duration:700,delay:i*70,easing:E,fill:'backwards'})})})},{threshold:.12});
+  if(t.hasAttribute('data-st'))[].slice.call(t.children).forEach(function(c,i){c.animate([{opacity:0,transform:'translateY(20px) scale(.98)'},{opacity:1,transform:'none'}],{duration:700,delay:i*70,easing:E,fill:'backwards'})})})},{root:document,rootMargin:'0px 0px 120px 0px'}); /* starts just below the screen: started in view, it would blink off first */
  $$('[data-rv],[data-st]').forEach(function(x){if(x.getBoundingClientRect().top<innerHeight)return;io.observe(x)})}
 var co=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;co.unobserve(en.target);var e2=en.target,to=+e2.dataset.to,suf=e2.dataset.suf||'';
  if(RM){e2.textContent=to+suf;return}var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/1300);e2.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.4});

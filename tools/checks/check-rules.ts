@@ -19,6 +19,22 @@ const PALETTE = new Set([
   // the four soft cover colours: About kit and white papers (approved 23 Dec 2026)
   '#d5e1fe', '#fbe1bd', '#cdedf0', '#d9f0dc',
 ]);
+/**
+ * Studio theme (docs/STYLE.md, approved 24 Dec 2026): the new homepage and every page moved to its look.
+ * Allowed only in the theme's own files, so the older pages keep to the palette above.
+ */
+const STUDIO_FILES = /^assets\/(ds\/st-|css\/pages\/homepage\/|css\/pages\/[^/]+\/studio)/;
+const STUDIO_PALETTE = new Set([
+  // brand blues: button gradient, icon squares, hover
+  '#1d4cd0', '#2456de', '#3565f2', '#4478f5', '#5b86f2', '#5c8dff', '#2f62f0', '#0f2a6b', '#0c2154', '#123598',
+  // sky tints: section backgrounds, panels, soft boxes, lines on blue
+  '#f1f6ff', '#f1f5ff', '#edf3ff', '#eef3ff', '#eaf0ff', '#e4edff', '#dae5ff', '#dce8ff', '#dce9ff', '#d4e8ff', '#e6f1ff', '#c9d9ff', '#c3d5ff', '#b9cfff', '#b7ccff', '#a9c4ff', '#a9cbff', '#8fb4ff', '#bfebf5', '#a8e6f2',
+  // yellow, for one accent in a picture
+  '#fff7e6', '#fff1cf', '#ffe7ae', '#ffdc94', '#ffc44d', '#e09a12',
+  // text on tints and the greys of the sample screens
+  '#3d4c68', '#33446b', '#3e4b66', '#1d2838', '#f4f7fd', '#f6f7f9', '#e6e8ed', '#dfe6f3', '#dce5f6', '#dce3ef', '#b9c4d6',
+]);
+const STUDIO_EASINGS = new Set(['.6,0,.12,1']); // two tiles trading places
 const FORBIDDEN_COLOURS = new Map([
   ['#0e1726', 'near-black ink: use navy #172C50'], ['#0a0a0a', 'near-black ink: use navy #172C50'],
   ['#f2f5fe', 'pale-blue sample background: use #F7F8FB or white'], ['#f5f7fb', 'near-grey sample background: use #F7F8FB'],
@@ -29,7 +45,7 @@ const EASINGS = new Set(['0.22,1,0.36,1', '.22,1,.36,1', '.32,.72,0,1', '0.32,0.
 
 type Hit = { rule: string; line: number; text: string };
 
-function checkCss(css: string): Hit[] {
+function checkCss(css: string, studio = false): Hit[] {
   const hits: Hit[] = [];
   const lineAt = (i: number) => css.slice(0, i).split('\n').length;
   const add = (rule: string, i: number, text: string) => hits.push({ rule, line: lineAt(i), text });
@@ -39,7 +55,7 @@ function checkCss(css: string): Hit[] {
     const hex = m[0].toLowerCase();
     if (FORBIDDEN_COLOURS.has(hex)) add('colour-forbidden', m.index, `${m[0]}: ${FORBIDDEN_COLOURS.get(hex)}`);
     else if (![3, 4, 6, 8].includes(hex.length - 1)) continue;
-    else if (!PALETTE.has(hex.length === 9 ? hex.slice(0, 7) : hex)) add('colour-off-palette', m.index, m[0]);
+    else if (!PALETTE.has(hex.length === 9 ? hex.slice(0, 7) : hex) && !(studio && STUDIO_PALETTE.has(hex))) add('colour-off-palette', m.index, m[0]);
   }
   for (const m of css.matchAll(/(?:^|[;{\s])color\s*:\s*#386af8\b/gi)) add('blue-text', m.index, 'Rokkun blue #386AF8 is never text: use #143DB2');
   for (const m of css.matchAll(/font-family\s*:\s*([^;}]+)/gi)) {
@@ -52,7 +68,7 @@ function checkCss(css: string): Hit[] {
     if (v > 0 && v < 12 && /font-size|font\s*:/.test(m[0])) add('text-under-12px', m.index, `${v}px`);
   }
   for (const m of css.matchAll(/cubic-bezier\(([^)]*)\)/gi)) {
-    if (!EASINGS.has(m[1].replace(/\s+/g, ''))) add('easing', m.index, m[0]);
+    if (!EASINGS.has(m[1].replace(/\s+/g, '')) && !(studio && STUDIO_EASINGS.has(m[1]))) add('easing', m.index, m[0]);
   }
   for (const m of css.matchAll(/(?:^|[;{\s])(?:margin|padding|gap|row-gap|column-gap)(?:-[a-z]+)?\s*:\s*([^;}]+)/gi)) {
     for (const px of m[1].matchAll(/(?<![\d.])(\d+(?:\.\d+)?)px/g)) {
@@ -77,7 +93,7 @@ for (const f of files) {
     // inline styles: style={{ color: '#..' }} and <style> strings; convert camelCase keys to CSS
     src = [...src.matchAll(/style=\{\{([^}]*)\}\}/g)].map((m) => m[1].replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase().replace(/["']/g, '').replace(/,/g, ';')).join('\n');
   }
-  for (const h of checkCss(src)) {
+  for (const h of checkCss(src, STUDIO_FILES.test(f))) {
     const k = `${f} :: ${h.rule}`;
     now[k] = (now[k] ?? 0) + 1;
     (where[k] ??= []).push(`${f}:${f.endsWith('.tsx') ? '(inline style)' : h.line} ${h.rule}: ${h.text}`);

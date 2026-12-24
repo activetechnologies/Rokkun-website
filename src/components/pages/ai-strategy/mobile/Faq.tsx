@@ -1,5 +1,4 @@
 /* ai-strategy · mobile · section "faq". Words live in src/content/pages/ai-strategy.ts. */
-import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/ai-strategy';
 
 const c = content.sections;
@@ -216,7 +215,7 @@ export default function Faq() {
                 <div className="fa-in">
                   <p>{c.faq.youReceiveAPilot}
                   </p>
-                  <a className="tl" href="#path">
+                  <a className="tl" href="#move">
                     <span>{c.faq.seeThePathForward}
                     </span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -235,7 +234,6 @@ export default function Faq() {
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>{" "}
-        <PaperLink page="ai-strategy" />
       </div>{" "}
     </section>
   );

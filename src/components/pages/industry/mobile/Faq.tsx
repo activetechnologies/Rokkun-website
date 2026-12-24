@@ -1,0 +1,28 @@
+/* Questions, phone and tablet: the site FAQ, with the two "fit" lists closed until they are wanted. */
+import { shared } from '@/content/industries/shared';
+import type { IndustryContent } from '@/content/industries/types';
+import { href } from '@/lib/href';
+import { MoreLink, Sep } from '../parts';
+
+export default function Faq({ c }: { c: IndustryContent['faq'] }) {
+  const s = shared.faq;
+  return (
+    <section className="sec grey rk-faq" id="faq">
+      <Sep />
+      <div className="wrap fq-grid">
+        <div className="fq-left">
+          <p className="eb">{s.eyebrow}</p><h2 className="h2">{s.heading}</h2><p className="fq-intro">{s.intro}</p>
+          <div className="ft">
+            <details><summary><span>{s.fit}</span><i aria-hidden="true" /></summary><ul className="fq-ul">{c.fit.map((x) => <li key={x}>{x}</li>)}</ul></details>
+            <details><summary><span>{s.notFit}</span><i aria-hidden="true" /></summary><ul className="fq-ul n"><li>{c.notFit}</li><li>{s.noTask}<a className="fq-il" href={href('ai-strategy')}>{s.noTaskLink}</a>)</li></ul></details>
+          </div>
+        </div>
+        <div className="fq-list" id="faqList" />
+      </div>
+      <div className="wrap ft-f">
+        <MoreLink to={href('contact')}>{s.ask}</MoreLink>
+        <p>{s.others}</p><MoreLink to={href('industries')}>{s.othersLink}</MoreLink>
+      </div>
+    </section>
+  );
+}

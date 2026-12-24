@@ -725,26 +725,31 @@ export const education: IndustryContent = {
     proof: 'Our team has worked on education projects, and Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
+        kind: 'idea',
         need: 'We have an idea, but no product yet.',
         answer: 'We start with the riskiest part, usually the AI, and try it with a small group of real learners. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
       {
+        kind: 'ai',
         need: 'Learners can already ask a free chatbot.',
         answer: 'We add what a chatbot doesn’t do to the product you already sell. It knows the course, remembers what each learner finds hard and makes them think before it gives the answer.',
         link: { label: 'Add AI to your product', route: 'ai-engineering' },
       },
       {
+        kind: 'demo',
         need: 'Our AI works in the demo, but not with real learners.',
         answer: 'We train and test models on your own subject, level and language, build the data pipelines behind them, and check every release for wrong answers before it goes out.',
         link: { label: 'Improve your AI', route: 'ai-engineering' },
       },
       {
+        kind: 'team',
         need: 'We need engineers who understand education.',
         answer: 'AI, product and data engineers join your team and work in your tools. The first standup is within five business days, and you can scale up or down as you grow.',
         link: { label: 'Add engineers', route: 'remote-teams' },
       },
       {
+        kind: 'live',
         need: 'We signed a big customer. Now we have to go live.',
         answer: 'We act as your forward-deployed engineers at each school group, university or training company. We connect sign-in and course data, and answer their privacy questions, while your team keeps building.',
         link: { label: 'Set up each customer', route: 'forward-deployment-engineering' },

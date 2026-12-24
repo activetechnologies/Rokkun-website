@@ -1,6 +1,0 @@
-/* rk-hero: homepage hero fills exactly one screen */
-.hx{height:auto!important;min-height:calc(100vh + 72px)!important;min-height:calc(100svh + 72px)!important}
-.hx-main{justify-content:flex-end!important;padding-top:clamp(24px,5vh,72px)!important;padding-bottom:clamp(40px,11vh,120px)!important}
-.hx-main .wrap{display:flex;flex-direction:column;height:100%;justify-content:flex-end}
-html body .hx h1{font-size:clamp(34px,min(4vw,6.6vh),56px)!important;margin-bottom:clamp(24px,5vh,56px)!important}
-@media(max-width:640px){html body .hx h1{font-size:clamp(28px,min(8vw,5.2vh),40px)!important}}

@@ -7,7 +7,7 @@ html body section#ways .wrap>.head{display:grid!important;grid-template-columns:
 html body section#ways .sh1-r>p{margin:0 0 16px;font:400 18px/1.55 Inter,Arial,sans-serif;color:#4A5872}
 html body section#ways .sh1-r>p{margin-bottom:8px!important}
 html body section#ways .sh1-r .scbtn{display:inline!important;width:auto;padding:0 0 2px!important;margin:0;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;text-align:left}
-html body section#ways .sh1-r .scbtn>span{display:inline!important}html body section#ways .sh1-r .scbtn>span>span{display:block!important;font:500 15px/1.5 Inter,Arial,sans-serif!important;color:#172C50!important}
+html body section#ways .sh1-r .scbtn>span{display:inline!important}html body section#ways .sh1-r .scbtn>span>span{display:block!important;font:500 16px/1.5 Inter,Arial,sans-serif!important;color:#172C50!important}
 html body section#ways .sh1-r .scbtn>span>span+span{display:inline-block!important;margin-left:0;color:#143DB2!important;background:var(--G) no-repeat 0 100%/0 1.5px;padding-bottom:1px;transition:background-size .4s var(--E)}html body section#ways .sh1-r .scbtn:hover>span>span+span{background-size:100% 1.5px}
 html body section#ways .sh1-r .scbtn>i{position:static!important;display:inline-block!important;margin-left:6px;width:auto!important;height:auto!important;background:none!important;color:#143DB2!important;font-style:normal;transition:transform .25s cubic-bezier(.22,1,.36,1)}
 html body section#ways .sh1-r .scbtn:hover>i{transform:translateX(4px)}

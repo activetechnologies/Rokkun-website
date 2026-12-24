@@ -1,5 +1,0 @@
-html body *,html body *::before,html body *::after{transition-timing-function:cubic-bezier(0.22,1,0.36,1)!important}
-html body a.btn,html body .nx-btn,html body .wk-ct,html body .wk-row,html body .ix-all,html body .sv-link,html body .ix-cta,html body #edge .wk-cta .link,html body .ix-all i,html body .sv-link i,html body .ix-cta i,html body #edge .wk-cta .link i,html body .lt,html body .fz-col a,html body .il-stats article{transition-timing-function:cubic-bezier(0.22,1,0.36,1)!important}
-.sv-link,.sv-link .lt,#edge .wk-cta .link{font-size:15px!important}
-#contact .nx small,#contact .nx-row small{font-size:13px!important}
-.lg-cell span{font-weight:500!important}

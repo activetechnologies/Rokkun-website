@@ -2,7 +2,7 @@
 (function(){
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var c=document.getElementById('hcC'),x=c.getContext('2d'),W,H,D,vis=false,raf;
- function size(){D=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;draw(performance.now())}
+ function size(){if(W===c.clientWidth&&H===c.clientHeight)return;D=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;draw(performance.now())}
  function rnd(a,b){var v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)}
  function draw(t){
   x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
@@ -14,7 +14,8 @@
     x.beginPath();x.arc(px,y,8,0,6.2832);x.strokeStyle='rgba(127,166,251,.34)';x.lineWidth=1.2;x.stroke();
     if(o===pick&&a>0){x.globalAlpha=.75*a;x.beginPath();x.arc(px,y,5.5*(.5+.5*a),0,6.2832);x.fillStyle=cl;x.fill();x.globalAlpha=1}}
   }}
- function loop(t){draw(t);if(vis)raf=requestAnimationFrame(loop)}
+ var half=matchMedia("(max-width:980px)").matches,odd=false; /* phones: every other frame, so scrolling stays smooth */
+ function loop(t){if(!half||(odd=!odd))draw(t);if(vis)raf=requestAnimationFrame(loop)}
  size();addEventListener('resize',size);
  if(!RM)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!vis){vis=true;raf=requestAnimationFrame(loop)}else if(!v){vis=false;cancelAnimationFrame(raf)}}).observe(c);
 })();

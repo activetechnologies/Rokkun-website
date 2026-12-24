@@ -747,26 +747,31 @@ export const hospitality: IndustryContent = {
     proof: 'Our team has worked on hospitality projects, and Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
+        kind: 'idea',
         need: 'We have an idea, but no product yet.',
         answer: 'We start with the riskiest part, usually the AI, and try it with real guest questions or bookings. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
       {
+        kind: 'ai',
         need: 'Our customers are asking for AI.',
         answer: 'We find where AI saves guests or staff real time and add it to the product you already sell, whether it is for hotels, restaurants, travel or events. No rebuild.',
         link: { label: 'Add AI to your product', route: 'ai-engineering' },
       },
       {
+        kind: 'demo',
         need: 'Our AI works in the demo, but not on a busy night.',
         answer: 'We train and test models on real calls, menus and languages, build the data pipelines behind them, and check that answers stay fast and correct when everyone asks at once.',
         link: { label: 'Improve your AI', route: 'ai-engineering' },
       },
       {
+        kind: 'team',
         need: 'We need engineers who understand hospitality.',
         answer: 'AI, product and data engineers join your team and work in your tools. The first standup is within five business days, and you can scale up or down as you grow.',
         link: { label: 'Add engineers', route: 'remote-teams' },
       },
       {
+        kind: 'live',
         need: 'We signed a big group. Now we have to go live.',
         answer: 'We act as your forward-deployed engineers. We connect your product to the systems each location uses, answer the group’s security questions and support the staff, while your team keeps building.',
         link: { label: 'Set up each customer', route: 'forward-deployment-engineering' },

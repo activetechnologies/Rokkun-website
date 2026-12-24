@@ -24,7 +24,7 @@ export default function UseCases({ c, drawings }: { c: IndustryContent['useCases
               <div key={t.team} className={g === 0 ? 'uc-g on' : 'uc-g'} id={`ucg${g}`} role="tabpanel" aria-labelledby={`uct${g}`} style={{ '--n': t.items.length } as CSSProperties}>
                 {t.items.map((u, i) => (
                   <div key={u.name} className={i === 0 ? 'uc-i on' : 'uc-i'} id={caseAnchor(u.name)}>
-                    <button type="button" className="uc-b" aria-expanded={i === 0} aria-controls={`ucp${g}${i}`}><small>0{i + 1}</small><span>{u.name}</span><i aria-hidden="true" /></button>
+                    <button type="button" className="uc-b" aria-expanded={i === 0} aria-controls={`ucp${g}${i}`}><small>0{i + 1}</small><span>{u.name}</span></button>
                     <div className="uc-p" id={`ucp${g}${i}`}>
                       <div className="uc-v"><h3>{u.headline}</h3><p>{u.today}</p></div>
                       <div className="uc-w"><p className="uc-l">{s.build} {u.build}</p><ul>{u.steps.map((x) => <li key={x}><Tick /><span>{x}</span></li>)}</ul></div>

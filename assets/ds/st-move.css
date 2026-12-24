@@ -1,0 +1,36 @@
+/* Studio theme: the four steps of Rokkun MOVE on a stage page (src/components/shared/MoveSteps.tsx) */
+.stm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:48px 0 0;padding:0;list-style:none;border:solid var(--ln);border-width:1px 0}
+.stm li{display:flex}
+.stm li+li{border-left:1px solid var(--ln)}
+.stm .st-cell{display:flex;flex-direction:column;flex:1;padding:32px 20px 28px 24px;color:#172C50}
+.stm .st-cell>div{display:flex;flex-direction:column;flex:1}
+.stm-m{position:relative;align-self:flex-start;margin-bottom:32px}
+.stm svg{display:block;width:auto;height:112px;fill:#C9D9FF}
+.stm svg+svg{position:absolute;inset:0;fill:#386AF8;clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.22,1,.36,1)}
+.stm li:is(.on,.fill) svg+svg{clip-path:inset(0)}
+.stm.wait svg+svg{clip-path:inset(100% 0 0 0)!important}
+.stm h3{margin:0;font:500 24px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#172C50}
+.stm p{margin:8px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.stm .stm-w{margin:4px 0 0;font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
+.stm-l{align-self:flex-start;margin-top:auto;text-decoration:none;padding-top:20px;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2}
+.stm-l>span{padding-bottom:2px;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
+.stm-l>b{display:inline-block;margin-left:2px;font-weight:500;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.stm .st-cell:hover svg+svg{clip-path:inset(0)}
+.stm .stm-l:hover>span{background-size:100% 1.5px}
+.stm .stm-l:hover>b{transform:translateX(4px)}
+.stm .on .stm-l:hover>b{transform:translateY(3px)}}
+@media (max-width:980px){.stm{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
+.stm li:nth-child(3){border-left:0}
+.stm li:nth-child(n+3){border-top:1px solid var(--ln)}
+.stm .st-cell{padding:24px 20px}
+.stm svg{height:88px}
+.stm-m{margin-bottom:24px}}
+@media (max-width:599px){.stm{grid-template-columns:minmax(0,1fr)}
+.stm li,.stm li+li{border-left:0}
+.stm li+li{border-top:1px solid var(--ln)}
+.stm .st-cell{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding:24px 0}
+.stm-m{margin:0}
+.stm svg{height:52px}
+.stm h3{font-size:22px}
+.stm-l{padding-top:12px}}
+@media (prefers-reduced-motion:reduce){.stm *{transition:none!important}}

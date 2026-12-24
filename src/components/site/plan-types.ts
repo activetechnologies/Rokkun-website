@@ -9,7 +9,7 @@ export type HeadItem =
 export type BodyItem =
   | HeadItem
   /** The shared site header (navigation component). */
-  | { kind: 'header'; fixed: boolean }
+  | { kind: 'header'; fixed: boolean; /** Studio theme: white header text while it sits on a deep blue hero. */ deep?: boolean }
   /** The shared site footer. */
   | { kind: 'footer' }
   /** A layout held in a template until the loader picks it: desktop from 981px, mobile (phone and tablet) below. */
@@ -22,6 +22,8 @@ export type BodyItem =
   | { kind: 'content'; part: number };
 
 export interface PagePlan {
+  /** 'studio': the theme of the new homepage (docs/STYLE.md): square corners, blue buttons, sky footer, wide menu. */
+  theme?: 'studio';
   head: HeadItem[];
   body: BodyItem[];
 }

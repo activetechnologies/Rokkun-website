@@ -19,6 +19,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 3. **Follow the Rokkun UI rules** (skills `rokkun-website-ui-rules`, `rokkun-site-navigation`, `rokkun-why-rokkun-block`,
    `rokkun-what-we-build-block`, `rokkun-onicx-stack-graphic`). Colours, fonts, smallest text size, easing and spacing
    are checked by `npm run check:rules`.
+   Pages in the studio theme (`theme: 'studio'` in the plan: the homepage first) follow [docs/STYLE.md](docs/STYLE.md), which wins over those rules.
 4. **Shared pieces change once, for every page.** Shared files are in `assets/ds/` (design system pieces, FAQ, Why
    Rokkun, hero, What we build). The menu is generated: change `src/content/site/navigation.ts` or
    `tools/nav/prototype.html`, never `assets/ds/rk-nav.js`. The footer is `src/components/site/SiteFooter.tsx`.
@@ -42,12 +43,14 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `src/content/pages/<id>.ts` | All words of a page, grouped by section |
 | `src/components/pages/<id>/` | The page's sections: `desktop/`, `mobile/` (phone and tablet) or `single/` (one layout) |
 | `src/content/industries/` | Words of the industry pages, one file per industry, and `shared.ts` for words they share (docs/INDUSTRIES.md) |
-| `src/components/pages/industry/` | The sections of an industry page: one set for every industry |
+| `src/components/pages/industry/` | The sections of an industry page: one set for every industry, `mobile/` for phone and tablet |
 | `src/components/pages/<id>/plan.ts` | The page's CSS and scripts in their approved order (order matters: do not sort) |
 | `src/components/site/` | Page shell (head, SEO, structured data, layout loader), header, footer, holding pages |
 | `src/pages/` | One file per address; each renders `PageShell` |
 | `assets/ds/` | Shared design-system CSS and JS. Every pop-up uses the frame `rk-pop.css` + `rk-pop.js` (`RK.pop`): a pop-up on desktop, a drawer from the bottom at 980px and below |
 | `assets/css/pages/<id>/`, `assets/js/pages/<id>/` | A page's own CSS and scripts |
+| `assets/ds/st-theme.css`, `st-nav.js` | The studio theme's shared pieces: corners, buttons, footer, header and menu (docs/STYLE.md) |
+| `src/components/pages/homepage/` | The homepage since 24 Dec 2026. |
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
 | `public/images/pages/<id>/` | Page images |
 | `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt |
@@ -100,7 +103,7 @@ Build and approve the page as an artifact first (as every page so far). Then:
 npm run check          # types, ESLint + Stylelint, design rules, build, links, SEO
 npm run test:site      # every page: no script errors, right layout, one h1, no sideways scroll, menus, review tool
 npm run test:a11y      # axe-core, WCAG 2.2 AA, desktop and phone
-npm run test:standards # the 15 style choices measured on every page: sizes, switches, tabs, phone swipes, cut text
+npm run test:standards # the 15 style choices measured on every page: sizes, switches, tabs, phone swipes, cut text, column guides
 npm run test:visual    # first screen of every page, desktop and phone
 npm run test:lighthouse
 ```

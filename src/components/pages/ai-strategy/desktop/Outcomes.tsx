@@ -20,7 +20,7 @@ export default function Outcomes() {
           </div>{" "}
           <div className="media" data-rv="" aria-label={c.outcomes.sampleBoardInvestmentCase}>{" "}
             <div className="sheet">{" "}
-              <div className="vhead" style={{ "fontSize": "18px" }}>
+              <div className="vhead" style={{ "fontSize": "20px" }}>
                 <span>{c.outcomes.boardInvestmentCase}
                 </span>
                 <small className="chip c-n">{c.outcomes.sample}
@@ -28,22 +28,22 @@ export default function Outcomes() {
               </div>{" "}
               <div style={{ "display": "grid", "gridTemplateColumns": "repeat(3,minmax(0,1fr))", "gap": "10px", "marginTop": "6px" }}>
                 <div className="kp">
-                  <span className="lb" style={{ "fontSize": "11px" }}>{c.outcomes.priorityUseCase}
+                  <span className="lb" style={{ "fontSize": "13px" }}>{c.outcomes.priorityUseCase}
                   </span>
                   <span className="sk" />
                 </div>
                 <div className="kp">
-                  <span className="lb" style={{ "fontSize": "11px" }}>{c.outcomes.investmentAndReturn}
+                  <span className="lb" style={{ "fontSize": "13px" }}>{c.outcomes.investmentAndReturn}
                   </span>
                   <span className="sk" />
                 </div>
                 <div className="kp">
-                  <span className="lb" style={{ "fontSize": "11px" }}>{c.outcomes.paybackWindow}
+                  <span className="lb" style={{ "fontSize": "13px" }}>{c.outcomes.paybackWindow}
                   </span>
                   <span className="sk" />
                 </div>
               </div>{" "}
-              <p className="lb" style={{ "margin": "18px 0 10px", "fontSize": "12px" }}>{c.outcomes.stagedRoadmap}
+              <p className="lb" style={{ "margin": "18px 0 10px", "fontSize": "13px" }}>{c.outcomes.stagedRoadmap}
               </p>{" "}
               <div className="gwrap" data-in="" />{" "}
             </div>{" "}

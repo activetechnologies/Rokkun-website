@@ -3,6 +3,6 @@
  * draws the header, desktop dropdown, tablet and phone menus inside this element's shadow root.
  * `fixed` floats the header over the hero (homepage and About pages).
  */
-export default function SiteHeader({ fixed }: { fixed: boolean }) {
-  return <header className={fixed ? 'rk-hd rk-fixed' : 'rk-hd'} id="rk-hd" />;
+export default function SiteHeader({ fixed, deep = false }: { fixed: boolean; deep?: boolean }) {
+  return <header className={['rk-hd', fixed && 'rk-fixed', deep && 'rk-deep'].filter(Boolean).join(' ')} id="rk-hd" />;
 }
