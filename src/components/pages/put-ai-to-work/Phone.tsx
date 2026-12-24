@@ -1,9 +1,10 @@
 /* put-ai-to-work: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/put-ai-to-work.ts. */
 import type { ReactNode } from 'react';
 import { agentRun, content, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows } from '@/content/pages/put-ai-to-work';
-import { Deck, Faq, Go, Head, Hero, NextStep, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
+import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
 import LinkedText from '@/components/shared/LinkedText';
 import PaperFeature from '@/components/shared/PaperFeature';
+import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
 const c = content.sections;
@@ -34,13 +35,11 @@ function Gap() {
 function OfferSection() {
   const b = c.build;
   const o = c.offer;
-  /** What we build: a row of names, one open at a time. */
-  const build = (label: string, list: readonly (readonly [string, string, string])[]): ReactNode => (
-    <>
-      <p className="pk-lb">{label}</p>
-      <Deck look="scroll" tone="bare" next={false} label={label} items={list.map(([name, text, example]) => ({ name, tab: name, body: <><p className="in">{text}</p><p className="pk-ex in"><b>{b.forExample}</b> {example}</p></> }))} />
-    </>
-  );
+  /** What we build: "What we build · 6 techniques" opens the list. */
+  const build = (label: string, list: readonly (readonly [string, string, string])[]): ReactNode => {
+    const [q, hint] = label.split(' · ');
+    return <Drawers items={[{ q, hint, a: <Named items={list} example={b.forExample} /> }]} />;
+  };
   const doc = (
     <figure className="ph-sm flat">
       <ul className="dc">{[[o.supplier, o.northwindLtd, o.s99], [o.invoiceTotal, o.s482000, o.s98], [o.lineItems, o.s6Of6, o.s97]].map(([k, v, p], i) => <li key={k}><span>{k}<b>{v}</b></span><i><i className="pk-gr" style={{ '--i': i, width: p }} /></i><em>{p}</em></li>)}</ul>
@@ -112,7 +111,7 @@ function Stack() {
   return (
     <Section id="stack">
       <Head eyebrow={s.rokkunONICX} title={s.theWorkBuiltOn} lead={s.theDecisionLayerAgents} />
-      <Onicx key4={[['built', s.builtInThePilot], ['before', s.alreadyInPlace], ['start', s.startedHere], ['later', s.comesInRunAnd]]}
+      <Onicx small key4={[['built', s.builtInThePilot], ['before', s.alreadyInPlace], ['start', s.startedHere], ['later', s.comesInRunAnd]]}
         outcome={[s.outcomeLayer, s.comesInRunAnd, 'later']}
         groups={[
           { name: s.theWork, stage: c.top.putAIToWork, plates: [[s.decisionLayer, s.bestMethodPerStep, 'built'], [s.agentsAndWorkflows, s.whoDoesWhichStep, 'built'], [s.applications, s.wherePeopleUseAI, 'built']] },
@@ -150,7 +149,7 @@ function Loop() {
           ),
         }))} />
       <p className="pk-tx">{l.aPilotRunsFrom}</p>
-      <Rows items={[{ q: l.atEveryStep, a: <Ticks items={[l.aISeesOnlyWhat, l.sensitiveFieldsMasked, l.approvalAboveASet, c.top.everyActionLogged, l.manualFallbackAtAny]} /> }]} />
+      <Drawers items={[{ q: l.atEveryStep, a: <Ticks items={[l.aISeesOnlyWhat, l.sensitiveFieldsMasked, l.approvalAboveASet, c.top.everyActionLogged, l.manualFallbackAtAny]} /> }]} />
     </Section>
   );
 }
@@ -184,8 +183,10 @@ function Prove() {
         { name: d.targetsMissed, tab: d.targetsMissed, body: <><h3 className="in">{d.seeExactlyWhy}</h3><p className="in">{d.theDataTheModel}</p></> },
       ]} />
       <p className="pk-tx">{d.onceTargetsAreMet}</p>
-      <Rows items={[
+      <Drawers items={[
         { q: c.top.whatYouOwn, a: <Ticks items={[d.testSetFromYour, d.testResults, d.shadowComparisonAIAnd, d.codeAndVersionedPrompts, d.deploymentPipeline, d.pilotDashboard, d.runbooks, d.pilotReport]} /> },
+      ]} />
+      <Rows items={[
         { q: d.whatWeNeedFrom, a: <p>{d.aBusinessOwnerA}</p> },
         { q: d.whatComesNext, a: <Paragraph text={p.rolloutToMoreTeams} link={[p.seeRunAndScale, href('run-and-scale')]} /> },
       ]} />
@@ -228,8 +229,13 @@ function Questions() {
   );
 }
 
+/** The page's sections for the chapter bar, named by their small titles. */
+const chapters = [
+  ['gap', c.gap.whyPilotsStall], ['offer', c.build.whatWeDo], ['flow', c.flow.design], ['stack', c.stack.rokkunONICX], ['loop', c.loop.goLive], ['prove', c.prove.proveAndDecide], ['proof', c.proof.caseStudies], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+] as const;
+
 export function PhonePage() {
-  const { top: t, rokkun: r, contact: n } = c;
+  const { top: t, rokkun: r } = c;
   return (
     <main className="pk-m ph-pw" id="m">
       <Hero stage={2} eyebrow={t.putAIToWork} step={t.stepOfMove} title={`${t.proveAIOnReal} ${t.beforeYouScaleIt}`} lead={t.weTakeOneUse} button={t.discussYourAIInitiative} />
@@ -244,7 +250,7 @@ export function PhonePage() {
       <Why c={r} title={r.weEngineerWhatSits} lead={r.mostAIWorkStops} end={[r.judgedOn, c.score.costPerCorrectOutcome]}
         reasons={[[r.theRightTechniqueFor, r.rulesMachineLearningLanguage], [r.testedOnYourReal, r.everyReleaseIsScored], [r.judgedOnCostPer, r.weReportCostSpeed], [r.onePartnerFromData, r.theDataTheAI]]} />
       <Questions />
-      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheUse} lead={n.wellShowYouHow} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} />
+      <Dock chapters={chapters} />
     </main>
   );
 }

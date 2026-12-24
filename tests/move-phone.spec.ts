@@ -1,11 +1,11 @@
-/** The four MOVE pages on phones: every choice opens in place, the page never moves by itself, and tablets keep their own layout. */
+/** The four MOVE pages on phones: every choice opens in place, the page never moves by itself, and upright tablets share it. */
 import { expect, test, type Page } from '@playwright/test';
 
 const paths = ['ai-strategy', 'prepare-your-data-and-systems', 'put-ai-to-work', 'run-and-scale'].map((p) => `/ai-transformation/${p}`);
 const height = (page: Page) => page.evaluate(() => document.documentElement.scrollHeight);
 
 for (const path of paths) {
-  for (const [width, tall] of [[320, 640], [390, 844], [430, 932]] as const) {
+  for (const [width, tall] of [[320, 640], [390, 844], [430, 932], [768, 1024]] as const) {
     test(`${path} at ${width}px: every choice opens in place`, async ({ page }) => {
       await page.setViewportSize({ width, height: tall });
       await page.goto(path);
@@ -46,6 +46,35 @@ for (const path of paths) {
     });
   }
 
+  test(`${path}: drawers and the chapter bar`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(path);
+    const bar = page.locator('.pk-dock'), open = page.locator('.rk-pop.on');
+    await expect(page.locator('#contact')).toHaveCount(0); // the bar replaces the closing next step section
+    await expect(bar).not.toHaveClass(/\bon\b/);
+    for (const button of await page.locator('.pk-w [data-drawer]').all()) {
+      if (!(await button.isVisible())) continue; // in a part that is closed
+      await button.click();
+      await expect(open).toHaveCount(1);
+      await page.keyboard.press('Escape');
+      await expect(open).toHaveCount(0);
+      await expect(button).toBeFocused();
+    }
+    await page.locator('#offer').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+    await expect(bar).toHaveClass(/\bon\b/);
+    expect(await bar.evaluate((e) => [...e.children].some((x) => x.getBoundingClientRect().right > e.getBoundingClientRect().right || (x as HTMLElement).scrollWidth > (x as HTMLElement).offsetWidth))).toBe(false);
+    await bar.locator('.pk-dc').click();
+    const sections = await page.locator('main.pk-m > section[id]:not(#top)').evaluateAll((all) => all.map((e) => `#${e.id}`));
+    const links = await open.locator('a').evaluateAll((all) => all.map((e) => e.getAttribute('href')));
+    expect(links, 'one chapter for every section').toEqual(sections);
+    await open.locator('a').last().click();
+    await expect(open).toHaveCount(0);
+    await expect(page.locator('#faq')).toBeInViewport();
+    await expect(bar.locator('b')).toHaveText(String(links.length));
+    await page.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' }));
+    await expect(bar).not.toHaveClass(/\bon\b/);
+  });
+
   test(`${path}: with motion on, every part is shown once it is reached`, async ({ browser }) => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
     await page.goto(path);
@@ -56,11 +85,14 @@ for (const path of paths) {
     await page.close();
   });
 
-  test(`${path}: a tablet keeps its own layout`, async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
-    await page.goto(path);
-    await expect(page.locator('html')).toHaveClass(/\bv-m\b/);
-    await expect(page.locator('main.pk-m')).toHaveCount(0);
+  test(`${path}: upright tablets share the phone layout, wide ones the desktop layout`, async ({ page }) => {
+    for (const [width, layout] of [[980, 'v-p'], [1024, 'v-d']] as const) {
+      await page.goto('about:blank'); // crossing 981px reloads the page
+      await page.setViewportSize({ width, height: 768 });
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveClass(new RegExp(`\\b${layout}\\b`));
+      await expect(page.locator('main.pk-m')).toHaveCount(layout === 'v-p' ? 1 : 0);
+    }
   });
 }
 
@@ -73,6 +105,25 @@ test('the button under the choices leads on, and links open the right step', asy
   await expect(next).toContainText('Validate');
   await page.locator('#gap .pk-p.on a[data-step-to]').click();
   await expect(page.locator('#method [data-deck]')).toHaveAttribute('data-step', '2');
+});
+
+for (const path of paths) test(`${path}: zooming in and out leaves the page as it was`, async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.goto(path);
+  await page.waitForLoadState('load');
+  const bar = page.locator('.pk-dock'), zoom = await page.context().newCDPSession(page);
+  const scale = (pageScaleFactor: number) => zoom.send('Emulation.setPageScaleFactor', { pageScaleFactor });
+  const state = () => page.evaluate(() => ({ x: scrollX + visualViewport!.offsetLeft, screen: visualViewport!.width, wide: document.documentElement.scrollWidth, places: [...document.querySelectorAll('main > section')].map((e) => [e.getBoundingClientRect().left, e.getBoundingClientRect().width, (e as HTMLElement).offsetTop]) }));
+  await page.locator('#offer').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+  await expect(bar).toHaveClass(/\bon\b/);
+  const before = await state();
+  await scale(2.5);
+  await expect(bar, 'the bar steps aside').not.toHaveClass(/\bon\b/);
+  await page.evaluate(() => scrollBy(400, 0));
+  await scale(1);
+  await expect(bar).toHaveClass(/\bon\b/);
+  expect(await state()).toEqual(before);
+  await page.close();
 });
 
 test('ticking the signs counts them', async ({ page }) => {

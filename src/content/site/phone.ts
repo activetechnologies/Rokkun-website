@@ -3,6 +3,13 @@ export const phoneWords = {
   move: 'Rokkun MOVE™',
   next: 'Next:',
   backTo: 'Back to',
+  close: 'Close',
+  chapters: 'Chapters',
+  onThisPage: 'On this page',
+  whitePaper: 'White paper',
+  getInTouch: 'Get in touch',
+  onicx: 'Rokkun ONICX™',
+  seeLayers: 'See all the layers',
   onicxNote: 'One request runs bottom to top through the layers that are built',
   stages: [
     { letter: 'M', name: 'Measure', route: 'ai-strategy' },

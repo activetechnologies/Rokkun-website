@@ -271,17 +271,23 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 
 ## The MOVE pages on phones (24 Dec 2026)
 
-The four pages have a layout made for phones (640px and below), after the homepage. Tablets and computers keep theirs. Each page has a `Phone.tsx` beside its other
+The four pages have one layout for phones and upright tablets (980px and below), after the homepage; tablets on their side and computers share the desktop layout (Akshay, 24 Dec 2026). An upright tablet gets the same page in one column of at most 720px, with larger type and more air. Each page has a `Phone.tsx` beside its other
 layouts, built from one set of parts: `src/components/phone/kit.tsx`, `ds/st-phone.css`, `ds/st-phone.js`; tested in `tests/move-phone.spec.ts`. A phone loads none of the
 page's other styles or scripts. The words come from the same content file as on desktop, in the same section order.
 
-- **Banner:** the stage's own letter, large, in the room the words leave. The four stages stand along its foot as links.
+- **Banner:** the stage's own letter, large, in the room the words leave. No row of the four stages under it (Akshay, 24 Dec 2026).
 - **One card, one choice (`Deck`):** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list. All bodies share one place.
 - **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
 - **What we do (`Sheets`):** three sheets on top of each other, one open, its sample below the words. **Longer lists (`Rows`)** open where they stand and everything below glides.
-  A long list that backs up a section, such as the comparison with other partners or what every engagement delivers, stands closed in such a drawer, so it takes one line until it is wanted (Akshay, 24 Dec 2026).
-- **The page holds still:** a choice never changes the height of the page, no scene holds the scroll, and nothing is changed by a sideways swipe. Only a row that opens makes room.
-- **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner, the reasons and the last card follow the finger. With reduced motion nothing moves.
+- **Save space, the right part for each job (Akshay, 24 Dec 2026, for the whole site):**
+  - *Drawer (`Drawers`, `Sheet`)*: long lists, comparisons, large graphics and less important parts stand behind one row and rise from the bottom. A pop-up on desktop is always a drawer on a phone. It is the site's one pop-up frame, `RK.pop`.
+  - *Accordion (`Rows`)*: questions and short answers, opened in place.
+  - *Swipe cards (`Swipe`)*: three to six equal points, such as the reasons in Why Rokkun. The next card always shows at the edge and a line follows. Nothing needed to understand the page stands only on a later card's end.
+  - *Row of names that scrolls (`Deck` "scroll")*: four or more choices with names too long for one row.
+  - *Names down the left (`Deck` "side")*: three to five steps with short names.
+- **Chapter bar (`Dock`), on every page on a phone (Akshay, 24 Dec 2026):** a ring with the number of the section you are in, "Chapters" (opens the list in a drawer) and Get in touch. It comes up when the banner leaves and goes away at the footer. The chapters are the page's sections, named by their small titles. Because Get in touch is always in reach, **a phone page has no closing next step section**; the desktop layout keeps it.
+- **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
+- **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner follows the finger. With reduced motion nothing moves.
 
 ## The inner page, section by section
 

@@ -45,7 +45,7 @@ const LETTERS = [
   ['885.0 0 195.0 314.8', 'M885.0 308.8V6.1H1077.6V53.3H936.9V132.7H1065.4V179.9H936.9V261.6H1080.0V308.8Z'],
 ] as const;
 
-/** The banner: the stage's own letter, large, and the four stages as a row of links along the foot. */
+/** The banner: the stage's own letter, large. */
 export function Hero({ stage, eyebrow, step, title, lead, button }: { stage: 0 | 1 | 2 | 3; eyebrow: string; step?: string; title: string; lead: string; button: string }) {
   const [box, path] = LETTERS[stage];
   return (
@@ -58,13 +58,6 @@ export function Hero({ stage, eyebrow, step, title, lead, button }: { stage: 0 |
         <p className="st-lead">{lead}</p>
         <Button>{button}</Button>
       </div>
-      <nav className="pk-mv" aria-label={w.move}>
-        {w.stages.map((s, i) => (
-          <a key={s.letter} href={href(s.route)} aria-current={i === stage ? 'page' : undefined}>
-            <i data-l={s.letter} aria-hidden="true">{s.letter}</i><span>{s.name}</span>
-          </a>
-        ))}
-      </nav>
     </section>
   );
 }
@@ -80,8 +73,8 @@ export type DeckItem = {
  */
 export function Deck({ label, items, look, tone = 'white', next = true, last, top, children, className = '', id }: {
   label: string; items: readonly DeckItem[];
-  /** letters: MOVE. figures: large numbers. names: short words. nums: 01, 02. seg: a switch. scroll: a row of names that moves sideways. rows: a list. */
-  look: 'letters' | 'figures' | 'names' | 'nums' | 'seg' | 'scroll' | 'rows';
+  /** letters: MOVE. figures: large numbers. names: short words. nums: 01, 02. seg: a switch. scroll: a row of names that moves sideways. rows: a list. side: names down the left, the body beside them (3 to 5 names of one to three words). */
+  look: 'letters' | 'figures' | 'names' | 'nums' | 'seg' | 'scroll' | 'rows' | 'side';
   tone?: 'white' | 'tint' | 'bare'; next?: boolean;
   /** Replaces "Back to" at the end with a way on. */ last?: { label: string; href: string };
   /** Between the choices and the bodies: a graphic that follows the choice through `data-step`. */ top?: ReactNode;
@@ -165,16 +158,58 @@ export function Rows({ items, numbers = false }: { items: readonly { q: string; 
   );
 }
 
+/**
+ * Long or less important parts: one row that opens a drawer from the bottom (the site's pop-up frame, ds/rk-pop.js). A pop-up on
+ * desktop is a drawer here. Use Rows for a short answer, Drawers for a long list, a comparison or a large graphic.
+ */
+export function Drawers({ items, className = '' }: { items: readonly { q: string; hint?: string; a: ReactNode }[]; className?: string }) {
+  return (
+    <div className={`pk-dr ${className}`}>
+      {items.map(({ q, hint, a }) => (
+        <div key={q}>
+          <button type="button" className="pk-do" data-drawer="" aria-haspopup="dialog"><span>{q}{hint && <small>{hint}</small>}</span><Up /></button>
+          <Sheet title={q}>{a}</Sheet>
+        </div>
+      ))}
+    </div>
+  );
+}
+const Up = () => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 9.5L8 5.5l4 4" /></svg></i>;
+
+/** The drawer itself. The button straight before it opens it, when it carries `data-drawer`. */
+export const Sheet = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div className="rk-pop pk-pop" aria-hidden="true">
+    <div className="rk-pop-s" />
+    <div className="rk-pop-p" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="rk-pop-h"><p>{title}</p><button type="button" className="rk-pop-x" aria-label={w.close} /></div>
+      <div className="rk-pop-b">{children}</div>
+    </div>
+  </div>
+);
+
+/** Cards to swipe: three to six equal points, one line of thought each. The next card always shows at the edge, and the line under them follows. */
+export const Swipe = ({ label, items }: { label: string; items: readonly ReactNode[] }) => (
+  <div className="pk-cs" data-swipe="">
+    <ul tabIndex={0} aria-label={label}>{items.map((x, i) => <li key={i}>{x}</li>)}</ul>
+    <p aria-hidden="true" style={{ '--n': items.length }}><i /></p>
+  </div>
+);
+
+/** A list for a drawer: name, sentence, and an example if there is one. */
+export const Named = ({ items, example }: { items: readonly (readonly [string, string, string?])[]; example?: string }) => (
+  <ul className="pk-nm">{items.map(([name, text, more]) => <li key={name}><h3>{name}</h3><p>{text}</p>{more && <p className="pk-ex"><b>{example}</b> {more}</p>}</li>)}</ul>
+);
+
 export const Paragraph = ({ text, link }: { text: ReactNode; link?: readonly [string, string] }) => <><p>{text}</p>{link && <Go to={link[1]}>{link[0]}</Go>}</>;
 
-/** Why Rokkun: the reasons with a marker that follows the scroll, then the record in figures. `c` is the page's own "rokkun" words. */
+/** Why Rokkun: the reasons as cards to swipe, then the record in figures. `c` is the page's own "rokkun" words. */
 type WhyWords = Readonly<Record<'whyRokkun' | 's19' | 'yrs' | 'softwareAndDataEngineering' | 's100' | 'engineers40InAI' | 's37' | 'mo' | 'averageEngagement' | 's92' | 's10' | 'ratedByOurClients' | 'iSO900127001' | 'certifiedForQualityAnd', string>>;
 export function Why({ c, title, lead, reasons, end, children }: { c: WhyWords; title: string; lead: string; reasons: readonly (readonly [string, string])[]; end: readonly [string, string]; children?: ReactNode }) {
   const facts = [[c.s19, c.yrs, c.softwareAndDataEngineering], [c.s100, '+', c.engineers40InAI], [c.s37, c.mo, c.averageEngagement], [c.s92, c.s10, c.ratedByOurClients]];
   return (
     <Section id="rokkun" tone="pale">
       <Head eyebrow={c.whyRokkun} title={title} lead={lead} />
-      <ul className="pk-wy">{reasons.map(([h, t]) => <li key={h}><h3>{h}</h3><p>{t}</p></li>)}</ul>
+      <Swipe label={title} items={reasons.map(([h, t]) => <><h3>{h}</h3><p>{t}</p></>)} />
       <ul className="pk-fx">
         {facts.map(([n, unit, text]) => <li key={text}><b><span data-n="">{n}</span><small>{unit}</small></b><em>{text}</em></li>)}
         <li className="wide"><b>{c.iSO900127001}</b><em>{c.certifiedForQualityAnd}</em></li>
@@ -197,30 +232,31 @@ export function Faq({ c, title, fit, items }: { c: FaqWords; title: string; fit:
   );
 }
 
-/** The next step: the card over the data mosaic. Only the button and its note, no other links (docs/STYLE.md). */
-export function NextStep({ eyebrow, title, lead, button, note }: { eyebrow: string; title: string; lead: string; button: string; note: string }) {
+/**
+ * The chapter bar (from the About pages, for every page on a phone: Akshay, 24 Dec 2026): how far you are, the list of chapters in a
+ * drawer, and Get in touch. It stands from the end of the banner to the footer, so a phone page has no closing next step section.
+ */
+export function Dock({ chapters }: { chapters: readonly (readonly [id: string, name: string])[] }) {
   return (
-    <section className="pk-nxt" id="contact">
-      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />
-      <div className="nx-c">
-        <div className="pk-nc">
-          <p className="eb">{eyebrow}</p>
-          <h2>{title}</h2>
-          <p className="st-lead">{lead}</p>
-          <Button>{button}</Button>
-          <p className="pk-nt">{note}</p>
-        </div>
-      </div>
-    </section>
+    <div className="pk-dock" data-dock="" inert>
+      <button type="button" className="pk-dc" data-drawer="" aria-haspopup="dialog">
+        <span className="pk-dn"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" /><circle className="on" cx="20" cy="20" r="18" pathLength="1" /></svg><b>1</b></span>
+        <span>{w.chapters}</span><Up />
+      </button>
+      <Sheet title={w.onThisPage}>
+        <ol className="pk-dl">{chapters.map(([id, name], i) => <li key={id}><a href={`#${id}`}><small>{i + 1}</small><span>{name}</span></a></li>)}</ol>
+      </Sheet>
+      <Button>{w.getInTouch}</Button>
+    </div>
   );
 }
 
 /** Rokkun ONICX™: which layers are built, in place, started or still to come (docs/STYLE.md; skill rokkun-onicx-stack-graphic). */
 export type Plate = readonly [name: string, line: string, state: 'built' | 'before' | 'start' | 'later'];
-export function Onicx({ key4, outcome, groups, rails }: { key4: readonly (readonly [Plate[2], string])[]; outcome: Plate; groups: readonly { name: string; stage: string; plates: readonly Plate[] }[]; rails: { name: string; plates: readonly Plate[] }}) {
+export function Onicx({ key4, outcome, groups, rails, small }: { /** a small picture of the stack that opens the full one in a drawer */ small?: boolean; key4: readonly (readonly [Plate[2], string])[]; outcome: Plate; groups: readonly { name: string; stage: string; plates: readonly Plate[] }[]; rails: { name: string; plates: readonly Plate[] }}) {
   let n = 9;
   const plate = ([name, line, state]: Plate) => <li key={name} className={state} style={{ '--i': n-- }}><b>{name}</b><span>{line}</span></li>;
-  return (
+  const full = (
     <>
       <ul className="pk-ok">{key4.map(([state, text]) => <li key={text}><i className={state} aria-hidden="true" />{text}</li>)}</ul>
       <figure className="pk-ox pk-card">
@@ -231,5 +267,16 @@ export function Onicx({ key4, outcome, groups, rails }: { key4: readonly (readon
         <figcaption>{w.onicxNote}</figcaption>
       </figure>
     </>
+  );
+  if (!small) return full;
+  const bars = [[outcome], ...groups.flatMap((g) => g.plates.map((p) => [p])), rails.plates];
+  return (
+    <div className="pk-om">
+      <button type="button" className="pk-card" data-drawer="" aria-haspopup="dialog">
+        <i className="st" aria-hidden="true">{bars.map((row, k) => <i key={k}>{row.map((p) => <i key={p[0]} className={p[2]} />)}</i>)}</i>
+        <span>{w.seeLayers}</span><Up />
+      </button>
+      <Sheet title={w.onicx}>{full}</Sheet>
+    </div>
   );
 }
