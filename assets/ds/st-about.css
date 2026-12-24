@@ -130,3 +130,5 @@ html body section:not(#_):not(#_) :is(.rk-pick>li,.rk-pick>button,.mvx-t,.ts-q-t
 html body section:not(#_):not(#_) .ts-d:hover{background-color:#EAF0FF}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
 html body section:not(#_):not(#_):not(#_) :is(.hwh-c:hover h3,.wcx-c:hover h3,.hwy-st>div:hover b,.os-pr li:hover h3,.ts-inc li:hover b,.la-ways li:hover h3,.la-hp:hover h3,.ct-ot a:hover b,.mvx-t:hover b,.rk-pick [role=tab]:hover :is(b,.t)){transform:translateX(6px)}}
+/* the blue line on a cell, a card or a tab runs from edge to edge (Akshay, 24 Dec 2026) */
+html body section :is(.la-hp,.as-ls li.cur,.obp-seg button,.ppx-aud button,.rk-sw>button,.hm-wl article,.ct-tabs button)::before,html body .rk-sw>button::before,html body section .ts-rg-b button.on::after{left:0!important;right:0!important}
