@@ -41,7 +41,7 @@ The two digital twin pages (physical assets, operations) share `ds/st-twin.css`:
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
 `ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
-The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). Links to other pages always stand on the right, under the button and its note, never on the left (Akshay, 24 Dec 2026). The words are the same too, measured on the AI strategy page:
+The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). Links to other pages always stand on the right, under the button and its note, never on the left (Akshay, 24 Dec 2026). Label, headline, text, button, note and links have the same sizes and places everywhere, with 96px above and below; a list goes bottom left, under the headline. Measured on the AI strategy page:
 label 12px Inter 600; headline 36 (28 on phones), 16px under it; lead 18px Inter 500, level with the headline; button 24px under the lead with 16px words; note 13px, 14px under the button;
 links 16px Inter 500, the question before a link 16px Inter 400. What stands in the card is in its middle, with the same space above and below.
 
@@ -184,6 +184,8 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | Fact, logo, table cell | pale sky tint and a 2px blue line drawn along the top |
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
+
+Every box, row and tab has a hover background you can see: pale sky, never white on white and never near-white grey. The first cell of a row keeps the same space inside as the others (Akshay, 24 Dec 2026).
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
