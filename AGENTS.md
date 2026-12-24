@@ -19,6 +19,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 3. **Follow the Rokkun UI rules** (skills `rokkun-website-ui-rules`, `rokkun-site-navigation`, `rokkun-why-rokkun-block`,
    `rokkun-what-we-build-block`, `rokkun-onicx-stack-graphic`). Colours, fonts, smallest text size, easing and spacing
    are checked by `npm run check:rules`.
+   Pages in the studio theme (`theme: 'studio'` in the plan: the homepage first) follow [docs/STYLE.md](docs/STYLE.md), which wins over those rules.
 4. **Shared pieces change once, for every page.** Shared files are in `assets/ds/` (design system pieces, FAQ, Why
    Rokkun, hero, What we build). The menu is generated: change `src/content/site/navigation.ts` or
    `tools/nav/prototype.html`, never `assets/ds/rk-nav.js`. The footer is `src/components/site/SiteFooter.tsx`.
@@ -45,6 +46,8 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `src/pages/` | One file per address; each renders `PageShell` |
 | `assets/ds/` | Shared design-system CSS and JS. Every pop-up uses the frame `rk-pop.css` + `rk-pop.js` (`RK.pop`): a pop-up on desktop, a drawer from the bottom at 980px and below |
 | `assets/css/pages/<id>/`, `assets/js/pages/<id>/` | A page's own CSS and scripts |
+| `assets/ds/st-theme.css`, `st-nav.js` | The studio theme's shared pieces: corners, buttons, footer, header and menu (docs/STYLE.md) |
+| `src/components/pages/homepage/` | The homepage since 24 Dec 2026. `src/components/pages/home/` is the previous one: no page uses it |
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
 | `public/images/pages/<id>/` | Page images |
 | `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt |

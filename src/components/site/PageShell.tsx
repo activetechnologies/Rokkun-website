@@ -44,8 +44,8 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
   const description = meta.description || route.summary;
   const body = (it: BodyItem, i: number): ReactNode => {
     switch (it.kind) {
-      case 'header': return <SiteHeader key={i} fixed={it.fixed} />;
-      case 'footer': return <SiteFooter key={i} contactPage={routeId === 'contact'} />;
+      case 'header': return <SiteHeader key={i} fixed={it.fixed} deep={it.deep} />;
+      case 'footer': return <SiteFooter key={i} contactPage={routeId === 'contact'} wordmark={plan.theme === 'studio'} />;
       case 'layout': {
         const parts = it.variant === 'desktop' ? desktop : mobile;
         return <template key={i} id={it.variant === 'desktop' ? 'rk-vd' : 'rk-vm'}>{parts?.map((P, k) => <P key={k} />)}</template>;
@@ -76,9 +76,11 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {plan.head.map(headItem)}
         <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
+        {plan.theme === 'studio' && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {plan.body.map(body)}
+      {plan.theme === 'studio' && <script src={asset('ds/st-nav.js')} />}
       <script src={asset('js/site/site.js')} />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>

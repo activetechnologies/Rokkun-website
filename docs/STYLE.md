@@ -1,0 +1,124 @@
+# Studio theme: style document
+
+The look of the new homepage (approved 24 Dec 2026), written down so every other page can be moved to it.
+Pages are **restyled, not redesigned**: sections, words and samples stay; colours, corners, type, spacing, lines, hovers and
+backgrounds follow this file. Where it differs from older rules, this file wins on pages in the studio theme.
+
+## How a page joins
+
+1. Set `theme: 'studio'` in the page's `plan.ts`. The shell then loads `assets/ds/st-theme.css` (corners, buttons, footer) and
+   `assets/ds/st-nav.js` (header and menu), and closes the footer with the large wordmark.
+2. Put the page's own changes in `assets/css/pages/<id>/studio.css`, last in the plan.
+3. Add the page to `STUDIO` in `tests/standards.spec.ts`, which measures it against this file.
+
+## Character
+
+Confident, calm and modern. Large type, much white, one strong blue. No navy fills, no grey bands, no rounded corners, no icons
+on tabs or buttons (the arrow is the one exception), no 3D, no flow charts, no wireframe drawings.
+
+## Backgrounds: one moment per page
+
+White is the default. **Sections no longer alternate.** A page has at most two coloured sections:
+
+| Role | Background | Homepage | Inner pages |
+|---|---|---|---|
+| Core section, exactly one | Sky gradient: `#D4E8FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right | For tech startups | What we do (What we build on the engineering pages) |
+| Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | The section with the page's proof or outcomes, in the lower half |
+| Everything else | White | | |
+
+- At least one white section lies between the two coloured ones.
+- Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
+- Hero: deep ribbed blue on the homepage only. Inner pages keep the light Horizon sky hero.
+- Closing section: white, with the page's own faint pattern behind a white card. Footer: pale sky on every page.
+
+## Colour
+
+| Use | Value |
+|---|---|
+| Headings, names, points | navy `#172C50` |
+| Sentences | `#4A5872` (on a tinted panel: navy, labels `#3D4C68`) |
+| Links, eyebrows, the active item | `#143DB2` |
+| Buttons | gradient 112°, `#1D4CD0` to `#3565F2` |
+| Active lines | gradient 90°, `#143DB2` to `#386AF8` |
+| Tinted panels, light to strong | `#EAF0FF`, `#DAE5FF`, `#C9D9FF`, `#B7CCFF` |
+| Accent, inside pictures only | yellow `#FFC44D`, `#FFDC94` |
+
+Navy is for text. It is never a fill: not on buttons, tabs, tags or cards. The old three-colour line (yellow, aqua, blue) is retired.
+
+## Lines
+
+| Where | Line |
+|---|---|
+| On white | 1px navy at 12%: `rgba(23,44,80,.12)` |
+| **On a tinted blue panel** | 1px brand blue at 40%: `rgba(20,61,178,.4)`. The white-background line is too faint here |
+| Between rows of a list | under each row, full width of the list, 10 to 12px above and below the words |
+| Active item | 2px gradient line; on top of a cell, on the left of a list row |
+| Page frame | two faint vertical lines at the edges of a 1152px frame; content sits 36px inside (1080px) |
+
+No plus signs where lines cross. Content never touches the vertical lines.
+
+## Type
+
+Space Grotesk 500 for headlines, names and lead lines. Inter 400 for sentences, 500 for links and labels.
+
+| Step | Desktop | Tablet | Phone |
+|---|---|---|---|
+| Section headline, two lines at most | 52 | 40 | 32 |
+| Large item (the open panel) | 36 | 32 | 28 |
+| Medium item (a step, a case) | 28 | 26 | 26 |
+| Small item (a name in a list or card) | 24 | 22 | 22 |
+| Lead line beside a headline | 20 | 20 | 18 |
+| Sentences, list points, links | 16 | 16 | 16 |
+| Labels, notes | 13 | 13 | 13 |
+| Eyebrow, capitals, 2px letter spacing | 12 | 12 | 12 |
+| Facts: number and words | 40 and 15 | 40 and 15 | 26 and 13 |
+
+Text is left aligned. Text beside a panel starts at the panel's top, never centred against it.
+
+## Spacing
+
+| Where | Desktop | Tablet and phone |
+|---|---|---|
+| Above and below a section | 96 | 64 |
+| Headline block to content | 48 | 32 |
+| Eyebrow to headline, headline to lead, lead to link | 16, 24, 14 | same |
+| Inside a panel or card | 32 | 24 |
+| Between cards | 24 | 12 to 24 |
+| Side of the screen | 40 | 40 tablet, 20 phone |
+
+A section with one large component may fill the browser window exactly (window height less the 72px header). Its top and bottom
+space then shrinks on shorter windows so nothing needs a second scroll.
+
+## Shape and depth
+
+- Corners are square everywhere: buttons, cards, inputs, pictures, tags, pop-ups.
+- One shadow, for white cards that lift off the page: `0 1px 2px rgba(23,44,80,.05), 0 20px 50px rgba(23,44,80,.1)`.
+
+## Hover and motion
+
+| Element | On hover |
+|---|---|
+| Button | the arrow's square grows until it fills the button, the words change colour once, a line draws under them |
+| Text link | a blue line draws under the words from the left, the arrow moves 4px |
+| Fact, logo, table cell | pale sky tint and a 2px blue line drawn along the top |
+| White card | the shadow deepens; the card stays where it is |
+| Name in a list | turns `#143DB2` |
+
+Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Everything that moves has a still version for people who ask for
+less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the page, also after a click on a tab or the menu.
+
+## Components
+
+- **Button:** one label, one arrow square. Blue; white on the deep blue hero.
+- **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
+- **Startup tabs** (saved for inner pages, What we do): a row of joined tabs over one white panel on the sky gradient. Square, the open
+  tab white, the others tinted sky, a 2px blue line on the open tab.
+- **MOVE panels:** four tinted panels, each stronger than the last, one large letter each.
+- **Facts row:** three equal cells between two lines. The same on every page.
+- **Insights papers:** three white sheets rising from the lower edge.
+- **Next step:** a white card with headline left, text and button right.
+
+## Words
+
+Short, but never cut to a slogan. Say what the client gets. No negatives, no invented results, no message twice on a page.
+™ stands only after the full names: Rokkun MOVE™ and Rokkun ONICX™.
