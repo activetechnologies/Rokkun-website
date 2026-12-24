@@ -11,6 +11,7 @@ import Method from './desktop/Method';
 import Offer from './desktop/Offer';
 import Ways from './desktop/Ways';
 import Outcomes from './desktop/Outcomes';
+import Paper from './desktop/Paper';
 import Rokkun from './desktop/Rokkun';
 import Faq from './desktop/Faq';
 import Contact from './desktop/Contact';
@@ -31,6 +32,7 @@ export function DesktopPart0() {
       <Offer />
       <Ways />
       <Outcomes />
+      <Paper />
       <Rokkun />
       <Faq />
       <Contact />

@@ -126,6 +126,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
   edge. On phones and tablets the tabs become rows that open.
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each.
 - **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow.
+- **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
 - **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
 - **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.
 - **Facts row:** three equal cells between two lines. The same on every page.

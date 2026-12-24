@@ -252,6 +252,10 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/st-paper.css"
+    },
+    {
+      "kind": "css",
       "src": "css/pages/ai-strategy/studio.css"
     },
     {

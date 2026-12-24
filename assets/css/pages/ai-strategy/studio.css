@@ -192,3 +192,4 @@ html.v-m .trk{margin:20px 0 4px}
 html.v-m #faq .fit,html.v-m #faq .fcard{box-shadow:none;border:1px solid var(--ln)}
 @media (min-width:600px){html.v-m #contact .nx-c{max-width:none}}
 html.v-m .pcs .pf .ans{margin-top:20px}
+html.v-d #outcomes #rtext{text-wrap:balance}

@@ -6,6 +6,7 @@ import Move from './mobile/Move';
 import How from './mobile/How';
 import Offer from './mobile/Offer';
 import Outcomes from './mobile/Outcomes';
+import Paper from './mobile/Paper';
 import Rokkun from './mobile/Rokkun';
 import Faq from './mobile/Faq';
 import Contact from './mobile/Contact';
@@ -23,6 +24,7 @@ export function MobilePart0() {
       <How />
       <Offer />
       <Outcomes />
+      <Paper />
       <Rokkun />
       <Faq />
       <Contact />

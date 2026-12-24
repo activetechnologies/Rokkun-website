@@ -27,7 +27,7 @@ for (const [name, width, height] of [['desktop', 1440, 900], ['phone', 390, 844]
     for (const p of papers) {
       for (const at of p.pages) {
         await page.goto(routes.find((r) => r.id === at)!.path);
-        await expect(page.locator('a.rk-pl:visible')).toHaveAttribute('href', `${PAGE}#${p.id}`);
+        await expect(page.locator('a:is(.rk-pl,.stp):visible')).toHaveAttribute('href', `${PAGE}#${p.id}`);
       }
       await page.goto(`${PAGE}#${p.id}`);
       await expect(page.locator('.wp-d.on')).toHaveAttribute('id', p.id);

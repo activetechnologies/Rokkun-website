@@ -156,8 +156,8 @@ export const content = {
       show13Architecture: "Show 1.3 · Architecture",
       s13: "1.3",
       architecture: "Architecture",
-      oneFoundationManyAgents: "One foundation, many agents · Illustrative",
-      sharedFoundation: "Shared foundation",
+      oneFoundationManyAgents: "One shared foundation, many agents · Illustrative",
+      sharedFoundation: "Rokkun ONICX™",
       governanceRouting: "Governance · Routing",
       agentsPluggedIn: "Agents plugged in:",
       howDoWeScale: "How do we scale from one agent to hundreds?",
@@ -426,7 +426,7 @@ export const offerTabs = {
     {
       name: "Architecture",
       title: "How do we scale from one agent to hundreds?",
-      text: "The fiftieth agent is where most enterprises struggle. We design the foundation once, so every new agent plugs in.",
+      text: "The fiftieth agent is where most enterprises struggle. We design the foundation once, on Rokkun ONICX™, our AI engineering stack, so every new agent plugs in.",
       points: ["One shared foundation for every agent", "The hundredth as easy to govern as the second", "And as easy to afford"],
       link: "Ask about architecture",
     },
@@ -434,7 +434,7 @@ export const offerTabs = {
   ranking: [["Finance", 92], ["Operations", 70], ["Sales", 54], ["Service", 38]],
   steps: [["Request", "Customer sends an enquiry"], ["AI", "Classifies it and drafts a reply"], ["Person", "Reviews, edits and approves"], ["Done", "Reply sent, outcome logged"]],
   agents: ["Sales", "Service", "Finance", "Operations", "HR", "Legal"],
-  foundation: ["Shared integrations", "Governance layer", "Model routing", "Observability"],
+  foundation: ["Integrations", "Data and ontology", "Context and knowledge", "Govern, assure, run"],
 } as const;
 
 /** Where this page sits in Rokkun MOVE™ (src/components/shared/MoveSteps.tsx), on every screen size */
