@@ -143,6 +143,11 @@ export const plan: PagePlan = {
       "id": "rk-cases"
     },
     {
+      "kind": "css",
+      "src": "ds/st-shots.css",
+      "id": "st-shots"
+    },
+    {
       "kind": "js",
       "src": "ds/rk-cases.js",
       "id": "rk-cases-js"

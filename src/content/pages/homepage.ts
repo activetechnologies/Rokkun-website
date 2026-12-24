@@ -143,7 +143,7 @@ export const content = {
       manufacturing: "Manufacturing",
       pressesThatShowStaff: "Presses that show staff when to clean them.",
       camerasSpotDebrisOn: "Cameras spot debris on the moulding presses before it spoils parts.",
-      s19To10: "19% to 10%",
+      s15To11: "15% to 11%",
       defectivePartsWithinSix: "defective parts, within six months",
       seeAIForManufacturing: "See AI for manufacturing",
       illustrationOfAMonitoring: "Illustration: a moulding press seen by a camera, with debris marked in zone 4 and a cleanliness score for each of its five zones.",

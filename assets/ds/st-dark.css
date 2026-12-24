@@ -32,3 +32,16 @@ html[data-theme=dark] .st-drift::after{background:#1B3C9C}
 html[data-theme=dark] body :is(#contact.close.close,.ab-close.ab-close),html[data-theme=dark] body section:is(.ab-band,.ab-faq,.ab-paper,.ab-soft,.soft,.ts-grey,.os-grey):not(.st-core,.st-quiet){background:#0B1120!important}
 html[data-theme=dark] body :is(#contact :is(.nxc,.nx-c),.ab-close.ab-close .ab-w){box-shadow:0 0 0 1px rgba(205,219,247,.09),0 20px 50px rgba(0,0,0,.35)!important}
 html[data-theme=dark] body section .bmd-a.bmd-a svg{stroke:#172C50}
+
+/* ---------- the sample screens of the case studies (ds/st-shots.css), on their own pages and on the offering pages ---------- */
+/* words on yellow stay navy */
+html[data-theme=dark] body .shot-med .shot-alert :is(b,span),html[data-theme=dark] body .shot-months .now :is(b,span),html[data-theme=dark] body .shot-months .now{color:#172C50}
+/* white grounds inside a picture: parking spaces, streets, the ring of the birth chart, a sheet of paper, the last row of the ledger */
+html[data-theme=dark] body .shot svg [fill="#fff"][stroke="#C9D9FF"],html[data-theme=dark] body .shot-sky circle[fill="#fff"],html[data-theme=dark] body .shot-you svg [fill="#fff"]{fill:#0F182C}
+html[data-theme=dark] body .shot-map path[stroke="#fff"]{stroke:#1C3166}
+html[data-theme=dark] body .shot-ledger [fill="#EAF0FF"]{fill:#1C3166}
+/* the small planets and the code must stand out from a dark ground */
+html[data-theme=dark] body .shot-sky circle[fill="#143DB2"]{fill:#8FB0FF}
+html[data-theme=dark] body .shot-med .shot-photo .shot-code{fill:#8FB0FF}
+/* these last lines have no yellow ground, so their words are light again */
+html[data-theme=dark] body .shot :is(.shot-prop,.shot-checks,.shot-inv,.shot-desk,.shot-pay) .shot-run.shot-run li:last-child b{color:#F1F4FA}

@@ -35,6 +35,21 @@
 .rkc .rkc-ch .now li{color:#172C50}
 .rkc .rkc-ch li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:2px;background:#F2F4F7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%236B7790' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M3.5 3.5l5 5M8.5 3.5l-5 5'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
 .rkc .rkc-ch .now li::before{background:#E9EFFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23143DB2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 6.2l2.2 2.2 4.6-4.9'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:none}
+/* a case study: its product screen, what we engineered for this page, the result and the way to the full story */
+html body section .rkc-cv.rkc-sh{min-height:472px;padding:0;background:#F2F4F7}
+html body section .rkc-cv.rkc-sh::after{display:none}
+.rkc .rkc-d{margin-top:24px}
+.rkc .rkc-d p{font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
+.rkc .rkc-d ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid rgba(23,44,80,.12)}
+.rkc .rkc-d li{margin:0;padding:12px 0;border-bottom:1px solid rgba(23,44,80,.12);font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.rkc .rkc-d li b{display:block;font-weight:500;color:#172C50}
+.rkc .rkc-r{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-top:auto;padding-top:24px}
+.rkc .rkc-r p{flex:1 1 180px;font:400 16px/1.45 Inter,Arial,sans-serif;color:#4A5872}
+.rkc .rkc-r p b{display:block;margin-bottom:4px;font:500 40px/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.04em;color:#172C50}
+.rkc .rkc-r a{flex:none;display:inline-flex;gap:6px;min-height:36px;align-items:center;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:none}
+.rkc .rkc-r a span{padding-bottom:2px;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
+.rkc .rkc-r a b{font-weight:500;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.rkc .rkc-r a:is(:hover,:focus-visible) span{background-size:100% 1.5px}.rkc .rkc-r a:is(:hover,:focus-visible) b{transform:translateX(4px)}
 /* tabs: a quiet strip, the open story lifts out white with the gradient line filling as a timer */
 .rkc .rkc-tb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;overflow:hidden;border:1px solid rgba(23,44,80,.08);border-radius:0 0 20px 20px;box-shadow:0 8px 24px rgba(23,44,80,.06);background:rgba(23,44,80,.08)}
 .rkc .rkc-tb button{position:relative;display:block;margin:0;padding:20px 24px 22px;border:0;border-radius:0;background:#F7F8FB;text-align:left;cursor:pointer;transition:background .25s cubic-bezier(.22,1,.36,1)}
@@ -74,6 +89,8 @@
 .rkc .on .rkc-x{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
 .rkc .rkc-x>div{min-height:0;overflow:hidden}
 .rkc .rkc-a .rkc-cv{min-height:260px;padding:20px}
+.rkc .rkc-i>button.plain{grid-template-columns:minmax(0,1fr) 36px;padding:16px 20px}
+html body section .rkc-a .rkc-cv.rkc-sh{min-height:360px}
 .rkc .rkc-a .rkc-art{transform:translateY(-104px)}
 .rkc .rkc-a .rkc-lg{width:150px;height:48px}
 .rkc .rkc-a .rkc-ms p{padding-top:14px}
