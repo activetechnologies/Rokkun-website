@@ -18,6 +18,9 @@ Every rule a page is tested against, in one place. The rules themselves live in 
 | Next step: the same white box, sizes and order on every page, text in the middle, one button | Eye |
 | Footer: pale sky, square icons, WhatsApp and LinkedIn, no crowded lines on phones | Auto: `test:site`; eye |
 | Graphics are original, say something about the section and are not oversized; no icons on boxes | Eye |
+| Words with a list beside a graphic: two equal columns, 64px apart, the shorter one centred on the other | Eye |
+| The banner button stands 32px under the lead line; FAQ questions are Space Grotesk 400, 20px | Eye |
+| A filter row (question, choices, result) has one size: 16px Inter | Eye |
 | No empty column, no uneven columns, nothing crowded; content starts close under its heading | Eye |
 
 ## 2. Hover, tabs and motion
@@ -27,6 +30,7 @@ Every rule a page is tested against, in one place. The rules themselves live in 
 | Every box, logo and row a visitor can point at reacts: pale sky and a 2px blue line, 16px of room beside the words | Eye |
 | Small rows inside a sample stay still; chips are for reading, not clicking | Eye |
 | Choosing a tab never moves the page: everything opened in one place has the height of the tallest | Auto: `tests/steady.spec.ts` (desktop); eye (phone) |
+| A step on a line has no tinted box on hover: its square turns pale blue with a blue edge and its name turns blue | Eye |
 | Tabs open on a click only; the open one has the blue line, never a fill; names in a list are 20px | Auto: `test:standards`; eye |
 | The FAQ headline stays in view beside the questions | Eye |
 | Nothing moves for visitors who ask for less motion | Eye |
