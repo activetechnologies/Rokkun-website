@@ -17,6 +17,7 @@ import { isGoogleFonts, webFonts } from './web-fonts';
 import { asset } from '@/lib/assets';
 import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
 import { routeById } from '@/config/routes';
+import { themeSwitch } from '@/content/site/theme';
 
 type Parts = (() => ReactNode)[];
 
@@ -25,6 +26,11 @@ var t=document.getElementById('rk-v'+v);t.parentNode.insertBefore(t.content.clon
 mq.addEventListener('change',function(){location.reload()});
 return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
 var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src?'<script'+id+' src="'+src+'"><\\/script>':'<script'+id+'>'+s.textContent+'<\\/script>')}}})();`;
+
+/** Dark theme: the visitor's own choice, else the device's setting. Runs before the page is drawn, so it never flashes light first. */
+const DARK = (css: string) => `(function(){var e=document.documentElement,c;try{c=localStorage.getItem('rk-theme')}catch(x){}
+window.RKT={css:'${css}',words:${JSON.stringify(themeSwitch)}};
+if(c?c==='dark':matchMedia('(prefers-color-scheme:dark)').matches){e.setAttribute('data-theme','dark');document.write('<link rel="stylesheet" id="rk-dark" href="${css}">')}})();`;
 
 function headItem(it: HeadItem, i: number) {
   switch (it.kind) {
@@ -83,11 +89,14 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
         {bodyCss.map((it, i) => headItem(it, plan.head.length + i))}
         {studio && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
+        {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) }} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}
       {studio && <script src={asset('ds/st-nav.js')} />}
       {studio && <script src={asset('ds/st-menu.js')} />}
+      {plan.dark && <script src={asset('ds/st-dark-map.js')} />}
+      {plan.dark && <script src={asset('ds/st-dark.js')} />}
       <script src={asset('js/site/site.js')} />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>

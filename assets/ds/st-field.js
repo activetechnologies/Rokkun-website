@@ -7,6 +7,7 @@
     white: ['#FFFFFF', '#FAFAFB', '#F0F1F4', '#DCDFE5', '#F6F7F9'],
     aqua: ['#CDF3FB', '#B4EAF7', '#D9F7FD', '#9FE3F4', '#E6FAFE'],
     mist: ['#D4E8FF', '#BBDAFF', '#E0EFFF', '#A3CDFF', '#EBF5FF'],
+    sunriseDark: ['#24408A', '#1A2F66', '#0F1A36', '#1D3570', '#121D3C'],
     sunrise: ['#FFCF5C', '#FFE59F', '#FFF9E9', '#D3E0FF', '#EEF3FF'],
   };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -29,6 +30,8 @@
   o*=1.+.03*k;o+=.022*q*smoothstep(.92,1.,f);
   o+=(h(gl_FragCoord.xy)-.5)*.022;gl_FragColor=vec4(o,1.);}`;
   const make = box => {
+    /* a field with a dark version uses it while the page is dark (st-dark.js) */
+    const key = () => { const k = box.dataset.field + 'Dark'; return document.documentElement.dataset.theme === 'dark' && PAL[k] ? k : box.dataset.field; };
     const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
     const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) return;
     const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); return o; };
@@ -36,18 +39,18 @@
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
     gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(p, 'a'), 2, gl.FLOAT, false, 0, 0);
     const U = k => gl.getUniformLocation(p, k), R = U('r'), T = U('t'), N = U('n'), M = U('m'); gl.uniform1f(U('z'), box.dataset.field === 'deep' ? -0.14 : -0.02);
-    const shape = ['', 'tiles', 'rings'].indexOf(box.dataset.shape || ''), B = U('b'); gl.uniform1f(U('g'), shape); gl.uniform1f(U('q'), 'flow' in box.dataset ? 0 : 1); const C = U('c'); let col = PAL[box.dataset.field].flatMap(rgb), name = box.dataset.field; gl.uniform3fv(C, col); box.prepend(cv);
+    const shape = ['', 'tiles', 'rings'].indexOf(box.dataset.shape || ''), B = U('b'); gl.uniform1f(U('g'), shape); gl.uniform1f(U('q'), 'flow' in box.dataset ? 0 : 1); const C = U('c'); let col = PAL[key()].flatMap(rgb), name = key(); gl.uniform3fv(C, col); box.prepend(cv);
     let on = false, slow = false, tries = 0, best = 99, m = 0, mt = 0, last = 0, off = +box.dataset.t || 0;
     /* a box that changes its data-field blends to the new colours */
-    const blend = () => { const to = PAL[box.dataset.field].flatMap(rgb); let far = 0; col = col.map((v, i) => { const e = to[i] - v; far = Math.max(far, Math.abs(e)); return v + e * (calm ? 1 : .07); }); if (far < .003) { col = to; name = box.dataset.field; } gl.uniform3fv(C, col); };
-    const draw = s => { if (name !== box.dataset.field) blend(); gl.uniform1f(T, s + off); gl.uniform1f(M, m); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const blend = () => { const to = PAL[key()].flatMap(rgb); let far = 0; col = col.map((v, i) => { const e = to[i] - v; far = Math.max(far, Math.abs(e)); return v + e * (calm ? 1 : .07); }); if (far < .003) { col = to; name = key(); } gl.uniform3fv(C, col); };
+    const draw = s => { if (name !== key()) blend(); gl.uniform1f(T, s + off); gl.uniform1f(M, m); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5), w = box.clientWidth, H = box.clientHeight; if (cv.width === Math.floor(w * d) && cv.height === Math.floor(H * d)) return; cv.width = w * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(R, cv.width, cv.height); if (shape > 0) { const c = w > 1240 ? 96 : w > 640 ? w / 9 : w / 5; gl.uniform3f(B, c * d, w > 1240 ? (w - 1152) / 2 * d : 0, shape === 1 ? 72 * d : H / (w > 640 ? 74 : 52)); } gl.uniform1f(N, Math.max(5, Math.round(w / (+box.dataset.rib || 64)))); const go = () => draw(calm ? 6 : performance.now() / 1000); go(); };
-    new ResizeObserver(size).observe(box); size(); if (calm) return;
+    new ResizeObserver(size).observe(box); size(); addEventListener('rk-theme', () => { if (calm || slow) { name = ''; draw(9); } }); if (calm) return;
     new IntersectionObserver(e => on = e[e.length - 1].isIntersecting).observe(box);
     box.addEventListener('pointermove', e => { const b = box.getBoundingClientRect(); mt = (e.clientX - b.left) / b.width - 0.5; });
     /* the first frames are timed: where the browser has no graphics chip to draw with, the picture stands still and the page stays quick */
     const px = new Uint8Array(4), timed = s => { const a = performance.now(); draw(s); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); best = Math.min(best, performance.now() - a); if (++tries === 3) slow = best > 7; };
-    const loop = now => { requestAnimationFrame(loop); if (!on || document.hidden || now - last < 30 || (slow && name === box.dataset.field)) return; last = now; m += (mt - m) * 0.05; (tries < 3 ? timed : draw)(now / 1000); if (tries < 3) last += 120; };
+    const loop = now => { requestAnimationFrame(loop); if (!on || document.hidden || now - last < 30 || (slow && name === key())) return; last = now; m += (mt - m) * 0.05; (tries < 3 ? timed : draw)(now / 1000); if (tries < 3) last += 120; };
     const start = () => setTimeout(() => requestAnimationFrame(loop), 300);
     document.readyState === 'complete' ? start() : addEventListener('load', start);
   };

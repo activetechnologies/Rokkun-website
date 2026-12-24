@@ -1,0 +1,113 @@
+/* Dark theme in the browser: the switch in the header, and the dark colours of the header and menu. They live in a shadow root with
+   their own styles, so their dark rules are made here from those styles with the same map the pages use (st-dark-map.js).
+   Loaded after st-nav.js and st-menu.js. The page's own dark stylesheet is chosen in the head, before anything is drawn. */
+(() => {
+  const html = document.documentElement;
+  const host = document.getElementById('rk-hd');
+  const root = host && host.shadowRoot;
+  if (!root || !window.RKT) return;
+  const { css, words } = window.RKT;
+  const isDark = () => html.dataset.theme === 'dark';
+
+  /* ---------- colours of the header and menu ---------- */
+  /* the button, and the header while it lies over the deep blue hero, look the same in both themes */
+  const SAME = /\.(btn|rk-gt|btn-lb)\b|\.hd:not\(\.sc\):not\(\.op\)/;
+  const ON = ':host([data-theme=dark])';
+  const split = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim());
+  const under = (s) => (s.startsWith(':host') ? ON + s.slice(5) : `${ON} ${s}`);
+  const rules = (list) => [...list].map((r) => {
+    if (r.selectorText) {
+      const out = [];
+      for (const same of [true, false]) {
+        const sel = split(r.selectorText).filter((s) => SAME.test(s) === same);
+        if (!sel.length) continue;
+        const body = [...r.style.cssText.matchAll(/([-\w]+)\s*:\s*((?:[^;()"']|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|"[^"]*"|'[^']*')+)/g)].map(([, prop, raw]) => {
+          const loud = / ?!important\s*$/.test(raw), value = raw.replace(/ ?!important\s*$/, '').trim(), dark = window.rkDarkMap.declaration(prop, value);
+          return dark === null ? '' : `${prop}:${same ? value : dark}${loud ? '!important' : ''}`;
+        }).filter(Boolean).join(';');
+        if (body) out.push(`${sel.map(under).join(',')}{${body}}`);
+      }
+      return out.join('\n');
+    }
+    if (r.media) { const inner = rules(r.cssRules); return inner && `@media ${r.media.mediaText}{${inner}}`; }
+    return '';
+  }).filter(Boolean).join('\n');
+
+  /* what the map cannot know */
+  const BY_HAND = `
+${ON} .hd.sc{background:rgba(11,17,32,.86);border-bottom-color:rgba(205,219,247,.12)}
+${ON} :is(.hd.op,.dd-c){background:#0F172A}
+${ON} .cur{background:rgba(5,8,16,.66)}
+${ON} :is(.sh,.sh-l,.l2){background:#0B1120}
+${ON} :is(.zA,.zB,.mz){background:none!important}
+${ON} .logo svg [fill="#172C50" i]{fill:#fff}
+${ON} .mb:not([aria-expanded=true]){background:#131C30}
+${ON} .mb[aria-expanded=true] i{background:#fff}
+${ON} .l2-h{background:rgba(11,17,32,.94)}
+${ON} .ar rect.kw{fill:#F1F4FA}${ON} .ar rect.k1{fill:#C9D9FF}${ON} .ar.ent rect.k1{fill:#2C4A94}
+${ON} .ar.ar.ar{--pb:#1B2C57}
+${ON} .pn .s:nth-child(1),${ON} .vs:nth-child(1){--lc:#4A72DA}
+`;
+  const sheet = document.createElement('style');
+  const paint = () => {
+    if (!isDark()) { sheet.remove(); return; }
+    sheet.remove();
+    sheet.textContent = [...root.querySelectorAll('style:not([data-own])')].map((s) => rules(s.sheet.cssRules)).join('\n') + BY_HAND;
+    root.append(sheet);
+  };
+  sheet.dataset.own = '';
+
+  /* ---------- the switch ---------- */
+  const over = `${host.classList.contains('rk-deep') ? '' : '.none '}.hd:not(.sc):not(.op)`;
+  const look = document.createElement('style');
+  look.dataset.own = '';
+  look.textContent = `
+.tg{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0 -8px 0 -12px;color:var(--ink);transition:color .3s}
+.tg svg{width:20px;height:20px;overflow:visible}
+.tg :is(.sun,.moon){transform-origin:50% 50%;transform-box:view-box;transition:transform .6s var(--E),opacity .3s}
+.tg .moon,${ON} .tg .sun{opacity:0;transform:rotate(-70deg) scale(.5)}
+${ON} .tg .moon{opacity:1;transform:none}
+.tg:is(:hover,:focus-visible){color:#143DB2}${ON} .tg:is(:hover,:focus-visible){color:#8FB0FF}
+${over} .tg.tg{color:#fff}
+@media (max-width:1023px){.tg{width:44px;height:44px;margin:0 -8px 0 auto}.mb{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.tg *{transition:none!important}}`;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'tg';
+  button.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v1.8M10 16.4v1.8M1.8 10h1.8M16.4 10h1.8M4.2 4.2l1.3 1.3M14.5 14.5l1.3 1.3M4.2 15.8l1.3-1.3M14.5 5.5l1.3-1.3"/></g><path class="moon" d="M16.6 11.9A7 7 0 0 1 8.1 3.4a7 7 0 1 0 8.5 8.5z"/></svg>';
+  root.append(look);
+  root.querySelector('.hi > .rk-gt').before(button);
+
+  /* ---------- light or dark ---------- */
+  const bar = document.querySelector('meta[name=theme-color]');
+  const light = bar && bar.content;
+  const show = () => {
+    const dark = isDark(), label = dark ? words.toLight : words.toDark;
+    host.toggleAttribute('data-theme', dark);
+    if (dark) host.setAttribute('data-theme', 'dark');
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    if (bar) bar.content = dark ? '#0B1120' : light;
+    paint();
+  };
+  const turn = (dark) => {
+    const go = () => {
+      if (dark) html.dataset.theme = 'dark'; else delete html.dataset.theme;
+      show();
+      dispatchEvent(new Event('rk-theme'));
+    };
+    const link = document.getElementById('rk-dark');
+    if (!dark || link) { go(); return; }
+    const l = document.createElement('link');
+    l.id = 'rk-dark'; l.rel = 'stylesheet'; l.href = css; l.onload = go;
+    document.head.append(l);
+  };
+  button.addEventListener('click', () => {
+    const dark = !isDark();
+    try { localStorage.setItem('rk-theme', dark ? 'dark' : 'light'); } catch { /* the choice then lasts for this page only */ }
+    turn(dark);
+  });
+  /* the device changes while the page is open: follow it, unless the visitor chose for themselves */
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change', (e) => { let own; try { own = localStorage.getItem('rk-theme'); } catch { /* none */ } if (!own) turn(e.matches); });
+  show();
+})();

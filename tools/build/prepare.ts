@@ -8,6 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildNav } from '../nav/build-nav';
+import { darkSheets } from './dark';
 import { routes } from '../../src/config/routes';
 import { company, facts } from '../../src/content/site/company';
 
@@ -32,14 +33,15 @@ const out = path.join(ROOT, 'public/_assets');
 fs.rmSync(out, { recursive: true, force: true });
 const manifest: Record<string, string> = {};
 const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-for (const f of walk(path.join(ROOT, 'assets'))) {
-  const rel = path.relative(path.join(ROOT, 'assets'), f).split(path.sep).join('/');
-  const buf = fs.readFileSync(f);
+const publish = (rel: string, buf: Buffer) => {
   const h = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
   const hashed = rel.replace(/(\.[a-z0-9]+)$/i, `.${h}$1`);
   W(path.join(out, hashed), buf);
   manifest[rel] = `/_assets/${hashed}`;
-}
+};
+for (const f of walk(path.join(ROOT, 'assets'))) publish(path.relative(path.join(ROOT, 'assets'), f).split(path.sep).join('/'), fs.readFileSync(f));
+// the dark stylesheet of every page with `dark` in its plan, made from the page's own stylesheets
+for (const [rel, css] of Object.entries(await darkSheets())) publish(rel, Buffer.from(css));
 W(path.join(ROOT, 'src/generated/asset-manifest.json'), JSON.stringify(manifest, null, 1));
 
 // 3 · crawling rules, sitemap, llms.txt

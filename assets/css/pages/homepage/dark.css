@@ -1,0 +1,29 @@
+/* Homepage, dark theme: what the colour map cannot know. The rest is made from the page's own styles (tools/build/dark.ts). */
+/* sections stand on the page's own dark blue; only cards are lighter */
+html[data-theme=dark] .B>section:is(.wall,.say,.ent,.why,.cs,.nx),html[data-theme=dark] .B .lite .sb{background:#0B1120}
+html[data-theme=dark] .B .ins.ins{background:#0F182C!important}
+html[data-theme=dark] .cf .fld{background:none}
+/* MOVE: four panels, each stronger than the last */
+html[data-theme=dark] .mwc>li:nth-child(1){--c:#121D3A}
+html[data-theme=dark] .mwc>li:nth-child(2){--c:#172750}
+html[data-theme=dark] .mwc>li:nth-child(3){--c:#1C3166}
+html[data-theme=dark] .mwc>li:nth-child(4){--c:#233E80}
+/* its letter is the strongest blue, too close to the panel here */
+html[data-theme=dark] .mwc>li:nth-child(4) svg{filter:brightness(1.25)}
+/* For tech startups: the same sky at night */
+html[data-theme=dark] .B .sta>.rb{background:radial-gradient(60% 75% at 100% 0,#24489A 0,rgba(36,72,154,0) 100%),radial-gradient(55% 70% at 0 100%,#155463 0,rgba(21,84,99,0) 100%),#101C3A}
+/* cards: a thin light edge, because a shadow hardly shows on dark */
+html[data-theme=dark] .B :is(.ins .inp>a,.nx .nxw){box-shadow:0 0 0 1px rgba(205,219,247,.09),0 20px 50px rgba(0,0,0,.35)}
+@media (hover:hover){html[data-theme=dark] .B .ins .inp>a:hover{box-shadow:0 0 0 1px rgba(143,176,255,.3),0 28px 60px rgba(0,0,0,.5)}}
+/* case studies: the open tab is lighter than its tray; navy words on the yellow label */
+html[data-theme=dark] .pin .pg:before{background:linear-gradient(#5B86FF,#5B86FF) 0 0/100% 2px no-repeat,#24365F}
+@media (max-width:640px){html[data-theme=dark] .pg .on{background:linear-gradient(#5B86FF,#5B86FF) 0 0/100% 2px no-repeat,#24365F}}
+@media (hover:hover){html[data-theme=dark] .pg button:not(.on):hover{background:rgba(143,176,255,.1)}}
+html[data-theme=dark] .se .bl{color:#172C50}
+/* what is still open in a picture: a faint blue, never darker than its ground */
+html[data-theme=dark] .pb i:not(.f){background:rgba(143,176,255,.16)}
+html[data-theme=dark] .ig ol li:not(.dn,.on){border-color:rgba(143,176,255,.24)}
+html[data-theme=dark] .is li[style]::after{background-color:rgba(143,176,255,.18)}
+html[data-theme=dark] .rp rect{fill:#F1F4FA}
+/* the paper whose picture stands on yellow */
+html[data-theme=dark] .ia2{background:linear-gradient(150deg,#FFDC94,#F0B648)}
