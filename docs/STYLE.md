@@ -282,7 +282,7 @@ dark theme by itself. Never write a dark rule for something the map can do: corr
 | Lines | navy at 12% | pale blue `#CDDBF7` at 15% |
 | Buttons | blue; on hover a white panel grows, blue words | white with a blue square; on hover a blue panel grows, white words |
 | Line under a link | blue; white on strong blue | lighter blue; white on strong blue |
-| Banner of an inner page | pale cream, turning to apricot | strong blue `#162F7A`, turning to `#1B3C9C`. A dark blue near the page's own looked like no banner at all (Akshay, 24 Dec 2026) |
+| Banner of an inner page | pale cream, turning to apricot | deep teal `#0F4650`, turning to `#145A63`. Chosen by Akshay, 24 Dec 2026: a dark blue near the page's own looked like no banner, and he did not want a strong blue |
 | The deep blue hero, with its white button | | the same in both |
 
 - Safari can darken a site by itself (Adaptive Dark Mode, Safari 27.3). `PageShell` tells it not to: a page with our dark theme shows ours,
