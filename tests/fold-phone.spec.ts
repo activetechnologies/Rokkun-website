@@ -66,7 +66,7 @@ test('the chapter bar shows after the banner, opens its chapters and replaces th
     const page = await context.newPage();
     await ready(page, path);
     await expect(page.locator('#contact')).toBeHidden();
-    await page.evaluate(() => scrollTo({ top: 2200, behavior: 'instant' }));
+    await page.evaluate(() => scrollTo({ top: 1200, behavior: 'instant' }));
     await expect(page.locator(bar).first()).toBeInViewport();
     await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     await expect(page.locator(bar).first(), `${path}: the last lines of the footer are free`).toBeHidden();

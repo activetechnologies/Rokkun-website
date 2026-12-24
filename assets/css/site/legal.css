@@ -63,14 +63,12 @@
 .lg-offices b, .lg-offices span { display: block; }
 .lg-offices b { margin-bottom: 4px; color: var(--ink); font-weight: 500; }
 
-/* contact */
-
 @media (width <= 980px) {
   .ab-hero.lg-hero { padding: 136px 0 56px; }
   .lg-grid { display: block; padding-top: 40px; padding-bottom: 72px; }
   .lg-nav { display: none; }
-  .lg-fold { display: block; margin-bottom: 24px; }
-  .lg-body { max-width: 720px; }
+  .lg-fold { display: block; max-width: 760px; margin-bottom: 24px; }
+  .lg-body { max-width: 760px; }
 }
 
 @media (width <= 640px) {
@@ -95,4 +93,10 @@
   .st-drift { display: none; }
   .lg-grid { display: block; padding-top: 0; }
   .lg-sec { break-inside: avoid; }
+}
+
+/* the folded list on phones: one row under the other, like every other list that opens */
+@media (width <= 980px) {
+  .sfon .lg-body > .lg-sec.sf-i { margin-top: 0; padding-top: 0; }
+  .sfon .lg-body > .lg-sec.sf-i .sf-b { min-height: 72px; font-size: 20px; }
 }

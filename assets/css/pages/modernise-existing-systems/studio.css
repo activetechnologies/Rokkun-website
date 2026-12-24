@@ -89,6 +89,10 @@ html.v-m body .rc8-lh{border-color:var(--ln)}
 html.v-m body .rc8-r{border-bottom:1px solid var(--ln)}
 html.v-m body .rc8-tk{background:#143DB2}
 html.v-m body .rc8-sc b{font-weight:500;letter-spacing:-.04em}
+/* the stamp sits beside the number: the line under the number wraps before it, and keeps two rows in every run so nothing moves */
+html.v-m body .rc8-sc{padding-right:104px}
+html.v-m body .rc8-r .rc8-st{align-self:center}
+html.v-m body .rc8-sc .rc8-vd{flex:0 0 100%;min-height:34px}
 html.v-m body .rc8-c{font-family:Inter,Arial,sans-serif}
 html.v-m body .rc8-fill{background:#FFC44D}
 html.v-m body .rc8.ok .rc8-fill{background:var(--ds-a)}
@@ -118,3 +122,5 @@ html.v-d body #ready .mo:has(.api) .bx{padding:10px 8px!important}
 html.v-d body #ready .mo :is(.api,.arc){flex:none;white-space:nowrap}
 html.v-d body #ready .mq-note:not(#_){margin:24px 0 0;padding:0;font-size:16px;line-height:1.5;text-align:left;color:#4A5872}
 html.v-m body .rc8-tb button{min-width:44px;text-align:left}
+/* portrait tablets: the four options are two rows of two, all the same */
+@media (min-width:600px) and (max-width:980px){html.v-m body .bn6 .bn6-t{grid-column:span 2;flex-direction:row;align-items:stretch}html.v-m body .bn6 .bn6-v{width:46%;height:auto;min-height:150px}html.v-m body .bn6 .bn6-tx{justify-content:center}}

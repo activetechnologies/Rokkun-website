@@ -1674,7 +1674,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 /* tablet (600-980): phone parts, tablet spacing */
 @media (min-width:600px){
- .tn5,.ly5,.sc5,.fd5,.vs5,.st5{max-width:640px}
  .fd5-g{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.tn5 *,.ly5 *,.sc5 *,.fd5 *,.vs5 *,.hx5-a,.hx5-a *{transition:none!important;animation:none!important}}

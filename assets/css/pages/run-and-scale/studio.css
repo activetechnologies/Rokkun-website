@@ -273,3 +273,8 @@ html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}}
 html.v-m body :is(.st4,.yo4,.nd4,.nt4,.ci4){max-width:none}}
 /* small laptops: the picture is drawn smaller, so its words are set larger */
 @media (min-width:981px) and (max-width:1180px){html.v-d body #gap #mxs text{font-size:13.5px;letter-spacing:-.35px}}
+/* a rail that lights up stays blue, so its white name can be read */
+html body section .ox-p3 .ox-rl3 .ox-c3.ox-lit.ox-hot{border-color:#143DB2!important;background:var(--ds-d)!important;box-shadow:1px 1px 0 #143DB2,2px 2px 0 #143DB2,3px 3px 0 #143DB2,4px 4px 0 #143DB2,2px 2px 0 6px #FFC44D!important}
+html body section .ox-p3 .ox-rl3 .ox-c3.ox-lit.ox-hot .ox-t3 svg{stroke:#fff!important}
+/* the three ways to run it: a clear ring when reached with the keyboard */
+html.v-d body #run .rm-m button:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
