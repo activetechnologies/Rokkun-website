@@ -1,0 +1,86 @@
+/* Digital twins for operations in the studio theme (docs/STYLE.md). The page keeps its own sections, words and graphics. What it shares with the
+   physical assets page is in ds/st-twin.css, the other shared parts in the ds/st- files. */
+@media (min-width:981px){
+html.v-d body #signs .mt{font-size:16px;line-height:1.5}
+/* what it is: the records on top, the twin's three parts under them */
+html.v-d body #what .wt-an{max-width:none;margin-top:32px;padding:24px 0;border:solid var(--ln);border-width:1px 0;background:none}
+html body #what .wt-an p{margin:8px 0 0;font:400 16px/1.5 var(--ds-i,Inter,Arial,sans-serif);letter-spacing:0;color:#4A5872}
+html.v-d body #what .wt-src li{background:var(--ds-w)}
+html.v-d body #what .wt-pt{background:var(--ds-w);box-shadow:none}
+html.v-d body #what .wt-pt li{padding:20px;border-color:var(--ln)}
+html.v-d body #what .wt-pt b{letter-spacing:-.02em}
+/* see it work: six workflows, one card */
+html.v-d body #see .se-card{padding:32px;box-shadow:var(--ds-c)}
+html.v-d body #see .xf-kpi b{font-size:52px;letter-spacing:-.04em}
+html.v-d body #see .xf-fl,html.v-d body #see .se-w{background:var(--ds-w)}
+html.v-d body #see .xf-steps{padding:0;gap:0;background:var(--ds-w);box-shadow:0 0 0 1px var(--ln)}
+html.v-d body #see .xf-sb::before{left:0;right:0}
+html.v-d body #see .xf-sb[aria-pressed=true] small{background:#1D4CD0}
+html.v-d body #see .xf .xf-bn .xf-nd{transition:box-shadow .4s}
+html.v-d body #see .se-w{padding:16px 20px}
+/* twins and AI agents: the list a person clears */
+html.v-d body #act .aq-stg{padding:0;background:none}
+html.v-d body #act .aq-c{box-shadow:var(--ds-c)}
+html.v-d body #act .aq-hd{padding:24px 24px 0}
+html.v-d body #act .aq-ss{margin:20px -24px 0}
+html.v-d body #act .aq-ss li{padding:16px 24px}
+html.v-d body #act .aq-it{padding-inline:24px}
+html.v-d body #act .aq-it::before{width:2px}
+html.v-d body #act .aq-it.on{background:var(--ds-w)}
+html.v-d body #act .aq-ok{background:var(--ds-d)}
+html.v-d body #act .aq-left .aq-fx{margin-top:32px}
+html.v-d body #act .aq-fx li{padding:24px 16px}
+html.v-d body #act .aq-fx li:first-child{padding-left:0}
+html.v-d body #act .aq-fx b{letter-spacing:-.02em}
+html.v-d body #act .aq-fx li:hover{background-color:transparent}
+html.v-d body #act .aq-fx li:hover b{transform:none;color:#143DB2}
+html.v-d body #act .aq-a{margin-top:32px}
+/* under the hood: where the data stays */
+html.v-d body #hood .uhw-k{margin-top:32px}
+html.v-d body #hood .uh2-it li{border-color:var(--ln)}
+html.v-d body #hood :is(.uh2-src,.uh2-n,.uh2-cap){box-shadow:inset 0 0 0 1px var(--ln)}
+html.v-d body #hood .uh2-src li{background:var(--ds-w)}
+html.v-d body #hood .uh2-box{border:1px dashed rgba(20,61,178,.4);background:var(--ds-w)}
+html.v-d body #hood .uh2-ic{width:28px;height:28px}
+html.v-d body #hood .uh2-ag .uh2-ic{background:var(--ds-d)}
+html.v-d body #hood .uh2-cap{background:var(--ds-w)}
+html.v-d body #hood .uh2-cp code{background:#fff}
+html.v-d body #hood .uh2-n[aria-pressed=true],html.v-d body #hood .uh2-src[aria-pressed=true]{box-shadow:inset 0 0 0 2px #386AF8}}
+/* phone and tablet */
+@media (max-width:980px){
+html.v-m body #what .wt-an{padding:24px 0;border:solid var(--ln);border-width:1px 0;background:none}
+html.v-m body #what .wt-an p{margin:8px 0 0;font:400 16px/1.5 var(--ds-i,Inter,Arial,sans-serif);letter-spacing:0;color:#4A5872}
+html.v-m body #what .wt-src li,html.v-m body #what .wt-pt{background:var(--ds-w)}
+html.v-m body #what .wt-pt{box-shadow:none}
+html.v-m body #what .wt-pt li{border-color:var(--ln)}
+html.v-m body #see .se-mt button .se-mn{font-size:16px}
+html.v-m body #see :is(.xf-fl,.se-w){background:var(--ds-w)}
+html.v-m body #act .aq-stg{padding:0;background:none}
+html.v-m body #act .aq-it::before{width:2px}
+html.v-m body #act .aq-it.on{background:var(--ds-w)}
+html.v-m body #act .aq-ok{background:var(--ds-d)}
+html.v-m body #act .aq-fx li+li{border-top:1px solid var(--ln)}
+html.v-m body #hood .uh2{padding:16px}
+html.v-m body #hood :is(.uh2-src,.uh2-n,.uh2-cap){box-shadow:inset 0 0 0 1px var(--ln)}
+html.v-m body #hood .uh2-src li,html.v-m body #hood .uh2-cap{background:var(--ds-w)}
+html.v-m body #hood .uh2-box{border:1px dashed rgba(20,61,178,.4);background:var(--ds-w)}
+html.v-m body #hood .uh2-ag .uh2-ic{background:var(--ds-d)}
+html.v-m body #hood .uh2-cp code{background:#fff}
+html.v-m body #hood .uh2-n[aria-pressed=true],html.v-m body #hood .uh2-src[aria-pressed=true]{box-shadow:inset 0 0 0 2px #386AF8}}
+@media (min-width:600px) and (max-width:980px){html.v-m body #hood .uh2,html.v-m body #what .wt-d{padding:32px}}
+/* smallest phones: the icon sits above the step name, so words stay whole */
+@media (max-width:359px){html.v-m body #see .xf-c{grid-template-columns:minmax(0,1fr) 100px}
+html.v-m body #see .xf-nd{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 10px}
+html.v-m body #see .xf-steps .xf-sb{height:100%}}
+/* why you need one: four columns as in the theme, no icons */
+@media (min-width:981px){html.v-d body #signs .mg4{border-block:1px solid var(--ln)}
+html.v-d body #signs .mg4 .qc{padding:28px 24px 32px!important;border-color:var(--ln)}
+html.v-d body #signs .mg4 .qc:first-child{padding-left:0!important}
+html.v-d body #signs .qc small{margin-bottom:16px}
+html.v-d body #signs .qc h3{margin:0 0 12px;font:500 24px/1.2 var(--ds-s);letter-spacing:-.03em;color:#172C50;text-wrap:balance}
+html.v-d body #signs .mg4 .mt{margin:0!important;text-wrap:pretty}
+html.v-d body #signs .qc:hover{background-color:transparent}
+html.v-d body #signs .qc:hover h3{transform:none;color:#143DB2}}
+/* next step: the list a little closer, so that the card keeps the height it has on the MOVE pages */
+@media (min-width:981px){html.v-d body #contact .nxc .nxc-t.st-lead{margin-bottom:20px}
+html.v-d body #contact .nx-need{margin-bottom:20px;gap:6px 16px}}

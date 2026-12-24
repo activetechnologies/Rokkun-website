@@ -12,7 +12,7 @@ export default function Act() {
           </span>
           <h2 className="h2 kt">{c.act.fromSeeingADelay}
           </h2>
-          <p className="ld rv">{c.act.theTwinWatchesEvery}
+          <p className="ld rv st-lead">{c.act.theTwinWatchesEvery}
           </p>
         </div>{" "}
         <div className="aq-stg rv">

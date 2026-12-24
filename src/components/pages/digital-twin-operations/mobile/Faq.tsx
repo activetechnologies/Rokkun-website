@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Faq() {
   return (
-    <section className="s gy" id="faq" data-ch="Questions">{" "}
+    <section className="s wh" id="faq" data-ch="Questions">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.faq.questionsLeadersAsk}
           </span>
           <h2 className="h2 kt">{c.faq.beforeYouBuildA}
           </h2>
-          <p className="ld rv">{c.faq.straightAnswersToWhat}
+          <p className="ld rv st-lead">{c.faq.straightAnswersToWhat}
           </p>
         </div>{" "}
         <div className="fc rv" id="fc">{" "}

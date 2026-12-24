@@ -12,7 +12,7 @@ export default function Hood() {
           </span>
           <h2 className="h2 kt">{c.hood.safeForYourMachines}
           </h2>
-          <p className="ld rv">{c.hood.whatYourPlantHead}
+          <p className="ld rv st-lead">{c.hood.whatYourPlantHead}
           </p>
         </div>{" "}
         <div className="uh rv" id="uh">{" "}
