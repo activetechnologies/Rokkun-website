@@ -27,6 +27,8 @@ html body section :is(.mx-top em,.po-il){font:400 13px/1.4 Inter,Arial,sans-seri
 @media (min-width:981px){
 html.v-d body section .card:is(.mx,.po,.rm-card){background:#fff;box-shadow:var(--ds-c)!important}
 html.v-d body .oxs{margin-top:0}
+html.v-d body .oxs-l{align-content:start;gap:24px}
+html body #layer .ox-r3f{position:relative;z-index:1;width:max-content;max-width:100%;background:#fff}
 /* space under a lead line, where the next thing brings none */
 html.v-d body :is(#top .lead,#run .ds-w>.st-lead){--down:32px}
 html.v-d body #layer .st-head{--down:48px}
@@ -142,7 +144,9 @@ html.v-d body #run .rm-m button::before{background:linear-gradient(180deg,#143DB
 html.v-d body #run .rm-m .n{padding-top:4px;font:500 13px/1.5 Inter,Arial,sans-serif}
 html.v-d body #run .rm-m b{letter-spacing:-.02em;color:#4A5872}
 html.v-d body #run .rm-m button[aria-selected=true] b{color:#172C50}
-html.v-d body #run .rm-m small{font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+/* every answer has the height of the longest (--h, studio.js), so one closes as fast as the next opens and nothing beside or below moves */
+html.v-d body #run .rm-m small{height:0;max-height:none;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872;transition:height .4s var(--ds-e),margin .4s var(--ds-e),opacity .3s}
+html.v-d body #run .rm-m button[aria-selected=true] small{height:var(--h,48px)}
 html.v-d body #run .rm-card{display:block;border:0;overflow:visible}
 html.v-d body #run .rm-st{padding:0;background:none}
 html.v-d body #run .rm-card .rm-g{padding:0!important;box-shadow:none}
@@ -159,15 +163,19 @@ html.v-d body #run .rm-k i.y{background:#FFC44D}
 html.v-d body #run .rm-k span:last-child{margin-left:auto}
 html.v-d body #run .nt4{max-width:none;margin:48px 0 0;padding:24px 0;border:solid var(--ln);border-width:1px 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html.v-d body #run .nt4 b{font-weight:500;color:#172C50}
-html.v-d body #run .notes{gap:48px;margin-top:40px;padding-top:0;border:0}
+html.v-d body #run .notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin-top:40px;padding-top:0;border:0}
 html.v-d body #run .notes p{margin-top:12px;font-size:16px;line-height:1.5;color:#4A5872}
-html.v-d body #run .notes .own3{gap:0;margin-top:4px}
+html.v-d body #run .notes>:first-child{grid-column:1/-1}
+html.v-d body #run .notes .own3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:4px;padding-bottom:0}
 html.v-d #contact .nxc-k{display:flex;flex-flow:row wrap;gap:8px 32px}}
 @media (hover:hover){.bd-i button:hover{color:#143DB2}
 html.v-d body #portfolio .po-l li:hover{background:var(--ds-w)}
 html.v-d body section :is(.rvw,.own3) li:hover{color:#143DB2}
 html.v-d body #trace .cs8-sp li:hover b{color:#143DB2}}
-@media (min-width:981px) and (max-width:1180px){html.v-d body .oxs-k{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:981px) and (max-width:1180px){/* one column: the graphic first, its key in one row under it */
+html.v-d body .oxs-k{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.v-d body .oxs-g{order:-1}
+html.v-d body .oxs-o{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:0;border:0}
 html.v-d body .oxs-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 html.v-d body #portfolio :is(.po-hd,.po-l li){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 72px 128px minmax(0,.9fr);gap:16px}
 html.v-d body #run :is(.rm-hd,.rm-r){grid-template-columns:minmax(0,1fr) 72px 60px}}
@@ -208,6 +216,8 @@ html.v-m body .st4 b{font-size:32px;letter-spacing:-.04em}
 html.v-m body .call4{max-width:640px;margin-top:40px;padding-left:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em}
 html.v-m body .call4::before{display:none}
 html.v-m body .c4-note{margin-top:32px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html.v-m body .oxm .oxs-k{grid-template-columns:repeat(2,max-content);gap:8px 24px}
+html.v-m body .oxm .oxs-o{margin:24px 0 0;padding:0;border:0}
 html.v-m body .rm4-g{margin-top:20px}
 html.v-m body .rm4-y li{border-top:1px solid var(--ln)}
 html.v-m body .rm4-y li:first-child{border-top:0}

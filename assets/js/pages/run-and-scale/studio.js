@@ -10,3 +10,16 @@ document.querySelectorAll('.bd').forEach((box) => {
   document.fonts?.ready.then(measure);
   window.addEventListener('resize', measure);
 });
+/* Run it together: the answer under each choice gets the height of the longest, so choosing another one moves nothing else. */
+document.querySelectorAll('#rm .rm-m').forEach((list) => {
+  const answers = [...list.querySelectorAll('small')];
+  const measure = () => {
+    answers.forEach((a) => { a.style.height = 'auto'; });
+    const h = Math.max(...answers.map((a) => a.offsetHeight));
+    answers.forEach((a) => { a.style.height = ''; });
+    list.style.setProperty('--h', `${h}px`);
+  };
+  measure();
+  document.fonts?.ready.then(measure);
+  window.addEventListener('resize', measure);
+});
