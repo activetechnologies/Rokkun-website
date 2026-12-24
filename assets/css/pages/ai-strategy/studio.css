@@ -34,7 +34,7 @@ html.v-d #engagement .row>div:first-child>:is(.eb,.h2,.st-lead){grid-column:1/-1
 html.v-d #engagement .row>div:first-child>.eb{grid-row:1}
 html.v-d #engagement .row>div:first-child>.h2{grid-row:2}
 html.v-d #engagement .row>div:first-child>.st-lead{grid-row:3}
-html.v-d #engagement .row>div:first-child>.st-t{grid-row:4;margin-top:0!important}
+html.v-d #engagement .row>div:first-child>.st-t{grid-row:4;margin-top:0!important;max-width:none}
 html.v-d #engagement .row>div:first-child>.lb{grid-row:5}
 html.v-d #engagement .row>div:first-child>#nots{grid-row:6}
 html.v-d #engagement .row>.card{grid-column:2;grid-row:4/span 3;align-self:stretch;width:auto;height:auto;margin:0}
@@ -217,3 +217,6 @@ html.v-d body #engagement .card>p:last-child{border-color:var(--ln)}
 html.v-d #outcomes .ldr{margin-top:48px}
 html.v-m #outcomes .ldr{grid-column:1/-1;margin-top:32px}
 html.v-d #outcomes .leave>span{flex:none;width:20px}
+/* the engagement: who leads it stands apart from the lead line, between two thin lines (docs/STYLE.md, "Lead lines") */
+html.v-d body #engagement .st-t{padding:24px 0;border:solid var(--ln);border-width:1px 0}
+html.v-m body #engagement .hd .en-t{margin:32px 0 0;padding:24px 0;border:solid var(--ln);border-width:1px 0}
