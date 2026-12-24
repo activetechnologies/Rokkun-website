@@ -1,7 +1,7 @@
 /**
  * Studio theme: where a stage page sits in Rokkun MOVE™ (docs/STYLE.md, "MOVE steps"). The four letters of the homepage in one row; the
  * page's own step is filled with brand blue and leads down the page, the other three lead to their own pages. Rows on phones, two by two on tablets.
- * When the row comes into view the letters fill one after another and only the page's own stays (assets/ds/st-move.js). Styles: assets/ds/st-move.css. The words come from the page.
+ * When the row comes into view the letters fill one after another and only the page's own stays (assets/ds/st-move.js). Styles: assets/ds/st-move.css. Only the link is clickable. The words come from the page.
  */
 const LETTERS = [
   ['0 0 319.5 314.8', 'M0.0 308.8V6.1H96.9L156.1 273.8H163.4L222.6 6.1H319.5V308.8H269.1V43.5H261.8L202.9 308.8H116.5L57.7 43.5H50.4V308.8Z'],
@@ -16,8 +16,8 @@ export default function MoveSteps({ steps, here }: { steps: readonly MoveStep[];
   return (
     <ol className="stm">
       {steps.map((s, i) => (
-        <li key={s.name} className={i === here ? 'on' : undefined}>
-          <a className="st-cell" href={s.href} aria-current={i === here ? 'step' : undefined}>
+        <li key={s.name} className={i === here ? 'on' : undefined} aria-current={i === here ? 'step' : undefined}>
+          <div className="st-cell">
             <span className="stm-m" aria-hidden="true">
               {[0, 1].map((k) => <svg key={k} viewBox={LETTERS[i][0]}><path d={LETTERS[i][1]} /></svg>)}
             </span>
@@ -25,9 +25,9 @@ export default function MoveSteps({ steps, here }: { steps: readonly MoveStep[];
               <h3>{s.name}</h3>
               <p className="stm-w">{s.when}</p>
               <p>{s.text}</p>
-              <span className="stm-l"><span>{s.link}</span> <b aria-hidden="true">{i === here ? '↓' : '→'}</b></span>
+              <a className="stm-l" href={s.href}><span>{s.link}</span> <b aria-hidden="true">{i === here ? '↓' : '→'}</b></a>
             </div>
-          </a>
+          </div>
         </li>
       ))}
     </ol>
