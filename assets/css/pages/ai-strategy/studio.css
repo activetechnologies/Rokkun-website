@@ -195,7 +195,6 @@ html.v-d #engagement .card>p:last-child{margin:0!important;padding-top:16px;bord
 html body .sh-p,html body .sh-p *{border-radius:0!important}
 html.v-d body #top .lead{font-size:20px!important}
 html.v-d body #gap .rk-call{font-size:24px!important;line-height:1.35!important}
-html.v-d body #engagement .qrow p{font-size:20px}
 html.v-d body :is(#engagement p b,#outcomes p b,.stb-n>span b){font-weight:500!important}
 html.v-d body #outcomes :is(.vhead small,.gantt>span:first-child){font-size:13px!important}
 html.v-d body #outcomes .gantt{grid-template-columns:104px minmax(0,1fr)}
@@ -218,12 +217,18 @@ html.v-m body #faq button>span:not(.x){font-size:20px!important;letter-spacing:-
 html.v-m body main small.n,html.v-m body main span.n{font-weight:500!important}
 /* phone: the engagement, as on the desktop */
 html.v-m .en-t{margin-top:12px;font-size:16px;line-height:1.5;color:#4A5872}
-html.v-m .en-q{margin:32px 0;padding:24px;background:#DAE5FF;color:#3D4C68;font-size:16px;line-height:1.5}
+html.v-m .en-q{margin:32px 0;padding:24px;background:#F1F6FF;color:#3D4C68;font-size:16px;line-height:1.5}
 html.v-m .en-q>p:first-child{font-size:13px;font-weight:500}
 html.v-m .en-q ol{margin:8px 0 16px;padding:0;list-style:none}
-html.v-m .en-q li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(20,61,178,.4);font:500 18px/1.35 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
+html.v-m .en-q li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln);color:#172C50}
 html.v-m .en-q small{font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
 html.v-m .en-q b{font-weight:500;color:#172C50}
 html.v-m body #rokkun :is(.rcp-i b,.rcp-t b){font-size:16px!important}
 html.v-m body .kit li.on .cbx{background:#DAE5FF}
 html.v-m body .kit li.on .cbx svg{stroke:#143DB2}
+/* the engagement: a quiet panel; the questions are sentences, not headlines */
+html.v-d body #engagement .card{background:#F1F6FF}
+html.v-d body #engagement .qrow{border-color:var(--ln)}
+html.v-d body #engagement .qrow p{text-wrap:balance;font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#172C50}
+html.v-d body #engagement .qrow span{padding-top:2px}
+html.v-d body #engagement .card>p:last-child{border-color:var(--ln)}

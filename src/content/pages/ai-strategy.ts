@@ -110,7 +110,7 @@ export const content = {
     engagement: {
       theEngagement: "The engagement",
       aFixedScopeEngagement: "A fixed-scope engagement that ends in an investment decision.",
-      aIStrategyTypicallyRuns: "Typically 4–6 weeks, for a fixed fee agreed upfront.",
+      aIStrategyTypicallyRuns: "Typically 4–6 weeks, start to finish.",
       ledBy: "Led by an AI consultant who is also an engineer, with a business analyst who maps how your operations run.",
       whatItIsNot: "What it is not",
       togetherWithYourLeadership: "Together with your leadership team, it answers four questions",
