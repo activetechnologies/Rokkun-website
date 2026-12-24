@@ -289,8 +289,8 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 
 /* the chapter bar */
 .pk-dock .btn{flex:none}
-.pk-dock{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 12px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 12px 32px rgba(23,44,80,.18);transform:translate3d(0,calc(100% + 40px),0);transition:transform .5s var(--E)}
-.pk-dock.on{transform:none}
+.pk-dock{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 12px;background:var(--card);box-shadow:0 0 0 1px var(--ln),0 12px 32px rgba(23,44,80,.18);transform:translate3d(0,calc(100% + 40px),0);transition:transform .5s var(--E),visibility 0s .5s;visibility:hidden}
+.pk-dock.on{transform:none;visibility:inherit;transition-delay:0s}
 .pk-m .pk-dc{display:flex;align-items:center;gap:10px;min-height:52px;font:500 16px/1.2 Inter,Arial,sans-serif;color:var(--ink)}
 .pk-dc>i{display:grid;place-items:center;width:28px;height:28px;background:var(--t1);color:var(--acc)}
 .pk-dc>i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
