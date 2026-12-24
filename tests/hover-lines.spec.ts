@@ -70,8 +70,8 @@ async function faint(page: Page) {
   const bad: string[] = [];
   for (const l of (await lines(page)).filter((x) => x.contrast < LEAST)) {
     const el = page.locator(`[data-line="${l.id}"]`);
-    // the chapter bar comes in from below once the page has moved
-    if (!(await el.evaluate((e) => e.getBoundingClientRect().top < innerHeight)) && await el.evaluate((e) => !!e.closest('.pk-dock,.abd'))) { await page.evaluate(() => scrollTo(0, innerHeight * 2)); await expect(el).toBeInViewport(); }
+    // the chapter bar comes in from below once the page has moved, and leaves again at the footer
+    if (!(await el.evaluate((e) => e.getBoundingClientRect().top < innerHeight)) && await el.evaluate((e) => !!e.closest('.pk-dock,.abd'))) { await page.evaluate(() => scrollTo(0, innerHeight)); await expect(el).toBeInViewport(); }
     // on the phone layouts a closed row is blue and turns into a card once open, so the row is opened first
     const row = page.locator('.pk-s', { has: el });
     if (!(await el.isVisible()) && await row.count()) { await row.locator('.pk-sn button').first().click(); await expect(el).toBeVisible(); }
