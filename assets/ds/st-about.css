@@ -95,7 +95,7 @@ html body .ab-hero h1,html body #top h1{font-weight:500}
 /* Next step: one section on every page, measured on the AI strategy page (Akshay, 24 Dec 2026). The box is 1080 by 448 with
    64/48 inside. Label 12/600; headline 36 (28 on phones) 16px under it; lead 18/500, level with the headline; button 24px under the
    lead; note 13, 14px under the button; links 16/500, 28px under the note, their question in 16/400. What stands in the box is in its
-   middle, with the same space above and below; links that no longer fit stand bottom left */
+   middle, with the same space above and below. Links always stand on the right, under the note (Akshay, 24 Dec 2026) */
 html body .ab-close.ab-close .ab-k{display:block;margin:0 0 16px;font-size:12px;font-weight:600;line-height:1}
 html body .ab-close.ab-close .btn .btn-lb{font-size:16px}
 html body .ab-close.ab-close .ab-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:#4A5872}
@@ -106,9 +106,9 @@ html body .ab-close.ab-close .ab-lks .ab-lk{min-height:0;padding:0;line-height:2
 html body .ab-close.ab-close{padding:96px 40px}
 html body .ab-close.ab-close .ab-w{box-sizing:border-box;width:100%;max-width:min(1080px,100% - 80px);min-height:448px;gap:56px;align-content:center}
 html.v-d body #contact.close{padding:96px 40px!important}
-html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;min-height:448px}
-html.v-d body #contact.close .nxc-l{display:flex;flex-direction:column;align-self:stretch}
-html.v-d body #contact.close .nxc-k{display:grid;grid-template-columns:max-content max-content;gap:10px;margin-top:auto;padding-top:24px;border:0;font-size:16px;line-height:22px}
+html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;min-height:448px;padding-block:48px!important;align-content:center}
+html.v-d body #contact.close .nxc-k{display:grid;grid-template-columns:max-content max-content;gap:6px 10px;margin:28px 0 0;padding:0;border:0;font-size:16px;line-height:22px}
+html.v-d body #contact.close .nxc-n{margin-bottom:0}
 html.v-d body #contact.close .btn .btn-lb{font-size:16px}}
 @media (max-width:980px){
 html body .ab-close.ab-close .ab-k{margin-bottom:12px}
