@@ -5,7 +5,8 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="hx" id="top" data-ch="Start" data-field="sky" data-rib="84">{" "}
+    <section className="hx" id="top" data-ch="Start">
+      <div className="st-drift" aria-hidden="true" />{" "}
       <div className="w hx-in">{" "}
         <span className="eb">{c.top.aIStrategy}
         </span>{" "}

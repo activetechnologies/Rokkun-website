@@ -1,0 +1,11 @@
+/* Studio theme: the banner of an inner page (docs/STYLE.md, "Backgrounds"). One flat pale blue with two wide, soft washes that drift
+   very slowly. Moved by the browser's compositor only, so it costs nothing to run; still for visitors who ask for less motion. */
+.st-drift{position:absolute;inset:0;z-index:0;overflow:hidden;background:#C9D9FF;pointer-events:none}
+.st-drift::before,.st-drift::after{content:"";position:absolute;width:120%;height:170%;will-change:transform;animation:st-drift 14s ease-in-out infinite alternate}
+.st-drift::before{top:-75%;left:-50%;background:radial-gradient(closest-side,#F1F6FF,rgba(241,246,255,.6) 45%,rgba(241,246,255,0));--x:14%;--y:8%}
+.st-drift::after{right:-45%;bottom:-85%;background:radial-gradient(closest-side,rgba(127,166,251,.75),rgba(127,166,251,.4) 50%,rgba(127,166,251,0));--x:-13%;--y:-9%;animation-duration:19s}
+@keyframes st-drift{to{transform:translate3d(var(--x),var(--y),0)}}
+@media (prefers-reduced-motion:reduce){.st-drift::before,.st-drift::after{animation:none}}
+/* the shared banner styles hide every extra layer and paint their own sky: both give way here */
+html body #top>.st-drift{display:block!important}
+html body #top:has(>.st-drift)::before{display:none!important}

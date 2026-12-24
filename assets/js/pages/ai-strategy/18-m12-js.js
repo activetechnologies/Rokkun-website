@@ -54,34 +54,6 @@ $$('[data-od]').forEach(function(b){var t=b.textContent,di=0;b.setAttribute('rol
  if(RM){sp.forEach(function(s){s.classList.add('on')});p.style.setProperty('--sp',1);return}
  job(p,function(r){var v=pr(r,.85,.45),n=Math.round(v*sp.length);p.style.setProperty('--sp',v.toFixed(3));if(n!==last){last=n;sp.forEach(function(s,i){s.classList.toggle('on',i<n)})}})})();
 
-/* method: one phase at a time, opened by a click only (docs/STYLE.md) */
-var goPhase=function(){};
-(function(){var pin=$('#pin');if(!pin)return;var stg=$('#stage'),box=$('.stg',stg),pcs=$('#pcs'),pf=$$('#pcs .pf'),tb=$$('.stg-p button'),fl=$$('.stg-p button i b'),reel=$('#reel'),stn=$('#stn'),dif=$('#dif'),de=document.documentElement;
- var SV=innerHeight,SW=innerWidth,flat=false,RH=68,Y0=600,FS=1,a=-1,tgt=0,cur=0,raf=0,on=false;
- function setSV(){de.style.setProperty('--svh',SV+'px')}setSV();
- addEventListener('resize',function(){if(innerWidth!==SW||Math.abs(innerHeight-SV)>160){SW=innerWidth;SV=innerHeight;setSV();fit()}});
- fitH(pcs,pf);
- function fit(){flat=true;RH=reel.firstElementChild.offsetHeight;pin.classList.toggle('flat',flat);stg.classList.remove('cmp');box.style.setProperty('--fs',1);if(flat){pin.style.marginBottom='';pf.forEach(function(c){c.style.transform='';c.style.setProperty('--dk',0)});show(a<0?0:a);return}
-  pcs.style.setProperty('--h','0px');dispatchEvent(new Event('fitH'));var av=stg.clientHeight-44,nat=box.offsetHeight;if(nat>av*1.1){stg.classList.add('cmp');pcs.style.setProperty('--h','0px');dispatchEvent(new Event('fitH'));nat=box.offsetHeight}
-  FS=Math.min(1,av/nat);var G=parseFloat(getComputedStyle(box).paddingLeft)||20,WB=stg.clientWidth;for(var it=0;it<3&&FS<1;it++){box.style.width=((WB-2*G)/FS+2*G).toFixed(1)+'px';box.style.maxWidth='none';box.style.transformOrigin=G+'px 0';nat=box.offsetHeight;FS=Math.min(1,av/nat)}if(FS>=1){box.style.width='';box.style.maxWidth='';box.style.transformOrigin=''}box.style.setProperty('--fs',FS.toFixed(4));RH=reel.firstElementChild.offsetHeight;
-  Y0=Math.max(pcs.offsetHeight+40,(stg.clientHeight-20)/FS-pcs.offsetTop+24);var tail=stg.clientHeight-(20+(pcs.offsetTop+pcs.offsetHeight)*FS);pin.style.marginBottom=(-Math.max(0,tail-4)).toFixed(0)+'px';render(cur)}
- var S=function(t){return t*t*(3-2*t)};
- function setA(n){if(n===a)return;var first=a<0;a=n;tb.forEach(function(b,k){b.setAttribute('aria-selected',k===n)});stn.textContent='0'+(n+1);dif.classList.toggle('on',n===2);pf.forEach(function(c,k){c.style.pointerEvents=k===n?'auto':'none';c.setAttribute('aria-hidden',k!==n)});if(!first&&navigator.vibrate&&!RM)try{navigator.vibrate(5)}catch(e){}}
- function show(n){setA(n);pf.forEach(function(c,k){c.style.opacity=k===n?1:0;c.style.visibility=k===n?'visible':'hidden'});fl.forEach(function(b,k){b.style.setProperty('--f',k<=n?1:0)});reel.style.transform='translate3d(0,'+(-n*RH)+'px,0)'}
- function render(p){if(flat)return;var L=-.3+p*3.6,t=[1],sum=0,k;
-  for(k=1;k<4;k++){t[k]=S(CL((L-(k-1)-.25)/.5));sum+=t[k]}
-  reel.style.transform='translate3d(0,'+(-sum*RH).toFixed(2)+'px,0)';
-  fl.forEach(function(b,k){b.style.setProperty('--f',CL(p*4-k).toFixed(3))});
-  for(k=0;k<4;k++){var c=pf[k],d=0;for(var m=k+1;m<4;m++)d+=t[m];var y=(1-t[k])*Y0+k*8,s=1-.04*d;
-   c.style.visibility=t[k]>0?'visible':'hidden';c.style.opacity=1;c.style.transform='translate3d(0,'+y.toFixed(2)+'px,0) scale('+s.toFixed(4)+')';c.style.setProperty('--dk',Math.min(.42,d*.16).toFixed(3))}
-  var n=0;for(k=1;k<4;k++)if(t[k]>.5)n=k;setA(n)}
- function loop(){raf=0;var d=tgt-cur;cur=Math.abs(d)<.0004?tgt:cur+d*.2;render(cur);if(cur!==tgt)raf=requestAnimationFrame(loop)}
- job(pin,function(r){var st=r.top<70&&r.bottom>SV*.85;if(st!==on){on=st;de.classList.toggle('pinned',st)}if(flat)return;var total=pin.offsetHeight-stg.offsetHeight;tgt=CL(-(r.top-64)/total);if(!raf)raf=requestAnimationFrame(loop)});
- goPhase=function(j){if(flat){show(j);return}var top=pin.getBoundingClientRect().top+scrollY-64,total=pin.offsetHeight-stg.offsetHeight;scrollTo({top:top+total*(j+.3)/3.6,behavior:RM?'auto':'smooth'})};
- tb.forEach(function(b,j){b.addEventListener('click',function(){goPhase(j)})});
- $$('a[data-ph]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();goPhase(+x.dataset.ph)})});
- fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit);
- if(!flat){var r=pin.getBoundingClientRect();tgt=cur=CL(-(r.top-64)/(pin.offsetHeight-stg.offsetHeight));render(cur)}})();
 
 /* what it is not: strike lines draw with scroll */
 (function(){$$('#nt .ni').forEach(function(ni){var s=$('.nw s',ni);if(RM){s.style.setProperty('--k',1);ni.classList.add('on');return}job(ni,function(r){var v=pr(r,.8,.55);s.style.setProperty('--k',v.toFixed(3));ni.classList.toggle('on',v>.98)})})})();
@@ -119,27 +91,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classLis
  shp.addEventListener('touchmove',function(e){if(y0===null)return;var y=e.touches[0].clientY,d=y-y0;if(d<0)d=-Math.pow(-d,.7);if(d>0&&$('#shc').scrollTop>0){y0=null;shp.classList.remove('drag');return}dy=d;last=y;lt=performance.now();shp.style.setProperty('--dy',dy+'px');sh.querySelector('.sh-bd').style.opacity=CL(1-dy/400)},{passive:true});
  shp.addEventListener('touchend',function(e){if(y0===null)return;var v=(e.changedTouches[0].clientY-last)/Math.max(1,performance.now()-lt);y0=null;shp.classList.remove('drag');sh.querySelector('.sh-bd').style.opacity='';if(dy>120||(dy>16&&v>.45))closeSheet();else shp.style.removeProperty('--dy');dy=0})})();
 
-var SMP=[
- ['Frame · sample','<span class="tg">Sample</span><div class="sx"><div class="sx-c"><h4>Baseline: invoice processing</h4><div class="kv"><div><span>Average handling time</span><b>14 min</b></div><div><span>Error rate</span><b>6.2%</b></div><div><span>Cases needing rework</span><b>1 in 9</b></div><div><span>Invoices per month</span><b>12,400</b></div></div></div></div><p class="fn">Measured today, so the return can be proven later.</p>'],
- ['Find · sample','<span class="tg">Sample</span><div class="sx"><div class="sx-c"><h4>Use-case portfolio, ranked</h4><ul class="rk"><li><small>1</small><span>Customer enquiry triage</span></li><li><small>2</small><span>Invoice processing</span></li><li><small>3</small><span>Sales forecasting</span></li><li><small>4</small><span>Contract review</span></li><li class="sk"><small>5</small><span>Chatbot for HR policy</span></li></ul></div></div><p class="fn">Struck from the list: anything the data can\'t support.</p>'],
- ['Test · sample','<span class="tg">Illustrative</span><div class="sx"><div class="sx-c"><h4>Tested on 200 of your past cases</h4><ul class="mt"><li>Business rules<i><b style="--w:38%"></b></i></li><li>ML model<i><b style="--w:62%"></b></i></li><li>Small LLM<i><b style="--w:78%"></b></i></li><li>Frontier LLM<i><b style="--w:92%"></b></i></li></ul><div class="mt"><div class="lg"><span>Accuracy: lower</span><span>higher</span></div></div></div></div><p class="fn">Compared on accuracy and cost per correct result. Routine cases go to a small model; hard cases to a frontier model or a person.</p>'],
- ['Fund · sample','<span class="tg">Illustrative</span><div class="sx"><div class="sx-c"><h4>Board investment case</h4><div class="kv"><div><span>Priority use case</span><b style="font-size:16px">Enquiry triage</b></div><div><span>Investment and return</span><b style="font-size:16px">Costed per stage</b></div><div><span>Payback window</span><b style="font-size:16px">Against baseline</b></div><div><span>Decision</span><b style="font-size:16px">Fund the pilot</b></div></div><h4 style="margin-top:16px">Staged roadmap</h4><ul class="gt"><li>Pilot<i style="--l:0%;--w:34%"></i></li><li>Data fixes<i style="--l:10%;--w:40%"></i></li><li>Scale-up<i style="--l:36%;--w:50%"></i></li><li>Next use case<i style="--l:62%;--w:38%"></i></li></ul></div></div><p class="fn">One decision for the board: what to fund first, and in what sequence.</p>']];
-/* the opened sample plays once, as on the desktop: figures come in row by row, the loose list sorts itself into a ranking, bars grow */
-function playSample(){
- var EZ='cubic-bezier(.22,1,.36,1)',go=function(e,k,o){e.animate(k,Object.assign({duration:900,easing:EZ,fill:'backwards'},o))};
- $$('.kv>div',shp).forEach(function(e,j){go(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:j*120,duration:600})});
- $$('.mt li b,.gt li i',shp).forEach(function(e,j){go(e,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{delay:250+j*200})});
- var r=$$('ul.rk li',shp),from=[3,1,4,0,2];
- r.forEach(function(e,j){var y='translateY('+(r[from[j]].offsetTop-e.offsetTop)+'px)';
-  go(e,[{transform:y,opacity:0},{transform:y,opacity:1,offset:.16},{transform:y,opacity:1,offset:.5,easing:'cubic-bezier(.6,0,.2,1)'},{transform:'none',opacity:1}],{duration:1900,easing:'linear'});
-  go($('small',e),[{opacity:0},{opacity:1}],{delay:1750,duration:350})})}
-$$('.smp').forEach(function(b){b.addEventListener('click',function(){var s=SMP[+b.dataset.smp],card=b.closest('.mc')||b.closest('.pf')||b;
- if(RM){openSheet(s[0],s[1],b);return}
- var r=card.getBoundingClientRect(),mp=document.createElement('div');mp.className='mph';mp.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:20px';document.body.appendChild(mp);
- sh.classList.add('inst');openSheet(s[0],s[1],b);var pr=shp.getBoundingClientRect();shp.style.opacity=0;
- var an=mp.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'20px'},{left:pr.left+'px',top:pr.top+'px',width:pr.width+'px',height:pr.height+'px',borderRadius:'20px 20px 0 0'}],{duration:520,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'});
- an.onfinish=function(){shp.style.opacity='';playSample();shp.animate([{opacity:0},{opacity:1}],{duration:160});setTimeout(function(){mp.remove();sh.classList.remove('inst')},170)}})});
-
 /* ===== role drum ===== */
 (function(){var d=$('#drum');if(!d)return;var li=$$('li',d),T=['Where AI moves the P&L, with a board-ready plan.','Investment case per priority, baseline metrics, and build-and-run costs.','Where AI lifts pipeline, conversion and customer experience.','Target architecture that scales from one agent to hundreds.','Redesigned workflows with clear human review and handoff points.'],cur=0,tm,p=$('#rlt');
  function set(n){if(n===cur)return;cur=n;li.forEach(function(l,j){l.classList.toggle('on',j===n);l.setAttribute('aria-selected',j===n)});$('#rln').textContent=li[n].textContent;p.classList.add('sw');clearTimeout(tm);tm=setTimeout(function(){p.textContent=T[n];p.classList.remove('sw')},180);if(navigator.vibrate&&!RM)try{navigator.vibrate(4)}catch(e){}}
@@ -173,9 +124,9 @@ $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',fun
 /* ===== FAQ chat ===== */
 (function(){var ch=$('#ch');if(!ch)return;var t=$('#cht'),q=$('#chq');
  var Q=[{q:'Are we the right fit?',fit:1,a:'<h5>The right fit when</h5><ul><li><span class="ck">'+TK+'</span>A senior sponsor owns the outcome</li><li><span class="ck">'+TK+'</span>There is a business metric AI is expected to move</li><li><span class="ck">'+TK+'</span>The teams who run the process can commit time</li></ul><h5>Not the right fit when</h5><ul><li><span class="x">'+X+'</span>You want a specific tool implemented without diagnosis</li><li><span class="x">'+X+'</span>AI is the goal, rather than a measurable return</li><li><span class="x">'+X+'</span>Leadership can\'t take part in prioritisation</li></ul>'},
-  {q:'How long does it take?',a:'Typically 4–6 weeks, depending on scope and the number of processes involved.',l:['See how it works','#how']},
-  {q:'How is it priced?',a:'A fixed fee, agreed upfront after the first conversation. No open-ended billing.',l:['See how it works','#how']},
-  {q:'How is this different from a workshop?',a:'A workshop produces ideas. This produces a decision: a prioritised portfolio, a tested design and an investment case.',l:['See the four phases','#how']},
+  {q:'How long does it take?',a:'Typically 4–6 weeks, depending on scope and the number of processes involved.',l:['See how it works','#method']},
+  {q:'How is it priced?',a:'A fixed fee, agreed upfront after the first conversation. No open-ended billing.',l:['See how it works','#method']},
+  {q:'How is this different from a workshop?',a:'A workshop produces ideas. This produces a decision: a prioritised portfolio, a tested design and an investment case.',l:['See the four phases','#method']},
   {q:'What do you need from us?',a:'An executive sponsor, access to the people who run the processes in scope, and existing data and reports. Everything is covered by NDA and our ISO 27001 controls.',l:['See what you leave with','#outcomes']},
   {q:'We already have pilots. Can you help?',a:'Yes. We assess whether each pilot is tied to a measurable outcome, what is blocking scale, and which deserve further investment.',l:['Find your starting point','#start']},
   {q:'What happens after?',a:'You receive a pilot-ready brief. We can deliver the pilot, or hand it to your team or another partner.',l:['See the steps after strategy','#move']}];

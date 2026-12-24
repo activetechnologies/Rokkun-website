@@ -11,7 +11,7 @@ export default function Move() {
           <h2 className="h2 kt">{c.title}</h2>
           <p className="ld rv">{c.lead}</p>
         </div>
-        <MovePath first="#how" />
+        <MovePath first="#engagement" />
       </div>
     </section>
   );
