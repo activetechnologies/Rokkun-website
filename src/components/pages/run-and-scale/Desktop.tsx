@@ -1,14 +1,15 @@
-/* run-and-scale: the desktop layout. Section order is the page order. */
+/* run-and-scale: the desktop layout. Section order is the page order. Files in sections/ are shared by both layouts. */
 import Hdr from './desktop/Hdr';
 import Menu from './desktop/Menu';
 import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Gap from './desktop/Gap';
 import Layer from './desktop/Layer';
-import Build from './desktop/Build';
+import Offer from './sections/Offer';
 import Portfolio from './desktop/Portfolio';
 import Trace from './desktop/Trace';
 import Run from './desktop/Run';
+import Paper from './sections/Paper';
 import Rokkun from './desktop/Rokkun';
 import Faq from './desktop/Faq';
 import Contact from './desktop/Contact';
@@ -22,10 +23,11 @@ export function DesktopPart0() {
       <Pnav />
       <Gap />
       <Layer />
-      <Build />
+      <Offer v="d" />
       <Portfolio />
       <Trace />
       <Run />
+      <Paper v="d" />
       <Rokkun />
       <Faq />
       <Contact />

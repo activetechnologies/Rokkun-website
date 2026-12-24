@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Run() {
   return (
-    <section className="s gy" id="run" data-ch="Run it together">{" "}
+    <section className="s wh" id="run" data-ch="Run it together">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.run.runItTogether}
           </span>
           <h2 className="h2 kt">{c.run.youChooseWhoRuns}
           </h2>
-          <p className="ld rv">{c.run.yourPeopleAlwaysMake}
+          <p className="ld rv st-lead">{c.run.yourPeopleAlwaysMake}
           </p>
         </div>{" "}
         <div className="sh4 rv" id="sh4" data-unique="" data-d={"[\"We run the AI systems day to day, with SLAs per use case and round-the-clock cover if needed.\", \"Your team monitors the systems and supports their users. We handle incidents, releases and improvement.\", \"Full handover: code, infrastructure as code, runbooks, test sets and training. We stay on call if you want us.\"]"}>{" "}

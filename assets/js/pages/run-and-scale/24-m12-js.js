@@ -49,29 +49,6 @@ function track(el,onActive){if(!el)return;var cs=$$(':scope>article',el),ctl=$('
  ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
  upd();return{get cur(){return cur},go:go}}
 
-/* folder deck (What we do) */
-function deck(el,onActive){if(!el)return;var cs=$$(':scope>article',el),N=cs.length,ctl=$('.tc[data-t="'+el.id+'"]'),of=ctl&&$('.of',ctl),ds=ctl?$$('.dsh i',ctl):[],ord=cs.map(function(_,k){return k}),W=function(){return el.clientWidth};
- fitH(el,cs);
- function pos(r){return 'translate3d(0,'+(r*10)+'px,0) scale('+(1-r*.045).toFixed(3)+',1)'}
- function lay(){ord.forEach(function(k,r){var c=cs[k];c.style.zIndex=N-r;c.dataset.r=r;c.style.transform=pos(r);c.style.removeProperty('--rv');var b=$('.oc2-b',c);if(b)b.inert=r>0;c.setAttribute('aria-current',r?'false':'true')});
-  var f=ord[0];if(of)of.textContent=(f+1)+' of '+N;ds.forEach(function(d,k){d.classList.toggle('on',k===f)});onActive&&onActive(f)}
- function cyc(k){ord=[];for(var i=0;i<N;i++)ord.push((k+i)%N)}
- function go(k){k=(k+N)%N;if(k===ord[0])return;cyc(k);var f=cs[k];f.classList.remove('swap');f.offsetWidth;f.classList.add('swap');lay();buzz(5)}
- $$('.fold',el).forEach(function(b,k){b.addEventListener('click',function(e){if(moved){e.preventDefault();return}go(k)})});
- if(ctl)$$('[data-d]',ctl).forEach(function(b){b.addEventListener('click',function(){go(ord[0]+(+b.dataset.d))})});
- ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
- var sx=0,sy=0,dx=0,lock=0,st=0,moved=false,act=null;
- el.addEventListener('pointerdown',function(e){var c=e.target.closest('.oc2');if(!c||c!==cs[ord[0]]||e.target.closest('a'))return;act=c;sx=e.clientX;sy=e.clientY;dx=0;lock=0;moved=false;st=performance.now()});
- addEventListener('pointermove',function(e){if(!act)return;var x=e.clientX-sx,y=e.clientY-sy;if(!lock){if(Math.abs(x)<8&&Math.abs(y)<8)return;lock=Math.abs(x)>Math.abs(y)?1:2;if(lock===1){moved=true;act.classList.add('drag')}}
-  if(lock!==1)return;dx=x;act.style.transform='translate3d('+(dx*.25).toFixed(1)+'px,0,0)'},{passive:true});
- function up(){if(!act)return;var c=act;act=null;if(lock!==1){c.classList.remove('drag');return}var v=dx/Math.max(1,performance.now()-st),th=W()*.18;
-  c.classList.remove('drag');if(dx<-th||v<-.45)go(ord[1]);else if(dx>th||v>.45)go(ord[N-1]);else lay();
-  setTimeout(function(){moved=false},50)}
- addEventListener('pointerup',up);addEventListener('pointercancel',up);
- el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
- el.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(ord[1])}else if(e.key==='ArrowLeft'){go(ord[N-1])}});
- lay();return{get cur(){return ord[0]}}}
-
 /* collapsible rows */
 $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',function(){var on=!x.classList.contains('on');x.classList.toggle('on',on);b.setAttribute('aria-expanded',on)})});
 
@@ -156,33 +133,6 @@ var TK='<svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>';
  fit();addEventListener('resize',function(){fit();at(k<0?0:k,true)});document.fonts&&document.fonts.ready.then(fit);
  if(RM){at(L.length-1,true);return}
  at(0);new IntersectionObserver(function(es){vis=es[0].isIntersecting;clearTimeout(T);if(vis)T=setTimeout(step,900)},{threshold:.35}).observe(t)})();
-
-/* What we do: this page's three samples */
-var VZ={};
-(function(){var o=$('#otr');if(!o)return;var vis=false,act=0;
- /* 4.1 registry: a request arrives, the agent's limit is checked, it waits for a person, then is approved */
- (function(){var v=$('.vz-reg',o),rows=$$('.rg4 li',v),rq=$('.rq4',v),st=$('.st5',rq),T;
-  function clr(){rows.forEach(function(r){r.classList.remove('on')});rq.classList.remove('on')}
-  function run(){clr();T=setTimeout(function(){rows[0].classList.add('on');rq.classList.add('on');st.className='st5';st.textContent='Checking limit';
-   T=setTimeout(function(){st.className='st5 wt';st.textContent='Above limit · waits for a person';
-    T=setTimeout(function(){st.className='st5 ok';st.innerHTML=TK.replace('<svg','<svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"')+'Approved by finance';T=setTimeout(run,2600)},1800)},1100)},400)}
-  VZ.reg={start:function(){clearTimeout(T);run()},stop:function(){clearTimeout(T);rows[0].classList.add('on');rq.classList.add('on');st.className='st5 wt';st.textContent='Above limit · waits for a person'}}})();
- /* 4.2 rollout: team by team, shadow then assist then live; later teams reuse the platform */
- (function(){var v=$('.vz-rol',o),R=$$('.rl4 li',v),T;
-  function clr(){R.forEach(function(r){$$('.sg i',r).forEach(function(i){i.classList.remove('on')});var u=$('.ru',r);if(u)u.classList.remove('on')})}
-  var seq=[];R.forEach(function(r,i){$$('.sg i',r).forEach(function(s){seq.push(s)});var u=$('.ru',r);if(u)seq.push(u)});
-  function run(){clr();var k=0;(function f(){if(k===seq.length){T=setTimeout(run,2400);return}seq[k++].classList.add('on');T=setTimeout(f,seq[k-1].classList.contains('ru')?600:420)})()}
-  VZ.rol={start:function(){clearTimeout(T);T=setTimeout(run,300)},stop:function(){clearTimeout(T);seq.forEach(function(s){s.classList.add('on')})}}})();
- /* 4.3 operations: corrections rise after a form change, the owner is alerted, a tested fix brings them down */
- (function(){var v=$('.vz-ops',o),m=$('.mo4',v),ln=$('.mo4 .ln',v),L=ln.getTotalLength?ln.getTotalLength():400,T,an;
-  m.style.setProperty('--L',L);
-  function run(){m.classList.remove('p1','p2');if(an)an.cancel();
-   an=ln.animate([{strokeDashoffset:L},{strokeDashoffset:L*.45,offset:.55},{strokeDashoffset:0}],{duration:3600,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-   T=setTimeout(function(){m.classList.add('p1');T=setTimeout(function(){m.classList.add('p2');T=setTimeout(run,3000)},1700)},1900)}
-  VZ.ops={start:function(){clearTimeout(T);run()},stop:function(){clearTimeout(T);if(an)an.cancel();ln.style.strokeDashoffset=0;m.classList.add('p1','p2')}}})();
- var keys=['reg','rol','ops'];function sync(){keys.forEach(function(kk,i){if(vis&&i===act&&!RM)VZ[kk].start();else VZ[kk].stop()})}
- deck(o,function(i){act=i;sync()});
- new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v!==vis){vis=v;sync()}},{threshold:.3}).observe(o)})();
 
 /* continuous improvement: the trace is a waterfall; the corrected step stays open under it */
 (function(){var t=$('#tr4');if(!t)return;var B=$$('.tr4-l .tr4-i',t),D=$('#tr4d');
@@ -389,47 +339,6 @@ function rubber(el,over,unit){var px=over*unit,a=Math.abs(px),d=(px<0?-1:1)*16*(
  new MutationObserver(function(){if(!sh.classList.contains('on'))return;var on=$('#sh .chs li.on');if(on&&!$('em',on)){var b=$('button',on),em=document.createElement('em');em.textContent="You're here";b.insertBefore(em,b.lastChild)}}).observe(sh,{attributes:true,attributeFilter:['class']})})();
 
 
-/* 16 Dec 2026: What we do deck eases to the front card's own height when it changes */
-(function(){document.querySelectorAll('.otr.deck').forEach(function(d){var h=d.offsetHeight,q=false,
- rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function fit(){q=false;d.style.height='';var n=d.offsetHeight;if(rm||Math.abs(n-h)<2){h=n;return}
-  d.style.height=h+'px';d.offsetHeight;d.style.height=n+'px';h=n;
-  clearTimeout(d._hT);d._hT=setTimeout(function(){d.style.height=''},450)}
- new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(fit)}}).observe(d,{subtree:true,attributes:true,attributeFilter:['data-r']});
- addEventListener('resize',function(){if(!d.style.height)h=d.offsetHeight})})})();
-
-/* closing band: improvement loops (page 4). Runs circle the control layer on looping tracks; each lap passes a check gate at the top and briefly turns aqua (traced and tested) */
-(function(){var sec=document.getElementById('contact'),cv=document.getElementById('mosaic');if(!cv)return;var cx=cv.getContext('2d');
- var RMQ=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var C=['#F2C894','#7FD0D8','#A9C2FC','#7FA6FB','#386AF8'];var W,H,T=[],vis=false,last=0,mx,my;
- function pt(tr,t){var L=tr.L,R=tr.R,P=tr.P,d=((t%1)+1)%1*P;
-  if(d<2*L)return[mx-L+d,my-R];d-=2*L;
-  if(d<Math.PI*R){var a=-Math.PI/2+d/R;return[mx+L+Math.cos(a)*R,my+Math.sin(a)*R]}d-=Math.PI*R;
-  if(d<2*L)return[mx+L-d,my+R];d-=2*L;var b=Math.PI/2+d/R;return[mx-L+Math.cos(b)*R,my+Math.sin(b)*R]}
- function build(){var k=Math.min(2,devicePixelRatio||1);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*k;cv.height=H*k;cx.setTransform(k,0,0,k,0,0);
-  var card=sec.querySelector('.card,.nx-c'),c=card.getBoundingClientRect(),r=sec.getBoundingClientRect();
-  mx=(c.left+c.right)/2-r.left;my=(c.top+c.bottom)/2-r.top;var ch=c.height,cw=c.width,ph=W<700;T=[];
-  var n=ph?12:9,gap=ph?24:30;
-  for(var i=0;i<n;i++){var R=ch/2+(ph?18:26)+i*gap,L=Math.max(0,cw/2-ch/2+i*(ph?0:10)),P=4*L+2*Math.PI*R,m=Math.max(3,Math.round(P/(ph?120:150))),D=[];
-   for(var j=0;j<m;j++)D.push({t:(j+Math.random()*.7)/m,c:C[Math.floor(Math.random()*5)],a:.22+Math.random()*.3,len:16+Math.random()*28,f:0});
-   T.push({R:R,L:L,P:P,v:(i%2?-1:1)*(24+Math.random()*16)/P,D:D,o:Math.max(.25,1-i*.07)})}}
- function seg(tr,d){var s=d.len/tr.P,p=[];for(var q=0;q<=6;q++)p.push(pt(tr,d.t-s*q/6));return p}
- function draw(dt){cx.clearRect(0,0,W,H);cx.lineCap='round';cx.lineJoin='round';
-  for(var i=0;i<T.length;i++){var tr=T[i];
-   cx.globalAlpha=1;cx.strokeStyle='rgba(23,44,80,.05)';cx.lineWidth=1;cx.beginPath();
-   for(var q=0;q<=120;q++){var a=pt(tr,q/120);q?cx.lineTo(a[0],a[1]):cx.moveTo(a[0],a[1])}cx.stroke();
-   var g=pt(tr,tr.L/tr.P);cx.fillStyle='#fff';cx.strokeStyle='rgba(23,44,80,.12)';cx.beginPath();cx.arc(g[0],g[1],3,0,7);cx.fill();cx.stroke();
-   for(var j=0;j<tr.D.length;j++){var d=tr.D[j],t0=d.t;d.t+=tr.v*dt;
-    var tg=tr.L/tr.P,crossed=tr.v>0?(((t0-tg)%1+1)%1>.9&&((d.t-tg)%1+1)%1<.1):(((t0-tg)%1+1)%1<.1&&((d.t-tg)%1+1)%1>.9);
-    if(crossed)d.f=1;d.f=Math.max(0,d.f-dt*.6);
-    var p=seg(tr,d);cx.globalAlpha=d.a*tr.o+d.f*.35;cx.strokeStyle=d.f>.05?'#7FD0D8':d.c;cx.lineWidth=7;cx.beginPath();
-    for(var q=0;q<p.length;q++)q?cx.lineTo(p[q][0],p[q][1]):cx.moveTo(p[q][0],p[q][1]);cx.stroke()}}
-  cx.globalAlpha=1}
- function loop(n){var dt=last?Math.min(.05,(n-last)/1000):0;last=n;draw(dt);if(vis)requestAnimationFrame(loop)}
- build();draw(0);var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();draw(0)},150)});
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){build();draw(0)});
- if(RMQ)return;new IntersectionObserver(function(es){es.forEach(function(e){var was=vis;vis=e.isIntersecting;if(vis&&!was){last=0;requestAnimationFrame(loop)}})},{threshold:.1}).observe(sec);
-})();
 
 /* every block rises with the scroll (same as page 1); scroll-driven parts keep their own motion */
 (function(){if(RM)return;

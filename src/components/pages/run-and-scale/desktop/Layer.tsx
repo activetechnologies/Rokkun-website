@@ -8,14 +8,14 @@ export default function Layer() {
     <section className="sec" id="layer">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "700px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.layer.theApproach}
             </p>
             <h2 className="h2" data-rv="">{c.layer.everyAgentWeBuild}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.layer.theSixLayersYou}
+          <p className="st-lead" data-rv="">{c.layer.theSixLayersYou}
           </p>
         </div>{" "}
         <div className="oxs" data-rv="">
