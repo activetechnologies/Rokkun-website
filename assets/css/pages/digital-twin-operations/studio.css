@@ -4,7 +4,7 @@
 html.v-d body #signs .mt{font-size:16px;line-height:1.5}
 /* what it is: the records on top, the twin's three parts under them */
 html.v-d body #what .wt-an{max-width:none;margin-top:32px;padding:24px 0;border:solid var(--ln);border-width:1px 0;background:none}
-html.v-d body #what .wt-an p{letter-spacing:-.02em}
+html body #what .wt-an p{margin:8px 0 0;font:400 16px/1.5 var(--ds-i,Inter,Arial,sans-serif);letter-spacing:0;color:#4A5872}
 html.v-d body #what .wt-src li{background:var(--ds-w)}
 html.v-d body #what .wt-pt{background:var(--ds-w);box-shadow:none}
 html.v-d body #what .wt-pt li{padding:20px;border-color:var(--ln)}
@@ -32,6 +32,8 @@ html.v-d body #act .aq-left .aq-fx{margin-top:32px}
 html.v-d body #act .aq-fx li{padding:24px 16px}
 html.v-d body #act .aq-fx li:first-child{padding-left:0}
 html.v-d body #act .aq-fx b{letter-spacing:-.02em}
+html.v-d body #act .aq-fx li:hover{background-color:transparent}
+html.v-d body #act .aq-fx li:hover b{transform:none;color:#143DB2}
 html.v-d body #act .aq-a{margin-top:32px}
 /* under the hood: where the data stays */
 html.v-d body #hood .uhw-k{margin-top:32px}
@@ -47,6 +49,7 @@ html.v-d body #hood .uh2-n[aria-pressed=true],html.v-d body #hood .uh2-src[aria-
 /* phone and tablet */
 @media (max-width:980px){
 html.v-m body #what .wt-an{padding:24px 0;border:solid var(--ln);border-width:1px 0;background:none}
+html.v-m body #what .wt-an p{margin:8px 0 0;font:400 16px/1.5 var(--ds-i,Inter,Arial,sans-serif);letter-spacing:0;color:#4A5872}
 html.v-m body #what .wt-src li,html.v-m body #what .wt-pt{background:var(--ds-w)}
 html.v-m body #what .wt-pt{box-shadow:none}
 html.v-m body #what .wt-pt li{border-color:var(--ln)}
