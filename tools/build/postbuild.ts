@@ -13,12 +13,12 @@ console.log(`postbuild: ${usesNext ? 'pages load Next chunks' : 'no page loads t
  * waits for about ten files instead of a hundred. The source files stay separate. Links with a media attribute are left alone.
  */
 const HOME = path.join(OUT, 'index.html');
-const RUN = /(?:<link rel="stylesheet"[^>]*>\s*){2,}/g;
+const RUN = /(?:<link rel="stylesheet"(?![^>]* media=)[^>]*>\s*){2,}/g;
 let before = 0;
 let after = 0;
 const home = fs.readFileSync(HOME, 'utf8').replace(RUN, (run) => {
   const links = run.match(/<link[^>]*>/g)!;
-  if (links.some((l) => l.includes(' media=') || !/href="\/_assets\/[^"]+\.css"/.test(l))) return run;
+  if (links.some((l) => !/href="\/_assets\/[^"]+\.css"/.test(l))) return run;
   const css = links.map((l) => {
     const file = /href="([^"]+)"/.exec(l)![1];
     const text = fs.readFileSync(path.join(OUT, file), 'utf8');

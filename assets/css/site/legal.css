@@ -94,3 +94,9 @@
   .lg-grid { display: block; padding-top: 0; }
   .lg-sec { break-inside: avoid; }
 }
+
+/* the folded list on phones: one row under the other, like every other list that opens */
+@media (max-width: 980px) {
+  .sfon .lg-body > .lg-sec.sf-i { margin-top: 0; padding-top: 0; }
+  .sfon .lg-body > .lg-sec.sf-i .sf-b { min-height: 72px; font-size: 20px; }
+}
