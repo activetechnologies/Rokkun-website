@@ -294,7 +294,7 @@ D.forEach(function(d,i){var t=document.createElement('article');t.className='t p
 var drawers=[];
 function sheet(i){if(!RK.foldBox)return;var d=drawers[i];if(!d){d=drawers[i]=RK.foldBox(host,D[i][1]);var h=document.createElement('div'),r=h.attachShadow({mode:'open'});d.slot.textContent='';d.slot.appendChild(h);
  r.innerHTML='<style>'+CSS+'</style><div class="sheet"><div class="t open"></div></div>';r.querySelector('.t').appendChild(tiles[i].querySelector('.t-x').cloneNode(true));
- r.querySelectorAll('a[href="#contact"]').forEach(function(a){a.href='/contact'})}
+ r.querySelectorAll('a[href="#contact"]').forEach(function(a){a.href='/contact'});dispatchEvent(new CustomEvent('rk-part',{detail:h}))}
  d.open(tiles[i].querySelector('.t-tx .pm'))}
 if(PICK){(function(){var box=document.createElement('div'),nm=document.createElement('div'),nx=document.createElement('button'),now=0;box.className='pick';nm.className='nm';nx.className='nxb';nx.type='button';
  nm.setAttribute('role','group');nm.setAttribute('aria-label',W.deliver);g.parentNode.insertBefore(box,g);box.appendChild(nm);box.appendChild(g);box.appendChild(nx);

@@ -1,0 +1,13 @@
+/* The MOVE pages on phones, dark theme: what the colour map cannot know (docs/STYLE.md, "Dark theme"). Read by tools/build/dark.ts. */
+:root[data-theme=dark]{--ink:#F1F4FA;--body:#B9C4D8;--lead:#C5CFE0;--mut:#A3AFC6;--acc:#8FB0FF;--bg:#0B1120;--card:#131C30;--near:#18223A;--pale:#0F182C}
+/* the letter in the banner, and the letters of steps not reached yet, stay behind the words */
+html[data-theme=dark] .pk-hero{background:#162F7A}
+html[data-theme=dark] .pk-big path{fill:#233E80}
+html[data-theme=dark] :is(.pk-lt,.pk-mv i){color:#5576C6}
+html[data-theme=dark] :is(.pk-lt,.pk-mv i)::after{color:#8FB0FF}
+/* What we do: the same sky at night as on the other layouts */
+html[data-theme=dark] .pk-sky{background:radial-gradient(90% 60% at 100% 0,#1E3F86 0,rgba(30,63,134,0) 100%),radial-gradient(90% 50% at 0 100%,#13444F 0,rgba(19,68,79,0) 100%),#101C3A}
+/* a share without its yellow label */
+html[data-theme=dark] .ph-sm .dc em{color:#F1F4FA}
+/* the line under a link: light, as on every dark surface */
+html[data-theme=dark] .pk-go>span{background-image:linear-gradient(90deg,#fff,#C9D9FF)}
