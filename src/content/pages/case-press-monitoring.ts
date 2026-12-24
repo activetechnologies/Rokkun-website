@@ -24,7 +24,7 @@ export const content = {
     },
     result: {
       eyebrow: 'The result',
-      title: 'Four more good parts in every hundred.',
+      title: 'Four more good parts in every 100.',
       lead: 'Each square is one part. The yellow ones are defective.',
       before: 'Before', after: 'After six months',
       good: 'good parts in every 100', bad: 'defective',

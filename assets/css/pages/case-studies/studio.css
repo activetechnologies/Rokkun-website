@@ -61,7 +61,7 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 .ks-more button:is(:hover,:focus-visible){background:#DAE5FF}.ks-more button:is(:hover,:focus-visible) span{background-size:100% 1.5px}
 
 /* projects, kept bare (Akshay, 24 Dec 2026): the product on screen, whose, what, and one result, with wide gaps. Two in a row; an odd one out leads across the page */
-.ks-list{background:#fff;padding-block:80px 96px}
+.ks-list{background:#fff;padding-block:96px}
 .ks-g{z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:120px 72px;margin-top:40px}
 .ks-c{position:relative;display:flex;flex-direction:column}
 .ks-c[hidden]{display:none!important}

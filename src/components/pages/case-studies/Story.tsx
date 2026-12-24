@@ -10,6 +10,7 @@ function Result({ s }: { s: Entry }) {
   const now = s.state === 'over' ? w.after : w.now;
   return (
     <section className="sec" id="result">
+      <span className="sep" aria-hidden="true" />
       <div className="ks-w">
         <p className="eb ks-nums-e">{w.numbers}</p>
         <dl className="ks-nums" data-n={s.nums.length}>{s.nums.map(([f, t]) => <div key={t} className="st-cell"><dt>{f}</dt><dd>{t}</dd></div>)}</dl>
@@ -29,7 +30,7 @@ function How({ s }: { s: Entry }) {
       <div className="ks-w">
         <Head eyebrow={s.state === 'over' ? w.howOver : w.how} title={s.how.title} />
         <div className="ks-how">
-          <ol>{s.how.steps.map(([n, t], i) => <li key={n}><small>{no(i)}</small><h3>{n}{s.by && <span className={s.by[i]}>{w.by[s.by[i]]}</span>}</h3><p>{t}</p></li>)}</ol>
+          <ol>{s.how.steps.map(([n, t], i) => <li key={n}><small>{no(i)}</small><h3><b>{n}</b>{s.by && <span className={s.by[i]}>{w.by[s.by[i]]}</span>}</h3><p>{t}</p></li>)}</ol>
           <figure className="ks-c"><div className="ks-pic"><Shot id={s.id} /></div><figcaption>{w.screen}</figcaption></figure>
         </div>
       </div>
@@ -47,8 +48,9 @@ export default function Story({ s }: { s: Entry }) {
       <Banner t={{ eyebrow: `${w.eyebrow} · ${item.industry}`, line1: s.line1, line2: s.line2, lead: s.lead, button: w.button }} f={facts} item={item} />
       <About id={s.id} />
       {item.client === 'startup' ? parts.reverse() : parts}
-      <Offers item={item} />
+      <Offers item={item} plain={item.client !== 'startup'} />
       <section className="sec" id="built">
+        <span className="sep" aria-hidden="true" />
         <div className="ks-w">
           <Head eyebrow={w.made} title={s.made.title} />
           <ol className="ks-3">{s.made.parts.map(([n, t], i) => <li key={n} className="st-cell"><small>{no(i)}</small><h3>{n}</h3><p>{t}</p></li>)}</ol>
