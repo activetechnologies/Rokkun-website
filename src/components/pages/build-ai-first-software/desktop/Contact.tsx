@@ -1,7 +1,5 @@
 /* build-ai-first-software · desktop · section "contact". Words live in src/content/pages/build-ai-first-software.ts. */
 import { content } from '@/content/pages/build-ai-first-software';
-import { href } from '@/lib/href';
-import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -31,22 +29,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <a href="/ai-first-software/modernise" className="lk">
-              <span>{c.offer.moderniseExistingSystems}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('put-ai-to-work')} className="lk">
-              <span>{routeById('put-ai-to-work').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>
         </div>{" "}
       </div>{" "}

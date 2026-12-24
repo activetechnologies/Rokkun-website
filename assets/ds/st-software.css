@@ -131,12 +131,9 @@ html body section:not(#_):not(#_):not(#_) :is(.qc,.qproof-s,.dz-r>li){background
 html body :is(#top,#contact) a.btn{border-radius:0!important}
 html body a.btn{font-size:16px}
 @media (max-width:980px){html.v-m body .st-core a.stb-l{display:inline-flex;align-items:center;min-height:40px}}
-/* next step: the box, sizes and places of AI strategy. The links stand under the button on every page; a third row uses the space below, so the box keeps its height */
-html body #contact .nx6-k{font-size:13px;line-height:1.5;color:#4A5872}
+/* next step: the box, sizes and places of AI strategy; the button and its note only, no extra links (Akshay, 24 Dec 2026) */
 @media (min-width:981px){html.v-d body #contact.mos{padding-inline:40px!important}
-html.v-d body #contact .nxc-k{gap:4px 10px;color:#4A5872}
-html.v-d body #contact .nxc-k>span{line-height:22px}
-html.v-d body #contact .nxc-k:has(span+a+span){margin-bottom:-24px}
+html.v-d body #contact.close .nxc{min-height:448px;align-content:center}
 }
 /* pointing at a box: the pale sky tint and the blue line over its full width; white cards get a deeper shadow, names turn blue */
 @media (hover:hover) and (min-width:981px){html.v-d body section:not(#_):not(#_):not(#_):not(#_) :is(.qc,.qproof-s,.dz-r>li,.rkh-l>li,.ql-list>button,.rkc-tb>button):hover{background-color:#F1F6FF!important}
@@ -146,11 +143,7 @@ html.v-d body #ai .qt-r:not(.qt-hd){position:relative}
 html.v-d body #ai .qt-r:not(.qt-hd)::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:2px;background:var(--ds-a);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 html.v-d body #ai .qt-r:not(.qt-hd):hover::before{transform:none}
 html.v-d body #ai .qt-r:not(.qt-hd):hover [role=rowheader]{color:#143DB2!important}
-/* rows inside the samples and the lists beside them */
-html.v-d body section :is(.ql-flow li,.ql-ui li,.ql-ui .q,.m2-card .row,.g3-ag li,.rkc-ch li,.g2-card,.m1-n){transition:background-color .3s,color .3s}
-html.v-d body section :is(.ql-ui li,.ql-ui .q,.m2-card .row,.g3-ag li,.g2-card,.m1-n):hover,html.v-d body section .m3-t tbody tr:hover td{background-color:#F1F6FF}
-html.v-d body #ready .ql-flow li:hover{background-color:#F1F6FF;color:#143DB2}
-html.v-d body section.rkc .rkc-ch li:hover{color:#143DB2}
+/* small rows inside a sample or graphic, and the short lists beside it, have no hover (Akshay, 24 Dec 2026) */
 /* a link inside a lead line: the line under it turns bold */
 html body #run .st-lead a:not(#_):hover{text-decoration-thickness:2px}
 html.v-d body section :is(.ql-card,.rkc-st){transition:box-shadow .3s cubic-bezier(.22,1,.36,1)}

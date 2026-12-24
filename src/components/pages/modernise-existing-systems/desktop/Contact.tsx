@@ -1,7 +1,5 @@
 /* modernise-existing-systems · desktop · section "contact". Words live in src/content/pages/modernise-existing-systems.ts. */
 import { content } from '@/content/pages/modernise-existing-systems';
-import { href } from '@/lib/href';
-import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -31,24 +29,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span>{c.contact.buildingSomethingNew}
-            </span>
-            <a href="/ai-first-software/build" className="lk">
-              <span>{c.offer.buildAIFirstSoftware}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('data-and-systems')} className="lk">
-              <span>{routeById('data-and-systems').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>
         </div>{" "}
       </div>{" "}

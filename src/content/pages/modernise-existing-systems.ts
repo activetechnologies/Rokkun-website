@@ -593,12 +593,10 @@ export const content = {
       youOwnAllThe: "You own all the code, IP and documentation. After go-live, your team can run it, or we support it under agreed SLAs.",
     },
     contact: {
-      relatedLead: "Getting data ready for AI?",
       yourNextStep: "Your next step",
       bringUsTheSystem: "Bring us the system everyone's afraid to touch.",
       wellTellYouWhat: "We'll tell you what it does, what it's costing you, and which of the four options fits. We can start within 2 weeks of sign-off.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      buildingSomethingNew: "Building something new?",
     },
     dk: {
       openChapters: "Open chapters",
