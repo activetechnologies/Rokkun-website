@@ -61,23 +61,30 @@ html.v-d #engagement .card>:is(.lb,p:last-child){color:#3D4C68}
 html.v-d #engagement #nots>div{border-top:0!important;border-bottom:1px solid var(--ln)}
 html.v-d #engagement #nots b{transition:color .3s}
 /* the method: opens on a click; the sample sits on the brand blue */
-/* ways to start: three panels, each stronger than the last, like For tech startups */
-html.v-d #waysList{gap:12px!important;overflow:visible!important;box-shadow:none!important;border:0!important;background:none!important;margin-top:48px!important}
-html.v-d #waysList .way{border:0!important;background:#EAF0FF!important;transition:none}
-html.v-d #waysList .way:nth-child(2){background:#B7CCFF!important}
-html.v-d #waysList .way:nth-child(3){background:linear-gradient(112deg,#1D4CD0,#3565F2)!important}
-html.v-d #waysList .way .w-sit{padding:24px 24px 20px;border-bottom:1px solid rgba(20,61,178,.4);background:none!important}
+/* ways to start: one white card, three columns between hairlines; blue only in the line that draws on hover */
+html.v-d #waysList{gap:0!important;overflow:hidden!important;border:1px solid rgba(23,44,80,.08)!important;background:#fff!important;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)!important;margin-top:48px!important}
+html.v-d #waysList .way{border:0!important;background:#fff!important;transition:none}
+html.v-d #waysList .way+.way{border-left:1px solid rgba(23,44,80,.08)!important}
+html.v-d #waysList .way .w-sit{padding:28px 32px 24px;border-bottom:1px solid rgba(23,44,80,.08);background:#F7F8FB!important}
 html.v-d #waysList .way .w-sit p{font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
-html.v-d #waysList .w-l{color:#3D4C68;line-height:1.4}
-html.v-d #waysList .w-op{padding:20px 24px 0}
-html.v-d #waysList .way h3{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.03em;color:#172C50;transform:none!important}
-html.v-d #waysList .w-d{margin:12px 0 0;padding:0 24px;line-height:1.5;color:#172C50}
-html.v-d #waysList .w-ft{padding:20px 24px 28px}
-html.v-d #waysList .way:nth-child(3) :is(p,h3,.w-l){color:#fff!important}
-html.v-d #waysList .way:nth-child(3) .w-sit{border-color:rgba(255,255,255,.45)}
-html.v-d #waysList .way:nth-child(3)::after{background:#FFC44D}
-/* outcomes: the sheet on a stronger sky, the roles as joined square tabs */
-html.v-d #outcomes .media{background:linear-gradient(160deg,#C9D9FF,#7FA6FB)!important}
+html.v-d #waysList .w-l{color:#56627A;line-height:1.4}
+html.v-d #waysList .w-op{padding:28px 32px 0}
+html.v-d #waysList .way h3{margin:0;letter-spacing:-.03em;color:#172C50;transform:none!important}
+html.v-d #waysList .w-d{margin:12px 0 0;padding:0 32px;line-height:1.5;color:#4A5872}
+html.v-d #waysList .w-ft{padding:20px 32px}
+html.v-d #waysList .way::after{background:linear-gradient(90deg,#143DB2,#386AF8)}
+/* a lead line beside a headline starts on the text of the column under it, and ends on the headline's last line */
+@media (min-width:981px){html.v-d body section:not(#w):not(#x):not(#y):not(#z):is(#move,#rokkun,#ways) .wrap>:is(.head,.rkw-head){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;align-items:end!important;align-items:last baseline!important}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z)#ways .wrap>.head{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z)#move .wrap>.head>p,html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head>.rk-lead{padding-left:24px}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z)#ways .wrap>.head>.sh1-r{padding-left:32px}}
+/* graphics stand on a white card, with no colour behind them (Akshay, 24 Dec 2026) */
+html .phz-v{padding:0;overflow:visible;background:none}
+html .phz-c{align-items:flex-start}
+html .phz .phz-s{border:1px solid rgba(23,44,80,.08);box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
+/* outcomes: the roles as joined square tabs */
+html.v-d #outcomes .media{padding:0!important;overflow:visible!important;background:none!important}
+html.v-d #outcomes .media .sheet{border:1px solid rgba(23,44,80,.08);box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
 html.v-d #outcomes .leave{padding:12px 0;border-top:0;border-bottom:1px solid var(--ln);transition:none}
 html.v-d #outcomes .leave:hover{padding-left:0}
 html.v-d #outcomes .leave>span{padding-top:4px;font-weight:500}
@@ -104,10 +111,9 @@ html.v-d #waysList .way h3{font-size:24px!important;line-height:1.25!important}
 @media (hover:hover){html.v-d #situations .sit:hover{background-size:0 0!important}
 }
 /* ---- phone and tablet, matched to the homepage: flat blue panels, plain rows, no side bars, no stacked edges ---- */
-html.v-m #gap .stk{display:grid;gap:12px}
-html.v-m #gap .sc{position:static;min-height:0;margin:0;padding:24px;border:0;background:#EAF0FF;box-shadow:none;transform:none!important}
-html.v-m #gap .sc:nth-child(2){background:#DAE5FF}
-html.v-m #gap .sc:nth-child(3){background:#C9D9FF}
+html.v-m #gap .stk{display:grid;gap:0;border:1px solid rgba(23,44,80,.08);background:#fff;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
+html.v-m #gap .sc{position:static;min-height:0;margin:0;padding:24px;border:0;background:none;box-shadow:none;transform:none!important}
+html.v-m #gap .sc+.sc{border-top:1px solid rgba(23,44,80,.08)}
 html.v-m #gap .sc::after,html.v-m .pcs .pf::after{display:none}
 html.v-m #gap .sc h3{margin-top:12px;letter-spacing:-.03em}
 html.v-m #gap .sc p{color:#3D4C68}
@@ -125,9 +131,9 @@ html.v-m #start .fo .t{letter-spacing:-.03em;color:#4A5872}
 html.v-m #start .fo.on .t{color:#143DB2}
 html.v-m #start .fo:hover{background:none}
 html.v-m #start .fo:hover .t{color:#143DB2;transform:none}
-html.v-m #start .tk{background:#DAE5FF;box-shadow:none!important}
+html.v-m #start .tk{border:1px solid rgba(23,44,80,.08);background:#fff;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)!important}
 html.v-m #start .tk::before,html.v-m .ph4 i::after{display:none!important}
-html.v-m #start .tk em{background:#fff}
+html.v-m #start .tk em{background:#F7F8FB;color:#172C50}
 html.v-m .ph4 i{font-size:13px;color:#4A5872;border-color:rgba(20,61,178,.2)}
 html.v-m .ph4 i::before{background:#386AF8!important}
 html.v-m :is(.pcs,.stg-h,.stg-p,.reel){max-width:none}
@@ -146,6 +152,7 @@ html.v-m #outcomes .kit.al ul{display:block}
 html.v-m #rokkun .va.rk{padding:16px;background:#fff}
 @media (min-width:600px){html.v-m #gap .stk{grid-template-columns:repeat(3,minmax(0,1fr))}
 html.v-m #gap .sc{padding:24px 20px}
+html.v-m #gap .sc+.sc{border-top:0;border-left:1px solid rgba(23,44,80,.08)}
 html.v-m #gap .sc h3{font-size:22px}
 html.v-m #gap .st>div:nth-child(n+2){padding-left:20px}
 html.v-m #start .fd+.tk{align-self:start}}
