@@ -212,3 +212,4 @@ html.v-d #engagement .row>.card{display:flex;flex-direction:column}
 html.v-d #engagement #qs{flex:1;display:flex;flex-direction:column}
 html.v-d #engagement #qs>.qrow{flex:1 0 auto;align-content:center}
 html.v-d #engagement .card>p:last-child{margin:0!important;padding-top:16px;border-top:1px solid rgba(20,61,178,.4)}}
+html.v-d #method .ptrack i{position:absolute;top:0;bottom:0;transition:left .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1)}

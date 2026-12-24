@@ -68,10 +68,13 @@ function play(i){
  if(i===2)bars.forEach((b,j)=>grow(b,150+(j>>1)*160+(j%2)*500,1100));
  if(i===3){v.querySelectorAll('.kp').forEach((k,j)=>{const x=k.querySelector('.sk');x.style.transformOrigin='0 50%';go(k,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:j*140,duration:600});grow(x,250+j*140,700)});bars.forEach((b,j)=>grow(b,800+j*260,900));}
 }
+/* the blue line sits under the chosen name, exactly as wide as the name */
+function lineUp(){const b=$('#ph'+pi),l=$('#pfill');if(b){l.style.left=b.offsetLeft-l.parentElement.offsetLeft+'px';l.style.width=b.offsetWidth+'px'}}
+addEventListener('resize',lineUp);document.fonts.ready.then(lineUp);
 function setPhase(i,user){
  pi=(i+P.length)%P.length;
  $$('.ph').forEach((b,j)=>{b.setAttribute('aria-selected',j===pi);b.tabIndex=j===pi?0:-1});
- $('#pfill').style.width=((pi+1)*25)+'%';
+ lineUp();
  const p=P[pi];
  $('#mpanel').innerHTML=`<div class="mtext swap"><p style="margin:0 0 10px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2">${p[0]} · ${p[1]}</p><p style="margin:0 0 16px;font:500 28px/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#172C50">${p[2]}</p><p style="margin:0 0 28px;font-size:16px;line-height:1.6">${p[3]}</p><div class="out"><span class="lb" style="display:block">Output</span><span style="font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50">${p[4]}</span></div><div class="mctl"><button aria-label="Previous phase" data-step="-1">←</button><button aria-label="Next phase" data-step="1">→</button></div></div><div class="mviz"><div class="swap" style="width:100%;display:flex;justify-content:center">${mviz(pi)}</div></div>`;
  countIn($('#mpanel'));if(seen)play(pi);else if(!RM)$('#mpanel .mviz').classList.add('wait');
