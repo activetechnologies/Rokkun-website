@@ -12,7 +12,7 @@ export default function Start() {
           </span>
           <h2 className="h2 kt">{c.start.whichSoundsMostLike}
           </h2>
-          <p className="ld">{c.start.pickOneYoullSee}
+          <p className="ld st-lead">{c.start.pickOneYoullSee}
           </p>
         </div>{" "}
         <div className="fd rv" id="fd" role="radiogroup" aria-label={c.start.yourSituation}>

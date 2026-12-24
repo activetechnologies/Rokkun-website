@@ -16,7 +16,7 @@ export default function Engagement() {
         <div className="hd">
           <span className="eb rv">{c.engagement.theEngagement}</span>
           <h2 className="h2 kt">{c.engagement.aFixedScopeEngagement}</h2>
-          <p className="ld rv">{c.engagement.aIStrategyTypicallyRuns}</p>
+          <p className="ld rv st-lead">{c.engagement.aIStrategyTypicallyRuns}</p>
           <p className="en-t rv">{c.engagement.ledBy}</p>
         </div>
         <div className="en-q rv">

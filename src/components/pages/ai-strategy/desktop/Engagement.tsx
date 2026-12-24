@@ -13,7 +13,7 @@ export default function Engagement() {
           </p>{" "}
           <h2 className="h2" data-rv="">{c.engagement.aFixedScopeEngagement}
           </h2>{" "}
-          <p className="rk-lead" data-rv="" >{c.engagement.aIStrategyTypicallyRuns}
+          <p className="rk-lead st-lead" data-rv="">{c.engagement.aIStrategyTypicallyRuns}
           </p>{" "}
           <p className="st-t" data-rv="">{c.engagement.ledBy}
           </p>{" "}

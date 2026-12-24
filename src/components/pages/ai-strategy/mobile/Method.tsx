@@ -10,7 +10,7 @@ export default function Method() {
       <div className="w">
         <span className="eb rv">{c.ourMethod}</span>
         <h2 className="h2 phz-h">{c.headline}</h2>
-        <MeasurePhases id="mpm" lead={<div className="hd"><p className="ld">{c.mostAIStrategiesStop}</p></div>} />
+        <MeasurePhases id="mpm" lead={<div className="hd"><p className="ld st-lead">{c.mostAIStrategiesStop}</p></div>} />
       </div>
     </section>
   );

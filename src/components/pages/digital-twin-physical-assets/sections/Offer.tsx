@@ -45,7 +45,7 @@ const tabs: StudioTab[] = [
 
 export default function Offer({ v }: { v: Layout }) {
   return (
-    <StudioSection v={v} id="offer" core chapter={o.whatWeDo} eyebrow={o.whatWeDo} title={o.whatWeBuildFor} lead={o.threePiecesSizedTo}>
+    <StudioSection v={v} id="offer" core under chapter={o.whatWeDo} eyebrow={o.whatWeDo} title={o.whatWeBuildFor} lead={o.threePiecesSizedTo}>
       <StudioTabs tabs={tabs} />
       <p className="stb-n">
         <span><b>{o.notSureWhereTo}</b> <LinkedText text={o.wellTellYouWhich} /></span>
