@@ -1,9 +1,0 @@
-@media (min-width:981px){
-
-/* case study (page 3): a pilot record with quiet placeholders until a real case is approved */
-#proof .ph{display:inline-block;height:10px;border-radius:3px;background:repeating-linear-gradient(90deg,#E3E8F0 0 6px,transparent 6px 9px)}
-#proof .ph.w1{width:120px}#proof .ph.w2{width:90px}#proof .ph.w3{width:70px}
-#proof .ph-t{color:#9AA4B6;background-image:linear-gradient(90deg,#D3DAE6 50%,transparent 0);background-size:6px 1px;background-repeat:repeat-x;background-position:0 100%;padding-bottom:2px}
-#proof .ph-n{display:block;margin-top:8px;font:500 44px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-1.2px;color:#C5CDDB}
-
-}

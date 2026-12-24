@@ -30,6 +30,13 @@ section: one line in the banner says which step this is.
 What it shares with other pages is in `ds/st-graphic.css`: the `--ds-` values, the step in the banner (`.ds-step`), words left and graphic right
 (`.ds-g`, `.ds-w`, `.ds-stage card`) and the Rokkun ONICX™ graphic. Load it straight before the page's `studio.css`.
 
+Third page: Put AI to work (24 Dec 2026). What it adds:
+- **A list inside a What we do tab** (`Techniques.tsx`): the picture side can hold a list of names, one open at a time, on grey `#F7F8FB` with grey hairlines, never light blue (Akshay, 24 Dec 2026; same on Run and scale). Every
+  open row has the height of the longest, so the panel never changes size. The small samples from staging show on phones only, not on desktop.
+- **ONICX layers of an earlier step** are light blue; layers this step only starts are white with a blue edge.
+- **States in a graphic:** met or correct is blue on `#EAF0FF`, missed or waiting is `#FFF1CF` or `#FFDC94` with navy text. No green, no orange.
+- **Steps with a graphic beside them** (Go live) open on a click; the drawing follows the open step.
+
 The two digital twin pages (physical assets, operations) share `ds/st-twin.css`: the sample pictures in What we do (`TwinSamples.tsx`),
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
 `ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
@@ -38,8 +45,9 @@ The next step card has one size on every page, that of the MOVE pages: 1080 wide
 label 12px Inter 600; headline 36 (28 on phones), 16px under it; lead 18px Inter 500, level with the headline; button 24px under the lead with 16px words; note 13px, 14px under the button;
 links 16px Inter 500, the question before a link 16px Inter 400. What stands in the card is in its middle, with the same space above and below.
 
-Next: Put AI to work, and Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
 About pages (Our story, How we work, Trust and security, Life at Rokkun, Careers, Contact us): the shared About parts are restyled in `ds/st-about.css`; only these six pages load it.
+
+Read "Corrections" below before you start a page; each line was a round of changes on the first two pages.
 
 ## Corrections (Akshay, 24 Dec 2026)
 

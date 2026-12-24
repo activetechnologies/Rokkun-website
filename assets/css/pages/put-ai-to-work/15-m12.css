@@ -1,8 +1,8 @@
 @media (max-width:980px){
 /* Rokkun phone concept v3 — AI Strategy. Phone-first, not derived from the desktop page. */
 :root{--ink:#172C50;--bd:#4A5872;--mu:#6B7790;--mu2:#56627A;--bl:#143DB2;--rb:#386AF8;--gr:#F2F4F7;--hv:#F7F8FB;--pb:#E9EFFE;--dash:#D3DAE6;--hl:rgba(23,44,80,.12);--hl2:rgba(23,44,80,.08);
---ease:cubic-bezier(.22,1,.36,1);--grad:linear-gradient(90deg,#F2C894,#7FD0D8 50%,#386AF8);--gradv:linear-gradient(180deg,#F2C894,#7FD0D8 50%,#386AF8);
---line-h:linear-gradient(90deg,#F2C894,#7FD0D8 50%,#386AF8);--gx:20px;
+--ease:cubic-bezier(.22,1,.36,1);--grad:linear-gradient(90deg,#143DB2,#386AF8);--gradv:linear-gradient(180deg,#143DB2,#386AF8);
+--line-h:linear-gradient(90deg,#143DB2,#386AF8);--gx:20px;
 --sh:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);--g:20px;--sg:'Space Grotesk',Inter,Arial,sans-serif;--in:Inter,Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
@@ -1323,10 +1323,10 @@ html{background:#F7F6F2}
    Inline links stay inline, in #143DB2, with a thin gradient underline and no browser underline. */
 .fc .fc-x li{display:block;position:relative;padding-left:28px}
 .fc .fc-x li>.ck,.fc .fc-x li>.x{position:absolute;left:0;top:8px}
-.fc-il,.fq-il,a.rk-il{display:inline;min-height:0;color:#143DB2;font:inherit;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 100%/100% 1.5px;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fc-il,.fq-il,a.rk-il{display:inline;min-height:0;color:#143DB2;font:inherit;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/100% 1.5px;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-left:3px}
 /* 16 Dec 2026: a standalone source link on its own line (under a figure or stat): quiet grey, thin gradient underline, 36px tap height */
-.src a,a.rk-src{display:inline-flex;align-items:center;gap:4px;min-height:36px;font:500 13px/1.3 var(--in);color:#56627A;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 calc(100% - 9px)/100% 1px}
+.src a,a.rk-src{display:inline-flex;align-items:center;gap:4px;min-height:36px;font:500 13px/1.3 var(--in);color:#56627A;text-decoration:none;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 calc(100% - 9px)/100% 1px}
 .src a svg,a.rk-src svg{width:11px;height:11px;flex:none}
 
 /* ===== 4 · Card track (standard, 17 Dec 2026, from page 5 'How we work'): every horizontal card stack on phone and tablet ===== */
@@ -1378,7 +1378,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 /* ---------- 10. Drawer gradient edge (Akshay, 19 Dec 2026), every bottom sheet on every page ----------
    One thin brand-gradient edge (1.5px) follows the drawer's rounded top, as first built on page 4. */
-#sh .sh-p::after{content:"";position:absolute;top:0;left:0;right:0;height:21.5px;box-sizing:border-box;padding-top:1.5px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:2}
+#sh .sh-p::after{content:"";position:absolute;top:0;left:0;right:0;height:21.5px;box-sizing:border-box;padding-top:1.5px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#143DB2,#386AF8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:2}
 
 /* ---------- 11. Hero under the taller tablet header (19 Dec 2026) ----------
    From 768px the header is 72px tall, but the engine pulls the hero up by only 64px, which left an 8px white strip above it. */
@@ -1786,7 +1786,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 .rk-pk{position:relative;margin:0 0 20px;font:400 18px/1.55 Inter,Arial,sans-serif;color:#4A5872}
 .rk-pk .pk-b{position:relative;display:inline-flex;align-items:center;gap:6px;border:0;background:none;margin:0;padding:0 2px 3px;font:500 18px/1.4 'Space Grotesk',Inter,sans-serif;color:#172C50;cursor:pointer;vertical-align:baseline}
-.rk-pk .pk-b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.rk-pk .pk-b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .rk-pk .pk-b svg{width:14px;height:14px;flex:none;color:#386AF8;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .rk-pk .pk-b[aria-expanded=true] svg{transform:rotate(180deg)}
 .rk-pk .pk-b:focus-visible{outline:2px solid #386AF8;outline-offset:3px;border-radius:2px}
@@ -1798,7 +1798,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .rk-pk .pk-m li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;font:500 15px/1.25 Inter,Arial,sans-serif;color:#172C50;cursor:pointer;transition:background .25s}
 .rk-pk .pk-m li small{flex:none;font:500 12px/1 Inter,Arial,sans-serif;color:#6B7790}
 .rk-pk .pk-m li:hover,.rk-pk .pk-m li.fo{background:#F7F8FB}
-.rk-pk .pk-m li{position:relative;border-radius:2px 8px 8px 2px}.rk-pk .pk-m li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.22,1,.36,1)}.rk-pk .pk-m li[aria-selected=true]{background:#F7F8FB}.rk-pk .pk-m li[aria-selected=true]::before{transform:scaleY(1)}
+.rk-pk .pk-m li{position:relative;border-radius:2px 8px 8px 2px}.rk-pk .pk-m li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(180deg,#143DB2,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.22,1,.36,1)}.rk-pk .pk-m li[aria-selected=true]{background:#F7F8FB}.rk-pk .pk-m li[aria-selected=true]::before{transform:scaleY(1)}
 .rk-pk .pk-m li span{white-space:nowrap}
 @media (max-width:359px){.rk-pk .pk-m li{padding:10px;gap:8px;font-size:14px}.rk-pk .pk-m li small{font-size:11px}}
 @media (max-width:980px){.rk-pk,.rk-pk .pk-b{font-size:15px}.rk-pk .pk-m{width:100%}}
