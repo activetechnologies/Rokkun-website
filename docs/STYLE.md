@@ -41,7 +41,11 @@ The two digital twin pages (physical assets, operations) share `ds/st-twin.css`:
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
 `ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
-The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). When the text needs more, the links go bottom left.
+The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). Links to other pages always stand on the right, under the button and its note, never on the left (Akshay, 24 Dec 2026). Label, headline, text, button, note and links have the same sizes and places everywhere, with 96px above and below; a list goes bottom left, under the headline. Measured on the AI strategy page:
+label 12px Inter 600; headline 36 (28 on phones), 16px under it; lead 18px Inter 500, level with the headline; button 24px under the lead with 16px words; note 13px, 14px under the button;
+links 16px Inter 500, the question before a link 16px Inter 400. What stands in the card is in its middle, with the same space above and below.
+
+About pages (Our story, How we work, Trust and security, Life at Rokkun, Careers, Contact us): the shared About parts are restyled in `ds/st-about.css`; only these six pages load it.
 
 Read "Corrections" below before you start a page; each line was a round of changes on the first two pages.
 
@@ -181,6 +185,8 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
 
+Every box, row and tab has a hover background you can see: pale sky, never white on white and never near-white grey. The first cell of a row keeps the same space inside as the others (Akshay, 24 Dec 2026).
+
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
 Inner page hero: one flat colour that turns from pale cream to pale apricot and back, 9 seconds each way (`ds/st-drift.css`).
@@ -193,7 +199,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 ## Components
 
 - **Button:** one label, one arrow square. Blue; white on the deep blue hero.
-- **Tabs of every kind:** the first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do; in Phases the names are the section's headline. In the homepage's case studies one pale tray (`#EAF0FF`, 8px padding) stands 16px under the story, and a white slab with a 2px blue line on top slides to the open case: always two lines, never three: the figure, then the caption, with no words such as "View case" or "Now showing" (a small arrow marks the closed ones); the industry stands above the story's headline. Below 981px: the name only, and the result stands in the story. Solid blue on the open one looked too heavy. Never joined to the story: visitors read them as facts, not tabs (Akshay, 24 Dec 2026). The picture starts on the left edge of the second tab. All three results are the same size (28px), each starts on the same line as the words in the story above it, and the story's shadow stops before the tray.
+- **Tabs of every kind:** names in Space Grotesk 500, 20px, `#4A5872` until chosen, then navy. The first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do; in Phases the names are the section's headline. In the homepage's case studies one pale tray (`#EAF0FF`, 8px padding) stands 16px under the story, and a white slab with a 2px blue line on top slides to the open case: always two lines, never three: the figure, then the caption, with no words such as "View case" or "Now showing" (a small arrow marks the closed ones); the industry stands above the story's headline. Below 981px: the name only, and the result stands in the story. Solid blue on the open one looked too heavy. Never joined to the story: visitors read them as facts, not tabs (Akshay, 24 Dec 2026). The picture starts on the left edge of the second tab. All three results are the same size (28px), each starts on the same line as the words in the story above it, and the story's shadow stops before the tray.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
 - **Startup tabs** (saved for inner pages, What we do): a row of joined tabs over one white panel on the sky gradient. Square, the open
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to

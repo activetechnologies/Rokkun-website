@@ -1,0 +1,22 @@
+/* how-we-work in the studio theme (docs/STYLE.md): what only this page has. The shared part is ds/st-about.css. */
+@media (min-width:981px){
+html.v-d body section .qhead.st-head{margin-bottom:48px}
+html.v-d body #problem .dt-call{max-width:26em;margin:48px 0 0;font:500 24px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#172C50}
+/* MOVE letters as on the stage pages */
+html.v-d body .mvx-l{color:#C9D9FF;-webkit-text-stroke:0}
+html.v-d body .mvx-t.on .mvx-l{color:#143DB2}
+/* graphics: the white card alone, no tinted frame around it */
+html.v-d body :is(.rhx-st,.ckx){padding:0;background:none}
+html.v-d body :is(.rhx-card,.ckx-card,.ppx,.owx,.hwy-c,.mvx){background:#fff;box-shadow:var(--ab-c)!important}
+/* the four ways, on white over the coloured section */
+html.v-d body .wcx{background:#fff;box-shadow:var(--ab-c)}
+html.v-d body .wcx-lk{padding-bottom:28px}
+html.v-d body #contact.close{background:#fff!important}
+html.v-d body #rokkun .hwy-st{margin-top:40px}}
+@media (max-width:980px){
+html.v-m body .hm-wd b{color:#C9D9FF}html.v-m body .hm-wd b::after{color:#143DB2}
+html.v-m body .hm-say{padding-left:0;letter-spacing:-.02em}html.v-m body .hm-say::before{display:none}
+html.v-m body .hm-wl button>i,html.v-m body .hm-wl .on button>i{background:#EAF0FF;box-shadow:none}
+html.v-m body .hm-wl .on button>i::before,html.v-m body .hm-wl .on button>i::after{background:#143DB2}
+html.v-m body .hm-is>div+div{border-left-style:solid;border-color:var(--ln)}
+html.v-m body .hm #faq::before{left:50%;right:auto;height:0}}

@@ -11,12 +11,12 @@ export default function Roles() {
   return (
     <section className="ab-band" id="roles">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.roles.openRoles}</span>
-            <h2 className="ab-h2">{c.roles.findTheRoleThat}</h2>
+            <span className="ab-k eb">{c.roles.openRoles}</span>
+            <h2 className="ab-h2 h2">{c.roles.findTheRoleThat}</h2>
           </div>
-          <p className="ab-intro">{c.roles.everyRoleWorksOn}</p>
+          <p className="ab-intro st-lead">{c.roles.everyRoleWorksOn}</p>
         </div>
         <div className="cm-fit" data-rv="">
           <div className="cm-fit-t" id="cmFit">

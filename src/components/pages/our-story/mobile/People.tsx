@@ -17,12 +17,12 @@ export default function People() {
   return (
     <section className="ab-band os-band" id="people">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{p.leadership}</span>
-            <h2 className="ab-h2">{p.thePeopleBehindRokkun}</h2>
+            <span className="ab-k eb">{p.leadership}</span>
+            <h2 className="ab-h2 h2">{p.thePeopleBehindRokkun}</h2>
           </div>
-          <p className="ab-intro">{p.seniorPeopleLeadEvery}</p>
+          <p className="ab-intro st-lead">{p.seniorPeopleLeadEvery}</p>
         </div>
         <div className="rk-sw sm-sw" role="tablist" aria-label={p.thePeopleBehindRokkun} id="smPt">
           {groups.map((g, i) => (
@@ -42,11 +42,6 @@ export default function People() {
                 ))}
                 {i === 1 && (
                   <li className="cc">
-                    <svg viewBox="0 0 64 64" aria-hidden="true">
-                      <path d="M32 23v9M18 32h28M24 46l8-14 8 14" />
-                      <circle cx="32" cy="16" r="7" className="k" />
-                      <circle cx="12" cy="32" r="6" /><circle cx="52" cy="32" r="6" /><circle cx="20" cy="50" r="6" /><circle cx="44" cy="50" r="6" />
-                    </svg>
                     <b>{p.catalystCouncil}</b>
                     <span className="r">{p.fiveStrategicMentorsWho}</span>
                   </li>

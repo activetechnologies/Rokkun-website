@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function brand(c,x0,y0,x1,y1){var g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#F2C894');g.addColorStop(.5,'#7FD0D8');g.addColorStop(1,'#386AF8');return g}
+function brand(c,x0,y0,x1,y1){var g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#143DB2');g.addColorStop(1,'#386AF8');return g}
 
 /* ---------- local times: on the map labels and on a small clock for each office ---------- */
 var of=all('.ct-of');

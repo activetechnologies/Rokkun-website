@@ -9,13 +9,13 @@ export default function Contact() {
       <canvas id="tsC" aria-hidden="true" />{" "}
       <div className="ab-w" data-rv="">{" "}
         <div>
-        <span className="ab-k">{c.contact.yourNextStep}
+        <span className="ab-k eb">{c.contact.yourNextStep}
         </span>{" "}
         <h2>{c.contact.sendUsYourSecurity}
         </h2>
         </div>
         <div>
-        <p className="ab-intro">{c.contact.ourSecurityLeadWill}
+        <p className="ab-intro st-lead">{c.contact.ourSecurityLeadWill}
         </p>{" "}
         <a href="/contact" className="btn">
           <span className="btn-lb">{c.contact.discussYourProject}
@@ -26,14 +26,28 @@ export default function Contact() {
             </svg>
           </i>
         </a>{" "}
-        <p className="ab-note">{c.contact.securingYourOwnProduct}{" "}
-          <a className="rk-il" href="/tech-startups/cybersecurity-and-ai-security">{c.review.seeCybersecurityAndAI}
-          </a>
-        </p>{" "}
-        <p className="ab-note">{c.contact.dataCantLeave}{" "}
-          <a className="rk-il" href="/ai-transformation/private-and-sovereign-ai">{c.contact.seePrivateAI}
-          </a>
-        </p>{" "}
+        <div className="ab-lks">
+          <p>
+            <span>{c.contact.securingYourOwnProduct}
+            </span>{" "}
+            <a href="/tech-startups/cybersecurity-and-ai-security" className="ab-lk">
+              <span>{c.review.seeCybersecurityAndAI}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
+          <p>
+            <span>{c.contact.dataCantLeave}
+            </span>{" "}
+            <a href="/ai-transformation/private-and-sovereign-ai" className="ab-lk">
+              <span>{c.contact.seePrivateAI}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
+        </div>
         </div>
       </div>{" "}
     </section>

@@ -32,7 +32,6 @@ html.v-d body #act .aq-left .aq-fx{margin-top:32px}
 html.v-d body #act .aq-fx li{padding:24px 16px}
 html.v-d body #act .aq-fx li:first-child{padding-left:0}
 html.v-d body #act .aq-fx b{letter-spacing:-.02em}
-html.v-d body #act .aq-fx li:hover{background-color:transparent}
 html.v-d body #act .aq-fx li:hover b{transform:none;color:#143DB2}
 html.v-d body #act .aq-a{margin-top:32px}
 /* under the hood: where the data stays */
@@ -79,8 +78,10 @@ html.v-d body #signs .mg4 .qc:first-child{padding-left:0!important}
 html.v-d body #signs .qc small{margin-bottom:16px}
 html.v-d body #signs .qc h3{margin:0 0 12px;font:500 24px/1.2 var(--ds-s);letter-spacing:-.03em;color:#172C50;text-wrap:balance}
 html.v-d body #signs .mg4 .mt{margin:0!important;text-wrap:pretty}
-html.v-d body #signs .qc:hover{background-color:transparent}
 html.v-d body #signs .qc:hover h3{transform:none;color:#143DB2}}
-/* next step: the list a little closer, so that the card keeps the height it has on the MOVE pages */
-@media (min-width:981px){html.v-d body #contact .nxc .nxc-t.st-lead{margin-bottom:20px}
-html.v-d body #contact .nx-need{margin-bottom:20px;gap:6px 16px}}
+/* next step: what a pilot needs stands bottom left, so that text, button and links sit where they do on the MOVE pages */
+@media (min-width:981px){html.v-d body #contact .nxc-l{display:flex;flex-direction:column;align-self:stretch}
+html.v-d body #contact .nx-pilot{margin-top:auto;padding-top:24px}
+html.v-d body #contact .nxc .nx-pilot p{margin:0 0 12px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html.v-d body #contact .nx-pilot .nx-need{margin:0;gap:8px 24px;grid-template-columns:repeat(2,max-content)}}
+@media (min-width:981px) and (max-width:1180px){html.v-d body #contact .nx-pilot .nx-need{grid-template-columns:1fr}}
