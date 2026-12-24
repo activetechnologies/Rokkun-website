@@ -11,7 +11,7 @@ html.v-d body .ds-w{display:flex;flex-direction:column;min-width:0}
 html.v-d body .ds-w>*{margin:0}
 html.v-d body section:not(#contact):not(#x):not(#y) .ds-w>.eb{margin:0 0 16px!important}
 html.v-d body section:not(#contact):not(#x):not(#y) .ds-w>.h2{max-width:none;margin:0!important;text-wrap:balance}
-html.v-d body .ds-w>.st-t{margin-top:12px;max-width:29em}
+html.v-d body section .ds-w>.st-t{max-width:none;margin-top:32px;padding:24px 0;border:solid var(--ln);border-width:1px 0}
 html.v-d body .ds-w .rk-lead{margin:24px 0 0!important;text-wrap:pretty}
 html.v-d body .ds-stage{display:grid;align-content:center;min-width:0;padding:0}
 html.v-d body .ds-stage.card{padding:32px;background:#fff;box-shadow:var(--ds-c)}
@@ -69,7 +69,6 @@ html.v-d body #ai .c2r .ai{gap:12px;margin:0;border:0;font:500 16px/1.4 Inter,Ar
 html.v-d body #ai .c2r .ai i{width:20px;height:20px;background:#1D4CD0}
 html.v-d body #ai .c2r .ai svg{width:12px;height:12px;stroke:#fff}
 /* how we scope it: the same blocks, square, on the theme's blues */
-html.v-d body #scope .ds-w>.st-t+.st-t{margin-top:16px}
 html.v-d body .ig{max-width:none}
 html.v-d body .ig-h{margin-bottom:8px;font:400 13px/1.5 Inter,Arial,sans-serif;color:#3D4C68}
 html.v-d body .ig-h b{font:500 16px/1.5 var(--ds-s)}
