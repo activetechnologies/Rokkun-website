@@ -5,17 +5,18 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="hx" id="top" data-ch="Start">{" "}
+    <section className="hx" id="top" data-ch="Start">
+      <div className="st-drift" aria-hidden="true" />{" "}
       <div className="w hx-in">{" "}
-        <span className="eb">{c.top.runAndScale}
+        <span className="eb">{c.top.runAndScale} <span className="ds-step">{c.top.stepOfMove}</span>
         </span>{" "}
         <h1>
           <i>{c.top.moreTeamsMoreAI}
-          </i>
+          </i>{" "}
           <i>{c.top.rOIThatKeepsRising}
           </i>
         </h1>{" "}
-        <p className="ld">{c.top.weRollAIOut}
+        <p className="ld st-lead">{c.top.weRollAIOut}
         </p>{" "}
         <div className="cta">
           <a className="btn" href="/contact">

@@ -1,4 +1,4 @@
-/* put-ai-to-work: the desktop layout. Section order is the page order. */
+/* put-ai-to-work: the desktop layout. Section order is the page order. Files in sections/ are shared with the phone layout. */
 import Hdr from './desktop/Hdr';
 import Menu from './desktop/Menu';
 import Top from './desktop/Top';
@@ -9,7 +9,8 @@ import Stack from './desktop/Stack';
 import Loop from './desktop/Loop';
 import Score from './desktop/Score';
 import Decide from './desktop/Decide';
-import Build from './desktop/Build';
+import Offer from './sections/Offer';
+import Paper from './sections/Paper';
 import Proof from './desktop/Proof';
 import Rokkun from './desktop/Rokkun';
 import Faq from './desktop/Faq';
@@ -23,13 +24,14 @@ export function DesktopPart0() {
       <Top />
       <Pnav />
       <Gap />
-      <Build />
+      <Offer v="d" />
       <Flow />
       <Stack />
       <Loop />
       <Score />
       <Decide />
       <Proof />
+      <Paper v="d" />
       <Rokkun />
       <Faq />
       <Contact />

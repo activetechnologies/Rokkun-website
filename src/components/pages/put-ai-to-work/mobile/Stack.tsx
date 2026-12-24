@@ -12,7 +12,7 @@ export default function Stack() {
           </span>
           <h2 className="h2 kt">{c.stack.theWorkBuiltOn}
           </h2>
-          <p className="ld rv">{c.stack.theDecisionLayerAgents}
+          <p className="ld rv st-lead">{c.stack.theDecisionLayerAgents}
           </p>
         </div>{" "}
         <div className="oxm oxg rv">
@@ -56,15 +56,8 @@ export default function Stack() {
           </ul>
           <div className="ox-p3" data-say={"{\"Integrations\": \"A supplier invoice arrives from the ERP\", \"Data and ontology\": \"Matched to one supplier and PO record\", \"Context and knowledge\": \"The contract and coding rules are attached\", \"Decision layer\": \"Rules match the PO and the price\", \"Agents and workflows\": \"An agent drafts the exception, a person approves\", \"Applications\": \"Shown in the AP queue, then posted to the ERP\"}"}>
             <svg className="ox-w3" aria-hidden="true">
-              <defs>
-                <linearGradient id="oxg33" x1="0" x2="1">
-                  <stop offset="0" stopColor="#F2C894" />
-                  <stop offset=".5" stopColor="#7FD0D8" />
-                  <stop offset="1" stopColor="#386AF8" />
-                </linearGradient>
-              </defs>
               <path className="ox-w3b" />
-              <path className="ox-w3p" stroke="url(#oxg33)" />
+              <path className="ox-w3p" />
               <circle className="ox-w3d" r="4" />
             </svg>
             <div className="ox-o3 ox-faint" data-k="Outcome" style={{ "--d": "6" }}>
