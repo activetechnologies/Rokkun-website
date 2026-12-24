@@ -67,6 +67,7 @@ What was sent back on AI strategy and Data and systems, so no page repeats it. T
 - Every section headline has one size, also a second one inside a section. The names in rows of columns have one size too.
 - Every lead line: Inter 500, 18px, `#3D4C68`, always under its headline on the same left edge, never beside it.
 - Nothing small directly under a lead line. It goes 32px lower, between two hairlines.
+- Section links under the header are 16px in `#3D4C68`, on every page that has them; 14px was too small. Shared in `ds/st-inner.css`.
 
 **Graphics** (Side by side, Behind a graphic, Text inside a graphic)
 - Words left, graphic right: the headline is in the left column, never across the top, so the left side is not empty.
