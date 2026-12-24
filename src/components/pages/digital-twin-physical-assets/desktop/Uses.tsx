@@ -8,14 +8,14 @@ export default function Uses() {
     <section className="sec" id="uses">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.uses.whereItPaysBack}
             </p>
             <h2 className="h2" data-rv="">{c.uses.startWhereYourPlant}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.uses.pickWhatYouWant}
+          <p className="st-lead" data-rv="">{c.uses.pickWhatYouWant}
           </p>
         </div>{" "}
         <div className="pbd" id="pbd" data-rv="">{" "}

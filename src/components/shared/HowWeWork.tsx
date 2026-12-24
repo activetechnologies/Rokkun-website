@@ -21,6 +21,8 @@ export interface HowStep {
 export interface HowWeWorkProps {
   /** Section anchor, kept from the page so links to it still work. */
   id: string;
+  /** The page loads ds/st-lead.css: give the lead line its shared style. */
+  under?: boolean;
   /** Grey band instead of white, so that neighbouring sections alternate. */
   grey?: boolean;
   eyebrow: string;
@@ -66,12 +68,12 @@ export function HowWeWorkDesktop({ children, ...p }: HowWeWorkProps & { children
     <section className={p.grey ? 'sec grey rkh' : 'sec rkh'} id={p.id}>
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
-        <div className="qhead rkh-hd">
+        <div className={p.under ? 'qhead st-head rkh-hd' : 'qhead rkh-hd'}>
           <div>
             <p className="eb" data-rv="">{p.eyebrow}</p>
             <h2 className="h2" data-rv="">{p.title}</h2>
           </div>
-          <p data-rv="">{p.intro}</p>
+          <p className={p.under ? 'st-lead' : undefined} data-rv="">{p.intro}</p>
         </div>
         <ol className="rkh-l" style={{ '--rkh-c': p.steps.length, '--rkh-rows': rows } as CSSProperties}>
           {p.steps.map((step, i) => <Step key={step.title} step={step} i={i} ownLabel={p.ownLabel} />)}
@@ -138,7 +140,7 @@ export function HowWeWorkMobile({ children, ...p }: HowWeWorkProps & { children?
         <div className="hd">
           <span className="eb rv">{p.eyebrow}</span>
           <h2 className="h2 kt">{p.title}</h2>
-          <p className="ld rv">{p.intro}</p>
+          <p className={p.under ? 'ld rv st-lead' : 'ld rv'}>{p.intro}</p>
         </div>
         <div className="rkh-c" style={{ '--n': p.steps.length } as CSSProperties}>
           <div className="rkh-pg" aria-hidden="true">

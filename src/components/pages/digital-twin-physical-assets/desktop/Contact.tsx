@@ -1,23 +1,31 @@
 /* digital-twin-physical-assets · desktop · section "contact". Words live in src/content/pages/digital-twin-physical-assets.ts. */
 import { content } from '@/content/pages/digital-twin-physical-assets';
-import { href } from '@/lib/href';
-import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
 export default function Contact() {
   return (
-    <section className="close mos dtw" id="contact" data-in="">{" "}
-      <canvas className="dtw-c" id="dtwC" aria-hidden="true" />{" "}
+    <section className="close" id="contact" data-in="">{" "}
+      <canvas className="nx-sq" data-twin="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
         <div className="nxc-l">
           <p className="eb">{c.contact.yourNextStep}
           </p>
           <h2>{c.contact.whichMachineOrLine}
           </h2>
+          <p className="nxc-k">
+            <span>{c.contact.twinForAWhole}
+            </span>
+            <a href="/digital-twins/operations" className="lk">
+              <span>{c.contact.digitalTwinForBusiness}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
         </div>{" "}
         <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.tellUsWellLook}
+          <p className="nxc-t st-lead">{c.contact.tellUsWellLook}
           </p>{" "}
           <div className="nxc-a">
             <a href="/contact" className="btn">
@@ -31,24 +39,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span>{c.contact.twinForAWhole}
-            </span>
-            <a href="/digital-twins/operations" className="lk">
-              <span>{c.contact.digitalTwinForBusiness}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('private-and-sovereign-ai')} className="lk">
-              <span>{routeById('private-and-sovereign-ai').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

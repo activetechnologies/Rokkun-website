@@ -7,17 +7,35 @@ const c = content.sections;
 
 export default function Contact() {
   return (
-    <section className="close mos dtw" id="contact" data-in="">{" "}
-      <canvas className="dtw-c" id="opsC" aria-hidden="true" />{" "}
+    <section className="close" id="contact" data-in="">{" "}
+      <canvas className="nx-sq" data-twin="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
         <div className="nxc-l">
           <p className="eb">{c.contact.yourNextStep}
           </p>
           <h2>{c.contact.startWithOneWorkflow}
           </h2>
+          <p className="nxc-k">
+            <span>{c.contact.twinForMachines}
+            </span>
+            <a href="/digital-twins/physical-assets" className="lk">
+              <span>{c.contact.digitalTwinForPhysical}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+            <span>{c.contact.relatedLead}
+            </span>{" "}
+            <a href={href('data-and-systems')} className="lk">
+              <span>{routeById('data-and-systems').title}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
         </div>{" "}
         <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.bringUsTheWork}
+          <p className="nxc-t st-lead">{c.contact.bringUsTheWork}
           </p>{" "}
           <ul className="nx-need">
             <li>
@@ -61,24 +79,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span>{c.contact.twinForMachines}
-            </span>
-            <a href="/digital-twins/physical-assets" className="lk">
-              <span>{c.contact.digitalTwinForPhysical}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('data-and-systems')} className="lk">
-              <span>{routeById('data-and-systems').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

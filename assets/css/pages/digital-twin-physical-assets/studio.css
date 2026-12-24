@@ -1,0 +1,102 @@
+/* Digital twins for physical assets in the studio theme (docs/STYLE.md). The page keeps its own sections, words and graphics. What it shares with
+   the operations page is in ds/st-twin.css, the other shared parts in the ds/st- files. */
+@media (min-width:981px){
+/* why a twin: four questions and the twin's answers */
+html.v-d body #signs .dqb{gap:24px}
+html.v-d body #signs .dqb-t{padding:32px;border:0;box-shadow:var(--ds-c)}
+html.v-d body #signs .dqb-q{margin-bottom:8px;color:#143DB2}
+html.v-d body #signs .dqb-h{margin-bottom:24px;letter-spacing:-.03em}
+html.v-d body #signs .dqb-ui{padding:20px;background:var(--ds-w)}
+html.v-d body #signs .dqb-ans{padding:12px 16px}
+html.v-d body #signs .dqb-ans b,html.v-d body #signs .dqb-rd b{font-weight:500}
+html.v-d body #signs .dqb-rd{margin-top:20px;padding-top:0;border:0;line-height:1.5}
+html.v-d body #signs .dqb-f{padding:0;min-height:24px;background:none}
+html.v-d body #signs .dqb-ru i{background:#EAF0FF}
+html.v-d body #signs .dqb-ru svg{stroke:#143DB2}
+html.v-d body #signs .dqb-bl{stroke-dasharray:none}
+/* what a twin does: the machine and its four jobs */
+html.v-d body #t3{box-shadow:var(--ds-c)}
+html.v-d body #t3::before,html.v-d body #t3 .t3-card::before{display:none}
+html.v-d body #t3 .t3-hd{padding:20px 32px}
+html.v-d body #t3 .t3-hd b{font-size:20px;letter-spacing:-.02em}
+html.v-d body #t3 .t3-vis{background:var(--ds-w)}
+html.v-d body #t3 .t3-vis .sch-lb span{background:var(--ds-w)}
+html.v-d body #t3 .t3-side{padding:32px}
+html.v-d body #t3 .t3-pin{background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.12)}
+html.v-d body #t3 .t3-pin.hold{background:#FFF1CF;box-shadow:0 0 0 1px #FFC44D}
+html.v-d body #t3 .t3-pin.ok{background:#EAF0FF;box-shadow:0 0 0 1px #386AF8}
+html.v-d body #t3 .t3-pin.hold span::before{background:#FFC44D}
+html.v-d body #t3 .t3-lg .o i{background:#386AF8;box-shadow:none}
+html.v-d body #t3 .t3-ddb:hover i,html.v-d body #t3 .t3-dd.open .t3-ddb i{background:#EAF0FF}
+html.v-d body #t3 .t3-ddb svg,html.v-d body #t3 .t3-ddb:hover svg,html.v-d body #t3 .t3-dd.open .t3-ddb svg{stroke:#143DB2}
+/* what you get back: three stages, one open */
+html.v-d body #value .xp3-b{padding:32px 32px 0}
+html.v-d body #value .xp3-in{padding:0 32px 32px}
+html.v-d body #value .xp3-tz{padding:0 32px 32px}
+html.v-d body #value .xp3-b b{font-size:24px;letter-spacing:-.03em}
+html.v-d body #value .xp3-b .hz-b i{background:#C9D9FF}
+html.v-d body #value .xp3-b .hz-b i.on{background:#386AF8}
+html.v-d body #value .xp3-fig b{letter-spacing:-.04em;color:#172C50}
+html.v-d body #value .xp3-tz b{font-size:36px;letter-spacing:-.04em;color:#172C50}
+html.v-d body #value .xp3-pm,html.v-d body #value .xp3-b:hover .xp3-pm,html.v-d body #hood .uhd-pm,html.v-d body #hood .uhd-h:hover .uhd-pm,html.v-d body #hood .uhd-r.on .uhd-pm{background:#EAF0FF}
+html.v-d body #value .xp3-pm::before,html.v-d body #value .xp3-pm::after,html.v-d body #value .xp3-b:hover .xp3-pm::before,html.v-d body #value .xp3-b:hover .xp3-pm::after,html.v-d body #hood .uhd-pm::before,html.v-d body #hood .uhd-pm::after{background:#143DB2!important}
+/* under the hood: four questions, answered in the row */
+html.v-d body #hood .uhd-h{grid-template-columns:40px minmax(0,1fr) auto 80px 36px}
+html.v-d body #hood .uhd-n{font:500 13px/1 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
+html.v-d body #hood .uhd-g{padding-left:64px}
+html.v-d body #hood .uhd-g>div:nth-child(2){border-color:var(--ln)}
+html.v-d body #hood .uhd-tg{font-weight:500}
+html.v-d body #hood .uh-sm{box-shadow:inset 0 0 0 1px var(--ln)}
+html.v-d body #hood .uh-v3 b{font-size:20px;letter-spacing:-.02em}
+/* built for your size */
+html.v-d body #size .sz-n{margin-top:32px;padding:24px 0;border:solid var(--ln);border-width:1px 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html.v-d body #size .tg2-s{box-shadow:inset 0 0 0 1px var(--ln)}
+html.v-d body #size .tg2-l{margin-top:8px}
+html.v-d body #size .tg2-l li{grid-template-columns:136px minmax(0,1fr);border-color:var(--ln)}
+html.v-d body #size .tg2-l li:last-child{padding-bottom:0}
+/* where it pays back: a goal on the left, its machines on the right */
+html.v-d body #uses .pbd{gap:48px}
+html.v-d body #uses .pbd-st{padding:0;background:#fff;box-shadow:var(--ds-c)}
+html.v-d body #uses .pbd-tb{gap:0;margin:0;padding:0;background:#fff;border-bottom:1px solid var(--ln)}
+html.v-d body #uses .pbd-t{min-height:72px;padding:8px 16px;font-size:16px;color:#4A5872;box-shadow:none}
+html.v-d body #uses .pbd-t+.pbd-t{border-left:1px solid var(--ln)}
+html.v-d body #uses .pbd-t[aria-selected=true]{color:#172C50}
+html.v-d body #uses .pbd-t::before{left:0;right:0;top:auto;bottom:-1px}
+html.v-d body #uses .pbd-d{padding:32px;box-shadow:none;border:0}
+html.v-d body #uses .pbd-q{letter-spacing:-.03em}
+html.v-d body #uses .pbd-r b{font-weight:500}
+html.v-d body #uses .pbd-r li{background:var(--ds-w)}
+html.v-d body #uses .pbd-f p{font-size:20px;letter-spacing:-.02em}
+/* every goal and every machine has the height of the tallest, so nothing below moves when another is picked */
+html.v-d body #uses .pbd-pn{display:grid}
+html.v-d body #uses .pbd-gp{grid-area:1/1}
+html.v-d body #uses .pbd-gp[hidden]{display:block!important;visibility:hidden}
+html.v-d body #uses .pbd-ds{display:grid;flex:1}
+html.v-d body #uses .pbd-st{display:flex;flex-direction:column;height:100%}
+html.v-d body #uses .pbd-d{display:flex;flex-direction:column;grid-area:1/1}
+html.v-d body #uses .pbd-d[hidden]{display:flex!important;visibility:hidden}
+html.v-d body #uses .pbd-f{margin-top:auto}
+html.v-d body #uses .pbd-r{margin-bottom:24px}
+html.v-d body #uses .pbd-more{display:grid;gap:4px;padding:20px 32px;border-top:1px solid var(--ln)}}
+@media (hover:hover){html.v-d body #signs .dqb-f:hover b{color:#172C50}}
+html body #twin :is(.tws-x,.tws-y){border:0;background:var(--ds-w);box-shadow:inset 0 0 0 1px var(--ln)}
+html body #twin .tws-y{background:#EAF0FF;box-shadow:inset 0 0 0 1px #386AF8}
+/* phone and tablet */
+@media (max-width:980px){
+html.v-m body #signs .wg-f{min-height:24px;padding:0;background:none}
+html.v-m body #twin .rk-ct-d{font-size:16px;line-height:1.5}
+html.v-m body #twin .tws-c{margin-top:8px}
+html.v-m body #twin .rk-ct-smp,html.v-m body #twin [class^=rk-ct-cv]{background-color:var(--ds-w)}
+html.v-m body #value .xp3-pm,html.v-m body #value .xp3.on .xp3-pm,html.v-m body #value .xp3-b:hover .xp3-pm{background:#EAF0FF}
+html.v-m body #value .xp3-pm::before,html.v-m body #value .xp3-pm::after,html.v-m body #value .xp3.on .xp3-pm::before{background:#143DB2!important}
+html.v-m body #value :is(.xp3-fig b,.xp3-tz b){letter-spacing:-.04em;color:#172C50}
+html.v-m body #hood .uh-v3 div{padding:12px 8px}
+html.v-m body #hood .uh-v3 b{white-space:nowrap}
+html.v-m body #hood .uh-v3 b i{font-size:12px}
+html.v-m body #hood .uh-sm{box-shadow:0 0 0 1px var(--ln)}
+html.v-m body #size .tg2-s{box-shadow:inset 0 0 0 1px var(--ln)}
+html.v-m body #size .szm-n{margin-top:32px}
+html.v-m body #uses .pb-go{background:#EAF0FF}}
+@media (min-width:981px) and (max-width:1180px){html.v-d body #hood .uhd-h{grid-template-columns:40px minmax(0,1fr) auto 36px}
+html.v-d body #value .xp3-b,html.v-d body #value .xp3-tz{padding-inline:24px}}
+@media (min-width:1181px){html.v-d body #hood .uhd-g{min-height:202px}}

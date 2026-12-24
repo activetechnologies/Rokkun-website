@@ -13,7 +13,7 @@ export default function Hood() {
           </p>
           <h2 className="h2" data-rv="">{c.hood.yourDataStaysPut}
           </h2>
-          <p className="uhw-p" data-rv="">{c.hood.nothingLeavesYourCompany}
+          <p className="uhw-p st-lead" data-rv="">{c.hood.nothingLeavesYourCompany}
           </p>{" "}
           <p className="uhw-k" data-rv="">{c.hood.whatYourITTeam}
           </p>

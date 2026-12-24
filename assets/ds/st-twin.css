@@ -1,0 +1,128 @@
+/* Studio theme: what the two digital twin pages share (docs/STYLE.md): the three sample pictures of src/components/shared/TwinSamples.tsx, the
+   ways on under the tabs, and How we work. Loaded after ds/st-graphic.css, before the page's own studio.css. */
+.st-core .stb-n>.of-q{display:grid;flex:0 1 auto;gap:4px;font-size:13px;line-height:1.4;color:#3D4C68}
+.of-q .stb-l{font-size:16px;line-height:1.5}
+.stb-c dl{margin-bottom:0}
+/* the sample pictures */
+.stb-v:has(.twp){background:var(--ds-w)}
+.twp{display:flex;flex-direction:column;justify-content:center;height:100%;padding:32px;color:#172C50;font:400 13px/1.5 Inter,Arial,sans-serif}
+.twp-h{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px!important;color:#4A5872}
+.twp-h b{flex:none;font-weight:500;color:#172C50}
+.twp-w{background:#fff;box-shadow:0 0 0 1px var(--ln),0 12px 28px -14px rgba(23,44,80,.18)}
+.twp .twp-l{padding:8px 20px}
+.twp-l li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) auto;gap:0 16px;align-items:center;min-height:52px;transition:color .3s}
+.twp-l li+li{border-top:1px solid var(--ln)}
+.twp-l b{font:500 16px/1.4 Inter,Arial,sans-serif}
+.twp-l span{color:#4A5872}
+.twp :is(.twp-l em,.twp-k b){display:flex;gap:6px;align-items:center;padding:4px 10px;background:#EAF0FF;font-style:normal;font-weight:500;color:#143DB2}
+.twp .twp-k .look{background:#FFDC94;color:#172C50}
+.twp svg:not(.twp-c){flex:none;width:12px;height:12px;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:square}
+.twp-c{display:block;width:100%;height:232px;fill:none;stroke-width:2}
+.twp-c path{vector-effect:non-scaling-stroke}
+.twp-c .g{stroke:rgba(23,44,80,.08);stroke-width:1}
+.twp-c .band{fill:#DAE5FF;opacity:.7}
+.twp-c .act{stroke:#172C50}
+.twp-c .mod{stroke:#386AF8;stroke-dasharray:5 4}
+.twp-c .now{stroke:#4A5872;stroke-width:1;stroke-dasharray:3 3}
+.twp-k{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:16px!important;color:#4A5872}
+.twp-k span{display:flex;gap:8px;align-items:center}
+.twp-k b{margin-left:auto}
+.twp-k i{width:14px;height:2px;background:#172C50}
+.twp-k .mod{background:linear-gradient(90deg,#386AF8 5px,transparent 5px 9px,#386AF8 9px)}
+.twp-k .band{height:10px;background:#DAE5FF}
+.twp-r{display:flex;gap:8px;align-items:center;margin-top:16px!important;font-weight:500;color:#143DB2}
+.twp-n{padding:24px}
+.twp-n .twp-t{margin-bottom:8px;font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em;color:#172C50;text-wrap:balance}
+.twp-n p{color:#4A5872}
+.stb-v .twp-n dl{margin:16px 0 20px;border-top:1px solid var(--ln)}
+.twp-n dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.twp-n dt{flex:none;color:#4A5872}
+.twp-n dd{margin:0;font-weight:500;text-align:right}
+.twp-a{display:flex;gap:8px}
+.twp-a s{padding:8px 16px;box-shadow:inset 0 0 0 1px rgba(23,44,80,.2);font:500 13px/1.5 Inter,Arial,sans-serif;text-decoration:none;color:#172C50}
+.twp-a s:first-child{background:var(--ds-d);box-shadow:none;color:#fff}
+@media (hover:hover){.twp-l li:hover{color:#143DB2}}
+@media (prefers-reduced-motion:no-preference){
+.stb-p.on :is(.twp-l li,.twp-k,.twp-n>*,.twp-r){animation:stb-in .6s var(--ds-e) backwards}
+.stb-p.on :is(.twp-l li:nth-child(2),.twp-n>:nth-child(2)){animation-delay:.06s}
+.stb-p.on :is(.twp-l li:nth-child(3),.twp-n>:nth-child(3)){animation-delay:.12s}
+.stb-p.on :is(.twp-l li:nth-child(n+4),.twp-n>:nth-child(4),.twp-r){animation-delay:.18s}
+.stb-p.on .twp-c :is(.act,.mod,.band){animation:twp-w 1.1s var(--ds-e) backwards}
+.stb-p.on .twp-c .mod{animation-delay:.25s}}
+@keyframes twp-w{from{clip-path:inset(-10px 100% -10px 0)}}
+@media (max-width:599px){.twp{padding:24px 20px}
+.twp-n{padding:20px}
+.twp{padding:24px 16px}
+.twp .twp-l{padding:4px 16px}
+.twp-l li{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}
+.twp-l span{grid-row:2}
+.twp-l em{grid-area:1/2/3/3}
+.twp-c{height:170px}}
+/* desktop: what both pages have in common */
+@media (min-width:981px){
+html.v-d body #top .lead{--down:32px}
+/* side by side: words left, the page's graphic right on a white card, equal columns, the shorter one centred */
+html.v-d body section .wrap:is(.sz,.wt,.aq,.uhw){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:64px;align-items:center}
+html.v-d body section :is(.wt-d,.uh2,.tg2c){padding:32px;background:#fff;box-shadow:var(--ds-c)}
+html.v-d body section .eb{color:#143DB2}
+/* the facts row, its sources and the closing line */
+html.v-d body #signs .rk-stats{margin-top:64px}
+html.v-d body #signs .rk-cell{padding:24px}
+html.v-d body #signs .rk-cell:first-child{padding-left:0}
+html.v-d body #signs .rk-cell b{font:500 40px/1.15 var(--ds-s);letter-spacing:-.04em;color:#172C50}
+html.v-d body #signs .rk-cell>:is(p,span){font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html.v-d body #signs .dt-src{margin-top:16px}
+html.v-d body #signs .rk-call{max-width:760px;margin-top:48px;padding:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em;color:#172C50;text-wrap:pretty}
+html.v-d body #signs .rk-call::before{display:none}}
+@media (min-width:981px) and (max-width:1180px){html.v-d body section .wrap:is(.sz,.wt,.aq,.uhw){gap:32px}
+html.v-d body section :is(.wt-d,.uh2,.tg2c){padding:24px}}
+/* small round marks stay round */
+html body section:not(#_):not(#_) :is(.t3-hd small i,.aq-tt b i,.xf-sb small,.xf-cd i,.uh2-ln i,.uh-tl .uh-w,.uh-lg2 .uh-w),
+html body section:not(#_):not(#_) :is(.t3-pin span,.pbd-s li,.xf-tag span)::before,
+html body section:not(#_):not(#_) .t3-ddm li::after{border-radius:50%!important}
+/* How we work: one straight blue line */
+html.v-d body .rkh{margin-top:48px}
+html.v-d body #run .rkh-l::after{background:linear-gradient(90deg,#B7CCFF,#386AF8 50%,#143DB2)}
+html.v-d body #run .rkh-n em{background:#EAF0FF}
+html.v-d body #run .rkh-t{margin-bottom:20px;font-size:16px;line-height:1.5}
+html.v-d body #run .rkh-r{font-size:16px}
+html.v-d body #run .rkh-f{max-width:48em;margin-top:32px;font-size:16px;line-height:1.5;color:#4A5872}
+html body section a.rk-il{background-image:var(--ds-a)}
+/* phone and tablet: the same graphics on white cards, one blue line instead of the old three colours */
+@media (max-width:980px){html.v-m body{--grad:var(--ds-a);--gradv:linear-gradient(180deg,#143DB2,#386AF8)}
+html.v-m body :is(.wt-d,.uh2,.aq-c,.se-card,.tg2c,.wg-c,.uh,.rkh .rkh-c){border:0;background:#fff;box-shadow:var(--ds-c)}
+html.v-m body .dst{border-width:1px 0;background:none}
+html.v-m body .dst>div{padding:20px 16px 20px 0;border-color:var(--ln)}
+html.v-m body .dst>div:nth-child(2n){padding-left:16px}
+html.v-m body .dst b{font-size:32px;letter-spacing:-.04em}
+html.v-m body .dst b em{font-size:20px}
+html.v-m body .dst>div>span,html.v-m body .dst p{color:#4A5872}
+html.v-m body .dcl{margin-top:40px;padding:0;font-size:24px;letter-spacing:-.03em;text-wrap:pretty}
+html.v-m body .dcl::before{display:none}
+html.v-m body .st-core .stb-n{gap:20px}
+html.v-m body .stb-n>span{flex:0 0 100%}
+/* How we work, one step at a time */
+html.v-m body .rkh :is(p:not(.rkh-n),.rkh-t,.rkh-own,.rkh-f,.rkh-ft button){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
+html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
+html.v-m body .rkh .rkh-own{background:var(--ds-w)}
+html.v-m body .rkh .rkh-ft button{background:#EAF0FF}
+html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
+html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}}
+/* the phone's sheet: square, its line straight, a pale close button */
+html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
+html.v-m body #sh .sh-p::after{height:2px;-webkit-mask:none;mask:none}
+html.v-m body #sh .sh-x{background:#EAF0FF}
+html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}
+/* the banner and closing buttons are square, like every other button */
+html body :is(#top,#contact) a.btn{border-radius:0!important}
+/* any old warm hover line left in these pages: the theme's blue one */
+@media (hover:hover){html body section:not(#_):not(#_):not(#_) :is(.qc,.aq-fx>li){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}}
+/* your next step: room above and below the card for the two landscapes (ds/st-twin-field.js) */
+html.v-d body #contact.close:has([data-twin]){padding-block:144px!important}
+html.v-m body main #contact:has([data-twin]){padding-block:112px!important}
+/* the card is exactly the one of the MOVE pages: 1080 wide, 448 high, the same space inside (Akshay, 24 Dec 2026) */
+html.v-d body #contact.close:has([data-twin]) .nxc{min-height:448px}
+/* the links to other pages stand bottom left */
+html.v-d body #contact:has([data-twin]) .nxc-l{display:flex;flex-direction:column;align-self:stretch}
+html.v-d body #contact:has([data-twin]) .nxc-l .nxc-k{margin-top:auto;padding-top:24px;border:0}
+html.v-d body #contact:has([data-twin]) .nxc-r .nxc-n{margin-bottom:0}
