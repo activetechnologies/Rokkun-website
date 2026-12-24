@@ -28,7 +28,7 @@
   float s=w+k*.04;vec3 o=pal(s*.95+z);
   o*=1.+.03*k;o+=.022*q*smoothstep(.92,1.,f);
   o+=(h(gl_FragCoord.xy)-.5)*.022;gl_FragColor=vec4(o,1.);}`;
-  document.querySelectorAll('[data-field]').forEach(box => {
+  const make = box => {
     const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
     const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) return;
     const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); return o; };
@@ -50,5 +50,8 @@
     const loop = now => { requestAnimationFrame(loop); if (!on || document.hidden || now - last < 30 || (slow && name === box.dataset.field)) return; last = now; m += (mt - m) * 0.05; (tries < 3 ? timed : draw)(now / 1000); if (tries < 3) last += 120; };
     const start = () => setTimeout(() => requestAnimationFrame(loop), 300);
     document.readyState === 'complete' ? start() : addEventListener('load', start);
-  });
+  };
+  /* the hero is drawn at once; a picture further down only when the visitor comes near it */
+  const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); make(e.target); } }), { rootMargin: '250px 0px' });
+  document.querySelectorAll('[data-field]').forEach(box => box.getBoundingClientRect().top < innerHeight ? make(box) : near.observe(box));
 })();
