@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Size() {
   return (
-    <section className="s gy" id="size" data-ch="Built for your size">{" "}
+    <section className="s wh" id="size" data-ch="Built for your size">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.size.builtForYourSize}
           </span>
           <h2 className="h2 kt">{c.size.sizedForHowMid}
           </h2>
-          <p className="ld rv">{c.size.bigTwinSoftwareAssumes}
+          <p className="ld rv st-lead">{c.size.bigTwinSoftwareAssumes}
           </p>
         </div>{" "}
         <div className="rv">

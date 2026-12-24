@@ -12,22 +12,12 @@ export default function Signs() {
           </span>
           <h2 className="h2 kt">{c.signs.yourMachinesHoldAnswers}
           </h2>
-          <p className="ld rv">{c.signs.everyPLCMeterAnd}
+          <p className="ld rv st-lead">{c.signs.everyPLCMeterAnd}
           </p>
         </div>{" "}
         <div className="wg-stk" id="wgStk">
           <article className="wg-c" style={{ "--i": "0" }}>
             <div className="wg-t">
-              <span className="wg-qi">
-                <svg viewBox="0 0 44 44" aria-hidden="true">
-                  <rect x="5" y="14" width="24" height="20" rx="3" className="f" />
-                  <path d="M3 38h38" />
-                  <circle cx="17" cy="24" r="5" className="k" />
-                  <path d="M17 24l3-2" />
-                  <circle cx="34" cy="12" r="6" className="f" />
-                  <path d="M34 9v3.5l2 1.5" className="kk" />
-                </svg>
-              </span>
               <small className="wg-n">{c.signs.s0104}
               </small>
             </div>
@@ -53,15 +43,6 @@ export default function Signs() {
           </article>
           <article className="wg-c" style={{ "--i": "1" }}>
             <div className="wg-t">
-              <span className="wg-qi">
-                <svg viewBox="0 0 44 44" aria-hidden="true">
-                  <ellipse cx="14" cy="32" rx="8" ry="3" className="f" />
-                  <path d="M6 32v3c0 1.7 3.6 3 8 3s8-1.3 8-3v-3" />
-                  <ellipse cx="14" cy="27" rx="8" ry="3" className="k" />
-                  <path d="M6 27v5M22 27v5" />
-                  <path d="M31 6l-6 12h6l-3 10 9-14h-6l3-8z" className="kk" />
-                </svg>
-              </span>
               <small className="wg-n">{c.signs.s0204}
               </small>
             </div>
@@ -87,15 +68,6 @@ export default function Signs() {
           </article>
           <article className="wg-c" style={{ "--i": "2" }}>
             <div className="wg-t">
-              <span className="wg-qi">
-                <svg viewBox="0 0 44 44" aria-hidden="true">
-                  <path d="M6 16l14-7 14 7-14 7z" className="k" />
-                  <path d="M6 16v14l14 7 14-7V16M20 23v14" />
-                  <path d="M36 26v12M40 26v12" />
-                  <circle cx="36" cy="30" r="2" className="kk" />
-                  <circle cx="40" cy="35" r="2" className="kk" />
-                </svg>
-              </span>
               <small className="wg-n">{c.signs.s0304}
               </small>
             </div>
@@ -121,14 +93,6 @@ export default function Signs() {
           </article>
           <article className="wg-c" style={{ "--i": "3" }}>
             <div className="wg-t">
-              <span className="wg-qi">
-                <svg viewBox="0 0 44 44" aria-hidden="true">
-                  <circle cx="14" cy="12" r="5" className="f" />
-                  <path d="M5 34c1-7 4.5-10.5 9-10.5s8 3.5 9 10.5" />
-                  <rect x="25" y="14" width="14" height="20" rx="2" className="k" />
-                  <path d="M29 20h6M29 24h6M29 28h4" className="kk" />
-                </svg>
-              </span>
               <small className="wg-n">{c.signs.s0404}
               </small>
             </div>

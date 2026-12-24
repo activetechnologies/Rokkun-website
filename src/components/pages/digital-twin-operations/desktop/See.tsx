@@ -5,17 +5,17 @@ const c = content.sections;
 
 export default function See() {
   return (
-    <section className="sec grey" id="see">{" "}
+    <section className="sec" id="see">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.top.seeItWork}
             </p>
             <h2 className="h2" data-rv="">{c.see.pickAWorkflowSee}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.see.watchWorkMoveBetween}
+          <p className="st-lead" data-rv="">{c.see.watchWorkMoveBetween}
           </p>
         </div>{" "}
         <div className="se" data-rv="">
