@@ -503,3 +503,47 @@ export const content = {
     },
   },
 } as const satisfies PageContent;
+
+/** Phones (src/components/pages/put-ai-to-work/Phone.tsx): one case through five steps, in four example workflows. Each step: name, technique, what comes out, who approves. */
+export const workflows = [
+  { tab: 'Onboarding', name: 'Customer onboarding', industry: 'Fintech', id: 'APP-4822', steps: [
+    ['Read ID and documents', 'Document AI', 'Passport and utility bill read. Nine fields captured, each with its evidence.'],
+    ['Check policy and sanctions', 'Business rules', 'Name checked against sanctions lists. A close match is flagged.'],
+    ['Score the risk', 'Machine learning', 'Risk score 0.31, against a threshold your team sets.'],
+    ['Request missing details', 'Language model', 'Message drafted asking for a recent payslip.'],
+    ['Investigate a flagged application', 'Agent', 'Looks into the flagged name across sources and writes up what it found.', 'Compliance approves'],
+  ] },
+  { tab: 'Inspection', name: 'Quality inspection', industry: 'Manufacturing', id: 'Part 18-204', steps: [
+    ['Inspect the part', 'Computer vision', 'Scratch found on the surface, 2.1 mm. The image is kept as evidence.'],
+    ['Compare with tolerances', 'Business rules', '2.1 mm is above the 1.5 mm limit, so the part is set aside.'],
+    ['Predict line drift', 'Machine learning', 'Drift on line 3 likely within 40 minutes. Maintenance is told.'],
+    ['Write the shift summary', 'Language model', 'Shift summary written from 2,940 inspections.'],
+    ['Trace a root cause across logs', 'Agent', 'Checks machine logs and recent changes to find the cause.', 'Engineer approves'],
+  ] },
+  { tab: 'Referrals', name: 'Referral intake', industry: 'Healthcare', id: 'REF-2219', steps: [
+    ['Read the referral', 'Document AI', 'Referral letter read. Patient, reason and referring doctor captured.'],
+    ['Check eligibility', 'Business rules', 'Within scheme rules and the catchment area, so eligible.'],
+    ['Score the urgency', 'Machine learning', 'Urgency scored high. Routed to the two-week list.'],
+    ['Draft the patient message', 'Language model', 'Message drafted in plain language, with what happens next.'],
+    ['Book across scheduling systems', 'Agent', 'Finds a slot across two clinic systems and holds it.', 'Staff approve'],
+  ] },
+  { tab: 'Invoices', name: 'Invoice matching', industry: 'Finance operations', id: 'INV-90311', steps: [
+    ['Read the invoice', 'Document AI', 'Invoice read. Supplier, lines and totals captured with evidence.'],
+    ['Match it to the purchase order', 'Business rules', 'Matched to PO 4471. One line differs by 12 units.'],
+    ['Flag an unusual amount', 'Machine learning', "Amount is well above this supplier's usual. Flagged."],
+    ['Draft a query to the supplier', 'Language model', 'Query drafted to the supplier about the 12 units.'],
+    ['Resolve a mismatch across systems', 'Agent', 'Checks the PO, goods receipt and emails to settle the gap.', 'Staff approve'],
+  ] },
+] as const;
+export const workflowNote = ['4 of 5 steps use no agent.', 'The agent step has a person approving.'] as const;
+
+/** Phones: the samples in What we do, and what the 40 cases show at each go-live step (colour, words). */
+export const agentRun = [['Read the claim', 'Done'], ['Query the policy system', 'Done'], ['Draft the reply', 'Done'], ['Payment above the limit', 'Waiting for approver'], ['Finance approves the payment', 'Approved']] as const;
+export const releaseGate = [['Version 14', '418 / 420 cases', 'Blocked'], ['Version 15', '420 / 420 cases', 'Released']] as const;
+export const releaseTraffic = '10% on v15 · 90% on v13';
+export const goLiveKey = [
+  [['past', 'Past cases, replayed in a test environment']],
+  [['team', 'Live cases, handled by your team'], ['side', 'AI answers alongside, to compare']],
+  [['draft', 'AI drafts every case, staff approve it']],
+  [['alone', 'Routine cases, handled end to end'], ['ask', 'Exceptions, approved by staff']],
+] as const;

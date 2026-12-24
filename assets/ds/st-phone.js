@@ -1,0 +1,131 @@
+/* The MOVE pages on phones (640px and below). Markup: src/components/phone/kit.tsx. Styles: st-phone.css.
+   Only position, opacity and clipping move, so scrolling never waits. A choice never changes the height of the page; a row that opens
+   lets everything below it glide. What follows the finger is in the CSS (animation-timeline). */
+(() => {
+  const main = document.querySelector('main.pk-m'); if (!main) return;
+  const all = (q, c = main) => [...c.querySelectorAll(q)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, ease = 'cubic-bezier(.22,1,.36,1)';
+  const arrive = (x, delay, from = 'translate3d(0,28px,0)', ms = 800) => x.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: ms, delay, easing: ease, fill: 'backwards' });
+
+  /* one card, one choice at a time */
+  const decks = new Map();
+  all('[data-deck]').forEach(d => {
+    const own = q => all(q, d).filter(x => x.closest('[data-deck]') === d);
+    const tabs = own('.pk-t'), row = tabs[0].parentElement, panels = own('.pk-p'), next = own('.pk-nx')[0], names = next && JSON.parse(next.dataset.names), end = next && next.dataset.last && JSON.parse(next.dataset.last);
+    let now = 0;
+    const show = (k, move = !calm) => {
+      const old = panels[now], el = panels[k], dir = k > now ? 1 : -1, last = k === tabs.length - 1; now = k;
+      d.style.setProperty('--k', k); d.dataset.step = k;
+      tabs.forEach((t, i) => { t.setAttribute('aria-current', i === k); t.classList.toggle('done', i < k); });
+      if (row.scrollWidth > row.clientWidth) { const t = tabs[k]; row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: move ? 'smooth' : 'instant' }); }
+      if (next) { const [a, b] = next.children; a.textContent = last ? (end ? '' : next.dataset.back) : next.dataset.next; b.textContent = last ? (end ? end.label : names[0]) : names[k + 1]; next.classList.toggle('back', last && !end); }
+      if (old === el) return;
+      panels.forEach(p => { p.classList.toggle('on', p === el); p.classList.remove('old'); });
+      if (!move) return;
+      old.classList.add('old');
+      const out = old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'both' });
+      out.onfinish = () => { old.classList.remove('old'); out.cancel(); };
+      const parts = all('.in', el).filter(x => x.closest('.pk-p') === el);
+      (parts.length ? parts : [...el.children]).forEach((x, i) => arrive(x, 70 + Math.min(i, 9) * 40, `translate3d(${dir * 28}px,0,0)`, 560));
+    };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { if (k !== now) show(k); }));
+    if (next) next.addEventListener('click', () => {
+      if (now < tabs.length - 1 || !end) return show((now + 1) % tabs.length);
+      if (end.href[0] === '#') document.querySelector(end.href)?.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); else location.href = end.href;
+    });
+    decks.set(d, show);
+  });
+
+  /* sheets on top of each other: the stack keeps one height, the sheets after the open one slide */
+  const sheets = all('[data-sheets]').map(box => {
+    const list = [...box.children], head = list.map(s => s.querySelector('.pk-sn')), body = list.map(s => s.querySelector('.pk-sb')), btn = head.map(h => h.firstElementChild);
+    let open = 0, hs = [], tall = 0, wide = 0;
+    const top = k => hs.slice(0, k).reduce((a, h) => a + h, 0) + (k > open ? tall : 0);
+    const place = () => list.forEach((s, k) => s.style.setProperty('--y', top(k) + 'px'));
+    const measure = () => {
+      wide = innerWidth; body.forEach(b => { b.style.minHeight = ''; }); hs = head.map(h => h.offsetHeight); tall = Math.max(...body.map(b => b.offsetHeight));
+      body.forEach(b => { b.style.minHeight = tall + 'px'; }); box.style.height = hs.reduce((a, h) => a + h, tall) + 'px';
+      list.forEach((s, k) => { s.style.height = hs[k] + tall + (k < list.length - 1 ? 120 : 0) + 'px'; }); place();
+    };
+    const choose = (k, follow = true) => {
+      if (k === open) return; open = k;
+      list.forEach((s, i) => { s.classList.toggle('on', i === k); btn[i].setAttribute('aria-expanded', i === k); }); place();
+      const y = box.getBoundingClientRect().top + top(k); if (follow && y < 80) scrollBy({ top: y - 80, behavior: calm ? 'instant' : 'smooth' });
+    };
+    list.forEach((s, k) => s.addEventListener('click', () => choose(k)));
+    box.classList.add('set'); measure(); document.fonts.ready.then(measure); addEventListener('load', measure);
+    addEventListener('resize', () => { if (innerWidth !== wide) measure(); }); /* the address bar changes only the height */
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('ready')));
+    return { btn, choose };
+  });
+
+  /* rows: the answer is uncovered by the rows below it, which glide as one with the rest of the page */
+  const after = x => { const out = []; for (let e = x; e && e !== document.body; e = e.parentElement) for (let s = e.nextElementSibling; s; s = s.nextElementSibling) if (s.getClientRects().length) out.push(s); return out; };
+  all('[data-rows] button').forEach(b => {
+    const row = b.closest('.pk-r'), box = row.querySelector('.pk-ra'); let busy = [];
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true', was = busy.length > 0; busy.forEach(a => a.finish()); busy = [];
+      b.setAttribute('aria-expanded', open); row.classList.toggle('open', open);
+      if (open) box.hidden = false;
+      if (calm || was) { box.hidden = !open; return; }
+      const h = box.offsetHeight, o = { duration: open ? 520 : 380, easing: ease, fill: 'both' }, near = after(row).filter(x => x.getBoundingClientRect().top < innerHeight + h);
+      const shut = `translate3d(0,${-h}px,0)`, frames = (a, z) => (open ? [a, z] : [z, a]);
+      busy = near.map(x => x.animate(frames({ transform: shut }, { transform: 'translate3d(0,0,0)' }), o));
+      busy.push(box.animate(frames({ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }), o));
+      const run = busy; run[run.length - 1].onfinish = () => { if (!open) box.hidden = true; run.forEach(a => a.cancel()); if (busy === run) busy = []; };
+    });
+  });
+
+  /* links that open the right sheet or step on their way */
+  const sheetOf = hash => sheets.forEach(s => s.btn.forEach((b, k) => { if ('#' + b.id === hash) s.choose(k, false); }));
+  main.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    if (a.dataset.stepTo) { const d = document.querySelector(a.hash + ' [data-deck]'); if (d) decks.get(d)(+a.dataset.stepTo, false); }
+    sheetOf(a.hash);
+  });
+  sheetOf(location.hash);
+
+  /* signs to tick: the count and the words follow */
+  all('[data-signs]').forEach(f => {
+    const words = JSON.parse(f.dataset.signs), title = f.querySelector('.pk-sgt'), n = f.querySelector('.pk-sgn');
+    f.addEventListener('change', () => {
+      const c = f.querySelectorAll('input:checked').length; f.style.setProperty('--c', c); n.textContent = c; title.textContent = words[c];
+      if (!calm) { arrive(title, 0, 'translate3d(0,8px,0)', 400); n.animate([{ transform: 'scale(.6)' }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.3,1.6,.5,1)' }); }
+    });
+  });
+
+  /* figures and the letters answer a tap: a phone has no hover */
+  document.addEventListener('click', e => { const hit = e.target.closest('.pk-fx>li'); all('.pk-fx>li').forEach(x => x.classList.toggle('tap', x === hit)); });
+
+  if (calm || !('IntersectionObserver' in window)) return;
+
+  /* graphics play when they are first seen */
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.classList.remove('wait'); } }), { rootMargin: '0px 0px -22% 0px' });
+  all('.pk-dk,.pk-ox,.pk-sh,.pk-card').forEach(x => { if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('wait'); seen.observe(x); } });
+  /* endless movement rests while it is out of view */
+  const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)));
+  all('.pk-hero,.pk-ox').forEach(x => rest.observe(x));
+
+  /* headlines come up word by word, then the lead line; cards and rows rise as they are reached. Each plays once */
+  const words = h => { const out = [], walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType !== 3) return walk(c);
+    const f = document.createDocumentFragment();
+    c.data.split(/([ \n\t]+)/).forEach(t => { if (!t.trim()) return f.append(t); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'wd'; i.textContent = t; o.append(i); f.append(o); out.push(i); });
+    c.replaceWith(f); }); walk(h); return out; };
+  const word = (x, delay) => x.animate([{ transform: 'translate3d(0,112%,0) rotate(5deg)' }, { transform: 'none' }], { duration: 900, delay, easing: ease, fill: 'backwards' });
+  words(main.querySelector('h1')).forEach((x, i) => word(x, 80 + i * 60));
+  all('.pk-hx>:not(h1)').forEach((x, i) => arrive(x, i ? 420 + i * 100 : 0));
+  const jobs = new Map(), io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, n) => { io.unobserve(e.target); jobs.get(e.target)(n); }), { rootMargin: '0px 0px -10% 0px' });
+  const add = (x, parts, play) => { if (x.getBoundingClientRect().top < innerHeight) return; parts.forEach(p => p.classList.add('pre')); jobs.set(x, n => { parts.forEach(p => p.classList.remove('pre')); play(n); }); io.observe(x); };
+  all('.pk-hd,.pk-nc').forEach(b => { const h = b.querySelector('h2'), rest2 = [...b.children].filter(x => x !== h), w = words(h); add(h, [h, ...rest2], () => { w.forEach((x, i) => word(x, 60 + i * 45)); rest2.forEach((x, i) => arrive(x, i ? 240 + w.length * 24 + i * 80 : 0, `translate3d(0,${i ? 24 : 14}px,0)`)); }); });
+  all('.pk-w>:not(.pk-hd,.pk-sh,.pk-wy,.pk-fx,.pk-ul,.pk-rs,.pk-ink,.pk-qs),.pk-wy>li,.pk-fx>li>*,.pk-w>.pk-ul>li,.pk-qs li,.pk-r').forEach(x => add(x, [x], n => arrive(x, n * 70)));
+
+  /* figures count up to their value, which stands in the page from the start */
+  all('[data-n]').forEach(x => {
+    const to = parseFloat(x.textContent), places = (x.textContent.split('.')[1] || '').length, text = x.textContent; if (x.getBoundingClientRect().top < innerHeight) return;
+    x.textContent = (0).toFixed(places);
+    const o = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; o.disconnect(); const t0 = performance.now();
+      const f = t => { const k = Math.min(1, Math.max(0, (t - t0) / 1300)); x.textContent = k < 1 ? (to * (1 - (1 - k) ** 4)).toFixed(places) : text; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, { rootMargin: '0px 0px -12% 0px' });
+    o.observe(x);
+  });
+  all('.pk-ink').forEach(p => words(p).forEach((x, i, l) => x.parentElement.style.setProperty('--i', (i / l.length).toFixed(3))));
+})();

@@ -269,6 +269,19 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
   window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
 
+## The MOVE pages on phones (24 Dec 2026)
+
+The four pages have a layout made for phones (640px and below), after the homepage. Tablets and computers keep theirs. Each page has a `Phone.tsx` beside its other
+layouts, built from one set of parts: `src/components/phone/kit.tsx`, `ds/st-phone.css`, `ds/st-phone.js`; tested in `tests/move-phone.spec.ts`. A phone loads none of the
+page's other styles or scripts. The words come from the same content file as on desktop, in the same section order.
+
+- **Banner:** the stage's own letter, large, in the room the words leave. The four stages stand along its foot as links.
+- **One card, one choice (`Deck`):** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list. All bodies share one place.
+- **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
+- **What we do (`Sheets`):** three sheets on top of each other, one open, its sample below the words. **Longer lists (`Rows`)** open where they stand and everything below glides.
+- **The page holds still:** a choice never changes the height of the page, no scene holds the scroll, and nothing is changed by a sideways swipe. Only a row that opens makes room.
+- **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner, the reasons and the last card follow the finger. With reduced motion nothing moves.
+
 ## The inner page, section by section
 
 The order and the look of every stage page, from AI strategy. A page leaves out what it has no content for; it does not invent a new look.

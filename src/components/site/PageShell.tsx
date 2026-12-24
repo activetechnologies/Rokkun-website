@@ -4,7 +4,10 @@
  *
  * Layouts: pages with a separate phone and tablet build keep both layouts in <template> elements.
  * The loader picks one by screen width (desktop from 981px, phone and tablet below) and runs only that layout's scripts;
- * crossing 981px reloads. This is the approved merge method (what-we-do/merge/merge.py), kept unchanged.
+ * crossing 981px reloads. This is the approved merge method (what-we-do/merge/merge.py).
+ *
+ * Pages designed for phones (the four MOVE pages, 24 Dec 2026) also pass `phone`: a third layout for 640px and below, with its own styles
+ * (ds/st-phone.css) and script (ds/st-phone.js). A phone then skips the page's other styles, except the few in PHONE_KEEPS.
  */
 import Head from 'next/head';
 import type { ReactNode } from 'react';
@@ -20,9 +23,17 @@ import { routeById } from '@/config/routes';
 
 type Parts = (() => ReactNode)[];
 
-const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),v=mq.matches?'m':'d';document.documentElement.classList.add('v-'+v);
+/** Styles a phone layout still needs from the page's plan: footer, header, buttons, the banner's colour and the white paper. */
+const PHONE_KEEPS = /(?:-foot|rk-nav-css|btn-hover-\w+|st-drift|st-paper)\.css$/;
+const NOT_PHONE = '(min-width:641px)';
+function skipOnPhone<T extends BodyItem>(it: T): T {
+  if (it.kind !== 'css' || it.media || PHONE_KEEPS.test(it.src)) return it;
+  return { ...it, media: NOT_PHONE };
+}
+
+const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),pq=document.getElementById('rk-vp')&&matchMedia('(max-width:640px)'),v=pq&&pq.matches?'p':mq.matches?'m':'d';document.documentElement.classList.add('v-'+v);
 var t=document.getElementById('rk-v'+v);t.parentNode.insertBefore(t.content.cloneNode(true),t);
-mq.addEventListener('change',function(){location.reload()});
+[mq,pq].forEach(function(q){q&&q.addEventListener('change',function(){location.reload()})});
 return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
 var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src?'<script'+id+' src="'+src+'"><\\/script>':'<script'+id+'>'+s.textContent+'<\\/script>')}}})();`;
 
@@ -36,10 +47,11 @@ function headItem(it: HeadItem, i: number) {
   }
 }
 
-export default function PageShell({ routeId, meta, plan, desktop, mobile, single }: {
-  routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; single?: Parts;
+export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single }: {
+  routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; phone?: Parts; single?: Parts;
 }) {
   const route = routeById(routeId);
+  const plan: PagePlan = phone ? { ...approved, head: approved.head.map(skipOnPhone), body: approved.body.map(skipOnPhone) } : approved;
   const url = SITE_URL + route.path;
   const description = meta.description || route.summary;
   // Studio pages: every stylesheet goes in the head, in the plan's order and the theme last. Left in the body, the page is first drawn
@@ -55,7 +67,10 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         const parts = it.variant === 'desktop' ? desktop : mobile;
         return <template key={i} id={it.variant === 'desktop' ? 'rk-vd' : 'rk-vm'}>{parts?.map((P, k) => <P key={k} />)}</template>;
       }
-      case 'loader': return <script key={i} id="rk-view" dangerouslySetInnerHTML={{ __html: LOADER }} />;
+      case 'loader': return [
+        phone && <template key="p" id="rk-vp">{phone.map((P, k) => <P key={k} />)}</template>,
+        <script key={i} id="rk-view" dangerouslySetInnerHTML={{ __html: LOADER }} />,
+      ];
       case 'run': return <script key={i} dangerouslySetInnerHTML={{ __html: 'RKV.run()' }} />;
       case 'content': { const P = single?.[it.part]; return P ? <P key={i} /> : null; }
       default: return headItem(it, i);
@@ -83,9 +98,12 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
         {bodyCss.map((it, i) => headItem(it, plan.head.length + i))}
         {studio && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
+        {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:640px)" />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}
+      {phone && <script type="text/rk-p" src={asset('ds/st-phone.js')} />}
+      {phone && body({ kind: 'run' }, -1)}
       {studio && <script src={asset('ds/st-nav.js')} />}
       {studio && <script src={asset('ds/st-menu.js')} />}
       <script src={asset('js/site/site.js')} />

@@ -182,6 +182,7 @@ export const content = {
       engineersWhoStartFrom: "Engineers who start from your brief",
       aSeniorAIEngineer: "A senior AI engineer, with a business analyst",
       aIExperience: "AI experience",
+      aStrategyDeck: "A strategy deck",
       advisoryOftenOutsideThe: "Advisory, often outside the build",
       variesByProject: "Varies by project",
       buildingAIForBay: "Building AI for Bay Area startups whose product is AI",
@@ -369,4 +370,11 @@ export const leaders = [
   ['CMO', 'Where AI lifts pipeline, conversion and customer experience.'],
   ['CTO / CIO', 'Target architecture that scales from one agent to hundreds.'],
   ['COO', 'Redesigned workflows with clear human review and handoff points.'],
+] as const;
+
+/** Phones (src/components/pages/ai-strategy/Phone.tsx): where each situation starts. The last list says which of the four phases are included. */
+export const startingPoints = [
+  { tag: 'Many ideas, no agreed plan', title: 'Full AI strategy', text: 'All four phases, all three offerings.', phases: [1, 1, 1, 1] },
+  { tag: 'A pilot that stalled', title: 'Focused discovery', text: 'All four phases, on one priority area.', phases: [1, 1, 1, 1] },
+  { tag: 'Readiness unclear', title: 'AI Readiness Assessment', text: 'Frame phase only: a readiness score and a prioritised action plan.', phases: [1, 0, 0, 0] },
 ] as const;

@@ -586,3 +586,32 @@ export const content = {
     },
   },
 } as const satisfies PageContent;
+
+/** Phones (src/components/pages/run-and-scale/Phone.tsx): the systems twenty use cases connect to. */
+export const connectedSystems = ['CRM', 'ERP', 'Documents', 'Data', 'Tickets', 'Email'] as const;
+
+/** Phones: four example use cases over six reviews. cost: per correct outcome, in % of the baseline. tier: 0 suggests, 1 acts with approval, 2 acts within limits. */
+export const reviews = {
+  cases: [
+    { name: 'Customer onboarding', cost: [100, 94, 87, 81, 76, 72], tier: [1, 1, 2, 2, 2, 2], next: 'Extend to a second region' },
+    { name: 'Quality inspection', cost: [100, 97, 91, 86, 83, 79], tier: [1, 1, 1, 1, 1, 1], next: 'Add plant 3' },
+    { name: 'Referral intake', cost: [100, 95, 92, 98, 91, 87], tier: [1, 1, 1, 0, 0, 1], next: 'Retest, then widen limits' },
+    { name: 'Lease enquiries', cost: [100, 98, 95, 96, 92, 90], tier: [0, 1, 1, 1, 1, 1], next: 'Review routing cost' },
+  ],
+  notes: [
+    'Every system starts at its baseline from AI strategy.', 'Cost per correct outcome falls as fixes ship.', 'Customer onboarding earns more autonomy. Quality inspection holds its tier.',
+    'Referral intake steps back a tier after a quality dip.', 'Referral intake is retested before its limits widen again.', 'Referral intake moves back up once the fix passes its tests.',
+  ],
+  lower: 'lower',
+} as const;
+
+/** Phones: one traced run. start and end: where the step sits on the timeline, in %. */
+export const traceSteps = [
+  { start: 0, end: 2, came: 'A supplier invoice arrives in the accounts payable inbox.', left: 'Invoice record created', why: 'The starting point every later step is linked to.' },
+  { start: 2, end: 34, came: 'Invoice, two pages, scanned.', left: 'Supplier, amounts, tax and 14 line items, each linked to its page', why: 'Shows which page each field came from, so a wrong field is traced to the scan or the model.' },
+  { start: 34, end: 37, came: 'Invoice lines, purchase order and goods receipt.', left: 'Three-way match passed', why: 'A rule, not a model: cheap, exact and easy to audit.' },
+  { start: 37, end: 54, came: "Line items and the supplier's history.", left: 'Suggested: office supplies', why: 'The step staff corrected. The trace keeps the model, version and inputs that produced it.' },
+  { start: 54, end: 86, came: 'Suggested account and the evidence behind it.', left: 'Changed to IT equipment. Reason: the lines are laptops on an IT purchase order', why: 'The correction is linked to this run and becomes a new test case, and a training signal.' },
+  { start: 86, end: 95, came: 'Coded invoice and its approval.', left: 'Invoice posted, payment scheduled', why: 'A write to your ERP, logged against the agent and its permissions.' },
+] as const;
+export const traceWords = { in: 'In', out: 'Out' } as const;
