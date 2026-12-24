@@ -23,6 +23,8 @@ html[data-theme=dark] .fmk path{fill:#8FB0FF;fill-opacity:.16}
 /* ---------- inner pages ---------- */
 /* What we do: the same sky at night, dark enough for small words. No yellow corner */
 html[data-theme=dark] body section.st-core.st-core{background:radial-gradient(60% 75% at 100% 0,#1E3F86 0,rgba(30,63,134,0) 100%),radial-gradient(55% 70% at 0 100%,#13444F 0,rgba(19,68,79,0) 100%),radial-gradient(55% 65% at 100% 100%,#1D3778 0,rgba(29,55,120,0) 100%),#101C3A!important}
+/* a line under a link on that sky is the light one, as on strong blue */
+html[data-theme=dark] body:not(#_):not(#_):not(#_) section.st-core :is(.stb-l>span,.rk-il,:is(.ab-lk,.lk,.tl) span){background-image:linear-gradient(90deg,#fff,#C9D9FF)!important}
 /* the banner: one dark blue, breathing like the light one */
 html[data-theme=dark] .st-drift{background:#0E1830}
 html[data-theme=dark] .st-drift::after{background:#142449}

@@ -3,12 +3,8 @@
  * (docs/STYLE.md, "Lines under links"). A blue line on a blue surface cannot be seen: such a surface needs the class st-on-blue.
  */
 import { test, expect, type Page } from '@playwright/test';
-import { pages, widths } from './pages';
+import { DARK, OLDER, pages, widths } from './pages';
 
-/** Still in the older design, where the line starts in cream. Each leaves this list with its move to the studio theme. */
-const OLDER = /^\/(ai-first-software|tech-startups|industries|insights)(\/|$)/;
-/** Every page that has the dark theme. */
-const DARK = ['/'];
 /** The least contrast between a line and its background, at the line's weakest point. */
 const LEAST = 2.5;
 

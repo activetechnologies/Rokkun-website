@@ -4,10 +4,8 @@
  */
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { pages, widths } from './pages';
+import { DARK, pages, widths } from './pages';
 
-/** Every page that has the dark theme. Add a page here when its plan gets `dark`. */
-const DARK = ['/'];
 const isDark = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme === 'dark');
 const toggle = (page: Page) => page.locator('#rk-hd .tg');
 

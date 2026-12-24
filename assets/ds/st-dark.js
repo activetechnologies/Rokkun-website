@@ -101,13 +101,14 @@ ${over} .tg.tg{color:#fff}
     paint();
   };
   const turn = (dark) => {
+    const link = document.getElementById('rk-dark');
     const go = () => {
+      if (link) link.disabled = !dark; /* its movements carry the same names as the light ones */
       if (dark) html.dataset.theme = 'dark'; else delete html.dataset.theme;
       show();
       dispatchEvent(new Event('rk-theme'));
       dispatchEvent(new Event('resize')); /* pictures that stand still draw themselves again */
     };
-    const link = document.getElementById('rk-dark');
     if (!dark || link) { go(); return; }
     const l = document.createElement('link');
     l.id = 'rk-dark'; l.rel = 'stylesheet'; l.href = css; l.onload = go;

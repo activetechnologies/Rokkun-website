@@ -58,12 +58,16 @@ function darken(css: string, file: string): string {
   const root = postcss.parse(valid(css), { from: file });
   root.walkComments((c) => { c.remove(); });
   root.walkAtRules(/^(font-face|import|charset|-webkit-keyframes|keyframes)$/, (at: AtRule) => {
-    if (/keyframes/.test(at.name) && /#[0-9a-f]{3,8}\b|rgba?\(/i.test(at.toString())) console.warn(`dark: ${file}: @keyframes ${at.params} sets a colour; write its dark version by hand`);
+    // a movement between colours is repeated whole under its own name; the browser switches this stylesheet off in the light theme
+    if (/^keyframes$/.test(at.name) && /#[0-9a-f]{3,8}\b|rgba?\(/i.test(at.toString())) {
+      at.walkDecls((d) => { d.value = map.declaration(d.prop, d.value) ?? d.value; });
+      return;
+    }
     at.remove();
   });
   const fixed = file.includes('/homepage/') ? SAME_HOME : SAME;
   const rules: Rule[] = [];
-  root.walkRules((r) => { rules.push(r); });
+  root.walkRules((r) => { if (!(r.parent?.type === 'atrule' && /keyframes$/.test((r.parent as AtRule).name))) rules.push(r); });
   for (const rule of rules) {
     const clip = rule.nodes.some((n) => n.type === 'decl' && /background-clip$/.test(n.prop) && n.value === 'text');
     const make = (selectors: string[], same: boolean, wide = false) => {
@@ -117,17 +121,20 @@ export async function darkSheets(): Promise<Record<string, string>> {
   const read = (rel: string) => fs.readFileSync(path.join(ASSETS, rel), 'utf8');
   const tsx = (dir: string) => (fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.tsx')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')) : []);
   const pictures = tsx(path.join(ROOT, 'src/components/graphics'));
-  for (const id of fs.readdirSync(PAGES).sort()) {
-    const file = path.join(PAGES, id, 'plan.ts');
+  const plans = [
+    ...fs.readdirSync(PAGES).sort().map((id) => ({ id, file: path.join(PAGES, id, 'plan.ts'), parts: path.join(PAGES, id), own: `css/pages/${id}/dark.css` })),
+    // the plain pages: legal, page not found, pages still to come
+    ...['legal', 'placeholder'].map((id) => ({ id, file: path.join(ROOT, `src/components/site/${id}.plan.ts`), parts: '', own: 'css/site/plain-dark.css' })),
+  ];
+  for (const { id, file, parts, own } of plans) {
     if (!fs.existsSync(file) || !/\bdark\b"?: ['"]/.test(fs.readFileSync(file, 'utf8'))) continue;
     const { plan } = (await import(file)) as { plan: PagePlan };
     // the same order as PageShell: head, shared footer, body, theme
-    const css = [...plan.head, { kind: 'css' as const, src: 'ds/rk-foot-map.css' }, ...plan.body.filter((b) => b.kind === 'css'), { kind: 'css' as const, src: 'ds/st-theme.css' }]
+    const css = [...plan.head, { kind: 'css' as const, src: 'ds/rk-foot-map.css' }, ...plan.body.filter((b) => b.kind === 'css'), ...(plan.theme === 'studio' ? [{ kind: 'css' as const, src: 'ds/st-theme.css' }] : [])]
       .flatMap((it) => (it.kind === 'css' ? [{ src: it.src, media: 'media' in it ? it.media : undefined }] : []));
-    const own = `css/pages/${id}/dark.css`;
     sheets[`css/dark/${id}.css`] = [
       ...css.map(({ src, media }) => { const d = darken(read(src), src); return media && d ? `@media ${media}{${d}}` : d; }),
-      inline([...pictures, ...tsx(path.join(PAGES, id)), ...[...plan.head, ...plan.body].flatMap((it) => (it.kind === 'js' ? [read(it.src)] : []))]),
+      inline([...pictures, ...(parts ? tsx(parts) : []), ...[...plan.head, ...plan.body].flatMap((it) => (it.kind === 'js' ? [read(it.src)] : []))]),
       read('ds/st-dark.css'),
       fs.existsSync(path.join(ASSETS, own)) ? read(own) : '',
     ].filter(Boolean).join('\n');

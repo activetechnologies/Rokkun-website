@@ -238,7 +238,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 
 ## Dark theme
 
-Started 24 Dec 2026, page by page, the homepage first. Layout, type, spacing, hovers and words are those of the light theme; only colours differ.
+On every page in the studio theme, and on the legal pages and page not found (24 Dec 2026). A page still in the older design gets it with its move. Layout, type, spacing, hovers and words are those of the light theme; only colours differ.
 
 **Who sees it.** The device decides, until the visitor presses the switch in the header (`ds/st-dark.js`); their choice is kept in the browser.
 A page without a dark theme stays light on every device and shows no switch.
@@ -248,17 +248,18 @@ colour map in `ds/st-dark-map.js`. The header and menu get theirs from the same 
 dark theme by itself. Never write a dark rule for something the map can do: correct the map, and every page gains.
 
 **To give a page its dark theme**
-1. Set `dark: '<name of the page's folder>'` in its `plan.ts` and add its address to `DARK` in `tests/dark.spec.ts`.
+1. Set `dark: '<name of the page's folder>'` in its `plan.ts` and take its address out of `OLDER` in `tests/pages.ts`.
 2. Look at every section on desktop, tablet and phone, with hovers, tabs and pop-ups open.
 3. Write by hand only what the map cannot know: in `ds/st-dark.css` if more than one page has it, else in `assets/css/pages/<id>/dark.css`.
 4. A picture drawn on a canvas chooses its own colours: read `document.documentElement.dataset.theme` and listen for the `rk-theme` event (see `ds/st-field.js`).
+   Navy lines in a picture turn pale blue by themselves (`CANVAS` in `PageShell.tsx`). A picture made for a white page is dimmed in the page's `dark.css`.
 
 | Use | Light | Dark |
 |---|---|---|
 | Page and sections | white | `#0B1120` |
 | Quiet section | `#F1F6FF` | `#0F182C` |
 | White card | white | `#131C30`, with a thin light edge, because a shadow hardly shows |
-| Tinted panels, light to strong | `#EAF0FF` to `#B7CCFF` | `#121D3A`, `#172750`, `#1C3166`, `#233E80` |
+| Tinted panels, light to strong | `#EAF0FF` to `#B7CCFF` | `#162448`, `#172750`, `#1C3166`, `#233E80` |
 | Headings, names | navy | `#F1F4FA` |
 | Sentences; lead lines | `#4A5872`; `#3D4C68` | `#B9C4D8`; `#C5CFE0` |
 | Links, eyebrows, the active item | `#143DB2` | `#8FB0FF` |
@@ -271,7 +272,9 @@ dark theme by itself. Never write a dark rule for something the map can do: corr
   every other page stays light until it has one. Plain `color-scheme:light` does not stop it, only `light only` does.
 - What is open or chosen is lighter than what surrounds it, never darker.
 - Yellow stays a bright accent in a picture. It is never a large dark tint or a glow: on dark blue it turns brown.
-- Words on a yellow label stay navy.
+- Words on a yellow label stay navy. White words on a blue blend: the blend keeps its strong blues (`#143DB2` to `#386AF8`).
+- A closing section is `#0B1120` behind its picture; the card on it is `#131C30`.
+- An animation between colours is repeated under its own name in the dark stylesheet, which is switched off in the light theme.
 - Text meets WCAG AA; `tests/dark.spec.ts` measures it on every page that has the theme.
 
 ## The inner page, section by section
