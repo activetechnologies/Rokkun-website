@@ -728,7 +728,7 @@ export default function Build() {
                   <p id="mA">{c.build.aIDraftsComponentsAnd}
                   </p>
                   <p className="pqlk" id="mK">
-                    <a href="#" className="lk">
+                    <a href="#design" className="lk">
                       <span>{c.offer.designAndUX}
                       </span>{" "}{"→"}
                     </a>
@@ -1579,7 +1579,7 @@ export default function Build() {
                       <p id="aA">{c.build.aIDraftsComponentsAnd}
                       </p>
                       <p className="pqlk" id="aK">
-                        <a href="#" className="lk">
+                        <a href="#design" className="lk">
                           <span>{c.offer.designAndUX}
                           </span>{" "}{"→"}
                         </a>
