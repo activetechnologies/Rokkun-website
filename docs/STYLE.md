@@ -254,7 +254,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 
 ## Dark theme
 
-On every page in the studio theme, and on the legal pages and page not found (24 Dec 2026). A page still in the older design gets it with its move. Layout, type, spacing, hovers and words are those of the light theme; only colours differ.
+On every page (24 Dec 2026). Layout, type, spacing, hovers and words are those of the light theme; only colours differ.
 
 **Who sees it.** The device decides, until the visitor presses the switch in the header (`ds/st-dark.js`); their choice is kept in the browser.
 A page without a dark theme stays light on every device and shows no switch.
@@ -264,7 +264,7 @@ colour map in `ds/st-dark-map.js`. The header and menu get theirs from the same 
 dark theme by itself. Never write a dark rule for something the map can do: correct the map, and every page gains.
 
 **To give a page its dark theme**
-1. Set `dark: '<name of the page's folder>'` in its `plan.ts` and take its address out of `OLDER` in `tests/pages.ts`.
+1. Set `dark: '<name of the page's folder>'` in its `plan.ts`. The tests then expect it: every page has the dark theme.
 2. Look at every section on desktop, tablet and phone, with hovers, tabs and pop-ups open.
 3. Write by hand only what the map cannot know: in `ds/st-dark.css` if more than one page has it, else in `assets/css/pages/<id>/dark.css`.
 4. A picture drawn on a canvas chooses its own colours: read `document.documentElement.dataset.theme` and listen for the `rk-theme` event (see `ds/st-field.js`).

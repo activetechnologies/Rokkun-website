@@ -61,8 +61,9 @@
     if (l <= (job === 'art' ? .87 : .8)) return token;
     /* a pale green would turn into a loud one: it becomes a quiet sea green */
     if (h >= 75 && h < 165) return say(rgb(168, Math.min(s, .36), .13 + (.98 - l) * .8), a);
-    /* a pale yellow would turn brown: it becomes the same blue as its neighbours */
-    return say(rgb(h > 15 && h < 75 ? 222 : h, Math.min(s, .5), .11 + (.98 - l) * .95), a);
+    /* a pale yellow would turn brown: it becomes the same blue as its neighbours. A near-white has no colour of its own: the same blue too */
+    const plain = Math.max(...c.slice(0, 3)) - Math.min(...c.slice(0, 3)) < 6;
+    return say(rgb(plain || (h > 15 && h < 75) ? 222 : h, Math.min(s, .5), .11 + (.98 - l) * .95), a);
   };
 
   const TOKEN = /#[0-9a-f]{3,8}\b|rgba?\([^()]*\)|\bwhite\b|\bblack\b/gi;

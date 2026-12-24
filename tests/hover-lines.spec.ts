@@ -3,7 +3,7 @@
  * (docs/STYLE.md, "Lines under links"). A blue line on a blue surface cannot be seen: such a surface needs the class st-on-blue.
  */
 import { test, expect, type Page } from '@playwright/test';
-import { DARK, OLDER, pages, widths } from './pages';
+import { pages, widths } from './pages';
 
 /** The least contrast between a line and its background, at the line's weakest point. */
 const LEAST = 2.5;
@@ -82,8 +82,8 @@ async function faint(page: Page) {
 for (const w of widths) {
   test.describe(w.name, () => {
     test.use({ viewport: { width: w.width, height: w.height } });
-    for (const p of pages.filter((x) => !OLDER.test(x.path))) {
-      for (const colorScheme of DARK.includes(p.path) ? ['light', 'dark'] as const : ['light'] as const) {
+    for (const p of pages) {
+      for (const colorScheme of ['light', 'dark'] as const) {
         test(`${p.path} ${colorScheme}: every line under a link can be seen`, async ({ page }) => {
           await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
           await page.goto(p.path, { waitUntil: 'networkidle' });

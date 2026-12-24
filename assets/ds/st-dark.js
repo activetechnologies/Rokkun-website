@@ -67,7 +67,9 @@ ${ON} .pn .s:nth-child(1),${ON} .vs:nth-child(1){--lc:#4A72DA}
   const INK = ['#172C50', '#143DB2', '#4A5872', '#56627A', '#6B7790', '#2F6B33', '#8A5A12'], TINT = ['#fff', '#F7F8FB', '#F2F4F7', '#EEF1F6', '#E9EFFE', '#EAF0FF', '#E5F4E4', '#FFF3E2'];
   const ART = ['#BCCFFB', '#E9EFFE', '#EAF0FF', '#DAE5FF', '#C9D9FF', '#172C50', '#143DB2'];
   const map = (prop, list, sel) => list.map((c) => `${sel(prop, c).map((x) => `${ON} ${x}`).join(',')}{${prop}:${window.rkDarkMap.declaration(prop, c)}!important}`);
-  const styled = (prop, c) => [`[style^="${prop}:${c}" i]`, `[style*=";${prop}:${c}" i]`, `[style*="; ${prop}:${c}" i]`];
+  /* a style set by a script is kept as `background: rgb(…)`, not as it was written */
+  const rgb = (c) => `rgb(${(c.length === 4 ? [...c.slice(1)].map((x) => x + x) : c.slice(1).match(/../g)).map((x) => parseInt(x, 16)).join(', ')})`;
+  const styled = (prop, c) => [`[style^="${prop}:${c}" i]`, `[style*=";${prop}:${c}" i]`, `[style*="; ${prop}:${c}" i]`, `[style^="${prop}: ${rgb(c)}"]`, `[style*="; ${prop}: ${rgb(c)}"]`];
   const WRITTEN = [...map('color', INK, styled), ...map('background', TINT, styled), ...['fill', 'stroke'].flatMap((p) => map(p, ART, (prop, c) => [`[${prop}="${c}" i]`]))].join('\n');
   const paint = () => {
     const dark = isDark();

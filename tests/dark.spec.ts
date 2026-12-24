@@ -1,10 +1,9 @@
 /**
- * Dark theme (docs/STYLE.md, "Dark theme"): who gets it, the switch, the visitor's own choice, and readable text on every page that has it.
- * Pages without `dark` in their plan stay light on every device.
+ * Dark theme (docs/STYLE.md, "Dark theme"): who gets it, the switch, the visitor's own choice, and readable text on every page.
  */
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { DARK, pages, widths } from './pages';
+import { pages, widths } from './pages';
 
 const isDark = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme === 'dark');
 const toggle = (page: Page) => page.locator('#rk-hd .tg');
@@ -20,7 +19,7 @@ for (const w of widths) {
   test.describe(w.name, () => {
     test.use({ viewport: { width: w.width, height: w.height } });
 
-    for (const path of DARK) {
+    for (const { path } of pages) {
       test(`${path} follows a device set to dark, readable and without sideways scroll`, async ({ page }) => {
         const errors: string[] = [];
         page.on('pageerror', (e) => errors.push(e.message));
@@ -62,16 +61,5 @@ test('the menu is readable in the dark theme', async ({ page }) => {
     await page.waitForTimeout(700);
     const r = await new AxeBuilder({ page }).include('#rk-hd').withRules(['color-contrast']).analyze();
     expect(r.violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')))).toEqual([]);
-  }
-});
-
-test('pages without a dark theme stay light on a device set to dark', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
-  for (const p of pages.filter((x) => !DARK.includes(x.path))) {
-    await page.goto(p.path, { waitUntil: 'domcontentloaded' });
-    expect(await isDark(page), p.path).toBe(false);
-    expect(await page.locator('#rk-hd .tg').count(), p.path).toBe(0);
-    // without "only", Safari's Adaptive Dark Mode may darken the page by itself
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), p.path).toContain('only');
   }
 });
