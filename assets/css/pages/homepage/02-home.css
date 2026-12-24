@@ -485,7 +485,6 @@ details>div{padding:0 14px 20px}}
 .lg0 span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;background:#2456DE}
 .lg0 .kb::before{height:3px;vertical-align:3px;background:#E09A12}
 /* the scene, once the script has measured it: --fh its height, --ry where the text starts on phones and tablets */
-.pin .cfp{position:sticky;top:var(--top)}
 .pin .fr{height:var(--fh);overflow:hidden}
 .pin .se{position:absolute;inset:0;margin:0;visibility:hidden}
 .pin .se.vis{visibility:visible}

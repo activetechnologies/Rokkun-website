@@ -33,6 +33,41 @@ export default function Work() {
       </div>{" "}
       <div className="cfm">
         <div className="cfp">{" "}
+          <div className="pg" role="group" aria-label={c.work.goToACase}>
+            <button type="button">
+              <i aria-hidden="true" />
+              <span className="gx">{c.work.manufacturing}
+              </span>
+              <span className="rsl">
+                <b>{c.work.s19To10}
+                </b>
+                <em>{c.work.defectivePartsWithinSix}
+                </em>
+              </span>
+            </button>
+            <button type="button">
+              <i aria-hidden="true" />
+              <span className="gx">{c.work.financialServices}
+              </span>
+              <span className="rsl">
+                <b>{c.work.s40}
+                </b>
+                <em>{c.work.lowerRunningCost}
+                </em>
+              </span>
+            </button>
+            <button type="button">
+              <i aria-hidden="true" />
+              <span className="gx">{c.work.recruitment}
+              </span>
+              <span className="rsl soon">
+                <b>{c.work.resultToCome}
+                </b>
+                <em>{c.work.awaitingTheConfirmedFigure}
+                </em>
+              </span>
+            </button>
+          </div>{" "}
           <div className="fr">{" "}
             <article className="se se1">
               <div className="tx">
@@ -406,41 +441,6 @@ export default function Work() {
               </div>
             </article>{" "}
             <span className="dv" aria-hidden="true" />{" "}
-          </div>{" "}
-          <div className="pg" role="group" aria-label={c.work.goToACase}>
-            <button type="button">
-              <i aria-hidden="true" />
-              <span className="gx">{c.work.manufacturing}
-              </span>
-              <span className="rsl">
-                <b>{c.work.s19To10}
-                </b>
-                <em>{c.work.defectivePartsWithinSix}
-                </em>
-              </span>
-            </button>
-            <button type="button">
-              <i aria-hidden="true" />
-              <span className="gx">{c.work.financialServices}
-              </span>
-              <span className="rsl">
-                <b>{c.work.s40}
-                </b>
-                <em>{c.work.lowerRunningCost}
-                </em>
-              </span>
-            </button>
-            <button type="button">
-              <i aria-hidden="true" />
-              <span className="gx">{c.work.recruitment}
-              </span>
-              <span className="rsl soon">
-                <b>{c.work.resultToCome}
-                </b>
-                <em>{c.work.awaitingTheConfirmedFigure}
-                </em>
-              </span>
-            </button>
           </div>{" "}
         </div>
       </div>{" "}

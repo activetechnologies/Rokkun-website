@@ -20,7 +20,7 @@
 .fit{background:linear-gradient(150deg,#F1F5FF,#C3D5FF)}
 .pin .pg{border:0;margin-top:0}
 .pg button{background:var(--pale);transition:color .4s;padding:22px 28px 24px 32px}
-.pin .pg{border-top:1px solid var(--hl)}
+.pin .pg{border-bottom:1px solid var(--hl)}
 .pg button+button{border-left:1px solid var(--hl)}
 @media (min-width:981px){.cfm.pin .fr::after{content:"";position:absolute;z-index:4;top:0;bottom:0;left:351px;width:1px;background:var(--hl)}}
 .pg i,.pg button:nth-child(n) i{background:var(--deep);clip-path:inset(0 100% 0 0)!important;transition:clip-path .7s var(--E)}
@@ -44,8 +44,10 @@
 /* the industry sits above the story; the tab carries the result alone. Phones keep the industry as the tab, since the result is in the story there */
 .B .cs .cx{color:#143DB2;margin:0 0 14px}
 .B .cs .tx h3{margin-top:0}
-@media (min-width:641px){.B .cs .pin .cx{display:block}
-.pg .gx{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pg .rsl b{margin-top:0}
-.B .pg button{padding-top:24px;padding-bottom:24px}}
+/* the tabs stand above the picture: the industry, then its result */
+.B .pg .gx{margin:0;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.B .pg .on .gx{color:#fff}
+@media (min-width:641px){.B .pg .rsl{margin-top:8px}.B .pg .rsl b{margin-top:0}
+.B .pg button{padding-top:20px;padding-bottom:20px}}
 /* Why Rokkun: the same four points, kept light so it rests the eye between two full-colour sections */
+@media (max-width:359px){.B .pg button{padding-inline:8px 4px}}
