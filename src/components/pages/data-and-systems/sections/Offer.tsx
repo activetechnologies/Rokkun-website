@@ -1,24 +1,40 @@
-/* data-and-systems · What we do. */
+/* data-and-systems · What we do: the three offerings, in the shared tabs. */
 import StudioSection, { type Layout } from '@/components/shared/StudioSection';
-import StudioTabs, { Base, Steps } from '@/components/shared/StudioTabs';
-import { offer as c } from '@/content/pages/data-and-systems';
+import StudioTabs from '@/components/shared/StudioTabs';
+import { content } from '@/content/pages/data-and-systems';
 import { href } from '@/lib/href';
+import { Log, OneNumber, Platform } from './OfferPictures';
 
-const p = c.pictures;
-const pictures = [
-  <Base key="b" {...p.platform} />,
-  <Steps key="n" pick={1} {...p.number} />,
-  <Steps key="l" pick={2} {...p.log} />,
+const c = content.sections.offer;
+const tabs = [
+  {
+    name: c.dataEngineering, title: c.canAIReachAnd, text: c.weConnectYourSources,
+    points: [c.batchAndStreamingPipelines, c.warehousesAndLakehousesWith, c.qualityChecksLineageAnd, c.documentsIndexedForAI],
+    gets: [[c.youGet, c.aGovernedDataPlatform], [c.builtWith, c.snowflakeDatabricksBigQueryDbt]] as const,
+    link: c.askAboutDataEngineering, picture: <Platform />,
+  },
+  {
+    name: c.bIAndAnalytics, title: c.willEveryoneUseThe, text: c.weAgreeOneSet,
+    points: [c.kPIDefinitionsAgreedWith, c.dashboardsAndOperationalAlerts, c.aBaselineReportBefore],
+    gets: [[c.youGet, c.kPIDefinitionsAGoverned], [c.builtWith, c.tableauPowerBIApache]] as const,
+    link: c.askAboutBIAnd, picture: <OneNumber />,
+  },
+  {
+    name: c.systemsIntegration, title: c.canAIWorkInside, text: c.weConnectAITo,
+    points: [c.aPIIntegrationWithYour, c.eventsAndQueuesSo, c.controlledWritebackEveryWrite, c.whereAnOlderSystem],
+    gets: [[c.youGet, c.integrationsAICanRead], [c.builtWith, c.nodeJsPythonREST]] as const,
+    link: c.askAboutSystemsIntegration, picture: <Log />,
+  },
 ];
 
 export default function Offer({ v }: { v: Layout }) {
   return (
-    <StudioSection v={v} id="offer" core {...c.head}>
-      <StudioTabs tabs={c.tabs.map((t, i) => ({ ...t, href: '/contact', picture: pictures[i] }))} />
+    <StudioSection v={v} id="offer" core chapter={c.whatWeDo} eyebrow={c.whatWeDo} title={c.threeOfferingsTogetherData} lead={c.weRecommendTheMix2}>
+      <StudioTabs tabs={tabs.map((t) => ({ ...t, href: '/contact' }))} />
       <p className="stb-n">
-        <span><b>{c.neutral}</b> {c.neutralText}</span>
-        <a className="stb-l" href={href('build-ai-first-software')}><span>{c.build}</span> <b aria-hidden="true">→</b></a>
-        <a className="stb-l" href={href('modernise-existing-systems')}><span>{c.modernise}</span> <b aria-hidden="true">→</b></a>
+        <span><b>{c.vendorNeutral}</b> {c.weRecommendThePlatform}</span>
+        <a className="stb-l" href={href('build-ai-first-software')}><span>{c.buildAIFirstSoftware}</span> <b aria-hidden="true">→</b></a>
+        <a className="stb-l" href={href('modernise-existing-systems')}><span>{c.moderniseExistingSystems}</span> <b aria-hidden="true">→</b></a>
       </p>
     </StudioSection>
   );

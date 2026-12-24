@@ -8,7 +8,7 @@ export default function Top() {
     <section className="hx" id="top" data-ch="Start">
       <div className="st-drift" aria-hidden="true" />{" "}
       <div className="w hx-in">{" "}
-        <span className="eb">{c.top.prepareYourDataAnd}
+        <span className="eb">{c.top.prepareYourDataAnd} <span className="ds-step">{c.top.stepOfMove}</span>
         </span>{" "}
         <h1>
           <i>{c.top.getYourDataReady}

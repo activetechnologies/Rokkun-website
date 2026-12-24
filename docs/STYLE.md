@@ -21,9 +21,10 @@ First page done: AI strategy (approved 24 Dec 2026). Use it as the example: "The
 Styles that more than one stage page needs are in `ds/st-sections.css` (banner words, Why Rokkun, questions, next step, the size fixes). It loads
 after the other `st-` files and before the page's `studio.css`. When a page needs a style another page has, move it there; never copy it.
 
-Second page: Data and systems (24 Dec 2026, waiting for approval). Its sections are one file each in `sections/`, used by desktop and phone, inside
-the shared frame `StudioSection.tsx`. Its own pieces (signs to tick, conditions, comparison table, scope panels, ONICX bands) are not shared
-styles until approved.
+Second page: Data and systems (24 Dec 2026, waiting for approval). It shows how a page keeps its own graphics: the words, the layout with text beside
+the graphic, and the graphics themselves stay as they were; only colours, type, corners and stages change. A graphic stands on a blue stage (`.ds-stage`:
+sky, deep or pale), the headline runs across the full width, and the words stand beside the graphic. It has no MOVE section: one line in the banner
+says which step this is. These styles are the page's own until approved.
 
 ## Character
 

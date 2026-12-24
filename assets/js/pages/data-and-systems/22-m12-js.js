@@ -81,6 +81,47 @@ $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',fun
 (function(){var f=$('footer');if(!f)return;var de=document.documentElement,on=false;job(f,function(r){var v=r.top<VH-40;if(v!==on){on=v;de.classList.toggle('foot',v)}})})();
 $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','false');function t(){var c=h.parentNode,on=!c.classList.contains('open');c.classList.toggle('open',on);h.setAttribute('aria-expanded',on)}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 
+/* signs: tick what you recognise */
+(function(){var sg=$('#sg');if(!sg)return;var ins=$$('.fk input',sg),n=$('#sgn'),r=$('#sgr'),m=$('.sg-m',sg),
+ M=['Signs your data needs work','One to sort out first','Two to sort out first','Three to sort out first','Four to sort out first','All five. A clear place to start'];
+ ins.forEach(function(i){i.addEventListener('change',function(){var c=ins.filter(function(x){return x.checked}).length;n.textContent=c;m.style.setProperty('--k',c/5);m.classList.remove('bump');m.offsetWidth;m.classList.add('bump');r.style.opacity=0;setTimeout(function(){r.textContent=M[c];r.style.opacity=1},150);sg.classList.toggle('any',c>0);buzz(c===5?[6,40,10]:5)})})})();
+
+/* five conditions: each row you open is confirmed; all five open the gate */
+(function(){var el=$('#ctr');if(!el)return;var rs=$$('.rk-row',el),gate=$('#gate'),bs=$$('.gate-b button',gate),bars=$$('.gate-b i',gate),gn=$('#gaten'),gk=$('#gatek'),seen=0,armed=false;
+ function confirm(k){if(rs[k].classList.contains('ok'))return;rs[k].classList.add('ok');$('summary em',rs[k]).textContent=el.dataset.ok;bars[k].classList.add('on');seen++;
+  gn.textContent=seen+' of 5';if(seen===5&&!gate.classList.contains('ok')){gate.classList.add('ok');gk.textContent='confirmed · ready for live work';buzz([6,40,10])}}
+ function mark(){rs.forEach(function(r,i){bs[i].setAttribute('aria-selected',r.open?'true':'false');bs[i].classList.toggle('cur',r.open);if(armed&&r.open)confirm(i)})}
+ rs.forEach(function(r){r.addEventListener('toggle',mark)});
+ bs.forEach(function(b,k){b.addEventListener('click',function(){rs[k].open=true;rs[k].scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})})});
+ if(RM){armed=true;rs.forEach(function(r,i){confirm(i)});mark();return}
+ mark();onView(el,function(){setTimeout(function(){armed=true;mark()},700)},.3)})();
+
+/* Built for AI: one switch between a reporting platform and an AI-ready one */
+(function(){var b=$('#bfa');if(!b)return;var bs=$$('.bfa-t button',b),ps=$$('.bfa-l p',b),a=$('#bfaa'),m=0,touched=false;
+ function set(n,user){if(user)touched=true;if(n===m)return;m=n;bs.forEach(function(x,k){x.setAttribute('aria-pressed',k===n)});
+  ps.forEach(function(p,j){setTimeout(function(){p.classList.add('sw');setTimeout(function(){b.dataset.m=n;p.classList.remove('sw')},RM?0:180)},RM?0:j*45)});
+  if(RM)b.dataset.m=n;a.style.opacity=0;setTimeout(function(){a.textContent=n?'Updated as the work happens':'Updated overnight';a.style.opacity=1},180);buzz(5)}
+ /* rows swap on a stagger, so the card's own data-m follows the last row */
+ var setM=function(n){bs.forEach(function(x,k){x.setAttribute('aria-pressed',k===n)})};
+ bs.forEach(function(x,k){x.addEventListener('click',function(){set(k,true)})});
+ var sx=null,sy=0;b.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ b.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))set(dx<0?1:0,true)},{passive:true});
+ /* first view: shows the reporting platform, then switches once to AI */
+ onView(b,function(){if(RM){set(1);return}setTimeout(function(){if(!touched)set(1)},1400)},.55)})();
+
+/* Scope: as you scroll, five blocks carry over from use case 1; only one is new */
+(function(){var uc=$('#uc');if(!uc)return;var A=$$('#uc1 li'),B=$$('#uc2 li.re'),nw=$('#uc2 li.nw2'),j=$('.uc-j',uc),n=$('#ucn'),off=[],last=-1;
+ function meas(){B.forEach(function(b,i){b.style.transform='';var ra=A[i].getBoundingClientRect(),rb=b.getBoundingClientRect();off[i]=[ra.left-rb.left,ra.top-rb.top]})}
+ function set(p){var c=0;B.forEach(function(b,i){var q=CL(p*6-i*.9),e=1-Math.pow(1-q,3);if(q>=1)c++;b.style.transform=q>=1?'':'translate3d('+(off[i][0]*(1-e)).toFixed(1)+'px,'+(off[i][1]*(1-e)).toFixed(1)+'px,0)';b.style.opacity=q<=0?0:1;b.style.zIndex=q>0&&q<1?2:''});
+  var qn=CL(p*6-5);nw.style.opacity=qn.toFixed(3);nw.style.transform='scale('+(.9+.1*qn).toFixed(3)+')';j.style.setProperty('--p',CL(p*1.2).toFixed(3));if(c!==last){last=c;n.textContent=c+' of 5 reused'}}
+ if(RM){set(1);return}
+ /* plays in a loop while in view: carry over, hold, fade, replay */
+ var u2=$('#uc2 ul'),vis=false,t0=0,raf=0,D=3600,H=2600,F=450;
+ meas();addEventListener('resize',function(){meas()});document.fonts&&document.fonts.ready.then(meas);
+ function tick(now){if(!vis){raf=0;return}if(!t0)t0=now;var t=now-t0;
+  if(t<D){u2.style.opacity=1;set(t/D)}else if(t<D+H){set(1)}else if(t<D+H+F){u2.style.opacity=(1-(t-D-H)/F).toFixed(3)}else{set(0);u2.style.opacity=1;t0=now}
+  raf=requestAnimationFrame(tick)}
+ set(0);new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis&&!raf){meas();t0=0;raf=requestAnimationFrame(tick)}})},{threshold:.35}).observe(uc)})();
 /* every block rises with the scroll (same as page 1); scroll-driven parts keep their own motion */
 (function(){if(RM)return;
  var T=[];$$('main section.s > .w > *, main section.s > .otr, main section.s > .ctr, main .nx .nx-c').forEach(function(el){

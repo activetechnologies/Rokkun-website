@@ -14,6 +14,7 @@ export default function Rokkun() {
           </h2>
           <p className="ld rv">{c.rokkun.dataWorkAndAI}
           </p>
+          <p className="ds-p rv">{c.rokkun.dataWorkIsOften}</p>
         </div>{" "}
         <div className="rcp" id="rcp">{" "}
           <div className="rcp-clip">
