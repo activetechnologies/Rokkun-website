@@ -424,13 +424,16 @@ export const movePath = {
 
 /** Inside Measure: the four phases and their samples (src/components/pages/ai-strategy/MeasurePhases.tsx) */
 export const measurePhases = {
+  label: 'The four phases of Measure',
   outputLabel: 'You get',
+  nextLabel: 'Next:',
+  last: { label: 'See what you leave with', href: '#outcomes' },
   tag: 'Sample',
   phases: [
-    { name: 'Frame', text: 'Agree the outcomes that matter, map how the work runs today, and measure its time, cost and errors.', output: 'Objectives, baseline metrics and a readiness assessment' },
-    { name: 'Find', text: 'Score every opportunity on value, feasibility, risk and time to ROI, then rank them in a workshop with your team.', output: 'A ranked use-case portfolio, including what not to build' },
-    { name: 'Test', text: 'Run AI options on a sample of your real cases to compare accuracy, speed, privacy and cost.', output: 'Results on your own data, a validated design and a target architecture' },
-    { name: 'Fund', text: 'Bring the evidence into one business case with a staged, costed roadmap, and present it to your leadership.', output: 'A board-ready investment case, a rollout plan and a pilot-ready brief' },
+    { name: 'Frame', title: 'Define what success means.', text: 'Agree the outcomes that matter, map how the work runs today, and measure its time, cost and errors.', output: 'Objectives, baseline metrics and a readiness assessment' },
+    { name: 'Find', title: 'Identify where value is at stake.', text: 'Score every opportunity on value, feasibility, risk and time to ROI, then rank them in a workshop with your team.', output: 'A ranked use-case portfolio, including what not to build' },
+    { name: 'Test', title: 'Validate before you commit.', text: 'Run AI options on a sample of your real cases to compare accuracy, speed, privacy and cost.', output: 'Results on your own data, a validated design and a target architecture' },
+    { name: 'Fund', title: 'Build the investment case.', text: 'Bring the evidence into one business case with a staged, costed roadmap, and present it to your leadership.', output: 'A board-ready investment case, a rollout plan and a pilot-ready brief' },
   ],
   samples: [
     { title: 'Baseline: invoice processing', rows: [['Average handling time', '14 min'], ['Error rate', '6.2%'], ['Cases needing rework', '1 in 9'], ['Invoices per month', '12,400']], note: 'Measured today, so the return can be proven later.' },

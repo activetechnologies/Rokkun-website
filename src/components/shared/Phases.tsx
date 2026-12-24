@@ -1,30 +1,41 @@
 /**
- * Studio theme: the phases of an engagement (docs/STYLE.md, "Phases"). Names on the left, one open at a time; the open one's sample on the right.
- * On phones and tablets the sample opens under its phase. Opens on a click only: assets/ds/st-phases.js. Styles: assets/ds/st-phases.css.
- * The words and the four samples come from the page.
+ * Studio theme: the phases of an engagement (docs/STYLE.md, "Phases"). The names themselves are the headline; the blue line sits under the
+ * chosen one. Below: its words on the left, its sample on one blue stage on the right. Every phase keeps the same height, so choosing one
+ * never moves the page. A click only: assets/ds/st-phases.js. Styles: assets/ds/st-phases.css. The words and samples come from the page.
  */
 import type { ReactNode } from 'react';
 
-export type Phase = { name: string; text: string; output: string };
+export type Phase = { name: string; title: string; text: string; output: string };
+type Props = { id: string; label: string; phases: readonly Phase[]; outputLabel: string; nextLabel: string; last: { label: string; href: string }; lead: ReactNode; samples: readonly ReactNode[] };
 
-export default function Phases({ phases, outputLabel, samples }: { phases: readonly Phase[]; outputLabel: string; samples: readonly ReactNode[] }) {
+export default function Phases({ id, label, phases, outputLabel, nextLabel, last, lead, samples }: Props) {
   return (
     <div className="phz">
-      {phases.flatMap((p, i) => [
-        <div key={p.name} className={i ? 'phz-i' : 'phz-i on'}>
-          <h3>
-            <button type="button" aria-expanded={!i}>
-              <small aria-hidden="true">{`0${i + 1}`}</small>
-              <span>{p.name}</span>
-            </button>
-          </h3>
-          <div className="phz-b">
+      <div className="phz-n" role="tablist" aria-label={label}>
+        {phases.map((p, i) => (
+          <button key={p.name} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={!i} tabIndex={i ? -1 : 0}>{p.name}.</button>
+        ))}
+      </div>
+      <div className="phz-l">{lead}</div>
+      <div className="phz-k" aria-hidden="true"><i /></div>
+      <div className="phz-w">
+        {phases.map((p, i) => (
+          <div key={p.name} className={i ? 'phz-b' : 'phz-b on'} role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`}>
+            <h3>{p.title}</h3>
             <p>{p.text}</p>
-            <p className="phz-o"><small>{outputLabel}</small>{p.output}</p>
+            <div className="phz-o">
+              <small>{outputLabel}</small>
+              <p>{p.output}</p>
+            </div>
+            {phases[i + 1]
+              ? <button type="button" className="phz-x" data-to={i + 1}><span>{nextLabel} {phases[i + 1].name}</span><i aria-hidden="true">→</i></button>
+              : <a className="phz-x" href={last.href}><span>{last.label}</span><i aria-hidden="true">↓</i></a>}
           </div>
-        </div>,
-        <div key={`${p.name} sample`} className={i ? 'phz-v' : 'phz-v on'}>{samples[i]}</div>,
-      ])}
+        ))}
+      </div>
+      <div className="phz-v">
+        {samples.map((s, i) => <div key={phases[i].name} className={i ? 'phz-c' : 'phz-c on'}>{s}</div>)}
+      </div>
     </div>
   );
 }

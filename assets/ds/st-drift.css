@@ -1,11 +1,12 @@
-/* Studio theme: the banner of an inner page (docs/STYLE.md, "Backgrounds"). One flat pale blue with two wide, soft washes that drift
-   very slowly. Moved by the browser's compositor only, so it costs nothing to run; still for visitors who ask for less motion. */
-.st-drift{position:absolute;inset:0;z-index:0;overflow:hidden;background:#C9D9FF;pointer-events:none}
-.st-drift::before,.st-drift::after{content:"";position:absolute;width:120%;height:170%;will-change:transform;animation:st-drift 14s ease-in-out infinite alternate}
-.st-drift::before{top:-75%;left:-50%;background:radial-gradient(closest-side,#F1F6FF,rgba(241,246,255,.6) 45%,rgba(241,246,255,0));--x:14%;--y:8%}
-.st-drift::after{right:-45%;bottom:-85%;background:radial-gradient(closest-side,rgba(127,166,251,.75),rgba(127,166,251,.4) 50%,rgba(127,166,251,0));--x:-13%;--y:-9%;animation-duration:19s}
+/* Studio theme: the banner of an inner page (docs/STYLE.md, "Backgrounds"). A flat light apricot over which three wide, soft washes (cream,
+   mustard, deeper apricot) keep moving. Moved by the browser's compositor only, once the page has loaded; still for visitors who ask for less motion. */
+.st-drift{position:absolute;inset:0;z-index:0;overflow:hidden;background:#FFF1CF;pointer-events:none}
+.st-drift::before,.st-drift::after,.st-drift i{content:"";position:absolute;width:110%;height:160%;animation:st-drift 11s ease-in-out 1.5s infinite alternate}
+.st-drift::before{top:-70%;left:-45%;background:radial-gradient(closest-side,#FFF7E6,rgba(255,247,230,.7) 45%,rgba(255,247,230,0));--x:30%;--y:16%}
+.st-drift::after{right:-40%;bottom:-80%;background:radial-gradient(closest-side,rgba(255,220,148,.85),rgba(255,220,148,.5) 45%,rgba(255,220,148,0));--x:-34%;--y:-20%;animation-duration:14s}
+.st-drift i{top:-60%;right:-55%;background:radial-gradient(closest-side,rgba(242,200,148,.8),rgba(242,200,148,.45) 45%,rgba(242,200,148,0));--x:-22%;--y:34%;animation-duration:17s}
 @keyframes st-drift{to{transform:translate3d(var(--x),var(--y),0)}}
-@media (prefers-reduced-motion:reduce){.st-drift::before,.st-drift::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.st-drift::before,.st-drift::after,.st-drift i{animation:none}}
 /* the shared banner styles hide every extra layer and paint their own sky: both give way here */
 html body #top>.st-drift{display:block!important}
 html body #top:has(>.st-drift)::before{display:none!important}

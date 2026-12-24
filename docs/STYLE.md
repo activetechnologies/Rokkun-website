@@ -34,8 +34,8 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 
 - At least one white section lies between the two coloured ones.
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
-- Hero: deep ribbed blue on the homepage only. Inner pages have a flat pale blue banner, without ribs, over which two soft washes
-  drift very slowly (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero). Blues only.
+- Hero: deep ribbed blue on the homepage only. Inner pages have a flat light apricot banner (`#FFF1CF`), without ribs, over
+  which cream, mustard and deeper apricot washes keep moving (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
 - Closing section: white, with the page's own faint pattern behind a white card. Footer: pale sky on every page.
 
 ## Colour
@@ -80,8 +80,8 @@ Space Grotesk 500 for headlines, names and lead lines. Inter 400 for sentences, 
 | Eyebrow, capitals, 2px letter spacing | 12 | 12 | 12 |
 | Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 and 13 |
 
-**Inner pages use fewer steps.** Desktop: 92 (hero), 52, 40 (facts), 36 (white paper and next step), 24 (names), 20 (leads), 16, 13, 12.
-Phone: the hero, 32 (headlines and facts), 28 (next step only), 24, 20, 18 (leads), 16, 13, 12. Nothing in between; the footer keeps its own 14px links.
+**Inner pages use fewer steps.** Desktop: 92 (hero), 52, 40 (facts), 36 (white paper, next step, open phase), 24 (names), 20 (leads), 16, 13, 12.
+Phone: the hero, 32 (headlines and facts), 28 (next step and phase names), 24, 20, 18 (leads), 16, 13, 12. Nothing in between; the footer keeps its own 14px links.
 
 The lead line beside a headline is Space Grotesk 500 in navy. A headline that would need three lines runs across the full width,
 with the words and the panel starting on one line below it.
@@ -119,7 +119,7 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
-Inner page hero: two soft washes of blue drifting over a flat pale blue, 14 and 19 seconds each way (`ds/st-drift.css`).
+Inner page hero: three soft washes moving over a flat light apricot, 11 to 17 seconds each way (`ds/st-drift.css`).
 
 Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row. Tabs still change only by click.
 
@@ -129,14 +129,14 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 ## Components
 
 - **Button:** one label, one arrow square. Blue; white on the deep blue hero.
-- **Tabs of every kind:** the first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do. In the homepage's case studies the results stand under the picture in two lines (figure, caption) and the industry stands above the story's headline.
+- **Tabs of every kind:** the first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do; in Phases the names are the section's headline. In the homepage's case studies the results stand under the picture in two lines (figure, caption) and the industry stands above the story's headline.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
 - **Startup tabs** (saved for inner pages, What we do): a row of joined tabs over one white panel on the sky gradient. Square, the open
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
   edge. On phones and tablets the tabs become rows that open.
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each.
 - **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`). Only the link at the foot of a step is clickable.
-- **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. Names on the left, one open at a time on a click: one sentence, then "You get" and one line. Right: one white sample card on the brand blue, which plays once. No second list, tag or footnote. On phones and tablets the sample opens under its phase. A link with `data-ph="2"` opens the third phase.
+- **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on a single blue stage on the right. All phases share one height, so choosing one never moves the page. The sample slides in and plays once. The same on phones, with the sample below the words. A link with `data-ph="2"` opens the third phase.
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
 - **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
 - **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.
