@@ -117,7 +117,8 @@
 .on .ib-s.hint :is(i,span){animation:ibN 1.2s var(--E) .6s 2}
 @keyframes ibN{40%{transform:translateX(20px)}}
 .done .ib-s{height:0;margin-bottom:0;opacity:0;visibility:hidden;transition:height .4s var(--E),margin .4s var(--E),opacity .3s,visibility 0s .4s}
-@media (max-width:359px){.ib-h small{flex-basis:100%;padding-left:28px}}
+/* on phones the note stands under the name in every row, so a long name never slips under its tick */
+@media (max-width:599px){.ib-h>span:not(.rk-tick){flex:1 1 0;min-width:0}.ib-h small{flex-basis:100%;padding-left:28px}}
 
 /* ---- systems: around the assistant ---- */
 .or{border-radius:0;background:#fff;box-shadow:var(--shadow);overflow:hidden}

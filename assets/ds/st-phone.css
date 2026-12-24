@@ -692,3 +692,5 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .ph-who .jb li>i{position:relative;grid-area:1/2/3/3;height:28px;background:var(--t1)}
 .ph-who .jb li>i::before{content:"";position:absolute;inset:0 33.333%;border-inline:1px solid var(--ln)}
 .ph-who .jb li>i>i{position:absolute;inset:0 auto 0 0;width:33.333%;background:var(--G);transform:translate3d(calc(var(--x)*100%),0,0);transition:transform .6s var(--E) calc(var(--i)*45ms)}
+/* the smallest phones: a tag stays whole under its name, and the three owners keep apart */
+@media (max-width:359px){.ph-sm .rk em{display:table;margin:4px 0 0;white-space:nowrap}.ph-who .jb{padding-inline:16px}.ph-who .jb>p{width:58%;gap:4px}.ph-who .jb li{grid-template-columns:minmax(0,1fr) 58%}}

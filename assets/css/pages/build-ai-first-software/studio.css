@@ -94,3 +94,5 @@ html.v-m body .vs5-sg{background:#EAF0FF}
 html.v-m body .vs5-sg>i::after{background:var(--ds-a)}
 html.v-m body .vs5-n{color:#4A5872}
 }
+/* the smallest phones: no broken words under the order steps */
+@media (max-width:359px){html body .stb-v .g1-st{grid-template-columns:auto auto 40px auto;column-gap:6px}html body section:not(#_) .stb-v .g1-st li{font-size:12px;overflow-wrap:normal;word-break:normal}}

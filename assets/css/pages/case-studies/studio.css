@@ -135,3 +135,5 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 }
 @media (max-width:374px){.ks-m span::before{margin:0 6px}}
 @media (prefers-reduced-motion:reduce){.ks *,.ks *::before,.ks *::after{transition:none!important;animation:none!important}}
+/* the smallest phones: the result has the whole width, the way on stands under it */
+@media (max-width:359px){.ks-f{flex-direction:column;gap:16px}.ks-do{align-items:flex-start}}
