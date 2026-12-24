@@ -97,7 +97,7 @@ html body section .st-lead a:not(#_){color:#143DB2;text-decoration:underline;tex
 /* any old warm hover line left in these pages: the theme's blue one */
 html body section:not(#_):not(#_):not(#_) :is(.qc,.rgx-og>li,.tm-st>li){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
 /* sentences 16px, never 15 */
-html body section :is(.mfit i,.tmx-f>p,.hrx-f>p,.rkc-lg,.rk-ct-d,.rk-ct-ol,.akm-w>p,.rtm-s,.rtm-c>span,.rtm b,.rgm-st>span):not(#_):not(#_){font-size:16px}
+html body section :is(.mfit i,.tmx-f>p,.fx-f>p,.hrx-f>p,.rkc-lg,.rk-ct-d,.rk-ct-ol,.akm-w>p,.rtm-s,.rtm-c>span,.rtm b,.rgm-st>span):not(#_):not(#_){font-size:16px}
 /* next step: the box, sizes and places of AI strategy; the links stand under the button */
 html body #contact .nx6-k{font-size:13px;line-height:1.5;color:#4A5872}
 @media (min-width:981px){html.v-d body #contact.close{padding:96px 40px!important}
@@ -122,7 +122,7 @@ html.v-d body section .rkc-st:hover{box-shadow:0 1px 2px rgba(23,44,80,.06),0 28
 /* words on one side, the graphic on the other: what follows the lead line starts 32px below it */
 @media (min-width:981px){html.v-d body section :is(.rt-lf,.fx-lf,.hrx-lf,.dsn>div)>.st-lead:not(#_)+div{margin-top:32px!important}}
 /* a list you pick from (stages, attacks, customers, cities, bugs): one thin line, the chosen row marked in blue on its left edge */
-html body section .rk-pick:not(#_):not(#_):not(#_)>:is(li,button)::before{left:0;background:linear-gradient(180deg,#143DB2,#386AF8)}
+html body section .rk-pick:not(#_):not(#_):not(#_)>:is(li,button)::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
 html body section .rk-pick :is(li,li>button){transition:background-color .3s}
 /* a picture of a phone: a white frame with a thin line */
 html body section .st-ph:not(#_):not(#_):not(#_){box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(23,44,80,.16),0 24px 48px -12px rgba(23,44,80,.24)}
