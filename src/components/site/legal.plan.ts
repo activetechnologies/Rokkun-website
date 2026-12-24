@@ -2,6 +2,7 @@
 import type { PagePlan } from './plan-types';
 
 export const plan: PagePlan = {
+  theme: 'studio',
   dark: 'legal',
   head: [
     { kind: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -21,5 +22,9 @@ export const plan: PagePlan = {
     { kind: 'js', src: 'ds/rk-nav.js', id: 'rk-nav-js' },
     { kind: 'css', src: 'ds/btn-hover-6f4a.css', id: 'btn-hover-6f4a' },
     { kind: 'js', src: 'ds/btn-hover-6f4a.js', id: 'btn-hover-6f4a-js' },
+    { kind: 'js', src: 'ds/st-mosaic.js' },
+    { kind: 'css', src: 'ds/st-drift.css' },
+    { kind: 'css', src: 'ds/st-about.css' },
+    { kind: 'css', src: 'ds/st-lead.css' },
   ],
 };

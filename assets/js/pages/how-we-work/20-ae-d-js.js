@@ -181,6 +181,11 @@ function esc(t){var d=document.createElement('div');d.textContent=t;return d.inn
  bs.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});tabKeys(bs,go);
  addEventListener('resize',rail);if(document.fonts)document.fonts.ready.then(rail);rail();setTimeout(rail,500);
  seen(card,function(){light(cur)},.4);
+ /* the list has room for its longest open row and the card for its longest answer, so nothing below moves */
+ function fit(){var l=$('.rhx-l',r),W=$('#rhW'),T=$('#rhT'),was=[W.textContent,T.textContent],h=0,dd=0,shut=0;wt.style.minHeight='';
+  D.forEach(function(x){W.textContent=x.w;T.textContent=x.t;h=Math.max(h,wt.offsetHeight)});W.textContent=was[0];T.textContent=was[1];wt.style.minHeight=h+'px';
+  its.forEach(function(it,i){shut+=bs[i].offsetHeight+1;dd=Math.max(dd,$('.rhx-dd>p',it).scrollHeight+(i===cur?0:18))});l.style.minHeight=shut+1+dd+'px'}
+ var fz=0;addEventListener('resize',function(){clearTimeout(fz);fz=setTimeout(fit,150)});if(document.fonts)document.fonts.ready.then(fit);fit();
 })();
 
 /* who you work with: lines between each pair; the picked pair's line carries two packets, one each way */
@@ -203,6 +208,9 @@ function esc(t){var d=document.createElement('div');d.textContent=t;return d.inn
   ys.forEach(function(y,i){$('b',y).textContent=P[i][0]});us.forEach(function(u,i){$('b',u).textContent=P[i][1]});
   var k=cur;cur=-1;go(0);if(k===0)$('#ppC').textContent=P[0][2];draw()})});
  var rz=0;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(draw,120)});if(document.fonts)document.fonts.ready.then(draw);draw();
+ /* the line under the map keeps the height of the longest one */
+ function fit(){var C=$('#ppC'),was=C.textContent,h=0;cap.style.minHeight='';Object.keys(PA).forEach(function(a){PA[a].forEach(function(x){C.textContent=x[2];h=Math.max(h,cap.offsetHeight)})});C.textContent=was;cap.style.minHeight=h+'px'}
+ var fz=0;addEventListener('resize',function(){clearTimeout(fz);fz=setTimeout(fit,150)});if(document.fonts)document.fonts.ready.then(fit);fit();
  if(!RM)view(r,function(){if(!on){on=true;raf=requestAnimationFrame(loop)}},function(){on=false;cancelAnimationFrame(raf)});
 })();
 
@@ -223,6 +231,9 @@ function esc(t){var d=document.createElement('div');d.textContent=t;return d.inn
    if(at===3)X.hidden=true;ss[at].classList.add('ok');ss[at].classList.remove('at');if(at===N-1){fail=false}status('ok',LB.pass);tm=setTimeout(step,500)},900)}
  bs.forEach(function(b,i){b.addEventListener('click',function(){user=i;detail(i)})});
  detail(0);
+ /* the text beside the checks keeps the height of the longest one */
+ function fit(){var d=$('.ckx-dt',r),k=Math.max(0,user<0?at:user),h=0;d.style.minHeight='';for(var i=0;i<N;i++){detail(i);h=Math.max(h,d.offsetHeight)}detail(k);d.style.minHeight=h+'px'}
+ var fz=0;addEventListener('resize',function(){clearTimeout(fz);fz=setTimeout(fit,150)});if(document.fonts)document.fonts.ready.then(fit);fit();
  if(RM){ss.forEach(function(s){s.classList.add('ok')});fill(N-1);status('live',LB.live);return}
  reset();
  view(r,function(){if(!on){on=true;tm=setTimeout(step,600)}},function(){on=false;clearTimeout(tm)},.35);

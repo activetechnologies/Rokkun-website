@@ -58,11 +58,12 @@ export default function LegalPage({ routeId, doc }: { routeId: string; doc: Lega
   const contents = doc.sections.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>);
   const Body = () => (
     <main id="main" className="lg">
-      <section className="lg-hero" id="top">
+      <section className="ab-hero lg-hero" id="top">
+        <div className="st-drift" aria-hidden="true" />
         <div className="ab-w">
-          <span className="ab-k">{L.kicker}</span>
+          <span className="ab-k eb">{L.kicker}</span>
           <h1>{doc.title}</h1>
-          <p className="lg-lead">{doc.lead}</p>
+          <p className="ab-lead st-lead">{doc.lead}</p>
           <p className="lg-meta">
             <span>{L.updated} <time dateTime={doc.updated}>{date}</time></span>
             {!IS_PRODUCTION && facts.legalText.open && <span className="lg-draft">{L.draft}</span>}
@@ -92,13 +93,14 @@ export default function LegalPage({ routeId, doc }: { routeId: string; doc: Lega
         </div>
       </div>
       <section className="ab-close lg-end" id="contact">
-        <div className="ab-w">
+        <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />
+        <div className="ab-w nx-c">
           <div>
-            <span className="ab-k">{L.contactKicker}</span>
+            <span className="ab-k eb">{L.contactKicker}</span>
             <h2>{doc.contact.title}</h2>
           </div>
           <div className="lg-act">
-            <p className="ab-intro">{doc.contact.text}</p>
+            <p className="ab-intro st-lead">{doc.contact.text}</p>
             <a href={href('contact')} className="btn">
               <span className="btn-lb">{L.contactButton}</span>
               <i aria-hidden="true">

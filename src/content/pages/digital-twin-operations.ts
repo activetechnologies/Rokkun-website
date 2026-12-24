@@ -264,7 +264,7 @@ export const content = {
       daysToCloseEach: "Days to close, each month.",
       leadersSeeTheMonths: "Leaders see the month’s numbers three days earlier.",
       s12Days: "12 days",
-      s1Days: "1 days",
+      s1Days: "1 day",
       s11DaysSooner: "11 days sooner",
       aJoinerWaitsFor: "a joiner waits for a laptop",
       readsHRSystemIT: "Reads HR system, IT tickets · Illustrative",

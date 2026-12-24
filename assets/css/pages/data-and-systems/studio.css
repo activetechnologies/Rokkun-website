@@ -222,3 +222,4 @@ html body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z
 @media (max-width:980px){html.v-m body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .ld{max-width:760px;margin-top:16px!important}
 html.v-m body #top.hx .ld{margin-bottom:0!important}
 html.v-m body #top.hx .cta,html.v-m body #rokkun .rcp{margin-top:32px}}
+html.v-m body #ready .sg-m small{font-size:12px}

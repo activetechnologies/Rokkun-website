@@ -22,8 +22,9 @@ function tabKeys(list,sel,go,vert){list.addEventListener('keydown',function(e){v
  btn.forEach(function(b,i){b.addEventListener('click',function(){set(i,true)})});
  tabKeys(list,'.ts-j-s',function(n){set(n,true)});
  $('#tsJb').addEventListener('click',function(){set(cur-1,true)});$('#tsJf').addEventListener('click',function(){set(cur+1,true)});
- set(0,false);addEventListener('resize',function(){set(cur,false)});
- if(document.fonts)document.fonts.ready.then(function(){set(cur,false)});
+ /* the panel keeps the height of its longest step, so nothing below moves */
+ function fit(){var k=cur,h=0;P.style.minHeight='';for(var i=0;i<S.length;i++){set(i,false);h=Math.max(h,P.offsetHeight)}P.style.minHeight=h+'px';set(k,false)}
+ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 })();
 
 /* 2 · standards board, region filter */
@@ -44,6 +45,9 @@ function tabKeys(list,sel,go,vert){list.addEventListener('keydown',function(e){v
   ps.forEach(function(p,j){p.hidden=j!==i});
   if(anim&&!RM)$$('.ts-qr',ps[i]).forEach(function(r,j){r.animate([{opacity:0,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:450,delay:j*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})})}
  bs.forEach(function(b,i){b.addEventListener('click',function(){set(i,true)})});tabKeys(T,'button',function(n){set(n,true)});
+ /* every group keeps the height of the longest one, so nothing below moves */
+ function fit(){var h=0;ps.forEach(function(p){var was=p.hidden;p.hidden=false;p.style.minHeight='';h=Math.max(h,p.offsetHeight);p.hidden=was});ps.forEach(function(p){p.style.minHeight=h+'px'})}
+ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
  var q=$('.ts-q'),N=$('#tsQn'),tot=+N.textContent,bar=$('.ts-q-bar');
  if(!RM&&q.getBoundingClientRect().top>innerHeight){bar.style.setProperty('--qp',0);N.textContent='0';
   var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();bar.style.setProperty('--qp',1);var t0=performance.now();

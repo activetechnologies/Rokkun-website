@@ -72,7 +72,7 @@ const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformati
   '/tech-startups/ai-engineering', '/tech-startups/product-and-software-engineering', '/tech-startups/data-engineering',
   '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
   '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
-  '/ai-first-software/build', '/ai-first-software/modernise',
+  '/ai-first-software/build', '/ai-first-software/modernise', '/privacy', '/terms',
   ...ABOUT]);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
@@ -81,7 +81,7 @@ const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-syste
   '/tech-startups/ai-engineering', '/tech-startups/product-and-software-engineering', '/tech-startups/data-engineering',
   '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
   '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
-  '/ai-first-software/build', '/ai-first-software/modernise',
+  '/ai-first-software/build', '/ai-first-software/modernise', '/privacy', '/terms',
   ...ABOUT]);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },

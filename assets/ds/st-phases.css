@@ -74,3 +74,5 @@
 @media (max-width:389px){.phz .phz-n button{font-size:28px}}
 @media (max-width:359px){.phz .phz-n button{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.phz *{transition:none!important}}
+/* the link to the next phase: easy to tap, same place */
+@media (max-width:980px){.phz .phz-x{min-height:40px;margin-top:12px;margin-bottom:-8px}}
