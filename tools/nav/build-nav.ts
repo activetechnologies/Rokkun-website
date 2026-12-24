@@ -32,7 +32,7 @@ export function buildNav() {
   // ---------------- CSS ----------------
   let css = cut(':root{color-scheme', '/* ---------- page around the menu ---------- */');
   for (const [a, b] of [
-    [':root{color-scheme:light;', ':host{color-scheme:light;color:var(--body);font:16px/1.55 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;'],
+    [':root{color-scheme:light;', ':host{color-scheme:light only;color:var(--body);font:16px/1.55 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;'],
     ['html{overflow-x:clip;scroll-padding-top:72px}\n', ''],
     ['body{margin:0;background:#fff;color:var(--body);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}\n', ''],
     ['::selection{background:#D6E2FE;color:#172C50}\n', ''],

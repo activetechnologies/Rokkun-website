@@ -1,0 +1,3 @@
+/* Digital twin for operations, dark theme: what the colour map cannot know. The rest is made from the page's own styles (tools/build/dark.ts). */
+/* the number of the step you are on: white on strong blue */
+html[data-theme=dark] body #see .xf-sb[aria-pressed=true] small{background:#2456DE}

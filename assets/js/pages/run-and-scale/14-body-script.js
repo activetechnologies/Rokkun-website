@@ -27,6 +27,9 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
 
 /* 2. one use case vs twenty */
 (()=>{const mx=$('#mx');if(!mx)return;const svg=$('#mxs'),sw=mx.querySelector('.sw'),bs=[...sw.querySelectorAll('button')],ps=$$('#mx .mx-r p');
+ /* each row keeps the height of its longer text, so nothing below moves */
+ const fit=()=>ps.forEach(p=>{const was=p.textContent;p.style.minHeight='';p.style.minHeight=Math.max(...[p.dataset.a,p.dataset.b].map(t=>{p.textContent=t;return p.offsetHeight}))+'px';p.textContent=was});
+ fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);
  const NS='http://www.w3.org/2000/svg';const SY=['CRM','ERP','Documents','Data warehouse','Ticketing','Email'];
  const sx=408,sy=i=>28+i*46;let user=false;
  const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};

@@ -3,6 +3,7 @@ import type { PagePlan } from '@/components/site/plan-types';
 
 export const plan: PagePlan = {
   "theme": "studio",
+  "dark": "cybersecurity-ai-security",
   "head": [
     {
       "kind": "preconnect",
@@ -10,7 +11,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "ext-css",
-      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
     },
     {
       "kind": "css",
@@ -140,6 +141,11 @@ export const plan: PagePlan = {
       "kind": "css",
       "src": "ds/rk-cases.css",
       "id": "rk-cases"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-shots.css",
+      "id": "st-shots"
     },
     {
       "kind": "js",

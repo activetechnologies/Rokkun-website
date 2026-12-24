@@ -21,20 +21,22 @@ export function DesktopPart0() {
     <>
       <Hdr />
       <Menu />
-      <Top />
-      <Pnav />
-      <Gap />
-      <Offer v="d" />
-      <Flow />
-      <Stack />
-      <Loop />
-      <Score />
-      <Decide />
-      <Proof />
-      <Paper v="d" />
-      <Rokkun />
-      <Faq />
-      <Contact />
+      <main id="main">
+        <Top />
+        <Pnav />
+        <Gap />
+        <Offer v="d" />
+        <Flow />
+        <Stack />
+        <Loop />
+        <Score />
+        <Decide />
+        <Proof />
+        <Paper v="d" />
+        <Rokkun />
+        <Faq />
+        <Contact />
+      </main>
     </>
   );
 }

@@ -1,0 +1,157 @@
+/** Case studies: the filters, the steps in the stories, the name request, and no client named anywhere. */
+import { expect, test } from '@playwright/test';
+import { routes } from '../src/config/routes';
+import { offerGroups, offers, offersOf } from '../src/content/pages/case-offers';
+import { picks } from '../src/content/pages/case-picks';
+import { texts } from '../src/content/pages/case-texts';
+import { caseById, cases, first, sectors } from '../src/content/pages/case-studies';
+
+const PAGE = '/insights/case-studies';
+const STORIES = [`${PAGE}/press-monitoring`, `${PAGE}/dental-screening`];
+
+for (const [name, width, height] of [['desktop', 1440, 900], ['phone', 390, 844]] as const) {
+  test(`industry and offering filter together, count, and stay in the address, on ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(PAGE);
+    const shown = page.locator('.ks-c:visible'), count = page.locator('#ks-count'), box = (k: string) => page.locator(`[data-pick="${k}"]`);
+    const choose = async (k: string, v: string) => { await box(k).locator('.ks-pick-b').click(); await box(k).locator(`[data-v="${v}"]`).click(); };
+    const fits = (c: (typeof cases)[number], industry: string, offering: string) => (!industry || (c.sectors as string[]).includes(industry)) && (!offering || offers[c.id].some(([r]) => r === offering));
+    const said = (n: number) => (n === 1 ? '1 project' : `${n} projects`);
+    await expect(shown).toHaveCount(first);
+    await expect(count).toHaveText(said(cases.length));
+    for (const { id } of sectors) {
+      const n = cases.filter((c) => fits(c, id, '')).length;
+      expect(n, id).toBeGreaterThan(0);
+      await choose('industry', id);
+      await expect(shown).toHaveCount(n);
+      await expect(count).toHaveText(said(n));
+    }
+    await choose('industry', '');
+    for (const client of ['enterprise', 'startup']) {
+      await choose('client', client);
+      await expect(shown).toHaveCount(cases.filter((c) => c.client === client).length);
+    }
+    await expect(page).toHaveURL(/\?client=startup$/);
+    await choose('industry', 'healthcare');
+    await expect(shown).toHaveCount(cases.filter((c) => c.client === 'startup' && fits(c, 'healthcare', '')).length);
+    await choose('client', '');
+    for (const id of [...offerGroups.engineering, ...offerGroups.enterprise, ...offerGroups.startups]) {
+      expect(cases.some((c) => fits(c, '', id)), id).toBe(true);
+      const n = cases.filter((c) => fits(c, 'healthcare', id)).length, option = box('offering').locator(`[data-v="${id}"]`);
+      if (!n) { await box('offering').locator('.ks-pick-b').click(); await expect(option).toBeHidden(); await page.keyboard.press('Escape'); continue; }
+      await choose('offering', id);
+      await expect(shown).toHaveCount(n);
+    }
+    await choose('offering', 'ai-engineering');
+    await expect(page).toHaveURL(/\?industry=healthcare&offering=ai-engineering$/);
+    await page.reload();
+    await expect(shown).toHaveCount(cases.filter((c) => fits(c, 'healthcare', 'ai-engineering')).length);
+    await expect(box('industry').locator('.ks-pick-b')).toContainText('Healthcare');
+    await page.locator('#ks-clear').click();
+    await expect(shown).toHaveCount(first);
+    expect(new URL(page.url()).search).toBe('');
+    await page.locator('#ks-more').click();
+    await expect(shown).toHaveCount(cases.length);
+    await expect(page.locator('#ks-more')).toBeHidden();
+  });
+
+  test(`the filter lists work with the keyboard, on ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(PAGE);
+    const button = page.locator('[data-pick=industry] .ks-pick-b'), panel = page.locator('#ks-industry');
+    await button.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(panel).toBeVisible();
+    await page.keyboard.press('ArrowDown');
+    await expect(panel.locator(`[data-v="${sectors[0].id}"]`)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(button).toBeFocused();
+    await button.click();
+    await page.locator('#top h1').click();
+    await expect(panel).toBeHidden();
+  });
+
+  test(`"Ask who" sends the project with the request, on ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    let sent: { need: string; message: string; email: string } | undefined;
+    await page.route('**/api/enquiry', async (r) => { sent = r.request().postDataJSON(); await r.fulfill({ json: { sent: true } }); });
+    await page.goto(STORIES[1]);
+    const ask = page.locator('.ks-ask').first(), pop = page.locator('#ks-pop');
+    await ask.click();
+    await expect(pop).toContainText(cases[1].title);
+    await pop.getByRole('button', { name: 'Send request' }).click();
+    await expect(pop.locator('[name=name]')).toHaveAttribute('aria-invalid', 'true');
+    expect(sent).toBeUndefined();
+    await pop.locator('[name=name]').fill('Test Person');
+    await pop.locator('[name=email]').fill('person@example.com');
+    await pop.getByRole('button', { name: 'Send request' }).click();
+    await expect(pop.locator('#ks-s')).toContainText('person@example.com');
+    expect(sent!.need).toBe('Case study name request');
+    expect(sent!.message).toContain(cases[1].title);
+    await page.keyboard.press('Escape');
+    await expect(ask).toBeFocused();
+  });
+
+  test(`the steps change the picture and never the height, on ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const url of STORIES) {
+      await page.goto(url);
+      const play = page.locator('[data-play]'), tabs = play.getByRole('tab'), box = () => play.evaluate((e) => (e as HTMLElement).offsetHeight);
+      const h = await box();
+      await tabs.first().focus();
+      for (let i = 1; i < await tabs.count(); i++) {
+        await page.keyboard.press('ArrowDown');
+        await expect(play).toHaveAttribute('data-s', String(i));
+        await expect(tabs.nth(i)).toBeFocused();
+        expect(await box()).toBe(h);
+      }
+    }
+  });
+}
+
+test('the overview links to every story, and only a story has "Ask who"', async ({ page }) => {
+  await page.goto(PAGE);
+  await expect(page.locator('.ks-ask')).toHaveCount(0);
+  const paths = routes.filter((r) => r.parent === 'case-studies').map((r) => r.path);
+  expect(cases.filter((c) => c.route)).toHaveLength(paths.length);
+  for (const url of paths) {
+    await expect(page.locator(`.ks-c h3 a[href="${url}"]`)).toHaveCount(1);
+    const story = await page.request.get(url);
+    expect(story.status()).toBe(200);
+    expect(await story.text(), url).toContain('data-ask=');
+  }
+});
+
+test('every case study says what we engineered and links to their pages', async ({ page }) => {
+  const path = (id: string) => routes.find((r) => r.id === id)!.path;
+  await page.goto(PAGE);
+  for (const c of cases.filter((x) => x.route)) {
+    await page.goto(path(c.route!));
+    expect(await page.locator('#offerings li a').evaluateAll((l) => l.map((a) => a.getAttribute('href')))).toEqual(offers[c.id].map(([r]) => path(r)));
+    expect(offers[c.id].every(([, name, how]) => name && how)).toBe(true);
+  }
+});
+
+test('every offering page shows case studies that fit it', () => {
+  for (const [offering, ids] of Object.entries(picks)) {
+    expect(ids.length, offering).toBeGreaterThan(1);
+    for (const id of ids) expect(offersOf(id), `${offering}: ${id}`).toContain(offering);
+    expect(new Set(ids.map((id) => caseById(id).industry)).size, `${offering}: one project per industry`).toBe(ids.length);
+    if (offerGroups.engineering.includes(offering) || offerGroups.startups.includes(offering)) for (const id of ids) expect(caseById(id).client, `${offering}: ${id}`).toBe('startup');
+  }
+});
+
+test('every project has its written story: a title, an opening, three passages and the idea', async ({ page }) => {
+  for (const c of cases) {
+    const t = texts[c.id], words = [t.open, ...t.parts.flat(), t.idea].join(' ').split(/\s+/).length;
+    expect(t.parts, c.id).toHaveLength(3);
+    expect(words, c.id).toBeGreaterThan(100);
+    expect(words, c.id).toBeLessThan(270);
+  }
+  for (const s of STORIES) {
+    await page.goto(s);
+    await expect(page.locator('#project h2')).toBeVisible();
+    await expect(page.locator('#project h3')).toHaveCount(3);
+  }
+});

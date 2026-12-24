@@ -14,17 +14,19 @@ import Contact from './desktop/Contact';
 export function DesktopPart0() {
   return (
     <>
-      <Top />
-      <Pnav />
-      <Value />
-      <Levels />
-      <Journey />
-      <Offer v="d" />
-      <Lyzr />
-      <Cases />
-      <Rokkun />
-      <Faq />
-      <Contact />
+      <main id="main">
+        <Top />
+        <Pnav />
+        <Value />
+        <Levels />
+        <Journey />
+        <Offer v="d" />
+        <Lyzr />
+        <Cases />
+        <Rokkun />
+        <Faq />
+        <Contact />
+      </main>
     </>
   );
 }

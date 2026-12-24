@@ -3,6 +3,7 @@
  * check-rules.ts reads the stylesheets; this file reads the result, so a page style that wins over a shared one is caught too.
  * An exception needs a written reason in EXCEPTIONS and Akshay's approval.
  */
+import { routes } from '../src/config/routes';
 import { expect, test, type Page } from '@playwright/test';
 import { pages, widths } from './pages';
 
@@ -63,6 +64,8 @@ const SIZES = {
   phone: { headline: 32, intro: 16, closing: 28 },
 };
 
+/** The case studies: the overview and every story. */
+const CASES = routes.filter((r) => r.id === 'case-studies' || r.parent === 'case-studies').map((r) => r.path);
 /** The About menu, moved on 24 Dec 2026. */
 const ABOUT = ['/about/our-story', '/about/how-we-work', '/about/trust-and-security', '/about/life-at-rokkun', '/careers', '/contact'];
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
@@ -72,8 +75,8 @@ const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformati
   '/tech-startups/ai-engineering', '/tech-startups/product-and-software-engineering', '/tech-startups/data-engineering',
   '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
   '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
-  '/ai-first-software/build', '/ai-first-software/modernise',
-  ...ABOUT]);
+  '/ai-first-software/build', '/ai-first-software/modernise', '/privacy', '/terms',
+  ...ABOUT, ...CASES]);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
@@ -81,8 +84,8 @@ const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-syste
   '/tech-startups/ai-engineering', '/tech-startups/product-and-software-engineering', '/tech-startups/data-engineering',
   '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
   '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
-  '/ai-first-software/build', '/ai-first-software/modernise',
-  ...ABOUT]);
+  '/ai-first-software/build', '/ai-first-software/modernise', '/privacy', '/terms',
+  ...ABOUT, ...CASES]);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
@@ -166,6 +169,28 @@ for (const w of widths) {
           if (getComputedStyle(l).position !== 'sticky') add('faq-still', l, 'the headline column does not stay in place');
           if (list.offsetHeight - l.offsetHeight < 200) add('faq-still', l, `only ${list.offsetHeight - l.offsetHeight}px of movement, should be 200px or more`);
           if (l.parentElement!.querySelector('.fq-card')) add('faq-still', l, 'the card stands in the same block, so the headline slides over it');
+        }
+
+        // the questions are read, not scanned as headlines: weight 400 (Akshay, 24 Dec 2026)
+        for (const q of studio ? document.querySelectorAll('#faq .fq-q, #faq .fa > button > span') : []) {
+          if (shown(q) && getComputedStyle(q).fontWeight !== '400') add('question-weight', q, getComputedStyle(q).fontWeight);
+        }
+
+        // banner: the button never sits right under the lead line
+        const lead = document.querySelector('#top .st-lead'), cta = document.querySelector('#top .btn');
+        if (studio && lead && cta && shown(lead) && shown(cta)) {
+          const gap = Math.round(cta.getBoundingClientRect().top - lead.getBoundingClientRect().bottom);
+          if (gap >= 0 && gap < 28) add('banner-gap', cta, `${gap}px under the lead line, should be 32px`);
+        }
+
+        // words with a list on one side, a graphic on the other: both are centred on one line, so neither hangs too high
+        for (const e of studio && !phone ? document.querySelectorAll('.rk-pick, .tw-rl') : []) {
+          let g: Element | null = shown(e) ? e.parentElement : null;
+          while (g && !(getComputedStyle(g).display === 'grid' && g.children.length === 2 && g.querySelector('h2'))) g = g.parentElement;
+          if (!g || g.matches('section') || ![...g.children].some((x) => x.contains(e) && x.querySelector('h2'))) continue;
+          const [a, b] = [...g.children].map((x) => x.getBoundingClientRect());
+          const off = Math.round(Math.abs(a.top + a.height / 2 - b.top - b.height / 2));
+          if (off > 24) add('side-by-side', g, `the graphic is ${off}px off the middle of the words`);
         }
 
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between

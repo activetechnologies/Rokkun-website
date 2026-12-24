@@ -4,6 +4,7 @@
  * `legacy` lists the file names the page had as a claude.ai artifact; the importer rewrites those links.
  */
 import { industries, industryRoute } from '../content/site/industries';
+import { stories, storyRoute } from '../content/pages/case-stories';
 
 export type RouteGroup = 'home' | 'enterprise' | 'twins' | 'software' | 'startups' | 'about' | 'insights' | 'industries' | 'legal' | 'system';
 export type RouteStatus = 'live' | 'placeholder' | 'system';
@@ -54,7 +55,11 @@ export const routes: RouteDef[] = [
   { id: 'careers', path: '/careers', title: 'Careers', group: 'about', status: 'live', parent: 'home', summary: 'Open roles and how hiring works at Rokkun.', legacy: ['careers.html'], sourceArtifact: '1d8382f4-03cc-453e-9ec1-ffa0d50f5bc7' },
   { id: 'contact', path: '/contact', title: 'Contact us', group: 'about', status: 'live', parent: 'home', summary: 'Tell Rokkun what you need in your own words, call, or find an office.' },
 
-  { id: 'case-studies', path: '/insights/case-studies', title: 'Case studies', group: 'insights', status: 'placeholder', parent: 'home', summary: 'How projects went for other clients.' },
+  { id: 'case-studies', path: '/insights/case-studies', title: 'Case studies', group: 'insights', status: 'live', parent: 'home', summary: 'What changed after we shipped: AI and software projects for enterprises and startups.' },
+  { id: 'case-press-monitoring', path: '/insights/case-studies/press-monitoring', title: 'Case study: camera AI on moulding presses', group: 'insights', status: 'live', parent: 'case-studies', summary: 'How a components manufacturer cut defective parts from 15% to 11% within six months.' },
+  { id: 'case-dental-screening', path: '/insights/case-studies/dental-screening', title: 'Case study: AI dental screening', group: 'insights', status: 'live', parent: 'case-studies', summary: 'How a dental care startup went from raw images to a launched AI product.' },
+  // one page per case study told on the shared story page
+  ...stories.map((s): RouteDef => ({ id: storyRoute(s.id), path: `/insights/case-studies/${s.slug}`, title: `Case study: ${s.built.charAt(0).toLowerCase()}${s.built.slice(1)}`, group: 'insights', status: 'live', parent: 'case-studies', summary: s.lead })),
   { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'live', parent: 'home', summary: 'What to know before you start.' },
   { id: 'industries', path: '/industries', title: 'Industries', group: 'industries', status: 'live', parent: 'home', summary: 'The industries Rokkun builds AI and software for, and the everyday problems they share.', sourceArtifact: 'e0540d3a-05bc-4abf-bbf2-1082d213f9f5' },
   // one page per industry, from the one list of industries

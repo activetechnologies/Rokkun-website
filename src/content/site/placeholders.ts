@@ -2,7 +2,7 @@
  * Pages that are linked from the menu and footer but not designed yet.
  * Each one is a short, honest holding page so no link is broken. Replace a page here when its design is approved,
  * then set its route to status 'live' in src/config/routes.ts.
- * Every anchor that the menu links to (for example /insights/case-studies#by-industry) must have a block here, or the link check fails.
+ * Every anchor that the menu links to must have a block here, or the link check fails.
  */
 export interface PlaceholderBlock { id: string; title: string; text: string }
 export interface PlaceholderPage {
@@ -17,16 +17,6 @@ export interface PlaceholderPage {
 export const placeholderContact = { kicker: 'Contact', title: 'Talk to an engineer' };
 
 export const placeholders: Record<string, PlaceholderPage> = {
-  'case-studies': {
-    kicker: 'Insights',
-    title: 'Case studies',
-    lead: 'How projects went for other clients. We are writing these up now.',
-    blocks: [
-      { id: 'by-industry', title: 'By industry', text: 'Case studies grouped by the industry of the client. Coming soon.' },
-      { id: 'by-service', title: 'By service', text: 'Case studies grouped by what we built. Coming soon.' },
-    ],
-    cta: { label: 'Discuss your project', href: '/contact' },
-  },
   'not-found': {
     kicker: '404',
     title: 'This page does not exist',

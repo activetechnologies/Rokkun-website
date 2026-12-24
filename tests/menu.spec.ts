@@ -6,8 +6,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { navigation } from '../src/content/site/navigation';
 
-/** One page for each look of the menu: the studio theme (assets/ds/st-nav.js) and the first theme. */
-const LOOKS = [['studio theme', '/ai-transformation/put-ai-to-work'], ['first theme', '/privacy']] as const;
+/** One page for each look of the menu: the studio theme (assets/ds/st-nav.js) and the first theme, which only the page not found still has. */
+const LOOKS = [['studio theme', '/ai-transformation/put-ai-to-work'], ['first theme', '/404']] as const;
 
 async function go(page: Page, START: string) {
   // a page may still be settling (layout loader) when the next navigation starts; one retry covers it

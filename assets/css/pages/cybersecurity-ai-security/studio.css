@@ -2,13 +2,20 @@
 /* How attacks work: five steps on one line; the answer under them in one white panel, its blue line over the full width */
 html.v-d body #attack .ak-p{box-shadow:var(--ds-c)}
 html.v-d body #attack .ak-p::before{left:0;right:0}
-html.v-d body #attack .ak-s{padding-top:12px;transition:background-color .3s}
-html.v-d body #attack .ak-nd{transition:background-color .3s}
-/* Exposure and red teaming: words on one side, the sample on the other */
+html.v-d body #attack .ak-s{padding-top:12px}
+/* Exposure and red teaming: words on one side, the sample on the other; two equal columns, the shorter one centred on the other */
+@media (min-width:981px){html.v-d body :is(#tw,#rt){grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
+html.v-d body #tw .tw-rt{position:static;padding:0;background:none}
+html.v-d body #tw .tw-sm{padding:32px;box-shadow:var(--ds-c)}
+html.v-d body #tw .tw-n{margin-top:16px}}
+@media (min-width:981px) and (max-width:1180px){html.v-d body :is(#tw,#rt){gap:32px}}
 html.v-d body #exposure .tw-rl li{padding-inline:16px;border-bottom:1px solid var(--ln);transition:background-color .3s}
 html.v-d body #redteam :is(.rt-l,.rt-i){border-color:var(--ln)}
 html.v-d body #redteam .rt-card{box-shadow:var(--ds-c)}
 html.v-d body #trust .tm-ul li{transition:background-color .3s}
-@media (hover:hover) and (min-width:981px){html.v-d body section .ak-s:hover{background-color:#F1F6FF}
+@media (hover:hover) and (min-width:981px){html.v-d body #attack .ak-s:hover b{transform:none}
+/* a step on a line is no box: its square answers to the pointer, without a tint around it */
+html.v-d body #attack .ak-s:hover .ak-nd{background:#EAF0FF;box-shadow:inset 0 0 0 1.5px #386AF8}
+html.v-d body #attack .ak-s:hover .ak-nd svg{stroke:#143DB2}
 html.v-d body section :is(.ak-s:hover b,.tw-rl li:hover b,.rt-i>button:hover b,.tm-st li:hover b){color:#143DB2}}
 @media (max-width:980px){html.v-m body #redteam a.rk-src{display:inline;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;line-height:1.7}}

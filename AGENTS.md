@@ -49,6 +49,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `src/pages/` | One file per address; each renders `PageShell` |
 | `assets/ds/` | Shared design-system CSS and JS. Every pop-up uses the frame `rk-pop.css` + `rk-pop.js` (`RK.pop`): a pop-up on desktop, a drawer from the bottom at 980px and below |
 | `assets/css/pages/<id>/`, `assets/js/pages/<id>/` | A page's own CSS and scripts |
+| `assets/ds/st-dark-map.js`, `st-dark.css`, `st-dark.js`, `tools/build/dark.ts` | The dark theme: colour map, hand-written rest, header switch, and the build step that makes each page's dark stylesheet (docs/STYLE.md, "Dark theme") |
 | `assets/ds/st-theme.css`, `st-nav.js`, `st-menu.js` | The studio theme's shared pieces: corners, buttons, footer, header and menu (docs/STYLE.md) |
 | `src/components/pages/homepage/` | The homepage since 24 Dec 2026. |
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
@@ -81,6 +82,7 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 - **Add an industry**: docs/INDUSTRIES.md.
 - **Confirm an open fact** (founding year, job openings): update `company.ts` and set `open: false`. A production
   build fails while any fact is open. Facts are never highlighted on the site itself.
+- **Add a case study**: see [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md). Never name a client anywhere in this repo.
 - **Add a white paper**: add it to `papers` in `src/content/pages/white-papers.ts` and draw its cover in
   `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Name
   the pages it fits in `pages`; each of those pages shows it with `<PaperLink page="<route-id>" />` after its questions.
@@ -103,7 +105,7 @@ Build and approve the page as an artifact first (as every page so far). Then:
 npm run check          # types, ESLint + Stylelint, design rules, build, links, SEO
 npm run test:site      # every page: no script errors, right layout, one h1, no sideways scroll, menus, review tool
 npm run test:a11y      # axe-core, WCAG 2.2 AA, desktop and phone
-npm run test:standards # the 15 style choices measured on every page: sizes, switches, tabs, phone swipes, cut text, column guides
+npm run test:standards # the 15 style choices measured on every page: sizes, switches, tabs, phone swipes, cut text, column guides; tabs never move the page
 npm run test:visual    # first screen of every page, desktop and phone
 npm run test:lighthouse
 ```

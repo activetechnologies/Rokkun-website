@@ -1,0 +1,7 @@
+/* Legal pages, page not found and pages still to come, dark theme: what the colour map cannot know. */
+
+/* the opening is the deep night blue of every other page */
+html[data-theme="dark"] body .ab-hero:not(.lg-hero){background:linear-gradient(180deg,#0F182C,#0B1120)}
+
+/* the footer's planes stay a faint shape behind the links */
+html[data-theme="dark"] body .fz-pat{opacity:.12}

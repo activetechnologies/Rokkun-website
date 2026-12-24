@@ -30,6 +30,6 @@
   };
   const loop = now => { draw(now); if (on) raf = requestAnimationFrame(loop); };
   new ResizeObserver(() => { if (s.clientWidth === W && s.clientHeight === H) return; W = s.clientWidth; H = s.clientHeight; build(); if (calm || (t0 && !on)) draw(performance.now()); }).observe(s);
-  if (calm) return;
+  if (calm) { addEventListener('rk-theme', () => draw(performance.now())); return; }
   new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }, { threshold: 0.15 }).observe(s);
 })();
