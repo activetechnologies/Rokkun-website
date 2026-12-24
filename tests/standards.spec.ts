@@ -110,6 +110,16 @@ for (const w of widths) {
           if (px(t) !== size.intro) add('intro-size', t, `${px(t)}px, should be ${size.intro}px`);
         }
 
+        // the FAQ moves on scroll: the headline column stays in place while the longer column of questions passes it
+        // (pages that load ds/st-faq.css; make it every studio page once AI strategy's own pull request is merged)
+        for (const l of studio && !phone && document.querySelector('link[href*="st-faq"]') ? document.querySelectorAll<HTMLElement>('#faq .fq-left') : []) {
+          if (!shown(l)) continue;
+          const list = l.closest('section')!.querySelector<HTMLElement>('.fq-list')!;
+          if (getComputedStyle(l).position !== 'sticky') add('faq-still', l, 'the headline column does not stay in place');
+          if (list.offsetHeight - l.offsetHeight < 200) add('faq-still', l, `only ${list.offsetHeight - l.offsetHeight}px of movement, should be 200px or more`);
+          if (l.parentElement!.querySelector('.fq-card')) add('faq-still', l, 'the card stands in the same block, so the headline slides over it');
+        }
+
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between
         const text = studio ? [12, 13, 14, 16] : phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
         for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {

@@ -225,6 +225,11 @@ export const plan: PagePlan = {
       "src": "css/pages/data-and-systems/studio.css"
     },
     {
+      "kind": "css",
+      "src": "ds/st-faq.css",
+      "media": "(min-width:981px)"
+    },
+    {
       "kind": "js",
       "src": "js/pages/data-and-systems/23-body-script.js"
     },

@@ -15,32 +15,6 @@ export default function Faq() {
           </h2>{" "}
           <p className="rk-lead fq-intro" data-rv="">{c.faq.straightAnswersToWhat}
           </p>{" "}
-          <div className="fq-card" data-rv="">{" "}
-            <div>
-              <p className="fq-lbl">{c.faq.theRightFitWhen}
-              </p>
-              <ul className="fq-ul">
-                <li>{c.faq.aFirstAIUse}
-                </li>
-                <li>{c.faq.dataOwnersCanGive}
-                </li>
-                <li>{c.faq.someoneCanDecideOn}
-                </li>
-              </ul>
-            </div>{" "}
-            <div className="fq-n">
-              <p className="fq-lbl">{c.faq.startWith}{" "}
-                <a className="fq-il" href="/ai-transformation/ai-strategy">{c.faq.aIStrategy}
-                </a>{" "}{c.faq.when}
-              </p>
-              <ul className="fq-ul">
-                <li>{c.faq.theFirstAIUse}
-                </li>
-                <li>{c.faq.youWantAData}
-                </li>
-              </ul>
-            </div>{" "}
-          </div>{" "}
           <a className="lk fq-ask" href="/contact" data-rv="">
             <span>{c.faq.stillHaveAQuestion}
             </span>{" "}
@@ -48,9 +22,37 @@ export default function Faq() {
             </b>
           </a>{" "}
         </div>{" "}
-        <div>
+        <div className="fq-r">
           <div id="ftabs" hidden />
           <div className="fq-list" id="faqList" />
+        </div>{" "}
+      </div>{" "}
+      <div className="wrap">
+        <div className="fq-card" data-rv="">{" "}
+          <div>
+            <p className="fq-lbl">{c.faq.theRightFitWhen}
+            </p>
+            <ul className="fq-ul">
+              <li>{c.faq.aFirstAIUse}
+              </li>
+              <li>{c.faq.dataOwnersCanGive}
+              </li>
+              <li>{c.faq.someoneCanDecideOn}
+              </li>
+            </ul>
+          </div>{" "}
+          <div className="fq-n">
+            <p className="fq-lbl">{c.faq.startWith}{" "}
+              <a className="fq-il" href="/ai-transformation/ai-strategy">{c.faq.aIStrategy}
+              </a>{" "}{c.faq.when}
+            </p>
+            <ul className="fq-ul">
+              <li>{c.faq.theFirstAIUse}
+              </li>
+              <li>{c.faq.youWantAData}
+              </li>
+            </ul>
+          </div>{" "}
         </div>{" "}
       </div>{" "}
     </section>
