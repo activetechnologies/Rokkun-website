@@ -15,58 +15,44 @@ export default function Contact() {
           </p>
           <h2>{c.contact.startWithOneWorkflow}
           </h2>
-          <p className="nxc-k">
-            <span>{c.contact.twinForMachines}
-            </span>
-            <a href="/digital-twins/physical-assets" className="lk">
-              <span>{c.contact.digitalTwinForPhysical}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('data-and-systems')} className="lk">
-              <span>{routeById('data-and-systems').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-          </p>
+          <div className="nx-pilot">
+            <p>{c.contact.aPilotNeeds}
+            </p>
+            <ul className="nx-need">
+              <li>
+                <span className="ck">
+                  <svg viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+                  </svg>
+                </span>{c.contact.oneProcessOwner}
+              </li>
+              <li>
+                <span className="ck">
+                  <svg viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+                  </svg>
+                </span>{c.contact.oneDecisionToInvestigate}
+              </li>
+              <li>
+                <span className="ck">
+                  <svg viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+                  </svg>
+                </span>{c.contact.theSystemRecordsBehind}
+              </li>
+              <li>
+                <span className="ck">
+                  <svg viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
+                  </svg>
+                </span>{c.contact.anAgreedMeasureOf}
+              </li>
+            </ul>
+          </div>
         </div>{" "}
         <div className="nxc-r">{" "}
           <p className="nxc-t st-lead">{c.contact.bringUsTheWork}
           </p>{" "}
-          <ul className="nx-need">
-            <li>
-              <span className="ck">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>{c.contact.oneProcessOwner}
-            </li>
-            <li>
-              <span className="ck">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>{c.contact.oneDecisionToInvestigate}
-            </li>
-            <li>
-              <span className="ck">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>{c.contact.theSystemRecordsBehind}
-            </li>
-            <li>
-              <span className="ck">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>{c.contact.anAgreedMeasureOf}
-            </li>
-          </ul>{" "}
           <div className="nxc-a">
             <a href="/contact" className="btn">
               <span className="btn-lb">{c.top.discussYourProject}
@@ -79,6 +65,20 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
+          </p>{" "}
+          <p className="nxc-k">
+            <a href="/digital-twins/physical-assets" className="lk">
+              <span>{c.contact.digitalTwinForPhysical}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+            <a href={href('data-and-systems')} className="lk">
+              <span>{routeById('data-and-systems').title}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

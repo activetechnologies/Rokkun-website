@@ -27,8 +27,6 @@ export default function Contact() {
           <p className="sm">{c.contact.a30MinuteConversation}
           </p>{" "}
           <div className="lr">
-            <p className="nx6-k">{c.contact.twinForAWhole}
-            </p>
             <a className="tl" href="/digital-twins/operations">
               <span>{c.contact.digitalTwinForBusiness}
               </span>
