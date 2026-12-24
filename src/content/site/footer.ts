@@ -52,7 +52,8 @@ export const footer = {
       ],
     },
   ] as FooterGroup[],
-  copyright: `${company.copyrightYear} © ${company.legalName}. All rights reserved.`,
+  copyright: `${company.copyrightYear} © ${company.legalName}.`,
+  rights: 'All rights reserved.',
   legal: { label: 'Legal', links: [{ label: 'Privacy Policy', route: 'privacy' }, { label: 'Terms & Conditions', route: 'terms' }] },
   office: { label: 'Office', value: 'Bengaluru, India' },
 };

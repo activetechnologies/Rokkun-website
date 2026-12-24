@@ -12,7 +12,7 @@ export default function Who() {
     <section className="say v1 lite" id="who" aria-label={c.who.whoWeAre}>
       <div className="sb">
         <div className="cf" aria-hidden="true">
-          <div className="fld" data-field="sunrise" data-flow="" data-shape="rings" data-t="5" />
+          <div className="fld" data-field="sunrise" data-flow="" data-shape="rings" data-rest="" data-t="5" />
         </div>
         <div className="gr">
           <div className="a">
