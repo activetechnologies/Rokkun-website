@@ -3,5 +3,5 @@ import { CaseStudiesDesktop } from '@/components/shared/CaseStudies';
 import { caseStudies } from '../caseStudies';
 
 export default function Proof() {
-  return <CaseStudiesDesktop {...caseStudies} />;
+  return <CaseStudiesDesktop {...caseStudies} studio />;
 }

@@ -67,8 +67,9 @@ html.v-d body #ai .qt-r .qk:not(#_){background:#EAF0FF!important;font-weight:500
 html.v-d body #ai .qt-hd .qk:not(#_){box-shadow:inset 0 2px 0 #386AF8!important;color:#143DB2!important}
 html.v-d body #ai .qt-r:not(.qt-hd):hover>span{background:#F1F6FF!important}
 html.v-d body #ai .qt-r:not(.qt-hd):hover>.qk:not(#_){background:#DAE5FF!important}
-html.v-d body #ai .qpull{margin-top:48px;font:500 36px/1.2 var(--ds-s);letter-spacing:-.03em;color:#172C50}
-html.v-d body #ai .qpull span{background-image:var(--ds-a)}}
+/* the closing line under it is one quiet sentence, no headline and no line under the words (Akshay, 24 Dec 2026) */
+html.v-d body #ai .qpull{margin-top:32px;font:400 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01em;color:#4A5872}
+html.v-d body #ai .qpull span{padding:0;background:none;color:#172C50}
 @media (min-width:981px) and (max-width:1180px){html.v-d body .st-core .stb-n{flex-wrap:wrap;gap:20px 32px}
 html.v-d body .st-core .stb-n>span{flex:0 0 100%}
 html.v-d body #ready .ql,html.v-d body #scope .dz{gap:32px}
@@ -140,6 +141,18 @@ html.v-d body #contact .nxc-k:has(span+a+span){margin-bottom:-24px}
 /* pointing at a box: the pale sky tint and the blue line over its full width; white cards get a deeper shadow, names turn blue */
 @media (hover:hover) and (min-width:981px){html.v-d body section:not(#_):not(#_):not(#_):not(#_) :is(.qc,.qproof-s,.dz-r>li,.rkh-l>li,.ql-list>button,.rkc-tb>button):hover{background-color:#F1F6FF!important}
 html.v-d body section:not(#_):not(#_) :is(.qc:hover h3,.dz-r>li:hover h3,.rkh-l>li:hover h3,.rkc-tb>button:hover b),html.v-d body #ready .ql-list:not(#_):not(#_)>button:hover b{color:#143DB2}
+/* rows of the comparison: tint, a blue line over the full width, the name in blue */
+html.v-d body #ai .qt-r:not(.qt-hd){position:relative}
+html.v-d body #ai .qt-r:not(.qt-hd)::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:2px;background:var(--ds-a);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+html.v-d body #ai .qt-r:not(.qt-hd):hover::before{transform:none}
+html.v-d body #ai .qt-r:not(.qt-hd):hover [role=rowheader]{color:#143DB2!important}
+/* rows inside the samples and the lists beside them */
+html.v-d body section :is(.ql-flow li,.ql-ui li,.ql-ui .q,.m2-card .row,.g3-ag li,.rkc-ch li,.g2-card,.m1-n){transition:background-color .3s,color .3s}
+html.v-d body section :is(.ql-ui li,.ql-ui .q,.m2-card .row,.g3-ag li,.g2-card,.m1-n):hover,html.v-d body section .m3-t tbody tr:hover td{background-color:#F1F6FF}
+html.v-d body #ready .ql-flow li:hover{background-color:#F1F6FF;color:#143DB2}
+html.v-d body section.rkc .rkc-ch li:hover{color:#143DB2}
+/* a link inside a lead line: the line under it turns bold */
+html body #run .st-lead a:not(#_):hover{text-decoration-thickness:2px}
 html.v-d body section :is(.ql-card,.rkc-st){transition:box-shadow .3s cubic-bezier(.22,1,.36,1)}
 html.v-d body #ready .ql-card:hover,html.v-d body section .rkc-st:hover,html.v-d body #ai .qt:not(#_):hover{box-shadow:0 1px 2px rgba(23,44,80,.06),0 28px 64px rgba(23,44,80,.16)!important}
 }
@@ -167,3 +180,4 @@ html.v-m body #sh .sh-p::after{height:2px;-webkit-mask:none;mask:none}
 html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}}
 @media (max-width:599px){.stb-v:has(>:is(.g1,.g2,.g3,.m1,.m2,.m3)){padding:24px 16px}}
+@media (max-width:980px){html.v-m body #ai :is(.vs5-n,.wh6-n),html.v-m body #ai :is(.vs5-n,.wh6-n) b{font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}}

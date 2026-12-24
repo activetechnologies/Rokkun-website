@@ -65,12 +65,12 @@ const SIZES = {
 
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems',
-  '/ai-transformation/run-and-scale',
+  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale',
   '/digital-twins/physical-assets', '/digital-twins/operations',
   '/ai-first-software/build', '/ai-first-software/modernise']);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
-  '/ai-transformation/run-and-scale',
+  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale',
   '/digital-twins/physical-assets', '/digital-twins/operations',
   '/ai-first-software/build', '/ai-first-software/modernise']);
 const STUDIO_SIZES = {

@@ -8,14 +8,14 @@ export default function Loop() {
     <section className="sec" id="loop">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "680px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.loop.goLive}
             </p>
             <h2 className="h2" data-rv="">{c.loop.aIEarnsMoreOf}
             </h2>
-          </div>{" "}
-          <p data-rv="">{c.loop.eachStepMovesForward}
+          </div>
+          <p className="st-lead" data-rv="">{c.loop.eachStepMovesForward}
           </p>
         </div>{" "}
         <div className="sx" id="sx">{" "}

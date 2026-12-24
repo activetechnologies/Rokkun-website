@@ -49,29 +49,6 @@ function track(el,onActive){if(!el)return;var cs=$$(':scope>article',el),ctl=$('
  ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
  upd();return{get cur(){return cur},go:go}}
 
-/* folder deck (What we do) */
-function deck(el,onActive){if(!el)return;var cs=$$(':scope>article',el),N=cs.length,ctl=$('.tc[data-t="'+el.id+'"]'),of=ctl&&$('.of',ctl),ds=ctl?$$('.dsh i',ctl):[],ord=cs.map(function(_,k){return k}),W=function(){return el.clientWidth};
- fitH(el,cs);
- function pos(r){return 'translate3d(0,'+(r*10)+'px,0) scale('+(1-r*.045).toFixed(3)+',1)'}
- function lay(){ord.forEach(function(k,r){var c=cs[k];c.style.zIndex=N-r;c.dataset.r=r;c.style.transform=pos(r);c.style.removeProperty('--rv');var b=$('.oc2-b',c);if(b)b.inert=r>0;c.setAttribute('aria-current',r?'false':'true')});
-  var f=ord[0];if(of)of.textContent=(f+1)+' of '+N;ds.forEach(function(d,k){d.classList.toggle('on',k===f)});onActive&&onActive(f)}
- function cyc(k){ord=[];for(var i=0;i<N;i++)ord.push((k+i)%N)}
- function go(k){k=(k+N)%N;if(k===ord[0])return;cyc(k);var f=cs[k];f.classList.remove('swap');f.offsetWidth;f.classList.add('swap');lay();buzz(5)}
- $$('.fold',el).forEach(function(b,k){b.addEventListener('click',function(e){if(moved){e.preventDefault();return}go(k)})});
- if(ctl)$$('[data-d]',ctl).forEach(function(b){b.addEventListener('click',function(){go(ord[0]+(+b.dataset.d))})});
- ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
- var sx=0,sy=0,dx=0,lock=0,st=0,moved=false,act=null;
- el.addEventListener('pointerdown',function(e){var c=e.target.closest('.oc2');if(!c||c!==cs[ord[0]]||e.target.closest('a'))return;act=c;sx=e.clientX;sy=e.clientY;dx=0;lock=0;moved=false;st=performance.now()});
- addEventListener('pointermove',function(e){if(!act)return;var x=e.clientX-sx,y=e.clientY-sy;if(!lock){if(Math.abs(x)<8&&Math.abs(y)<8)return;lock=Math.abs(x)>Math.abs(y)?1:2;if(lock===1){moved=true;act.classList.add('drag')}}
-  if(lock!==1)return;dx=x;act.style.transform='translate3d('+(dx*.25).toFixed(1)+'px,0,0)'},{passive:true});
- function up(){if(!act)return;var c=act;act=null;if(lock!==1){c.classList.remove('drag');return}var v=dx/Math.max(1,performance.now()-st),th=W()*.18;
-  c.classList.remove('drag');if(dx<-th||v<-.45)go(ord[1]);else if(dx>th||v>.45)go(ord[N-1]);else lay();
-  setTimeout(function(){moved=false},50)}
- addEventListener('pointerup',up);addEventListener('pointercancel',up);
- el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
- el.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(ord[1])}else if(e.key==='ArrowLeft'){go(ord[N-1])}});
- lay();return{get cur(){return ord[0]}}}
-
 /* collapsible rows */
 $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',function(){var on=!x.classList.contains('on');x.classList.toggle('on',on);b.setAttribute('aria-expanded',on)})});
 
@@ -129,7 +106,7 @@ var PSN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width
  var wk=0,k=0,play=!RM,vis=false,tm=0,an=null,pts=[],segs=[],L=[];
  function key(s){return s[2]==='Computer vision'?'cv':s[1].slice(2)}
  function render(){var f=FL[wk];$('#bmid').textContent=ID[wk];$('#bmt').textContent=f.t;
-  N.innerHTML='<svg class="bm-l" aria-hidden="true"><defs><linearGradient id="bmg" gradientUnits="userSpaceOnUse" x1="0" x2="300" y1="0" y2="0"><stop offset="0" stop-color="#F2C894"/><stop offset=".5" stop-color="#7FD0D8"/><stop offset="1" stop-color="#386AF8"/></linearGradient></defs><g class="g0"></g><g class="g1"></g><path class="bm-bp" stroke="url(#bmg)"/></svg>'+
+  N.innerHTML='<svg class="bm-l" aria-hidden="true"><defs><linearGradient id="bmg" gradientUnits="userSpaceOnUse" x1="0" x2="300" y1="0" y2="0"><stop offset="0" stop-color="#143DB2"/><stop offset="1" stop-color="#386AF8"/></linearGradient></defs><g class="g0"></g><g class="g1"></g><path class="bm-bp" stroke="url(#bmg)"/></svg>'+
    f.s.map(function(s,i){return '<button type="button" class="bm-d'+(i%2?' lo':'')+(s[3]?' bm-x':'')+'" data-i="'+i+'" aria-label="Step '+(i+1)+': '+s[0]+'"><span class="bm-i"><svg viewBox="0 0 20 20">'+IC[key(s)]+'</svg></span><span class="bm-lb"><i class="'+s[1]+'"></i>'+(SH[s[2]]||s[2])+'</span></button>'}).join('');
   P.innerHTML=f.s.map(function(s,i){return '<div class="bm-c" data-i="'+i+'"><p class="bm-k"><i class="'+s[1]+'"></i>Step 0'+(i+1)+' · '+s[2]+'</p><h3>'+s[0]+'</h3><p class="bm-o">'+OUT[wk][i]+'</p>'+(s[3]?'<p class="bm-a">'+PSN+s[3]+'</p>':'')+'</div>'}).join('');
   var na=f.s.filter(function(s){return !s[3]}).length;ft.innerHTML='<b>'+na+' of 5 steps use no agent.</b> The agent step has a person approving.';
@@ -160,7 +137,7 @@ var PSN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width
 
 /* What we do: this page's three diagrams */
 var VZ={};
-(function(){var o=$('#otr');if(!o)return;var vis=false,act=0;
+(function(){var o=$('#offer .stb');if(!o)return;var ps=$$('.stb-p',o),vz=ps.map(function(p){return $('.viz',p)}),seen=[],act=0;
  /* 3.1 document AI: each field lights up on the page, then lands in the list */
  (function(){var v=$('.vz-doc',o),F=$$('.dc-p i.f',v),X=$$('.dc-x li',v),T,k=0;
   function clr(){F.forEach(function(f){f.classList.remove('on')});X.forEach(function(x){x.classList.remove('on')})}
@@ -181,9 +158,9 @@ var VZ={};
     if(ok){w.style.width='10%';lo.textContent='10% on v15 · 90% on v13'}}})(t0)}
   function cyc(){w.style.width='0';lo.textContent='100% on v13';run(14,418,false);T=setTimeout(function(){run(15,420,true);T=setTimeout(cyc,3600)},2800)}
   VZ.rel={start:function(){clearTimeout(T);cancelAnimationFrame(raf);T=setTimeout(cyc,300)},stop:function(){clearTimeout(T);cancelAnimationFrame(raf);v.textContent='Version 15';n.textContent='420';b.style.setProperty('--p',1);st.className='rl-s ok';st.textContent='Released';w.style.width='10%';lo.textContent='10% on v15 · 90% on v13'}}})();
- var keys=['doc','agt','rel'];function sync(){keys.forEach(function(kk,i){if(vis&&i===act&&!RM)VZ[kk].start();else VZ[kk].stop()})}
- deck(o,function(i){act=i;sync()});
- new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v!==vis){vis=v;sync()}},{threshold:.3}).observe(o)})();
+ var keys=['doc','agt','rel'];function sync(){keys.forEach(function(kk,i){var on=seen[i]&&i===act&&!RM;if(on===VZ[kk].on)return;VZ[kk].on=on;VZ[kk][on?'start':'stop']()})}
+ new MutationObserver(function(){ps.forEach(function(p,i){if(p.classList.contains('on'))act=i});sync()}).observe(o,{subtree:true,attributes:true,attributeFilter:['class']});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[vz.indexOf(e.target)]=e.isIntersecting});sync()},{threshold:.3});vz.forEach(function(v){io.observe(v)});sync()})();
 
 /* go live: rollout board. Story bars advance while on screen; 40 cases show who handles the work at each step */
 (function(){var r=$('#ro');if(!r)return;var sb=$$('.ro-b',r),hs=$$('.ro-h',r),ps=$$('.ro-p',r),ts=$$('#rowf i',r),lg=$('#rolg'),pz=$('#ropz'),k=-1,play=!RM,vis=false;
@@ -214,27 +191,10 @@ var VZ={};
 (function(){var k=$('#fk');if(!k)return;if(RM){k.classList.add('in');return}onView(k,function(){k.classList.add('in')},.3)})();
 (function(){var p=$('#pr');if(!p)return;if(RM){p.classList.add('in');return}onView(p,function(){p.classList.add('in')},.3)})();
 
-/* Next step: this page's case stream behind the card (same as page 3 desktop) */
-(function(){var sec=$('#contact'),cv=$('#mosaic');if(!cv||!cv.getContext)return;var cx=cv.getContext('2d');
- var C=['#F2C894','#7FD0D8','#A9C2FC','#7FA6FB','#386AF8'],W,H,cc,cy,L=[],vis=false,last=0;
- function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
- function build(){var d=Math.min(2,devicePixelRatio||1);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  var c=$('.nx-c',sec).getBoundingClientRect(),r=sec.getBoundingClientRect();cc=(c.left+c.right)/2-r.left;L=[];
-  for(var y=12;y<H-8;y+=26){var sp=18+Math.random()*22,items=[],x=-Math.random()*160;while(x<W+160){items.push({x:x,w:18+Math.random()*26,c:C[Math.floor(Math.random()*5)],a:.16+Math.random()*.3,f:Math.random()<.08});x+=44+Math.random()*90}L.push({y:y,sp:sp,items:items})}}
- function draw(dt){cx.clearRect(0,0,W,H);
-  L.forEach(function(l){l.items.forEach(function(it){it.x+=l.sp*dt;if(it.x>W+50){it.x=-60-Math.random()*90;it.f=Math.random()<.08}
-   var near=1-Math.min(1,Math.abs(it.x+it.w/2-cc)/(W*.6)),y=l.y;
-   if(it.f){var p=it.x/W;y=l.y-Math.sin(Math.min(1,Math.max(0,(p-.15)/.25))*Math.PI)*12}
-   cx.globalAlpha=it.a*(.5+near*.7);cx.fillStyle=it.f&&it.x>W*.4?'#7FD0D8':it.c;rr(it.x,y,it.w,9,4.5);cx.fill()})});
-  cx.globalAlpha=1}
- function loop(n){var dt=last?Math.min(.05,(n-last)/1000):0;last=n;draw(dt);if(vis)requestAnimationFrame(loop)}
- build();draw(0);var rt,lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(function(){build();draw(0)},150)});
- if(RM)return;new IntersectionObserver(function(es){es.forEach(function(e){var was=vis;vis=e.isIntersecting;if(vis&&!was){last=0;requestAnimationFrame(loop)}})},{threshold:.1}).observe(sec)})();
-
 /* Design: sentence picker for the example workflow (16 Dec 2026) */
 (function(){var FULL={'Onboarding':'Customer onboarding','Inspection':'Quality inspection','Referrals':'Referral intake','Invoices':'Invoice matching'};
 var DN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
-function go(tb,card){if(!tb||!card||card.previousElementSibling&&card.previousElementSibling.className==='rk-pk')return;var tabs=[].slice.call(tb.querySelectorAll('[role=tab]'));
+function go(tb,card){if(!tb||!card||card.querySelector('.rk-pk'))return;var tabs=[].slice.call(tb.querySelectorAll('[role=tab]'));
 function nm(t){var x=t.querySelector('span').textContent.trim();return FULL[x]||x}function ind(t){var s=t.querySelector('small');return s?s.textContent.trim():''}
 var w=document.createElement('p');w.className='rk-pk';var id='pkm'+Math.random().toString(36).slice(2,7);
 w.innerHTML='Follow one <button type="button" class="pk-b" aria-haspopup="listbox" aria-expanded="false" aria-controls="'+id+'"><span class="pk-w"></span>'+DN+'</button> case in <span class="pk-i"></span>, step by step.<ul class="pk-m" role="listbox" id="'+id+'" aria-label="Example workflows"></ul>';
@@ -253,7 +213,7 @@ b.addEventListener('keydown',function(e){var on=m.classList.contains('on');
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!on){open(true);return}fo=(fo+(e.key==='ArrowDown'?1:-1)+tabs.length)%tabs.length;mark()}
  else if((e.key==='Enter'||e.key===' ')&&on){e.preventDefault();pick(fo)}else if(e.key==='Escape'&&on){open(false)}});
 document.addEventListener('click',function(e){if(!w.contains(e.target))open(false)});
-card.parentNode.insertBefore(w,card);tb.style.display='none';sync();
+card.insertBefore(w,card.firstChild);tb.style.display='none';sync();
 tabs.forEach(function(t){new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['aria-selected']})})}
 go(document.querySelector('.bmd-tb'),document.querySelector('#bmd'));go(document.querySelector('.wf-tb'),document.querySelector('#wf .bm-s'))})();
 
@@ -329,12 +289,3 @@ var $=window.$||function(s,r){return (r||document).querySelector(s)},
  new MutationObserver(fit).observe(l,{childList:true,characterData:true,subtree:true});
  addEventListener('resize',fit);fit()})();
 })();
-
-/* 16 Dec 2026: What we do deck eases to the front card's own height when it changes */
-(function(){document.querySelectorAll('.otr.deck').forEach(function(d){var h=d.offsetHeight,q=false,
- rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function fit(){q=false;d.style.height='';var n=d.offsetHeight;if(rm||Math.abs(n-h)<2){h=n;return}
-  d.style.height=h+'px';d.offsetHeight;d.style.height=n+'px';h=n;
-  clearTimeout(d._hT);d._hT=setTimeout(function(){d.style.height=''},450)}
- new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(fit)}}).observe(d,{subtree:true,attributes:true,attributeFilter:['data-r']});
- addEventListener('resize',function(){if(!d.style.height)h=d.offsetHeight})})})();

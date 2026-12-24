@@ -294,7 +294,7 @@ export const content = {
       testedWithYourUsers: "Tested with your users",
       aTestedPrototypeAnd: "A tested prototype and a prioritised backlog",
       buildInReleases: "Build in releases",
-      workingSoftwareEveryTwo: "Working software every [two] weeks. The riskiest part comes first, and AI features are tested on your real cases.",
+      workingSoftwareEveryTwo: "Working software every two weeks. The riskiest part comes first, and AI features are tested on your real cases.",
       workingSoftwareInReleases: "Working software in releases",
       workingReleasesAndThe: "Working releases and the tests behind them",
       launchAndHandOver: "Launch and hand over",
