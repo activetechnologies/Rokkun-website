@@ -32,7 +32,8 @@ What it shares with other pages is in `ds/st-graphic.css`: the `--ds-` values, t
 
 The two digital twin pages (physical assets, operations) share `ds/st-twin.css`: the sample pictures in What we do (`TwinSamples.tsx`),
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
-`ds/st-twin-field.js`: solid blocks above the card, the same landscape as a line drawing below it, a moment later (Akshay asked for something new, 24 Dec 2026).
+`ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
+repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
 
 Next: Put AI to work, and Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
 

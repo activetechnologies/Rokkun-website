@@ -118,5 +118,5 @@ html body :is(#top,#contact) a.btn{border-radius:0!important}
 /* any old warm hover line left in these pages: the theme's blue one */
 @media (hover:hover){html body section:not(#_):not(#_):not(#_) :is(.qc,.aq-fx>li){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}}
 /* your next step: room above and below the card for the two landscapes (ds/st-twin-field.js) */
-html.v-d body #contact.close:has([data-twin]){padding-block:168px!important;background:linear-gradient(180deg,#fff,#F1F6FF 50%,#fff)}
-html.v-m body main #contact:has([data-twin]){padding-block:136px!important;background:linear-gradient(180deg,#fff,#F1F6FF 50%,#fff)}
+html.v-d body #contact.close:has([data-twin]){padding-block:144px!important}
+html.v-m body main #contact:has([data-twin]){padding-block:112px!important}
