@@ -7,8 +7,8 @@ export default function Lyzr() {
   return (
     <section className="sec" id="lyzr">{" "}
       <span className="sep" aria-hidden="true" />{" "}
-      <div className="wrap lz">{" "}
-        <div className="lz-l">{" "}
+      <div className="wrap ds-g">{" "}
+        <div className="ds-w">{" "}
           <p className="eb" data-rv="">{c.lyzr.partnership}
           </p>{" "}
           <p className="lz-pair" data-rv="">
@@ -31,9 +31,12 @@ export default function Lyzr() {
           </p>{" "}
           <h2 className="h2" data-rv="">{c.lyzr.privateAndSovereignAI}
           </h2>{" "}
-          <p className="lz-p" data-rv="">{c.lyzr.lyzrsSovereignAIStack}
+          <p className="lz-p st-lead" data-rv="">{c.lyzr.lyzrsSovereignAIStack}
           </p>{" "}
-          <p className="lz-k" data-rv="">
+          <p className="st-t lz-n" data-rv="">
+            <b>{c.lyzr.oneRouteNotThe}
+            </b>{" "}{c.lyzr.whenAnotherFitsBetter}
+          </p>{" "}          <p className="lz-k" data-rv="">
             <a href="https://www.lyzr.ai/sovereign-ai/" className="lk" rel="noopener">
               <span>{c.lyzr.lyzrsSovereignAI}
               </span>{" "}
@@ -42,7 +45,7 @@ export default function Lyzr() {
             </a>
           </p>{" "}
         </div>{" "}
-        <div className="lz-r" data-rv="">{" "}
+        <div className="ds-stage" data-rv="">{" "}
           <div className="lz-card">{" "}
             <div className="lz-col">
               <p className="lz-h">
@@ -107,10 +110,6 @@ export default function Lyzr() {
               </ul>
             </div>{" "}
           </div>{" "}
-          <p className="lz-n">
-            <b>{c.lyzr.oneRouteNotThe}
-            </b>{" "}{c.lyzr.whenAnotherFitsBetter}
-          </p>{" "}
         </div>{" "}
       </div>{" "}
     </section>
