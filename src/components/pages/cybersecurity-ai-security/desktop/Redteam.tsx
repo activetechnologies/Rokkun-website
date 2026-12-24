@@ -14,7 +14,7 @@ export default function Redteam() {
             </p>
             <h2 className="h2" data-rv="">{c.redteam.whatYourAIDoes}
             </h2>
-            <p className="rk-lead rt-in" data-rv="">{c.redteam.weAttackYourAI}
+            <p className="rk-lead rt-in st-lead" data-rv="">{c.redteam.weAttackYourAI}
             </p>{" "}
             <div data-rv="">
               <ol className="rt-l rk-pick" role="tablist" aria-orientation="vertical" aria-label={c.redteam.attacks}>
@@ -112,7 +112,7 @@ export default function Redteam() {
                 </p>
               </div>
               <div className="rt-swb">
-                <div className="rt-sw" role="group" aria-label={c.redteam.guardrails}>
+                <div className="rt-sw st-sw" role="group" aria-label={c.redteam.guardrails}>
                   <button type="button" className="on" aria-pressed="true" data-v="0">
                     <svg viewBox="0 0 16 16" aria-hidden="true">
                       <path d="M8 1.6 13 3.4v4c0 3.1-2.1 5.3-5 6.6-2.9-1.3-5-3.5-5-6.6v-4Z" />

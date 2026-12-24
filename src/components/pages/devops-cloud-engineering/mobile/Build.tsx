@@ -12,7 +12,7 @@ export default function Build() {
           </span>
           <h2 className="h2 kt">{c.build.theInfrastructureWorkStartups}
           </h2>
-          <p className="ld rv">{c.build.fromTheFirstDeploy}
+          <p className="ld rv st-lead">{c.build.fromTheFirstDeploy}
           </p>
         </div>{" "}
         <div id="rk-bento" data-pre="build" className="rv" />{" "}

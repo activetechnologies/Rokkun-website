@@ -14,7 +14,7 @@ export default function Hours() {
             </p>
             <h2 className="h2" data-rv="">{c.hours.yourHoursOverlapped}
             </h2>
-            <p className="rk-lead hrx-in" data-rv="">{c.hours.ourEngineersInBengaluru}
+            <p className="rk-lead hrx-in st-lead" data-rv="">{c.hours.ourEngineersInBengaluru}
             </p>{" "}
             <div data-rv="">
               <ol className="hrx-l rk-pick" role="tablist" aria-orientation="vertical" aria-label={c.hours.cities}>

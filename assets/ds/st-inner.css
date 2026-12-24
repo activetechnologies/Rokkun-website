@@ -27,7 +27,11 @@ html body section :is(.lk>span,.tl>span,.ul){background-image:var(--st-line)!imp
 html body section :is(.lk,.tl){font-size:16px!important}
 /* the strip under the header, and the phone's dock */
 html body .pnav{border-top:0;background:#fff;backdrop-filter:none}
-html body .pnav nav a.cur{color:#143DB2}
+/* the section links under the header: 16px and dark enough to read (Akshay, 24 Dec 2026: 14px was too small); a bar wider than the page fades out on the right and follows the open section */
+html.v-d body .pnav nav{position:relative;gap:24px;padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+html.v-d body .pnav nav a{font-size:16px;color:#3D4C68}
+html.v-d body .pnav nav a:hover{color:#143DB2}
+html body .pnav nav a.cur,html.v-d body .pnav nav a.cur{color:#143DB2}
 html body .prog,html body .pnav nav a::after{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
 html body .dk{border:1px solid var(--ln);background:#fff!important;box-shadow:0 1px 2px rgba(23,44,80,.05),0 12px 32px rgba(23,44,80,.14)!important}
 html body .dk #dkg stop{stop-color:#386AF8}
@@ -86,7 +90,6 @@ html body section .pill-gl::before{background:linear-gradient(90deg,#143DB2,#386
 /* no hairline where the colour changes */
 html body section:is(#rokkun,.st-core) .sep,html body section:is(#rokkun,.st-core)+section .sep{display:none}
 html.v-d body .st-core .head{margin-bottom:48px}
-html.v-m body main #contact .lr .tl{gap:4px;letter-spacing:-.015em}
 /* the homepage's type, exactly: headlines 1.12 and -.03em, lead lines two or three short lines in a 304px column, sentences in st-t */
 html.v-d body section:not(#contact):not(#x):not(#y) .h2{line-height:1.12!important;letter-spacing:-.03em!important}
 html.v-d body section:is(.hero,.hx) h1{letter-spacing:-.04em;font-weight:500}
@@ -111,12 +114,11 @@ html body section .rk-pl:hover .rk-pl-go>span{background-size:100% 1.5px!importa
 html body section .rk-pl:hover .rk-pl-a svg{transform:scale(1.05)}}
 html body section .rk-pl-a{overflow:hidden}html body section .rk-pl-a svg{transition:transform .7s cubic-bezier(.22,1,.36,1)}
 html body section .lk:focus-visible,html body section button:focus-visible{outline:2px solid #386AF8;outline-offset:3px}
-/* next step: the homepage's card, the full content width, headline left, text and button right */
-@media (min-width:981px){html.v-d body #contact.close .nxc{box-sizing:border-box;width:min(1080px,100% - 80px)!important;max-width:none!important;padding:64px 48px!important;grid-template-columns:minmax(0,1fr) 400px!important;gap:56px!important;align-items:start!important}
+/* next step: the homepage's card, one size on every page, headline left, text, button and note right, no other links */
+@media (min-width:981px){html.v-d body #contact.close .nxc{box-sizing:border-box;width:min(1080px,100% - 80px)!important;max-width:none!important;padding:64px 48px!important;grid-template-columns:minmax(0,1fr) 400px!important;gap:56px!important;align-items:start!important;align-content:center!important;min-height:448px}
 html.v-d body #contact h2{line-height:1.2!important;letter-spacing:-.03em!important}
 html.v-d body #contact .nxc .nxc-t{margin:-4px 0 24px;line-height:1.5;color:#4A5872}
 html.v-d body #contact .nxc .nxc-n{font-size:13px!important;color:#4A5872}}
-html.v-d body #contact .nxc-k{border-color:var(--ln)}
 /* the self-check window */
 html body .mbox,html body .mbox *{border-radius:0!important}
 html body .mbox .opt{border:1px solid rgba(20,61,178,.4);color:#143DB2;font-weight:500;transition:background .3s,color .3s}
@@ -136,3 +138,10 @@ html.v-d body section:not(#_):not(#_):not(#_) :is(.sit:hover h3,.qrow:hover p,.l
 /* the old cream to cyan to blue line, wherever shared files still draw it (inline links, reasons list, ONICX cards, headline, pop-up): the theme's blue */
 html body:not(#_):not(#_) :is(.rk-il,.fq-il,.fc-il),html body:not(#_):not(#_) :is(.rkw-cols,.sh-p,.hx h1 i:last-child)::after,html body:not(#_):not(#_) .ox-c3.ox-lit::before{background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
 #dkg stop{stop-color:#386AF8}#dkg stop:first-child{stop-color:#143DB2}
+/* a list you pick from: names 20px on every page, also where the name is a long sentence */
+html.v-d body .rk-pick:not(#_):not(#_):not(#_) [role=tab] :is(b,.t),html.v-d body .rk-pick:not(#_):not(#_):not(#_) .rv-b>span{font:500 20px/1.3 "Space Grotesk",Arial,sans-serif!important;letter-spacing:-.02em}
+/* pointing at a logo: the pale sky tint and the blue line along the top */
+@media (hover:hover){html body section.rkc:not(#_) .rkc-ls li{background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/0 2px no-repeat;transition:background-size .5s cubic-bezier(.22,1,.36,1),background-color .3s,color .3s}
+html body section.rkc:not(#_) .rkc-ls li:hover{background-color:#F1F6FF;background-size:100% 2px;color:#172C50}}
+@media (hover:hover){html body section .rk-pick:not(#_):not(#_):not(#_)>:is(li:not(:has(>[aria-selected=true])),button:not([aria-selected=true])):hover{background-color:#F1F6FF}
+html body section .rk-pick:not(#_):not(#_):not(#_)>li:has(>[aria-selected=true]):hover{background:none}}

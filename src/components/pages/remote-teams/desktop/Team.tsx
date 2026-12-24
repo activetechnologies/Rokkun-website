@@ -8,18 +8,18 @@ export default function Team() {
     <section className="sec" id="team">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.team.shapeYourTeam}
             </p>
             <h2 className="h2" data-rv="">{c.team.aTeamShapedAround}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.team.pickWhatIsOn}
+          <p className="st-lead" data-rv="">{c.team.pickWhatIsOn}
           </p>
         </div>{" "}
         <div className="tmx" id="tmx" data-tm={"[{\"n\": \"Add AI to your product\", \"q\": \"An AI feature customers are asking for?\", \"r\": [[\"AI engineer\", \"Senior\", \"Agents and search inside your product\", \"Answer scoring on real questions\"], [\"Full-stack engineer\", \"Senior\", \"The screens and APIs around the AI\", \"Code and tests from the ticket\"], [\"Data engineer\", \"Mid to senior\", \"Your data, ready for the model\", \"Checks that flag broken records\"], [\"QA engineer\", \"Mid to senior\", \"Release checks for AI answers\", \"Test cases from each change\"]], \"m\": [[\"Day 5\", \"First standup with your team\"], [\"Week 2\", \"First pull request merged\"], [\"Week 6\", \"The AI feature with your first users\"]]}, {\"n\": \"Ship the MVP\", \"q\": \"A new product to put in front of users?\", \"r\": [[\"Tech lead\", \"Senior\", \"Architecture and the first release\", \"Scaffolding and docs\"], [\"Full-stack engineer\", \"Senior\", \"Web app and APIs\", \"Code and tests from the ticket\"], [\"Mobile engineer\", \"Senior\", \"iOS and Android in one codebase\", \"UI tests across devices\"], [\"Product designer\", \"Senior\", \"Flows users get without help\", \"Screen drafts and variants\"]], \"m\": [[\"Day 5\", \"First standup with your team\"], [\"Week 3\", \"A clickable build to test with users\"], [\"Week 10\", \"The MVP with its first users\"]]}, {\"n\": \"Scale after the round\", \"q\": \"A bigger roadmap than your team can carry?\", \"r\": [[\"Engineering lead\", \"Senior\", \"Runs the new squads with your CTO\", \"Delivery signals across teams\"], [\"Back-end engineers\", \"Senior\", \"Platform, APIs and integrations\", \"Code and reviews\"], [\"Front-end engineers\", \"Mid to senior\", \"Features on your roadmap\", \"Components and tests\"], [\"DevOps engineer\", \"Senior\", \"Releases and cloud cost\", \"Infrastructure code\"]], \"m\": [[\"Day 5\", \"First squad in your standup\"], [\"Week 4\", \"Second squad joins\"], [\"Month 3\", \"Both squads shipping every sprint\"]]}, {\"n\": \"Rebuild the old platform\", \"q\": \"An old platform slowing every release?\", \"r\": [[\"Architect\", \"Senior\", \"The target design and the migration plan\", \"A map of the old code\"], [\"Back-end engineers\", \"Senior\", \"Modules moved piece by piece\", \"Migration drafts\"], [\"QA engineer\", \"Senior\", \"Old and new behave the same\", \"Comparison tests\"], [\"DevOps engineer\", \"Mid to senior\", \"Old and new running side by side\", \"Infrastructure code\"]], \"m\": [[\"Day 5\", \"First standup with your team\"], [\"Week 3\", \"The old code mapped\"], [\"Week 8\", \"First module live on the new stack\"]]}]"} data-rv="">{" "}
-          <div className="tmx-seg" role="tablist" aria-label={c.team.whatIsOnYour}>
+          <div className="tmx-seg st-sw" role="tablist" aria-label={c.team.whatIsOnYour}>
             <button type="button" role="tab" className="tmx-t on" id="tmt0" aria-selected="true" tabIndex={0} aria-controls="tmp" data-k="0">{c.team.addAIToYour}
             </button>
             <button type="button" role="tab" className="tmx-t" id="tmt1" aria-selected="false" tabIndex={-1} aria-controls="tmp" data-k="1">{c.team.shipTheMVP}

@@ -1,7 +1,7 @@
 /* qa-engineering: the mobile layout. Section order is the page order. */
 import Top from './mobile/Top';
 import Problem from './mobile/Problem';
-import Offer from './mobile/Offer';
+import Offer from './sections/Offer';
 import Build from './mobile/Build';
 import Catch from './mobile/Catch';
 import Covlant from './mobile/Covlant';
@@ -19,7 +19,7 @@ export function MobilePart0() {
       <main className="m" id="m">
       <Top />
       <Problem />
-      <Offer />
+      <Offer v="m" />
       <Build />
       <Catch />
       <Covlant />

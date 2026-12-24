@@ -1,0 +1,4 @@
+/* devops-cloud-engineering in the studio theme (docs/STYLE.md): this page's own sections. What the For tech startups pages share is in ds/st-startups.css. */
+/* The cloud bill: the list on near-white, the answer beside it on white */
+@media (hover:hover) and (min-width:981px){html.v-d body section .rv-b:hover{background-color:#F1F6FF}
+html.v-d body section .rv-b:hover :is(b,span){color:#143DB2}}

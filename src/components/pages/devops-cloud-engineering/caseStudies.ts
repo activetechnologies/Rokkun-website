@@ -5,6 +5,7 @@ import type { CaseStudiesProps } from '@/components/shared/CaseStudies';
 const c = content.sections;
 
 export const caseStudies: CaseStudiesProps = {
+  studio: true,
   id: 'cases',
   eyebrow: c.cases.caseStudies,
   title: c.cases.startupsShippingFasterOn,

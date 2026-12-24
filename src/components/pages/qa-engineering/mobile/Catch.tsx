@@ -13,7 +13,7 @@ export default function Catch() {
           </span>
           <h2 className="h2 kt">{c.catch.everyBugGetsCaught}
           </h2>
-          <p className="ld rv">{c.catch.pickABugSee}
+          <p className="ld rv st-lead">{c.catch.pickABugSee}
           </p>
         </div>{" "}
         <OpenRows>

@@ -13,7 +13,7 @@ export default function Attack() {
           </span>
           <h2 className="h2 kt">{c.attack.aIMadeEveryStep}
           </h2>
-          <p className="ld rv">{c.attack.attackersNoLongerNeed}
+          <p className="ld rv st-lead">{c.attack.attackersNoLongerNeed}
           </p>
         </div>{" "}
         <p className="akm-cap rv">{c.attack.anAttackStepBy}

@@ -43,7 +43,6 @@ html body .ab-close.ab-close .ab-w{max-width:min(1080px,100% - 80px);padding:64p
 html body .ab-close.ab-close h2{margin:0;font:500 36px/1.2 var(--ab-s);letter-spacing:-.03em}
 html body .ab-close.ab-close .ab-intro.st-lead{margin:30px 0 0!important}
 html body .ab-close.ab-close .btn{margin-top:24px}
-html body .ab-close :is(p,div) .ab-lk{font-size:16px}
 /* pop-ups and drawers, the chapter bar */
 html body :is(.rk-pop-p,.rk-pop-x,.abd,.abd-c,.abd-u,.abd-l em,.abm-st,.abm-op button,.abm-tk){border-radius:0}
 html body .rk-pop-h::before{border-radius:0}
@@ -99,9 +98,6 @@ html body .ab-hero h1,html body #top h1{font-weight:500}
 html body .ab-close.ab-close .ab-k{display:block;margin:0 0 16px;font-size:12px;font-weight:600;line-height:1}
 html body .ab-close.ab-close .btn .btn-lb{font-size:16px}
 html body .ab-close.ab-close .ab-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:#4A5872}
-html body .ab-close.ab-close .ab-lks{display:grid;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:16px;line-height:24px;color:#56627A}
-html body .ab-close.ab-close .ab-lks p{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;font-size:16px;line-height:24px;color:#56627A}
-html body .ab-close.ab-close .ab-lks .ab-lk{min-height:0;padding:0;line-height:24px}
 @media (min-width:981px){
 html body .ab-close.ab-close{padding:96px 40px}
 html body .ab-close.ab-close .ab-w{box-sizing:border-box;width:100%;max-width:min(1080px,100% - 80px);min-height:448px;gap:56px;align-content:center}
@@ -114,11 +110,7 @@ html.v-d body #contact.close .btn .btn-lb{font-size:16px}}
 html body .ab-close.ab-close .ab-k{margin-bottom:12px}
 html body .ab-close.ab-close h2{letter-spacing:-.025em}
 html body .ab-close.ab-close .btn{width:auto;max-width:100%}
-html body .ab-close.ab-close .ab-note{margin-top:12px;line-height:1.45}
-html body .ab-close.ab-close .ab-lks{margin-top:14px;padding-top:10px}
-html body .ab-close.hm-end .ln{gap:6px;margin-top:14px;padding:10px 0 0;border-top:1px solid var(--ln)}
-html body .ab-close.hm-end .ln p{gap:0;font-size:16px;line-height:24px;color:#56627A}
-html body .ab-close.ab-close :is(.ab-lks,.ln) .ab-lk{min-height:44px;align-items:center;line-height:24px}}
+html body .ab-close.ab-close .ab-note{margin-top:12px;line-height:1.45}}
 @media (max-width:640px){html body .ab-close.ab-close .ab-w{padding:32px 24px}}
 /* tabs beside or above a panel: names in Space Grotesk 500, 20px, the size of the tabs in What we do; grey until chosen, then navy */
 html body section :is(.rk-pick.rk-pick:not(#_):not(#_) [role=tab] :is(b,.t),.mvx-t.mvx-t b){font:500 20px/1.25 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.03em;color:#4A5872}

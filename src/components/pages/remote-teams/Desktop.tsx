@@ -2,7 +2,7 @@
 import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Problem from './desktop/Problem';
-import Offer from './desktop/Offer';
+import Offer from './sections/Offer';
 import Build from './desktop/Build';
 import Team from './desktop/Team';
 import Hours from './desktop/Hours';
@@ -18,7 +18,7 @@ export function DesktopPart0() {
       <Top />
       <Pnav />
       <Problem />
-      <Offer />
+      <Offer v="d" />
       <Build />
       <Team />
       <Hours />

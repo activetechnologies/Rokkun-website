@@ -1,11 +1,12 @@
 /* ai-engineering: the mobile layout. Section order is the page order. */
 import Top from './mobile/Top';
 import Problem from './mobile/Problem';
-import Offer from './mobile/Offer';
+import Offer from './sections/Offer';
 import Capabilities from './mobile/Capabilities';
 import Tech from './mobile/Tech';
 import Feature from './mobile/Feature';
 import Cases from './mobile/Cases';
+import Paper from './sections/Paper';
 import Rokkun from './mobile/Rokkun';
 import Faq from './mobile/Faq';
 import Contact from './mobile/Contact';
@@ -18,11 +19,12 @@ export function MobilePart0() {
       <main className="m" id="m">
       <Top />
       <Problem />
-      <Offer />
+      <Offer v="m" />
       <Capabilities />
       <Tech />
       <Feature />
       <Cases />
+      <Paper v="m" />
       <Rokkun />
       <Faq />
       <Contact />

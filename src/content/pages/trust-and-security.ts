@@ -239,13 +239,10 @@ export const content = {
       stillHaveAQuestion: "Still have a question? Ask our security lead",
     },
     contact: {
-      dataCantLeave: "Data that can't leave your environment?",
-      seePrivateAI: "See private and sovereign AI",
       yourNextStep: "Your next step",
       sendUsYourSecurity: "Send us your security questionnaire.",
       ourSecurityLeadWill: "Our security lead will answer it with you, share the documents your review needs and show your team how we protect client data.",
       discussYourProject: "Discuss your project",
-      securingYourOwnProduct: "Securing your own product?",
     },
   },
 } as const satisfies PageContent;
