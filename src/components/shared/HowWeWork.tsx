@@ -66,12 +66,12 @@ export function HowWeWorkDesktop({ children, ...p }: HowWeWorkProps & { children
     <section className={p.grey ? 'sec grey rkh' : 'sec rkh'} id={p.id}>
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
-        <div className="qhead rkh-hd">
+        <div className="qhead st-head rkh-hd">
           <div>
             <p className="eb" data-rv="">{p.eyebrow}</p>
             <h2 className="h2" data-rv="">{p.title}</h2>
           </div>
-          <p data-rv="">{p.intro}</p>
+          <p className="st-lead" data-rv="">{p.intro}</p>
         </div>
         <ol className="rkh-l" style={{ '--rkh-c': p.steps.length, '--rkh-rows': rows } as CSSProperties}>
           {p.steps.map((step, i) => <Step key={step.title} step={step} i={i} ownLabel={p.ownLabel} />)}
@@ -138,7 +138,7 @@ export function HowWeWorkMobile({ children, ...p }: HowWeWorkProps & { children?
         <div className="hd">
           <span className="eb rv">{p.eyebrow}</span>
           <h2 className="h2 kt">{p.title}</h2>
-          <p className="ld rv">{p.intro}</p>
+          <p className="ld rv st-lead">{p.intro}</p>
         </div>
         <div className="rkh-c" style={{ '--n': p.steps.length } as CSSProperties}>
           <div className="rkh-pg" aria-hidden="true">

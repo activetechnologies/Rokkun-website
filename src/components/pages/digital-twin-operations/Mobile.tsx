@@ -4,7 +4,7 @@ import Signs from './mobile/Signs';
 import What from './mobile/What';
 import See from './mobile/See';
 import Act from './mobile/Act';
-import Offer from './mobile/Offer';
+import Offer from './sections/Offer';
 import Hood from './mobile/Hood';
 import Run from './mobile/Run';
 import Rokkun from './mobile/Rokkun';
@@ -22,7 +22,7 @@ export function MobilePart0() {
       <What />
       <See />
       <Act />
-      <Offer />
+      <Offer v="m" />
       <Hood />
       <Run />
       <Rokkun />

@@ -6,7 +6,7 @@ const c = content.sections;
 
 export const howWeWork: HowWeWorkProps = {
   id: 'run',
-  grey: true,
+  grey: false,
   eyebrow: c.run.howWeWork,
   title: c.run.fromFirstRecordsTo,
   intro: c.run.oneWorkflowOneDecision,

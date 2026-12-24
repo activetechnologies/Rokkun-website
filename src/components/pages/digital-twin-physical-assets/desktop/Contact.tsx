@@ -7,8 +7,8 @@ const c = content.sections;
 
 export default function Contact() {
   return (
-    <section className="close mos dtw" id="contact" data-in="">{" "}
-      <canvas className="dtw-c" id="dtwC" aria-hidden="true" />{" "}
+    <section className="close" id="contact" data-in="">{" "}
+      <canvas className="nx-sq" data-squares="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
         <div className="nxc-l">
           <p className="eb">{c.contact.yourNextStep}
@@ -17,7 +17,7 @@ export default function Contact() {
           </h2>
         </div>{" "}
         <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.tellUsWellLook}
+          <p className="nxc-t st-lead">{c.contact.tellUsWellLook}
           </p>{" "}
           <div className="nxc-a">
             <a href="/contact" className="btn">

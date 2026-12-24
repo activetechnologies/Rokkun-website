@@ -12,7 +12,7 @@ export default function Signs() {
           </span>
           <h2 className="h2 kt">{c.signs.yourMachinesHoldAnswers}
           </h2>
-          <p className="ld rv">{c.signs.everyPLCMeterAnd}
+          <p className="ld rv st-lead">{c.signs.everyPLCMeterAnd}
           </p>
         </div>{" "}
         <div className="wg-stk" id="wgStk">

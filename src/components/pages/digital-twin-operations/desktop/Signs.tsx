@@ -5,17 +5,17 @@ const c = content.sections;
 
 export default function Signs() {
   return (
-    <section className="sec grey" id="signs">{" "}
+    <section className="sec" id="signs">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.signs.whyYouNeedOne}
             </p>
             <h2 className="h2" data-rv="">{c.signs.decisionsGetMadeWithout}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.signs.eachTeamSeesIts}
+          <p className="st-lead" data-rv="">{c.signs.eachTeamSeesIts}
           </p>
         </div>{" "}
         <div className="mg4" data-stagger="">
