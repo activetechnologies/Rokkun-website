@@ -163,6 +163,8 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 :is(.pk-sn,.pk-r h3) i::before,:is(.pk-sn,.pk-r h3) i::after{content:"";position:absolute;inset:8px 0;background:currentColor}
 :is(.pk-sn,.pk-r h3) i::after{transform:rotate(90deg);transition:transform .5s var(--E)}
 :is(.pk-sn,.pk-r h3) [aria-expanded=true] i::after{transform:rotate(0)}
+.pk-sn i{transition:opacity .4s}
+.pk-sn [aria-expanded=true] i{opacity:0} /* one sheet is always open, so the open one shows no minus */
 .pk-s.on .pk-sn button::after{transform:none}
 .pk-sn button::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--G);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--E)}
 .pk-sb{position:relative;display:flex;flex-direction:column}

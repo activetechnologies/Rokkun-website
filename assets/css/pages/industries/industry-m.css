@@ -192,10 +192,9 @@
 .mv li p{margin-top:4px;font-size:16px;line-height:1.55}
 .mv-f{margin-top:32px;padding-top:20px;border-top:1px solid rgba(23,44,80,.12);font-size:16px;line-height:1.55}
 .mv-f .lk{min-height:44px;margin-top:8px;align-items:center}
-@media (min-width:600px){.mv{max-width:640px}}
 
 /* ---- founders: a pile of cards, one need each. --x is the finger; .was cards wait off the left edge ---- */
-.fk{max-width:560px}
+
 .fk-t{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
 .fk-t h3{font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px}
 .fk ol{display:grid;padding-bottom:28px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
