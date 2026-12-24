@@ -3,6 +3,7 @@
  * check-rules.ts reads the stylesheets; this file reads the result, so a page style that wins over a shared one is caught too.
  * An exception needs a written reason in EXCEPTIONS and Akshay's approval.
  */
+import { routes } from '../src/config/routes';
 import { expect, test, type Page } from '@playwright/test';
 import { pages, widths } from './pages';
 
@@ -63,6 +64,8 @@ const SIZES = {
   phone: { headline: 32, intro: 16, closing: 28 },
 };
 
+/** The case studies: the overview and every story. */
+const CASES = routes.filter((r) => r.id === 'case-studies' || r.parent === 'case-studies').map((r) => r.path);
 /** The About menu, moved on 24 Dec 2026. */
 const ABOUT = ['/about/our-story', '/about/how-we-work', '/about/trust-and-security', '/about/life-at-rokkun', '/careers', '/contact'];
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
@@ -73,7 +76,7 @@ const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformati
   '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
   '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
   '/ai-first-software/build', '/ai-first-software/modernise',
-  ...ABOUT]);
+  ...ABOUT, ...CASES]);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
@@ -82,7 +85,7 @@ const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-syste
   '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
   '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
   '/ai-first-software/build', '/ai-first-software/modernise',
-  ...ABOUT]);
+  ...ABOUT, ...CASES]);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },

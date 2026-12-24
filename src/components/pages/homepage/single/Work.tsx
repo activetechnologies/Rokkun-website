@@ -50,7 +50,7 @@ export default function Work() {
                 </div>
                 <div className="tl">
                   <p className="cr">
-                    <b>{c.work.s19To10}
+                    <b>{c.work.s15To11}
                     </b>
                     <em>{c.work.defectivePartsWithinSix}
                     </em>
@@ -294,7 +294,7 @@ export default function Work() {
               <b className="vc" aria-hidden="true">{"→"}
               </b>
               <span className="rsl">
-                <b>{c.work.s19To10}
+                <b>{c.work.s15To11}
                 </b>
                 <em>{c.work.defectivePartsWithinSix}
                 </em>

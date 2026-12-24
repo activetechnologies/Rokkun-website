@@ -776,7 +776,7 @@ export const manufacturing: IndustryContent = {
   founders: {
     heading: 'Bring your industrial product to life.',
     intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
-    proof: 'We built and deployed camera AI that watches moulding presses for an electronic-components maker in Malaysia.',
+    proof: 'We built and deployed camera AI that watches moulding presses for a components maker in Asia.',
     needs: [
       {
         kind: 'idea',
