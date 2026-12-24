@@ -15,6 +15,24 @@ export default function Contact() {
           </p>
           <h2>{c.contact.startWithOneWorkflow}
           </h2>
+          <p className="nxc-k">
+            <span>{c.contact.twinForMachines}
+            </span>
+            <a href="/digital-twins/physical-assets" className="lk">
+              <span>{c.contact.digitalTwinForPhysical}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+            <span>{c.contact.relatedLead}
+            </span>{" "}
+            <a href={href('data-and-systems')} className="lk">
+              <span>{routeById('data-and-systems').title}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
+          </p>
         </div>{" "}
         <div className="nxc-r">{" "}
           <p className="nxc-t st-lead">{c.contact.bringUsTheWork}
@@ -61,24 +79,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span>{c.contact.twinForMachines}
-            </span>
-            <a href="/digital-twins/physical-assets" className="lk">
-              <span>{c.contact.digitalTwinForPhysical}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('data-and-systems')} className="lk">
-              <span>{routeById('data-and-systems').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

@@ -120,3 +120,9 @@ html body :is(#top,#contact) a.btn{border-radius:0!important}
 /* your next step: room above and below the card for the two landscapes (ds/st-twin-field.js) */
 html.v-d body #contact.close:has([data-twin]){padding-block:144px!important}
 html.v-m body main #contact:has([data-twin]){padding-block:112px!important}
+/* the card is exactly the one of the MOVE pages: 1080 wide, 448 high, the same space inside (Akshay, 24 Dec 2026) */
+html.v-d body #contact.close:has([data-twin]) .nxc{min-height:448px}
+/* the links to other pages stand bottom left */
+html.v-d body #contact:has([data-twin]) .nxc-l{display:flex;flex-direction:column;align-self:stretch}
+html.v-d body #contact:has([data-twin]) .nxc-l .nxc-k{margin-top:auto;padding-top:24px;border:0}
+html.v-d body #contact:has([data-twin]) .nxc-r .nxc-n{margin-bottom:0}

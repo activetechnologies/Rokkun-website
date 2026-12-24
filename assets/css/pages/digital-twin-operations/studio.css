@@ -81,3 +81,6 @@ html.v-d body #signs .qc h3{margin:0 0 12px;font:500 24px/1.2 var(--ds-s);letter
 html.v-d body #signs .mg4 .mt{margin:0!important;text-wrap:pretty}
 html.v-d body #signs .qc:hover{background-color:transparent}
 html.v-d body #signs .qc:hover h3{transform:none;color:#143DB2}}
+/* next step: the list a little closer, so that the card keeps the height it has on the MOVE pages */
+@media (min-width:981px){html.v-d body #contact .nxc .nxc-t.st-lead{margin-bottom:20px}
+html.v-d body #contact .nx-need{margin-bottom:20px;gap:6px 16px}}
