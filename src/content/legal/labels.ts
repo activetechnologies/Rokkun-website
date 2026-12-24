@@ -8,7 +8,7 @@ export const labels = {
   what: 'What',
   why: 'Why',
   keep: 'How long',
-  contactKicker: 'Contact',
+  contactKicker: 'Your next step',
   contactButton: 'Contact us',
   call: 'Or call',
 };

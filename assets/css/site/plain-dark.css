@@ -5,3 +5,6 @@ html[data-theme="dark"] body .ab-hero:not(.lg-hero){background:linear-gradient(1
 
 /* the footer's planes stay a faint shape behind the links */
 html[data-theme="dark"] body .fz-pat{opacity:.12}
+
+/* the plus of the folded contents list */
+html[data-theme="dark"] body .lg-fold .rk-ctl::before,html[data-theme="dark"] body .lg-fold .rk-ctl::after{background:#8FB0FF}
