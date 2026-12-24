@@ -21,6 +21,7 @@ export const plan: PagePlan = {
     { kind: 'css', src: 'css/pages/homepage/10-polish.css' },
     { kind: 'css', src: 'css/pages/homepage/11-pictures.css' },
     { kind: 'css', src: 'css/pages/homepage/12-case-tabs.css' },
+    { kind: 'css', src: 'css/pages/homepage/13-phone.css' },
     { kind: 'css', src: 'ds/st-lead.css' },
   ],
   body: [
@@ -36,5 +37,6 @@ export const plan: PagePlan = {
     { kind: 'js', src: 'js/pages/homepage/15-insights.js' },
     { kind: 'js', src: 'js/pages/homepage/16-next-step.js' },
     { kind: 'js', src: 'js/pages/homepage/17-why.js' },
+    { kind: 'js', src: 'js/pages/homepage/18-phone.js' },
   ],
 };

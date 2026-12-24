@@ -296,6 +296,24 @@ dark theme by itself. Never write a dark rule for something the map can do: corr
 - An animation between colours is repeated under its own name in the dark stylesheet, which is switched off in the light theme.
 - Text meets WCAG AA; `tests/dark.spec.ts` measures it on every page that has the theme.
 
+## The homepage on phones (24 Dec 2026)
+
+Designed for phones (640px and below), not the desktop layout made narrow. Tablets keep their own layout. Files: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js`,
+and the phone part of the case studies in `12-page.js`; tested in `tests/home-phone.spec.ts`. The words are the same as on desktop.
+
+- **Chosen by Akshay, 24 Dec 2026:** this is the first phone version he saw. Two others were turned down: everything edge to edge with one large statement (it read as static, running text), and the tablet components in one column with a scene that holds the scroll (it felt stuck). Sheets and cards keep their 20px margin.
+- **Who we are:** shorter than the screen and never held in place. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up.
+- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap draws the gradient line and the sky tint, because a phone has no hover (Akshay, 24 Dec 2026).
+- **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
+- **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
+- **Case studies:** the names stand above the picture.
+- **Insights:** one white sheet, one paper per row.
+- **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
+- **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
+- **Footer:** the large wordmark runs off the lower edge as on desktop; "All rights reserved." has its own line, with the office directly after it; 20px under the links, 12px between the lines, 40px above the wordmark (Akshay: three lines close together felt crowded).
+- **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
+  window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
+
 ## The inner page, section by section
 
 The order and the look of every stage page, from AI strategy. A page leaves out what it has no content for; it does not invent a new look.
