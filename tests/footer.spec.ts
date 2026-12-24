@@ -26,7 +26,7 @@ test('the footer looks the same on every kind of page, with the last row on one 
   const heights: Record<string, number[]> = {};
   for (const path of ['/', '/about/our-story', '/contact', '/privacy', '/ai-transformation/ai-strategy']) {
     await page.goto(path);
-    const kind = await page.locator('link[href*="st-theme"]').count() ? 'studio' : 'first theme';
+    const kind = await page.locator('.fmk').count() ? 'studio' : 'first theme';
     (heights[kind] ??= []).push(Math.round((await page.locator('footer .rf-map').boundingBox())!.height));
     const last = await page.locator('footer .rf-copy, footer .rf-office, footer .rf-legal a').evaluateAll((l) => l.map((e) => { const r = e.getBoundingClientRect(); return Math.round(r.top + r.height / 2); }));
     expect(Math.max(...last) - Math.min(...last), path).toBeLessThanOrEqual(1);
