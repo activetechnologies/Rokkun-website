@@ -78,10 +78,6 @@ html.v-d #waysList .way::after{background:linear-gradient(90deg,#143DB2,#386AF8)
 html.v-d body section:not(#w):not(#x):not(#y):not(#z)#ways .wrap>.head{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
 html.v-d body section:not(#w):not(#x):not(#y):not(#z)#move .wrap>.head>p,html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head>.rk-lead{padding-left:24px}
 html.v-d body section:not(#w):not(#x):not(#y):not(#z)#ways .wrap>.head>.sh1-r{padding-left:32px}}
-/* graphics stand on a white card, with no colour behind them (Akshay, 24 Dec 2026) */
-html .phz-v{padding:0;overflow:visible;background:none}
-html .phz-c{align-items:flex-start}
-html .phz .phz-s{border:1px solid rgba(23,44,80,.08);box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
 /* outcomes: the roles as joined square tabs */
 html.v-d #outcomes .media{padding:0!important;overflow:visible!important;background:none!important}
 html.v-d #outcomes .media .sheet{border:1px solid rgba(23,44,80,.08);box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
