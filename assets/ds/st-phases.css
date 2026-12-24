@@ -22,7 +22,7 @@
 .phz-b{display:flex;flex-direction:column;align-items:flex-start}
 .phz-b h3{font:500 36px/1.15 var(--sg);letter-spacing:-.04em;text-wrap:balance}
 .phz-b h3+p{margin:16px 0 24px;color:#4A5872;text-wrap:pretty}
-.phz-o{width:100%;margin-top:auto;padding-top:20px;border-top:1px solid var(--ln)}
+.phz-o{width:100%;padding-top:20px;border-top:1px solid var(--ln)}
 .phz-o p{margin-top:4px;font-weight:500;text-wrap:pretty}
 .phz .phz-x{margin-top:20px;color:#143DB2;text-decoration:none;font:500 16px/1.5 Inter,Arial,sans-serif}
 .phz-x span{padding-bottom:2px;background:linear-gradient(#386AF8,#386AF8) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
