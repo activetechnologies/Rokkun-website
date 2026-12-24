@@ -96,6 +96,25 @@ for (const path of paths) {
   });
 }
 
+for (const path of paths) test(`${path}: the chapter bar stands still while a row opens and closes`, async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  await page.goto(path);
+  await page.locator('#faq [data-rows]').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
+  await expect(page.locator('.pk-dock')).toHaveClass(/\bon\b/);
+  await page.waitForTimeout(900); // the bar has arrived
+  const places = await page.evaluate(async () => {
+    const bar = document.querySelector('.pk-dock')!, row = document.querySelector<HTMLElement>('#faq [data-rows] button')!, seen = new Set<number>();
+    for (let turn = 0; turn < 2; turn += 1) {
+      row.click();
+      const end = performance.now() + 700;
+      while (performance.now() < end) { await new Promise(requestAnimationFrame); seen.add(Math.round(bar.getBoundingClientRect().top)); }
+    }
+    return [...seen];
+  });
+  expect(places).toHaveLength(1);
+  await page.close();
+});
+
 test('the button under the choices leads on, and links open the right step', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(paths[0]);
