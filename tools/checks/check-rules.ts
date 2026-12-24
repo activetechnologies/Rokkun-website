@@ -42,7 +42,7 @@ const DARK_PALETTE = new Set([
   '#121d3a', '#172750', '#1c3166', '#233e80', '#24365f', // panels, light to strong, and the open tab
   '#24489a', '#155463', // glows of the night sky
   '#1e3f86', '#13444f', '#1d3778', // the same glows, softer, on the inner pages
-  '#0f4650', '#145a63', // the banner of an inner page
+  '#162f7a', '#1b3c9c', // the banner of an inner page
   '#4a6bb8', // a letter of MOVE not reached yet
   '#8fb0ff', '#5b86ff', '#f1f4fa', '#f0b648', // links, active lines, headings, the yellow of a picture
 ]);
