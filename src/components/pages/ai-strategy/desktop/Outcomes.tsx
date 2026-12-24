@@ -1,5 +1,6 @@
 /* ai-strategy · desktop · section "outcomes". Words live in src/content/pages/ai-strategy.ts. */
-import { content } from '@/content/pages/ai-strategy';
+import Picker from '@/components/shared/Picker';
+import { content, leaders } from '@/content/pages/ai-strategy';
 
 const c = content.sections;
 
@@ -49,14 +50,7 @@ export default function Outcomes() {
             </div>{" "}
           </div>{" "}
         </div>{" "}
-        <div className="roles" data-rv="">{" "}
-          <div role="tablist" aria-label={c.outcomes.leadershipRole} style={{ "display": "flex", "flexWrap": "wrap", "gap": "8px", "flex": "0 1 auto" }}>
-            <span className="lb" style={{ "width": "100%", "marginBottom": "4px" }}>{c.outcomes.whatEachLeaderGets}
-            </span>
-            <span id="roleBtns" style={{ "display": "contents" }} />
-          </div>{" "}
-          <p className="rtext" id="rtext" aria-live="polite" />{" "}
-        </div>{" "}
+        <div className="ldr" data-rv=""><Picker id="ldd" label={c.outcomes.whatEachLeaderGets} items={leaders} /></div>{" "}
       </div>{" "}
     </section>
   );

@@ -5,7 +5,8 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="hero" id="top" data-field="sky" data-rib="84">{" "}
+    <section className="hero" id="top">
+      <div className="st-drift" aria-hidden="true" />{" "}
       <div className="wrap" style={{ "display": "flex", "flexWrap": "wrap", "gap": "48px", "alignItems": "flex-start" }}>{" "}
         <div style={{ "flex": "1 1 520px", "paddingBottom": "0" }}>{" "}
           <p className="eb" data-rv="">{c.top.aIStrategy}
@@ -18,7 +19,7 @@ export default function Top() {
               </span>
             </i>
           </h1>{" "}
-          <p className="lead" data-rv="">{c.top.findWhereAIPays}
+          <p className="lead st-lead" data-rv="">{c.top.findWhereAIPays}
           </p>{" "}
           <div style={{ "display": "flex", "gap": "32px", "flexWrap": "wrap", "alignItems": "center" }} data-rv="">{" "}
             <a href="/contact" className="btn">

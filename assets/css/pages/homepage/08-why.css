@@ -2,8 +2,6 @@
 .wyh{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:0}
 .B .wyh h2{margin:20px 0 0;max-width:none;font:500 clamp(40px,4.7vw,52px)/1.12 var(--sg);letter-spacing:-.03em;color:var(--ink)}
 .wyh h2 span{display:block}
-.B .wyh .lead{margin:0;max-width:16em;color:var(--ink);font:500 20px/1.4 var(--sg);letter-spacing:-.4px;text-wrap:balance}
-.wyh .lk{display:inline-flex;margin-top:14px;font:500 16px/1.5 Inter,Arial,sans-serif}
 .wyl{--y:0px;--k:120px;position:relative;list-style:none;margin:0;padding:0 0 0 32px}
 .wyl li{position:relative;padding:20px 0}
 .wyl li:first-child{padding-top:0}
@@ -25,9 +23,8 @@
 .B>section.why .fx{margin-top:var(--a)}
 @media (max-width:1160px){.wy{grid-template-columns:minmax(0,1fr) minmax(0,51%);gap:56px}}
 @media (max-width:980px){.wy{grid-template-columns:minmax(0,1fr);gap:var(--h)}
-.B .wyh .lead{margin-top:18px;max-width:none}}
+}
 @media (max-width:640px){.B .wyh h2{font-size:clamp(28px,8.4vw,32px);margin-top:16px}
-.B .wyh .lead{font-size:18px}
 .wyl{padding-left:22px}
 .B .wyl h3{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.wyl::after,.wyl li::after,.wyl li>*{transition:none!important}}

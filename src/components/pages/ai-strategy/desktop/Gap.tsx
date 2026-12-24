@@ -8,14 +8,14 @@ export default function Gap() {
     <section className="sec grey" id="gap">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head rk-sh1">
+        <div className="head rk-sh1 st-head">
           <div>
             <p className="eb" data-rv="">{c.gap.theExecutionGap}
             </p>
             <h2 className="h2" data-rv="">{c.gap.aIAdoptionIsUp}
             </h2>
           </div>
-          <p data-rv="">
+          <p className="st-lead" data-rv="">
             <span className="pb-dr">{c.gap.pilotsAreLiveCopilots}
             </span>
           </p>
@@ -28,7 +28,7 @@ export default function Gap() {
             </h3>
             <p className="mt">{c.gap.theExperimentProvesThe}
             </p>
-            <a className="pb-f" href="#method">
+            <a className="pb-f" href="#method" data-ph="2">
               <span>{c.gap.howWeFixIt}
               </span>
               <b>{c.gap.testPhase}
@@ -44,7 +44,7 @@ export default function Gap() {
             </h3>
             <p className="mt">{c.gap.eachFunctionFundsIts}
             </p>
-            <a className="pb-f" href="#method">
+            <a className="pb-f" href="#method" data-ph="1">
               <span>{c.gap.howWeFixIt}
               </span>
               <b>{c.gap.findPhase}
@@ -60,7 +60,7 @@ export default function Gap() {
             </h3>
             <p className="mt">{c.gap.dataQualityAccessAnd}
             </p>
-            <a className="pb-f" href="#method">
+            <a className="pb-f" href="#method" data-ph="0">
               <span>{c.gap.howWeFixIt}
               </span>
               <b>{c.gap.framePhase}

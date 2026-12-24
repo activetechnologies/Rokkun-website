@@ -15,7 +15,7 @@ export default function Rokkun() {
           </h2>
           <p className="rk-lead rkw-l">{c.rokkun.dataWorkAndAI}
           </p>
-        </div>{" "}
+        </div>
         <ol className="rkw-cols">
           <li>
             <span className="rkw-n">{"01"}

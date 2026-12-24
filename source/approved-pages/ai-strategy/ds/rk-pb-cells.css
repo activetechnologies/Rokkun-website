@@ -1,6 +1,0 @@
-
-/* evidence strip cells match the Why Rokkun proof strip: dashed dividers between cells, 22px 20px padding */
-html body .pb-ev{gap:0!important;padding:0!important;border-top:1px solid rgba(23,44,80,.12)!important}
-html body .pb-ev>.stat{margin:0!important;padding:22px 20px!important;border-radius:0!important}
-html body .pb-ev>.stat+.stat{border-left:1.5px dashed #D3DAE6!important}
-@media(max-width:980px){html body .pb-ev>.stat+.stat{border-left:0!important;border-top:1.5px dashed #D3DAE6!important}}

@@ -12,7 +12,7 @@ export default function Faq() {
           </span>
           <h2 className="h2 kt">{c.faq.beforeYouStart}
           </h2>
-          <p className="ld rv">{c.faq.straightAnswersToWhat}
+          <p className="ld rv st-lead">{c.faq.straightAnswersToWhat}
           </p>
         </div>{" "}
         <div className="fc rv" id="fc">{" "}
@@ -95,7 +95,7 @@ export default function Faq() {
                 <div className="fa-in">
                   <p>{c.faq.typically46Weeks}
                   </p>
-                  <a className="tl" href="#how">
+                  <a className="tl" href="#method">
                     <span>{c.faq.seeHowItWorks}
                     </span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -119,7 +119,7 @@ export default function Faq() {
                 <div className="fa-in">
                   <p>{c.faq.aFixedFeeAgreed}
                   </p>
-                  <a className="tl" href="#how">
+                  <a className="tl" href="#method">
                     <span>{c.faq.seeHowItWorks}
                     </span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -143,7 +143,7 @@ export default function Faq() {
                 <div className="fa-in">
                   <p>{c.faq.aWorkshopProducesIdeas}
                   </p>
-                  <a className="tl" href="#how">
+                  <a className="tl" href="#method">
                     <span>{c.faq.seeOurMethod}
                     </span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

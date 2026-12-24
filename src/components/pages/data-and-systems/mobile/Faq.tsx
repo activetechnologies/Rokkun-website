@@ -1,5 +1,4 @@
 /* data-and-systems · mobile · section "faq". Words live in src/content/pages/data-and-systems.ts. */
-import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/data-and-systems';
 
 const c = content.sections;
@@ -120,7 +119,7 @@ export default function Faq() {
                 <div className="fa-in">
                   <p>{c.faq.sensitiveFieldsAreMasked}
                   </p>
-                  <a className="tl" href="#rmean">
+                  <a className="tl" href="#ready">
                     <span>{c.faq.seeWhatReadyMeans}
                     </span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -252,7 +251,6 @@ export default function Faq() {
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
         </a>{" "}
-        <PaperLink page="data-and-systems" />
       </div>{" "}
     </section>
   );

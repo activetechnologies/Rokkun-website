@@ -7,15 +7,70 @@ backgrounds follow this file. Where it differs from older rules, this file wins 
 ## How a page joins
 
 1. Set `theme: 'studio'` in the page's `plan.ts`. The shell then loads `assets/ds/st-theme.css` (buttons, footer) and
-   `assets/ds/st-nav.js` (header and menu), and closes the footer with the large wordmark.
+   `assets/ds/st-nav.js` and `st-menu.js` (header and menu), and closes the footer with the large wordmark.
 2. At the end of the plan's body add `ds/st-inner.css`: square corners, white sections, headline sizes, blue lines, Why Rokkun, the
-   questions, the white paper row and the next step, the same on every inner page.
+   questions, the white paper row and the next step, the same on every inner page. Then the shared pieces the page uses, each with
+   its own files: `st-drift.css` (banner), `st-move` (MOVE steps), `st-phases`, `st-picker`, `st-paper.css`, `st-mosaic.js` (next step).
 3. What we do: use `src/components/shared/StudioTabs.tsx` with `ds/st-tabs.css` and `ds/st-tabs.js`, inside a section with the class
    `st-core` (the sky gradient). The page brings its words and one picture per tab: `Ranking`, `Steps` or `Base`.
-4. Put what only this page has in `assets/css/pages/<id>/studio.css`, after the shared files.
-5. Add the page to `STUDIO` in `tests/standards.spec.ts`, which measures it against this file.
+4. Two more shared files, last, after the page's own `studio.css`: `ds/st-lead.css` (put the class `st-lead` on every lead line and `st-head` on
+   a row that wraps headline and lead) and `ds/st-faq.css` (desktop only; the "right fit" card in its own `wrap` after `.fq-grid`).
+5. Put what only this page has in `assets/css/pages/<id>/studio.css`, after the shared files.
+6. Add the page to `STUDIO` in `tests/standards.spec.ts`, which measures it against this file.
 
-First page done: AI strategy. Use it as the example.
+First page done: AI strategy (approved 24 Dec 2026). Use it as the example: "The inner page, section by section" below is taken from it.
+
+Styles that more than one stage page needs are in `ds/st-sections.css` (banner words, Why Rokkun, questions, next step, the size fixes). It loads
+after the other `st-` files and before the page's `studio.css`. When a page needs a style another page has, move it there; never copy it.
+
+Second page: Data and systems (approved 24 Dec 2026). Use it as the example for a page that has its own graphics. The sections, their
+order, the full text and the graphics stay as they are on staging; only colours, type, corners, lines and spacing change. It has no MOVE
+section: one line in the banner says which step this is.
+
+What it shares with other pages is in `ds/st-graphic.css`: the `--ds-` values, the step in the banner (`.ds-step`), words left and graphic right
+(`.ds-g`, `.ds-w`, `.ds-stage card`) and the Rokkun ONICX™ graphic. Load it straight before the page's `studio.css`.
+
+The two digital twin pages (physical assets, operations) share `ds/st-twin.css`: the sample pictures in What we do (`TwinSamples.tsx`),
+the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
+`ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
+repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
+The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). When the text needs more, the links go bottom left.
+
+Next: Put AI to work, and Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
+
+## Corrections (Akshay, 24 Dec 2026)
+
+What was sent back on AI strategy and Data and systems, so no page repeats it. The full rule is in the section named in brackets.
+
+**Keep the page**
+- Restyle, never rebuild. The same sections, graphics and text as on staging, also the words left of a graphic.
+- Never shorten the text unless Akshay asks for it. Shorter text leaves holes in the layout.
+- No full section for a page's own step of Rokkun MOVE™ on the stages after the first: one line in the banner.
+- The style must not make the page raw. Compare each section with staging: if staging looks more polished, it is not finished.
+
+**Headlines and lead lines** (Type, Lead lines)
+- Every section headline has one size, also a second one inside a section. The names in rows of columns have one size too.
+- Every lead line: Inter 500, 18px, `#3D4C68`, always under its headline on the same left edge, never beside it.
+- Nothing small directly under a lead line. It goes 32px lower, between two hairlines.
+
+**Graphics** (Side by side, Behind a graphic, Text inside a graphic)
+- Words left, graphic right: the headline is in the left column, never across the top, so the left side is not empty.
+- Figures such as "60%" stand below the lead line, not at the bottom of the column.
+- White card behind a graphic. Blue and yellow behind graphics were both sent back; the site must not look "way too blue".
+- Text in a graphic, and the key that explains it, is smaller than the page's text.
+- Names of tools are chips.
+- No icons on top of boxes (digital twin pages, 24 Dec 2026). Sample pictures keep their form from staging: a compact white card, not stretched rows.
+- Point at every box when checking a page: the old warm gradient can still be in a hover line, where a still picture does not show it.
+- What the client gets ("You get") stands directly under the text, not at the bottom of the column.
+
+**Movement and lines** (Steps, FAQ)
+- How it runs is clean and straight: one line in blues. No coloured steps, no wave.
+- The FAQ moves on scroll.
+- The banner is a very pale cream, not a bright mustard.
+- A hairline between every two white sections, also before a graphic that starts a new subject.
+- Tabs change on a click only, and nothing on the page jumps when one is chosen.
+
+Being tried on AI strategy, not a rule yet: the white paper's light blue `#EAF0FF` behind a few graphics. Do not use it on other pages until Akshay has said yes.
 
 ## Character
 
@@ -34,8 +89,9 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 
 - At least one white section lies between the two coloured ones.
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
-- Hero: deep ribbed blue on the homepage only. Inner pages keep the light Horizon sky hero.
-- Closing section: white, with the page's own faint pattern behind a white card. Footer: pale sky on every page.
+- Hero: deep ribbed blue on the homepage only. Inner pages have a flat banner in one very pale cream (`#FFFBF1`):
+  no ribs, no gradient. The mustard before it was too bright (Akshay, 24 Dec 2026). The whole colour turns slowly towards pale apricot (`#FDF1E2` at half strength) and back (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
+- Closing section: white, with a faint pattern behind a white card: the data mosaic on every MOVE page. Footer: pale sky on every page.
 
 ## Colour
 
@@ -65,7 +121,7 @@ No plus signs where lines cross. Content never touches the vertical lines.
 
 ## Type
 
-Space Grotesk 500 for headlines, names and lead lines. Inter 400 for sentences, 500 for links and labels.
+Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead lines, links and labels.
 
 | Step | Desktop | Tablet | Phone |
 |---|---|---|---|
@@ -73,16 +129,20 @@ Space Grotesk 500 for headlines, names and lead lines. Inter 400 for sentences, 
 | Large item (the open panel) | 36 | 32 | 28 |
 | Medium item (a step, a case) | 28 | 26 | 26 |
 | Small item (a name in a list or card) | 24 | 22 | 22 |
-| Lead line beside a headline | 20 | 20 | 18 |
+| Lead line | 18 | 18 | 18 |
 | Sentences, list points, links | 16 | 16 | 16 |
 | Labels, notes | 13 | 13 | 13 |
 | Eyebrow, capitals, 2px letter spacing | 12 | 12 | 12 |
 | Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 and 13 |
 
-The lead line beside a headline is Space Grotesk 500 in navy. A headline that would need three lines runs across the full width,
-with the words and the panel starting on one line below it.
+**Same job, same size (Akshay, 24 Dec 2026).** Every headline with an eyebrow above it is a section headline (52 / 40 / 32), also the second one inside a section, such as Rokkun ONICX™. Names in a row of columns (steps, reasons, MOVE) are 24. Key figures are 40, also inside a graphic. Only the white paper and the next step card use 36.
 
-Text is left aligned. Text beside a panel starts at the panel's top, never centred against it.
+**Inner pages use fewer steps.** Desktop: 92 (hero), 52, 40 (facts), 36 (white paper, next step, open phase), 24 (names), 20 (small names), 18 (leads), 16, 13, 12.
+Phone: the hero, 32 (headlines and facts), 28 (next step and phase names), 24, 20, 18 (leads), 16, 13, 12. Nothing in between; the footer keeps its own 14px links.
+
+Beside a graphic, the headline stands in the left column with the words (see "Side by side").
+
+Text is left aligned. In a side by side section the words are centred on the graphic; elsewhere text beside a panel starts at the panel's top.
 
 ## Spacing
 
@@ -90,7 +150,8 @@ Text is left aligned. Text beside a panel starts at the panel's top, never centr
 |---|---|---|
 | Above and below a section | 96 | 64 |
 | Headline block to content | 48 | 32 |
-| Eyebrow to headline, headline to lead, lead to link | 16, 24, 14 | same |
+| Eyebrow to headline, headline to lead line | 16, 24 | 12, 16 |
+| Lead line to a figure, list or second sentence under it | 32 | 32 |
 | Inside a panel or card | 32 | 24 |
 | Between cards | 24 | 12 to 24 |
 | Side of the screen | 40 | 40 tablet, 20 phone |
@@ -115,7 +176,7 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
-Inner page hero: the homepage's bands of light in the pale sky colours (`data-field="sky"`, `ds/st-field.js`), leaning gently with the mouse.
+Inner page hero: one flat colour that turns from pale cream to pale apricot and back, 9 seconds each way (`ds/st-drift.css`).
 
 Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row. Tabs still change only by click.
 
@@ -125,21 +186,80 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 ## Components
 
 - **Button:** one label, one arrow square. Blue; white on the deep blue hero.
-- **Tabs of every kind:** the first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do. In the homepage's case studies the results stand under the picture in two lines (figure, caption) and the industry stands above the story's headline.
+- **Tabs of every kind:** the first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do; in Phases the names are the section's headline. In the homepage's case studies the results stand under the picture in two lines (figure, caption) and the industry stands above the story's headline.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
 - **Startup tabs** (saved for inner pages, What we do): a row of joined tabs over one white panel on the sky gradient. Square, the open
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
   edge. On phones and tablets the tabs become rows that open.
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each.
 - **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`). Only the link at the foot of a step is clickable.
+- **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on the right, with the thin line and soft shadow of every graphic and no blue behind it. All phases share one height, so choosing one never moves the page. The sample slides in and plays once. The same on phones, with the sample below the words. A link with `data-ph="2"` opens the third phase.
+- **Picker (`Picker.tsx`, `ds/st-picker.css`, `ds/st-picker.js`):** one short answer for each of a few choices, such as what the CEO, CFO, CMO, CTO and COO each get (approved 24 Dec 2026). The answer stands on a `#EAF0FF` panel: a 13px label, then one sentence of about ten words in the 24px name size (20 on phones). The choices are joined in one row under it, on white with hairlines, in 20px (16 on phones). The chosen one is solid button blue with white words, and the blue slides from one to the next. All answers share one height. Use it for three to five short names, one sentence each; anything longer is Phases or rows.
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
-- **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
-- **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.
+- **Lead lines, one rule for every page (Akshay, 24 Dec 2026):** the text straight under a headline, banner and next step included.
+  - *Look, always the same:* Inter 500, 18px on every screen, line height 1.55, letter spacing -0.01em, `#3D4C68`. Never Space Grotesk, no second weight or colour inside it. Headlines and names are Space Grotesk; everything that is read as a sentence is Inter.
+  - *Position, always below the headline:* on its left edge, 24px under it (16px on phones), at most 760px wide, in every section, also above columns and tabs. Never beside the headline: there it lines up with nothing the reader can see (Akshay, 24 Dec 2026, twice). Only the next step card, which has two columns, keeps it above the button.
+  - *Homepage:* the same rule. A section's link stands 32px below its lead line, never beside it. The hero stands on deep blue, so its lead line is white (`.hx-lead`); size and type are the same.
+  - *Words:* a page moved to this theme keeps its full text; nothing is shortened to fit. A second, smaller sentence never stands right under a lead line, because the two read as one block with mixed sizes. It goes 32px below, between two hairlines, 16px, where a figure or a list would stand (Akshay, 24 Dec 2026).
+- **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, then 32px below it a figure, list or link if there is one. The right column holds the graphic. Two equal columns 64px apart (10 to 13 for a wide table); the shorter column is centred on the taller one. The headline never runs above the graphic, because that leaves the left column empty.
+- **Behind a graphic:** no colour, neither blue nor yellow (Akshay, 24 Dec 2026). Every graphic stands on one white card: 1px navy line at 8%, soft shadow `0 24px 48px -16px rgba(23,44,80,.16)`, 32px inside. Groups inside it, and the sample beside a list, use the near-white `#F7F8FB`. Blue stays for the one thing that matters: the active block, the ticks, the thin line. A picture that fills its own sample screen, such as the press camera in the case studies, stands on the pale sky `#F1F5FF` to `#C3D5FF`, never on solid blue (Akshay, 24 Dec 2026).
+- **FAQ, it moves on scroll (Akshay, 24 Dec 2026):** on desktop the headline, the lead line and the link stay in place, 176px from the top, while the questions pass beside them. That column holds nothing else, because it must be at least 200px shorter than the questions or nothing moves. The "right fit" card stands under both, in two columns, as its own block after the questions, so the headline never slides over it. Shared style `ds/st-faq.css`; the standards test measures it. Phones and tablets: one plain column.
+- **Chips** are for short names in a row, such as the tools under "Built with" (Akshay, 24 Dec 2026): 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
+- **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. At the page's own sizes a graphic looks crowded. The key beside or above a graphic (what each colour means) belongs to the graphic: names 14px, text 13px (Akshay, 24 Dec 2026).
+- **Steps (How it runs):** the shared section as it was: one straight 2px line on top that draws from left to right, `#B7CCFF` to `#386AF8` to `#143DB2`, and white columns with hairlines between them. No coloured panels, no wave.
+- **Phones and tablets:** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
-- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on stage pages (`ds/st-squares.js`). No bars.
+- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, the data mosaic on the four MOVE pages (`ds/st-mosaic.js`): tiles in cream and pale cyan at the edges, blue towards the card. It is the one from staging, with square corners, the same on every MOVE page (Akshay, 24 Dec 2026). No bars.
+
+- **Menu (`ds/st-menu.js`, Akshay, 24 Dec 2026):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
+  Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
+  each menu carries a picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between
+  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template, and no arrow: people did not like it (Akshay, 24 Dec 2026). The
+  name turns blue and a 1.5px blue line draws under it from the left, like every text link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
+  item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
+
+## The inner page, section by section
+
+The order and the look of every stage page, from AI strategy. A page leaves out what it has no content for; it does not invent a new look.
+
+| Section | Desktop | Phone and tablet |
+|---|---|---|
+| Banner | flat pale cream that turns slowly to pale apricot, navy words, the lead line, one button | the same |
+| The problem | three cells between hairlines (number 13, name 24, sentence 16), then a row of facts (40, words 16), then one closing line in 24 without a side bar | one white card, its three parts between hairlines; facts in two columns at 32 |
+| Where leaders start | rows with one hairline each: number, name 24, sentence 16 | rows that open, then the matching way to start on a white card |
+| MOVE steps | four letters in a row, this page's step in blue | the same, stacked |
+| The engagement | headline and lead line across the full width; below them the words on the left and a quiet `#F1F6FF` panel with the questions on the right, both ending on one line. The questions are plain 16px sentences, never bold | the words, then the same quiet panel |
+| How it runs | Phases, or on pages with named steps the four columns under one line (Steps) | Phases, with the sample below; steps one at a time on a white card |
+| Words with a graphic | side by side: words left, the graphic on a white card right | the words, then the graphic |
+| What we do | tabs on the sky gradient, the page's one core section | rows that open |
+| Ways to start | one white card, three columns between hairlines, the top row on `#F7F8FB`; names 24 | part of "Where leaders start" |
+| Outcomes | the sample on its white card, what the client leaves with as rows; then the Picker across the full width | the same, stacked |
+| White paper | one wide panel, straight before Why Rokkun | the same, stacked |
+| Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | a plain white panel, the record on `#C9D9FF` |
+| Questions | headline, lead line and link stay in place left, the questions pass on the right; the fit card below both, in two columns | rows that open |
+| Next step | white card over the data mosaic | the same |
+
+Panels that step up in blue strength are no longer used (Akshay, 24 Dec 2026: too blue).
+A panel that only holds text to read is the quiet `#F1F6FF`.
+
+## Behaviour
+
+- Nothing on the page moves when something is chosen: everything that can be opened in one place shares the height of the tallest.
+- Tabs, phases and choices change on a click or the arrow keys, never by scrolling and never by themselves.
+- Only a link is clickable, not the block around it (the white paper panel is the one exception). Links open in the same window.
+- Every fact, cell, row and card answers to the pointer; names slide 6px, sentences stay still.
+
+## Before a page is shown
+
+1. `npm run typecheck`, `lint`, `check:rules`, `check:links`, `check:seo`, and the page's own tests.
+2. List every text size on the page. Desktop 10 at most, phone 9 at most, all from the table under Type.
+3. Look at every section at 1440, 1024, 768, 390 and 320, and open everything that opens: no movement, no sideways scroll.
+4. Put it next to staging, section by section: nothing missing, no text shorter, nothing less polished. Go through "Corrections" line by line.
+5. Read it once from top to bottom: no message twice, no price in a line about time.
+6. Speed (Lighthouse) at least 0.9. Anything that moves starts after the page has loaded.
 
 ## Words
 
-Short, but never cut to a slogan. Say what the client gets. No negatives, no invented results, no message twice on a page.
+Short, but never cut to a slogan. Say what the client gets. Say how long, not what it costs, unless the question is about price. No negatives, no invented results, no message twice on a page.
 ™ stands only after the full names: Rokkun MOVE™ and Rokkun ONICX™.

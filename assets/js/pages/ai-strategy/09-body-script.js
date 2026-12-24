@@ -11,14 +11,9 @@ const pats=[['Pilots with no path to scale','The experiment proves the technolog
 const sits=[['Too many use cases, no basis to prioritise.','Every function has ideas. There is no shared view of value, feasibility or sequence, so investment stalls or spreads too thin.'],['Pilots running, returns unproven.','Something has been built. It works in isolation, but it isn\'t tied to a business outcome or scaled across the organisation.'],['Ambition ahead of readiness.','Leadership wants to move on AI, but no one has confirmed whether the data, systems and teams can support it.']];
 const nots=[['Not a strategy deck.','Every recommendation is costed and tested on your own cases.'],['Not vendor-led.','We recommend the models and tools that fit the problem, and design most of it to be built as IP you own.'],['Not a build in disguise.','Engineering starts only when the business case supports it.']];
 const qs=['Where will AI create the most measurable value, and how soon?','Are our data and systems ready to support it?','What architecture lets us scale from one agent to hundreds, with cost and risk under control?','What should we fund first, and in what sequence?'];
-const P=[['01','Frame','Define what success means.','Align leadership on the outcomes that matter, map how the work runs today, and establish a measured baseline of time, cost and error.','Agreed objectives, baseline metrics, and a data and systems readiness assessment'],['02','Find','Identify where value is at stake.','Map opportunities across workflows and functions, and score each on value, feasibility, risk and time to ROI. A prioritisation workshop turns the long list into a ranked portfolio.','A ranked use-case portfolio, including what not to build'],['03','Test','Validate before you commit.','Run AI options on a sample of your real cases to measure accuracy, speed, privacy and cost per outcome. Redesign the workflow, and design an architecture built to scale. A feasibility test, not a build: nothing is integrated or put into production.','Test results on your own data, a validated design and a target architecture'],['04','Fund','Build the investment case.','Bring the evidence together into a business case and a staged, costed roadmap, and present it to your leadership team.','A board-ready investment case, a rollout plan and a pilot-ready brief']];
-const base=[['Average handling time',14,' min per invoice'],['Error rate',6.2,'%'],['Cases needing rework',9,'','1 in '],['Invoices per month',12400,'']];
-const rank=[['Customer enquiry triage',92],['Invoice processing',84],['Sales forecasting',61],['Contract review',48],['Chatbot for HR policy',22]];
-const bench=[['Business rules',55,20],['ML model',78,30],['Small LLM',86,40],['Frontier LLM',91,95]];
 const gantt=[['Pilot',0,30],['Data fixes',10,35],['Scale-up',35,40],['Next use case',60,35]];
 const W=[['Readiness unclear','AI Readiness Assessment','the assessment','Frame phase only: a readiness score and a prioritised action plan.'],['Many ideas, no agreed plan','Full AI strategy','a full AI strategy','All four phases, all three offerings.'],['One priority chosen, or a pilot that stalled','Focused discovery','focused discovery','All four phases, on one priority area.']];
 const leave=[['A ranked use-case portfolio,','with the value, cost, risk and data needs of each.'],['A clear view of what not to build,','and why.'],['A data and systems readiness assessment,','with what to fix first.'],['Baseline metrics,','so ROI can be proven, not claimed.'],['A validated design and target architecture,','built to scale, with user journeys and a model benchmark.'],['A board-ready investment case,','with a staged roadmap, a rollout plan and a pilot-ready brief.']];
-const R=[['CEO','Where AI moves the P&L, with a board-ready plan.'],['CFO','Investment case per priority, baseline metrics, and build-and-run costs.'],['CMO','Where AI lifts pipeline, conversion and customer experience.'],['CTO / CIO','Target architecture that scales from one agent to hundreds.'],['COO','Redesigned workflows with clear human review and handoff points.']];
 const diffs=[['Senior engineers from day one','Led by a senior AI engineer with a business analyst, not handed down from a sales team. You meet them before you sign.'],['Proven where the bar is highest','Bay Area startups whose product is AI trust us to build and run it. That is the standard we bring to your enterprise.'],['Evidence before commitment','AI options are tested on your own cases during the strategy, so the investment case rests on evidence.'],['Independent, and yours','Not vendor-led. Every output, and the code and IP when we build, is yours. TrustModel and Lyzr where independence matters.']];
 const proof=[['19','yrs','software and data engineering'],['100','+','engineers, 40+ in AI'],['37','mo','average client tenure'],['9.2','/ 10','rated by our clients'],['4.8','/ 5','on Clutch'],['ISO','','9001 and 27001']];
 const RW=[['Who does the work','Consultants who hand over to others','Engineers who start from your brief','An AI consultant who is a senior AI engineer, with a business analyst'],['AI experience','Advisory, often outside the build','Varies by project','Building AI for Bay Area startups whose product is AI'],['What you receive','A strategy deck','A quote to build what you asked for','An investment case, a costed roadmap and a tested design'],['Models tested on your cases','Rarely','After the contract is signed','Yes, during the strategy'],['Vendor-led?','Often tied to alliance partners','Often tied to their own platform','No. Partnered with the best where independence matters: TrustModel and Lyzr'],['Sized for','Multi-year programmes','One project at a time','Growing enterprises, step by step'],['Who owns the result','Often tied to their next phase','Often a licence you rent','You: every output, and the code and IP when we build']];
@@ -44,62 +39,6 @@ $('#faqList').innerHTML=F.map((f,i)=>`<div class="acc"><button aria-expanded="fa
 $('#pnav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-sec="${n[0]}">${n[1]}</a>`).join('');
 $('#menuList').innerHTML=[['For enterprises','/'],['For tech startups','/#startups'],['Industries','/#industries-we-know'],['Insights','/#insights'],['About','/about/our-story']].map(([t,u],i)=>`<a class="mi" href="${u}" data-close><em>0${i+1}</em>${t}</a>`).join('');
 
-/* ---------- method ---------- */
-let pi=0, auto=false, timer=null, pstart=0;const DUR=7000;
-$('#phs').innerHTML=P.map((p,i)=>`<button class="ph" role="tab" id="ph${i}" aria-selected="${i===0}" aria-controls="mpanel" tabindex="${i===0?0:-1}">${p[1]==='Test'?'<span class="tag">Where we differ</span>':''}${p[1]}.</button>`).join('');
-function mviz(i){
- if(i===0)return `<div class="vcard"><div class="vhead"><span>Baseline: invoice processing</span><small>Sample</small></div>${base.map(b=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid rgba(23,44,80,.08)"><span style="font-size:13px">${b[0]}</span><span style="font:500 16px 'Space Grotesk',Arial,sans-serif;color:#172C50">${b[3]||''}<span data-count="${b[1]}">${b[1]}</span>${b[2]}</span></div>`).join('')}<p style="margin:12px 0 0;font-size:13px;color:#143DB2;font-weight:500">Measured today, so the return can be proven later.</p></div>`;
- if(i===1)return `<div class="vcard"><div class="vhead"><span>Use-case portfolio</span><small>Sample</small></div>${rank.map((r,j)=>`<div class="v-r" style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(23,44,80,.08)"><span class="rk" style="width:22px;height:22px;font-size:11px;${j<2?'background:#143DB2;color:#fff':''}">${j+1}</span><span style="flex:1;font-size:13px;color:${j<2?'#172C50':j===4?'#8590A4':'#4A5872'}">${r[0]}</span><span style="width:90px;height:6px;background:#EAF0FF;border-radius:3px"><span class="bar" style="height:6px;width:${r[1]}%;${j===4?'background:#D3DAE6;':''}"></span></span></div>`).join('')}<p style="margin:12px 0 0;font-size:13px;color:#4A5872">Struck from the list: anything the data can't support.</p></div>`;
- if(i===2)return `<div class="vcard"><div class="vhead"><span>Tested on 200 of your past cases</span><small>Sample</small></div><div style="display:grid;grid-template-columns:104px minmax(0,1fr) minmax(0,1fr);gap:10px 12px;font-size:13px;color:#4A5872;margin-top:6px"><span></span><span>Accuracy</span><span>Cost per correct result</span>${bench.map((b,j)=>`<span class="v-n" style="font-size:13px;color:#172C50">${b[0]}</span><span style="height:8px;align-self:center;background:#EAF0FF;border-radius:4px"><span class="bar" style="height:8px;background:#386AF8;width:${b[1]}%"></span></span><span style="height:8px;align-self:center;background:#EAF0FF;border-radius:4px"><span class="bar" style="height:8px;background:#FFC44D;width:${b[2]}%"></span></span>`).join('')}</div><p style="margin:16px 0 0;font-size:13px;color:#143DB2;font-weight:500">Routine cases → small model. Hard cases → frontier model or a person.</p></div>`;
- return `<div class="vcard"><div class="vhead"><span>Board investment case</span><small>Sample</small></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${['Priority use case','Investment and return','Payback window'].map(k=>`<div class="kp"><span class="lb" style="font-size:13px">${k}</span><span class="sk"></span></div>`).join('')}</div><p class="lb" style="margin:16px 0 8px;font-size:13px">Staged roadmap</p><div class="in">${gHTML.replace(/transition-delay/g,'--d')}</div></div>`;
-}
-/* each sample plays once when it is opened: 1 the baseline is read off, 2 a loose list sorts itself into a ranking, 3 the options are tested, 4 the case fills in */
-const EZ='cubic-bezier(.22,1,.36,1)';let seen=false;
-function play(i){
- const v=$('#mpanel .mviz');if(RM||!v.animate)return;
- const go=(e,k,o)=>e.animate(k,{duration:900,easing:EZ,fill:'backwards',...o}),grow=(e,delay,duration)=>go(e,[{transform:'scaleX(0)'},{transform:'none'}],{delay,duration:duration||900});
- const bars=[...v.querySelectorAll('.bar,.gantt i')],note=v.querySelector('.vcard>p:last-child');bars.forEach(b=>b.style.transformOrigin='0 50%');
- if(note&&i<3)go(note,[{opacity:0},{opacity:1}],{delay:i===0?700:1900,duration:500});
- if(i===0)v.querySelectorAll('.vcard>div:not(.vhead)').forEach((r,j)=>go(r,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:j*120,duration:600}));
- if(i===1){const r=[...v.querySelectorAll('.v-r')],h=r[0].offsetHeight,from=[3,1,4,0,2];
-  r.forEach((e,j)=>{const y=(from[j]-j)*h;e.style.position='relative';
-   go(e,[{transform:`translateY(${y}px)`,opacity:0},{transform:`translateY(${y}px)`,opacity:1,offset:.16},{transform:`translateY(${y}px)`,opacity:1,offset:.5,easing:'cubic-bezier(.6,0,.2,1)'},{transform:'none',opacity:1}],{duration:1900,easing:'linear'});
-   go(e.querySelector('.rk'),[{opacity:0},{opacity:1}],{delay:1750,duration:350});grow(bars[j],250+from[j]*70)});}
- if(i===2)bars.forEach((b,j)=>grow(b,150+(j>>1)*160+(j%2)*500,1100));
- if(i===3){v.querySelectorAll('.kp').forEach((k,j)=>{const x=k.querySelector('.sk');x.style.transformOrigin='0 50%';go(k,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{delay:j*140,duration:600});grow(x,250+j*140,700)});bars.forEach((b,j)=>grow(b,800+j*260,900));}
-}
-/* the blue line sits under the chosen name, exactly as wide as the name */
-function lineUp(){const b=$('#ph'+pi),l=$('#pfill');if(b){l.style.left=b.offsetLeft-l.parentElement.offsetLeft+'px';l.style.width=b.offsetWidth+'px'}}
-addEventListener('resize',lineUp);document.fonts.ready.then(lineUp);
-function setPhase(i,user){
- pi=(i+P.length)%P.length;
- $$('.ph').forEach((b,j)=>{b.setAttribute('aria-selected',j===pi);b.tabIndex=j===pi?0:-1});
- lineUp();
- const p=P[pi];
- $('#mpanel').innerHTML=`<div class="mtext swap"><p style="margin:0 0 10px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2">${p[0]} · ${p[1]}</p><p style="margin:0 0 16px;font:500 28px/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#172C50">${p[2]}</p><p style="margin:0 0 28px;font-size:16px;line-height:1.6">${p[3]}</p><div class="out"><span class="lb" style="display:block">Output</span><span style="font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50">${p[4]}</span></div><div class="mctl"><button aria-label="Previous phase" data-step="-1">←</button><button aria-label="Next phase" data-step="1">→</button></div></div><div class="mviz"><div class="swap" style="width:100%;display:flex;justify-content:center">${mviz(pi)}</div></div>`;
- countIn($('#mpanel'));if(seen)play(pi);else if(!RM)$('#mpanel .mviz').classList.add('wait');
- if(user){auto=false;$('#ptimer').style.transform='scaleX(0)'}
- restartTimer();
-}
-function restartTimer(){cancelAnimationFrame(timer);const t=$('#ptimer');t.style.left=(pi*25)+'%';t.style.width='25%';if(!auto||!methodVisible){t.style.transform='scaleX(0)';return}pstart=performance.now();
- const tick=now=>{const k=Math.min(1,(now-pstart)/DUR);t.style.transform=`scaleX(${k})`;if(k>=1){setPhase(pi+1)}else timer=requestAnimationFrame(tick)};timer=requestAnimationFrame(tick)}
-let methodVisible=false;
-$('#phs').addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)setPhase(+b.id.slice(2),true)});
-$('#phs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setPhase(pi+(e.key==='ArrowRight'?1:-1),true);$('#ph'+pi).focus()}});
-$('#mpanel').addEventListener('click',e=>{const s=e.target.closest('[data-step]');if(s)return setPhase(pi+ +s.dataset.step,true);if(e.target.closest('[data-auto]')){auto=!auto;setPhase(pi)}});
-$('#method').addEventListener('mouseenter',()=>{if(auto)cancelAnimationFrame(timer)});
-$('#method').addEventListener('mouseleave',()=>{if(auto)restartTimer()});
-setPhase(0);
-
-/* ---------- roles ---------- */
-let ri=0;
-$('#roleBtns').innerHTML=R.map((r,j)=>`<button class="pill" role="tab" aria-selected="false" data-r="${j}">${r[0]}</button>`).join('');
-const pillTl=document.querySelector('[role=tablist][aria-label="Leadership role"]');pillTl.style.position='relative';
-const pillGl=document.createElement('span');pillGl.className='pill-gl';pillGl.setAttribute('aria-hidden','true');$('#roleBtns').prepend(pillGl);
-let pillGlOk=false;
-function movePillGl(i,anim){if(!pillGlOk)return;const b=document.querySelectorAll('#roleBtns button')[i];if(!b)return;if(!anim){pillGl.style.transition='none';requestAnimationFrame(()=>pillGl.style.transition='')}pillGl.style.left=b.offsetLeft+'px';pillGl.style.top=b.offsetTop+'px';pillGl.style.width=b.offsetWidth+'px';pillGl.style.height=b.offsetHeight+'px'}
-function setRole(i){ri=i;document.querySelectorAll('#roleBtns button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));movePillGl(i,true);const t=$('#rtext');t.textContent=R[ri][1];t.classList.remove('swap');void t.offsetWidth;t.classList.add('swap')}
-$('#roleBtns').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)setRole(+b.dataset.r)});setRole(0);requestAnimationFrame(()=>{pillGlOk=true;movePillGl(0,false)});
 /* ---------- faq + compare ---------- */
 $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.parentElement,open=!a.classList.contains('open');$$('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(open){a.classList.add('open');b.setAttribute('aria-expanded','true')}});
 $('#cmpBtn').addEventListener('click',()=>{const c=$('#cmp'),o=!c.classList.contains('open');c.classList.toggle('open',o);$('#cmpBtn').setAttribute('aria-expanded',o);$('#cmpBtn').innerHTML=`<span>${o?'Hide comparison':'How we compare'}</span> <b aria-hidden="true">${o?'↑':'↓'}</b>`});
@@ -148,8 +87,6 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)retu
  if(el.hasAttribute('data-stagger'))[...el.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*90,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
 }),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 $$('[data-rv],[data-stagger],[data-in]').forEach(el=>io.observe(el));
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();seen=true;const v=$('#mpanel .mviz');v.classList.remove('wait');countIn($('#mpanel'));play(pi)},{threshold:.35}).observe($('#mpanel'));
-new IntersectionObserver(es=>{methodVisible=es[0].isIntersecting;restartTimer()},{threshold:.35}).observe($('#method'));
 }
 
 /* footer folding groups (phones), from the homepage */

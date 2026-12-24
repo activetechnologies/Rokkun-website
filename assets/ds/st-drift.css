@@ -1,0 +1,9 @@
+/* Studio theme: the banner of an inner page (docs/STYLE.md, "Backgrounds"). One flat colour from edge to edge, at every moment. The whole
+   banner turns very slowly from a very pale cream to a very pale apricot and back; still for visitors who ask for less motion. */
+.st-drift{position:absolute;inset:0;z-index:0;background:#FFFBF1;pointer-events:none}
+.st-drift::after{content:"";position:absolute;inset:0;background:#FDF1E2;opacity:0;animation:st-drift 9s ease-in-out 2s infinite alternate}
+@keyframes st-drift{to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.st-drift::after{animation:none}}
+/* the shared banner styles hide every extra layer and paint their own sky: both give way here */
+html body #top>.st-drift{display:block!important}
+html body #top:has(>.st-drift)::before{display:none!important}

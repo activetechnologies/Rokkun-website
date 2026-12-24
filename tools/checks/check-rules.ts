@@ -23,7 +23,7 @@ const PALETTE = new Set([
  * Studio theme (docs/STYLE.md, approved 24 Dec 2026): the new homepage and every page moved to its look.
  * Allowed only in the theme's own files, so the older pages keep to the palette above.
  */
-const STUDIO_FILES = /^assets\/(ds\/st-|css\/pages\/homepage\/|css\/pages\/[^/]+\/studio)/;
+const STUDIO_FILES = /^assets\/(ds\/st-|css\/pages\/homepage\/|css\/pages\/digital-twin-(?:physical-assets|operations)\/|css\/pages\/[^/]+\/studio)/;
 const STUDIO_PALETTE = new Set([
   // brand blues: button gradient, icon squares, hover
   '#1d4cd0', '#2456de', '#3565f2', '#4478f5', '#5b86f2', '#5c8dff', '#2f62f0', '#0f2a6b', '#0c2154', '#123598',
@@ -33,6 +33,7 @@ const STUDIO_PALETTE = new Set([
   '#fff7e6', '#fff1cf', '#ffe7ae', '#ffdc94', '#ffc44d', '#e09a12',
   // text on tints and the greys of the sample screens
   '#3d4c68', '#33446b', '#3e4b66', '#1d2838', '#f4f7fd', '#f6f7f9', '#e6e8ed', '#dfe6f3', '#dce5f6', '#dce3ef', '#b9c4d6',
+  '#fffbf1', '#fdf1e2', // inner page banner, pale cream and pale apricot (Akshay, 24 Dec 2026)
 ]);
 const STUDIO_EASINGS = new Set(['.6,0,.12,1']); // two tiles trading places
 const FORBIDDEN_COLOURS = new Map([

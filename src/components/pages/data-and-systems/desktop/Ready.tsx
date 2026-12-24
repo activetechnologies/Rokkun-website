@@ -1,181 +1,60 @@
-/* data-and-systems · desktop · section "ready". Words live in src/content/pages/data-and-systems.ts. */
+/* data-and-systems · desktop · section "ready": the words beside a sign-off sheet that confirms its five conditions one by one.
+   Behaviour: assets/js/pages/data-and-systems/09-body-script.js. */
 import { content } from '@/content/pages/data-and-systems';
+import { href } from '@/lib/href';
+import Icon from './icons';
 
-const c = content.sections;
+const c = content.sections.ready;
+const conditions = [
+  [c.dataIsReachable, c.aICanGetThe, c.aSourceMapAnd],
+  [c.numbersAreAgreed, c.eachKeyMetricHas, c.aSignedOffMetric],
+  [c.dataIsProtected, c.sensitiveFieldsAreMasked, c.anAccessAndData],
+  [c.systemsConnect, c.aICanReadFrom, c.integrationTestsOnLive],
+  [c.someoneOwnsIt, c.aNamedOwnerFor, c.anOwnershipAndHandover],
+];
 
 export default function Ready() {
   return (
-    <section className="sec" id="ready">{" "}
-      <span className="sep" aria-hidden="true" />{" "}
-      <div className="wrap sgrid2">{" "}
-        <div className="so-l">{" "}
-          <p className="eb" data-rv="">{c.ready.whatReadyMeans}
-          </p>
-          <h2 className="h2" data-rv="">{c.ready.readyIsSomethingYou}
-          </h2>{" "}
-          <p className="rk-lead so-i" data-rv="">{c.ready.readyDoesntMeanPerfect}
-          </p>{" "}
-          <ul className="so-pts" data-stagger="">
-            <li>
-              <b>{c.ready.fiveConditions}
-              </b>{" "}{c.ready.eachWithEvidenceYou}
-            </li>
-            <li>
-              <b>{c.ready.checkedByUs}
-              </b>{" "}{c.ready.onYourLiveData}
-            </li>
-            <li>
-              <b>{c.ready.theGate}
-              </b>{" "}{c.ready.toTheNextStage}{" "}
-              <a href="/ai-transformation/put-ai-to-work" className="lk">
-                <span>{c.ready.putAIToWork}
-                </span>{" "}
-                <b aria-hidden="true">{"→"}
-                </b>
-              </a>
-            </li>
-          </ul>{" "}
-        </div>{" "}
-        <div className="doc" id="doc" aria-label={c.ready.readinessSignOffWith}>{" "}
-          <ol className="doc-l">
-            <li>
-              <span className="doc-b">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>
-              <div>
-                <p className="doc-c">{c.ready.dataIsReachable}
-                </p>
-                <p className="doc-d">{c.ready.aICanGetThe}
-                </p>
+    <section className="sec" id="ready">
+      <span className="sep" aria-hidden="true" />
+      <div className="wrap">
+        <div className="ds-g">
+          <div className="ds-w">
+            <p className="eb" data-rv="">{c.whatReadyMeans}</p>
+            <h2 className="h2" data-rv="">{c.readyIsSomethingYou}</h2>
+            <p className="rk-lead" data-rv="">{c.readyDoesntMeanPerfect}</p>
+            <ul className="so-pts" data-stagger="">
+              <li><b>{c.fiveConditions}</b> {c.eachWithEvidenceYou}</li>
+              <li><b>{c.checkedByUs}</b> {c.onYourLiveData}</li>
+              <li><b>{c.theGate}</b> {c.toTheNextStage} <a href={href('put-ai-to-work')} className="lk"><span>{c.putAIToWork}</span> <b aria-hidden="true">→</b></a></li>
+            </ul>
+          </div>
+          <div className="ds-stage">
+            <div className="doc" id="doc" role="group" aria-label={c.readinessSignOffWith}>
+              <ol className="doc-l">
+                {conditions.map(([name, text, evidence]) => (
+                  <li key={name}>
+                    <span className="doc-b"><Icon name="tick" /></span>
+                    <div>
+                      <h3 className="doc-c">{name}</h3>
+                      <p className="doc-d">{text}</p>
+                    </div>
+                    <span className="doc-ev">
+                      <span className="doc-p">{c.pending}</span>
+                      <span className="doc-e"><Icon name="file" />{evidence}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <div className="doc-st" aria-live="polite">
+                <div className="doc-sg" aria-hidden="true">{conditions.map(([name]) => <i key={name} />)}</div>
+                <p className="doc-sx" id="docSx"><span>{c.notReadyYet}</span><b>{c.s0Of5Confirmed}</b></p>
+                <span className="doc-ok"><Icon name="tick" />{c.readyForLiveWork}</span>
               </div>
-              <span className="doc-ev">
-                <span className="doc-p">{c.ready.pending}
-                </span>
-                <span className="doc-e">
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" />
-                    <path d="M6.5 8h4M6.5 10.5h4" />
-                  </svg>{c.ready.aSourceMapAnd}
-                </span>
-              </span>
-            </li>
-            <li>
-              <span className="doc-b">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>
-              <div>
-                <p className="doc-c">{c.ready.numbersAreAgreed}
-                </p>
-                <p className="doc-d">{c.ready.eachKeyMetricHas}
-                </p>
-              </div>
-              <span className="doc-ev">
-                <span className="doc-p">{c.ready.pending}
-                </span>
-                <span className="doc-e">
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" />
-                    <path d="M6.5 8h4M6.5 10.5h4" />
-                  </svg>{c.ready.aSignedOffMetric}
-                </span>
-              </span>
-            </li>
-            <li>
-              <span className="doc-b">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>
-              <div>
-                <p className="doc-c">{c.ready.dataIsProtected}
-                </p>
-                <p className="doc-d">{c.ready.sensitiveFieldsAreMasked}
-                </p>
-              </div>
-              <span className="doc-ev">
-                <span className="doc-p">{c.ready.pending}
-                </span>
-                <span className="doc-e">
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" />
-                    <path d="M6.5 8h4M6.5 10.5h4" />
-                  </svg>{c.ready.anAccessAndData}
-                </span>
-              </span>
-            </li>
-            <li>
-              <span className="doc-b">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>
-              <div>
-                <p className="doc-c">{c.ready.systemsConnect}
-                </p>
-                <p className="doc-d">{c.ready.aICanReadFrom}
-                </p>
-              </div>
-              <span className="doc-ev">
-                <span className="doc-p">{c.ready.pending}
-                </span>
-                <span className="doc-e">
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" />
-                    <path d="M6.5 8h4M6.5 10.5h4" />
-                  </svg>{c.ready.integrationTestsOnLive}
-                </span>
-              </span>
-            </li>
-            <li>
-              <span className="doc-b">
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </span>
-              <div>
-                <p className="doc-c">{c.ready.someoneOwnsIt}
-                </p>
-                <p className="doc-d">{c.ready.aNamedOwnerFor}
-                </p>
-              </div>
-              <span className="doc-ev">
-                <span className="doc-p">{c.ready.pending}
-                </span>
-                <span className="doc-e">
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M4 1.5h5.5L12.5 4.5v10h-8.5z" />
-                    <path d="M6.5 8h4M6.5 10.5h4" />
-                  </svg>{c.ready.anOwnershipAndHandover}
-                </span>
-              </span>
-            </li>
-          </ol>{" "}
-          <div className="doc-st" aria-live="polite">
-            <div className="doc-sg" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
             </div>
-            <p className="doc-sx" id="docSx">
-              <span>{c.ready.notReadyYet}
-              </span>
-              <b>{c.ready.s0Of5Confirmed}
-              </b>
-            </p>
-            <span className="doc-ok">
-              <svg viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-              </svg>{c.ready.readyForLiveWork}
-            </span>
-          </div>{" "}
-        </div>{" "}
-      </div>{" "}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

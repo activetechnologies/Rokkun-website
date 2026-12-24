@@ -5,17 +5,17 @@ const c = content.sections;
 
 export default function Twin() {
   return (
-    <section className="sec grey" id="twin">{" "}
+    <section className="sec" id="twin">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.twin.whatATwinDoes}
             </p>
             <h2 className="h2" data-rv="">{c.twin.fourJobsEveryMinute}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.twin.itWatchesLikeYour}
+          <p className="st-lead" data-rv="">{c.twin.itWatchesLikeYour}
           </p>
         </div>{" "}
         <div className="t3" id="t3">{" "}

@@ -6,18 +6,25 @@
 .stb-t~.stb-t{border-left:1px solid var(--ln)}
 .stb-t::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-1px;height:2px;background:var(--act);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
 .stb-t.on::after{transform:none}
-.stb-t button{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;min-height:88px;padding:24px 32px;border:0;background:#fff;color:#4A5872;font:500 24px/1.25 var(--sg);letter-spacing:-.03em;text-align:left;cursor:pointer;transition:color .3s,background .3s}
+.stb-t button{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;min-height:88px;padding:24px 32px;border:0;background:#fff;color:#4A5872;font:500 20px/1.25 var(--sg);letter-spacing:-.03em;text-align:left;cursor:pointer;transition:color .3s,background .3s}
 .stb-t.on button{color:#172C50}
 .stb-t button:focus-visible{outline:2px solid #386AF8;outline-offset:-4px}
 .stb-x{display:none}
 .stb-p{grid-area:2/1/auto/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);visibility:hidden}
 .stb-p.on{visibility:visible;z-index:1}
 .stb-c{display:flex;flex-direction:column;align-items:flex-start;padding:40px 40px 32px 32px}
-.stb-c h4{font:500 28px/1.2 var(--sg);letter-spacing:-.03em;text-wrap:balance}
+.stb-c h4{font:500 24px/1.2 var(--sg);letter-spacing:-.03em;text-wrap:balance}
 .stb-c>p{margin-top:16px;color:#4A5872}
 .stb-c ul{width:100%;margin:24px 0 28px;border-top:1px solid var(--ln)}
+.stb-c>.stb-pl{margin-top:24px;font:500 13px/1.4 Inter,Arial,sans-serif}
+.stb-c>.stb-pl+ul{margin-top:8px}
 .stb-c li{transition:color .3s;position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--ln)}
 .stb-c li::before{content:"";position:absolute;left:0;top:16px;width:16px;height:16px;background:#E9EFFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 18 18' fill='none' stroke='%23143DB2' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M2.6 6.2l2.2 2.2 4.6-4.9'/%3E%3C/svg%3E")}
+.stb-c dl{display:grid;gap:12px;margin:-4px 0 28px}
+.stb-c dt{font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.stb-c dd{margin:0;font-weight:500}
+/* names in a list, e.g. "Built with": chips to read, not to press */
+.stb-c .stb-k{display:inline-block;margin:8px 8px 0 0;padding:6px 10px;border:1px solid var(--ln);background:#F7F8FB;color:#172C50;font:500 13px/1.4 Inter,Arial,sans-serif}
 .stb-c .stb-l{margin-top:auto}
 .stb-l{font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:none}
 .stb-l>span{padding-bottom:4px;background:var(--act,linear-gradient(90deg,#143DB2,#386AF8)) 0 100%/0 1.5px no-repeat;transition:background-size .5s cubic-bezier(.22,1,.36,1)}

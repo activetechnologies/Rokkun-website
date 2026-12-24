@@ -2,6 +2,7 @@
 import type { PagePlan } from '@/components/site/plan-types';
 
 export const plan: PagePlan = {
+  "theme": "studio",
   "head": [
     {
       "kind": "preconnect",
@@ -51,16 +52,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-stage.css",
-      "media": "(min-width:981px)",
-      "id": "rk-stage"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/data-and-systems/02-rk-run2.css"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-hero.css",
       "media": "(min-width:981px)",
       "id": "rk-hero"
@@ -68,10 +59,6 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/data-and-systems/03-rk-std-1210.css"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/data-and-systems/04-rk-wwd-clean.css"
     },
     {
       "kind": "css",
@@ -93,11 +80,6 @@ export const plan: PagePlan = {
       "kind": "css",
       "src": "ds/rk-hero-sky.css",
       "id": "rk-hero-sky"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-ribs.css",
-      "id": "rk-hero-ribs"
     }
   ],
   "body": [
@@ -135,16 +117,6 @@ export const plan: PagePlan = {
       "id": "rk-how-js"
     },
     {
-      "kind": "css",
-      "src": "ds/rk-cases.css",
-      "id": "rk-cases"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-cases.js",
-      "id": "rk-cases-js"
-    },
-    {
       "kind": "js",
       "src": "js/pages/data-and-systems/09-body-script.js",
       "gate": "d"
@@ -155,11 +127,6 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/data-and-systems/10-body.css"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/data-and-systems/11-body-script.js",
-      "gate": "d"
     },
     {
       "kind": "run"
@@ -208,168 +175,9 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/cx-tabs.css",
-      "media": "(min-width:981px)",
-      "id": "cx-tabs"
-    },
-    {
-      "kind": "js",
-      "src": "ds/cx-tabs.js",
-      "gate": "d",
-      "id": "cx-tabs-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/lp-std.css",
-      "media": "(min-width:981px)",
-      "id": "lp-std"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-type.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-type"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-space.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-space"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-space-2.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-space"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/data-and-systems/13-lp-std-js.js",
-      "gate": "d",
-      "id": "lp-std-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-ux.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-ux"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-ux.js",
-      "gate": "d",
-      "id": "rk-wwd-ux-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-foot.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-foot"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-foot.js",
-      "gate": "d",
-      "id": "rk-wwd-foot-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/data-and-systems/14-p2-yget.css"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/data-and-systems/15-p2-yget-js.js",
-      "gate": "d",
-      "id": "p2-yget-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-example.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-example"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-example.js",
-      "gate": "d",
-      "id": "rk-wwd-example-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-mob.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-mob"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-mob.js",
-      "gate": "d",
-      "id": "rk-wwd-mob-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-head.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-head"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/data-and-systems/16-rk-wwd-head-js.js",
-      "gate": "d",
-      "id": "rk-wwd-head-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-sh-std.css",
       "media": "(min-width:981px)",
       "id": "rk-sh-std"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-sh-copy.css",
-      "media": "(min-width:981px)",
-      "id": "rk-sh-copy"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/data-and-systems/17-rk-sh-copy-js.js",
-      "gate": "d",
-      "id": "rk-sh-copy-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/data-and-systems/18-rk-pb-p2a.css"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/data-and-systems/19-rk-pb-p2b.css"
     },
     {
       "kind": "run"
@@ -384,9 +192,6 @@ export const plan: PagePlan = {
       "kind": "run"
     },
     {
-      "kind": "run"
-    },
-    {
       "kind": "js",
       "src": "js/pages/data-and-systems/22-m12-js.js",
       "gate": "m",
@@ -396,13 +201,53 @@ export const plan: PagePlan = {
       "kind": "run"
     },
     {
+      "kind": "css",
+      "src": "ds/st-inner.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-tabs.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-drift.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-paper.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-sections.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-graphic.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/data-and-systems/studio.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-faq.css",
+      "media": "(min-width:981px)"
+    },
+    {
       "kind": "js",
       "src": "js/pages/data-and-systems/23-body-script.js"
     },
     {
       "kind": "js",
-      "src": "ds/rk-hero-ribs.js",
-      "id": "rk-hero-ribs-js"
+      "src": "ds/st-tabs.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-mosaic.js"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/data-and-systems/studio.js"
     }
   ]
 };

@@ -242,11 +242,36 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/st-drift.css"
+    },
+    {
+      "kind": "css",
       "src": "ds/st-paper.css"
     },
     {
       "kind": "css",
+      "src": "ds/st-phases.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-picker.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-sections.css"
+    },
+    {
+      "kind": "css",
       "src": "css/pages/ai-strategy/studio.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-lead.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-faq.css",
+      "media": "(min-width:981px)"
     },
     {
       "kind": "js",
@@ -254,15 +279,19 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "ds/st-field.js"
-    },
-    {
-      "kind": "js",
       "src": "ds/st-move.js"
     },
     {
       "kind": "js",
-      "src": "ds/st-squares.js"
+      "src": "ds/st-mosaic.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-phases.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-picker.js"
     }
   ]
 };

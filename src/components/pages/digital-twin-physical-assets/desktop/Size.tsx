@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Size() {
   return (
-    <section className="sec grey" id="size">{" "}
+    <section className="sec" id="size">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap sz">{" "}
         <div className="sz-l">
@@ -13,7 +13,7 @@ export default function Size() {
           </p>
           <h2 className="h2" data-rv="">{c.size.sizedForHowMid}
           </h2>
-          <p className="rk-lead sz-p" data-rv="">{c.size.bigTwinSoftwareAssumes}
+          <p className="rk-lead sz-p st-lead" data-rv="">{c.size.bigTwinSoftwareAssumes}
           </p>
           <p className="sz-n" data-rv="">{c.size.veryLargePlantsWith}
           </p>
