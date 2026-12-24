@@ -14,7 +14,7 @@ export const caseStudies: CaseStudiesProps = {
     {
       art: 'logistics',
       name: c.cases.sovereignAI,
-      client: c.cases.cloudProviderMumbai,
+      client: c.cases.cloudProviderAsia,
       status: c.cases.inProgress,
       title: c.cases.sovereignAIForA,
       text: c.cases.weAreBuilding,

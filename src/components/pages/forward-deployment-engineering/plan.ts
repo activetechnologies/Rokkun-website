@@ -138,16 +138,6 @@ export const plan: PagePlan = {
       "id": "rk-how-js"
     },
     {
-      "kind": "css",
-      "src": "ds/rk-cases.css",
-      "id": "rk-cases"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-cases.js",
-      "id": "rk-cases-js"
-    },
-    {
       "kind": "js",
       "src": "js/pages/forward-deployment-engineering/14-body-script.js",
       "gate": "d"
