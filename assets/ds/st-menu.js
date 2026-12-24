@@ -46,7 +46,7 @@
 /* links in cells */
 .pn .zA>.gh{margin-bottom:18px}
 .pn .zA>:is(.c3,.c4){gap:0;margin:0 10px;border-top:1px solid rgba(23,44,80,.12)}
-.zA>.c3>div,.zA>.c4>.it{border-left:1px solid rgba(23,44,80,.12)}.zA>.c3>div:nth-child(3n+1),.zA>.c4>.it:nth-child(4n+1){border-left-color:transparent;margin-left:-20px}
+.zA>.c3>div,.zA>.c4>.it{border-left:1px solid rgba(23,44,80,.12)}.zA>.c3>div:nth-child(3n+1),.zA>.c4>.it:nth-child(4n+1){border-left-color:transparent;margin-left:-21px}
 .zA>.c3>div:nth-child(n+4),.zA>.c4>.it:nth-child(n+5){border-top:1px solid rgba(23,44,80,.12)}
 .pn .zA>.c3>div:nth-child(3n+1):nth-child(n+4),.pn .zA>.c4>.it:nth-child(4n+1):nth-child(n+5){border-top-color:transparent;background:linear-gradient(rgba(23,44,80,.12),rgba(23,44,80,.12)) 20px 0/100% 1px no-repeat border-box}
 .pn .zA>:is(.c3,.c4) .it{padding:22px 8px 23px 20px}.pn .zA>:is(.c3,.c4) .it>svg{top:27px}
