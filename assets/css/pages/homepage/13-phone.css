@@ -73,6 +73,10 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 .one .mwx i{margin-left:auto;font-style:normal;color:#143DB2;transition:transform .3s var(--E)}
 .one .mwx:active i{transform:translateX(4px)}
 
+/* the way to outcome-based pricing: only the link, close under the card (Akshay, 24 Dec 2026) */
+.B .ent .obl{margin-top:24px;padding-top:0;border-top:0}
+.ent .obl p{display:none}
+
 /* For tech startups: three sheets on top of each other */
 .tr.stk{display:block;overflow:clip}
 .stk .trt{position:absolute;inset:0 0 auto;padding:0;transform:translate3d(0,var(--y,0),0);-webkit-tap-highlight-color:transparent}

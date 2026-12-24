@@ -275,8 +275,8 @@ details>div{padding:0 14px 20px}}
 /* the soft ends are two still covers, not a mask: a mask is redrawn on every frame and made the rows jerk on phones */
 .sg-m::before,.sg-m::after{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:12%;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));pointer-events:none}
 .sg-m::after{inset:0 0 0 auto;transform:scaleX(-1)}
-.sg-r{display:flex;width:max-content;will-change:transform;animation:sgm 46s linear infinite}
-.sg-r.rev{animation-direction:reverse;animation-duration:52s}
+.sg-r{--T:46s;display:flex;width:max-content}
+.sg-r.rev{--T:52s}
 .sg-r span{flex:0 0 auto;width:148px;height:64px;display:grid;place-items:center;margin-right:12px;border:1px solid rgba(23,44,80,.08);background:#fff;color:#8A96AB}
 .sg-r span svg{max-width:104px!important;max-height:30px!important;width:auto!important;height:auto!important}}
 @media (max-width:640px){.sg-w{padding:0 20px}
@@ -285,14 +285,18 @@ details>div{padding:0 14px 20px}}
 @media (min-width:981px){.stg .wp{display:none}}
 .sg-w{position:relative}
 .stg .wp{position:absolute;right:40px;top:-14px;margin:0}
-.stg.still .sg-r{animation-play-state:paused}
+.stg.still .sg-r span{animation-play-state:paused}
 @media (max-width:980px){.B .sg-l{padding-right:52px;line-height:1.5}}
 @media (max-width:640px){.stg .wp{right:20px}}
 /* a mouse pauses the rows; a finger does not, because a phone keeps the last touch as a hover and the rows stayed stuck */
-@media (hover:hover) and (pointer:fine){.sg-m:hover .sg-r{animation-play-state:paused}}
-@keyframes sgm{to{transform:translate3d(-50%,0,0)}}
-@media (prefers-reduced-motion:reduce){.sg-r{animation:none}
-.sg-m{overflow-x:auto}}
+@media (hover:hover) and (pointer:fine){.sg-m:hover .sg-r span{animation-play-state:paused}}
+/* every logo travels by itself, in at one side and out at the other, each a tenth of the way behind the one before. One long strip of all
+   logos (the first version) was larger than a phone keeps in memory: it dropped parts of it, so logos jerked and disappeared */
+@media (max-width:980px) and (prefers-reduced-motion:no-preference){.sg-r{position:relative;display:block;width:100%;height:64px}
+.sg-r span{position:absolute;left:0;top:0;margin:0;box-sizing:border-box;will-change:transform;backface-visibility:hidden;animation:sgm var(--T) linear infinite;animation-delay:calc(var(--i)*var(--T)/-10)}
+.sg-r.rev span{animation-direction:reverse}}
+@keyframes sgm{from{transform:translate3d(1440px,0,0)}to{transform:translate3d(-160px,0,0)}}
+@media (prefers-reduced-motion:reduce){.sg-m{overflow-x:auto}}
 /* hero, as on the staging homepage: headline low on the screen, a line under it, then the text with the button and the rating */
 .B .hero{align-items:end;padding:calc(var(--hd) + clamp(24px,5vh,72px)) 0 clamp(40px,11vh,120px);background-image:linear-gradient(115deg,#172C50,#143DB2 45%,#386AF8 80%,#7FD0D8)}
 .B .hero h1{font-size:clamp(44px,min(6.6vw,10.4vh),92px);letter-spacing:-.03em;margin:0 0 clamp(24px,4.4vh,48px)}

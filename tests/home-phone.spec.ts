@@ -46,7 +46,7 @@ test('the logos keep moving after a finger has touched them', async ({ browser }
   await page.waitForTimeout(1200); // the page glides to the rows
   const box = (await rows.boundingBox())!;
   await page.touchscreen.tap(box.x + 100, box.y + 40);
-  const at = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.sg-r')!).transform).e);
+  const at = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.sg-r span')!).transform).e);
   const first = await at();
   await expect.poll(at).toBeLessThan(first - 5);
   await page.close();

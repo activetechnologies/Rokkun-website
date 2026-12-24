@@ -79,7 +79,7 @@
     const add = (x, parts, play) => { if (x.getBoundingClientRect().top < innerHeight) return; parts.forEach(hide); jobs.set(x, n => { parts.forEach(show); play(n); }); io.observe(x); };
     all('section h2').forEach(h => { const s = h.closest('section'), before = s.querySelector('.k'), after = [...s.querySelectorAll('.st-lead,.csh a.lk,.wyh a.lk,.top a.lk,.nxr .btn')], w = words(h);
       add(h, [h, before, ...after], () => { up(before, 0, 16, 600); w.forEach((x, i) => word(x, 60 + i * 55)); after.forEach((x, i) => up(x, 260 + w.length * 30 + i * 100)); }); });
-    all('.wall .sg-l,.wall .sg-m,.ent .obl,.wyl li>*,.fx li>*,.cs .pg').forEach(x => add(x, [x], n => up(x, n * 80)));
+    all('.wall .sg-l,.ent .obl,.wyl li>*,.fx li>*,.cs .pg').forEach(x => add(x, [x], n => up(x, n * 80)));
     /* MOVE: the open step's words arrive one after another with the card */
     all('.mwc').forEach(c => { const p = [...c.querySelectorAll('.vis :is(h3,.mwt,.mwd li,.mwg)')]; add(c, [], () => p.forEach((x, i) => up(x, 80 + i * 70, 32))); });
     all('.inp a').forEach(a => { const p = [a.querySelector('.ina'), a.querySelector('.int')]; add(a, p, n => { p.forEach((x, i) => x.animate([{ opacity: 0, transform: `translate3d(${i ? 40 : -24}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 850, delay: n * 90 + i * 70, easing: ease, fill: 'backwards' })); }); });

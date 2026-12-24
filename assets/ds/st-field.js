@@ -42,8 +42,9 @@
     const blend = () => { const to = PAL[box.dataset.field].flatMap(rgb); let far = 0; col = col.map((v, i) => { const e = to[i] - v; far = Math.max(far, Math.abs(e)); return v + e * (calm ? 1 : .07); }); if (far < .003) { col = to; name = box.dataset.field; } gl.uniform3fv(C, col); };
     const draw = s => { if (name !== box.dataset.field) blend(); gl.uniform1f(T, s + off); gl.uniform1f(M, m); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5), w = box.clientWidth, H = box.clientHeight; if (cv.width === Math.floor(w * d) && cv.height === Math.floor(H * d)) return; cv.width = w * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(R, cv.width, cv.height); if (shape > 0) { const c = w > 1240 ? 96 : w > 640 ? w / 9 : w / 5; gl.uniform3f(B, c * d, w > 1240 ? (w - 1152) / 2 * d : 0, shape === 1 ? 72 * d : H / (w > 640 ? 74 : 52)); } gl.uniform1f(N, Math.max(5, Math.round(w / (+box.dataset.rib || 64)))); const go = () => draw(calm ? 6 : performance.now() / 1000); go(); };
-    new ResizeObserver(size).observe(box); size(); if (calm) return;
-    new IntersectionObserver(e => on = e[e.length - 1].isIntersecting).observe(box);
+    new ResizeObserver(size).observe(box); size(); const phone = matchMedia('(max-width:640px)').matches; if (calm || ('rest' in box.dataset && phone)) return; /* data-rest: a still picture on phones */
+    /* on phones it rests once less than half of it is seen, so what comes next has the phone to itself */
+    new IntersectionObserver(e => on = e[e.length - 1].isIntersecting && (!phone || e[e.length - 1].intersectionRatio > .5), { threshold: [0, .5] }).observe(box);
     box.addEventListener('pointermove', e => { const b = box.getBoundingClientRect(); mt = (e.clientX - b.left) / b.width - 0.5; });
     /* the first frames are timed: where the browser has no graphics chip to draw with, the picture stands still and the page stays quick */
     const px = new Uint8Array(4), timed = s => { const a = performance.now(); draw(s); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); best = Math.min(best, performance.now() - a); if (++tries === 3) slow = best > 7; };

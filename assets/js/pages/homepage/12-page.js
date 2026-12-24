@@ -96,7 +96,7 @@
 
   /* clients: on tablet and phone the two rows of logos move; the button stops and starts them */
   const wall = $('.wall'), wp = $('.wp', wall); wp.hidden = calm;
-  { const logos = $$('.sg-c svg', wall), half = logos.length / 2; $$('.sg-r', wall).forEach((row, k) => { const set = logos.slice(k * half, (k + 1) * half); [...set, ...set].forEach(x => { const s = document.createElement('span'), c = x.cloneNode(true); c.removeAttribute('style'); s.append(c); row.append(s); }); }); }
+  { const logos = $$('.sg-c svg', wall), half = logos.length / 2; $$('.sg-r', wall).forEach((row, k) => { const set = logos.slice(k * half, (k + 1) * half); set.forEach((x, i) => { const s = document.createElement('span'), c = x.cloneNode(true); c.removeAttribute('style'); s.style.setProperty('--i', k ? i : set.length - i); s.append(c); row.append(s); }); }); }
   wp.onclick = () => { const off = wall.classList.toggle('still'); wp.classList.toggle('off', off); wp.setAttribute('aria-label', off ? 'Play the logos' : 'Pause the logos'); };
 
   /* things rise once as they come in; everything is visible without this */
