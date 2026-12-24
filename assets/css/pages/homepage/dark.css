@@ -27,3 +27,5 @@ html[data-theme=dark] .is li[style]::after{background-color:rgba(143,176,255,.18
 html[data-theme=dark] .rp rect{fill:#F1F4FA}
 /* the paper whose picture stands on yellow */
 html[data-theme=dark] .ia2{background:linear-gradient(150deg,#FFDC94,#F0B648)}
+/* phones: a letter of MOVE that is not reached yet stays behind the one that is */
+html[data-theme=dark] .one .mwn i{color:#4A6BB8}
