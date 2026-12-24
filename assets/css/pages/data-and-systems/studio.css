@@ -184,6 +184,12 @@ html body .of{--sh:0 24px 48px -16px rgba(23,44,80,.24);position:relative;displa
 /* how it runs: four steps, each panel stronger than the last */
 @media (min-width:981px){html.v-d body #run .rkh-l::after{background:linear-gradient(90deg,#B7CCFF,#386AF8 50%,#143DB2)}
 html.v-d body section#run:not(#x):not(#y):not(#z) .wrap>.rkh-hd>p:last-child{text-wrap:balance;font:500 20px/1.4 var(--ds-s)!important;letter-spacing:-.02em;color:#172C50!important}
+/* a lead line beside a headline starts on the text of the column under it, and ends on the headline's last line */
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.rkw-head,.head){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;align-items:end!important;align-items:last baseline!important}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkh-hd>p:last-child{max-width:none;margin:0;padding-left:28px}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head>.rk-lead{padding-left:24px}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head>p{padding-left:32px}
 html.v-d body #run .rkh-n em{background:#EAF0FF}
 html.v-d body #run li h3{letter-spacing:-.02em}
 html.v-d body #run .rkh-t{margin-bottom:20px;font-size:16px;line-height:1.5}
@@ -203,6 +209,8 @@ html.v-d body #ai .c2r:hover{background:#F7F8FB}
 @keyframes ds-flow{to{stroke-dashoffset:-20}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body section:not(#contact):not(#x):not(#y) .h2{font-size:40px!important}
 html.v-d body section:not(#contact):not(#x):not(#y) .ds-g{gap:32px}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head{grid-template-columns:minmax(0,1fr) 380px!important}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head>p{padding-left:0}
 html.v-d body .ds-stage.card,html.v-d body .oxs-g{padding:24px 16px}
 html.v-d body #ready .doc-l li{grid-template-columns:20px minmax(0,1fr) 116px}
 html.v-d body #ready .doc-ok{padding:12px}
