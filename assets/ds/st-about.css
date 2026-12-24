@@ -94,12 +94,12 @@ html body .abm-st b{font-size:24px}
 html body .ab-hero h1,html body #top h1{font-weight:500}
 /* Next step: one section on every page, measured on the AI strategy page (Akshay, 24 Dec 2026). The box is 1080 by 448 with
    64/48 inside. Label 12/600; headline 36 (28 on phones) 16px under it; lead 18/500, level with the headline; button 24px under the
-   lead; note 13, 14px under the button; links 16/500, 28px under the note, their question in 16/400. What stands in the box is in its
+   lead; note 13, 14px under the button; links 16/500 under a thin line, 28px under the note, their question in 16/400. What stands in the box is in its
    middle, with the same space above and below. Links always stand on the right, under the note (Akshay, 24 Dec 2026) */
 html body .ab-close.ab-close .ab-k{display:block;margin:0 0 16px;font-size:12px;font-weight:600;line-height:1}
 html body .ab-close.ab-close .btn .btn-lb{font-size:16px}
 html body .ab-close.ab-close .ab-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:#4A5872}
-html body .ab-close.ab-close .ab-lks{display:grid;gap:6px;margin-top:28px;font-size:16px;line-height:24px;color:#56627A}
+html body .ab-close.ab-close .ab-lks{display:grid;gap:6px;margin-top:14px;padding-top:13px;border-top:1px solid var(--ln);font-size:16px;line-height:24px;color:#56627A}
 html body .ab-close.ab-close .ab-lks p{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;font-size:16px;line-height:24px;color:#56627A}
 html body .ab-close.ab-close .ab-lks .ab-lk{min-height:0;padding:0;line-height:24px}
 @media (min-width:981px){
@@ -107,7 +107,7 @@ html body .ab-close.ab-close{padding:96px 40px}
 html body .ab-close.ab-close .ab-w{box-sizing:border-box;width:100%;max-width:min(1080px,100% - 80px);min-height:448px;gap:56px;align-content:center}
 html.v-d body #contact.close{padding:96px 40px!important}
 html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;min-height:448px;padding-block:48px!important;align-content:center}
-html.v-d body #contact.close .nxc-k{display:grid;grid-template-columns:max-content max-content;gap:6px 10px;margin:28px 0 0;padding:0;border:0;font-size:16px;line-height:22px}
+html.v-d body #contact.close .nxc-k{display:grid;grid-template-columns:max-content max-content;gap:6px 10px;margin:14px 0 0;padding:13px 0 0;border-top:1px solid var(--ln);font-size:16px;line-height:22px}
 html.v-d body #contact.close .nxc-n{margin-bottom:0}
 html.v-d body #contact.close .btn .btn-lb{font-size:16px}}
 @media (max-width:980px){
@@ -115,8 +115,8 @@ html body .ab-close.ab-close .ab-k{margin-bottom:12px}
 html body .ab-close.ab-close h2{letter-spacing:-.025em}
 html body .ab-close.ab-close .btn{width:auto;max-width:100%}
 html body .ab-close.ab-close .ab-note{margin-top:12px;line-height:1.45}
-html body .ab-close.ab-close :is(.ab-lks,.hm-end .ln){margin-top:24px}
-html body .ab-close.hm-end .ln{gap:10px;padding:0;margin-top:24px;border:0}
+html body .ab-close.ab-close .ab-lks{margin-top:14px;padding-top:10px}
+html body .ab-close.hm-end .ln{gap:6px;margin-top:14px;padding:10px 0 0;border-top:1px solid var(--ln)}
 html body .ab-close.hm-end .ln p{gap:0;font-size:16px;line-height:24px;color:#56627A}
 html body .ab-close.ab-close :is(.ab-lks,.ln) .ab-lk{min-height:44px;align-items:center;line-height:24px}}
 @media (max-width:640px){html body .ab-close.ab-close .ab-w{padding:32px 24px}}
