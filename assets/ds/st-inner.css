@@ -23,7 +23,7 @@ html.v-m body main .eb::before{display:none!important}
 html.v-m body main .eb{padding-left:0!important}
 @media (min-width:600px) and (max-width:980px){html.v-m body main section:not(#contact) .h2{font-size:40px!important;line-height:1.1!important}html.v-m body main section:not(#top):not(#contact):not(#x) .hd .ld{font-size:20px!important}}
 /* text links: one blue line */
-html body section :is(.lk>span,.tl>span,.ul){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
+html body section :is(.lk>span,.tl>span,.ul){background-image:var(--st-line)!important}
 html body section :is(.lk,.tl){font-size:16px!important}
 /* the strip under the header, and the phone's dock */
 html body .pnav{border-top:0;background:#fff;backdrop-filter:none}

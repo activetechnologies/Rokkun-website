@@ -3,6 +3,7 @@ import type { PagePlan } from '@/components/site/plan-types';
 
 export const plan: PagePlan = {
   theme: 'studio',
+  dark: 'case-studies',
   head: [
     { kind: 'preconnect', href: 'https://fonts.googleapis.com' },
     { kind: 'ext-css', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300..700&display=swap' },

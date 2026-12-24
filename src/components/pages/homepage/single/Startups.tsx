@@ -89,7 +89,7 @@ export default function Startups() {
           <span className="tra" aria-hidden="true">{"→"}
           </span>
         </div>
-        <div className="trt tr2 b">
+        <div className="trt tr2 st-on-blue b">
           <div className="trn">
             <h3>
               <button type="button" aria-expanded="false" aria-controls="tr2">{c.startups.forwardDeployment}

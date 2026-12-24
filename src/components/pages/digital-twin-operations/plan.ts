@@ -3,6 +3,7 @@ import type { PagePlan } from '@/components/site/plan-types';
 
 export const plan: PagePlan = {
   "theme": "studio",
+  "dark": "digital-twin-operations",
   "head": [
     {
       "kind": "preconnect",

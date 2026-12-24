@@ -1,0 +1,3 @@
+/* Build AI-first software, dark theme: what the colour map cannot know. The rest is made from the page's own styles (tools/build/dark.ts). */
+/* the closing picture is drawn for a white page: dimmed, so the card stands in front */
+html[data-theme=dark] body #contact.close canvas{opacity:.55}

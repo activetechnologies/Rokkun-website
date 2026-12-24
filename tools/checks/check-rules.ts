@@ -35,6 +35,17 @@ const STUDIO_PALETTE = new Set([
   '#3d4c68', '#33446b', '#3e4b66', '#1d2838', '#f4f7fd', '#f6f7f9', '#e6e8ed', '#dfe6f3', '#dce5f6', '#dce3ef', '#b9c4d6',
   '#fffbf1', '#fdf1e2', // inner page banner, pale cream and pale apricot (Akshay, 24 Dec 2026)
 ]);
+/** Dark theme (docs/STYLE.md, "Dark theme"): the colours set by hand. Allowed only in ds/st-dark.css and a page's dark.css. */
+const DARK_FILES = /^assets\/(ds\/st-dark|css\/pages\/[^/]+\/dark|css\/site\/plain-dark)\.css$/;
+const DARK_PALETTE = new Set([
+  '#0b1120', '#0f182c', '#0d1529', '#101c3a', // the page, the quiet section, the footer, the core section
+  '#121d3a', '#172750', '#1c3166', '#233e80', '#24365f', // panels, light to strong, and the open tab
+  '#24489a', '#155463', // glows of the night sky
+  '#1e3f86', '#13444f', '#1d3778', // the same glows, softer, on the inner pages
+  '#162f7a', '#1b3c9c', // the banner of an inner page
+  '#4a6bb8', // a letter of MOVE not reached yet
+  '#8fb0ff', '#5b86ff', '#f1f4fa', '#f0b648', // links, active lines, headings, the yellow of a picture
+]);
 const STUDIO_EASINGS = new Set(['.6,0,.12,1']); // two tiles trading places
 const FORBIDDEN_COLOURS = new Map([
   ['#0e1726', 'near-black ink: use navy #172C50'], ['#0a0a0a', 'near-black ink: use navy #172C50'],
@@ -46,7 +57,7 @@ const EASINGS = new Set(['0.22,1,0.36,1', '.22,1,.36,1', '.32,.72,0,1', '0.32,0.
 
 type Hit = { rule: string; line: number; text: string };
 
-function checkCss(css: string, studio = false): Hit[] {
+function checkCss(css: string, studio = false, dark = false): Hit[] {
   const hits: Hit[] = [];
   const lineAt = (i: number) => css.slice(0, i).split('\n').length;
   const add = (rule: string, i: number, text: string) => hits.push({ rule, line: lineAt(i), text });
@@ -56,7 +67,7 @@ function checkCss(css: string, studio = false): Hit[] {
     const hex = m[0].toLowerCase();
     if (FORBIDDEN_COLOURS.has(hex)) add('colour-forbidden', m.index, `${m[0]}: ${FORBIDDEN_COLOURS.get(hex)}`);
     else if (![3, 4, 6, 8].includes(hex.length - 1)) continue;
-    else if (!PALETTE.has(hex.length === 9 ? hex.slice(0, 7) : hex) && !(studio && STUDIO_PALETTE.has(hex))) add('colour-off-palette', m.index, m[0]);
+    else if (!PALETTE.has(hex.length === 9 ? hex.slice(0, 7) : hex) && !(studio && STUDIO_PALETTE.has(hex)) && !(dark && (STUDIO_PALETTE.has(hex) || DARK_PALETTE.has(hex)))) add('colour-off-palette', m.index, m[0]);
   }
   for (const m of css.matchAll(/(?:^|[;{\s])color\s*:\s*#386af8\b/gi)) add('blue-text', m.index, 'Rokkun blue #386AF8 is never text: use #143DB2');
   for (const m of css.matchAll(/font-family\s*:\s*([^;}]+)/gi)) {
@@ -94,7 +105,7 @@ for (const f of files) {
     // inline styles: style={{ color: '#..' }} and <style> strings; convert camelCase keys to CSS
     src = [...src.matchAll(/style=\{\{([^}]*)\}\}/g)].map((m) => m[1].replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase().replace(/["']/g, '').replace(/,/g, ';')).join('\n');
   }
-  for (const h of checkCss(src, STUDIO_FILES.test(f))) {
+  for (const h of checkCss(src, STUDIO_FILES.test(f), DARK_FILES.test(f))) {
     const k = `${f} :: ${h.rule}`;
     now[k] = (now[k] ?? 0) + 1;
     (where[k] ??= []).push(`${f}:${f.endsWith('.tsx') ? '(inline style)' : h.line} ${h.rule}: ${h.text}`);

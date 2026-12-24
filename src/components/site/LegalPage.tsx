@@ -4,35 +4,13 @@
  */
 import { Fragment, type ReactNode } from 'react';
 import PageShell from './PageShell';
-import type { PagePlan } from './plan-types';
+import { plan } from './legal.plan';
 import type { LegalBlock, LegalDoc } from '@/content/legal/types';
 import { labels as L } from '@/content/legal/labels';
 import { offices } from '@/content/pages/contact';
 import { company, facts } from '@/content/site/company';
 import { href } from '@/lib/href';
 import { IS_PRODUCTION } from '@/lib/env';
-
-const plan: PagePlan = {
-  head: [
-    { kind: 'preconnect', href: 'https://fonts.googleapis.com' },
-    { kind: 'ext-css', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300..700&display=swap' },
-    { kind: 'css', src: 'ds/rokkun-ds.css', id: 'rokkun-ds' },
-    { kind: 'css', src: 'ds/rk-nav-css.css', id: 'rk-nav-css' },
-    { kind: 'css', src: 'ds/rk-foot.css', id: 'rk-foot' },
-    { kind: 'css', src: 'ds/rk-about.v-8ee84523.css', id: 'rk-about' },
-    { kind: 'css', src: 'css/site/legal.css', id: 'rk-legal' },
-  ],
-  body: [
-    { kind: 'header', fixed: true },
-    { kind: 'content', part: 0 },
-    { kind: 'footer' },
-    { kind: 'js', src: 'js/site/legal.js' },
-    { kind: 'js', src: 'ds/rk-about.js', id: 'rk-about-js' },
-    { kind: 'js', src: 'ds/rk-nav.js', id: 'rk-nav-js' },
-    { kind: 'css', src: 'ds/btn-hover-6f4a.css', id: 'btn-hover-6f4a' },
-    { kind: 'js', src: 'ds/btn-hover-6f4a.js', id: 'btn-hover-6f4a-js' },
-  ],
-};
 
 /** Turns **bold** and [label](route id or https address) into elements. */
 function rich(text: string): ReactNode {

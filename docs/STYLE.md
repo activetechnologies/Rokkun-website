@@ -146,6 +146,7 @@ Navy is for text. It is never a fill: not on buttons, tabs, tags or cards. The o
 | Page frame | two faint vertical lines at the edges of a 1152px frame; content sits 36px inside (1080px) |
 
 No plus signs where lines cross. Content never touches the vertical lines.
+- **The line under a link** is `var(--st-line)`, never a colour of its own. It is blue; on a strong blue surface it is white, in both themes, because blue on blue cannot be seen. Give the surface the class `st-on-blue` and every link in it follows (Akshay, 24 Dec 2026). `tests/hover-lines.spec.ts` measures every line on every page, also with the pointer on it.
 
 ## Type
 
@@ -250,6 +251,50 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
   hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template, and no arrow: people did not like it (Akshay, 24 Dec 2026). The
   name turns blue and a 1.5px blue line draws under it from the left, like every text link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
   item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
+
+## Dark theme
+
+On every page (24 Dec 2026). Layout, type, spacing, hovers and words are those of the light theme; only colours differ.
+
+**Who sees it.** The device decides, until the visitor presses the switch in the header (`ds/st-dark.js`); their choice is kept in the browser.
+A page without a dark theme stays light on every device and shows no switch.
+
+**How it is made.** `tools/build/dark.ts` reads a page's own stylesheets at build time and writes a dark copy of every colour rule, using the one
+colour map in `ds/st-dark-map.js`. The header and menu get theirs from the same map in the browser. So a change to a page's light styles reaches its
+dark theme by itself. Never write a dark rule for something the map can do: correct the map, and every page gains.
+
+**To give a page its dark theme**
+1. Set `dark: '<name of the page's folder>'` in its `plan.ts`. The tests then expect it: every page has the dark theme.
+2. Look at every section on desktop, tablet and phone, with hovers, tabs and pop-ups open.
+3. Write by hand only what the map cannot know: in `ds/st-dark.css` if more than one page has it, else in `assets/css/pages/<id>/dark.css`.
+4. A picture drawn on a canvas chooses its own colours: read `document.documentElement.dataset.theme` and listen for the `rk-theme` event (see `ds/st-field.js`).
+   Navy lines in a picture turn pale blue by themselves (`CANVAS` in `PageShell.tsx`). A picture made for a white page is dimmed in the page's `dark.css`.
+
+| Use | Light | Dark |
+|---|---|---|
+| Page and sections | white | `#0B1120` |
+| Quiet section | `#F1F6FF` | `#0F182C` |
+| White card | white | `#131C30`, with a thin light edge, because a shadow hardly shows |
+| Tinted panels, light to strong | `#EAF0FF` to `#B7CCFF` | `#162448`, `#172750`, `#1C3166`, `#233E80` |
+| Headings, names | navy | `#F1F4FA` |
+| Sentences; lead lines | `#4A5872`; `#3D4C68` | `#B9C4D8`; `#C5CFE0` |
+| Links, eyebrows, the active item | `#143DB2` | `#8FB0FF` |
+| Lines | navy at 12% | pale blue `#CDDBF7` at 15% |
+| Buttons | blue; on hover a white panel grows, blue words | white with a blue square; on hover a blue panel grows, white words |
+| Line under a link | blue; white on strong blue | lighter blue; white on strong blue |
+| Banner of an inner page | pale cream, turning to apricot | strong blue `#162F7A`, turning to `#1B3C9C`. A dark blue near the page's own looked like no banner at all; teal, violet, plum and graphite were tried and blue kept (Akshay, 24 Dec 2026) |
+| The deep blue hero, with its white button | | the same in both |
+
+- Safari can darken a site by itself (Adaptive Dark Mode, Safari 27.3). `PageShell` tells it not to: a page with our dark theme shows ours,
+  every other page stays light until it has one. Plain `color-scheme:light` does not stop it, only `light only` does.
+- What is open or chosen is lighter than what surrounds it, never darker.
+- Yellow stays a bright accent in a picture. It is never a large dark tint or a glow: on dark blue it turns brown.
+- Words on a yellow label stay navy. White words on a blue blend: the blend keeps its strong blues (`#143DB2` to `#386AF8`).
+- A pale green panel becomes a quiet sea green, a pale yellow one a blue.
+- A part in its own shadow root (the sample screens of What we build) gets its dark styles in the browser, from `ds/st-dark.js`.
+- A closing section is `#0B1120` behind its picture; the card on it is `#131C30`.
+- An animation between colours is repeated under its own name in the dark stylesheet, which is switched off in the light theme.
+- Text meets WCAG AA; `tests/dark.spec.ts` measures it on every page that has the theme.
 
 ## The homepage on phones (24 Dec 2026)
 
