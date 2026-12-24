@@ -414,13 +414,10 @@ export const content = {
       stillHaveAQuestion2: "Still have a question? Ask a specialist",
     },
     contact: {
-      relatedLead: "How we keep your data safe?",
       yourNextStep: "Your next step",
       startWithAConversation: "Start with a conversation.",
       tellUsWhatYou: "Tell us what you are building or fixing. A specialist will walk you through how we would run it, week by week, and what you would own at the end.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      wantTheStoryBehind: "Want the story behind Rokkun?",
-      ourStory: "Our story",
     },
   },
 } as const satisfies PageContent;

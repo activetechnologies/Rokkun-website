@@ -1,0 +1,126 @@
+/* Studio theme on the About pages (docs/STYLE.md): Our story, How we work, Trust and security, Life at Rokkun, Careers and Contact us.
+   It restyles the shared About kit (ds/rk-about.css, ds/rk-about-m.css, ds/rk-pop.css) and nothing else on the site loads it. Loaded after
+   ds/st-inner.css and ds/st-drift.css, before the page's own studio.css. A page picks its one coloured section and its one quiet section
+   with the classes st-core and st-quiet. */
+:root{--st-tint:#EAF0FF;--st-warm:#FFF1CF;--st-sky:#DAE5FF;--st-sun:#FFC44D;--st-strong:#C9D9FF;--st-pale:#F1F6FF;--ln:rgba(23,44,80,.12);--ab-p1:#DAE5FF;--ab-p2:#EAF0FF;--ab-p3:#DAE5FF;--ab-e:cubic-bezier(.22,1,.36,1);--ab-a:linear-gradient(90deg,#143DB2,#386AF8);--ab-c:0 0 0 1px rgba(23,44,80,.08),0 24px 48px -16px rgba(23,44,80,.16);--ab-s:'Space Grotesk',Arial,sans-serif;--ab-r-card:0;--ab-r-in:0}
+/* banner */
+html body .ab-hero{background:#FFFBF1}
+html body .ab-hero h1{font-weight:500;letter-spacing:-.04em}
+html body .ab-hero h1 span::after{display:none}
+html body .ab-hero h1{margin-top:16px}
+html body .ab-hb{margin-top:32px}
+/* sections: white, one hairline across the content between two white ones, never the old dashes or greys */
+html body section:is(.ab-band,.ab-faq){position:relative;padding:96px 0;background-color:#fff}
+html body section:is(.ab-band,.ab-faq)::before{content:"";position:absolute;top:0;left:50%;width:min(1080px,100% - 80px);height:1px;margin:0;border:0;background:var(--ln);transform:translateX(-50%)}
+html body .ab-hero+section::before,html body section:is(.st-core,.st-quiet)::before,html body section:is(.st-core,.st-quiet)+section::before{display:none}
+html body section.ab-band.st-core{background:radial-gradient(60% 75% at 100% 0,#A9CBFF 0,rgba(169,203,255,0) 100%),radial-gradient(55% 70% at 0 100%,#A8E6F2 0,rgba(168,230,242,0) 100%),radial-gradient(55% 65% at 100% 100%,#FFE7AE 0,rgba(255,231,174,0) 100%),radial-gradient(60% 60% at 0 0,#DCE9FF 0,rgba(220,233,255,0) 100%),#E6F1FF!important}
+html body section.ab-band.st-quiet{background:#F1F6FF!important}
+/* headings: small title, headline, lead line, all on one left edge */
+html body .ab-k.eb{display:block;margin:0 0 16px;font:500 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;color:#143DB2}
+html body section:not(#contact) .ab-h2.h2{margin:0;font:500 52px/1.12 var(--ab-s);letter-spacing:-.03em;color:#172C50}
+html body .ab-head.st-head{margin-bottom:48px!important}
+html body .ab-tag{padding:6px 10px;border-radius:0;background:#F7F8FB;box-shadow:inset 0 0 0 1px var(--ln)}
+html body section:is(.st-core,.st-quiet) .ab-tag{background:#fff}
+/* text links, round controls, cards */
+html body .ab-lk{font-size:16px}
+html body .ab-lk span{background-image:var(--ab-a)}
+html body .ab-rb{border-radius:0;background:#EAF0FF}
+html body .ab-rb svg{stroke:#143DB2}
+html body .ab-rb:hover:not(:disabled){background:#2456DE}
+html body .ab-card{box-shadow:var(--ab-c)}
+html body .ab-note{color:#4A5872}
+html body .rk-tick svg{stroke:#143DB2}
+/* questions */
+html body .rk-faq.ab-faq .fq-intro{max-width:360px}
+html body .rk-faq .fq-b{font-size:20px;letter-spacing:-.02em}
+html body .rk-faq .fq-a p{font-size:16px;color:#4A5872}
+html body .rk-faq .fq-a .lk{font-size:16px}
+html body .rk-faq .fq-i::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
+/* next step: a white card over the page's own pattern */
+html body .ab-close.ab-close{padding:96px 0;border:0;background:#fff}
+html body .ab-close.ab-close::after{display:none}
+html body .ab-close.ab-close .ab-w{max-width:min(1080px,100% - 80px);padding:64px 48px;border-radius:0;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1);grid-template-columns:minmax(0,1fr) 400px;align-items:start}
+html body .ab-close.ab-close h2{margin:0;font:500 36px/1.2 var(--ab-s);letter-spacing:-.03em}
+html body .ab-close.ab-close .ab-intro.st-lead{margin:30px 0 0!important}
+html body .ab-close.ab-close .btn{margin-top:24px}
+/* pop-ups and drawers, the chapter bar */
+html body :is(.rk-pop-p,.rk-pop-x,.abd,.abd-c,.abd-u,.abd-l em,.abm-st,.abm-op button,.abm-tk){border-radius:0}
+html body .rk-pop-h::before{border-radius:0}
+html body .rk-pop-x{background:#EAF0FF}
+html body .rk-pop-x::before,html body .rk-pop-x::after{background:#143DB2}
+html body .rk-pop-x:hover{background:#DAE5FF}
+html body .abd{background:#fff;box-shadow:0 0 0 1px var(--ln),0 12px 32px rgba(23,44,80,.14)}
+html body .abd-u{background:#EAF0FF}
+html body .abd-u svg{stroke:#143DB2}
+html body .abd-c:active .abd-u{background:#143DB2}
+html body #abDg stop{stop-color:#386AF8}html body #abDg stop:first-child{stop-color:#143DB2}
+html body .abd-r circle{stroke:#EAF0FF}html body .abd-r .pr{stroke:url(#abDg)}
+html body .abd-l a{font-size:16px}
+html body .abm{--G:linear-gradient(90deg,#143DB2,#386AF8)}
+html body .abm-st small{font-size:13px;color:#4A5872}
+/* a switch is a row of joined, square tabs: the open one has the blue line and navy words */
+html body .rk-sw.rk-sw{gap:0;padding:0;border:0;border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+@media (min-width:981px) and (max-width:1180px){html body section:not(#contact) .ab-h2.h2{font-size:40px}}
+@media (max-width:980px){
+html body section:is(.ab-band,.ab-faq){padding:64px 0}
+html body .ab-hero h1{letter-spacing:-.04em;margin-top:12px}
+html body .ab-k.eb{margin-bottom:12px}
+html body section:not(#contact) .ab-h2.h2{font-size:40px;line-height:1.1;letter-spacing:-.028em}
+html body .ab-head.st-head{margin-bottom:32px!important}
+html body .rk-faq.ab-faq .fq-intro{max-width:760px}
+html body .ab-close.ab-close{padding:64px 0}
+html body .ab-close.ab-close .ab-w{grid-template-columns:minmax(0,1fr);gap:0;padding:40px 32px}
+html body .ab-close.ab-close h2{font-size:28px;line-height:1.1}
+html body .ab-close.ab-close .ab-intro.st-lead{margin:16px 0 0!important}}
+@media (max-width:640px){
+html body section:is(.ab-band,.ab-faq)::before{width:calc(100% - 40px)}
+html body section:not(#contact) .ab-h2.h2{font-size:32px}
+html body .ab-close.ab-close .ab-w{max-width:calc(100% - 40px);padding:32px 20px}}
+/* the old warm greys behind whole sections are white here; the page's coloured and quiet sections name themselves */
+html body section:is(.ab-paper,.ab-soft,.soft,.ts-grey,.os-grey):not(.st-core,.st-quiet){background:#fff!important}
+/* every moving line that carried the old three colours */
+html body section:not(#_):not(#_):not(#_) :is(.rk-pick>li,.rk-pick>button,.rk-eg)::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
+html body:not(#_):not(#_) :is(.rk-sw>button,.rk-jt>button,.rk-row,.lp li)::before{background:var(--ab-a)}
+html body :is(.rk-il,.fq-il):is(a){background-image:var(--ab-a)}
+@media (hover:hover){html body section:not(#_):not(#_):not(#_) :is(li,div,a,button,article):is(.rk-hv,.rk-cell,.rc-l>li,.la-perks>li,.wcx-c,.hwy-st>div,.ct-of,.rgx-og>li){background-image:var(--ab-a)!important}}
+@media (max-width:980px){html body .fq-ask.ab-lk:not(#_){display:inline-block}}
+/* sizes on the shared scale */
+html body .rk-sw>button{font-size:13px}
+html body .abd-k,html body .abd-t span{font-size:13px}
+html body .rk-row-p p{font-size:16px}
+html body .rk-jt>button,html body .abm-op button{font-size:16px}
+html body .abm-st b{font-size:24px}
+html body .ab-hero h1,html body #top h1{font-weight:500}
+/* Next step: one section on every page, measured on the AI strategy page (Akshay, 24 Dec 2026). The box is 1080 by 448 with
+   64/48 inside. Label 12/600; headline 36 (28 on phones) 16px under it; lead 18/500, level with the headline; button 24px under the
+   lead; note 13, 14px under the button; links 16/500 under a thin line, 28px under the note, their question in 16/400. What stands in the box is in its
+   middle, with the same space above and below. Links always stand on the right, under the note (Akshay, 24 Dec 2026) */
+html body .ab-close.ab-close .ab-k{display:block;margin:0 0 16px;font-size:12px;font-weight:600;line-height:1}
+html body .ab-close.ab-close .btn .btn-lb{font-size:16px}
+html body .ab-close.ab-close .ab-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:#4A5872}
+@media (min-width:981px){
+html body .ab-close.ab-close{padding:96px 40px}
+html body .ab-close.ab-close .ab-w{box-sizing:border-box;width:100%;max-width:min(1080px,100% - 80px);min-height:448px;gap:56px;align-content:center}
+html.v-d body #contact.close{padding:96px 40px!important}
+html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;min-height:448px;padding-block:48px!important;align-content:center}
+html.v-d body #contact.close .nxc-k{display:grid;grid-template-columns:max-content max-content;gap:6px 10px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--ln);font-size:16px;line-height:22px}
+html.v-d body #contact.close .nxc-n{margin-bottom:0}
+html.v-d body #contact.close .btn .btn-lb{font-size:16px}}
+@media (max-width:980px){
+html body .ab-close.ab-close .ab-k{margin-bottom:12px}
+html body .ab-close.ab-close h2{letter-spacing:-.025em}
+html body .ab-close.ab-close .btn{width:auto;max-width:100%}
+html body .ab-close.ab-close .ab-note{margin-top:12px;line-height:1.45}}
+@media (max-width:640px){html body .ab-close.ab-close .ab-w{padding:32px 24px}}
+/* tabs beside or above a panel: names in Space Grotesk 500, 20px, the size of the tabs in What we do; grey until chosen, then navy */
+html body section :is(.rk-pick.rk-pick:not(#_):not(#_) [role=tab] :is(b,.t),.mvx-t.mvx-t b){font:500 20px/1.25 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.03em;color:#4A5872}
+html body section :is(.rk-pick.rk-pick:not(#_):not(#_) [role=tab]:is(:hover,[aria-selected=true]) :is(b,.t),.mvx-t.mvx-t:is(:hover,[aria-selected=true]) b){color:#172C50}
+/* hover: a pale blue tint and the blue line on top, the name slides 6px (docs/STYLE.md, Hover and motion). On a tinted section the tint is white */
+@media (hover:hover){
+html body section:not(#_):not(#_) :is(.hwh-c,.rk-cell,.wcx-c,.ct-of,.rc-l>li,.ts-inc li):hover{background-color:rgba(226,236,255,.55)}
+html body section:not(#_):not(#_) :is(.rk-pick>li,.rk-pick>button,.mvx-t,.ts-q-tabs>button:not(.on),.ct-needs label):hover{background-color:#F1F6FF}
+html body section:not(#_):not(#_) .ts-d:hover{background-color:#EAF0FF}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+html body section:not(#_):not(#_):not(#_) :is(.hwh-c:hover h3,.wcx-c:hover h3,.hwy-st>div:hover b,.os-pr li:hover h3,.ts-inc li:hover b,.la-ways li:hover h3,.la-hp:hover h3,.ct-ot a:hover b,.mvx-t:hover b,.rk-pick [role=tab]:hover :is(b,.t)){transform:translateX(6px)}}
+/* the blue line on a cell, a card or a tab runs from edge to edge (Akshay, 24 Dec 2026) */
+html body section :is(.la-hp,.as-ls li.cur,.obp-seg button,.ppx-aud button,.rk-sw>button,.hm-wl article,.ct-tabs button)::before,html body .rk-sw>button::before,html body section .ts-rg-b button.on::after{left:0!important;right:0!important}

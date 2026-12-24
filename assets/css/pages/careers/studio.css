@@ -1,0 +1,17 @@
+/* careers in the studio theme (docs/STYLE.md): what only this page has. The shared part is ds/st-about.css. */
+/* benefits: white panels on the coloured section, the drawings in blues */
+html body .cr-pn button{background:#fff;box-shadow:var(--ab-c)}
+html body .cr-pn-c{background:#F7F8FB;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .cr-pn-n{color:#143DB2;opacity:1}
+/* hiring steps */
+html body .cr-hp-card{background:#fff;box-shadow:var(--ab-c)}
+html body .cr-hp-q>div{background:#F7F8FB}
+html body .cr-hp-st{background:#EAF0FF;color:#143DB2}
+html body .cr-hp-ln .bg{stroke:var(--ln);stroke-dasharray:none}
+html body .cr-hp-you{background:#FFE7AE}html body .cr-hp-you::after{background:#FFE7AE}
+/* first year */
+html body .cr-fy-l{background:#DAE5FF!important}
+@media (max-width:640px){html body .cr-hp-q{background:#F7F8FB}html body .cr-hp-q>div{background:none;grid-template-columns:minmax(0,1fr)}}
+@media (max-width:980px){html body .cr-pn-c{background:none}html body .cr-hp-q>div{grid-template-columns:minmax(0,1fr)}}
+html body .cr-pn button:is(.p1,.p2,.p3){background:#fff}
+@media (min-width:981px){html body .cr-fy-when{font-size:min(7vw,92px)}}

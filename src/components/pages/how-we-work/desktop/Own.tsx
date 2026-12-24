@@ -8,14 +8,14 @@ export default function Own() {
     <section className="sec grey" id="own">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.own.yourCodeYourIP}
             </p>
             <h2 className="h2" data-rv="">{c.own.handoverStartsInWeek}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.own.codeAndIPAre}
+          <p className="st-lead" data-rv="">{c.own.codeAndIPAre}
           </p>
         </div>{" "}
         <div className="owx" id="owx" data-ow={"[[\"Week 1\", 0.04, \"Repositories in your accounts\", \"Code, prompts and test sets live in your repositories and cloud accounts from the first commit.\"], [\"Every sprint\", 0.3, \"Documents as we go\", \"Architecture notes, a decision log and metric definitions, updated with each release.\"], [\"Every review\", 0.52, \"Your engineers in the loop\", \"Your engineers review our pull requests and pair on the hard parts, so the knowledge moves across.\"], [\"Before go-live\", 0.74, \"Runbooks and monitoring\", \"How to run, watch and fix each system, written and tested before it goes live.\"], [\"At handover\", 0.96, \"Access and training\", \"Admin access moved to your people, credentials rotated, and training for the team that takes over.\"]]"} data-rv="">{" "}
@@ -25,8 +25,7 @@ export default function Own() {
             <svg className="owx-sv" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="owG" x1="0" x2="1">
-                  <stop offset="0" stopColor="#F2C894" />
-                  <stop offset=".5" stopColor="#7FD0D8" />
+                  <stop offset="0" stopColor="#143DB2" />
                   <stop offset="1" stopColor="#386AF8" />
                 </linearGradient>
                 <linearGradient id="owA" x1="0" x2="0" y1="0" y2="1">

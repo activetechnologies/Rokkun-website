@@ -7,10 +7,11 @@ const c = content.sections.top;
 export default function Top() {
   return (
     <section className="ab-hero" id="top">
+      <div className="st-drift" aria-hidden="true" />
       <div className="ab-w">
-        <span className="ab-k">{c.howWeWork}</span>
+        <span className="ab-k eb">{c.howWeWork}</span>
         <h1>{c.weMoveTheNumber} <span>{c.thatMatters}</span></h1>
-        <p className="ab-lead">{c.seniorEngineersWorkingSoftware}</p>
+        <p className="ab-lead st-lead">{c.seniorEngineersWorkingSoftware}</p>
         <div className="ab-hb">
           <a className="btn" href="/contact"><span className="btn-lb">{c.discussYourProject}</span><Arrow /></a>
         </div>

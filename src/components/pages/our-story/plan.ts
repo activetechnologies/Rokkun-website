@@ -2,6 +2,7 @@
 import type { PagePlan } from '@/components/site/plan-types';
 
 export const plan: PagePlan = {
+  "theme": "studio",
   "head": [
     {
       "kind": "preconnect",
@@ -9,7 +10,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "ext-css",
-      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300..700&display=swap"
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
     },
     {
       "kind": "css",
@@ -116,6 +117,31 @@ export const plan: PagePlan = {
       "kind": "js",
       "src": "ds/btn-hover-6f4a.js",
       "id": "btn-hover-6f4a-js"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-inner.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-drift.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-about.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/our-story/studio.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-lead.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-faq.css",
+      "media": "(min-width:981px)"
     }
   ]
 };

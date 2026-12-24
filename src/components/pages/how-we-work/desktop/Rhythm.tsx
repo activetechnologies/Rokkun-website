@@ -8,14 +8,14 @@ export default function Rhythm() {
     <section className="sec" id="rhythm">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.rhythm.theRhythm}
             </p>
             <h2 className="h2" data-rv="">{c.rhythm.youSeeWorkingSoftware}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.rhythm.aSteadyRhythmSet}
+          <p className="st-lead" data-rv="">{c.rhythm.aSteadyRhythmSet}
           </p>
         </div>{" "}
         <div className="rhx" id="rhx" data-rh={"[{\"m\": \"demo\", \"w\": \"Your sponsor or product owner, our tech lead\", \"t\": \"The weekly report\"}, {\"m\": \"stand\", \"w\": \"The team, and your product owner when it helps\", \"t\": \"Blockers raised the same day\"}, {\"m\": \"plan\", \"w\": \"Your product owner, our tech lead and engineers\", \"t\": \"An agreed sprint plan\"}, {\"m\": \"rel\", \"w\": \"Our engineers, with your sign-off\", \"t\": \"Release notes your team can read in minutes\"}, {\"m\": \"steer\", \"w\": \"Your sponsor, our engagement lead\", \"t\": \"Decisions, logged\"}]"}>{" "}
