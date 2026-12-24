@@ -26,6 +26,8 @@ export default function Faq() {
           <div id="ftabs" hidden />
           <div className="fq-list" id="faqList" />
         </div>{" "}
+      </div>{" "}
+      <div className="wrap">
         <div className="fq-card" data-rv="">{" "}
           <div>
             <p className="fq-lbl">{c.faq.theRightFitWhen}

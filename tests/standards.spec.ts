@@ -143,6 +143,7 @@ for (const w of widths) {
           const list = l.closest('section')!.querySelector<HTMLElement>('.fq-list')!;
           if (getComputedStyle(l).position !== 'sticky') add('faq-still', l, 'the headline column does not stay in place');
           if (list.offsetHeight - l.offsetHeight < 200) add('faq-still', l, `only ${list.offsetHeight - l.offsetHeight}px of movement, should be 200px or more`);
+          if (l.parentElement!.querySelector('.fq-card')) add('faq-still', l, 'the card stands in the same block, so the headline slides over it');
         }
 
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between

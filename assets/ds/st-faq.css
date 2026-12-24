@@ -1,7 +1,7 @@
 /* Studio theme: the FAQ moves as you scroll (docs/STYLE.md). The headline, the lead line and the link stay in place
-   while the questions pass beside them, so that column holds nothing else. The "right fit" card stands under both, in two columns. */
-html.v-d body #faq .fq-grid{row-gap:48px}
+   while the questions pass beside them, so that column holds nothing else. The "right fit" card stands under both, in two columns.
+   It is a block of its own after .fq-grid: inside the grid, the headline would slide over it at the end. */
 html.v-d body #faq .fq-left{position:sticky;top:176px;align-self:start}
-html.v-d body #faq .fq-card{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+html.v-d body #faq .fq-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px}
 html.v-d body #faq .fq-card>div{padding:28px 32px}
 html.v-d body #faq .fq-card>div+div{border-top:0;border-left:1px solid var(--ln)}
