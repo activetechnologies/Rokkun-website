@@ -8,7 +8,7 @@ import type { PageContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Digital twin for operations · Rokkun",
-    description: "We modernise PHP, .NET and Java applications in stages. The old system runs until the new one is proven, your data moves across checked, and you own the result.",
+    description: "A live model of how work moves across your teams and systems, built from records you already keep. See how work runs, and test a change first.",
   },
   sections: {
     top: {
@@ -569,16 +569,15 @@ export const content = {
       seeThePlan: "See the plan",
     },
     contact: {
-      relatedLead: "Data not ready yet?",
       yourNextStep: "Your next step",
       startWithOneWorkflow: "Start with one workflow.",
-      bringUsTheWork: "Bring us the work that keeps you waiting. A pilot needs four things from you:",
+      bringUsTheWork: "Bring us the work that keeps you waiting.",
+      aPilotNeeds: "A pilot needs four things from you:",
       oneProcessOwner: "One process owner",
       oneDecisionToInvestigate: "One decision to investigate",
       theSystemRecordsBehind: "The system records behind it",
       anAgreedMeasureOf: "An agreed measure of success",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      twinForMachines: "Twin for machines?",
       digitalTwinForPhysical: "Digital twin for physical assets",
     },
     dk: {

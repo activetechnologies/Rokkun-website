@@ -14,12 +14,12 @@ export default function Trust() {
   return (
     <section className="ab-band os-band" id="trust">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{t.certifiedAndCompliant}</span>
-            <h2 className="ab-h2">{t.checkedByOthersNot}</h2>
+            <span className="ab-k eb">{t.certifiedAndCompliant}</span>
+            <h2 className="ab-h2 h2">{t.checkedByOthersNot}</h2>
           </div>
-          <p className="ab-intro">{t.independentCertificationForHow}</p>
+          <p className="ab-intro st-lead">{t.independentCertificationForHow}</p>
         </div>
         <div className="sm-ce" data-rv="">
           <ul className="sm-se" id="smSe">

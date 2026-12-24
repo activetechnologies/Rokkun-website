@@ -9,11 +9,11 @@ export default function Roles() {
       <div className="ab-w">{" "}
         <div className="cr-rh">{" "}
           <div data-rv="">
-            <span className="ab-k">{c.roles.openRoles}
+            <span className="ab-k eb">{c.roles.openRoles}
             </span>
-            <h2 className="ab-h2">{c.roles.findTheRoleThat}
+            <h2 className="ab-h2 h2">{c.roles.findTheRoleThat}
             </h2>{" "}
-            <p className="ab-intro">{c.roles.everyRoleWorksOn}
+            <p className="ab-intro st-lead">{c.roles.everyRoleWorksOn}
             </p>
           </div>{" "}
           <div className="cr-con" id="match" data-rv="">{" "}

@@ -21,12 +21,12 @@ export default function Moments() {
   return (
     <section className="ab-band" id="moments">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{m.outsideTheSprint}</span>
-            <h2 className="ab-h2">{m.festivalDaysAndCricket}</h2>
+            <span className="ab-k eb">{m.outsideTheSprint}</span>
+            <h2 className="ab-h2 h2">{m.festivalDaysAndCricket}</h2>
           </div>
-          <p className="ab-intro">{m.weCelebrateTogetherAt}</p>
+          <p className="ab-intro st-lead">{m.weCelebrateTogetherAt}</p>
         </div>
         <div className="lm-ph" id="lmPh">
           {[0, 1, 2, 3, 4, 5].map((i) => <Photo key={i} i={i} />)}

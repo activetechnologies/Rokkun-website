@@ -50,7 +50,7 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
   const body = (it: BodyItem, i: number): ReactNode => {
     switch (it.kind) {
       case 'header': return <SiteHeader key={i} fixed={it.fixed} deep={it.deep} />;
-      case 'footer': return <SiteFooter key={i} contactPage={routeId === 'contact'} wordmark={plan.theme === 'studio'} />;
+      case 'footer': return <SiteFooter key={i} wordmark={plan.theme === 'studio'} />;
       case 'layout': {
         const parts = it.variant === 'desktop' ? desktop : mobile;
         return <template key={i} id={it.variant === 'desktop' ? 'rk-vd' : 'rk-vm'}>{parts?.map((P, k) => <P key={k} />)}</template>;

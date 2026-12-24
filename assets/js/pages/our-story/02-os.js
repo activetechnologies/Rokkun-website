@@ -34,7 +34,7 @@ if (window.RK && RK.faq) RK.faq($('#faqList'), [
 (function (c) { if (!c) return; const x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1); let W, H, on = false, raf = 0, R = [], last = 0, acc = 0, F = null;
   function seed() { R = []; const gap = W < 700 ? 44 : 56, n = Math.ceil(H / gap) + 1; for (let i = 0; i < n; i++) R.push({ y: (i + .5) * gap, o: (i * 37) % 60, v: (i % 2 ? 1 : -1) * (.006 + .002 * (i % 3)) }); F = null }
   function link(px, py, horiz, a, grad) { const w = horiz ? 26 : 16, h = horiz ? 12 : 8; x.beginPath(); x.ellipse(px, py, w / 2, h / 2, 0, 0, Math.PI * 2); x.lineWidth = horiz ? 1.6 : 1.4;
-    if (grad) { const g = x.createLinearGradient(px - w / 2, 0, px + w / 2, 0); g.addColorStop(0, '#F2C894'); g.addColorStop(.5, '#7FD0D8'); g.addColorStop(1, '#386AF8'); x.strokeStyle = g; x.globalAlpha = a } else { x.strokeStyle = 'rgba(23,44,80,' + a + ')'; x.globalAlpha = 1 }
+    if (grad) { const g = x.createLinearGradient(px - w / 2, 0, px + w / 2, 0); g.addColorStop(0,'#143DB2'); g.addColorStop(1, '#386AF8'); x.strokeStyle = g; x.globalAlpha = a } else { x.strokeStyle = 'rgba(23,44,80,' + a + ')'; x.globalAlpha = 1 }
     x.stroke(); x.globalAlpha = 1 }
   function size() { const b = c.getBoundingClientRect(); W = b.width; H = b.height; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); seed(); if (RM || !on) draw() }
   function draw() { x.clearRect(0, 0, W, H); R.forEach(r => { const step = 20, start = -((r.o % step) + step); for (let i = 0; i * step + start < W + step; i++) { const px = start + i * step, horiz = i % 2 === 0, forging = F && F.r === r;

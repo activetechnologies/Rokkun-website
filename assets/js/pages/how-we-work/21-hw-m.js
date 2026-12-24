@@ -267,7 +267,7 @@
       x.strokeStyle = 'rgba(23,44,80,.07)'; x.lineWidth = 1; x.stroke();
       if (!k.g) return;
       var g = x.createLinearGradient(k.x - 9, 0, k.x + 9, 0);
-      g.addColorStop(0, '#F2C894'); g.addColorStop(.5, '#7FD0D8'); g.addColorStop(1, '#386AF8');
+      g.addColorStop(0,'#143DB2'); g.addColorStop(1, '#386AF8');
       box(k.x - 7, k.y - 7, 14, 4); x.globalAlpha = k.g; x.strokeStyle = g; x.lineWidth = 1.5; x.stroke(); x.globalAlpha = 1;
     });
   }

@@ -5,17 +5,17 @@ const c = content.sections;
 
 export default function Ways() {
   return (
-    <section className="sec grey" id="ways">{" "}
+    <section className="sec grey st-core" id="ways">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.ways.waysToWorkWith}
             </p>
             <h2 className="h2" data-rv="">{c.ways.fourWaysToWork}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.ways.fourWaysToWork2}
+          <p className="st-lead" data-rv="">{c.ways.fourWaysToWork2}
           </p>
         </div>{" "}
         <div className="wcx" id="wcx">

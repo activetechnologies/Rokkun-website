@@ -13,16 +13,6 @@ export default function Contact() {
           </p>
           <h2>{c.contact.whichMachineOrLine}
           </h2>
-          <p className="nxc-k">
-            <span>{c.contact.twinForAWhole}
-            </span>
-            <a href="/digital-twins/operations" className="lk">
-              <span>{c.contact.digitalTwinForBusiness}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-          </p>
         </div>{" "}
         <div className="nxc-r">{" "}
           <p className="nxc-t st-lead">{c.contact.tellUsWellLook}
@@ -39,6 +29,14 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
+          </p>{" "}
+          <p className="nxc-k">
+            <a href="/digital-twins/operations" className="lk">
+              <span>{c.contact.digitalTwinForBusiness}
+              </span>{" "}
+              <b aria-hidden="true">{"→"}
+              </b>
+            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

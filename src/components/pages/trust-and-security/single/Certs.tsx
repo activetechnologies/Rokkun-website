@@ -5,16 +5,16 @@ const c = content.sections;
 
 export default function Certs() {
   return (
-    <section className="ab-band ts-grey" id="certs">{" "}
+    <section className="ab-band ts-grey st-core" id="certs">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.certs.certificationsAndCompliance}
+            <span className="ab-k eb">{c.certs.certificationsAndCompliance}
             </span>
-            <h2 className="ab-h2">{c.certs.whatWeHoldWhat}
+            <h2 className="ab-h2 h2">{c.certs.whatWeHoldWhat}
             </h2>
           </div>{" "}
-          <p className="ab-intro">{c.certs.threeDifferentPromisesKept}
+          <p className="ab-intro st-lead">{c.certs.threeDifferentPromisesKept}
           </p>
         </div>{" "}
         <div className="ts-rg" data-rv="">
