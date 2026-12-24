@@ -190,7 +190,7 @@ var VZ={};
 /* Next step: data mosaic behind the card (same as page 2 desktop) */
 (function(){var sec=$('#contact'),cv=$('#mosaic');if(!cv||!cv.getContext)return;var cx=cv.getContext('2d');
  var C=['#FFE6C7','#F2C894','#CDEFF3','#7FD0D8','#CCDDFF','#A9C2FC','#7FA6FB','#386AF8'],S=14,G=8,W,H,tiles=[],t0=0,vis=false,raf=0;
- function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.fill()}
+ function rr(x,y,w,h){cx.fillRect(x,y,w,h)}
  function build(){var dpr=Math.min(2,devicePixelRatio||1);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);tiles=[];
   var c=$('.nx-c',sec).getBoundingClientRect(),r=sec.getBoundingClientRect(),mx=(c.left+c.right)/2-r.left,my=(c.top+c.bottom)/2-r.top,md=Math.hypot(W/2,H/2);
   for(var y=4;y<H;y+=S+G)for(var x=4;x<W;x+=S+G){var d=Math.hypot(x-mx,y-my),near=1-Math.min(1,d/md),q=Math.random();
@@ -198,7 +198,7 @@ var VZ={};
  function draw(now){if(!t0)t0=now;var sw=RM?3:(now-t0)/1000*.7,busy=false;cx.clearRect(0,0,W,H);
   tiles.forEach(function(p){var ap=Math.min(1,Math.max(0,(sw-p.st)*2.2));if(ap<1)busy=true;var a=p.a*ap;
    if(!RM&&ap>=1){if(Math.random()<.0007)p.f=1;if(p.f>0){a=Math.min(.8,a+p.f*.4);p.f-=.018}}
-   if(a<=0)return;cx.globalAlpha=a;cx.fillStyle=p.col;var z=S*(.6+.4*ap),o=(S-z)/2;rr(p.x+o,p.y+o,z,z,4)});
+   if(a<=0)return;cx.globalAlpha=a;cx.fillStyle=p.col;var z=S*(.6+.4*ap),o=(S-z)/2;rr(p.x+o,p.y+o,z,z)});
   cx.globalAlpha=1;if(!RM&&(vis||busy))raf=requestAnimationFrame(draw)}
  build();var rt,lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(function(){build();if(!vis)draw(performance.now())},150)});
  if(RM){draw(performance.now());return}

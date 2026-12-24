@@ -69,11 +69,13 @@ const ABOUT = ['/about/our-story', '/about/how-we-work', '/about/trust-and-secur
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
   '/digital-twins/physical-assets', '/digital-twins/operations',
+  '/ai-first-software/build', '/ai-first-software/modernise',
   ...ABOUT]);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
   '/digital-twins/physical-assets', '/digital-twins/operations',
+  '/ai-first-software/build', '/ai-first-software/modernise',
   ...ABOUT]);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },

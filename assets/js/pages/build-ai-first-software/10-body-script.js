@@ -51,41 +51,6 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
  const msg=['Tick the ones you recognise.','One sign. Worth a conversation.','2 of 5. Custom software is likely to pay back.','3 of 5. Custom software is likely to pay back.','4 of 5. Custom software is likely to pay back.','5 of 5. Custom software is likely to pay back.'];
  bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');const k=bs.filter(x=>x.getAttribute('aria-checked')==='true').length;segs.forEach((s,i)=>s.classList.toggle('on',i<k));t.textContent=msg[k];cta.classList.toggle('show',k>=2)}))})();
 
-/* 4. bento offerings */
-(()=>{const tiles=$$('#bento .bt');
- tiles.forEach(t=>new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){t.classList.add('seen');ob.disconnect()}}),{threshold:.3}).observe(t));
- tiles.forEach(t=>{t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
-  const btn=t.querySelector('.bt-more'),x=t.querySelector('.bt-x');
-  const set=o=>{t.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('i').textContent=o?'−':'+';if(o&&innerWidth>760)setTimeout(()=>x.focus(),300)};
-  btn.addEventListener('click',()=>set(!t.classList.contains('open')));x.addEventListener('click',()=>{set(false);btn.focus()});
-  t.addEventListener('keydown',e=>{if(e.key==='Escape'&&t.classList.contains('open')){set(false);btn.focus()}})});
- const vis=new Map();const watch=(el,on,off)=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vis.get(el)){vis.set(el,1);on()}else if(!e.isIntersecting&&vis.get(el)){vis.set(el,0);off&&off()}}),{threshold:.2}).observe(el);
- const count=(el,to,ms)=>{if(RM){el.textContent=(+to).toLocaleString('en-US');return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- /* 01 portal and app, in sync */
- const g1=$('.g1');let g1t=null,g1k=0;const g1set=k=>{$$('.g1 .g1-st').forEach(ol=>[...ol.children].forEach((li,i)=>{li.classList.toggle('on',i<=k);li.classList.toggle('cur',i===k)}));};
- watch(g1,()=>{g1k=0;g1set(0);if(RM){g1set(2);return}clearInterval(g1t);g1t=setInterval(()=>{g1k=(g1k+1)%4;g1set(g1k)},1600)},()=>clearInterval(g1t));
- /* 02 approval board */
- const g2=$('.g2'),mv=$('.g2-mv'),cols=$$('.g2-c');let g2t=[];
- const moveTo=c=>{const a=mv.getBoundingClientRect();cols[c].insertBefore(mv,cols[c].children[1]||null);const b=mv.getBoundingClientRect();if(!RM)mv.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'})};
- const g2run=()=>{g2t.forEach(clearTimeout);g2t=[];mv.className='g2-card g2-mv';moveTo(0);
-  if(RM){mv.classList.add('s3');moveTo(2);return}
-  g2t.push(setTimeout(()=>mv.classList.add('s1'),700));
-  g2t.push(setTimeout(()=>{mv.classList.replace('s1','s2');moveTo(1)},1900));
-  g2t.push(setTimeout(()=>{mv.classList.replace('s2','s3');moveTo(2)},3500));
-  g2t.push(setTimeout(g2run,6500))};
- watch(g2,g2run,()=>g2t.forEach(clearTimeout));
- /* 03 agent reviews a contract */
- const g3=$('.g3'),hs=$$('.g3-ln i.h'),st=$$('.g3-ag li'),ap=$('.g3-ap');let g3t=[];
- const g3run=()=>{g3t.forEach(clearTimeout);g3t=[];g3.classList.remove('run');hs.forEach(h=>h.classList.remove('on'));st.forEach(s=>s.classList.remove('on'));ap.classList.remove('on');
-  if(RM){hs.forEach(h=>h.classList.add('on'));st.forEach(s=>s.classList.add('on'));ap.classList.add('on');return}
-  void g3.offsetWidth;g3.classList.add('run');
-  hs.forEach((h,i)=>g3t.push(setTimeout(()=>h.classList.add('on'),500+i*700)));
-  st.forEach((s,i)=>g3t.push(setTimeout(()=>s.classList.add('on'),700+i*750)));
-  g3t.push(setTimeout(()=>ap.classList.add('on'),700+st.length*750));
-  g3t.push(setTimeout(g3run,700+st.length*750+3500))};
- watch(g3,g3run,()=>g3t.forEach(clearTimeout));
-})();
-
 /* 6. reuse blocks */
 (()=>{const r=$('#ig');if(!r)return;once(r,()=>r.classList.add('in'),.3)})();
 
@@ -97,17 +62,6 @@ let fg=0;function drawFaq(g){fg=g;$('#ftabs').innerHTML=FQ.map((f,j)=>`<button c
 $('#ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)drawFaq(+b.dataset.g)});drawFaq(0);
 $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.parentElement,open=!a.classList.contains('open');$$('#faqList .acc').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(open){a.classList.add('open');b.setAttribute('aria-expanded','true')}});
 
-/* page 5 v4 */
-(()=>{const card=$('#qlp');if(!card)return;const bs=$$('.ql-list button');
- const S='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>';
- const V=[
- ['<p class="k">Release 12</p><ul><li>AI drafted code and tests<s>Done</s></li><li>Reviewed by a senior engineer<s>Approved</s></li><li>Automated tests<s>All passed</s></li><li>Documentation updated<s>Done</s></li></ul>',['AI drafts code, tests and documentation','A senior engineer reviews every change','You get software sooner, at lower cost']],
- ['<p class="k">Search your orders</p><div class="q">'+S+'Which orders are late this week?</div><p class="a">Three orders are late, all from one supplier. Two customers have already been told.</p>',['People ask in plain English','Documents and photos are read automatically','Predictions appear where decisions are made']],
- ['<p class="k">Agent drafted</p><p class="t">Refund £120 to Harbour Foods for the late delivery</p><div class="btns"><span class="y">Approve</span><span>Edit</span></div>',['An agent drafts the change','A person approves what matters','Every action is logged']],
- ['<p class="k">Ready for what\'s next</p><ul><li>CRM and ERP<s>Connected</s></li><li>Permissions<s>Set per role</s></li><li>Activity log<s>Every action</s></li><li>APIs for new agents<s>Ready</s></li></ul>',['Secure APIs from the first release','Permissions defined for each role','A full record of what every user and agent did']]];
- const set=i=>{bs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));const v=V[i];
-  card.innerHTML=`<div class="ql-art"><div class="ql-ui" role="img" aria-label="Illustration">${v[0]}</div></div><ol class="ql-flow">${v[1].map((t,k)=>`<li><b>0${k+1}</b>${t}</li>`).join('')}</ol>`};
- bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)})();
 /* lower-risk table: labels for phone layout */
 (()=>{const h=$$('.qt-hd span');$$('.qt-r:not(.qt-hd)').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.h=h[i].textContent}))})();
 
@@ -115,7 +69,7 @@ $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if
 /* closing: horizontal bars, flowing (page 5) */
 (()=>{const sec=$('#contact'),cv=$('#mosaic');if(!cv)return;const cx=cv.getContext('2d');
  let W,H,rows=[],vis=false,raf=0,t0=0,last=0,grad;
- const rr=(x,y,w,h)=>{if(w<=1)return;const r=Math.min(h/2,w/2);cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();cx.fill()};
+ const rr=(x,y,w,h)=>{if(w>1)cx.fillRect(x,y,w,h)};
  function build(){const d=Math.min(2,devicePixelRatio||1);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);rows=[];
   const c=sec.querySelector('.card').getBoundingClientRect(),r=sec.getBoundingClientRect(),cl=c.left-r.left,cr=c.right-r.left;
   grad=cx.createLinearGradient(0,0,W,0);const e1=Math.max(.05,Math.min(.45,cl/W)),e2=Math.min(.95,Math.max(.55,cr/W));[[0,'#F2C894'],[e1*.55,'#7FD0D8'],[e1,'#386AF8'],[e2,'#386AF8'],[1-(1-e2)*.55,'#7FD0D8'],[1,'#F2C894']].forEach(g=>grad.addColorStop(g[0],g[1]));
