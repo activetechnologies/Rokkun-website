@@ -7,14 +7,14 @@
   const g = c.getContext('2d'), card = s.querySelector('.nxc,.nx-c'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const WARM = ['#FFDDB0', '#F6CF9C', '#FFE6C7'], SEA = ['#A5E0E6', '#7FD0D8', '#CDEFF3'], SKY = ['#CCDDFF', '#A9C2FC', '#BFD3FF'], BLUE = ['#7FA6FB', '#386AF8', '#5C87FA'];
   const LAG = 0.7, REST = '#EEF3FE';
-  let W = 0, H = 0, tw, th, px, py, mid, reach, open, cols = [], rows = 0, t0 = 0, last = 0, on = false, raf = 0;
+  let W = 0, H = 0, tw, th, px, py, mid, cols = [], rows = 0, t0 = 0, last = 0, on = false, raf = 0;
   const m = { x: 0, k: 0 }, a = { x: 0, k: 0 }, b = { x: 0, k: 0 };
   const pick = l => l[Math.floor(Math.random() * l.length)];
   const build = () => {
     const d = Math.min(devicePixelRatio || 1, 2), big = W > 980, r = s.getBoundingClientRect(), k = card.getBoundingClientRect();
     c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
     tw = big ? 24 : 18; th = big ? 8 : 7; px = tw + (big ? 8 : 7); py = th + (big ? 8 : 7);
-    mid = H / 2; reach = H / 2; open = Math.max(0, Math.min(k.top - r.top, r.bottom - k.bottom)); rows = Math.ceil(reach / py);
+    mid = (k.top + k.bottom) / 2 - r.top; const half = k.height / 2; rows = Math.ceil(Math.max(mid, H - mid) / py);
     const n = Math.ceil(W / px / 2) + 1; cols = [];
     for (let i = -n; i <= n; i++) {
       const e = Math.min(1, Math.abs(i * px) / (W / 2)), tiles = [];
@@ -24,8 +24,9 @@
       }
       /* above the card the wave never falls behind it; away from the card's sides it may, on a slope */
       const x = W / 2 + i * px, away = Math.max(0, k.left - r.left - x, x - (k.right - r.left)) / (big ? 300 : 160), n0 = Math.min(1, away), ease = n0 * n0 * (3 - 2 * n0);
-      const near = reach - open * 0.72, low = near + (reach * 0.3 - near) * ease;
-      cols.push({ x, e, tiles, low, high: reach * (0.98 - 0.06 * ease) });
+      /* [lowest, highest] above the card, then below it: the room there can differ */
+      const span = room => { const near = half + (room - half) * 0.28; return [near + (room * 0.3 - near) * ease, room * (0.98 - 0.06 * ease)]; };
+      cols.push({ x, e, tiles, up: span(mid), down: span(H - mid) });
     }
   };
   /* 0 to 1: how high the wave stands at x */
@@ -36,11 +37,11 @@
   };
   const side = (up, t, p, grow) => {
     for (const q of cols) {
-      const g0 = Math.min(1, Math.max(0, grow * 1.8 - q.e * 0.8)), top = (q.low + (q.high - q.low) * wave(q.x, t, p)) * g0 * (2 - g0);
+      const g0 = Math.min(1, Math.max(0, grow * 1.8 - q.e * 0.8)), [low, high] = up ? q.up : q.down, top = (low + (high - low) * wave(q.x, t, p)) * g0 * (2 - g0);
       for (let j = 0; j < rows; j++) {
         const y = py / 2 + j * py, f = Math.min(1, Math.max(0, (top - y) / py + 0.5)), yy = up ? mid - y - th / 2 : mid + y - th / 2;
         if (f < 1) { g.globalAlpha = 1; g.fillStyle = REST; g.fillRect(q.x - tw / 2, yy, tw, th); }
-        if (f > 0) { g.globalAlpha = f * Math.max(0.42, 1 - (top - y) / (reach * 0.75)); g.fillStyle = q.tiles[j]; g.fillRect(q.x - tw / 2, yy, tw, th); }
+        if (f > 0) { g.globalAlpha = f * Math.max(0.42, 1 - (top - y) / ((up ? mid : H - mid) * 0.75)); g.fillStyle = q.tiles[j]; g.fillRect(q.x - tw / 2, yy, tw, th); }
       }
     }
     g.globalAlpha = 1;
