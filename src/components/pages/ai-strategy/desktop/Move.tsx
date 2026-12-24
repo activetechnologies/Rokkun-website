@@ -7,7 +7,7 @@ export default function Move() {
     <section className="sec" id="move">
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
-        <div className="head st-half">
+        <div className="head st-head">
           <div>
             <p className="eb" data-rv="">{c.eyebrow}</p>
             <h2 className="h2" data-rv="">{c.title}</h2>

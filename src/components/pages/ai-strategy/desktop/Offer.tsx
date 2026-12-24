@@ -9,7 +9,7 @@ export default function Offer() {
   return (
     <section className="sec st-core" id="offer">{" "}
       <div className="wrap">{" "}
-        <div className="head st-third">{" "}
+        <div className="head st-head">{" "}
           <div style={{ "maxWidth": "720px" }}>
             <p className="eb" data-rv="">{c.offer.whatWeDo}
             </p>

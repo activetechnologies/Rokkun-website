@@ -8,7 +8,7 @@ export default function Gap() {
     <section className="sec grey" id="gap">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head rk-sh1 st-third">
+        <div className="head rk-sh1 st-head">
           <div>
             <p className="eb" data-rv="">{c.gap.theExecutionGap}
             </p>

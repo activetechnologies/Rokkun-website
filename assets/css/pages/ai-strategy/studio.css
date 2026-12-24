@@ -73,8 +73,10 @@ html.v-d #waysList .way h3{margin:0;letter-spacing:-.03em;color:#172C50;transfor
 html.v-d #waysList .w-d{margin:12px 0 0;padding:0 32px;line-height:1.5;color:#4A5872}
 html.v-d #waysList .w-ft{padding:20px 32px}
 html.v-d #waysList .way::after{background:linear-gradient(90deg,#143DB2,#386AF8)}
-/* the column text under these headlines sits 32px in (ds/st-lead.css) */
-html.v-d :is(#offer,#ways) .st-third{--in:32px}
+/* where to start: the way to the self-check on one line under the headline */
+html.v-d body section#ways .sh1-r .scbtn>span{display:inline!important}
+html.v-d body section#ways#ways .sh1-r .scbtn>span>span{display:inline!important}
+html.v-d body section#ways#ways .sh1-r .scbtn>span>span+span{margin-left:8px}
 html.v-d #engagement{--up:0px}
 /* outcomes: the roles as joined square tabs */
 html.v-d #outcomes .media{padding:0!important;overflow:visible!important;background:none!important}
