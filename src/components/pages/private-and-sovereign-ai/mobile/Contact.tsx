@@ -8,14 +8,14 @@ const c = content.sections;
 export default function Contact() {
   return (
     <section className="nx svc-m" id="contact" data-ch="Your next step">{" "}
-      <canvas className="svc-c" id="svcC" aria-hidden="true" />{" "}
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />{" "}
       <div className="w">
         <div className="nx-c rv">
           <span className="eb">{c.contact.yourNextStep}
           </span>
           <h2 className="h2 kt">{c.contact.bringUsOneAI}
           </h2>
-          <p className="ld">{c.contact.wellTellYouWhich}
+          <p className="ld st-lead">{c.contact.wellTellYouWhich}
           </p>
           <a className="btn" href="/contact">
             <span className="btn-lb">{c.top.discussYourProject}

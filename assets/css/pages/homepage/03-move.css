@@ -64,3 +64,14 @@
 @media (min-width:641px) and (max-width:980px){.mwc svg{height:62%}}
 @media (max-width:980px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.mwc>li{position:sticky;top:calc(var(--hd) + 16px)}}
 @media (prefers-reduced-motion:reduce){.mwc *{transition:none!important}}
+
+/* the way to outcome-based pricing: beside the panels it stands on their bottom edge, under them on tablets and phones */
+.B .ent .obl{padding-top:16px;border-top:1px solid #C9D3E6}
+.B .ent .obl p{margin:0 0 8px;text-wrap:balance;color:var(--ink);font:400 16px/1.5 Inter,Arial,sans-serif}
+html .B .ent .obl a.lk{font-size:16px}
+@media (min-width:981px){.mst>.mh{grid-area:1/1}
+.mst>.mwc{grid-area:1/2}
+.B .ent .obl{position:relative;z-index:2;grid-area:1/1;align-self:end}}
+@media (max-width:980px){.B .ent .obl{margin-top:32px}}
+@media (max-width:400px){html .B .ent .obl a.lk{display:block;width:auto;max-width:17em;text-wrap:balance}
+html .B .ent .obl a.lk>*{display:inline}}

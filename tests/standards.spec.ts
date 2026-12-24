@@ -67,13 +67,13 @@ const SIZES = {
 const ABOUT = ['/about/our-story', '/about/how-we-work', '/about/trust-and-security', '/about/life-at-rokkun', '/careers', '/contact'];
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems',
-  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale',
+  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
   '/digital-twins/physical-assets', '/digital-twins/operations',
   '/ai-first-software/build', '/ai-first-software/modernise',
   ...ABOUT]);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
-  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale',
+  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
   '/digital-twins/physical-assets', '/digital-twins/operations',
   '/ai-first-software/build', '/ai-first-software/modernise',
   ...ABOUT]);
@@ -139,6 +139,7 @@ for (const w of widths) {
         }
         // the lead stands directly under its headline, on the same left edge (in the next step card it stands above the button)
         for (const t of leads) {
+          if (!phone && t.closest('.st-side')) continue; // homepage: beside the headline, on the edge of the last column
           const h = t.closest('section')!.querySelector('h1, h2:not(.phz-h)') ?? t.closest('.phz')?.querySelector('.phz-n button');
           if (!h || (!phone && t.closest('#contact')) || !(h.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
           const a = h.getBoundingClientRect(), b = t.getBoundingClientRect();
