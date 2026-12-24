@@ -9,13 +9,17 @@ backgrounds follow this file. Where it differs from older rules, this file wins 
 1. Set `theme: 'studio'` in the page's `plan.ts`. The shell then loads `assets/ds/st-theme.css` (buttons, footer) and
    `assets/ds/st-nav.js` (header and menu), and closes the footer with the large wordmark.
 2. At the end of the plan's body add `ds/st-inner.css`: square corners, white sections, headline sizes, blue lines, Why Rokkun, the
-   questions, the white paper row and the next step, the same on every inner page.
+   questions, the white paper row and the next step, the same on every inner page. Then the shared pieces the page uses, each with
+   its own files: `st-drift.css` (banner), `st-move` (MOVE steps), `st-phases`, `st-picker`, `st-paper.css`, `st-squares.js` (next step).
 3. What we do: use `src/components/shared/StudioTabs.tsx` with `ds/st-tabs.css` and `ds/st-tabs.js`, inside a section with the class
    `st-core` (the sky gradient). The page brings its words and one picture per tab: `Ranking`, `Steps` or `Base`.
 4. Put what only this page has in `assets/css/pages/<id>/studio.css`, after the shared files.
 5. Add the page to `STUDIO` in `tests/standards.spec.ts`, which measures it against this file.
 
-First page done: AI strategy. Use it as the example.
+First page done: AI strategy (approved 24 Dec 2026). Use it as the example: "The inner page, section by section" below is taken from it.
+
+When the second stage page joins, move the section styles both pages need out of `css/pages/ai-strategy/studio.css` into a shared
+`ds/st-` file first. Never copy them into the next page.
 
 ## Character
 
@@ -137,6 +141,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each.
 - **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`). Only the link at the foot of a step is clickable.
 - **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on a single blue stage on the right. All phases share one height, so choosing one never moves the page. The sample slides in and plays once. The same on phones, with the sample below the words. A link with `data-ph="2"` opens the third phase.
+- **Picker (`Picker.tsx`, `ds/st-picker.css`, `ds/st-picker.js`):** one short answer for each of a few choices, such as what the CEO, CFO, CMO, CTO and COO each get (approved 24 Dec 2026). The answer stands on a `#EAF0FF` panel: a 13px label, then one sentence of about ten words in the 24px name size (20 on phones). The choices are joined in one row under it, on white with hairlines, in 20px (16 on phones). The chosen one is solid button blue with white words, and the blue slides from one to the next. All answers share one height. Use it for three to five short names, one sentence each; anything longer is Phases or rows.
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
 - **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
 - **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.
@@ -144,7 +149,45 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Insights papers:** three white sheets rising from the lower edge.
 - **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on stage pages (`ds/st-squares.js`). No bars.
 
+## The inner page, section by section
+
+The order and the look of every stage page, from AI strategy. A page leaves out what it has no content for; it does not invent a new look.
+
+| Section | Desktop | Phone and tablet |
+|---|---|---|
+| Banner | flat mustard that turns slowly to apricot, navy words, a 20px lead, one button | the same, 18px lead |
+| The problem | three cells between hairlines (number 13, name 24, sentence 16), then a row of facts (40, words 16), then one closing line in 24 without a side bar | three flat panels, `#EAF0FF`, `#DAE5FF`, `#C9D9FF`; facts in two columns at 32 |
+| Where leaders start | rows with one hairline each: number, name 24, sentence 16 | rows that open, then the matching way to start on a `#DAE5FF` panel |
+| MOVE steps | four letters in a row, this page's step in blue | the same, stacked |
+| The engagement | headline across the full width; below it the words on the left and a quiet `#F1F6FF` panel with the questions on the right, both ending on one line. The questions are plain 16px sentences, never bold | the words, then the same quiet panel |
+| How it runs | Phases | Phases, with the sample below |
+| What we do | tabs on the sky gradient, the page's one core section | rows that open |
+| Ways to start | three panels, `#EAF0FF`, `#B7CCFF`, then the button blue with white words; names 24 | part of "Where leaders start" |
+| Outcomes | the sample on a stronger sky (`#C9D9FF` to `#7FA6FB`), what the client leaves with as rows; then the Picker across the full width | the same, stacked |
+| White paper | one wide panel, straight before Why Rokkun | the same, stacked |
+| Why Rokkun | pale blue, four reasons and the facts row; lead line beside the headline | a plain white panel, the record on `#C9D9FF` |
+| Questions | headline and the fit card left, the questions right | rows that open |
+| Next step | white card over the field of squares | the same |
+
+Panels step up in strength only when there is an order or a choice of size (the problem on phones, ways to start, MOVE).
+A panel that only holds text to read is the quiet `#F1F6FF`.
+
+## Behaviour
+
+- Nothing on the page moves when something is chosen: everything that can be opened in one place shares the height of the tallest.
+- Tabs, phases and choices change on a click or the arrow keys, never by scrolling and never by themselves.
+- Only a link is clickable, not the block around it (the white paper panel is the one exception). Links open in the same window.
+- Every fact, cell, row and card answers to the pointer; names slide 6px, sentences stay still.
+
+## Before a page is shown
+
+1. `npm run typecheck`, `lint`, `check:rules`, `check:links`, `check:seo`, and the page's own tests.
+2. List every text size on the page. Desktop 10 at most, phone 9 at most, all from the table under Type.
+3. Look at every section at 1440, 1024, 768, 390 and 320, and open everything that opens: no movement, no sideways scroll.
+4. Read it once from top to bottom: no message twice, no lead line over three lines, no price in a line about time.
+5. Speed (Lighthouse) at least 0.9. Anything that moves starts after the page has loaded.
+
 ## Words
 
-Short, but never cut to a slogan. Say what the client gets. No negatives, no invented results, no message twice on a page.
+Short, but never cut to a slogan. Say what the client gets. Say how long, not what it costs, unless the question is about price. No negatives, no invented results, no message twice on a page.
 ™ stands only after the full names: Rokkun MOVE™ and Rokkun ONICX™.
