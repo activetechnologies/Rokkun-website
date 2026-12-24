@@ -54,6 +54,14 @@ the page never moves), the six rows, the comparison table and the sample screens
 
 About pages (Our story, How we work, Trust and security, Life at Rokkun, Careers, Contact us): the shared About parts are restyled in `ds/st-about.css`; only these six pages load it.
 
+The eight For tech startups pages (24 Dec 2026) keep every section, word and graphic of staging. What they share:
+- **What we do** (`StartupOffer.tsx`): the joined tabs, each with one small sample screen, then one line and two ways on. The words are `offer` in the
+  page's content file. The samples play while they are in view (`ds/st-startups.js`); tabs change on a click only.
+- **What we build** (`ds/st-bento.js`): one bento for six pages. A page gives only its boxes and samples, in its own `bento.js`.
+- **Everything else they share** is in `ds/st-startups.css`: problem columns, Technologies, case studies, the next step, lists you pick from
+  (`.rk-pick`), the switch (`.st-sw`, the one of Run and scale) and pictures of a phone (`.st-ph`: white frame, thin line).
+- Only what one page needs is in its own `studio.css`.
+
 Read "Corrections" below before you start a page; each line was a round of changes on the first two pages.
 
 ## Corrections (Akshay, 24 Dec 2026)
@@ -63,6 +71,7 @@ What was sent back on AI strategy and Data and systems, so no page repeats it. T
 **Keep the page**
 - Restyle, never rebuild. The same sections, graphics and text as on staging, also the words left of a graphic.
 - Never shorten the text unless Akshay asks for it. Shorter text leaves holes in the layout.
+- The one place he asked (24 Dec 2026): the open text in a list you pick from is one short sentence, two at most, and what stands beside a label is two to six words.
 - No full section for a page's own step of Rokkun MOVE™ on the stages after the first: one line in the banner.
 - The style must not make the page raw. Compare each section with staging: if staging looks more polished, it is not finished.
 
@@ -70,6 +79,7 @@ What was sent back on AI strategy and Data and systems, so no page repeats it. T
 - Every section headline has one size, also a second one inside a section. The names in rows of columns have one size too.
 - Every lead line: Inter 500, 18px, `#3D4C68`, always under its headline on the same left edge, never beside it.
 - Nothing small directly under a lead line. It goes 32px lower, between two hairlines.
+- Section links under the header are 16px in `#3D4C68`, on every page that has them; 14px was too small. Shared in `ds/st-inner.css`.
 
 **Graphics** (Side by side, Behind a graphic, Text inside a graphic)
 - Words left, graphic right: the headline is in the left column, never across the top, so the left side is not empty.
@@ -192,7 +202,9 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
 
-Every box, row and tab has a hover background you can see: pale sky, never white on white and never near-white grey. The first cell of a row keeps the same space inside as the others (Akshay, 24 Dec 2026).
+Boxes, cards, tabs, logos, table rows and numbered lists beside a graphic have a hover background you can see: pale sky, never white on white and never near-white grey. **Small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list) have none**: they are read, not chosen. The blue line belongs to boxes; rows of plain text, such as a numbered list, only tint. The tint never touches the words: at least 16px of room left and right, also in the first cell of a row (Akshay, 24 Dec 2026).
+
+Names in a list you pick from (`.rk-pick`) are 20px on every page, also when the name is a sentence.
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 

@@ -755,7 +755,6 @@ export const content = {
       whichMachineOrLine: "Which machine or line costs you most?",
       tellUsWellLook: "Tell us. We'll look at it, the data it already gives and where a twin would pay back first, in uptime, power, scrap or output. If it won't pay back, we'll say so.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      digitalTwinForBusiness: "Digital twin for business processes",
     },
     dk: {
       openChapters: "Open chapters",

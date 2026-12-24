@@ -30,20 +30,6 @@ export default function Contact() {
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
           </p>{" "}
-          <p className="nxc-k">
-            <a href="/ai-transformation/put-ai-to-work" className="lk">
-              <span>{c.contact.backToPutAI}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <a href="/ai-transformation/ai-strategy" className="lk">
-              <span>{c.contact.startTheNextCycle}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-          </p>{" "}
         </div>{" "}
       </div>{" "}
     </section>

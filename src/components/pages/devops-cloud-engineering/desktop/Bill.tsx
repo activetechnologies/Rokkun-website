@@ -8,14 +8,14 @@ export default function Bill() {
     <section className="sec" id="bill">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.bill.cloudCost}
             </p>
             <h2 className="h2" data-rv="">{c.bill.yourCloudBillIs}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.bill.companiesEstimate29Of}
+          <p className="st-lead" data-rv="">{c.bill.companiesEstimate29Of}
           </p>
         </div>{" "}
         <div data-rv="">

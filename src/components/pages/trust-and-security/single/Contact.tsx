@@ -25,29 +25,7 @@ export default function Contact() {
               <path d="M3 8h10M9 4l4 4-4 4" />
             </svg>
           </i>
-        </a>{" "}
-        <div className="ab-lks">
-          <p>
-            <span>{c.contact.securingYourOwnProduct}
-            </span>{" "}
-            <a href="/tech-startups/cybersecurity-and-ai-security" className="ab-lk">
-              <span>{c.review.seeCybersecurityAndAI}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-          </p>
-          <p>
-            <span>{c.contact.dataCantLeave}
-            </span>{" "}
-            <a href="/ai-transformation/private-and-sovereign-ai" className="ab-lk">
-              <span>{c.contact.seePrivateAI}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-          </p>
-        </div>
+        </a>
         </div>
       </div>{" "}
     </section>

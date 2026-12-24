@@ -144,8 +144,7 @@ html.v-d body #run .rkh-r{font-size:16px}
 html.v-d body #run .rkh-f{max-width:48em;margin-top:32px;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-d body #run .notes{gap:48px;margin-top:48px;padding-top:32px;border-color:var(--ln)}
 html.v-d body #run .notes h4{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
-html.v-d body #run .notes p{font-size:16px;line-height:1.5;color:#4A5872}
-html.v-d #contact .nxc-k{display:flex;flex-wrap:wrap;gap:8px 32px}}
+html.v-d body #run .notes p{font-size:16px;line-height:1.5;color:#4A5872}}
 @media (hover:hover){html.v-d body #signs .chk button:hover{color:#143DB2}
 html.v-d body #signs .chk button:hover .bx{border-color:#1D4CD0}
 html.v-d body #ai .c2r:hover{background:#F7F8FB}

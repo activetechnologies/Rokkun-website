@@ -1,6 +1,5 @@
 /* ai-strategy · desktop · section "contact". Words live in src/content/pages/ai-strategy.ts. */
 import { content } from '@/content/pages/ai-strategy';
-import { href } from '@/lib/href';
 
 const c = content.sections;
 
@@ -30,20 +29,6 @@ export default function Contact() {
           </a>
         </div>
         <p className="nxc-n">{c.contact.a30MinuteConversation}</p>
-        <p className="nxc-k">
-          <a href={href('industries')} className="lk">
-            <span>{c.contact.seeHowThisWorks}
-            </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>
-          <a href="/ai-transformation/prepare-your-data-and-systems" className="lk">
-            <span>{c.offer.nextStage}
-            </span>{" "}
-            <b aria-hidden="true">{"→"}
-            </b>
-          </a>
-        </p>
         </div>
       </div>{" "}
     </section>

@@ -13,7 +13,7 @@ export default function Loop() {
           </span>
           <h2 className="h2 kt">{c.loop.whatCustomersAskFor}
           </h2>
-          <p className="ld rv">{c.loop.customerRequestsAreWhere}
+          <p className="ld rv st-lead">{c.loop.customerRequestsAreWhere}
           </p>
         </div>{" "}
         <OpenRows>

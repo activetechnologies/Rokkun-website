@@ -4,7 +4,7 @@ html body footer.fz{position:relative}
 html body .fz-guides{position:absolute;inset:0;z-index:0;pointer-events:none;--gx:min(540px,calc(50% - 40px));background-image:linear-gradient(rgba(23,44,80,.06),rgba(23,44,80,.06)),linear-gradient(rgba(23,44,80,.06),rgba(23,44,80,.06));background-size:1px 100%,1px 100%;background-repeat:no-repeat;background-position:calc(50% - var(--gx) - 36px) 0,calc(50% + var(--gx) + 36px) 0}
 @media(max-width:1239px){html body .fz-guides{display:none}}
 }
-html body footer.fz{--gx:min(540px,calc(50% - 40px));--ease:cubic-bezier(0.22,1,0.36,1);--line-h:linear-gradient(90deg,#F2C894 0%,#7FD0D8 45%,#386AF8 100%)}
+html body footer.fz{--gx:min(540px,calc(50% - 40px));--ease:cubic-bezier(0.22,1,0.36,1);--line-h:linear-gradient(90deg,#143DB2,#386AF8 100%)}
 html body footer.fz *{box-sizing: border-box;}
 html body footer.fz a{color: inherit; text-decoration: none;}
 html body footer.fz .wrap{max-width: 1160px; margin: 0px auto; padding: 0px 40px;}

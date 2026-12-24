@@ -9,14 +9,14 @@ export default function Covlant() {
     <section className="sec grey" id="covlant">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.covlant.endToEndTesting}
             </p>
             <h2 className="h2" data-rv="">{c.covlant.testWhatChangedOn}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.covlant.wePartnerWithCovlant}
+          <p className="st-lead" data-rv="">{c.covlant.wePartnerWithCovlant}
           </p>
         </div>{" "}
         <div className="cv" id="cv">

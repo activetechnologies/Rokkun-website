@@ -578,7 +578,6 @@ export const content = {
       theSystemRecordsBehind: "The system records behind it",
       anAgreedMeasureOf: "An agreed measure of success",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      digitalTwinForPhysical: "Digital twin for physical assets",
     },
     dk: {
       openChapters: "Open chapters",

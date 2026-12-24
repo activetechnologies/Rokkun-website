@@ -49,29 +49,6 @@ function track(el,onActive){if(!el)return;var cs=$$(':scope>article',el),ctl=$('
  ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
  upd();return{get cur(){return cur},go:go}}
 
-/* folder deck (What we do) */
-function deck(el,onActive){if(!el)return;var cs=$$(':scope>article',el),N=cs.length,ctl=$('.tc[data-t="'+el.id+'"]'),of=ctl&&$('.of',ctl),ds=ctl?$$('.dsh i',ctl):[],ord=cs.map(function(_,k){return k}),W=function(){return el.clientWidth};
- fitH(el,cs);
- function pos(r){return 'translate3d(0,'+(r*10)+'px,0) scale('+(1-r*.045).toFixed(3)+',1)'}
- function lay(){ord.forEach(function(k,r){var c=cs[k];c.style.zIndex=N-r;c.dataset.r=r;c.style.transform=pos(r);c.style.removeProperty('--rv');var b=$('.oc2-b',c);if(b)b.inert=r>0;c.setAttribute('aria-current',r?'false':'true')});
-  var f=ord[0];if(of)of.textContent=(f+1)+' of '+N;ds.forEach(function(d,k){d.classList.toggle('on',k===f)});onActive&&onActive(f)}
- function cyc(k){ord=[];for(var i=0;i<N;i++)ord.push((k+i)%N)}
- function go(k){k=(k+N)%N;if(k===ord[0])return;cyc(k);var f=cs[k];f.classList.remove('swap');f.offsetWidth;f.classList.add('swap');lay();buzz(5)}
- $$('.fold',el).forEach(function(b,k){b.addEventListener('click',function(e){if(moved){e.preventDefault();return}go(k)})});
- if(ctl)$$('[data-d]',ctl).forEach(function(b){b.addEventListener('click',function(){go(ord[0]+(+b.dataset.d))})});
- ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
- var sx=0,sy=0,dx=0,lock=0,st=0,moved=false,act=null;
- el.addEventListener('pointerdown',function(e){var c=e.target.closest('.oc2');if(!c||c!==cs[ord[0]]||e.target.closest('a'))return;act=c;sx=e.clientX;sy=e.clientY;dx=0;lock=0;moved=false;st=performance.now()});
- addEventListener('pointermove',function(e){if(!act)return;var x=e.clientX-sx,y=e.clientY-sy;if(!lock){if(Math.abs(x)<8&&Math.abs(y)<8)return;lock=Math.abs(x)>Math.abs(y)?1:2;if(lock===1){moved=true;act.classList.add('drag')}}
-  if(lock!==1)return;dx=x;act.style.transform='translate3d('+(dx*.25).toFixed(1)+'px,0,0)'},{passive:true});
- function up(){if(!act)return;var c=act;act=null;if(lock!==1){c.classList.remove('drag');return}var v=dx/Math.max(1,performance.now()-st),th=W()*.18;
-  c.classList.remove('drag');if(dx<-th||v<-.45)go(ord[1]);else if(dx>th||v>.45)go(ord[N-1]);else lay();
-  setTimeout(function(){moved=false},50)}
- addEventListener('pointerup',up);addEventListener('pointercancel',up);
- el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
- el.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(ord[1])}else if(e.key==='ArrowLeft'){go(ord[N-1])}});
- lay();return{get cur(){return ord[0]}}}
-
 /* collapsible rows */
 $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',function(){var on=!x.classList.contains('on');x.classList.toggle('on',on);b.setAttribute('aria-expanded',on)})});
 
@@ -111,59 +88,11 @@ function q(s,r){return (r||document).querySelector(s)}
 function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function seen(el,on,off){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on():(off&&off())})},{threshold:.25}).observe(el)}
 
-/* hero sample (tablet): prototype versus release candidate, alternating until tapped */
-(function(){var h=q('#aeh');if(!h)return;var bs=qa('.aeh-seg button',h),vs=qa('.aeh-v',h),st=q('.aeh-st',h),S=JSON.parse(st.dataset.s),cur=1,t=null,user=false;
- function set(k,anim){cur=k;bs.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false')});
-  vs.forEach(function(v){var tx=JSON.parse(v.dataset.v)[k],ok=JSON.parse(v.dataset.ok)[k],sp=v.querySelector('span');
-   function put(){sp.textContent=tx;v.classList.toggle('ok',ok);v.classList.toggle('no',!ok);v.classList.remove('sw')}
-   if(anim&&!RM){v.classList.add('sw');setTimeout(put,200)}else put()});
-  st.querySelector('span').textContent=S[k];st.classList.toggle('ok',k===1)}
- bs.forEach(function(b,i){b.addEventListener('click',function(){user=true;clearInterval(t);set(i,true)})});
- set(0,false);
- if(!RM&&h.offsetParent)seen(h,function(){clearInterval(t);if(!user){setTimeout(function(){if(!user)set(1,true)},900);t=setInterval(function(){if(!user)set(cur?0:1,true)},4200)}},function(){clearInterval(t)});
- else set(1,false);
-})();
-
-/* what we do: the shared deck from the engine */
-(function(){var o=q('#otr');if(o&&typeof deck==='function')deck(o,function(){})})();
-
 /* AI capabilities: accordion rows, all closed at first; one open at a time */
 (function(){var rows=qa('.cpm');rows.forEach(function(r){var b=q('.cpm-h',r);b.addEventListener('click',function(){var on=!r.classList.contains('on');
  rows.forEach(function(x){x.classList.remove('on');q('.cpm-h',x).setAttribute('aria-expanded','false')});
  if(on){r.classList.add('on');b.setAttribute('aria-expanded','true')}})})})();
-
-/* before release: the switch picks an input; the card replays top to bottom */
-(function(){var e=q('#evm');if(!e)return;var bs=qa('.evm-seg button',e),cs=qa('.evm-c',e);
- function set(k){bs.forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false')});
-  cs.forEach(function(c,i){c.hidden=i!==k;c.classList.toggle('on',i===k);c.classList.remove('play')});
-  if(!RM){void cs[k].offsetWidth;cs[k].classList.add('play')}}
- bs.forEach(function(b,i){b.addEventListener('click',function(){set(i)})});
 })();
-
-/* next step: a stream of tokens; cited tokens light up and link down to their source */
-(function(){var c=q('#aecC');if(!c)return;var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),on=false,raf=0,rows=[];
- function seed(){rows=[];var gap=24,n=Math.ceil(H/gap)+1;for(var r=0;r<n;r++){var toks=[],px=-Math.random()*120;
-  while(px<W+200){var w=8+Math.random()*36;toks.push({x:px,w:w,c:Math.random()<.07});px+=w+7+Math.random()*8}
-  rows.push({y:r*gap+6,s:(r%2?.14:.09)+Math.random()*.05,t:toks})}}
- function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
- function frame(t){x.clearRect(0,0,W,H);
-  rows.forEach(function(row){var off=(t*row.s/16)%(W+200);row.t.forEach(function(k){var px=((k.x+off)%(W+200))-100;rr(px,row.y,k.w,5,2.5);
-   if(k.c){x.fillStyle='rgba(56,106,248,.45)';x.fill();x.beginPath();x.arc(px+k.w/2,row.y+13,1.8,0,6.3);x.fillStyle='rgba(242,200,148,.9)';x.fill()}
-   else{x.fillStyle='rgba(23,44,80,.06)';x.fill()}})})}
- function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);seed();if(RM||!on)frame(0)}
- function loop(t){if(!on)return;frame(t);raf=requestAnimationFrame(loop)}
- addEventListener('resize',size);size();if(!RM)seen(c,function(){if(!on){on=true;raf=requestAnimationFrame(loop)}},function(){on=false;cancelAnimationFrame(raf)});
-})();
-})();
-
-
-
-
-
-/* case studies (phone): tabs over one display card */
-(function(){var w=document.getElementById('csmx');if(!w)return;var bs=[].slice.call(w.querySelectorAll('.csm-ch button')),cs=[].slice.call(w.querySelectorAll('.csm-c'));
-function set(i,f){bs.forEach(function(b,j){var on=j===i;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;cs[j].hidden=!on});if(f)bs[i].focus()}
-bs.forEach(function(b,i){b.addEventListener('click',function(){set(i)});b.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=(i+1)%bs.length;else if(e.key==='ArrowLeft')n=(i-1+bs.length)%bs.length;if(n!==null){e.preventDefault();set(n,true)}})})})();
 
 /* gap after the demo: stacking cards rise and stack as you scroll */
 (function(){var st=$('#stk');if(!st)return;var cs=$$(':scope>article',st),N=cs.length,TOP=88;
@@ -189,41 +118,7 @@ function tabKeys(bs,go){bs.forEach(function(b,i){b.addEventListener('keydown',fu
 /* exposure management: the funnel narrows when seen */
 (function(){var r=document.getElementById('tw');if(!r)return;if(RM)r.classList.add('in');else seen(r.querySelector('.tw-sm'),function(){r.classList.add('in')},.4)})();
 
-/* closing band: this page's own pattern. Probes drift in from the left; a dashed boundary stops them (they flash amber and fade),
-   while steady traffic flows on the protected side in brand colours */
-(function(){var c=document.getElementById('sxC');if(!c)return;var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),on=false,raf=0,P=[],F=[],BX=.3;
- function seed(){P=[];F=[];var n=W<700?7:12;for(var i=0;i<n;i++)P.push({y:Math.random()*H,u:Math.random()*BX,sp:.00005+Math.random()*.00005,h:0});
-  var m=Math.max(4,Math.floor(H/(W<700?48:40)));for(var j=0;j<m;j++)F.push({y:H*(j+.5)/m,u:Math.random(),sp:.00003+Math.random()*.00003})}
- function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);seed();if(RM||!on)frame(16)}
- var last=0;
- function frame(t){var dt=Math.min(50,t-last||16);last=t;x.clearRect(0,0,W,H);var bx=BX*W;
-  x.beginPath();x.moveTo(bx,0);x.lineTo(bx,H);x.strokeStyle='rgba(56,106,248,.22)';x.lineWidth=1.5;x.setLineDash([4,6]);x.stroke();x.setLineDash([]);
-  F.forEach(function(f){f.u=(f.u+f.sp*dt)%1;var px=bx+12+f.u*(W-bx-12),len=W<700?22:34,a=Math.min(1,f.u*6,(1-f.u)*6)*.5;
-   x.beginPath();x.moveTo(bx+12,f.y);x.lineTo(W,f.y);x.strokeStyle='rgba(23,44,80,.045)';x.lineWidth=1.5;x.stroke();
-   var g=x.createLinearGradient(px-len,0,px,0);g.addColorStop(0,'rgba(127,208,216,0)');g.addColorStop(1,'rgba(56,106,248,'+a.toFixed(3)+')');
-   x.beginPath();x.moveTo(Math.max(bx+12,px-len),f.y);x.lineTo(px,f.y);x.strokeStyle=g;x.lineWidth=2;x.lineCap='round';x.stroke()});
-  P.forEach(function(p){if(p.h>0){p.h-=dt;var a=Math.max(0,p.h/700);x.beginPath();x.arc(bx,p.y,3+(1-a)*6,0,6.283);x.strokeStyle='rgba(232,176,75,'+(a*.7).toFixed(3)+')';x.lineWidth=1.5;x.stroke();
-     if(p.h<=0){p.u=0;p.y=Math.random()*H}return}
-   p.u+=p.sp*dt;var px=p.u*W;if(px>=bx){p.h=700;return}
-   var a=Math.min(1,p.u/(BX*.25))*.55;x.beginPath();x.moveTo(px-14,p.y);x.lineTo(px,p.y);x.strokeStyle='rgba(23,44,80,'+(a*.6).toFixed(3)+')';x.lineWidth=1.5;x.setLineDash([2,3]);x.stroke();x.setLineDash([]);
-   x.beginPath();x.arc(px,p.y,2,0,6.283);x.fillStyle='rgba(232,176,75,'+a.toFixed(3)+')';x.fill()})}
- function loop(t){if(!on)return;frame(t);raf=requestAnimationFrame(loop)}
- addEventListener('resize',size);size();
- if(!RM)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!on){on=true;last=0;raf=requestAnimationFrame(loop)}}else{on=false;cancelAnimationFrame(raf)}})},{threshold:.3}).observe(c);
 })();
-
-})();
-
-/* Technologies section, shared component (20 Dec 2026). Phone: needs the phone engine (openSheet, $, $$) in scope; append inside the engine IIFE. */
-/* 4b · technologies: filter radio group and area accordion (one open at a time) */
-(function(){var t=document.getElementById('tcx');if(!t)return;var bs=[].slice.call(t.querySelectorAll('.tch-f button'));
-function set(i,f){bs.forEach(function(b,j){var on=j===i;b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=on?0:-1});t.setAttribute('data-f',bs[i].getAttribute('data-f'));if(f)bs[i].focus()}
-bs.forEach(function(b,i){b.addEventListener('click',function(){set(i)});b.addEventListener('keydown',function(e){var k=e.key,n=null;
-if(k==='ArrowRight'||k==='ArrowDown')n=(i+1)%bs.length;else if(k==='ArrowLeft'||k==='ArrowUp')n=(i-1+bs.length)%bs.length;
-if(n!==null){e.preventDefault();set(n,true)}})});
-var rows=[].slice.call(t.querySelectorAll('.tcm'));rows.forEach(function(r){var h=r.querySelector('.tcm-h');h.addEventListener('click',function(){var on=!r.classList.contains('on');
-rows.forEach(function(x){x.classList.remove('on');x.querySelector('.tcm-h').setAttribute('aria-expanded','false')});
-if(on){r.classList.add('on');h.setAttribute('aria-expanded','true')}})})})();
 /* technologies (phone): tile opens the shared bottom sheet; the filter choice is kept between areas */
 (function(){var g=document.getElementById('txg');if(!g||typeof openSheet!=='function')return;
  var D=JSON.parse(g.getAttribute('data-tx')),F=JSON.parse(g.getAttribute('data-f')),f='all';
@@ -315,12 +210,3 @@ var $=window.$||function(s,r){return (r||document).querySelector(s)},
  new MutationObserver(fit).observe(l,{childList:true,characterData:true,subtree:true});
  addEventListener('resize',fit);fit()})();
 })();
-
-/* 16 Dec 2026: What we do deck eases to the front card's own height when it changes */
-(function(){document.querySelectorAll('.otr.deck').forEach(function(d){var h=d.offsetHeight,q=false,
- rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function fit(){q=false;d.style.height='';var n=d.offsetHeight;if(rm||Math.abs(n-h)<2){h=n;return}
-  d.style.height=h+'px';d.offsetHeight;d.style.height=n+'px';h=n;
-  clearTimeout(d._hT);d._hT=setTimeout(function(){d.style.height=''},450)}
- new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(fit)}}).observe(d,{subtree:true,attributes:true,attributeFilter:['data-r']});
- addEventListener('resize',function(){if(!d.style.height)h=d.offsetHeight})})})();

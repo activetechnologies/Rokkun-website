@@ -8,14 +8,14 @@ export default function Build() {
     <section className="sec grey" id="build">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.build.whatWeBuild}
             </p>
             <h2 className="h2" data-rv="">{c.build.theInfrastructureWorkStartups}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.build.fromTheFirstDeploy}
+          <p className="st-lead" data-rv="">{c.build.fromTheFirstDeploy}
           </p>
         </div>{" "}
         <div id="rk-bento" data-pre="build" data-rv="" />{" "}

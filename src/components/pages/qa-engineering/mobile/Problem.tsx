@@ -12,19 +12,12 @@ export default function Problem() {
           </span>
           <h2 className="h2 kt">{c.problem.shippingGotFasterTesting}
           </h2>
-          <p className="ld rv">{c.problem.mostFoundersAndCTOs}
+          <p className="ld rv st-lead">{c.problem.mostFoundersAndCTOs}
           </p>
         </div>{" "}
         <div className="stk" id="stk">
           <article className="sc" style={{ "--i": "0" }}>
             <div className="sc-t">
-              <span className="qi" aria-hidden="true">
-                <svg viewBox="0 0 44 44">
-                  <rect x="6" y="9" width="32" height="22" rx="4" className="f" />
-                  <path d="M23 9l-3 8 5 4-3 10" className="k" />
-                  <path d="M14 36h16" />
-                </svg>
-              </span>
               <small className="n">{c.problem.s0104}
               </small>
             </div>
@@ -32,7 +25,7 @@ export default function Problem() {
             </h3>
             <p>{c.problem.everyReleaseIsFollowed}
             </p>
-            <a className="sc-f" href="#offer" data-ok="1">
+            <a className="sc-f" href="#offer-2">
               <span>{c.problem.whereWeStart}
               </span>
               <b>{c.problem.ownReleaseQuality}
@@ -44,14 +37,6 @@ export default function Problem() {
           </article>
           <article className="sc" style={{ "--i": "1" }}>
             <div className="sc-t">
-              <span className="qi" aria-hidden="true">
-                <svg viewBox="0 0 44 44">
-                  <circle cx="15" cy="15" r="5" className="f" />
-                  <circle cx="29" cy="15" r="5" className="k" />
-                  <path d="M5 34c1.2-5.4 5-8 10-8s8.8 2.6 10 8Z" className="f" />
-                  <path d="M19 34c1.2-5.4 5-8 10-8s8.8 2.6 10 8Z" className="k" />
-                </svg>
-              </span>
               <small className="n">{c.problem.s0204}
               </small>
             </div>
@@ -59,7 +44,7 @@ export default function Problem() {
             </h3>
             <p>{c.problem.someoneClicksThroughThe}
             </p>
-            <a className="sc-f" href="#offer" data-ok="0">
+            <a className="sc-f" href="#offer-1">
               <span>{c.problem.whereWeStart}
               </span>
               <b>{c.problem.automateYourTesting}
@@ -71,13 +56,6 @@ export default function Problem() {
           </article>
           <article className="sc" style={{ "--i": "2" }}>
             <div className="sc-t">
-              <span className="qi" aria-hidden="true">
-                <svg viewBox="0 0 44 44">
-                  <rect x="6" y="8" width="32" height="28" rx="4" className="f" />
-                  <path d="M6 14h32" />
-                  <path d="M24 17l-6 9h6l-3 7 8-10h-6l3-6Z" className="k" />
-                </svg>
-              </span>
               <small className="n">{c.problem.s0304}
               </small>
             </div>
@@ -85,7 +63,7 @@ export default function Problem() {
             </h3>
             <p>{c.problem.testsFailAtRandom}
             </p>
-            <a className="sc-f" href="#offer" data-ok="0">
+            <a className="sc-f" href="#offer-1">
               <span>{c.problem.whereWeStart}
               </span>
               <b>{c.problem.automateYourTesting}
@@ -97,13 +75,6 @@ export default function Problem() {
           </article>
           <article className="sc" style={{ "--i": "3" }}>
             <div className="sc-t">
-              <span className="qi" aria-hidden="true">
-                <svg viewBox="0 0 44 44">
-                  <rect x="7" y="9" width="30" height="26" rx="4" className="f" />
-                  <path d="M7 15h30" />
-                  <path d="M22 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" className="k" />
-                </svg>
-              </span>
               <small className="n">{c.problem.s0404}
               </small>
             </div>
@@ -111,7 +82,7 @@ export default function Problem() {
             </h3>
             <p>{c.problem.codingAssistantsMeanMore}
             </p>
-            <a className="sc-f" href="#offer" data-ok="2">
+            <a className="sc-f" href="#offer-3">
               <span>{c.problem.whereWeStart}
               </span>
               <b>{c.problem.testYourAIFeatures}

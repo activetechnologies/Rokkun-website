@@ -1,0 +1,15 @@
+/* product-engineering in the studio theme (docs/STYLE.md): this page's own sections. What the For tech startups pages share is in ds/st-startups.css. */
+/* the layers of a product: one white window; the list on near-white */
+html.v-d body #build .pw-i:hover .pw-n{color:#143DB2}
+/* Design and UX: rows tint across their full width */
+html.v-d body #design .dsn-l{border-color:var(--ln)}
+html.v-d body #design .dsn-l li{padding:20px 16px;border-color:var(--ln);transition:background-color .3s}
+html.v-d body #design :is(.dsn-w,.rgx-c){box-shadow:var(--ds-c)}
+/* Re-engineering: the stages, the module map, three ways to modernise */
+html.v-d body #reeng .rgx-l{padding-left:0}
+html.v-d body #reeng .rgx-s{border-color:var(--ln)}
+html.v-d body #reeng .rgx-s>button{padding-inline:24px 12px}
+html.v-d body #reeng .rgx-d>div{padding-left:52px}
+@media (hover:hover) and (min-width:981px){html.v-d body section .rgx-s>button:hover{background-color:#F1F6FF}
+html.v-d body section :is(.dsn-l li:hover h3,.rgx-s>button:hover b){color:#143DB2}}
+@media (min-width:600px) and (max-width:980px){html.v-m body :is(#build .pwm,#design .dsn-w){max-width:none}}
