@@ -15,5 +15,5 @@ export const getStaticProps: GetStaticProps<{ id: IndustryId }> = ({ params }) =
 export default function Page({ id }: { id: IndustryId }) {
   const Desktop = () => <DesktopIndustry id={id} />;
   const Mobile = () => <MobileIndustry id={id} />;
-  return <PageShell routeId={industryRoute(id)} meta={industryContent[id].meta} plan={industryPlan(id)} desktop={[Desktop]} mobile={[Mobile]} />;
+  return <PageShell routeId={industryRoute(id)} meta={industryContent[id].meta} plan={industryPlan} desktop={[Desktop]} mobile={[Mobile]} />;
 }

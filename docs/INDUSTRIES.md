@@ -6,7 +6,7 @@
 ## What updates by itself
 
 Add a line to that list and the industry appears in the menu, the footer, the homepage strip, the overview page (card,
-shared problems, closing pattern), the contact form's industry rules, the sitemap, llms.txt and the tests, and its page gets
+shared problems), the contact form's industry rules, the sitemap, llms.txt and the tests, and its page gets
 an address. The type check and the build fail until its files exist, so a half-added industry cannot go out.
 
 ## Add an industry
@@ -15,9 +15,13 @@ an address. The type check and the build fail until its files exist, so a half-a
 2. Write its words: `src/content/industries/<id>.ts`, and add it to `index.ts` there. Copy the closest existing industry and
    keep the same shape (`types.ts` explains every field). It needs four problem cards, six systems and eight software boxes.
    `overview` holds its card and which of its use cases answer the five shared problems.
-3. Draw its icons and card picture: `src/components/graphics/industries/<id>.tsx`, and add it to `index.ts` there.
-4. Give it its own closing pattern: `assets/js/pages/industries/pattern-<id>.js` (never repeat one from another page).
-5. `npm run check && npm run test:site`, then add its pictures with `npm run test:visual -- --update-snapshots -g industries`.
+3. Draw its system icons and card picture (blues and white, one yellow accent): `src/components/graphics/industries/<id>.tsx`, and add it to `index.ts` there.
+4. `npm run check && npm run test:site`, then add its pictures with `npm run test:visual -- --update-snapshots -g industries`.
+
+## The look
+
+All pages under Industries are in the studio theme (docs/STYLE.md). Their own styles are in `assets/css/pages/industries/`; `studio.css` loads after
+the shared `st-` files and holds what must win over them. The closing section is the shared data mosaic.
 
 ## Two layouts
 

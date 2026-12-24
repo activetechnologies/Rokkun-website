@@ -81,6 +81,9 @@ const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
 };
+/** The pages of the Insights menu: White papers, the Industries overview and the eight industries. */
+const INSIGHTS = ['/insights/white-papers', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
+for (const path of INSIGHTS) { STUDIO.add(path); INTER_LEAD.add(path); }
 
 for (const w of widths) {
   for (const p of pages) {

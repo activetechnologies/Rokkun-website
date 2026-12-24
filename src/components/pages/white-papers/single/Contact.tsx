@@ -6,12 +6,12 @@ const c = content.sections.contact;
 
 export default function Contact() {
   return (
-    <section className="ab-close" id="contact">
-      <canvas id="wpC" aria-hidden="true" />
-      <div className="ab-w">
-        <div><span className="ab-k">{c.eyebrow}</span><h2>{c.title}</h2></div>
+    <section className="close" id="contact">
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />
+      <div className="card nxc">
+        <div><p className="eb">{c.eyebrow}</p><h2>{c.title}</h2></div>
         <div>
-          <p className="ab-intro">{c.text}</p>
+          <p className="nxc-t st-lead">{c.text}</p>
           <a href={href('contact')} className="btn"><span className="btn-lb">{c.button}</span><Arrow /></a>
         </div>
       </div>

@@ -29,16 +29,4 @@ all.forEach(function(d){
    })});
 });
 addEventListener('hashchange',function(){sync()});sync();
-
-/* closing band: loose pages drifting slowly upward. Only while on screen; still with reduced motion. */
-var c=document.getElementById('wpC');if(!c)return;
-var x=c.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,W,H,P,on=false,last=0;
-function size(){var r=c.getBoundingClientRect(),q=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*q;c.height=H*q;x.setTransform(q,0,0,q,0,0);
- P=[];var n=Math.max(6,Math.round(W/84));for(var k=0;k<n;k++)P.push({x:(k+.5)*W/n,y:(k*.618%1)*(H+140)-70,w:36+k*7%4*7,a:((k*5%7)-3)*.05,v:5+k*3%5*1.6,b:k%5===2});draw()}
-function draw(){x.clearRect(0,0,W,H);P.forEach(function(p){var h=p.w*1.414;x.save();x.translate(p.x,p.y);x.rotate(p.a);
- x.fillStyle=p.b?'#E9EFFE':'#fff';x.strokeStyle='rgba(127,166,251,.7)';x.lineWidth=1;x.fillRect(-p.w/2,-h/2,p.w,h);x.strokeRect(-p.w/2,-h/2,p.w,h);
- x.beginPath();[.2,.32,.44].forEach(function(t,j){x.moveTo(-p.w*.34,-h/2+h*t);x.lineTo(p.w*(j===2?.06:.34),-h/2+h*t)});x.stroke();x.restore()})}
-function loop(t){if(!on)return;var dt=Math.min(50,t-last||16)/1000;last=t;P.forEach(function(p){p.y-=p.v*dt;if(p.y<-70)p.y=H+70});draw();requestAnimationFrame(loop)}
-addEventListener('resize',size);size();
-if(!RM)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!on){on=true;last=0;requestAnimationFrame(loop)}on=v}).observe(c);
 })();

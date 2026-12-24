@@ -11,7 +11,7 @@ import { Head, linkHref, MoreLink, Sep, Tick } from './parts';
 export default function UseCases({ c, drawings }: { c: IndustryContent['useCases']; drawings: IndustryGraphics['drawings'] }) {
   const s = shared.useCases;
   return (
-    <section className="sec sky" id="use-cases">
+    <section className="sec st-core" id="use-cases">
       <Sep />
       <div className="wrap">
         <Head eyebrow={s.eyebrow} heading={c.heading} intro={s.intro} />

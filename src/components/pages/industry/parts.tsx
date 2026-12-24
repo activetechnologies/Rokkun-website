@@ -27,7 +27,7 @@ export const Tick = () => (
   <span className="rk-tick"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg></span>
 );
 
-/** Section head: eyebrow and heading on the left, intro on the right. */
+/** Section head: eyebrow, heading and, under it on the same left edge, the lead line. */
 export const Head = ({ eyebrow, heading, intro }: { eyebrow: string; heading: string; intro: string }) => (
-  <div className="rk-sh" data-rv=""><div><p className="eb">{eyebrow}</p><h2 className="h2">{heading}</h2></div><p>{intro}</p></div>
+  <div className="rk-sh st-head" data-rv=""><div><p className="eb">{eyebrow}</p><h2 className="h2">{heading}</h2></div><p className="st-lead">{intro}</p></div>
 );

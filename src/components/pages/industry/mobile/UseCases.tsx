@@ -14,7 +14,7 @@ const t = shared.phone;
 
 export default function UseCases({ c }: { c: IndustryContent['useCases'] }) {
   return (
-    <section className="sec sky" id="use-cases">
+    <section className="sec st-core" id="use-cases">
       <Sep />
       <div className="wrap">
         <Head eyebrow={s.eyebrow} heading={c.heading} intro={s.intro} />
