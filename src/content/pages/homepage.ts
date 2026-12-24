@@ -76,6 +76,7 @@ export const content = {
       aIRolledOutTeam: "AI rolled out team by team",
       regularReviewsOfCost: "Regular reviews of cost and accuracy",
       seeHowWeRun: "See how we run and scale",
+      outcomeBasedPricing: "Learn more about our outcome-based pricing",
     },
     startups: {
       forTechStartups: "For tech startups",
