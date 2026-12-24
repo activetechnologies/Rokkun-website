@@ -18,9 +18,7 @@ export default function Why() {
               <span>{c.why.enterpriseDiscipline}
               </span>
             </h2>
-          </div>
-          <div>
-            <p className="lead">{c.why.largeEnoughToCarry}
+            <p className="lead st-lead">{c.why.largeEnoughToCarry}
             </p>
             <a className="lk" href={href('how-we-work')}>
               <span>{c.why.seeHowWeWork}

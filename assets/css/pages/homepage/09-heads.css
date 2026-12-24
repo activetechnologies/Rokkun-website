@@ -1,13 +1,8 @@
 .B .wyh h2{margin-top:16px}
 .B>section.why .wyh{display:block;align-self:start;position:sticky;top:calc(var(--hd) + 40px)}
-.B .wyh .lead{margin-top:24px;max-width:18em}
 .B .ins h2{font-size:clamp(40px,4.7vw,52px);line-height:1.12;letter-spacing:-.03em}
-.B .ins .top{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:24px;align-items:end}
-.B .ins .top .lead{margin:0;max-width:none}
-.B .ins .top .lead br{display:none}
-.B .ins .top .lk{display:flex;width:max-content;margin-top:14px;font:500 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0}
+.B .ins .top{display:block}
 @media (max-width:980px){.B>section.why .wyh{position:static}
-.B .ins .top{grid-template-columns:minmax(0,1fr)}
 .B .ins h2{font-size:40px}}
-@media (max-width:640px){.B .ent .lead,.B .wyh .lead{margin-top:24px}
+@media (max-width:640px){
 .B .ins h2{font-size:clamp(28px,8.4vw,32px)}}
