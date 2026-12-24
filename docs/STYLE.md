@@ -34,7 +34,7 @@ The two digital twin pages (physical assets, operations) share `ds/st-twin.css`:
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
 `ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
-The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). When the text needs more, the links go bottom left.
+The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). Label, headline, text, button, note and links have the same sizes and places everywhere, with 96px above and below; a list goes bottom left, under the headline.
 
 Next: Put AI to work, and Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
 
@@ -173,6 +173,8 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | Fact, logo, table cell | pale sky tint and a 2px blue line drawn along the top |
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
+
+Every box, row and tab has a hover background you can see: pale sky, never white on white and never near-white grey. The first cell of a row keeps the same space inside as the others (Akshay, 24 Dec 2026).
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
