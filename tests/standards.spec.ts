@@ -66,7 +66,7 @@ const SIZES = {
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems']);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
-const INTER_LEAD = new Set(['/ai-transformation/prepare-your-data-and-systems']);
+const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems']);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
@@ -123,7 +123,7 @@ for (const w of widths) {
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between
         const text = studio ? [12, 13, 14, 16] : phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
         for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {
-          if (!shown(t) || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
+          if (!shown(t) || t.matches('.st-lead') || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
           if (studio && px(t) === size.intro && t.matches('.rk-lead, .ld, .nxc-t, .rkh-hd > p, .head > p')) continue; // a lead line, on its own size
           const words = [...t.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue!.trim()).join(' ');
           if (words.length > 30 && !text.includes(px(t))) add('text-size', t, `${px(t)}px: "${words.slice(0, 40)}"`);

@@ -3,11 +3,10 @@ export default function SvgGraphicd7f46cf6() {
   return (
     <svg viewBox="0 0 360 290" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id="cg0" cx=".5" cy=".42" r=".75">
-          <stop offset="0" stopColor="#618CF1" />
-          <stop offset=".55" stopColor="#2354DA" />
-          <stop offset="1" stopColor="#1943B6" />
-        </radialGradient>
+        <linearGradient id="cg0" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#F1F5FF" />
+          <stop offset="1" stopColor="#C3D5FF" />
+        </linearGradient>
         <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#E0EAFF" />
           <stop offset=".3" stopColor="#6E97F5" />
@@ -25,58 +24,7 @@ export default function SvgGraphicd7f46cf6() {
         </linearGradient>
       </defs>
       <rect width="360" height="290" fill="url(#cg0)" />
-      <g stroke="#fff" strokeOpacity=".05">
-        <path d="M0 0h360" />
-        <path d="M0 6h360" />
-        <path d="M0 12h360" />
-        <path d="M0 18h360" />
-        <path d="M0 24h360" />
-        <path d="M0 30h360" />
-        <path d="M0 36h360" />
-        <path d="M0 42h360" />
-        <path d="M0 48h360" />
-        <path d="M0 54h360" />
-        <path d="M0 60h360" />
-        <path d="M0 66h360" />
-        <path d="M0 72h360" />
-        <path d="M0 78h360" />
-        <path d="M0 84h360" />
-        <path d="M0 90h360" />
-        <path d="M0 96h360" />
-        <path d="M0 102h360" />
-        <path d="M0 108h360" />
-        <path d="M0 114h360" />
-        <path d="M0 120h360" />
-        <path d="M0 126h360" />
-        <path d="M0 132h360" />
-        <path d="M0 138h360" />
-        <path d="M0 144h360" />
-        <path d="M0 150h360" />
-        <path d="M0 156h360" />
-        <path d="M0 162h360" />
-        <path d="M0 168h360" />
-        <path d="M0 174h360" />
-        <path d="M0 180h360" />
-        <path d="M0 186h360" />
-        <path d="M0 192h360" />
-        <path d="M0 198h360" />
-        <path d="M0 204h360" />
-        <path d="M0 210h360" />
-        <path d="M0 216h360" />
-        <path d="M0 222h360" />
-        <path d="M0 228h360" />
-        <path d="M0 234h360" />
-        <path d="M0 240h360" />
-        <path d="M0 246h360" />
-        <path d="M0 252h360" />
-        <path d="M0 258h360" />
-        <path d="M0 264h360" />
-        <path d="M0 270h360" />
-        <path d="M0 276h360" />
-        <path d="M0 282h360" />
-        <path d="M0 288h360" />
-      </g>
-      <circle cx="180" cy="145" r="124" fill="#153DA8" opacity=".45" />
+      <circle cx="180" cy="145" r="124" fill="#386AF8" opacity=".12" />
       <circle cx="180" cy="141" r="120" fill="url(#cg1)" />
       <circle cx="180" cy="141" r="104" fill="#1C49C2" />
       <circle cx="180" cy="141" r="101" fill="url(#cg2)" />

@@ -12,8 +12,8 @@
 .sc .ok{color:#143DB2}
 .sc .am{color:var(--ink);font-weight:500}
 .zs .am b{color:var(--ink)}
-.cam{background:#1D4CD0}
-.sp{box-shadow:0 0 0 2000px rgba(16,52,150,.42)}
+.cam{background:linear-gradient(150deg,#F1F5FF,#C3D5FF)}
+.sp{box-shadow:0 0 0 2000px rgba(226,235,255,.3)}
 .bx{box-shadow:none}
 .B .pl{background:var(--deep)}
 .pb i{background:rgba(255,255,255,.26)}

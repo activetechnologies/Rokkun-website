@@ -16,7 +16,7 @@ export default function Hx() {
         </h1>{" "}
         <div className="hrow">
           <div>
-            <p className="lead">{c.hx.fromTheBusinessCase}{" "}
+            <p className="hx-lead">{c.hx.fromTheBusinessCase}{" "}
               <b>{c.hx.engineeredToRunIn}
               </b>
             </p>
