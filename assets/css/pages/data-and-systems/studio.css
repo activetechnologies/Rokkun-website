@@ -94,14 +94,14 @@ html.v-d body .oxs-sub{margin-top:96px;padding-top:0;border:0}
 html.v-d body .oxs-sub::before{content:"";display:block;height:1px;margin-bottom:96px;background:var(--ln)}
 html.v-d body .oxs-h3{max-width:none;font:500 36px/1.15 var(--ds-s);letter-spacing:-.03em}
 html.v-d body .oxs{grid-template-columns:212px minmax(0,1fr);gap:40px;align-items:stretch;margin-top:40px}
-html.v-d body .oxs-k{align-content:start;gap:32px}
+html.v-d body .oxs-k{align-content:start;gap:24px}
 html.v-d body .oxs-g{padding:32px;background:#fff;box-shadow:var(--ds-c)}}
 html body section:not(#_):not(#_) :is(.ox-p3 *,.bx,.doc-b,.doc-b *){border-radius:0!important}
 html body .oxs-k i{border-color:#7FA6FB}
 html body .oxs-k .k-lit{border:0;background:var(--ds-d);box-shadow:none}
 html body .oxs-k .k-faint{border:1px dashed #386AF8;background:#EAF0FF}
-html body .oxs-k b{font:500 16px/1.5 Inter,Arial,sans-serif}
-html body .oxs-k span{margin-top:4px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html body .oxs-k b{font:500 14px/1.5 Inter,Arial,sans-serif}
+html body .oxs-k span{margin-top:4px;font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html body section .ox-p3 .ox-r3{font:500 16px/1.25 var(--ds-s)!important}
 html body section .ox-p3 .ox-r3 span{font:400 13px/1.4 Inter,Arial,sans-serif!important;color:#3D4C68!important}
 html body section .ox-p3 :is(.ox-g3,.ox-rl3){border:1px dashed rgba(20,61,178,.24);background:var(--ds-w)}
