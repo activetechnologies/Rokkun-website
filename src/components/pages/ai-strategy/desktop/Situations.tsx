@@ -14,9 +14,8 @@ export default function Situations() {
         </h2>{" "}
         <div className="cols" id="sits" data-stagger="" style={{ "marginTop": "44px" }} />{" "}
         <div data-rv="" style={{ "display": "flex", "flexWrap": "wrap", "alignItems": "center", "gap": "12px 28px", "marginTop": "40px", "paddingTop": "24px", "borderTop": "1px solid rgba(23,44,80,.1)" }}>{" "}
-          <p style={{ "margin": "0", "font": "500 18px/1.4 'Space Grotesk',Arial,sans-serif", "color": "var(--ink)" }}>{c.situations.eachStartsTheSame}{" "}
-            <span style={{ "color": "var(--acc)" }}>{c.top.aIStrategy}
-            </span>{c.situations.scopedToWhereYou}
+          <p className="st-lead" style={{ "margin": "0" }}>{c.situations.eachStartsTheSame}{" "}
+            {c.top.aIStrategy}{c.situations.scopedToWhereYou}
           </p>{" "}
           <a href="#ways" className="lk">
             <span>{c.situations.seeTheThreeWays}

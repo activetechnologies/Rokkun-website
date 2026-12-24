@@ -261,6 +261,10 @@ export const plan: PagePlan = {
       "src": "css/pages/ai-strategy/studio.css"
     },
     {
+      "kind": "css",
+      "src": "ds/st-lead.css"
+    },
+    {
       "kind": "js",
       "src": "ds/st-tabs.js"
     },

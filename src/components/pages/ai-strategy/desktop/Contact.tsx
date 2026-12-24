@@ -16,7 +16,7 @@ export default function Contact() {
         </h2>
         </div>
         <div>
-        <p className="nxc-t">{c.contact.wellShowYouWhere}
+        <p className="nxc-t st-lead">{c.contact.wellShowYouWhere}
         </p>{" "}
         <div className="nxc-a">
           <a href="/contact" className="btn">

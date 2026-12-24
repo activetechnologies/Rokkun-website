@@ -104,14 +104,41 @@ for (const w of widths) {
           if (!getComputedStyle(h).fontFamily.includes('Space Grotesk')) add('headline-font', h, getComputedStyle(h).fontFamily);
         }
         for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .fq-intro, .ld')) {
-          if (!shown(t) || t.closest('#contact, #top')) continue;
+          if (!shown(t) || t.closest('#contact, #top') || t.matches('.st-lead')) continue;
           if (px(t) !== size.intro) add('intro-size', t, `${px(t)}px, should be ${size.intro}px`);
+        }
+
+        // lead lines (docs/STYLE.md, assets/ds/st-lead.css): on a page that uses the shared style, every lead has it and looks the same
+        const leads = [...document.querySelectorAll('.st-lead')].filter(shown);
+        const textLeft = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return Math.min(...[...r.getClientRects()].filter((c) => c.width > 1).map((c) => c.left)); };
+        const baseline = (e: Element) => { const s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0'; e.append(s); const y = s.getBoundingClientRect().bottom; s.remove(); return y; };
+        for (const t of leads.length ? document.querySelectorAll('.lead, .rk-lead, .fq-intro, .ld, .nxc-t, .head > p') : []) if (shown(t) && !t.matches('.st-lead')) add('lead-class', t, 'a lead line without st-lead');
+        for (const t of leads) {
+          for (const e of [t, ...t.querySelectorAll('*')]) {
+            const c = getComputedStyle(e);
+            const saw = `${c.fontFamily.split(',')[0]} ${c.fontWeight} ${c.fontSize} ${c.color}`;
+            if (saw !== 'Inter 500 18px rgb(61, 76, 104)') add('lead-style', e, saw);
+          }
+          const h = t.previousElementSibling;
+          if (h?.matches('h1, h2') && !t.closest('#engagement, .st-half, .st-third')) {
+            const gap = Math.round(t.getBoundingClientRect().top - h.getBoundingClientRect().bottom);
+            if (gap !== (phone ? 16 : 24)) add('lead-gap', t, `${gap}px below the headline, should be ${phone ? 16 : 24}px`);
+          }
+        }
+        for (const row of phone ? [] : document.querySelectorAll('.st-half, .st-third')) {
+          const last = row.lastElementChild!;
+          if (!shown(row)) continue;
+          const x = textLeft(last);
+          const below = [...row.parentElement!.children].slice([...row.parentElement!.children].indexOf(row) + 1).flatMap((e) => [...e.querySelectorAll('h3, h4, p, button')]).filter(shown);
+          if (!below.some((e) => Math.abs(textLeft(e) - x) <= 1.5)) add('lead-column', last, `starts at ${Math.round(x)}px, where no column below starts`);
+          const off = Math.abs(baseline(last) - baseline(row.querySelector('h2')!));
+          if (off > 1.5) add('lead-baseline', last, `${off.toFixed(1)}px off the headline's last line`);
         }
 
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between
         const text = studio ? [12, 13, 14, 16] : phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
         for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {
-          if (!shown(t) || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
+          if (!shown(t) || t.matches('.st-lead') || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
           const words = [...t.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue!.trim()).join(' ');
           if (words.length > 30 && !text.includes(px(t))) add('text-size', t, `${px(t)}px: "${words.slice(0, 40)}"`);
         }

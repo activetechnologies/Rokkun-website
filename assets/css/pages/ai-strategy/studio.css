@@ -73,11 +73,9 @@ html.v-d #waysList .way h3{margin:0;letter-spacing:-.03em;color:#172C50;transfor
 html.v-d #waysList .w-d{margin:12px 0 0;padding:0 32px;line-height:1.5;color:#4A5872}
 html.v-d #waysList .w-ft{padding:20px 32px}
 html.v-d #waysList .way::after{background:linear-gradient(90deg,#143DB2,#386AF8)}
-/* a lead line beside a headline starts on the text of the column under it, and ends on the headline's last line */
-@media (min-width:981px){html.v-d body section:not(#w):not(#x):not(#y):not(#z):is(#move,#rokkun,#ways) .wrap>:is(.head,.rkw-head){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;align-items:end!important;align-items:last baseline!important}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z)#ways .wrap>.head{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z)#move .wrap>.head>p,html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head>.rk-lead{padding-left:24px}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z)#ways .wrap>.head>.sh1-r{padding-left:32px}}
+/* the column text under these headlines sits 32px in (ds/st-lead.css) */
+html.v-d :is(#offer,#ways) .st-third{--in:32px}
+html.v-d #engagement{--up:0px}
 /* outcomes: the roles as joined square tabs */
 html.v-d #outcomes .media{padding:0!important;overflow:visible!important;background:none!important}
 html.v-d #outcomes .media .sheet{border:1px solid rgba(23,44,80,.08);box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
@@ -86,7 +84,6 @@ html.v-d #outcomes .leave:hover{padding-left:0}
 html.v-d #outcomes .leave>span{padding-top:4px;font-weight:500}
 html.v-d #outcomes .leave b{transition:color .3s}
 html.v-d #outcomes .leave p span{color:#4A5872!important}
-html.v-d #situations [data-rv]>p{font-size:20px!important;letter-spacing:-.02em}
 html.v-d #situations .sit .n{font-weight:500}
 html.v-d #situations .sit h3{transform:none!important}
 @media (min-width:981px){html.v-d #engagement .row>div:first-child>.rk-lead{margin:0!important}html.v-d #engagement .row>div:first-child>.lb{margin:32px 0 4px!important}html.v-d #engagement .row>.card{grid-row:3/span 4}}
@@ -162,7 +159,6 @@ html.v-m .trk{margin:20px 0 4px}
 html.v-m #faq .fit,html.v-m #faq .fcard{box-shadow:none;border:1px solid var(--ln)}
 @media (min-width:600px){html.v-m #contact .nx-c{max-width:none}}
 html.v-m .pcs .pf .ans{margin-top:20px}
-html body #top :is(.lead,.ld){color:#172C50!important}
 /* the engagement: a wider, shorter panel, so that both columns end on one line */
 html.v-d #engagement .qrow p{font-size:18px;line-height:1.35}
 html.v-d #engagement .qrow{padding:12px 0}
@@ -177,7 +173,6 @@ html.v-d #engagement #qs>.qrow{flex:1 0 auto;align-content:center}
 html.v-d #engagement .card>p:last-child{margin:0!important;padding-top:16px;border-top:1px solid rgba(20,61,178,.4)}}
 /* ---- one scale (docs/STYLE.md, "Inner pages"): the shared parts that carried a size of their own ---- */
 html body .sh-p,html body .sh-p *{border-radius:0!important}
-html.v-d body #top .lead{font-size:20px!important}
 html.v-d body #gap .rk-call{font-size:24px!important;line-height:1.35!important}
 html.v-d body :is(#engagement p b,#outcomes p b,.stb-n>span b){font-weight:500!important}
 html.v-d body #outcomes :is(.vhead small,.gantt>span:first-child){font-size:13px!important}
@@ -185,13 +180,7 @@ html.v-d body #outcomes .gantt{grid-template-columns:104px minmax(0,1fr)}
 html.v-d body #rokkun .rkw-c>span{font-size:16px!important}
 html.v-d body #rokkun .rkw-cmp td,html.v-d body #rokkun td{font-size:16px!important}
 @media (min-width:981px){html.v-d body #ways{padding-top:96px!important}
-html.v-d body #contact.close{padding-block:96px!important}
-html.v-d body section#ways#ways .wrap>.head{grid-template-columns:minmax(0,1fr) 380px!important;gap:24px!important}
-/* Why Rokkun: the lead line stands beside the headline, as in every section with a full-width row below */
-html.v-d body #rokkun .rkw-head{display:grid;width:100%;max-width:none;grid-template-columns:minmax(0,1fr) 380px;gap:0 24px;align-items:end}
-html.v-d body #rokkun .rkw-head .eb{grid-column:1/-1}
-html.v-d body #rokkun .rkw-head .rk-lead{margin:0!important}}
-html.v-m body #top .ld{font-size:18px!important}
+html.v-d body #contact.close{padding-block:96px!important}}
 html.v-m body #start #tkt,html.v-m body .stb-c h4,html.v-m body #paper .stp-t>b{font-size:24px!important;line-height:1.2!important}
 html.v-m body #move h3,html.v-m body .stb-t button,html.v-m body #rokkun .trk-h b{font-size:20px!important}
 html.v-m body #outcomes .lab,html.v-m body #outcomes .lab *{font-size:13px!important}

@@ -7,12 +7,12 @@ export default function Move() {
     <section className="sec" id="move">
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
-        <div className="head">
+        <div className="head st-half">
           <div>
             <p className="eb" data-rv="">{c.eyebrow}</p>
             <h2 className="h2" data-rv="">{c.title}</h2>
           </div>
-          <p data-rv="">{c.lead}</p>
+          <p className="st-lead" data-rv="">{c.lead}</p>
         </div>
         <MovePath first="#engagement" />
       </div>

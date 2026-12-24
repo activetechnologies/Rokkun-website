@@ -14,7 +14,7 @@ export default function Contact() {
           </span>
           <h2 className="h2 kt">{c.contact.bringUsTheAI}
           </h2>
-          <p className="ld">{c.contact.wellShowYouWhere}
+          <p className="ld st-lead">{c.contact.wellShowYouWhere}
           </p>
           <a className="btn" href="/contact">
             <span className="btn-lb">{c.top.discussYourAIInitiative}

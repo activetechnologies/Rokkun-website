@@ -13,7 +13,7 @@ export default function Offer() {
           </span>
           <h2 className="h2 kt">{c.offer.threeOfferingsTogetherA}
           </h2>
-          <p className="ld rv">{c.offer.mostClientsTakeAll2}
+          <p className="ld rv st-lead">{c.offer.mostClientsTakeAll2}
           </p>
         </div>{" "}
       </div>{" "}

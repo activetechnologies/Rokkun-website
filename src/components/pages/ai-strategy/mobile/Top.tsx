@@ -16,7 +16,7 @@ export default function Top() {
           <i>{c.top.movesYourPL}
           </i>
         </h1>{" "}
-        <p className="ld">{c.top.findWhereAIPays}
+        <p className="ld st-lead">{c.top.findWhereAIPays}
         </p>{" "}
         <div className="cta">
           <a className="btn" href="/contact">
