@@ -90,10 +90,10 @@ for (const [look, start] of LOOKS) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await go(page, start);
     await openPanel(page, 2);
-    // on desktop the studio menu shows case studies as a box of its own, and closes the list with a link to all industries
+    // on desktop the studio menu shows case studies and white papers as boxes of their own
     const studio = look === 'studio theme';
-    await expect(page.locator('.dd.on .pn.on .it-t')).toHaveText(studio ? [...industries, 'White papers', 'All industries'] : insights);
-    if (studio) await expect(page.locator('.dd.on .pn.on .bx b').filter({ hasText: 'Case studies' })).toBeVisible();
+    await expect(page.locator('.dd.on .pn.on .it-t')).toHaveText(studio ? industries : insights);
+    if (studio) for (const name of ['Case studies', 'White papers']) await expect(page.locator('.dd.on .pn.on').getByText(name, { exact: true })).toBeVisible();
     await openPanel(page, 0);
     await expect(page.locator('.dd.on .pn.on').getByText('Industries')).toHaveCount(0);
   });
