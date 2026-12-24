@@ -91,6 +91,7 @@ html.v-m body .rc8-tk{background:#143DB2}
 html.v-m body .rc8-sc b{font-weight:500;letter-spacing:-.04em}
 /* the stamp sits beside the number: the line under the number wraps before it, and keeps two rows in every run so nothing moves */
 html.v-m body .rc8-sc{padding-right:104px}
+html.v-m body .rc8-r .rc8-st{align-self:center}
 html.v-m body .rc8-sc .rc8-vd{flex:0 0 100%;min-height:34px}
 html.v-m body .rc8-c{font-family:Inter,Arial,sans-serif}
 html.v-m body .rc8-fill{background:#FFC44D}
