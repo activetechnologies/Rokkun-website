@@ -112,7 +112,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
 - Hero: deep ribbed blue on the homepage only. Inner pages have a flat banner in one very pale cream (`#FFFBF1`):
   no ribs, no gradient. The mustard before it was too bright (Akshay, 24 Dec 2026). The whole colour turns slowly towards pale apricot (`#FDF1E2` at half strength) and back (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
-- Closing section: white, with a faint pattern behind a white card: the data mosaic on every MOVE page. Footer: pale sky on every page.
+- Closing section: white, with a faint pattern behind a white card: the data mosaic on every MOVE page and on Private and sovereign AI. Footer: pale sky on every page.
 
 ## Colour
 
@@ -235,7 +235,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Phones and tablets:** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
-- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, the data mosaic on the four MOVE pages (`ds/st-mosaic.js`): tiles in cream and pale cyan at the edges, blue towards the card. It is the one from staging, with square corners, the same on every MOVE page (Akshay, 24 Dec 2026). No bars.
+- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, the data mosaic on the four MOVE pages and Private and sovereign AI (`ds/st-mosaic.js`): tiles in cream and pale cyan at the edges, blue towards the card. It is the one from staging, with square corners, the same on every MOVE page (Akshay, 24 Dec 2026). No bars.
 
 - **Menu (`ds/st-menu.js`, Akshay, 24 Dec 2026):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
   Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
