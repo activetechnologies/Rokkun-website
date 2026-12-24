@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Portfolio() {
   return (
-    <section className="s gy" id="portfolio" data-ch="Prove">{" "}
+    <section className="s wh" id="portfolio" data-ch="Prove">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.portfolio.prove}
           </span>
           <h2 className="h2 kt">{c.portfolio.isTheReturnGrowing}
           </h2>
-          <p className="ld rv">{c.portfolio.eachReviewShowsEvery}
+          <p className="ld rv st-lead">{c.portfolio.eachReviewShowsEvery}
           </p>
         </div>{" "}
         <div className="rm4 rv" id="rm4" data-unique="" data-sc="[[[100, 94, 87, 81, 76, 72], [1, 1, 2, 2, 2, 2]], [[100, 97, 91, 86, 83, 79], [1, 1, 1, 1, 1, 1]], [[100, 95, 92, 98, 91, 87], [1, 1, 1, 0, 0, 1]], [[100, 98, 95, 96, 92, 90], [0, 1, 1, 1, 1, 1]]]">{" "}
@@ -35,16 +35,16 @@ export default function Portfolio() {
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <polyline style={{ "--c": "#143DB2" }} points="" />
                 <polyline style={{ "--c": "#386AF8" }} points="" />
-                <polyline style={{ "--c": "#2A9AA6" }} points="" />
-                <polyline style={{ "--c": "#C98A3C" }} points="" />
+                <polyline style={{ "--c": "#172C50" }} points="" />
+                <polyline style={{ "--c": "#FFC44D" }} points="" />
               </svg>
               <i className="rm4-d" style={{ "--c": "#143DB2" }} data-k="0">{"1"}
               </i>
               <i className="rm4-d" style={{ "--c": "#386AF8" }} data-k="1">{"2"}
               </i>
-              <i className="rm4-d" style={{ "--c": "#2A9AA6" }} data-k="2">{"3"}
+              <i className="rm4-d" style={{ "--c": "#172C50" }} data-k="2">{"3"}
               </i>
-              <i className="rm4-d" style={{ "--c": "#C98A3C" }} data-k="3">{"4"}
+              <i className="rm4-d" style={{ "--c": "#FFC44D" }} data-k="3">{"4"}
               </i>
             </div>{" "}
             <p className="rm4-x" aria-hidden="true">
@@ -105,7 +105,7 @@ export default function Portfolio() {
               </div>
             </li>
             <li>
-              <div className="rm4-r" style={{ "--c": "#2A9AA6" }}>
+              <div className="rm4-r" style={{ "--c": "#172C50" }}>
                 <i>{"3"}
                 </i>
                 <span>
@@ -122,7 +122,7 @@ export default function Portfolio() {
               </div>
             </li>
             <li>
-              <div className="rm4-r" style={{ "--c": "#C98A3C" }}>
+              <div className="rm4-r" style={{ "--c": "#FFC44D" }}>
                 <i>{"4"}
                 </i>
                 <span>

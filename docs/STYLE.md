@@ -34,7 +34,7 @@ The two digital twin pages (physical assets, operations) share `ds/st-twin.css`:
 the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
 `ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
-The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). When the text needs more, the links go bottom left.
+The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). Extra links always stand on the right, under the button and its note, as on AI strategy; never on the left (Akshay, 24 Dec 2026).
 
 The two AI-first software pages (Build, Modernise existing systems) share `ds/st-software.css` and `ds/st-software.js`: the columns with one figure under them, the list beside a sample (all samples stand on one place, so
 the page never moves), the six rows, the comparison table and the sample screens from staging. The hover rule for all boxes stands there in one place: tint `#F1F6FF`, the blue line over the full width, the name in blue.
@@ -218,8 +218,8 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Menu (`ds/st-menu.js`, Akshay, 24 Dec 2026):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
   Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
   each menu carries a picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between
-  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template: the name turns blue and one small arrow
-  square travels from link to link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
+  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template, and no arrow: people did not like it (Akshay, 24 Dec 2026). The
+  name turns blue and a 1.5px blue line draws under it from the left, like every text link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
   item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
 
 ## The inner page, section by section

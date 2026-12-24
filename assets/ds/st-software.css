@@ -130,14 +130,12 @@ html body section:not(#_):not(#_):not(#_) :is(.qc,.qproof-s,.dz-r>li){background
 html body :is(#top,#contact) a.btn{border-radius:0!important}
 html body a.btn{font-size:16px}
 @media (max-width:980px){html.v-m body .st-core a.stb-l{display:inline-flex;align-items:center;min-height:40px}}
-/* next step: the box, sizes and places of AI strategy. Where the links need two lines of words, they stand bottom left (class nxc-l) */
+/* next step: the box, sizes and places of AI strategy. The links stand under the button on every page; a third row uses the space below, so the box keeps its height */
 html body #contact .nx6-k{font-size:13px;line-height:1.5;color:#4A5872}
 @media (min-width:981px){html.v-d body #contact.mos{padding-inline:40px!important}
 html.v-d body #contact .nxc-k{gap:4px 10px;color:#4A5872}
 html.v-d body #contact .nxc-k>span{line-height:22px}
-html.v-d body #contact .nxc:has(.nxc-l){min-height:448px}
-html.v-d body #contact .nxc-l{display:flex;flex-direction:column;align-self:stretch}
-html.v-d body #contact .nxc-l .nxc-k{margin-top:auto;padding-top:24px;border:0}
+html.v-d body #contact .nxc-k:has(span+a+span){margin-bottom:-24px}
 }
 /* pointing at a box: the pale sky tint and the blue line over its full width; white cards get a deeper shadow, names turn blue */
 @media (hover:hover) and (min-width:981px){html.v-d body section:not(#_):not(#_):not(#_):not(#_) :is(.qc,.qproof-s,.dz-r>li,.rkh-l>li,.ql-list>button,.rkc-tb>button):hover{background-color:#F1F6FF!important}

@@ -10,11 +10,28 @@ export default function Contact() {
     <section className="close mos" id="contact" data-in="">{" "}
       <canvas className="vine" id="vine" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
-        <div className="nxc-l">
+        <div>
           <p className="eb">{c.contact.yourNextStep}
           </p>
           <h2>{c.contact.bringUsTheSystem}
           </h2>
+        </div>{" "}
+        <div>
+          <p className="nxc-t st-lead">{c.contact.wellTellYouWhat}
+          </p>{" "}
+          <div className="nxc-a">
+            <a href="/contact" className="btn">
+              <span className="btn-lb">{c.top.discussYourSystem}
+              </span>
+              <i aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </i>
+            </a>
+          </div>{" "}
+          <p className="nxc-n">{c.contact.a30MinuteConversation}
+          </p>{" "}
           <p className="nxc-k">
             <span>{c.contact.buildingSomethingNew}
             </span>
@@ -33,23 +50,6 @@ export default function Contact() {
               </b>
             </a>
           </p>
-        </div>{" "}
-        <div>
-          <p className="nxc-t st-lead">{c.contact.wellTellYouWhat}
-          </p>{" "}
-          <div className="nxc-a">
-            <a href="/contact" className="btn">
-              <span className="btn-lb">{c.top.discussYourSystem}
-              </span>
-              <i aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
-              </i>
-            </a>
-          </div>{" "}
-          <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
         </div>{" "}
       </div>{" "}
     </section>
