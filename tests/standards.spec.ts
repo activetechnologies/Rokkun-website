@@ -104,15 +104,43 @@ for (const w of widths) {
           const want = closing ? size.closing : size.headline;
           if (px(h) !== want) add('headline-size', h, `${px(h)}px, should be ${want}px`);
           if (!getComputedStyle(h).fontFamily.includes('Space Grotesk')) add('headline-font', h, getComputedStyle(h).fontFamily);
+          if (studio) {
+            const c = getComputedStyle(h);
+            if (c.fontWeight !== '500') add('headline-weight', h, c.fontWeight);
+            const eb = h.previousElementSibling;
+            const gap = eb?.matches('.eb') ? Math.round(h.getBoundingClientRect().top - eb.getBoundingClientRect().bottom) : null;
+            if (gap !== null && gap !== (phone ? 12 : 16)) add('headline-gap', h, `${gap}px under the small title, should be ${phone ? 12 : 16}px`);
+          }
         }
         for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .fq-intro, .ld')) {
-          if (!shown(t) || t.closest('#contact, #top')) continue;
+          if (!shown(t) || t.closest('#contact, #top') || t.matches('.st-lead')) continue;
           if (px(t) !== size.intro) add('intro-size', t, `${px(t)}px, should be ${size.intro}px`);
         }
 
+        // lead lines (docs/STYLE.md, assets/ds/st-lead.css): on a page that uses the shared style, every lead has it and looks the same
+        const leads = [...document.querySelectorAll('.st-lead')].filter(shown);
+        for (const t of leads.length ? document.querySelectorAll('.lead, .rk-lead, .fq-intro, .ld, .nxc-t, .head > p') : []) if (shown(t) && !t.matches('.st-lead')) add('lead-class', t, 'a lead line without st-lead');
+        for (const t of leads) {
+          for (const e of [t, ...t.querySelectorAll('*')]) {
+            const c = getComputedStyle(e);
+            const saw = `${c.fontFamily.split(',')[0]} ${c.fontWeight} ${c.fontSize} ${c.color}`;
+            if (saw !== 'Inter 500 18px rgb(61, 76, 104)') add('lead-style', e, saw);
+          }
+        }
+        // the lead stands directly under its headline, on the same left edge (in the next step card it stands above the button)
+        for (const t of leads) {
+          const h = t.closest('section')!.querySelector('h1, h2:not(.phz-h)') ?? t.closest('.phz')?.querySelector('.phz-n button');
+          if (!h || (!phone && t.closest('#contact')) || !(h.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+          const a = h.getBoundingClientRect(), b = t.getBoundingClientRect();
+          if (Math.abs(a.left - b.left) > 1.5) add('lead-edge', t, `starts at ${Math.round(b.left)}px, the headline at ${Math.round(a.left)}px`);
+          if (b.top < a.bottom) add('lead-under', t, 'beside the headline, should be under it');
+          const joined = t.previousElementSibling === h || t.parentElement!.matches('.st-head');
+          const gap = Math.round(b.top - a.bottom);
+          if (joined && gap !== (phone ? 16 : 24)) add('lead-gap', t, `${gap}px below the headline, should be ${phone ? 16 : 24}px`);
+        }
+
         // the FAQ moves on scroll: the headline column stays in place while the longer column of questions passes it
-        // (pages that load ds/st-faq.css; make it every studio page once AI strategy's own pull request is merged)
-        for (const l of studio && !phone && document.querySelector('link[href*="st-faq"]') ? document.querySelectorAll<HTMLElement>('#faq .fq-left') : []) {
+        for (const l of studio && !phone ? document.querySelectorAll<HTMLElement>('#faq .fq-left') : []) {
           if (!shown(l)) continue;
           const list = l.closest('section')!.querySelector<HTMLElement>('.fq-list')!;
           if (getComputedStyle(l).position !== 'sticky') add('faq-still', l, 'the headline column does not stay in place');
@@ -123,7 +151,7 @@ for (const w of widths) {
         // sentences inside sections and cards: 15px, notes 13px, headline text 18px or 16px, nothing in between
         const text = studio ? [12, 13, 14, 16] : phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
         for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {
-          if (!shown(t) || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
+          if (!shown(t) || t.matches('.st-lead') || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
           if (studio && px(t) === size.intro && t.matches('.rk-lead, .ld, .nxc-t, .rkh-hd > p, .head > p')) continue; // a lead line, on its own size
           const words = [...t.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue!.trim()).join(' ');
           if (words.length > 30 && !text.includes(px(t))) add('text-size', t, `${px(t)}px: "${words.slice(0, 40)}"`);

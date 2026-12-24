@@ -27,13 +27,17 @@ html.v-m .seat-l{background:#EAF0FF}
 html.v-m :is(#gap .sc,#gap .st,.pcs .pf,#start .tk){box-shadow:0 1px 2px rgba(23,44,80,.05),0 12px 32px rgba(23,44,80,.1)}
 html.v-m #gap .st{box-shadow:none}
 /* the engagement and the path: the headline runs across, then the words and the panel start on one line */
-@media (min-width:981px){html.v-d #engagement .row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:repeat(4,auto) 1fr;gap:0 48px!important;align-items:start!important}
+@media (min-width:981px){html.v-d #engagement .row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:repeat(5,auto) 1fr;gap:0 48px!important;align-items:start!important}
 html.v-d #engagement .row>div:first-child{display:contents}
 html.v-d #engagement .row>div:first-child>*{grid-column:1}
-html.v-d #engagement .row>div:first-child>:is(.eb,.h2){grid-column:1/-1}
-html.v-d #engagement .row>div:first-child>.h2{max-width:860px;margin-bottom:48px}
-html.v-d #engagement .row>.card{grid-column:2;grid-row:3/span 3;align-self:stretch;width:auto;height:auto;margin:0}
-html.v-d #engagement .rk-lead{margin:0 0 24px!important}
+html.v-d #engagement .row>div:first-child>:is(.eb,.h2,.st-lead){grid-column:1/-1}
+html.v-d #engagement .row>div:first-child>.eb{grid-row:1}
+html.v-d #engagement .row>div:first-child>.h2{grid-row:2}
+html.v-d #engagement .row>div:first-child>.st-lead{grid-row:3}
+html.v-d #engagement .row>div:first-child>.st-t{grid-row:4;margin-top:0!important;max-width:none}
+html.v-d #engagement .row>div:first-child>.lb{grid-row:5}
+html.v-d #engagement .row>div:first-child>#nots{grid-row:6}
+html.v-d #engagement .row>.card{grid-column:2;grid-row:4/span 3;align-self:stretch;width:auto;height:auto;margin:0}
 html.v-d #engagement .row>div:first-child>.lb{margin:0 0 12px!important}}
 /* ---- desktop, matched to the homepage piece by piece ---- */
 /* the gap: two rows of cells with the shared hover, like the homepage's facts */
@@ -59,32 +63,38 @@ html.v-d #engagement .card>:is(.lb,p:last-child){color:#3D4C68}
 html.v-d #engagement #nots>div{border-top:0!important;border-bottom:1px solid var(--ln)}
 html.v-d #engagement #nots b{transition:color .3s}
 /* the method: opens on a click; the sample sits on the brand blue */
-/* ways to start: three panels, each stronger than the last, like For tech startups */
-html.v-d #waysList{gap:12px!important;overflow:visible!important;box-shadow:none!important;border:0!important;background:none!important;margin-top:48px!important}
-html.v-d #waysList .way{border:0!important;background:#EAF0FF!important;transition:none}
-html.v-d #waysList .way:nth-child(2){background:#B7CCFF!important}
-html.v-d #waysList .way:nth-child(3){background:linear-gradient(112deg,#1D4CD0,#3565F2)!important}
-html.v-d #waysList .way .w-sit{padding:24px 24px 20px;border-bottom:1px solid rgba(20,61,178,.4);background:none!important}
+/* ways to start: one white card, three columns between hairlines; blue only in the line that draws on hover */
+html.v-d #waysList{gap:0!important;overflow:hidden!important;border:1px solid rgba(23,44,80,.08)!important;background:#fff!important;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)!important;margin-top:48px!important}
+html.v-d #waysList .way{border:0!important;background:#fff!important;transition:none}
+html.v-d #waysList .way+.way{border-left:1px solid rgba(23,44,80,.08)!important}
+html.v-d #waysList .way .w-sit{padding:28px 32px 24px;border-bottom:1px solid rgba(23,44,80,.08);background:#F7F8FB!important}
 html.v-d #waysList .way .w-sit p{font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
-html.v-d #waysList .w-l{color:#3D4C68;line-height:1.4}
-html.v-d #waysList .w-op{padding:20px 24px 0}
-html.v-d #waysList .way h3{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.03em;color:#172C50;transform:none!important}
-html.v-d #waysList .w-d{margin:12px 0 0;padding:0 24px;line-height:1.5;color:#172C50}
-html.v-d #waysList .w-ft{padding:20px 24px 28px}
-html.v-d #waysList .way:nth-child(3) :is(p,h3,.w-l){color:#fff!important}
-html.v-d #waysList .way:nth-child(3) .w-sit{border-color:rgba(255,255,255,.45)}
-html.v-d #waysList .way:nth-child(3)::after{background:#FFC44D}
-/* outcomes: the sheet on a stronger sky, the roles as joined square tabs */
-html.v-d #outcomes .media{background:linear-gradient(160deg,#C9D9FF,#7FA6FB)!important}
+html.v-d #waysList .w-l{color:#56627A;line-height:1.4}
+html.v-d #waysList .w-op{padding:28px 32px 0}
+html.v-d #waysList .way h3{margin:0;letter-spacing:-.03em;color:#172C50;transform:none!important}
+html.v-d #waysList .w-d{margin:12px 0 0;padding:0 32px;line-height:1.5;color:#4A5872}
+html.v-d #waysList .w-ft{padding:20px 32px}
+html.v-d #waysList .way::after{background:linear-gradient(90deg,#143DB2,#386AF8)}
+/* where to start: the way to the self-check on one line under the headline */
+html.v-d body section#ways .sh1-r .scbtn>span{display:inline!important}
+html.v-d body section#ways#ways .sh1-r .scbtn>span>span{display:inline!important}
+html.v-d body section#ways#ways .sh1-r .scbtn>span>span+span{margin-left:8px}
+html.v-d #engagement{--down:48px}
+html.v-d #top{--down:36px}
+/* the line under "Three ways to start." stands where a lead line stands, so it looks like one */
+html.v-d body section#ways#ways .sh1-r .scbtn>span>span{font:500 18px/1.55 Inter,Arial,sans-serif!important;letter-spacing:-.01em!important}
+html.v-d body section#ways#ways .sh1-r .scbtn>span>span:first-child{color:#3D4C68!important}
+/* outcomes: the roles as joined square tabs */
+html.v-d #outcomes .media{padding:32px!important;background:#EAF0FF!important}
+html.v-d #outcomes .media .sheet{border:0;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)}
 html.v-d #outcomes .leave{padding:12px 0;border-top:0;border-bottom:1px solid var(--ln);transition:none}
 html.v-d #outcomes .leave:hover{padding-left:0}
 html.v-d #outcomes .leave>span{padding-top:4px;font-weight:500}
 html.v-d #outcomes .leave b{transition:color .3s}
 html.v-d #outcomes .leave p span{color:#4A5872!important}
-html.v-d #situations [data-rv]>p{font-size:20px!important;letter-spacing:-.02em}
 html.v-d #situations .sit .n{font-weight:500}
 html.v-d #situations .sit h3{transform:none!important}
-@media (min-width:981px){html.v-d #engagement .row>div:first-child>.rk-lead{margin:0!important}html.v-d #engagement .row>div:first-child>.lb{margin:32px 0 4px!important}html.v-d #engagement .row>.card{grid-row:3/span 4}}
+@media (min-width:981px){html.v-d #engagement .row>div:first-child>.rk-lead{margin:0!important}html.v-d #engagement .row>div:first-child>.lb{margin:32px 0 4px!important}}
 /* hovers: cells tint and draw a line; names in a list turn blue */
 @media (hover:hover){html.v-d #gap :is(.pb-c,.stat):hover{background-size:100% 2px!important;background-color:rgba(226,236,255,.55)!important}
 html.v-d #gap .pb-c:hover .pb-f i{transform:translateX(4px)}
@@ -92,7 +102,6 @@ html.v-d #engagement #nots>div:hover b,html.v-d #outcomes .leave:hover b{color:#
 html.v-d :is(#method .vcard>div:not(.vhead),#outcomes .kp){transition:background .3s}
 html.v-d #outcomes .kp:hover{background:#F1F6FF}
 }
-@media (min-width:981px){html.v-d #engagement .row{grid-template-rows:repeat(5,auto) 1fr}}
 html.v-d #gap .pb-c{padding-right:12px!important}
 html.v-d #gap .pb-c .mt{margin:12px 0 20px!important}
 html.v-d #gap .pb-f{display:flex;flex-wrap:wrap;gap:4px 0}
@@ -102,10 +111,9 @@ html.v-d #waysList .way h3{font-size:24px!important;line-height:1.25!important}
 @media (hover:hover){html.v-d #situations .sit:hover{background-size:0 0!important}
 }
 /* ---- phone and tablet, matched to the homepage: flat blue panels, plain rows, no side bars, no stacked edges ---- */
-html.v-m #gap .stk{display:grid;gap:12px}
-html.v-m #gap .sc{position:static;min-height:0;margin:0;padding:24px;border:0;background:#EAF0FF;box-shadow:none;transform:none!important}
-html.v-m #gap .sc:nth-child(2){background:#DAE5FF}
-html.v-m #gap .sc:nth-child(3){background:#C9D9FF}
+html.v-m #gap .stk{display:grid;gap:0;border:1px solid rgba(23,44,80,.08);background:#fff;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
+html.v-m #gap .sc{position:static;min-height:0;margin:0;padding:24px;border:0;background:none;box-shadow:none;transform:none!important}
+html.v-m #gap .sc+.sc{border-top:1px solid rgba(23,44,80,.08)}
 html.v-m #gap .sc::after,html.v-m .pcs .pf::after{display:none}
 html.v-m #gap .sc h3{margin-top:12px;letter-spacing:-.03em}
 html.v-m #gap .sc p{color:#3D4C68}
@@ -123,9 +131,9 @@ html.v-m #start .fo .t{letter-spacing:-.03em;color:#4A5872}
 html.v-m #start .fo.on .t{color:#143DB2}
 html.v-m #start .fo:hover{background:none}
 html.v-m #start .fo:hover .t{color:#143DB2;transform:none}
-html.v-m #start .tk{background:#DAE5FF;box-shadow:none!important}
+html.v-m #start .tk{border:1px solid rgba(23,44,80,.08);background:#fff;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)!important}
 html.v-m #start .tk::before,html.v-m .ph4 i::after{display:none!important}
-html.v-m #start .tk em{background:#fff}
+html.v-m #start .tk em{background:#F7F8FB;color:#172C50}
 html.v-m .ph4 i{font-size:13px;color:#4A5872;border-color:rgba(20,61,178,.2)}
 html.v-m .ph4 i::before{background:#386AF8!important}
 html.v-m :is(.pcs,.stg-h,.stg-p,.reel){max-width:none}
@@ -144,6 +152,7 @@ html.v-m #outcomes .kit.al ul{display:block}
 html.v-m #rokkun .va.rk{padding:16px;background:#fff}
 @media (min-width:600px){html.v-m #gap .stk{grid-template-columns:repeat(3,minmax(0,1fr))}
 html.v-m #gap .sc{padding:24px 20px}
+html.v-m #gap .sc+.sc{border-top:0;border-left:1px solid rgba(23,44,80,.08)}
 html.v-m #gap .sc h3{font-size:22px}
 html.v-m #gap .st>div:nth-child(n+2){padding-left:20px}
 html.v-m #start .fd+.tk{align-self:start}}
@@ -166,8 +175,7 @@ html.v-d body :is(#engagement p b,#outcomes p b,.stb-n>span b){font-weight:500!i
 html.v-d body #outcomes :is(.vhead small,.gantt>span:first-child){font-size:13px!important}
 html.v-d body #outcomes .gantt{grid-template-columns:104px minmax(0,1fr)}
 html.v-d body #rokkun .rkw-cmp td,html.v-d body #rokkun td{font-size:16px!important}
-@media (min-width:981px){html.v-d body #ways{padding-top:96px!important}
-html.v-d body section#ways#ways .wrap>.head{grid-template-columns:minmax(0,1fr) 380px!important;gap:24px!important}}
+@media (min-width:981px){html.v-d body #ways{padding-top:96px!important}}
 html.v-m body #start #tkt{font-size:24px!important;line-height:1.2!important}
 html.v-m body #outcomes .lab,html.v-m body #outcomes .lab *{font-size:13px!important}
 /* phone: the engagement, as on the desktop */
@@ -190,3 +198,6 @@ html.v-d body #engagement .card>p:last-child{border-color:var(--ln)}
 html.v-d #outcomes .ldr{margin-top:48px}
 html.v-m #outcomes .ldr{grid-column:1/-1;margin-top:32px}
 html.v-d #outcomes .leave>span{flex:none;width:20px}
+/* the engagement: who leads it stands apart from the lead line, between two thin lines (docs/STYLE.md, "Lead lines") */
+html.v-d body #engagement .st-t{padding:24px 0;border:solid var(--ln);border-width:1px 0}
+html.v-m body #engagement .hd .en-t{margin:32px 0 0;padding:24px 0;border:solid var(--ln);border-width:1px 0}

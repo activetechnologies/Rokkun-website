@@ -8,14 +8,14 @@ export default function Gap() {
     <section className="sec grey" id="gap">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head rk-sh1">
+        <div className="head rk-sh1 st-head">
           <div>
             <p className="eb" data-rv="">{c.gap.theExecutionGap}
             </p>
             <h2 className="h2" data-rv="">{c.gap.aIAdoptionIsUp}
             </h2>
           </div>
-          <p data-rv="">
+          <p className="st-lead" data-rv="">
             <span className="pb-dr">{c.gap.pilotsAreLiveCopilots}
             </span>
           </p>
