@@ -18,6 +18,8 @@ export const plan: PagePlan = {
     { kind: 'css', src: 'css/pages/homepage/08-why.css' },
     { kind: 'css', src: 'css/pages/homepage/09-heads.css' },
     { kind: 'css', src: 'css/pages/homepage/10-polish.css' },
+    { kind: 'css', src: 'css/pages/homepage/11-pictures.css' },
+    { kind: 'css', src: 'css/pages/homepage/12-case-tabs.css' },
     { kind: 'css', src: 'ds/st-lead.css' },
   ],
   body: [

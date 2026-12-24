@@ -143,6 +143,7 @@ for (const w of widths) {
         }
         // the lead stands directly under its headline, on the same left edge (in the next step card it stands above the button)
         for (const t of leads) {
+          if (!phone && t.closest('.st-side')) continue; // homepage: beside the headline, on the edge of the last column
           const h = t.closest('section')!.querySelector('h1, h2:not(.phz-h)') ?? t.closest('.phz')?.querySelector('.phz-n button');
           if (!h || (!phone && t.closest('#contact')) || !(h.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
           const a = h.getBoundingClientRect(), b = t.getBoundingClientRect();

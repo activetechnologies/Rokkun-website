@@ -3,10 +3,6 @@ export default function SvgGraphicd7f46cf6() {
   return (
     <svg viewBox="0 0 360 290" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="cg0" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F1F5FF" />
-          <stop offset="1" stopColor="#C3D5FF" />
-        </linearGradient>
         <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#E0EAFF" />
           <stop offset=".3" stopColor="#6E97F5" />
@@ -23,7 +19,6 @@ export default function SvgGraphicd7f46cf6() {
           <stop offset="1" stopColor="#9FD0FF" stopOpacity=".5" />
         </linearGradient>
       </defs>
-      <rect width="360" height="290" fill="url(#cg0)" />
       <circle cx="180" cy="145" r="124" fill="#386AF8" opacity=".12" />
       <circle cx="180" cy="141" r="120" fill="url(#cg1)" />
       <circle cx="180" cy="141" r="104" fill="#1C49C2" />
