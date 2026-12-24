@@ -13,7 +13,7 @@ export default function Redteam() {
           </span>
           <h2 className="h2 kt">{c.redteam.whatYourAIDoes}
           </h2>
-          <p className="ld rv">{c.redteam.weAttackYourAI}
+          <p className="ld rv st-lead">{c.redteam.weAttackYourAI}
           </p>
         </div>{" "}
         <OpenRows>

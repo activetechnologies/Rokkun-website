@@ -8,14 +8,14 @@ export default function Catch() {
     <section className="sec" id="catch">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.catch.whereBugsGetCaught}
             </p>
             <h2 className="h2" data-rv="">{c.catch.everyBugGetsCaught}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.catch.pickABugSee}
+          <p className="st-lead" data-rv="">{c.catch.pickABugSee}
           </p>
         </div>{" "}
         <div className="ct" id="ct" data-ct={"[{\"n\": \"A discount code is ignored at checkout\", \"i\": \"Hospitality\", \"c\": 0, \"f\": \"A guest who was charged full price\", \"t\": \"A pricing API test with every discount rule, run on each pull request that touches pricing.\", \"a\": \"Writes the cases from your pricing rules\", \"e\": \"Adds the rules that cost money if wrong\"}, {\"n\": \"Login fails after an iOS update\", \"i\": \"Health and fitness\", \"c\": 1, \"f\": \"One-star reviews in the app store\", \"t\": \"The login journey, run every night on real devices with the newest iOS and Android versions.\", \"a\": \"Runs the journey across devices\", \"e\": \"Picks the devices your users have\"}, {\"n\": \"The dashboard times out on a large import\", \"i\": \"Logistics and supply chain\", \"c\": 2, \"f\": \"Your biggest customer, during onboarding\", \"t\": \"A load test that imports 50,000 rows before every release, with a time limit the build must meet.\", \"a\": \"Builds realistic test data\", \"e\": \"Sets the limit the release must meet\"}, {\"n\": \"A screen reader can’t reach the Pay button\", \"i\": \"Fintech\", \"c\": 1, \"f\": \"A user complaint, or a buyer’s accessibility review\", \"t\": \"Automated accessibility checks on every journey, and a keyboard and screen reader pass before release.\", \"a\": \"Flags issues on every screen\", \"e\": \"Tests by hand what tools miss\"}, {\"n\": \"The AI assistant quotes an old policy\", \"i\": \"Real estate\", \"c\": 2, \"f\": \"A screenshot a customer shares\", \"t\": \"An evaluation set of real questions with the right answers, scored whenever a prompt, model or document changes.\", \"a\": \"Scores every answer\", \"e\": \"Decides what counts as right\"}]"} data-st={"[\"Pull request\", \"End-to-end\", \"Release check\", \"Production\", \"Customer\"]"}>{" "}

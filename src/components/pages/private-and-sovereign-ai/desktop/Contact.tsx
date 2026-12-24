@@ -1,7 +1,5 @@
 /* private-and-sovereign-ai · desktop · section "contact". Words live in src/content/pages/private-and-sovereign-ai.ts. */
 import { content } from '@/content/pages/private-and-sovereign-ai';
-import { href } from '@/lib/href';
-import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -31,24 +29,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span>{c.contact.stillChoosingAUse}
-            </span>
-            <a href="/ai-transformation/ai-strategy" className="lk">
-              <span>{c.journey.aIStrategy}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('trust-and-security')} className="lk">
-              <span>{routeById('trust-and-security').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

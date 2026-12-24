@@ -13,7 +13,7 @@ export default function Fit() {
           </span>
           <h2 className="h2 kt">{c.fit.oneProductEveryCustomers}
           </h2>
-          <p className="ld rv">{c.fit.pickACustomerEverything}
+          <p className="ld rv st-lead">{c.fit.pickACustomerEverything}
           </p>
         </div>{" "}
         <OpenRows>

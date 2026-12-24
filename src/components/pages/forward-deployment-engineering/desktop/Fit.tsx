@@ -14,7 +14,7 @@ export default function Fit() {
             </p>
             <h2 className="h2" data-rv="">{c.fit.oneProductEveryCustomers}
             </h2>
-            <p className="rk-lead fx-in" data-rv="">{c.fit.pickACustomerEverything}
+            <p className="rk-lead fx-in st-lead" data-rv="">{c.fit.pickACustomerEverything}
             </p>{" "}
             <div data-rv="">
               <ol className="fx-l rk-pick" role="tablist" aria-orientation="vertical" aria-label={c.fit.sampleCustomers}>

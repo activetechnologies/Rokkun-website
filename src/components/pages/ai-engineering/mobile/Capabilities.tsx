@@ -1,5 +1,5 @@
 /* ai-engineering · mobile · section "capabilities". Words live in src/content/pages/ai-engineering.ts.
-   The eight pieces and their samples live in assets/js/pages/ai-engineering/24-bento.js (the shared What we build bento). */
+   The eight pieces and their samples live in assets/js/pages/ai-engineering/bento.js; the shared part is assets/ds/st-bento.js. */
 import { content } from '@/content/pages/ai-engineering';
 
 const c = content.sections;
@@ -13,7 +13,7 @@ export default function Capabilities() {
           </span>
           <h2 className="h2 kt">{c.capabilities.everyKindOfAI}
           </h2>
-          <p className="ld rv">{c.capabilities.lLMsAndAgentsClassic}
+          <p className="ld rv st-lead">{c.capabilities.lLMsAndAgentsClassic}
           </p>
         </div>{" "}
         <div id="rk-bento" data-pre="cap" className="rv" />{" "}

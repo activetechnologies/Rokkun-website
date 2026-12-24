@@ -69,12 +69,18 @@ const ABOUT = ['/about/our-story', '/about/how-we-work', '/about/trust-and-secur
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
   '/digital-twins/physical-assets', '/digital-twins/operations',
+  '/tech-startups/ai-engineering', '/tech-startups/product-and-software-engineering', '/tech-startups/data-engineering',
+  '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
+  '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
   '/ai-first-software/build', '/ai-first-software/modernise',
   ...ABOUT]);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
   '/digital-twins/physical-assets', '/digital-twins/operations',
+  '/tech-startups/ai-engineering', '/tech-startups/product-and-software-engineering', '/tech-startups/data-engineering',
+  '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
+  '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
   '/ai-first-software/build', '/ai-first-software/modernise',
   ...ABOUT]);
 const STUDIO_SIZES = {
@@ -95,7 +101,7 @@ for (const w of widths) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
 
-      const measure = () => page.evaluate(({ size, phone, studio, listName }) => {
+      const measure = () => page.evaluate(({ size, phone, studio }) => {
         const out: { check: string; at: string; saw: string }[] = [];
         const shown = (e: Element) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 1;
         const name = (e: Element) => {
@@ -191,7 +197,7 @@ for (const w of widths) {
           if (other && !e.matches(':hover') && getComputedStyle(other).backgroundColor !== getComputedStyle(e).backgroundColor) add('tab-fill', e, `${getComputedStyle(e).backgroundColor}, the other tabs are ${getComputedStyle(other).backgroundColor}`);
         }
 
-        // lists you pick from: a line on the left of the picked row, no fill, names 18px (20 on the About pages, the size of the tabs: docs/STYLE.md, Tabs)
+        // lists you pick from: a line on the left of the picked row, no fill, names 20px in the studio theme (Akshay, 24 Dec 2026), 18px before it
         for (const e of phone ? [] : document.querySelectorAll('.rk-pick [aria-selected="true"]')) {
           if (!shown(e)) continue;
           const row = e.parentElement!.matches('li') ? e.parentElement! : e;
@@ -199,7 +205,8 @@ for (const w of widths) {
           if (line.width !== '2px' || line.left !== '-2px' || line.transform !== 'none') add('list-line', e, `width ${line.width}, left ${line.left}, ${line.transform}`);
           if (!row.matches(':hover') && [row, e].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)')) add('list-fill', e, 'the picked row has a background');
           const b = e.querySelector('b, .t');
-          if (b && px(b) !== listName) add('list-name', e, `${px(b)}px, should be ${listName}px`);
+          const name = studio ? 20 : 18;
+          if (b && px(b) !== name) add('list-name', e, `${px(b)}px, should be ${name}px`);
         }
 
         // How we work on phones: one step showing at a time
@@ -250,7 +257,7 @@ for (const w of widths) {
           }
         }
         return out;
-      }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path), listName: ABOUT.includes(p.path) ? 20 : 18 });
+      }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path) });
 
       const found = await measure();
       const guides = w.name === 'desktop' ? await sectionsWithoutGuides(page) : [];

@@ -13,7 +13,7 @@ export default function Covlant() {
           </span>
           <h2 className="h2 kt">{c.covlant.testWhatChangedOn}
           </h2>
-          <p className="ld rv">{c.covlant.wePartnerWithCovlant}
+          <p className="ld rv st-lead">{c.covlant.wePartnerWithCovlant}
           </p>
         </div>{" "}
         <div className="cv cvm" id="cv">

@@ -8,14 +8,14 @@ export default function Loop() {
     <section className="sec grey" id="loop">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.loop.fromCustomersToRoadmap}
             </p>
             <h2 className="h2" data-rv="">{c.loop.whatCustomersAskFor}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.loop.customerRequestsAreWhere}
+          <p className="st-lead" data-rv="">{c.loop.customerRequestsAreWhere}
           </p>
         </div>{" "}
         <div className="rq" id="lp" data-lp={"[{\"c\": \"Hospital network\", \"i\": \"Health and fitness\", \"a\": \"Only ward managers should see the export button\", \"k\": \"set\", \"t\": \"Set up as a setting\", \"d\": \"Your role permissions already cover it. Set up in their admin settings the same day.\"}, {\"c\": \"Regional bank\", \"i\": \"Fintech\", \"a\": \"Send every change to our audit system\", \"k\": \"reuse\", \"t\": \"Built as an extension\", \"d\": \"Built as an extension outside your core code. Other customers can switch it on.\"}, {\"c\": \"Hotel group\", \"i\": \"Hospitality\", \"a\": \"Approve refunds above a limit\", \"k\": \"road\", \"t\": \"Sent to your roadmap\", \"d\": \"Other customers asked for approval steps too. Sent to your product lead with their examples.\"}, {\"c\": \"Freight forwarder\", \"i\": \"Logistics and supply chain\", \"a\": \"Show delivery times in our local time zone\", \"k\": \"set\", \"t\": \"Set up as a setting\", \"d\": \"A time zone setting per account, already in your product.\"}, {\"c\": \"Property manager\", \"i\": \"Real estate\", \"a\": \"A custom PDF report for our board\", \"k\": \"nocode\", \"t\": \"Solved without code\", \"d\": \"Their BI tool reads your reporting API. Set up there, so your product stays one version.\"}, {\"c\": \"Regional bank\", \"i\": \"Fintech\", \"a\": \"A version with our own branding\", \"k\": \"road\", \"t\": \"Sent to your roadmap\", \"d\": \"Proposed as a theme setting for every customer, instead of a separate version.\"}]"}>{" "}

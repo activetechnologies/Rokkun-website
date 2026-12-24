@@ -1,23 +1,21 @@
 /* devops-cloud-engineering · desktop · section "contact". Words live in src/content/pages/devops-cloud-engineering.ts. */
 import { content } from '@/content/pages/devops-cloud-engineering';
-import { href } from '@/lib/href';
-import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
 export default function Contact() {
   return (
-    <section className="close mos aec" id="contact" data-in="">{" "}
-      <canvas className="aec-c" id="dcC" aria-hidden="true" />{" "}
+    <section className="close" id="contact" data-in="">{" "}
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
-        <div className="nxc-l">
+        <div>
           <p className="eb">{c.contact.yourNextStep}
           </p>
           <h2>{c.contact.bringUsYourSetup}
           </h2>
         </div>{" "}
-        <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.aCloudSpecialistWill}
+        <div>{" "}
+          <p className="nxc-t st-lead">{c.contact.aCloudSpecialistWill}
           </p>{" "}
           <div className="nxc-a">
             <a href="/contact" className="btn">
@@ -31,24 +29,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span>{c.contact.runningAIFeaturesOn}
-            </span>
-            <a href="/tech-startups/ai-engineering" className="lk">
-              <span>{c.offer.aIEngineering}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('cybersecurity-ai-security')} className="lk">
-              <span>{routeById('cybersecurity-ai-security').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

@@ -31,7 +31,7 @@ html.v-d body #ready .ql-list:not(#_):not(#_){border:solid var(--ln);border-widt
 html.v-d body #ready .ql-list:not(#_):not(#_)>button{border-bottom:1px solid var(--ln)}
 html.v-d body #ready .ql-list:not(#_):not(#_)>button::before{left:-2px;background:linear-gradient(180deg,#143DB2,#386AF8)}
 html.v-d body #ready .ql-list:not(#_):not(#_) [role=tab]{padding:20px 24px!important}
-html.v-d body #ready .ql-list:not(#_):not(#_) [role=tab] b{font:500 18px/1.35 var(--ds-s)!important;letter-spacing:-.02em;color:#4A5872}
+html.v-d body #ready .ql-list:not(#_):not(#_) [role=tab] b{font:500 20px/1.3 var(--ds-s)!important;letter-spacing:-.02em;color:#4A5872}
 html.v-d body #ready .ql-list:not(#_):not(#_) [role=tab][aria-selected=true] b{color:#172C50}
 html.v-d body #ready .ql-list em{font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html.v-d body #ready .ql-list [aria-selected=true] em{max-height:120px}

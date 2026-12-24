@@ -410,12 +410,10 @@ export const content = {
       seeHowItFits: "See how it fits your journey",
     },
     contact: {
-      relatedLead: "How we protect client work?",
       yourNextStep: "Your next step",
       bringUsOneAI: "Bring us one AI use case and the data it needs.",
       wellTellYouWhich: "We'll tell you which setup it needs, what it would cost to run and how long it would take. If secure cloud AI is enough, we'll say so.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      stillChoosingAUse: "Still choosing a use case?",
     },
     dk: {
       openChapters: "Open chapters",

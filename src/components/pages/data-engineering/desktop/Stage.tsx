@@ -8,14 +8,14 @@ export default function Stage() {
     <section className="sec" id="stage">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.stage.stageByStage}
             </p>
             <h2 className="h2" data-rv="">{c.stage.theDataStackYour}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.stage.mostStartupsEitherBuild}
+          <p className="st-lead" data-rv="">{c.stage.mostStartupsEitherBuild}
           </p>
         </div>{" "}
         <div data-rv="">

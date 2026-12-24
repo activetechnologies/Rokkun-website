@@ -1,7 +1,5 @@
 /* how-we-work · desktop · section "contact". Words live in src/content/pages/how-we-work.ts. */
 import { content } from '@/content/pages/how-we-work';
-import { href } from '@/lib/href';
-import { routeById } from '@/config/routes';
 
 const c = content.sections;
 
@@ -31,24 +29,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <span>{c.contact.wantTheStoryBehind}
-            </span>
-            <a href="/about/our-story" className="lk">
-              <span>{c.contact.ourStory}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <span>{c.contact.relatedLead}
-            </span>{" "}
-            <a href={href('trust-and-security')} className="lk">
-              <span>{routeById('trust-and-security').title}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

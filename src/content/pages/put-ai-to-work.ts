@@ -450,8 +450,6 @@ export const content = {
       bringUsTheUse: "Bring us the use case that's ready to go live.",
       wellShowYouHow: "We'll show you how it would run on live work, what your people would still approve, and how we'd measure the return.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      backToPrepareYour: "Back to Prepare your data and systems",
-      nextRunAndScale: "Next: Run and scale",
     },
     prove: {
       proveAndDecide: "Prove and decide",

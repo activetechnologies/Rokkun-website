@@ -30,14 +30,6 @@ export default function Contact() {
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
           </p>{" "}
-          <p className="nxc-k">
-            <a href="/digital-twins/operations" className="lk">
-              <span>{c.contact.digitalTwinForBusiness}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-          </p>{" "}
         </div>{" "}
       </div>{" "}
     </section>
