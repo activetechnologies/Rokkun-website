@@ -201,7 +201,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Phones and tablets:** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
-- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on stage pages (`ds/st-squares.js`). No bars.
+- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on AI strategy (`ds/st-squares.js`), lines that arrive tangled and leave in order on Prepare your data and systems (`ds/st-streams.js`; Akshay asked for a better graphic there, 24 Dec 2026). A field should say what its page does. No bars.
 
 ## The inner page, section by section
 
@@ -222,7 +222,7 @@ The order and the look of every stage page, from AI strategy. A page leaves out 
 | White paper | one wide panel, straight before Why Rokkun | the same, stacked |
 | Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | a plain white panel, the record on `#C9D9FF` |
 | Questions | headline, lead line and link stay in place left, the questions pass on the right; the fit card below both, in two columns | rows that open |
-| Next step | white card over the field of squares | the same |
+| Next step | white card over the page's own moving field | the same |
 
 Panels that step up in blue strength are no longer used (Akshay, 24 Dec 2026: too blue).
 A panel that only holds text to read is the quiet `#F1F6FF`.

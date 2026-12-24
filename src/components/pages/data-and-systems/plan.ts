@@ -243,7 +243,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "ds/st-squares.js"
+      "src": "ds/st-streams.js"
     },
     {
       "kind": "js",
