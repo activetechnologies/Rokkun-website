@@ -49,29 +49,6 @@ function track(el,onActive){if(!el)return;var cs=$$(':scope>article',el),ctl=$('
  ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
  upd();return{get cur(){return cur},go:go}}
 
-/* folder deck (What we do) */
-function deck(el,onActive){if(!el)return;var cs=$$(':scope>article',el),N=cs.length,ctl=$('.tc[data-t="'+el.id+'"]'),of=ctl&&$('.of',ctl),ds=ctl?$$('.dsh i',ctl):[],ord=cs.map(function(_,k){return k}),W=function(){return el.clientWidth};
- fitH(el,cs);
- function pos(r){return 'translate3d(0,'+(r*10)+'px,0) scale('+(1-r*.045).toFixed(3)+',1)'}
- function lay(){ord.forEach(function(k,r){var c=cs[k];c.style.zIndex=N-r;c.dataset.r=r;c.style.transform=pos(r);c.style.removeProperty('--rv');var b=$('.oc2-b',c);if(b)b.inert=r>0;c.setAttribute('aria-current',r?'false':'true')});
-  var f=ord[0];if(of)of.textContent=(f+1)+' of '+N;ds.forEach(function(d,k){d.classList.toggle('on',k===f)});onActive&&onActive(f)}
- function cyc(k){ord=[];for(var i=0;i<N;i++)ord.push((k+i)%N)}
- function go(k){k=(k+N)%N;if(k===ord[0])return;cyc(k);var f=cs[k];f.classList.remove('swap');f.offsetWidth;f.classList.add('swap');lay();buzz(5)}
- $$('.fold',el).forEach(function(b,k){b.addEventListener('click',function(e){if(moved){e.preventDefault();return}go(k)})});
- if(ctl)$$('[data-d]',ctl).forEach(function(b){b.addEventListener('click',function(){go(ord[0]+(+b.dataset.d))})});
- ds.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
- var sx=0,sy=0,dx=0,lock=0,st=0,moved=false,act=null;
- el.addEventListener('pointerdown',function(e){var c=e.target.closest('.oc2');if(!c||c!==cs[ord[0]]||e.target.closest('a'))return;act=c;sx=e.clientX;sy=e.clientY;dx=0;lock=0;moved=false;st=performance.now()});
- addEventListener('pointermove',function(e){if(!act)return;var x=e.clientX-sx,y=e.clientY-sy;if(!lock){if(Math.abs(x)<8&&Math.abs(y)<8)return;lock=Math.abs(x)>Math.abs(y)?1:2;if(lock===1){moved=true;act.classList.add('drag')}}
-  if(lock!==1)return;dx=x;act.style.transform='translate3d('+(dx*.25).toFixed(1)+'px,0,0)'},{passive:true});
- function up(){if(!act)return;var c=act;act=null;if(lock!==1){c.classList.remove('drag');return}var v=dx/Math.max(1,performance.now()-st),th=W()*.18;
-  c.classList.remove('drag');if(dx<-th||v<-.45)go(ord[1]);else if(dx>th||v>.45)go(ord[N-1]);else lay();
-  setTimeout(function(){moved=false},50)}
- addEventListener('pointerup',up);addEventListener('pointercancel',up);
- el.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
- el.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(ord[1])}else if(e.key==='ArrowLeft'){go(ord[N-1])}});
- lay();return{get cur(){return ord[0]}}}
-
 /* collapsible rows */
 $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',function(){var on=!x.classList.contains('on');x.classList.toggle('on',on);b.setAttribute('aria-expanded',on)})});
 
@@ -119,29 +96,6 @@ $$('footer .ga-col h4').forEach(function(h){h.setAttribute('aria-expanded','fals
  if(RM){armed=true;rs.forEach(function(r,i){confirm(i)});mark();return}
  mark();onView(el,function(){setTimeout(function(){armed=true;mark()},700)},.3)})();
 
-/* What we do: this page's three diagrams */
-var VZ={};
-(function(){var o=$('#otr');if(!o)return;var vis=false,act=0;
- /* 2.1 data flows from four sources into one governed platform */
- (function(){var v=$('.vz-pipe',o),S=$$('.pp-s span',v),P=$$('.pp-l path',v),n=$('#ppn'),T,k=0,cnt=0;
-  function stp(){S.forEach(function(s){s.classList.remove('hit')});P.forEach(function(p){p.classList.remove('flw-on')})}
-  function go(){stp();var i=k++%4;S[i].classList.add('hit');P[i].classList.add('flw-on');var to=cnt+(31000+((i*7919)%9000)),t0=performance.now(),from=cnt;cnt=to;
-   (function f(t){var q=Math.min(1,(t-t0)/900);n.textContent=Math.round(from+(to-from)*q).toLocaleString('en-US');if(q<1&&vis)requestAnimationFrame(f)})(t0);T=setTimeout(go,1200)}
-  VZ.pipe={start:function(){clearTimeout(T);T=setTimeout(go,300)},stop:function(){clearTimeout(T);stp()}}})();
- /* 2.2 three versions of one number become one definition */
- (function(){var v=$('.vz-one',o),c=$('.on-c b',v),T;
-  function a(){v.classList.remove('one');c.textContent='3';c.parentNode.lastChild.textContent=' versions';T=setTimeout(b,2200)}
-  function b(){v.classList.add('one');c.textContent='1';c.parentNode.lastChild.textContent=' definition';T=setTimeout(a,3600)}
-  VZ.one={start:function(){clearTimeout(T);T=setTimeout(a,200)},stop:function(){clearTimeout(T)}};if(RM)b()})();
- /* 2.3 an integration log: events in, writes validated, a retry updates instead of duplicating */
- (function(){var lg=$('#lg',o),L=[['<b>event</b> order.created · ERP',0],['<b>read</b> customer · CRM',0],['<b>write</b> invoice.status · ERP',0],['<b>✓</b> validated · permission checked · logged',1],['<b>retry</b> invoice.status · ERP',0],['<b>✓</b> existing record updated · no duplicate',1]],k=0,T;
-  function add(){var x=L[k++%L.length],li=document.createElement('li');li.innerHTML=x[0];if(x[1])li.className='ok';lg.appendChild(li);while(lg.children.length>4)lg.removeChild(lg.firstChild);T=setTimeout(add,k%L.length===0?2200:1100)}
-  VZ.log={start:function(){clearTimeout(T);lg.innerHTML='';k=0;T=setTimeout(add,300)},stop:function(){clearTimeout(T)}};
-  if(RM)L.slice(2).forEach(function(x){var li=document.createElement('li');li.innerHTML=x[0];if(x[1])li.className='ok';lg.appendChild(li)})})();
- var keys=['pipe','one','log'];function sync(){keys.forEach(function(kk,i){if(vis&&i===act&&!RM)VZ[kk].start();else VZ[kk].stop()})}
- deck(o,function(i){act=i;sync()});
- new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v!==vis){vis=v;sync()}},{threshold:.3}).observe(o)})();
-
 /* Built for AI: one switch between a reporting platform and an AI-ready one */
 (function(){var b=$('#bfa');if(!b)return;var bs=$$('.bfa-t button',b),ps=$$('.bfa-l p',b),a=$('#bfaa'),m=0,touched=false;
  function set(n,user){if(user)touched=true;if(n===m)return;m=n;bs.forEach(function(x,k){x.setAttribute('aria-pressed',k===n)});
@@ -181,22 +135,6 @@ var VZ={};
  var running=false;function loop(){var moving=false;for(var i=0;i<T.length;i++){var o=T[i];if(!o.on&&Math.abs(o.c-o.t)<.001)continue;if(o.on)o.t=target(o);var d=o.t-o.c;if(Math.abs(d)>.0015){o.c+=d*.12;moving=true}else o.c=o.t;apply(o)}if(moving)requestAnimationFrame(loop);else running=false}
  function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick()})();
-/* Next step: data mosaic behind the card (same as page 2 desktop) */
-(function(){var sec=$('#contact'),cv=$('#mosaic');if(!cv||!cv.getContext)return;var cx=cv.getContext('2d');
- var C=['#FFE6C7','#F2C894','#CDEFF3','#7FD0D8','#CCDDFF','#A9C2FC','#7FA6FB','#386AF8'],S=14,G=8,W,H,tiles=[],t0=0,vis=false,raf=0;
- function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.fill()}
- function build(){var dpr=Math.min(2,devicePixelRatio||1);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);tiles=[];
-  var c=$('.nx-c',sec).getBoundingClientRect(),r=sec.getBoundingClientRect(),mx=(c.left+c.right)/2-r.left,my=(c.top+c.bottom)/2-r.top,md=Math.hypot(W/2,H/2);
-  for(var y=4;y<H;y+=S+G)for(var x=4;x<W;x+=S+G){var d=Math.hypot(x-mx,y-my),near=1-Math.min(1,d/md),q=Math.random();
-   var col=near>.62?C[5+Math.floor(q*3)]:near>.42?C[2+Math.floor(q*4)]:C[Math.floor(q*4)];if(Math.random()>.45+near*.45)continue;tiles.push({x:x,y:y,col:col,a:.14+near*.44*(.4+q*.6),st:near,f:0})}}
- function draw(now){if(!t0)t0=now;var sw=RM?3:(now-t0)/1000*.7,busy=false;cx.clearRect(0,0,W,H);
-  tiles.forEach(function(p){var ap=Math.min(1,Math.max(0,(sw-p.st)*2.2));if(ap<1)busy=true;var a=p.a*ap;
-   if(!RM&&ap>=1){if(Math.random()<.0007)p.f=1;if(p.f>0){a=Math.min(.8,a+p.f*.4);p.f-=.018}}
-   if(a<=0)return;cx.globalAlpha=a;cx.fillStyle=p.col;var z=S*(.6+.4*ap),o=(S-z)/2;rr(p.x+o,p.y+o,z,z,4)});
-  cx.globalAlpha=1;if(!RM&&(vis||busy))raf=requestAnimationFrame(draw)}
- build();var rt,lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(function(){build();if(!vis)draw(performance.now())},150)});
- if(RM){draw(performance.now());return}
- new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}})},{threshold:.15}).observe(sec)})();
 })();
 
 

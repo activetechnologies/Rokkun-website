@@ -1,15 +1,15 @@
-/* data-and-systems: the desktop layout. Section order is the page order. */
+/* data-and-systems: the desktop layout. Section order is the page order. Files in sections/ are shared with the phone layout. */
 import Hdr from './desktop/Hdr';
 import Menu from './desktop/Menu';
 import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Signs from './desktop/Signs';
 import Ready from './desktop/Ready';
-import Offer from './desktop/Offer';
+import Run from './desktop/Run';
+import Offer from './sections/Offer';
 import Ai from './desktop/Ai';
 import Scope from './desktop/Scope';
-import Run from './desktop/Run';
-import Proof from './desktop/Proof';
+import Paper from './sections/Paper';
 import Rokkun from './desktop/Rokkun';
 import Faq from './desktop/Faq';
 import Contact from './desktop/Contact';
@@ -23,11 +23,11 @@ export function DesktopPart0() {
       <Pnav />
       <Signs />
       <Ready />
-      <Offer />
+      <Offer v="d" />
       <Ai />
       <Scope />
       <Run />
-      <Proof />
+      <Paper v="d" />
       <Rokkun />
       <Faq />
       <Contact />

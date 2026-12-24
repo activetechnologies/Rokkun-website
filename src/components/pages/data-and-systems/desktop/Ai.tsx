@@ -1,95 +1,44 @@
-/* data-and-systems · desktop · section "ai". Words live in src/content/pages/data-and-systems.ts. */
+/* data-and-systems · desktop · section "ai": a platform for reports compared with one for AI. */
+import type { CSSProperties } from 'react';
 import { content } from '@/content/pages/data-and-systems';
+import Icon from './icons';
 
-const c = content.sections;
+const c = content.sections.ai;
+const { offer, top } = content.sections;
+const rows = [
+  [offer.freshness, c.updatedOvernight, c.updatedAsTheWork],
+  [c.access, c.checkedWhenADashboard, c.checkedOnEveryRecord],
+  [top.documents, c.leftInSharedDrives, c.indexedWithAccessRules],
+  [c.definitions, c.writtenIntoEachReport, c.oneLayerThatAI],
+  [c.direction, c.readOnly, c.aIWritesBackValidated],
+];
 
 export default function Ai() {
   return (
-    <section className="sec" id="ai">{" "}
-      <div className="wrap aigrid">{" "}
-        <div className="aitext">{" "}
-          <p className="eb" data-rv="">{c.ai.builtForAI}
-          </p>
-          <h2 className="h2" data-rv="">{c.ai.reportsCanWaitFor}
-          </h2>{" "}
-          <p className="rk-lead" data-rv="">{c.ai.aIReadsAndActs}
-          </p>{" "}
-        </div>{" "}
-        <div className="cmp2 card" id="cmp2" data-rv="" data-in="" role="table" aria-label={c.ai.dataBuiltForReports}>{" "}
-          <div className="c2h" role="row">
-            <span role="columnheader" />
-            <span role="columnheader">{c.ai.builtForReports}
-            </span>
-            <span role="columnheader" className="ai">{c.ai.builtForAI}
-            </span>
-          </div>{" "}
-          <div className="c2r" role="row" style={{ "--d": "0ms" }}>
-            <span role="rowheader">{c.offer.freshness}
-            </span>
-            <span role="cell" className="rp">{c.ai.updatedOvernight}
-            </span>
-            <span role="cell" className="ai">
-              <i>
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </i>{c.ai.updatedAsTheWork}
-            </span>
+    <section className="sec" id="ai">
+      <div className="wrap">
+        <div className="ds-g">
+          <div className="ds-w">
+            <p className="eb" data-rv="">{c.builtForAI}</p>
+            <h2 className="h2" data-rv="">{c.reportsCanWaitFor}</h2>
+            <p className="rk-lead" data-rv="">{c.aIReadsAndActs}</p>
           </div>
-          <div className="c2r" role="row" style={{ "--d": "120ms" }}>
-            <span role="rowheader">{c.ai.access}
-            </span>
-            <span role="cell" className="rp">{c.ai.checkedWhenADashboard}
-            </span>
-            <span role="cell" className="ai">
-              <i>
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </i>{c.ai.checkedOnEveryRecord}
-            </span>
+          <div className="cmp2" id="cmp2" data-rv="" data-in="" role="table" aria-label={c.dataBuiltForReports}>
+            <div className="c2h" role="row">
+              <span role="columnheader" />
+              <span role="columnheader">{c.builtForReports}</span>
+              <span role="columnheader" className="ai">{c.builtForAI}</span>
+            </div>
+            {rows.map(([name, reports, ai], i) => (
+              <div className="c2r" role="row" style={{ '--d': `${i * 120}ms` } as CSSProperties} key={name}>
+                <span role="rowheader">{name}</span>
+                <span role="cell" className="rp">{reports}</span>
+                <span role="cell" className="ai"><i><Icon name="tick" /></i>{ai}</span>
+              </div>
+            ))}
           </div>
-          <div className="c2r" role="row" style={{ "--d": "240ms" }}>
-            <span role="rowheader">{c.top.documents}
-            </span>
-            <span role="cell" className="rp">{c.ai.leftInSharedDrives}
-            </span>
-            <span role="cell" className="ai">
-              <i>
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </i>{c.ai.indexedWithAccessRules}
-            </span>
-          </div>
-          <div className="c2r" role="row" style={{ "--d": "360ms" }}>
-            <span role="rowheader">{c.ai.definitions}
-            </span>
-            <span role="cell" className="rp">{c.ai.writtenIntoEachReport}
-            </span>
-            <span role="cell" className="ai">
-              <i>
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </i>{c.ai.oneLayerThatAI}
-            </span>
-          </div>
-          <div className="c2r" role="row" style={{ "--d": "480ms" }}>
-            <span role="rowheader">{c.ai.direction}
-            </span>
-            <span role="cell" className="rp">{c.ai.readOnly}
-            </span>
-            <span role="cell" className="ai">
-              <i>
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.6 6.2l2.2 2.2 4.6-4.9" />
-                </svg>
-              </i>{c.ai.aIWritesBackValidated}
-            </span>
-          </div>{" "}
-        </div>{" "}
-      </div>{" "}
+        </div>
+      </div>
     </section>
   );
 }

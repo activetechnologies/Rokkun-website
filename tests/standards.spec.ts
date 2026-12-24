@@ -64,7 +64,9 @@ const SIZES = {
 };
 
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
-const STUDIO = new Set(['/', '/ai-transformation/ai-strategy']);
+const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems']);
+/** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
+const INTER_LEAD = new Set(['/ai-transformation/prepare-your-data-and-systems']);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
@@ -94,7 +96,7 @@ for (const w of widths) {
         // 1. headlines, and the text beside them (legal pages are documents with their own sizes)
         const legal = /^\/(privacy|terms)/.test(location.pathname);
         const contact = location.pathname.startsWith('/contact');
-        for (const h of document.querySelectorAll('section[id] h2')) {
+        for (const h of document.querySelectorAll(studio ? 'section[id] h2, section[id] .oxs-h3, section[id] h3.h2' : 'section[id] h2')) {
           if (!shown(h) || h.closest('header, footer, nav, form, li')) continue;
           if (h.closest('.ct-card')) continue; // the title of the enquiry form
           const closing = !contact && h.closest('#contact') !== null;
@@ -150,6 +152,7 @@ for (const w of widths) {
         const text = studio ? [12, 13, 14, 16] : phone ? [12, 13, 15, 16] : [12, 13, 15, 18];
         for (const t of legal || contact ? [] : document.querySelectorAll('section p, section li')) {
           if (!shown(t) || t.matches('.st-lead') || t.closest('#top, .hx, .hero, .ab-hero, [aria-hidden="true"]') || !getComputedStyle(t).fontFamily.startsWith('Inter')) continue;
+          if (studio && px(t) === size.intro && t.matches('.rk-lead, .ld, .nxc-t, .rkh-hd > p, .head > p')) continue; // a lead line, on its own size
           const words = [...t.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue!.trim()).join(' ');
           if (words.length > 30 && !text.includes(px(t))) add('text-size', t, `${px(t)}px: "${words.slice(0, 40)}"`);
         }
@@ -233,7 +236,7 @@ for (const w of widths) {
           }
         }
         return out;
-      }, { size: (STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], phone: w.name === 'phone', studio: STUDIO.has(p.path) });
+      }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path) });
 
       const found = await measure();
       const guides = w.name === 'desktop' ? await sectionsWithoutGuides(page) : [];

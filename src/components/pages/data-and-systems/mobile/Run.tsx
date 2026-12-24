@@ -7,7 +7,7 @@ const c = content.sections;
 
 export default function Run() {
   return (
-    <HowWeWorkMobile {...howWeWork}>
+    <HowWeWorkMobile {...howWeWork} intro={c.run.eachStepLeavesYou2}>
         <div className="xp rv">
           <button type="button" aria-expanded="false">{c.run.whatWeNeedFrom}
             <i className="pm" aria-hidden="true" />
