@@ -6,8 +6,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { navigation } from '../src/content/site/navigation';
 
-/** One page for each look of the menu: the studio theme (assets/ds/st-nav.js) and the first theme, which only the page not found still has. */
-const LOOKS = [['studio theme', '/ai-transformation/put-ai-to-work'], ['first theme', '/404']] as const;
+/** Every page is in the studio theme (assets/ds/st-nav.js); a full page and the page not found, whose assets are linked differently. */
+const LOOKS = [['full page', '/ai-transformation/put-ai-to-work'], ['page not found', '/404']] as const;
 
 async function go(page: Page, START: string) {
   // a page may still be settling (layout loader) when the next navigation starts; one retry covers it
@@ -90,10 +90,9 @@ for (const [look, start] of LOOKS) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await go(page, start);
     await openPanel(page, 2);
-    // on desktop the studio menu shows case studies and white papers as boxes of their own
-    const studio = look === 'studio theme';
-    await expect(page.locator('.dd.on .pn.on .it-t')).toHaveText(studio ? industries : insights);
-    if (studio) for (const name of ['Case studies', 'White papers']) await expect(page.locator('.dd.on .pn.on').getByText(name, { exact: true })).toBeVisible();
+    // on desktop the menu shows case studies and white papers as boxes of their own
+    await expect(page.locator('.dd.on .pn.on .it-t')).toHaveText(industries);
+    for (const name of ['Case studies', 'White papers']) await expect(page.locator('.dd.on .pn.on').getByText(name, { exact: true })).toBeVisible();
     await openPanel(page, 0);
     await expect(page.locator('.dd.on .pn.on').getByText('Industries')).toHaveCount(0);
   });

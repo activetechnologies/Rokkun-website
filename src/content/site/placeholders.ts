@@ -13,8 +13,13 @@ export interface PlaceholderPage {
   cta: { label: string; href: string };
 }
 
-/** The contact block at the end of every holding page (the footer's Contact link lands here). */
-export const placeholderContact = { kicker: 'Contact', title: 'Talk to an engineer' };
+/** The next step at the end of every holding page. */
+export const placeholderContact = {
+  kicker: 'Your next step',
+  title: 'Talk to an engineer.',
+  text: 'Tell us what you were looking for, and we will point you to it.',
+  button: 'Contact us',
+};
 
 export const placeholders: Record<string, PlaceholderPage> = {
   'not-found': {

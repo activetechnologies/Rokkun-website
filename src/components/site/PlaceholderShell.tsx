@@ -5,7 +5,6 @@
 import PageShell from './PageShell';
 import { plan } from './placeholder.plan';
 import { placeholders, placeholderContact } from '@/content/site/placeholders';
-import { company } from '@/content/site/company';
 import { href } from '@/lib/href';
 
 const Arrow = () => (
@@ -21,11 +20,12 @@ export default function PlaceholderShell({ routeId }: { routeId: string }) {
   const Body = () => (
     <main id="main" className="rk-ph">
       <section className="ab-hero" id="top">
+        <div className="st-drift" aria-hidden="true" />
         <div className="ab-w">
           <div>
-            <span className="ab-k">{p.kicker}</span>
+            <span className="ab-k eb">{p.kicker}</span>
             <h1>{p.title}</h1>
-            <p className="ab-lead">{p.lead}</p>
+            <p className="ab-lead st-lead">{p.lead}</p>
             <div className="ab-hb">
               <a href={p.cta.href} className="btn"><span className="btn-lb">{p.cta.label}</span><Arrow /></a>
             </div>
@@ -45,14 +45,16 @@ export default function PlaceholderShell({ routeId }: { routeId: string }) {
         </section>
       )}
       <section className="ab-close" id="contact">
-        <div className="ab-w">
+        <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />
+        <div className="ab-w nx-c">
           <div>
-            <span className="ab-k">{placeholderContact.kicker}</span>
+            <span className="ab-k eb">{placeholderContact.kicker}</span>
             <h2>{placeholderContact.title}</h2>
           </div>
-          <p className="ab-intro">
-            <a href={href('contact')}>Contact us</a> · <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
-          </p>
+          <div>
+            <p className="ab-intro st-lead">{placeholderContact.text}</p>
+            <a href={href('contact')} className="btn"><span className="btn-lb">{placeholderContact.button}</span><Arrow /></a>
+          </div>
         </div>
       </section>
     </main>
