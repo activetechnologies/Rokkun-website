@@ -137,7 +137,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
-- **Next step:** a white card with headline left, text and button right.
+- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on stage pages (`ds/st-squares.js`). No bars.
 
 ## Words
 

@@ -7,7 +7,7 @@ const c = content.sections;
 export default function Contact() {
   return (
     <section className="close" id="contact" data-in="">{" "}
-      <div className="bars" id="bars" aria-hidden="true" />{" "}
+      <canvas className="nx-sq" data-squares="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">
         <div>
         <p className="eb">{c.contact.yourNextStep}

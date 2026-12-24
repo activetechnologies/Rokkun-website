@@ -259,6 +259,10 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/st-move.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-squares.js"
     }
   ]
 };

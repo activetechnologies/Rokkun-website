@@ -41,8 +41,6 @@ $('#diffs').innerHTML=diffs.map(d=>`<div><span class="tick">${d[0]}</span><p sty
 $('#proof').innerHTML=proof.map(p=>`<div class="pc" data-in><b>${/^\d/.test(p[0])?`<span data-count="${p[0]}" style="display:inline;margin:0;font:inherit;color:inherit">${p[0]}</span>`:p[0]}${p[1]?' '+p[1]:''}</b><span>${p[2]}</span></div>`).join('');
 $('#rows').innerHTML=RW.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 $('#faqList').innerHTML=F.map((f,i)=>`<div class="acc"><button aria-expanded="false" aria-controls="fa${i}" id="fq${i}">${f[0]}<i aria-hidden="true">+</i></button><div class="ans" id="fa${i}" role="region" aria-labelledby="fq${i}"><p>${f[1]}</p></div></div>`).join('');
-const bc=['#FFF1CF','#EAF0FF','#DAE5FF','#DAE5FF','#C9D9FF','#C9D9FF','#B7CCFF','#B7CCFF','#C9D9FF','#C9D9FF','#DAE5FF','#DAE5FF','#EAF0FF','#FFF1CF'];
-$('#bars').innerHTML=bc.map((c,b)=>`<i style="background:${c};height:${22+Math.round(Math.sin(b/13*Math.PI)*70)}%;transition-delay:${Math.abs(b-6.5)*60}ms"></i>`).join('');
 $('#pnav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-sec="${n[0]}">${n[1]}</a>`).join('');
 $('#menuList').innerHTML=[['For enterprises','/'],['For tech startups','/#startups'],['Industries','/#industries-we-know'],['Insights','/#insights'],['About','/about/our-story']].map(([t,u],i)=>`<a class="mi" href="${u}" data-close><em>0${i+1}</em>${t}</a>`).join('');
 

@@ -86,9 +86,6 @@ var goPhase=function(){};
 /* what it is not: strike lines draw with scroll */
 (function(){$$('#nt .ni').forEach(function(ni){var s=$('.nw s',ni);if(RM){s.style.setProperty('--k',1);ni.classList.add('on');return}job(ni,function(r){var v=pr(r,.8,.55);s.style.setProperty('--k',v.toFixed(3));ni.classList.toggle('on',v>.98)})})})();
 
-/* next step bars rise with scroll */
-(function(){var nx=$('#contact');if(!nx)return;var bs=$$('.nx-bars i',nx);bs.forEach(function(b,i){b.style.setProperty('--hh',(.6+((i*37)%40)/100).toFixed(2))});job(nx,function(r){nx.style.setProperty('--sp',pr(r,1,.3).toFixed(3))})})();
-
 /* velocity-aware reveals: fast scrollers get short fades */
 (function(){var ly=scrollY,lt=performance.now(),to;addEventListener('scroll',function(){var t=performance.now(),v=Math.abs(scrollY-ly)/Math.max(1,t-lt);ly=scrollY;lt=t;if(v>2.2){document.documentElement.classList.add('fast');clearTimeout(to);to=setTimeout(function(){document.documentElement.classList.remove('fast')},300)}},{passive:true})})();
 /* tappable dashes on swipe tracks */
