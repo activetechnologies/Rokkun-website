@@ -329,7 +329,7 @@ export const offerTabs = {
 
 /** Where this page sits in Rokkun MOVE™ (src/components/shared/MoveSteps.tsx), on every screen size */
 export const movePath = {
-  chapter: "Rokkun MOVE",
+  chapter: "Rokkun MOVE™",
   eyebrow: "Where this fits",
   title: "AI strategy is the first step of Rokkun MOVE™.",
   lead: "Four steps from first use case to an AI‑first enterprise. Each one is earned by the last.",
