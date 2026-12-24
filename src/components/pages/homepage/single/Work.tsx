@@ -1,10 +1,11 @@
 /* homepage · single · section "work". Words live in src/content/pages/homepage.ts. */
 import { href } from '@/lib/href';
-import { industryRoute } from '@/content/site/industries';
 import { content } from '@/content/pages/homepage';
+import { caseById, type ArtId } from '@/content/pages/case-studies';
 import SvgGraphicd7f46cf6 from '@/components/graphics/SvgGraphicd7f46cf6';
 
 const c = content.sections;
+const story = (id: ArtId) => href(caseById(id).route!);
 
 const zoneScores = [[c.work.zone1, c.work.score1], [c.work.zone2, c.work.score2], [c.work.zone3, c.work.score3], [c.work.zone4, c.work.score4], [c.work.zone5, c.work.score5]];
 const caseNotes = [[c.work.sendThePlanSummary, c.work.done], [c.work.callAboutMarchPayment, c.work.today], [c.work.reviewAffordability, c.work.s12April]];
@@ -55,8 +56,8 @@ export default function Work() {
                     <em>{c.work.defectivePartsWithinSix}
                     </em>
                   </p>
-                  <a className="lk" href={href(industryRoute('manufacturing'))}>
-                    <span>{c.work.seeAIForManufacturing}
+                  <a className="lk" href={story('press')}>
+                    <span>{c.work.readTheStory}
                     </span>
                     <b aria-hidden="true">{"→"}
                     </b>
@@ -119,8 +120,8 @@ export default function Work() {
                     <em>{c.work.lowerRunningCost}
                     </em>
                   </p>
-                  <a className="lk" href={href('modernise-existing-systems')}>
-                    <span>{c.work.seeHowWeModernise}
+                  <a className="lk" href={story('debt')}>
+                    <span>{c.work.readTheStory}
                     </span>
                     <b aria-hidden="true">{"→"}
                     </b>
@@ -205,14 +206,14 @@ export default function Work() {
                   </p>
                 </div>
                 <div className="tl">
-                  <p className="cr soon">
-                    <b>{c.work.resultToCome}
+                  <p className="cr">
+                    <b>{c.work.s95}
                     </b>
-                    <em>{c.work.awaitingTheConfirmedFigure}
+                    <em>{c.work.companiesFoundWithinAWeek}
                     </em>
                   </p>
-                  <a className="lk" href={href(industryRoute('recruitment'))}>
-                    <span>{c.work.seeAIForRecruitment}
+                  <a className="lk" href={story('portal')}>
+                    <span>{c.work.readTheStory}
                     </span>
                     <b aria-hidden="true">{"→"}
                     </b>
@@ -319,10 +320,10 @@ export default function Work() {
               </span>
               <b className="vc" aria-hidden="true">{"→"}
               </b>
-              <span className="rsl soon">
-                <b>{c.work.resultToCome}
+              <span className="rsl">
+                <b>{c.work.s95}
                 </b>
-                <em>{c.work.awaitingTheConfirmedFigure}
+                <em>{c.work.companiesFoundWithinAWeek}
                 </em>
               </span>
             </button>
