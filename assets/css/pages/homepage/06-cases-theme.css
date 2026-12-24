@@ -11,13 +11,12 @@
 .pg button{background:var(--pale);transition:color .4s;padding:22px 28px 24px 32px}
 .pin .pg{border-top:1px solid var(--hl)}
 .pg button+button{border-left:1px solid var(--hl)}
-@media (min-width:981px){.cfm.pin .fr::after{content:"";position:absolute;z-index:4;top:0;bottom:0;left:351px;width:1px;background:var(--hl)}}
+@media (min-width:981px){.cfm.pin .fr::after{content:"";position:absolute;z-index:4;top:0;bottom:0;left:calc(100%/3);width:1px;background:var(--hl)}}
 .pg i,.pg button:nth-child(n) i{background:var(--deep);clip-path:inset(0 100% 0 0)!important;transition:clip-path .7s var(--E)}
 .pg .on i,.pg button.on:nth-child(n) i{clip-path:inset(0)!important}
 .pg button::after{display:none}
 .pg .on,.pg .on .gx,.pg .on.on .rsl b,.pg .on.on .rsl em{color:#fff}
 .pg button:not(.on):hover i{clip-path:inset(0 0 calc(100% - 3px) 0)!important}
-@media (min-width:981px) and (max-width:1160px){.cfm.pin .fr::after{left:299px!important}}
 @media (max-width:1160px){.B .tx h3,.B .pin .tx h3{font-size:26px}
 .B .tx>div:first-child,.B .pin .tx>div:first-child{padding:26px 22px 0 26px}
 .B .tx .tl,.B .pin .tx .tl{padding:0 22px 26px 26px}

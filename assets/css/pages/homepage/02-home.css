@@ -350,7 +350,7 @@ details>div{padding:0 14px 20px}}
 .B .csh h2{font-size:clamp(40px,4.7vw,52px);line-height:1.12;letter-spacing:-.03em}
 .csh h2 span{display:block}
 .fr{position:relative}
-.se{position:relative;display:grid;grid-template-columns:352px minmax(0,1fr)}
+.se{position:relative;display:grid;grid-template-columns:calc(100%/3) minmax(0,1fr)}
 .se+.se{margin-top:56px}
 .pc{position:relative;height:560px;background:#fff}
 .pc::after{content:"";position:absolute;inset:0;border:1px solid rgba(23,44,80,.14);pointer-events:none}
@@ -434,8 +434,7 @@ details>div{padding:0 14px 20px}}
 @keyframes gr{from{transform:scaleY(0)}}
 @keyframes fd{from{opacity:0}}
 @keyframes rd{from{transform:scale(.2)}}
-@media (max-width:1160px){.se{grid-template-columns:300px minmax(0,1fr)}
-.tx>div:first-child{padding-right:28px}
+@media (max-width:1160px){.tx>div:first-child{padding-right:28px}
 .tx .tl{padding:22px 24px 20px}
 .B .pin .tx h3{font-size:28px}
 .pin .tx .tl{padding:0 28px 28px 0}
