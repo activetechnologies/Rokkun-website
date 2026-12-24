@@ -41,7 +41,8 @@ const DARK_PALETTE = new Set([
   '#0b1120', '#0f182c', '#0d1529', '#101c3a', // the page, the quiet section, the footer, the core section
   '#121d3a', '#172750', '#1c3166', '#233e80', '#24365f', // panels, light to strong, and the open tab
   '#24489a', '#155463', // glows of the night sky
-  '#1e3f86', '#13444f', '#1d3778', '#0e1830', '#142449', // the same glows, softer, on the inner pages
+  '#1e3f86', '#13444f', '#1d3778', // the same glows, softer, on the inner pages
+  '#162f7a', '#1b3c9c', // the banner of an inner page
   '#8fb0ff', '#5b86ff', '#f1f4fa', '#f0b648', // links, active lines, headings, the yellow of a picture
 ]);
 const STUDIO_EASINGS = new Set(['.6,0,.12,1']); // two tiles trading places
