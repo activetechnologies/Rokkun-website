@@ -8,7 +8,7 @@ import type { PageContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Digital twin for physical assets · Rokkun",
-    description: "We modernise PHP, .NET and Java applications in stages. The old system runs until the new one is proven, your data moves across checked, and you own the result.",
+    description: "A digital twin is a live copy of your machines. Cut breakdowns, power and scrap, and test changes first. Start with one machine, where the loss is biggest.",
   },
   sections: {
     top: {
@@ -755,7 +755,6 @@ export const content = {
       whichMachineOrLine: "Which machine or line costs you most?",
       tellUsWellLook: "Tell us. We'll look at it, the data it already gives and where a twin would pay back first, in uptime, power, scrap or output. If it won't pay back, we'll say so.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      twinForAWhole: "Twin for a whole process?",
       digitalTwinForBusiness: "Digital twin for business processes",
     },
     dk: {
