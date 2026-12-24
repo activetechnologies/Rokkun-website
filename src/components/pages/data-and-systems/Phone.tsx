@@ -1,7 +1,8 @@
 /* data-and-systems: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/data-and-systems.ts. */
 import { content, logLines, signCounts } from '@/content/pages/data-and-systems';
-import { Deck, Faq, Go, Head, Hero, NextStep, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Tick, Why } from '@/components/phone/kit';
+import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Tick, Ticks, Why } from '@/components/phone/kit';
 import PaperFeature from '@/components/shared/PaperFeature';
+import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
 const c = content.sections;
@@ -86,7 +87,7 @@ function OfferSection() {
       <Head eyebrow={o.whatWeDo} title={o.threeOfferingsTogether} lead={o.weRecommendTheMix2} />
       <Sheets items={items.map((x) => ({
         name: x.name, picture: x.picture,
-        body: <Offer title={x.title} text={x.text} label={o.weDeliver} points={x.points} chips={[[o.builtWith, x.tools]]} link={x.link}><p className="pk-lb">{o.youGet}</p><p className="ph-gt">{x.get}</p></Offer>,
+        body: <Offer title={x.title} text={x.text} chips={[[o.builtWith, x.tools]]} link={x.link}><p className="pk-lb">{o.youGet}</p><p className="ph-gt">{x.get}</p><Drawers items={[{ q: o.weDeliver, a: <Ticks items={x.points} /> }]} /></Offer>,
       }))} />
       <div className="pk-tx ph-lk">
         <p><b>{o.vendorNeutral}</b> {o.weRecommendThePlatform}</p>
@@ -132,7 +133,7 @@ function Scope() {
         )} />
       <p className="pk-tx">{s.theSecondUseCase}</p>
       <div className="ph-oh" id="onicx"><Head eyebrow={s.rokkunONICX} title={s.theFoundationEveryAgent} lead={s.whatWeBuildHere} /></div>
-      <Onicx key4={[['built', s.builtHere], ['later', s.comesInPutAI], ['later', s.comesInRunAnd]]}
+      <Onicx small key4={[['built', s.builtHere], ['later', s.comesInPutAI], ['later', s.comesInRunAnd]]}
         outcome={[s.outcomeLayer, s.comesInRunAnd, 'later']}
         groups={[
           { name: s.theWork, stage: c.ready.putAIToWork, plates: [[s.decisionLayer, '', 'later'], [s.agentsAndWorkflows, '', 'later'], [s.applications, '', 'later']] },
@@ -149,9 +150,9 @@ function Run() {
   return (
     <Section id="run">
       <Head eyebrow={r.howItRuns} title={r.fourStepsFromMap} lead={r.eachStepLeavesYou2} />
-      <Deck look="nums" className="ph-run" label={r.howItRuns} items={steps.map(([name, text, own], i) => ({
+      <Deck look="side" className="ph-run" label={r.howItRuns} items={steps.map(([name, text, own], i) => ({
         name,
-        tab: `0${i + 1}`,
+        tab: name,
         body: (
           <>
             {i === 0 && <p className="ph-tag in">{r.startHereFixedScope}</p>}
@@ -182,8 +183,13 @@ function Questions() {
   );
 }
 
+/** The page's sections for the chapter bar, named by their small titles. */
+const chapters = [
+  ['signs', c.signs.theReadinessGap], ['ready', c.ready.whatReadyMeans], ['offer', c.offer.whatWeDo], ['ai', c.ai.builtForAI], ['scope', c.scope.howWeScopeIt], ['run', c.run.howItRuns], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+] as const;
+
 export function PhonePage() {
-  const { top: t, rokkun: r, contact: n } = c;
+  const { top: t, rokkun: r } = c;
   return (
     <main className="pk-m ph-ds" id="m">
       <Hero stage={1} eyebrow={t.prepareYourDataAnd} step={t.stepOfMove} title={`${t.getYourDataReady} ${t.beforeAIGoesLive}`} lead={t.weMakeSureAI} button={t.discussYourAIInitiative} />
@@ -197,7 +203,7 @@ export function PhonePage() {
       <Why c={r} title={r.wePrepareDataFor} lead={r.dataWorkAndAI} end={[r.shapedFor, r.howAIReadsAnd]}
         reasons={[[r.preparedForLiveAI, r.weBuildTheAgents], [r.governedFromDayOne, r.accessControlsAuditTrails], [r.seniorEngineersLeadIt, r.theWorkIsLed], [r.builtToHandOver, r.documentedPipelinesRunbooksAnd]]} />
       <Questions />
-      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheAI} lead={n.wellMapTheData} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} />
+      <Dock chapters={chapters} />
     </main>
   );
 }

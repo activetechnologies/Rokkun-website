@@ -1,7 +1,8 @@
 /* run-and-scale: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/run-and-scale.ts. */
 import { connectedSystems, content, reviews, traceSteps, traceWords } from '@/content/pages/run-and-scale';
-import { Deck, Faq, Go, Head, Hero, NextStep, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
 import PaperFeature from '@/components/shared/PaperFeature';
+import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
 const c = content.sections;
@@ -96,8 +97,7 @@ function OfferSection() {
       <Head eyebrow={b.whatWeDo} title={o.takeAIFromOne} lead={o.scalingAIBreaksIn} />
       <Sheets items={items.map((x) => ({ name: x.name, body: (
         <Offer title={x.title} text={x.text} label={o.youGet} points={x.get} chips={[[b.builtWith, x.tools.split(' · ')]]} link={x.link}>
-          <p className="pk-lb">{b.whatWeBuild}</p>
-          <Deck look="scroll" tone="bare" next={false} label={b.whatWeBuild} items={x.build.map(([name, text]) => ({ name, tab: name, body: <p className="in">{text}</p> }))} />
+          <Drawers items={[{ q: b.whatWeBuild, hint: x.build.map(([name]) => name).join(' · '), a: <Named items={x.build as [string, string][]} /> }]} />
         </Offer>
       ) }))} />
       <div className="pk-tx ph-lk">
@@ -197,8 +197,10 @@ function Run() {
           </div>
         )} />
       <p className="pk-tx">{r.whicheverWayYouRun}</p>
-      <Rows items={[
+      <Drawers items={[
         { q: c.top.whatYouOwn, a: <Ticks items={[r.theCodeAndInfrastructure, r.everyTraceAndLog, r.testSetsBuiltFrom, r.modelsTrainedOnYour, r.runbooksAndDashboards, r.theRegistryAndPolicies]} /> },
+      ]} />
+      <Rows items={[
         { q: r.eachNewTeamStarts, a: <p>{r.itJoinsTheRegistry}</p> },
         { q: r.whatWeNeedFrom, a: <p>{r.anOwnerForEach}</p> },
         { q: r.whereToStartInstead, a: <p>{r.noPilotHasProved} <a className="rk-il" href={href('put-ai-to-work')}>{c.layer.putAIToWork}</a>{r.noUseCaseOr} <a className="rk-il" href={href('ai-strategy')}>{c.portfolio.aIStrategy}</a>.</p> },
@@ -221,8 +223,13 @@ function Questions() {
   );
 }
 
+/** The page's sections for the chapter bar, named by their small titles. */
+const chapters = [
+  ['gap', c.gap.whyScalingStalls], ['layer', c.layer.theApproach], ['offer', c.build.whatWeDo], ['portfolio', c.portfolio.prove], ['trace', c.build.continuousImprovement], ['run', c.run.runItTogether], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+] as const;
+
 export function PhonePage() {
-  const { top: t, rokkun: r, contact: n } = c;
+  const { top: t, rokkun: r } = c;
   return (
     <main className="pk-m ph-rs" id="m">
       <Hero stage={3} eyebrow={t.runAndScale} step={t.stepOfMove} title={`${t.moreTeamsMoreAI} ${t.rOIThatKeepsRising}`} lead={t.weRollAIOut} button={t.discussYourAIInitiative} />
@@ -236,7 +243,7 @@ export function PhonePage() {
       <Why c={r} title={r.weStayAccountableAfter} lead={r.runningAIIsWhere} end={[r.judgedOn, t.costPerCorrectOutcome]}
         reasons={[[r.onePartnerTracedTo, r.whenSomethingBreaksWe], [r.engineeringUnderTheHood, r.fineTuningDistillationAnd], [r.secureByDefault, r.iSO27001CertifiedWith], [r.inItForThe, r.a37MonthAverage]]} />
       <Questions />
-      <NextStep eyebrow={n.yourNextStep} title={n.whereWillAIPay} lead={n.everyScaledUseCase} button={t.discussYourAIInitiative} note={n.a30MinuteConversation} />
+      <Dock chapters={chapters} />
     </main>
   );
 }

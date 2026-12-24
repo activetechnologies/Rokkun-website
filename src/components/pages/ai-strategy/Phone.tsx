@@ -1,6 +1,6 @@
 /* ai-strategy: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/ai-strategy.ts. */
 import { content, leaders, measurePhases as mp, movePath, offerTabs, startingPoints } from '@/content/pages/ai-strategy';
-import { Cross, Deck, Faq, Go, Head, Hero, NextStep, Offer, Paragraph, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import { Cross, Deck, Dock, Faq, Go, Head, Hero, Offer, Paragraph, Drawers, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
@@ -180,7 +180,7 @@ function Outcomes() {
     <Section id="outcomes">
       <Head eyebrow={o.definedOutcomes} title={o.youLeaveWithA} lead={o.everyOutputIsYours} />
       <Deck look="scroll" tone="bare" className="ph-ld" next={false} label={o.whatEachLeaderGets} items={leaders.map(([who, what]) => ({ name: who, tab: who, body: <><p className="pk-lb in">{o.whatEachLeaderGets}</p><h3 className="in">{what}</h3></> }))} />
-      <Rows items={[{ q: o.everyEngagementDelivers, a: <Ticks items={rows.map(([b, t]) => <><b>{b}</b> {t}</>)} /> }]} />
+      <Drawers items={[{ q: o.everyEngagementDelivers, a: <Ticks items={rows.map(([b, t]) => <><b>{b}</b> {t}</>)} /> }]} />
     </Section>
   );
 }
@@ -200,7 +200,7 @@ function Rokkun() {
   return (
     <Why c={r} title={r.strategyFromThePeople} lead={r.strategyFirmsAdviseAnd2} end={[r.accountableFor, r.whetherItWorks]}
       reasons={[[r.seniorEngineersFromDay, r.ledByASenior2], [r.provenWhereTheBar, r.bayAreaStartupsWhose2], [r.evidenceBeforeCommitment, r.aIOptionsAreTested2], [r.independentAndYours, r.everyOutputAndThe]]}>
-      <Rows items={[{ q: r.eightQuestionsToAsk, a: <Deck look="seg" className="cmp" next={false} label={r.howWeCompare} items={who.map((name) => ({ name, tab: name, body: null }))}
+      <Drawers items={[{ q: r.eightQuestionsToAsk, hint: who.join(' · '), a: <Deck look="seg" className="cmp" next={false} label={r.howWeCompare} items={who.map((name) => ({ name, tab: name, body: null }))}
         top={<dl className="ph-cm">{rows.map(([q, firm, vendor, us]) => <div key={q}><dt>{q}</dt><dd><Swap of={[us, firm, vendor]} /></dd></div>)}</dl>} /> }]} />
     </Why>
   );
@@ -222,8 +222,12 @@ function Questions() {
   );
 }
 
+/** The page's sections for the chapter bar, named by their small titles. */
+const chapters = [
+  ['gap', c.gap.theExecutionGap], ['start', c.situations.whereLeadersStart], ['move', movePath.eyebrow], ['engagement', c.engagement.theEngagement], ['method', c.method.ourMethod], ['offer', c.offer.whatWeDo], ['outcomes', c.outcomes.definedOutcomes], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+] as const;
+
 export function PhonePage() {
-  const n = c.contact;
   return (
     <main className="pk-m ph-ai" id="m">
       <Hero stage={0} eyebrow={c.top.aIStrategy} title={`${c.top.knowWhereAI} ${c.top.movesYourPL}`} lead={c.top.findWhereAIPays} button={c.top.discussYourAIInitiative} />
@@ -237,7 +241,7 @@ export function PhonePage() {
       <Section id="paper"><PaperFeature page="ai-strategy" /></Section>
       <Rokkun />
       <Questions />
-      <NextStep eyebrow={n.yourNextStep} title={n.bringUsTheAI} lead={n.wellShowYouWhere} button={c.top.discussYourAIInitiative} note={n.a30MinuteConversation2} />
+      <Dock chapters={chapters} />
     </main>
   );
 }

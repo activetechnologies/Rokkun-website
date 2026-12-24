@@ -6,8 +6,9 @@
  * The loader picks one by screen width (desktop from 981px, phone and tablet below) and runs only that layout's scripts;
  * crossing 981px reloads. This is the approved merge method (what-we-do/merge/merge.py).
  *
- * Pages designed for phones (the four MOVE pages, 24 Dec 2026) also pass `phone`: a third layout for 640px and below, with its own styles
- * (ds/st-phone.css) and script (ds/st-phone.js). A phone then skips the page's other styles, except the few in PHONE_KEEPS.
+ * Pages designed for phones (the four MOVE pages, 24 Dec 2026) pass `phone` instead: the layout for 980px and below (phones and upright
+ * tablets), with its own styles (ds/st-phone.css) and script (ds/st-phone.js). It takes the place of the older `mobile` layout, whose
+ * scripts are left out, and it skips the page's other styles, except the few in PHONE_KEEPS.
  */
 import Head from 'next/head';
 import type { ReactNode } from 'react';
@@ -27,13 +28,19 @@ type Parts = (() => ReactNode)[];
 
 /** Styles a phone layout still needs from the page's plan: footer, header, buttons, the banner's colour and the white paper. */
 const PHONE_KEEPS = /(?:-foot|rk-nav-css|btn-hover-\w+|st-drift|st-paper)\.css$/;
-const NOT_PHONE = '(min-width:641px)';
+const NOT_PHONE = '(min-width:981px)';
 function skipOnPhone<T extends BodyItem>(it: T): T {
   if (it.kind !== 'css' || it.media || PHONE_KEEPS.test(it.src)) return it;
   return { ...it, media: NOT_PHONE };
 }
 
-const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),pq=document.getElementById('rk-vp')&&matchMedia('(max-width:640px)'),v=pq&&pq.matches?'p':mq.matches?'m':'d';document.documentElement.classList.add('v-'+v);
+/** The older mobile layout and its scripts, each with the `run` that follows it. */
+const withoutMobile = (items: BodyItem[]) => {
+  const old = (it?: BodyItem) => it?.kind === 'js' && it.gate === 'm';
+  return items.filter((it, i) => !old(it) && !(it.kind === 'run' && old(items[i - 1])) && !(it.kind === 'layout' && it.variant === 'mobile'));
+};
+
+const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),pq=document.getElementById('rk-vp')&&matchMedia('(max-width:980px)'),v=pq&&pq.matches?'p':mq.matches?'m':'d';document.documentElement.classList.add('v-'+v);
 var t=document.getElementById('rk-v'+v);t.parentNode.insertBefore(t.content.cloneNode(true),t);
 [mq,pq].forEach(function(q){q&&q.addEventListener('change',function(){location.reload()})});
 return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
@@ -54,7 +61,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
   /** A page with one layout and no chapter bar of its own gets one on phones, in place of its closing section. */ chapters?: Chapter[];
 }) {
   const route = routeById(routeId);
-  const plan: PagePlan = phone ? { ...approved, head: approved.head.map(skipOnPhone), body: approved.body.map(skipOnPhone) } : approved;
+  const plan: PagePlan = phone ? { ...approved, head: approved.head.map(skipOnPhone), body: withoutMobile(approved.body).map(skipOnPhone) } : approved;
   // Every page without its own phone layout: drawers, rows and swipe cards on phones (ds/st-fold.*), on the shared pop-up frame.
   const hasPop = [...plan.head, ...plan.body].some((it) => it.kind === 'js' && it.src === 'ds/rk-pop.js');
   const url = SITE_URL + route.path;
@@ -106,12 +113,15 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         {!phone && !hasPop && <link rel="stylesheet" href={asset('ds/rk-pop.css')} />}
         {chapters && <link rel="stylesheet" href={asset('ds/rk-about-m.css')} media="(max-width:980px)" />}
         {!phone && <link rel="stylesheet" href={asset('ds/st-fold.css')} />}
-        {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:640px)" />}
+        {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
+        {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {!phone && <script type="application/json" id="foldW" dangerouslySetInnerHTML={{ __html: JSON.stringify(fold) }} />}
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}
+      {phone && <script type="text/rk-p" src={asset('ds/rk-pop.js')} />}
+      {phone && body({ kind: 'run' }, -2)}
       {phone && <script type="text/rk-p" src={asset('ds/st-phone.js')} />}
       {phone && body({ kind: 'run' }, -1)}
       {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}

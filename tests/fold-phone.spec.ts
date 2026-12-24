@@ -80,11 +80,11 @@ test('What we build: one box at a time, its details in a drawer', async ({ brows
   const page = await context.newPage();
   await ready(page, '/tech-startups/ai-engineering');
   const box = page.locator('#rk-bento');
-  const tall = await box.evaluate((b) => b.offsetHeight);
+  const tall = await box.evaluate((b) => (b as HTMLElement).offsetHeight);
   await box.locator('.nxb').click();
   await expect(box.locator('.nm button').nth(1)).toHaveAttribute('aria-current', 'true');
   await expect(box.locator('.t.sel')).toHaveCount(1);
-  expect(await box.evaluate((b) => b.offsetHeight), 'a choice never changes the height').toBe(tall);
+  expect(await box.evaluate((b) => (b as HTMLElement).offsetHeight), 'a choice never changes the height').toBe(tall);
   await box.locator('.t.sel .t-tx .pm').click();
   await expect(page.locator('.sf-pop.on')).toHaveCount(1);
   await expect(page.locator('.sf-pop.on .sheet .x-ul li').first()).toBeVisible();

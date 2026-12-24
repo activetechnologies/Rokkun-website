@@ -76,7 +76,7 @@ html .sf-pop .rk-pop-x::before,html .sf-pop .rk-pop-x::after{background:#143DB2}
 
 @media (max-width:980px){
 .sf-dock{display:contents}
-.sf-dock :is(.abd,.abd-c,.abd-u,.rk-pop-p,.rk-pop-x,.rk-pop-h::before){border-radius:0}
+.sf-dock .rk-pop-h::before,.sf-dock :is(.abd,.abd-c,.abd-u,.rk-pop-p,.rk-pop-x){border-radius:0}
 .sf-dock .abd{border:1px solid rgba(23,44,80,.12);background:#fff}
 .sf-dock .abd-u,.sf-dock .rk-pop-x{background:#EAF0FF}
 .sf-dock .rk-pop-x::before,.sf-dock .rk-pop-x::after{background:#143DB2}

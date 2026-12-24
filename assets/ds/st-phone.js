@@ -1,4 +1,4 @@
-/* The MOVE pages on phones (640px and below). Markup: src/components/phone/kit.tsx. Styles: st-phone.css.
+/* The MOVE pages on phones and upright tablets (980px and below). Markup: src/components/phone/kit.tsx. Styles: st-phone.css.
    Only position, opacity and clipping move, so scrolling never waits. A choice never changes the height of the page; a row that opens
    lets everything below it glide. What follows the finger is in the CSS (animation-timeline). */
 (() => {
@@ -84,6 +84,37 @@
   });
   sheetOf(location.hash);
 
+  /* a drawer from the bottom (ds/rk-pop.js). It moves to the end of the page first, so no card can hold or cut it */
+  all('[data-drawer]').forEach(b => {
+    const box = b.nextElementSibling, pop = RK.pop(box); main.append(box);
+    b.addEventListener('click', () => pop.open(b));
+    box.addEventListener('click', e => { if (e.target.closest('a[href]')) pop.close(); });
+  });
+
+  /* the chapter bar: from the end of the banner to the end of the page */
+  all('[data-dock]').forEach(d => {
+    const links = [...document.querySelectorAll('.pk-dl a')], parts = links.map(a => document.querySelector(a.hash)), hero = main.querySelector('.pk-hero'), num = d.querySelector('b'), ring = d.querySelector('.pk-dn');
+    let due = 0, now = -1, on = false;
+    const sync = () => {
+      due = 0; const mid = innerHeight * .4, tops = parts.map(x => x.getBoundingClientRect()), k = Math.max(0, tops.findLastIndex(r => r.top < mid));
+      const show = hero.getBoundingClientRect().bottom < innerHeight * .5 && scrollY + innerHeight < document.documentElement.scrollHeight - 72 && !(visualViewport?.scale > 1.05); /* aside for the last lines of the footer, and while the page is zoomed */
+      if (show !== on) { on = show; d.classList.toggle('on', on); d.inert = !on; }
+      ring.style.setProperty('--f', Math.min(1, Math.max(0, (mid - tops[k].top) / tops[k].height)).toFixed(2));
+      if (k !== now) { now = k; num.textContent = k + 1; links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }
+    };
+    const ask = () => { due ||= requestAnimationFrame(sync); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); window.visualViewport?.addEventListener('resize', ask); sync();
+  });
+
+  /* cards to swipe: the browser scrolls, the line under them follows. Arrow keys go card by card */
+  all('[data-swipe]').forEach(s => {
+    const row = s.firstElementChild, line = s.querySelector('p>i'), n = row.children.length;
+    let due = 0;
+    const draw = () => { due = 0; const k = row.scrollLeft / Math.max(1, row.scrollWidth - row.clientWidth); line.style.transform = `translate3d(${Math.min(1, Math.max(0, k)) * (n - 1) * 100}%,0,0)`; };
+    row.addEventListener('scroll', () => { due ||= requestAnimationFrame(draw); }, { passive: true });
+    row.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); row.scrollBy({ left: d * row.children[0].offsetWidth, behavior: calm ? 'instant' : 'smooth' }); } });
+  });
+
   /* signs to tick: the count and the words follow */
   all('[data-signs]').forEach(f => {
     const words = JSON.parse(f.dataset.signs), title = f.querySelector('.pk-sgt'), n = f.querySelector('.pk-sgn');
@@ -116,8 +147,8 @@
   all('.pk-hx>:not(h1)').forEach((x, i) => arrive(x, i ? 420 + i * 100 : 0));
   const jobs = new Map(), io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, n) => { io.unobserve(e.target); jobs.get(e.target)(n); }), { rootMargin: '0px 0px -10% 0px' });
   const add = (x, parts, play) => { if (x.getBoundingClientRect().top < innerHeight) return; parts.forEach(p => p.classList.add('pre')); jobs.set(x, n => { parts.forEach(p => p.classList.remove('pre')); play(n); }); io.observe(x); };
-  all('.pk-hd,.pk-nc').forEach(b => { const h = b.querySelector('h2'), rest2 = [...b.children].filter(x => x !== h), w = words(h); add(h, [h, ...rest2], () => { w.forEach((x, i) => word(x, 60 + i * 45)); rest2.forEach((x, i) => arrive(x, i ? 240 + w.length * 24 + i * 80 : 0, `translate3d(0,${i ? 24 : 14}px,0)`)); }); });
-  all('.pk-w>:not(.pk-hd,.pk-sh,.pk-wy,.pk-fx,.pk-ul,.pk-rs,.pk-ink,.pk-qs),.pk-wy>li,.pk-fx>li>*,.pk-w>.pk-ul>li,.pk-qs li,.pk-r').forEach(x => add(x, [x], n => arrive(x, n * 70)));
+  all('.pk-hd').forEach(b => { const h = b.querySelector('h2'), rest2 = [...b.children].filter(x => x !== h), w = words(h); add(h, [h, ...rest2], () => { w.forEach((x, i) => word(x, 60 + i * 45)); rest2.forEach((x, i) => arrive(x, i ? 240 + w.length * 24 + i * 80 : 0, `translate3d(0,${i ? 24 : 14}px,0)`)); }); });
+  all('.pk-w>:not(.pk-hd,.pk-sh,.pk-dr,.pk-fx,.pk-ul,.pk-rs,.pk-ink,.pk-qs),.pk-dr>div,.pk-fx>li>*,.pk-w>.pk-ul>li,.pk-qs li,.pk-r').filter(x => !x.closest('.rk-pop,.pk-sh')).forEach(x => add(x, [x], n => arrive(x, n * 70)));
 
   /* figures count up to their value, which stands in the page from the start */
   all('[data-n]').forEach(x => {
