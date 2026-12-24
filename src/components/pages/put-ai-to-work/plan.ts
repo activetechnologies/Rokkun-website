@@ -264,7 +264,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/st-onicx.css"
+      "src": "ds/st-graphic.css"
     },
     {
       "kind": "css",

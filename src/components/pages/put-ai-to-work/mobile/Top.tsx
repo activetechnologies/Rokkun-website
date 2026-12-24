@@ -8,7 +8,7 @@ export default function Top() {
     <section className="hx" id="top" data-ch="Start">
       <div className="st-drift" aria-hidden="true" />{" "}
       <div className="w hx-in">{" "}
-        <span className="eb">{c.top.putAIToWork} <span className="pw-step">{c.top.stepOfMove}</span>
+        <span className="eb">{c.top.putAIToWork} <span className="ds-step">{c.top.stepOfMove}</span>
         </span>{" "}
         <h1>
           <i>{c.top.proveAIOnReal}

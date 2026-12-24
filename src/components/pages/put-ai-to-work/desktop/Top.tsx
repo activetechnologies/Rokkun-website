@@ -9,7 +9,7 @@ export default function Top() {
       <div className="st-drift" aria-hidden="true" />{" "}
       <div className="wrap hgrid">{" "}
         <div>{" "}
-          <p className="eb" data-rv="">{c.top.putAIToWork} <span className="pw-step">{c.top.stepOfMove}</span>
+          <p className="eb" data-rv="">{c.top.putAIToWork} <span className="ds-step">{c.top.stepOfMove}</span>
           </p>{" "}
           <h1 className="rk-hl">
             <i className="hl">{c.top.proveAIOnReal}
