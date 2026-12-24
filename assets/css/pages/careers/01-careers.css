@@ -73,9 +73,9 @@
 .cr-mx{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(23,44,80,.12)}
 .cr-ch{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:0;font:500 13px/1.3 Inter,Arial,sans-serif}
 .cr-ch svg{width:10px;height:10px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cr-ch.y{background:#EAF0FF;color:#143DB2}
+.cr-ch.y{background:var(--st-tint);color:#143DB2}
 .cr-ch.y svg{stroke:#143DB2}
-.cr-ch.n{background:#FFF1CF;color:#172C50}
+.cr-ch.n{background:var(--st-warm);color:#172C50}
 .cr-ch.n svg{stroke:#172C50}
 .cr-card.best{grid-column:span 2}
 .cr-card.best .cr-cb{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#143DB2,#386AF8) border-box;border:1.5px solid transparent;box-shadow:none}
@@ -96,7 +96,7 @@
 .cr-t.big .cr-ico{margin-bottom:24px}
 .cr-t.warm{background:rgba(242,200,148,.12);box-shadow:inset 0 0 0 1px rgba(242,200,148,.25)}
 .cr-t.aqua{background:rgba(127,208,216,.1);box-shadow:inset 0 0 0 1px rgba(127,208,216,.22)}
-.cr-ico{display:block;width:32px;height:32px;margin-bottom:18px;stroke:#FFCF6B;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cr-ico{display:block;width:32px;height:32px;margin-bottom:18px;stroke:var(--st-sun);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .cr-sh-n{font-size:13px;color:#4A5872}
 .cr-sh-k{font:500 16px/1.4 Inter,Arial,sans-serif;color:#143DB2}
 .cr-sh-t{margin-top:8px;max-width:14em;font:500 40px/1.05 "Space Grotesk",Arial,sans-serif;letter-spacing:-.035em;color:#172C50;text-wrap:balance}
@@ -163,11 +163,11 @@
 .cr-ben .cr-t::after{content:"";position:absolute;inset:0;border-radius:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.75),transparent 65%);opacity:0;transition:opacity .3s var(--E);pointer-events:none}
 .cr-ben .cr-t:hover{background:#fff;box-shadow:0 2px 4px rgba(23,44,80,.05),0 26px 48px -18px rgba(23,44,80,.3);transition:transform .12s linear,box-shadow .3s var(--E)}
 .cr-ben .cr-t:hover::after{opacity:1}
-.cr-ben .cr-t.c1,.cr-ben .cr-t.c1:hover{background:#DAE5FF}
+.cr-ben .cr-t.c1,.cr-ben .cr-t.c1:hover{background:var(--st-sky)}
 .cr-ben .cr-t.c2,.cr-ben .cr-t.c2:hover{background:#D6F0F2}
 .cr-ben .cr-t.c3,.cr-ben .cr-t.c3:hover{background:#DDE7FE}
 .cr-ben .cr-t.c4,.cr-ben .cr-t.c4:hover{background:#fff}
-.cr-ben .cr-t.big,.cr-ben .cr-t.big:hover{background:linear-gradient(135deg,#F8D9AE 0%,#A9E0E5 52%,#C9D9FF 100%)}
+.cr-ben .cr-t.big,.cr-ben .cr-t.big:hover{background:linear-gradient(135deg,#F8D9AE 0%,#A9E0E5 52%,var(--st-strong) 100%)}
 .cr-ben .cr-t>*{position:relative;z-index:1}
 .cr-ben .cr-t h3{color:#172C50}
 .cr-ben .cr-t p{color:#3A4763}
@@ -195,9 +195,9 @@
 .cr-pn{display:flex;gap:12px;height:480px}
 .cr-pn button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;position:relative;flex:1 1 0;min-width:0;border:0;border-radius:0;padding:28px;text-align:left;cursor:pointer;overflow:hidden;color:#172C50;transition:flex-grow .7s var(--E)}
 .cr-pn button[aria-expanded=true]{flex-grow:3.2;cursor:default}
-.cr-pn .p1{background:#DAE5FF}
-.cr-pn .p2{background:#EAF0FF}
-.cr-pn .p3{background:#DAE5FF}
+.cr-pn .p1{background:var(--st-sky)}
+.cr-pn .p2{background:var(--st-tint)}
+.cr-pn .p3{background:var(--st-sky)}
 .cr-pn-n,.cr-pn-t,.cr-pn-b,.cr-pn-more{z-index:1}
 .cr-pn-n{position:relative;display:block;font:500 13px Inter;color:#172C50;opacity:.7}
 .cr-pn-t{position:relative;display:block;margin-top:8px;font:500 36px/1.05 "Space Grotesk";letter-spacing:-1px}
@@ -246,9 +246,9 @@
 .cr-hp-s[aria-selected=true] i{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#143DB2,#386AF8) border-box;box-shadow:0 0 0 6px #fff,0 8px 24px rgba(23,44,80,.1);color:#172C50;transform:scale(1.06)}
 .cr-hp-s:focus-visible{outline:0}
 .cr-hp-s:focus-visible i{outline:2px solid #386AF8;outline-offset:3px}
-.cr-hp-you{position:absolute;left:0;top:0;z-index:2;padding:5px 10px;border-radius:0;background:#DAE5FF;font:600 13px/1.2 Inter,Arial,sans-serif;color:#172C50;pointer-events:none;transition:transform .7s var(--E);opacity:0}
+.cr-hp-you{position:absolute;left:0;top:0;z-index:2;padding:5px 10px;border-radius:0;background:var(--st-sky);font:600 13px/1.2 Inter,Arial,sans-serif;color:#172C50;pointer-events:none;transition:transform .7s var(--E);opacity:0}
 .cr-hp-you.on{opacity:1}
-.cr-hp-you::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:#DAE5FF;transform:rotate(45deg)}
+.cr-hp-you::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--st-sky);transform:rotate(45deg)}
 .cr-hp-card{display:grid;margin-top:40px;border-radius:0;background:var(--tint)}
 .cr-hp-p{grid-area:1/1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start;padding:40px;visibility:hidden;opacity:0}
 .cr-hp-p.on{visibility:visible;opacity:1}
@@ -267,9 +267,9 @@
 
 /* ---------- your first year: slide through the year, the checklist fills up (unique to Careers) ---------- */
 .cr-fy{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:0;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(23,44,80,.04),0 12px 32px rgba(23,44,80,.06)}
-.cr-fy-l{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:40px;background:#DAE5FF;transition:background .6s var(--E)}
-.cr-fy.s1 .cr-fy-l{background:#EAF0FF}
-.cr-fy.s2 .cr-fy-l{background:#DAE5FF}
+.cr-fy-l{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:40px;background:var(--st-sky);transition:background .6s var(--E)}
+.cr-fy.s1 .cr-fy-l{background:var(--st-tint)}
+.cr-fy.s2 .cr-fy-l{background:var(--st-sky)}
 .cr-fy.s3 .cr-fy-l{background:#D9F0DC}
 .cr-fy-when{font:500 clamp(56px,7vw,96px)/.95 "Space Grotesk",Arial,sans-serif;letter-spacing:-.04em;color:#172C50;white-space:nowrap}
 .cr-fy-now h3{margin-top:16px;font:500 24px/1.15 "Space Grotesk",Arial,sans-serif;letter-spacing:-.6px}

@@ -5,7 +5,7 @@ html body .la-g>svg .p{fill:#fff;stroke:#143DB2}
 html body .la-g>svg .n{stroke:#143DB2}
 html body .la-g>svg .g{stroke:#143DB2}
 html body .la-care .kit .p{fill:#EAF0FF}
-html body .la-care .home .n{fill:#FFCF6B}html body .la-care .home path.n{fill:none}
+html body .la-care .home .n{fill:#FFC44D}html body .la-care .home path.n{fill:none}
 html body .la-g-cal i{background:#DAE5FF}
 html body .la-g-cal .we{background:#F1F6FF}
 html body .la-g-cal .off{background:#386AF8}
@@ -15,3 +15,8 @@ html body .la-g-card{box-shadow:0 0 0 1px var(--ln)}
 html body .la-wd1:not(.on){background:#F7F8FB}
 html body .la-wd1:not(.on):hover{background:#EAF0FF}
 html body .la-care li:is(.health,.leave,.home,.kit,.mentor,.hours){background:#fff}
+html body .la-g-hrs em{border:1px solid #143DB2}
+/* type on the shared scale */
+html body .la-ways h3{font-size:36px}
+@media (min-width:981px){html body :is(p,div,blockquote):has(>.la-wd){font-size:40px;line-height:1.2}html body .la-wd1.on .la-wk-t{font-size:52px}}
+html body .la-stats .rk-cell{border-style:solid!important;border-color:var(--ln)!important}

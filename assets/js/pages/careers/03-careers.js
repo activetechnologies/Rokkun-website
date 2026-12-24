@@ -6,7 +6,7 @@
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
 var R=window.CR_ROLES,SK=window.CR_SK,TEAMS=window.CR_TEAMS;
-var TC={ai:'#386AF8',product:'#7FA6FB',data:'#FFCF6B',delivery:'#172C50',early:'#143DB2'};
+var TC={ai:'#386AF8',product:'#7FA6FB',data:'#FFC44D',delivery:'#172C50',early:'#143DB2'};
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 var TICK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>',DASH='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6"/></svg>';
 var ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
@@ -242,7 +242,7 @@ const B=[
 
 /* B */
 const S=['Health cover and time off, so life outside work is looked after.','Time, money and mentors to keep you learning.','Real products for startups and growing companies in 8+ countries.'];
-const G=[['01','Care for you','p1','<circle cx="130" cy="130" r="110" fill="#C9D9FF"/><circle cx="130" cy="130" r="70" fill="#DAE5FF"/><circle cx="130" cy="130" r="30" fill="#FFCF6B"/>'],
+const G=[['01','Care for you','p1','<circle cx="130" cy="130" r="110" fill="#C9D9FF"/><circle cx="130" cy="130" r="70" fill="#DAE5FF"/><circle cx="130" cy="130" r="30" fill="#FFC44D"/>'],
          ['02','Grow faster','p2','<rect x="30" y="150" width="50" height="90" rx="10" fill="#C9D9FF"/><rect x="100" y="100" width="50" height="140" rx="10" fill="#7FA6FB"/><rect x="170" y="40" width="50" height="200" rx="10" fill="#386AF8"/>'],
          ['03','Work that matters','p3','<circle cx="130" cy="130" r="105" fill="none" stroke="#C9D9FF" stroke-width="14"/><ellipse cx="130" cy="130" rx="50" ry="105" fill="none" stroke="#7FA6FB" stroke-width="14"/><path d="M25 130h210" stroke="#7FA6FB" stroke-width="14"/>']];
 const pn=document.getElementById('crPn');

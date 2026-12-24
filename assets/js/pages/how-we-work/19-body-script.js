@@ -5,7 +5,7 @@
 (function(){var sec=document.getElementById('contact'),cv=document.getElementById('vine');if(!sec||!cv||!cv.getContext)return;
  var x=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0,vines=[],parts=[],t=0,last=0,vis=false,started=false,
   RMv=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
-  FILL=['rgba(255,230,199,.75)','rgba(205,239,243,.8)','rgba(204,221,255,.75)'],EDGE=['#FFCF6B','#7FA6FB','#7FA6FB'],GROW=6,RET=1.4;
+  FILL=['rgba(255,230,199,.75)','rgba(205,239,243,.8)','rgba(204,221,255,.75)'],EDGE=['#FFC44D','#7FA6FB','#7FA6FB'],GROW=6,RET=1.4;
  function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
  function ease(p){return p<0?0:p>1?1:1-Math.pow(1-p,3)}
  function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}

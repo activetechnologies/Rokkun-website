@@ -2,7 +2,7 @@
    It restyles the shared About kit (ds/rk-about.css, ds/rk-about-m.css, ds/rk-pop.css) and nothing else on the site loads it. Loaded after
    ds/st-inner.css and ds/st-drift.css, before the page's own studio.css. A page picks its one coloured section and its one quiet section
    with the classes st-core and st-quiet. */
-:root{--ln:rgba(23,44,80,.12);--ab-p1:#DAE5FF;--ab-p2:#EAF0FF;--ab-p3:#DAE5FF;--ab-e:cubic-bezier(.22,1,.36,1);--ab-a:linear-gradient(90deg,#143DB2,#386AF8);--ab-c:0 0 0 1px rgba(23,44,80,.08),0 24px 48px -16px rgba(23,44,80,.16);--ab-s:'Space Grotesk',Arial,sans-serif;--ab-r-card:0;--ab-r-in:0}
+:root{--st-tint:#EAF0FF;--st-warm:#FFF1CF;--st-sky:#DAE5FF;--st-sun:#FFC44D;--st-strong:#C9D9FF;--st-pale:#F1F6FF;--ln:rgba(23,44,80,.12);--ab-p1:#DAE5FF;--ab-p2:#EAF0FF;--ab-p3:#DAE5FF;--ab-e:cubic-bezier(.22,1,.36,1);--ab-a:linear-gradient(90deg,#143DB2,#386AF8);--ab-c:0 0 0 1px rgba(23,44,80,.08),0 24px 48px -16px rgba(23,44,80,.16);--ab-s:'Space Grotesk',Arial,sans-serif;--ab-r-card:0;--ab-r-in:0}
 /* banner */
 html body .ab-hero{background:#FFFBF1}
 html body .ab-hero h1{font-weight:500;letter-spacing:-.04em}
@@ -45,7 +45,8 @@ html body .ab-close.ab-close .ab-intro.st-lead{margin:30px 0 0!important}
 html body .ab-close.ab-close .btn{margin-top:24px}
 html body .ab-close :is(p,div) .ab-lk{font-size:16px}
 /* pop-ups and drawers, the chapter bar */
-html body :is(.rk-pop-p,.rk-pop-x,.rk-pop-h::before,.abd,.abd-c,.abd-u,.abd-l em,.abm-st,.abm-op button,.abm-tk){border-radius:0}
+html body :is(.rk-pop-p,.rk-pop-x,.abd,.abd-c,.abd-u,.abd-l em,.abm-st,.abm-op button,.abm-tk){border-radius:0}
+html body .rk-pop-h::before{border-radius:0}
 html body .rk-pop-x{background:#EAF0FF}
 html body .rk-pop-x::before,html body .rk-pop-x::after{background:#143DB2}
 html body .rk-pop-x:hover{background:#DAE5FF}
@@ -80,7 +81,22 @@ html body .ab-close.ab-close .ab-w{max-width:calc(100% - 40px);padding:32px 20px
 html body section:is(.ab-paper,.ab-soft,.soft,.ts-grey,.os-grey):not(.st-core,.st-quiet){background:#fff!important}
 /* every moving line that carried the old three colours */
 html body section:not(#_):not(#_):not(#_) :is(.rk-pick>li,.rk-pick>button,.rk-eg)::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
-html body section:not(#_):not(#_) :is(.rk-sw>button,.rk-jt>button,.rk-row,.lp li)::before{background:var(--ab-a)}
+html body:not(#_):not(#_) :is(.rk-sw>button,.rk-jt>button,.rk-row,.lp li)::before{background:var(--ab-a)}
 html body :is(.rk-il,.fq-il):is(a){background-image:var(--ab-a)}
 @media (hover:hover){html body section:not(#_):not(#_):not(#_) :is(li,div,a,button,article):is(.rk-hv,.rk-cell,.rc-l>li,.la-perks>li,.wcx-c,.hwy-st>div,.ct-of,.rgx-og>li){background-image:var(--ab-a)!important}}
-html body .fq-ask.ab-lk:not(#_){display:inline}
+@media (max-width:980px){html body .fq-ask.ab-lk:not(#_){display:inline-block}}
+/* sizes on the shared scale */
+html body .rk-sw>button{font-size:13px}
+html body .abd-k,html body .abd-t span{font-size:13px}
+html body .rk-jt>button,html body .abm-op button{font-size:16px}
+html body .abm-st b{font-size:24px}
+html body .ab-hero h1,html body #top h1{font-weight:500}
+/* next step: the box is the size it has on the MOVE pages (Akshay, 24 Dec 2026): same width, inside space and height */
+@media (min-width:981px){
+html body .ab-close.ab-close .ab-w{box-sizing:border-box;max-width:min(1080px,100% - 160px);min-height:448px;gap:56px}
+html.v-d body #contact.close{padding:96px 40px!important}
+html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;min-height:448px}
+html.v-d body #contact.close .nxc-k{margin-top:12px;padding-top:12px;row-gap:2px}
+html.v-d body #contact.close .nxc-n{margin-top:10px}}
+@media (max-width:640px){html body .ab-close.ab-close .ab-w{padding:32px 24px}}
+html body .rk-row p,html body .lm-ro p{font-size:16px}

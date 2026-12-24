@@ -8,3 +8,5 @@ html body .aw-gc,html body .aw-ch{background:#fff;box-shadow:var(--ab-c)}
 html body #numbers,html body #trust{background:#fff}
 html body #numbers .rc-l li:hover{background-color:#F1F6FF}
 @media (max-width:980px){html body .sm-why{background:#fff;box-shadow:var(--ab-c)}html body .sm-why output,html body .sm-why .cd{background:#F7F8FB}}
+@media (max-width:640px){html body #believe .os-st.h2{font-size:32px}}
+@media (min-width:641px) and (max-width:980px){html body #believe .os-st.h2{font-size:40px}}

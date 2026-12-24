@@ -98,7 +98,7 @@ $$('a.mfit[data-ok]').forEach(function(a){a.addEventListener('click',function(){
    rr(px,row.y,k.w,6,3);
    if(k.c){x.fillStyle='rgba(56,106,248,'+(.55*fade).toFixed(3)+')';x.fill();
     x.beginPath();x.moveTo(px+k.w/2,row.y+6);x.lineTo(px+k.w/2,row.y+16);x.strokeStyle='rgba(127,166,251,'+(.6*fade).toFixed(3)+')';x.lineWidth=1.2;x.stroke();
-    x.beginPath();x.arc(px+k.w/2,row.y+18,2,0,6.3);x.fillStyle='rgba(255,207,107,'+(.9*fade).toFixed(3)+')';x.fill()}
+    x.beginPath();x.arc(px+k.w/2,row.y+18,2,0,6.3);x.fillStyle='rgba(255,196,77,'+(.9*fade).toFixed(3)+')';x.fill()}
    else{x.fillStyle='rgba(23,44,80,'+(.07*fade).toFixed(3)+')';x.fill()}})})}
  function loop(t){if(!on)return;frame(t);raf=requestAnimationFrame(loop)}
  addEventListener('resize',size);size();
