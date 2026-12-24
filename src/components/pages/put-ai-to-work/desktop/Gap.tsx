@@ -5,20 +5,20 @@ const c = content.sections;
 
 export default function Gap() {
   return (
-    <section className="sec grey" id="gap">{" "}
+    <section className="sec" id="gap">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "700px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.gap.whyPilotsStall}
             </p>
             <h2 className="h2" data-rv="">{c.gap.mostAIThatWorks}
             </h2>
-          </div>{" "}
-          <p data-rv="">{c.gap.inDayToDay}
+          </div>
+          <p className="st-lead" data-rv="">{c.gap.inDayToDay}
           </p>
         </div>{" "}
-        <div className="dv pb-body" id="dv">{" "}
+        <div className="dv" id="dv">{" "}
           <div className="dv-demo">{" "}
             <p className="dv-t">
               <span>{c.gap.inTheDemo}
@@ -118,8 +118,8 @@ export default function Gap() {
             </p>{" "}
           </div>{" "}
         </div>{" "}
-        <div className="gstats pb-ev n2" style={{ "--n": "2" }}>{" "}
-          <div className="stat" data-rv="" data-in="">
+        <div className="gstats">{" "}
+          <div className="stat st-cell" data-rv="" data-in="">
             <b>
               <span data-count="46">{c.gap.s46}
               </span>{"%"}
@@ -129,7 +129,7 @@ export default function Gap() {
               </a>
             </p>
           </div>{" "}
-          <div className="stat" data-rv="" data-in="">
+          <div className="stat st-cell" data-rv="" data-in="">
             <b>
               <span data-count="40">{c.gap.s40}
               </span>{"%+"}

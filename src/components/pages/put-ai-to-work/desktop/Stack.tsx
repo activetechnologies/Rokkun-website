@@ -5,17 +5,17 @@ const c = content.sections;
 
 export default function Stack() {
   return (
-    <section className="sec grey" id="stack">{" "}
+    <section className="sec" id="stack">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "680px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.stack.rokkunONICX}
             </p>
             <h2 className="h2" data-rv="">{c.stack.theWorkBuiltOn}
             </h2>
-          </div>{" "}
-          <p data-rv="">{c.stack.theDecisionLayerAgents}
+          </div>
+          <p className="st-lead" data-rv="">{c.stack.theDecisionLayerAgents}
           </p>
         </div>{" "}
         <div className="oxs oxg" data-rv="">
@@ -60,15 +60,8 @@ export default function Stack() {
           <div className="oxs-g">
             <div className="ox-p3" data-say={"{\"Integrations\": \"A supplier invoice arrives from the ERP\", \"Data and ontology\": \"Matched to one supplier and PO record\", \"Context and knowledge\": \"The contract and coding rules are attached\", \"Decision layer\": \"Rules match the PO and the price\", \"Agents and workflows\": \"An agent drafts the exception, a person approves\", \"Applications\": \"Shown in the AP queue, then posted to the ERP\"}"}>
               <svg className="ox-w3" aria-hidden="true">
-                <defs>
-                  <linearGradient id="oxg33" x1="0" x2="1">
-                    <stop offset="0" stopColor="#F2C894" />
-                    <stop offset=".5" stopColor="#7FD0D8" />
-                    <stop offset="1" stopColor="#386AF8" />
-                  </linearGradient>
-                </defs>
                 <path className="ox-w3b" />
-                <path className="ox-w3p" stroke="url(#oxg33)" />
+                <path className="ox-w3p" />
                 <circle className="ox-w3d" r="4" />
               </svg>
               <div className="ox-o3 ox-faint" data-k="Outcome" style={{ "--d": "6" }}>

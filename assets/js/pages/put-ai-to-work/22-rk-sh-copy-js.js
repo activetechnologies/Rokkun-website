@@ -1,6 +1,0 @@
-(function(){var C={"flow": {"i": "We split the work into steps and pick the simplest technique that does each one well. That keeps it accurate, cheaper to run and easier to check."}, "loop": {"i": "Each step moves forward only when the numbers say so. People stay in charge, and one switch returns the work to your team."}, "score": {"i": "Targets are set before the pilot starts and results are shared weekly. Cost per correct outcome is the full cost to run, divided by the cases it gets right."}};function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function run(){Object.keys(C).forEach(function(id){var s=document.getElementById(id);if(!s)return;var x=C[id];var h=s.querySelector('h2');var hd=h&&h.closest('.head,.qhead');var p=hd&&hd.lastElementChild&&hd.lastElementChild.tagName==='P'?hd.lastElementChild:null;
-if(x.h&&h){h.innerHTML='<span class="sh-dr">'+esc(x.h)+'</span>'}
-if(x.i&&p){var a=p.querySelector('a');p.innerHTML='<span class="sh-dr">'+esc(x.i)+'</span>'}
-if(x.n&&p){p.insertAdjacentHTML('beforeend','<span class="sh-note"><span class="sh-dr">'+esc(x.n)+'</span></span>')}})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();

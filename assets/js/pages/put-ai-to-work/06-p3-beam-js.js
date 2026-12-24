@@ -13,7 +13,7 @@ function go0(){var w=document.getElementById('bmd');if(!w)return;var $=function(
  var wk=0,k=0,play=!RM,vis=false,tm=0,an=null,segs=[],L=[];
  function key(s){return s[2]==='Computer vision'?'cv':s[1].slice(2)}
  function render(){var f=FL[wk];$('#bmdid').textContent=ID[wk];$('#bmdt').textContent=f.t;
-  N.innerHTML='<svg class="bmd-l" aria-hidden="true"><defs><linearGradient id="bmdg" gradientUnits="userSpaceOnUse" x1="0" x2="600" y1="0" y2="0"><stop offset="0" stop-color="#F2C894"/><stop offset=".5" stop-color="#7FD0D8"/><stop offset="1" stop-color="#386AF8"/></linearGradient></defs><g class="g0"></g><g class="g1"></g><path class="bmd-bp" stroke="url(#bmdg)"/></svg>'+
+  N.innerHTML='<svg class="bmd-l" aria-hidden="true"><defs><linearGradient id="bmdg" gradientUnits="userSpaceOnUse" x1="0" x2="600" y1="0" y2="0"><stop offset="0" stop-color="#143DB2"/><stop offset="1" stop-color="#386AF8"/></linearGradient></defs><g class="g0"></g><g class="g1"></g><path class="bmd-bp" stroke="url(#bmdg)"/></svg>'+
    f.s.map(function(s,i){return '<button type="button" class="bmd-d'+(i%2?' lo':'')+(s[3]?' ag':'')+'" data-i="'+i+'" aria-label="Step '+(i+1)+': '+s[0]+'"><span class="bmd-i"><svg viewBox="0 0 20 20">'+IC[key(s)]+'</svg></span><span class="bmd-lb"><i class="'+s[1]+'"></i>'+(SH[s[2]]||s[2])+'</span></button>'}).join('');
   P.innerHTML=f.s.map(function(s,i){return '<div class="bmd-s" data-i="'+i+'"><p class="bmd-k"><i class="'+s[1]+'"></i>Step 0'+(i+1)+' · '+s[2]+'</p><h3>'+s[0]+'</h3><p class="bmd-o">'+OUT[wk][i]+'</p>'+(s[3]?'<p class="bmd-a">'+PSN+s[3]+'</p>':'')+'</div>'}).join('');
   var na=f.s.filter(function(s){return !s[3]}).length;ft.innerHTML='<b>'+na+' of 5 steps use no agent.</b> The agent step has a person approving.';
