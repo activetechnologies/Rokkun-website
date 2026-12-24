@@ -181,15 +181,12 @@ html body .of{--sh:0 24px 48px -16px rgba(23,44,80,.24);position:relative;displa
 .of-l li.pick{margin-inline:-24px;padding-inline:24px;border-color:transparent;background:#FFDC94;font-weight:500}
 .of-l li.pick+li{border-color:transparent}
 .of-l li.off{opacity:0;transform:translateY(12px)}
-/* how it runs: four steps, each panel stronger than the last */
+/* how it runs: four steps under one line */
 @media (min-width:981px){html.v-d body #run .rkh-l::after{background:linear-gradient(90deg,#B7CCFF,#386AF8 50%,#143DB2)}
-/* a lead line beside a headline starts on the text of the column under it, and ends on the headline's last line */
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.head){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;align-items:end!important;align-items:last baseline!important}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkh-hd>p:last-child{max-width:none;margin:0;padding-left:28px}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head{display:block}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head>.rk-lead{max-width:760px;margin:24px 0 0!important}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head>p{padding-left:32px}
+/* the lead line stands below its headline, never beside it (docs/STYLE.md, "Lead lines") */
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.head,.rkw-head){display:block!important}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.head,.rkw-head)>:is(h2,.eyebrow){max-width:none}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.head,.rkw-head)>p:last-child{max-width:760px!important;margin:24px 0 0!important;padding:0}
 html.v-d body #run .rkh-n em{background:#EAF0FF}
 html.v-d body #run li h3{letter-spacing:-.02em}
 html.v-d body #run .rkh-t{margin-bottom:20px;font-size:16px;line-height:1.5}
@@ -208,8 +205,6 @@ html.v-d body #ai .c2r:hover{background:#F7F8FB}
 @keyframes ds-flow{to{stroke-dashoffset:-20}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body section:not(#contact):not(#x):not(#y) .h2{font-size:40px!important}
 html.v-d body section:not(#contact):not(#x):not(#y) .ds-g{gap:32px}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head{grid-template-columns:minmax(0,1fr) 380px!important}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head>p{padding-left:0}
 html.v-d body .ds-stage.card,html.v-d body .oxs-g{padding:24px 16px}
 html.v-d body #ready .doc-l li{grid-template-columns:20px minmax(0,1fr) 116px}
 html.v-d body #ready .doc-ok{padding:12px}
@@ -287,4 +282,3 @@ html body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z
 @media (min-width:981px){html.v-d body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) :is(.fq-intro,.ds-t .rk-lead,.rkw-l,.lead){max-width:760px;margin-top:24px!important}
 html.v-d body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .lead{max-width:600px}}
 @media (max-width:980px){html.v-m body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .ld{margin-top:16px!important}}
-html body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .rkh-hd>p{text-wrap:balance}
