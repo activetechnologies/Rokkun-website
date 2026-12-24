@@ -91,11 +91,12 @@ html body .abd-k,html body .abd-t span{font-size:13px}
 html body .rk-jt>button,html body .abm-op button{font-size:16px}
 html body .abm-st b{font-size:24px}
 html body .ab-hero h1,html body #top h1{font-weight:500}
-/* next step: the box is the size it has on the MOVE pages (Akshay, 24 Dec 2026): same width, inside space and height */
+/* next step: the box is the size it has on the MOVE pages (Akshay, 24 Dec 2026): same width, inside space and height.
+   Its text stands in the middle, with the same space above and below (Akshay, 24 Dec 2026) */
 @media (min-width:981px){
-html body .ab-close.ab-close .ab-w{box-sizing:border-box;max-width:min(1080px,100% - 160px);min-height:448px;gap:56px}
+html body .ab-close.ab-close .ab-w{box-sizing:border-box;max-width:min(1080px,100% - 160px);min-height:448px;gap:56px;align-content:center}
 html.v-d body #contact.close{padding:96px 40px!important}
-html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;padding-bottom:40px!important;min-height:448px}
+html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;padding-block:52px!important;min-height:448px;align-content:center}
 html.v-d body #contact.close .nxc-k{margin-top:12px;padding-top:12px;row-gap:2px}
 html.v-d body #contact.close .nxc-n{margin-top:10px}}
 @media (max-width:640px){html body .ab-close.ab-close .ab-w{padding:32px 24px}}
