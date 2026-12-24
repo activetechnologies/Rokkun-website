@@ -33,6 +33,23 @@
       if (end.href[0] === '#') document.querySelector(end.href)?.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); else location.href = end.href;
     });
     decks.set(d, show);
+    /* a finger on the card goes to the next or the previous choice: the words follow it, and so does the line over the choices. A card inside a card stays with its taps */
+    if (tabs.length < 2 || d.parentElement.closest('[data-deck]')) return;
+    let held = null;
+    RK.swipe(d, {
+      move: dx => {
+        held ||= panels[now]; d.classList.add('drag');
+        const stuck = (dx > 0 && !now) || (dx < 0 && now === tabs.length - 1), by = stuck ? dx * .2 : dx;
+        held.style.setProperty('--dx', by + 'px'); if (!calm) d.style.setProperty('--k', now - (stuck ? 0 : Math.max(-1, Math.min(1, dx / d.offsetWidth))));
+      },
+      end: step => {
+        const el = held, to = now + step; held = null; d.classList.remove('drag'); d.style.setProperty('--k', now); if (!el) return;
+        const by = el.style.getPropertyValue('--dx'); el.style.removeProperty('--dx');
+        const go = step && tabs[to];
+        if (!calm) [...el.children].forEach(x => x.animate([{ transform: `translate3d(${by},0,0)` }, { transform: go ? `translate3d(${-step * 60 + parseFloat(by)}px,0,0)` : 'none' }], { duration: go ? 140 : 320, easing: ease }));
+        if (go) show(to);
+      },
+    });
   });
 
   /* sheets on top of each other: the stack keeps one height, the sheets after the open one slide */
@@ -58,21 +75,28 @@
     return { btn, choose };
   });
 
-  /* rows: the answer is uncovered by the rows below it, which glide as one with the rest of the page */
-  const after = x => { const out = []; for (let e = x; e && e !== document.body; e = e.parentElement) for (let s = e.nextElementSibling; s; s = s.nextElementSibling) if (s.getClientRects().length && getComputedStyle(s).position !== 'fixed') out.push(s); return out; }; /* never the chapter bar: it stands still on the screen */
-  all('[data-rows] h3>button').forEach(b => {
-    const row = b.closest('.pk-r'), box = row.querySelector('.pk-ra'); let busy = [];
-    b.addEventListener('click', () => {
-      const open = b.getAttribute('aria-expanded') !== 'true', was = busy.length > 0; busy.forEach(a => a.finish()); busy = [];
-      b.setAttribute('aria-expanded', open); row.classList.toggle('open', open);
-      if (open) box.hidden = false;
-      if (calm || was) { box.hidden = !open; return; }
-      const h = box.offsetHeight, o = { duration: open ? 520 : 380, easing: ease, fill: 'both' }, near = after(row).filter(x => x.getBoundingClientRect().top < innerHeight + h);
-      const shut = `translate3d(0,${-h}px,0)`, frames = (a, z) => (open ? [a, z] : [z, a]);
-      busy = near.map(x => x.animate(frames({ transform: shut }, { transform: 'translate3d(0,0,0)' }), o));
-      busy.push(box.animate(frames({ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }), o));
-      const run = busy; run[run.length - 1].onfinish = () => { if (!open) box.hidden = true; run.forEach(a => a.cancel()); if (busy === run) busy = []; };
-    });
+  /* rows that open: one at a time in a list. The tapped row stays under the finger: the new places are set at once, and everything around it glides there from where it stood */
+  const around = x => { const out = []; for (let e = x; e && e !== document.body; e = e.parentElement) for (const s of e.parentElement.children) if (s !== e && s.getClientRects().length && !/fixed|sticky/.test(getComputedStyle(s).position)) out.push(s); return out; }; /* never the header or the chapter bar: they stand still on the screen */
+  all('[data-rows]').forEach(list => {
+    const rows = [...list.children].map(row => ({ row, b: row.querySelector('h3>button'), box: row.querySelector('.pk-ra') }));
+    let settle = () => {};
+    rows.forEach(me => me.b.addEventListener('click', () => {
+      settle();
+      const open = me.b.getAttribute('aria-expanded') !== 'true', shut = rows.filter(r => r.b.getAttribute('aria-expanded') === 'true');
+      const things = [...rows.map(r => r.row), ...around(list)], was = things.map(x => x.getBoundingClientRect().top);
+      const set = (r, on) => { r.b.setAttribute('aria-expanded', on); r.row.classList.toggle('open', on); };
+      shut.forEach(r => { set(r, false); if (calm) r.box.hidden = true; else r.box.classList.add('bye'); });
+      if (open) { set(me, true); me.box.hidden = false; }
+      const at = was[rows.indexOf(me)], by = me.row.getBoundingClientRect().top - Math.max(at, open ? 80 : at); if (Math.abs(by) > .5) scrollBy({ top: by, behavior: 'instant' });
+      if (calm) return;
+      const o = { duration: open ? 520 : 380, easing: ease }, runs = [];
+      things.forEach((x, k) => { const z = x.getBoundingClientRect(), by = was[k] - z.top; if (Math.abs(by) > .5 && Math.min(z.top, was[k]) < innerHeight && Math.max(z.top, was[k]) + z.height > 0) runs.push(x.animate([{ transform: `translate3d(0,${by}px,0)` }, { transform: 'translate3d(0,0,0)' }], o)); });
+      const veil = [{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }];
+      if (open) runs.push(me.box.animate(veil, o));
+      shut.forEach(r => runs.push(r.box.animate([...veil].reverse(), { ...o, fill: 'forwards' })));
+      const done = settle = () => { if (settle !== done) return; settle = () => {}; shut.forEach(r => { r.box.hidden = true; r.box.classList.remove('bye'); }); runs.forEach(a => a.cancel()); };
+      runs[runs.length - 1].onfinish = done;
+    }));
   });
 
   /* links that open the right sheet or step on their way */
@@ -102,6 +126,8 @@
       ring.style.setProperty('--f', Math.min(1, Math.max(0, (mid - tops[k].top) / tops[k].height)).toFixed(2));
       if (k !== now) { now = k; num.textContent = k + 1; links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }
     };
+    /* a swipe along the bar goes to the next or the previous chapter */
+    RK.swipe(d, { move: () => {}, end: step => { const to = parts[now + step]; if (step && to) to.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); } });
     const ask = () => { due ||= requestAnimationFrame(sync); };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); window.visualViewport?.addEventListener('resize', ask); sync();
   });

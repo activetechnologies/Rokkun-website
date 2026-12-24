@@ -115,6 +115,96 @@ for (const path of paths) test(`${path}: the chapter bar stands still while a ro
   await page.close();
 });
 
+for (const path of paths) test(`${path}: a swipe changes the card, and leaves scrolling, zooming and the phone's back gesture alone`, async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  await page.goto(path);
+  const touch = await page.context().newCDPSession(page), card = page.locator('#faq .fit'), bar = page.locator('.pk-dock');
+  const swipe = async (x: number, y: number, dx: number, dy = 0) => {
+    const at = (k: number) => [{ x: x + dx * k, y: y + dy * k }];
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+    for (let k = 1; k <= 10; k += 1) { await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(k / 10) }); await page.waitForTimeout(16); }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(700);
+  };
+  const place = async () => { await card.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' })); await page.waitForTimeout(900); };
+  await place();
+  const tall = await height(page), y = 330;
+  await swipe(300, y, -180);
+  await expect(card, 'left: the next one').toHaveAttribute('data-step', '1');
+  await swipe(300, y, -180);
+  await expect(card, 'the last one stays').toHaveAttribute('data-step', '1');
+  await swipe(8, y, 220);
+  await expect(card, 'from the edge: the phone goes back, the card stays').toHaveAttribute('data-step', '1');
+  await swipe(100, y, 25);
+  await expect(card, 'too short').toHaveAttribute('data-step', '1');
+  const before = await page.evaluate(() => scrollY);
+  await swipe(200, 400, 20, -200);
+  await expect(card, 'up: the page scrolls').toHaveAttribute('data-step', '1');
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(before + 100);
+  await place();
+  await swipe(100, y, 180);
+  await expect(card, 'right: the one before').toHaveAttribute('data-step', '0');
+  expect(await height(page)).toBe(tall);
+  expect(await page.evaluate(() => scrollX)).toBe(0);
+  await page.locator('.pk-dc').tap();
+  await page.waitForTimeout(700);
+  const top = await page.locator('.rk-pop.on .rk-pop-h').evaluate((e) => e.getBoundingClientRect().top);
+  await swipe(120, top + 20, 0, 160);
+  await expect(page.locator('.rk-pop.on'), 'a pull on its bar closes the drawer').toHaveCount(0);
+  const chapter = Number(await bar.locator('b').textContent());
+  await swipe(100, 800, 150);
+  await expect(bar.locator('b'), 'along the bar: the chapter before').toHaveText(String(chapter - 1));
+  await touch.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
+  await swipe(150, 200, -100);
+  await touch.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 });
+  await expect(card, 'zoomed: only taps').toHaveAttribute('data-step', '0');
+  await page.close();
+});
+
+for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row open at a time, the tapped one stays under the finger (motion: ${reducedMotion})`, async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true, reducedMotion });
+  for (const path of paths) {
+    await page.goto(path);
+    const start = await height(page), lists = page.locator('.pk-w > [data-rows]');
+    for (let l = 0; l < await lists.count(); l += 1) {
+      const rows = lists.nth(l).locator(':scope > .pk-r > h3 > button'), many = await rows.count();
+      for (let k = 0; k < many; k += 1) {
+        await rows.nth(k).scrollIntoViewIfNeeded();
+        await rows.nth(k).evaluate((e) => window.scrollBy({ top: e.getBoundingClientRect().top - 300, behavior: 'instant' }));
+        if (!k) await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 1300); /* the list has arrived */
+        const before = await rows.nth(k).evaluate((e) => { const { top } = e.getBoundingClientRect(); (e as HTMLElement).click(); return top; });
+        await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 650);
+        expect(Math.abs(await rows.nth(k).evaluate((e) => e.getBoundingClientRect().top) - before), 'the tapped row did not move').toBeLessThanOrEqual(1);
+        await expect(lists.nth(l).locator('[aria-expanded=true]')).toHaveCount(1);
+        await expect(rows.nth(k)).toHaveAttribute('aria-expanded', 'true');
+        await expect(lists.nth(l).locator('.pk-ra:visible')).toHaveCount(1);
+        await expect(rows.nth(k)).toBeInViewport({ ratio: 1 });
+      }
+      await rows.nth(many - 1).click();
+    }
+    await expect(page.locator('main .pk-ra:visible')).toHaveCount(0);
+    expect(await height(page)).toBe(start);
+  }
+  await page.close();
+});
+
+test('a swipe on the picture changes the choice too', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.goto('/ai-transformation/run-and-scale');
+  const card = page.locator('#gap .ph-nw');
+  await card.evaluate((e) => window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - 100, behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  const y = await card.locator('svg').first().evaluate((e) => e.getBoundingClientRect().top + 60);
+  const cdp = await page.context().newCDPSession(page);
+  for (const [from, step, want] of [[300, -20, '1'], [90, 20, '0']] as const) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] });
+    for (let k = 1; k <= 7; k += 1) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from + step * k, y }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(card).toHaveAttribute('data-step', want);
+  }
+  await page.close();
+});
+
 test('the button under the choices leads on, and links open the right step', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(paths[0]);

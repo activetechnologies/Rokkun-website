@@ -139,6 +139,8 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}
       {phone && <script type="text/rk-p" src={asset('ds/rk-pop.js')} />}
       {phone && body({ kind: 'run' }, -2)}
+      {phone && <script type="text/rk-p" src={asset('ds/st-swipe.js')} />}
+      {phone && body({ kind: 'run' }, -3)}
       {phone && <script type="text/rk-p" src={asset('ds/st-phone.js')} />}
       {phone && body({ kind: 'run' }, -1)}
       {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}
