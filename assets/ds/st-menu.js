@@ -2,8 +2,8 @@
    1. The four letters of Rokkun MOVE fill from the bottom, one after another, then up to the step you point at.
    2. The box of each menu has a small picture made of flat blocks, like the white paper covers. It builds itself when the menu opens
       and once more when you point at the box.
-   3. Links stand in cells between hairlines. Nothing is tinted on hover: the name turns blue and one small arrow square, the one of the
-      buttons, travels from link to link and stops beside the name.
+   3. Links stand in cells between hairlines. On hover the name turns blue and a thin line draws under it from the left, like every text
+      link on the site. No tint and no arrow.
    4. Industries is a link: its label carries an arrow and opens the page of all industries.
    Words and links are not here: they come from src/content/site/navigation.ts and st-nav.js. */
 (() => {
@@ -53,9 +53,8 @@
 .zA>.c3>div:nth-child(n+4),.zA>.c4>.it:nth-child(n+5){border-top:1px solid rgba(23,44,80,.12)}
 .pn .zA>.c3>div:nth-child(3n+1):nth-child(n+4),.pn .zA>.c4>.it:nth-child(4n+1):nth-child(n+5){border-top-color:transparent;background:linear-gradient(rgba(23,44,80,.12),rgba(23,44,80,.12)) 20px 0/100% 1px no-repeat border-box}
 .pn .zA>:is(.c3,.c4) .it{padding:22px 8px 23px 20px}
-.pn .hl,.pn .it>svg{display:none}.pn :is(.it,.s) .it-t.it-t{width:max-content;transform:none}
-.pn>.sq.sq{position:absolute;z-index:6;top:0;left:0;display:grid;place-items:center;width:24px;height:24px;background:linear-gradient(112deg,#1D4CD0,#3565F2);color:#fff;opacity:0;pointer-events:none;transition:transform .45s var(--E),opacity .2s}
-.sq svg{width:14px;height:14px}
+.pn .hl,.pn .it>svg{display:none}.pn :is(.it,.s) .it-t.it-t{width:max-content;padding-bottom:2px;margin-bottom:-2px;transform:none;background:linear-gradient(90deg,#143DB2,#386AF8) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--E),color .25s}
+.pn .it:is(:hover,:focus-visible) .it-t.it-t,.pn .s.on .it-t.it-t{background-size:100% 1.5px}
 /* Industries: the label is the link */
 .pn a.gh{width:max-content;justify-content:flex-start;margin-top:-10px;margin-bottom:8px;padding:10px 0}.pn a.gh>svg{display:block;width:14px;height:14px;opacity:1;color:#2456DE}
 .pn a.gh{background:linear-gradient(90deg,#143DB2,#386AF8) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .45s var(--E)}.pn a.gh:is(:hover,:focus-visible){background-size:100% 1.5px}
@@ -109,27 +108,6 @@
     root.querySelectorAll('.nd').forEach((e, i) => { e.innerHTML = letter(i); });
     root.querySelectorAll('.pn').forEach((panel) => {
       const id = panel.dataset.p;
-      const arrow = document.createElement('span');
-      arrow.className = 'sq';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-      panel.append(arrow);
-      const hide = () => { arrow.style.opacity = 0; };
-      panel.querySelectorAll('.it,.s').forEach((link) => {
-        const go = () => {
-          const from = panel.getBoundingClientRect(), name = link.querySelector('.it-t').getBoundingClientRect(), letter = link.querySelector('.nd')?.getBoundingClientRect();
-          const at = letter || name, x = Math.round(at.right - from.left + 12), y = Math.round(at.top + at.height / 2 - from.top - 12);
-          /* the first time it appears where it is needed; from then on it travels */
-          if (arrow.style.opacity !== '1') { arrow.style.transition = 'none'; arrow.style.transform = `translate(${x - 10}px,${y}px)`; void arrow.offsetWidth; arrow.style.transition = ''; }
-          arrow.style.transform = `translate(${x}px,${y}px)`;
-          arrow.style.opacity = 1;
-        };
-        link.addEventListener('mouseenter', go);
-        link.addEventListener('focus', go);
-        link.addEventListener('mouseleave', (e) => { if (!e.relatedTarget?.closest?.('.it,.s,.c3,.c4,.jr-s')) hide(); });
-        link.addEventListener('blur', hide);
-      });
-      panel.addEventListener('mouseleave', hide);
       const pictures = [];
       panel.querySelectorAll('.bx').forEach((box, k) => {
         const kind = id === 'ins' && k ? 'pap' : id;

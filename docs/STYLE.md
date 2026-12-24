@@ -30,7 +30,7 @@ section: one line in the banner says which step this is.
 What it shares with other pages is in `ds/st-graphic.css`: the `--ds-` values, the step in the banner (`.ds-step`), words left and graphic right
 (`.ds-g`, `.ds-w`, `.ds-stage card`) and the Rokkun ONICX™ graphic. Load it straight before the page's `studio.css`.
 
-Third page: Put AI to work (24 Dec 2026, waiting for approval). What it adds:
+Third page: Put AI to work (24 Dec 2026). What it adds:
 - **A list inside a What we do tab** (`Techniques.tsx`): the picture side can hold a list of names, one open at a time, on grey `#F7F8FB` with grey hairlines, never light blue (Akshay, 24 Dec 2026; same on Run and scale). Every
   open row has the height of the longest, so the panel never changes size. The small samples from staging show on phones only, not on desktop.
 - **ONICX layers of an earlier step** are light blue; layers this step only starts are white with a blue edge.
@@ -43,7 +43,7 @@ the facts row, How we work and the phone cards. Only what one page needs is in i
 repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
 The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). When the text needs more, the links go bottom left.
 
-Next: Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
+Read "Corrections" below before you start a page; each line was a round of changes on the first two pages.
 
 ## Corrections (Akshay, 24 Dec 2026)
 
@@ -222,8 +222,8 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Menu (`ds/st-menu.js`, Akshay, 24 Dec 2026):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
   Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
   each menu carries a picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between
-  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template: the name turns blue and one small arrow
-  square travels from link to link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
+  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template, and no arrow: people did not like it (Akshay, 24 Dec 2026). The
+  name turns blue and a 1.5px blue line draws under it from the left, like every text link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
   item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
 
 ## The inner page, section by section

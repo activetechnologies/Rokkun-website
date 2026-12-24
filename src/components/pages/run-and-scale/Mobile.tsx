@@ -1,11 +1,12 @@
-/* run-and-scale: the mobile layout. Section order is the page order. */
+/* run-and-scale: the mobile layout. Section order is the page order. Files in sections/ are shared by both layouts. */
 import Top from './mobile/Top';
 import Gap from './mobile/Gap';
 import Layer from './mobile/Layer';
-import Offer from './mobile/Offer';
+import Offer from './sections/Offer';
 import Portfolio from './mobile/Portfolio';
 import Trace from './mobile/Trace';
 import Run from './mobile/Run';
+import Paper from './sections/Paper';
 import Rokkun from './mobile/Rokkun';
 import Faq from './mobile/Faq';
 import Contact from './mobile/Contact';
@@ -19,10 +20,11 @@ export function MobilePart0() {
       <Top />
       <Gap />
       <Layer />
-      <Offer />
+      <Offer v="m" />
       <Portfolio />
       <Trace />
       <Run />
+      <Paper v="m" />
       <Rokkun />
       <Faq />
       <Contact />
