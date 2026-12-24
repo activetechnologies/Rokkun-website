@@ -1,7 +1,7 @@
 /* cybersecurity-ai-security: the mobile layout. Section order is the page order. */
 import Top from './mobile/Top';
 import Problem from './mobile/Problem';
-import Offer from './mobile/Offer';
+import Offer from './sections/Offer';
 import Attack from './mobile/Attack';
 import Exposure from './mobile/Exposure';
 import Redteam from './mobile/Redteam';
@@ -9,6 +9,7 @@ import Trust from './mobile/Trust';
 import Tech from './mobile/Tech';
 import Feature from './mobile/Feature';
 import Cases from './mobile/Cases';
+import Paper from './sections/Paper';
 import Rokkun from './mobile/Rokkun';
 import Faq from './mobile/Faq';
 import Contact from './mobile/Contact';
@@ -21,7 +22,7 @@ export function MobilePart0() {
       <main className="m" id="m">
       <Top />
       <Problem />
-      <Offer />
+      <Offer v="m" />
       <Attack />
       <Exposure />
       <Redteam />
@@ -29,6 +30,7 @@ export function MobilePart0() {
       <Tech />
       <Feature />
       <Cases />
+      <Paper v="m" />
       <Rokkun />
       <Faq />
       <Contact />

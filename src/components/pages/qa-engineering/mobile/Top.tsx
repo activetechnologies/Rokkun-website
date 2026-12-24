@@ -6,6 +6,7 @@ const c = content.sections;
 export default function Top() {
   return (
     <section className="hx" id="top" data-ch="Start">{" "}
+      <div className="st-drift" aria-hidden="true" />
       <div className="w hx-in">{" "}
         <span className="eb">{c.top.qAEngineering}
         </span>{" "}
@@ -15,7 +16,7 @@ export default function Top() {
           <i>{c.top.notWithHope}
           </i>
         </h1>{" "}
-        <p className="ld">{c.top.aIWritesAndRuns}
+        <p className="ld st-lead">{c.top.aIWritesAndRuns}
         </p>{" "}
         <div className="cta">
           <a className="btn" href="/contact">

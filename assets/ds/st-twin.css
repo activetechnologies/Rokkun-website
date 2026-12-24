@@ -117,12 +117,14 @@ html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB
 html body :is(#top,#contact) a.btn{border-radius:0!important}
 /* any old warm hover line left in these pages: the theme's blue one */
 @media (hover:hover){html body section:not(#_):not(#_):not(#_) :is(.qc,.aq-fx>li){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}}
-/* your next step: room above and below the card for the two landscapes (ds/st-twin-field.js) */
-html.v-d body #contact.close:has([data-twin]){padding-block:144px!important}
-html.v-m body main #contact:has([data-twin]){padding-block:112px!important}
-/* the card is exactly the one of the MOVE pages: 1080 wide, 448 high, the same space inside (Akshay, 24 Dec 2026) */
-html.v-d body #contact.close:has([data-twin]) .nxc{min-height:448px}
-/* the links to other pages stand bottom left */
-html.v-d body #contact:has([data-twin]) .nxc-l{display:flex;flex-direction:column;align-self:stretch}
-html.v-d body #contact:has([data-twin]) .nxc-l .nxc-k{margin-top:auto;padding-top:24px;border:0}
-html.v-d body #contact:has([data-twin]) .nxc-r .nxc-n{margin-bottom:0}
+/* the first cell of a row has the same space inside as the others, so that its hover does not touch the words */
+@media (min-width:981px){html.v-d body section:not(#_):not(#_):not(#_) :is(.rk-cell,.qc):first-child{padding-left:24px!important}
+html.v-d body section:not(#_):not(#_):not(#_) .aq-fx>li:first-child{padding-left:16px!important}}
+/* hover: every box, row and tab answers with the theme's pale sky; what is open or chosen keeps its own colour (Akshay, 24 Dec 2026) */
+@media (hover:hover){html.v-d body section:not(#_):not(#_):not(#_) :is(.rk-cell,.qc,.aq-fx>li,.wt-pt>li,.dqb-t,.xp3:not(.on),.tg2-l>li,.rkh-l>li,.uhd-r:not(.on) .uhd-h):hover{background-color:rgba(226,236,255,.55)!important}
+html.v-d body section:not(#_):not(#_):not(#_) :is(.se-tabs button,.t3-seg button,.t3-ddm li,.tg2-s button,.pbd-t,.pbd-gb,.uh2-src,.uh2-n,.aq-it):not(.on):not([aria-selected=true]):not([aria-pressed=true]):hover{background-color:#F1F6FF!important}
+html.v-d body section:not(#_):not(#_):not(#_) :is(.se-tabs button,.t3-seg button,.tg2-s button,.pbd-t,.pbd-gb):not(.on):not([aria-selected=true]):not([aria-pressed=true]):hover{color:#143DB2!important}}
+/* your next step: the card of the MOVE pages, with the same sizes, spaces and places (Akshay, 24 Dec 2026) */
+html.v-d body #contact a.btn{font-size:16px}
+html.v-m body main #contact .eb{font-size:12px}
+html.v-m body main #contact .sm{color:#56627A}

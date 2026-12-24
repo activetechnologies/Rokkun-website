@@ -40,31 +40,6 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
  const msg=['Tick the ones you recognise.','One sign. Worth a conversation.','2 of 5. Custom software is likely to pay back.','3 of 5. Custom software is likely to pay back.','4 of 5. Custom software is likely to pay back.','5 of 5. Custom software is likely to pay back.'];
  bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');const k=bs.filter(x=>x.getAttribute('aria-checked')==='true').length;segs.forEach((s,i)=>s.classList.toggle('on',i<k));t.textContent=msg[k];cta.classList.toggle('show',k>=2)}))})();
 
-/* 4. bento offerings */
-(()=>{const tiles=$$('#bento .bt');
- tiles.forEach(t=>new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){t.classList.add('seen');ob.disconnect()}}),{threshold:.3}).observe(t));
- tiles.forEach(t=>{t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
-  const btn=t.querySelector('.bt-more'),x=t.querySelector('.bt-x');
-  const set=o=>{t.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('i').textContent=o?'−':'+';if(o&&innerWidth>760)setTimeout(()=>x.focus(),300)};
-  btn.addEventListener('click',()=>set(!t.classList.contains('open')));x.addEventListener('click',()=>{set(false);btn.focus()});
-  t.addEventListener('keydown',e=>{if(e.key==='Escape'&&t.classList.contains('open')){set(false);btn.focus()}})});
- const vis=new Map();const watch=(el,on,off)=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vis.get(el)){vis.set(el,1);on()}else if(!e.isIntersecting&&vis.get(el)){vis.set(el,0);off&&off()}}),{threshold:.2}).observe(el);
- const count=(el,to,ms)=>{if(RM){el.textContent=(+to).toLocaleString('en-US');return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- /* 01 system map: options appear */
- const m1=$('.m1'),tags=$$('.m1-n em');let m1t=[];
- watch(m1,()=>{m1t.forEach(clearTimeout);m1t=[];tags.forEach(t=>t.classList.remove('on'));if(RM){tags.forEach(t=>t.classList.add('on'));return}tags.forEach((t,i)=>m1t.push(setTimeout(()=>t.classList.add('on'),400+i*450)))},()=>m1t.forEach(clearTimeout));
- /* 02 old vs new: tests counting */
- const m2=$('.m2'),m2t=$('#m2T');watch(m2,()=>count(m2t,412,1800),()=>{m2t.textContent='0'});
- /* 03 reconciliation: one flag fixed */
- const m3=$('.m3'),r3=$('#m3Row'),n3=$('#m3New'),s3=$('#m3St');let m3t=[];
- const m3run=()=>{m3t.forEach(clearTimeout);m3t=[];n3.textContent='382,114';s3.className='bad';s3.textContent='1 flagged';r3.classList.add('fl');
-  if(RM){n3.textContent='382,115';s3.className='ok';s3.textContent='Match';r3.classList.remove('fl');return}
-  m3t.push(setTimeout(()=>{s3.textContent='Fixing';},1400));
-  m3t.push(setTimeout(()=>{n3.textContent='382,115';s3.className='ok';s3.textContent='Match';r3.classList.remove('fl')},2600));
-  m3t.push(setTimeout(m3run,7000))};
- watch(m3,m3run,()=>m3t.forEach(clearTimeout));
-})();
-
 /* 6. reuse blocks */
 (()=>{const r=$('#ig');if(!r)return;once(r,()=>r.classList.add('in'),.3)})();
 
@@ -79,17 +54,7 @@ function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEac
  if(!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();[...list.children].forEach((el,i)=>el.animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}),{threshold:.15});io.observe(list)}
 })();
 /* why now: jump to the matching option */
-(()=>{$$('a.mfit').forEach(a=>a.addEventListener('click',()=>{const b=$$('.ql-list button')[+a.dataset.opt];if(b)setTimeout(()=>b.click(),350)}))})();
-/* page 6: four options card */
-(()=>{const card=$('#qlp');if(!card)return;const bs=$$('.ql-list button');
- const V=[
- ['<div class="mo"><div class="bx old">Billing system<small>.NET, stays as it is</small></div><span class="ln"></span><span class="api">Secure API</span><span class="ln"></span><div class="bx ai">AI agent<small>reads and writes safely</small></div></div>',['Fits when it\'s stable, still supported and does the job','Every read and write is permission-checked and logged','You end up with AI working on the system you already have']],
- ['<div class="mo"><div class="mo-grid"><i class="n"></i><i class="n"></i><i class="c"></i><i></i><i></i><i></i></div></div>',['Fits when it\'s central to the business, but every change is slow','The part that hurts most goes first; the rest keeps running','You end up with a modern system, built in safe steps']],
- ['<div class="mo"><div class="bx old strk">SaaS CRM<small>per seat, rising</small></div><span class="ln"></span><div class="bx new">Your own CRM<small>your code and IP</small></div></div>',['Fits when it no longer fits how you work, or licences keep rising','Rebuilt as your own software, or moved to a product that fits','You end up owning software built around your workflows']],
- ['<div class="mo"><div class="bx old strk">Duplicate system<small>after a merger</small></div><span class="ln"></span><div class="bx">Main system<small>keeps the job</small></div><span class="arc">Old data archived</span></div>',['Fits when another system already does the same job','What\'s still needed moves across; the rest is archived','You end up with one system to run, and lower running cost']]];
- const set=i=>{bs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));const v=V[i];
-  card.innerHTML=`<div class="ql-art"><div class="ql-ui" role="img" aria-label="Illustration">${v[0]}</div></div><ol class="ql-flow">${v[1].map((t,k)=>`<li><b>0${k+1}</b>${t}</li>`).join('')}</ol>`};
- bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)})();
+(()=>{$$('a.mfit').forEach(a=>a.addEventListener('click',()=>{const b=$$('.ql-list button')[+a.dataset.opt];if(b)b.click()}))})();
 (()=>{const h=$$('.qt-hd span');$$('.qt-r:not(.qt-hd)').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.h=h[i].textContent}))})();
 /* closing band, page 6: isometric blocks replaced slice by slice (strangler fig) */
 (()=>{const sec=document.getElementById('contact'),sv=document.getElementById('cubes');if(!sec||!sv)return;

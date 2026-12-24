@@ -52,8 +52,8 @@ html.v-d body #hood .uh-v3 b{font-size:20px;letter-spacing:-.02em}
 html.v-d body #size .sz-n{margin-top:32px;padding:24px 0;border:solid var(--ln);border-width:1px 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html.v-d body #size .tg2-s{box-shadow:inset 0 0 0 1px var(--ln)}
 html.v-d body #size .tg2-l{margin-top:8px}
-html.v-d body #size .tg2-l li{grid-template-columns:136px minmax(0,1fr);border-color:var(--ln)}
-html.v-d body #size .tg2-l li:last-child{padding-bottom:0}
+html.v-d body #size .tg2-l li{grid-template-columns:120px minmax(0,1fr);padding-inline:16px;border-color:var(--ln)}
+html.v-d body #size .tg2-l li:last-child{padding-bottom:16px}
 /* where it pays back: a goal on the left, its machines on the right */
 html.v-d body #uses .pbd{gap:48px}
 html.v-d body #uses .pbd-st{padding:0;background:#fff;box-shadow:var(--ds-c)}

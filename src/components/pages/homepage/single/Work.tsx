@@ -6,6 +6,10 @@ import SvgGraphicd7f46cf6 from '@/components/graphics/SvgGraphicd7f46cf6';
 
 const c = content.sections;
 
+const zoneScores = [[c.work.zone1, c.work.score1], [c.work.zone2, c.work.score2], [c.work.zone3, c.work.score3], [c.work.zone4, c.work.score4], [c.work.zone5, c.work.score5]];
+const caseNotes = [[c.work.sendThePlanSummary, c.work.done], [c.work.callAboutMarchPayment, c.work.today], [c.work.reviewAffordability, c.work.s12April]];
+const matches = [[c.work.candidate118Name, c.work.match118], [c.work.candidate073Name, c.work.match073], [c.work.candidate142Name, c.work.match142], [c.work.candidate009Name, c.work.match009], [c.work.candidate211Name, c.work.match211]];
+
 export default function Work() {
   return (
     <section className="cs" id="work" aria-labelledby="csh">{" "}
@@ -19,6 +23,8 @@ export default function Work() {
             <span>{c.work.afterWeShipped}
             </span>
           </h2>
+        </div>
+        <div className="st-side">
           <p className="lead st-lead">{c.work.realSystemsJudgedBy}
           </p>
           <a className="lk" href={href('case-studies')}>
@@ -62,82 +68,36 @@ export default function Work() {
               <div className="pc">
                 <div className="zm">
                   <div className="sc" aria-hidden="true">
-                    <div className="sb0">
-                      <i />
-                      <b>{c.work.pressLine}
-                      </b>
-                      <span className="on">{c.work.live}
-                      </span>
-                      <span>{c.work.history}
-                      </span>
-                      <em>{c.work.sampleScreen}
-                      </em>
-                    </div>{" "}
-                    <div className="s1b">
+                    <div className="ig">
+                      <p>
+                        <b>{c.work.press07}
+                        </b>
+                        <span>{c.work.needsCleaning}
+                        </span>
+                      </p>
                       <div className="cam">
                         <div className="cmi">
                           <SvgGraphicd7f46cf6 />
-                          <span className="sp" />
                           <span className="bx" />
                           <span className="bl">{c.work.debrisZone4}
                           </span>
                         </div>
-                      </div>{" "}
-                      <ul className="pr">
-                        <li>
-                          <b>{c.work.press05}
-                          </b>
-                          <span className="ok">{c.work.clean}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.press06}
-                          </b>
-                          <span className="ok">{c.work.clean}
-                          </span>
-                        </li>
-                        <li className="on">
-                          <b>{c.work.press07}
-                          </b>
-                          <span className="am">{c.work.needsCleaning}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.press08}
-                          </b>
-                          <span>{c.work.notChecked}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.press09}
-                          </b>
-                          <span className="ok">{c.work.clean}
-                          </span>
-                        </li>
+                      </div>
+                    </div>
+                    <div className="is zo">
+                      <p>{c.work.cleanlinessByZone}
+                      </p>
+                      <ul>
+                        {zoneScores.map(([name, score], k) => (
+                          <li key={name} className={k === 3 ? 'lo' : undefined} style={{ '--v': score }}>
+                            <span>{name}
+                            </span>
+                            <b>{score}
+                            </b>
+                          </li>
+                        ))}
                       </ul>
-                    </div>{" "}
-                    <div className="zs">
-                      <span>{c.work.zone1}
-                        <b>{c.work.s98}
-                        </b>
-                      </span>
-                      <span>{c.work.zone2}
-                        <b>{c.work.s96}
-                        </b>
-                      </span>
-                      <span>{c.work.zone3}
-                        <b>{c.work.s97}
-                        </b>
-                      </span>
-                      <span className="am">{c.work.zone4}
-                        <b>{c.work.s41}
-                        </b>
-                      </span>
-                      <span>{c.work.zone5}
-                        <b>{c.work.s95}
-                        </b>
-                      </span>
-                    </div>{" "}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -172,65 +132,14 @@ export default function Work() {
               <div className="pc">
                 <div className="zm">
                   <div className="sc" aria-hidden="true">
-                    <div className="sb0">
-                      <i />
-                      <b>{c.work.customerCases}
-                      </b>
-                      <em>{c.work.sampleScreen}
-                      </em>
-                    </div>{" "}
-                    <div className="s2w">
-                      <ul className="ql">
-                        <li>
-                          <b>{c.work.case2038}
-                          </b>
-                          <span>{c.work.assessment}
-                          </span>
-                        </li>
-                        <li className="on">
-                          <b>{c.work.case2041}
-                          </b>
-                          <span>{c.work.planAgreed}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.case2044}
-                          </b>
-                          <span>{c.work.enquiry}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.case2047}
-                          </b>
-                          <span>{c.work.planAgreed}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.case2052}
-                          </b>
-                          <span>{c.work.closed}
-                          </span>
-                        </li>
-                      </ul>
-                      <div className="s2b">
-                        <ol>
-                          <li className="dn">{c.work.enquiry}
-                          </li>
-                          <li className="dn">{c.work.assessment}
-                          </li>
-                          <li className="on">{c.work.planAgreed}
-                          </li>
-                          <li>{c.work.closed}
-                          </li>
-                        </ol>{" "}
-                        <div className="pl">
-                          <p>
-                            <b>{c.work.paymentPlan}
-                            </b>
-                            <span>{c.work.s9Of24Paid}
-                            </span>
-                          </p>
-                          <div className="pb">
+                    <div className="ig">
+                      <p>
+                        <b>{c.work.paymentPlan}
+                        </b>
+                        <span>{c.work.s9Of24Paid}
+                        </span>
+                      </p>
+                      <div className="pb">
                             <i className="f" style={{ "height": "10.0%" }} />
                             <i className="f" style={{ "height": "13.9%" }} />
                             <i className="f" style={{ "height": "17.8%" }} />
@@ -256,31 +165,30 @@ export default function Work() {
                             <i style={{ "height": "96.1%" }} />
                             <i style={{ "height": "100.0%" }} />
                           </div>
-                        </div>{" "}
-                        <ul className="tk">
-                          <li>
-                            <i />
-                            <b>{c.work.sendThePlanSummary}
+                      <ol>
+                          <li className="dn">{c.work.enquiry}
+                          </li>
+                          <li className="dn">{c.work.assessment}
+                          </li>
+                          <li className="on">{c.work.planAgreed}
+                          </li>
+                          <li>{c.work.closed}
+                          </li>
+                        </ol>
+                    </div>
+                    <div className="is">
+                      <p>{c.work.case2041}
+                      </p>
+                      <ul>
+                        {caseNotes.map(([name, due]) => (
+                          <li key={name}>
+                            <b>{name}
                             </b>
-                            <span className="ok">{c.work.done}
+                            <span>{due}
                             </span>
                           </li>
-                          <li>
-                            <i />
-                            <b>{c.work.callAboutMarchPayment}
-                            </b>
-                            <span className="am">{c.work.today}
-                            </span>
-                          </li>
-                          <li>
-                            <i />
-                            <b>{c.work.reviewAffordability}
-                            </b>
-                            <span>{c.work.s12April}
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </div>
@@ -316,47 +224,7 @@ export default function Work() {
               <div className="pc">
                 <div className="zm">
                   <div className="sc" aria-hidden="true">
-                    <div className="sb0">
-                      <i />
-                      <b>{c.work.dataEngineer}
-                      </b>
-                      <em>{c.work.sampleScreen}
-                      </em>
-                    </div>{" "}
-                    <div className="s3w">
-                      <ul className="ql">
-                        <li className="on">
-                          <b>{c.work.candidate118}
-                          </b>
-                          <span>{c.work.s94Match}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.candidate073}
-                          </b>
-                          <span>{c.work.s88Match}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.candidate142}
-                          </b>
-                          <span>{c.work.s81Match}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.candidate009}
-                          </b>
-                          <span>{c.work.s76Match}
-                          </span>
-                        </li>
-                        <li>
-                          <b>{c.work.candidate211}
-                          </b>
-                          <span>{c.work.s72Match}
-                          </span>
-                        </li>
-                      </ul>
-                      <div className="fit">
+                    <div className="ig">
                         <p>
                           <b>{c.work.candidate118}
                           </b>
@@ -397,7 +265,20 @@ export default function Work() {
                           <span className="kb">{c.work.whatTheRoleNeeds}
                           </span>
                         </p>
-                      </div>
+                    </div>
+                    <div className="is">
+                      <p>{c.work.matchWithTheRole}
+                      </p>
+                      <ul>
+                        {matches.map(([name, score], k) => (
+                          <li key={name} className={k ? undefined : 'bst'} style={{ '--v': score }}>
+                            <span>{name}
+                            </span>
+                            <b>{score}%
+                            </b>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </div>
@@ -410,6 +291,8 @@ export default function Work() {
               <i aria-hidden="true" />
               <span className="gx">{c.work.manufacturing}
               </span>
+              <b className="vc" aria-hidden="true">{"→"}
+              </b>
               <span className="rsl">
                 <b>{c.work.s19To10}
                 </b>
@@ -421,6 +304,8 @@ export default function Work() {
               <i aria-hidden="true" />
               <span className="gx">{c.work.financialServices}
               </span>
+              <b className="vc" aria-hidden="true">{"→"}
+              </b>
               <span className="rsl">
                 <b>{c.work.s40}
                 </b>
@@ -432,6 +317,8 @@ export default function Work() {
               <i aria-hidden="true" />
               <span className="gx">{c.work.recruitment}
               </span>
+              <b className="vc" aria-hidden="true">{"→"}
+              </b>
               <span className="rsl soon">
                 <b>{c.work.resultToCome}
                 </b>

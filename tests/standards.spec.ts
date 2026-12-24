@@ -63,18 +63,33 @@ const SIZES = {
   phone: { headline: 32, intro: 16, closing: 28 },
 };
 
+/** The About menu, moved on 24 Dec 2026. */
+const ABOUT = ['/about/our-story', '/about/how-we-work', '/about/trust-and-security', '/about/life-at-rokkun', '/careers', '/contact'];
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems',
-  '/ai-transformation/run-and-scale',
-  '/digital-twins/physical-assets', '/digital-twins/operations']);
+  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
+  '/digital-twins/physical-assets', '/digital-twins/operations',
+  '/tech-startups/ai-engineering', '/tech-startups/product-and-software-engineering', '/tech-startups/data-engineering',
+  '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
+  '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
+  '/ai-first-software/build', '/ai-first-software/modernise',
+  ...ABOUT]);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
-  '/ai-transformation/run-and-scale',
-  '/digital-twins/physical-assets', '/digital-twins/operations']);
+  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
+  '/digital-twins/physical-assets', '/digital-twins/operations',
+  '/tech-startups/ai-engineering', '/tech-startups/product-and-software-engineering', '/tech-startups/data-engineering',
+  '/tech-startups/devops-and-cloud-engineering', '/tech-startups/qa-engineering', '/tech-startups/cybersecurity-and-ai-security',
+  '/tech-startups/forward-deployment-engineering', '/tech-startups/remote-engineering-teams',
+  '/ai-first-software/build', '/ai-first-software/modernise',
+  ...ABOUT]);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
 };
+/** The pages of the Insights menu: White papers, the Industries overview and the eight industries. */
+const INSIGHTS = ['/insights/white-papers', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
+for (const path of INSIGHTS) { STUDIO.add(path); INTER_LEAD.add(path); }
 
 for (const w of widths) {
   for (const p of pages) {
@@ -133,6 +148,7 @@ for (const w of widths) {
         }
         // the lead stands directly under its headline, on the same left edge (in the next step card it stands above the button)
         for (const t of leads) {
+          if (!phone && t.closest('.st-side')) continue; // homepage: beside the headline, on the edge of the last column
           const h = t.closest('section')!.querySelector('h1, h2:not(.phz-h)') ?? t.closest('.phz')?.querySelector('.phz-n button');
           if (!h || (!phone && t.closest('#contact')) || !(h.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
           const a = h.getBoundingClientRect(), b = t.getBoundingClientRect();
@@ -181,7 +197,7 @@ for (const w of widths) {
           if (other && !e.matches(':hover') && getComputedStyle(other).backgroundColor !== getComputedStyle(e).backgroundColor) add('tab-fill', e, `${getComputedStyle(e).backgroundColor}, the other tabs are ${getComputedStyle(other).backgroundColor}`);
         }
 
-        // lists you pick from: a line on the left of the picked row, no fill, names 18px
+        // lists you pick from: a line on the left of the picked row, no fill, names 20px in the studio theme (Akshay, 24 Dec 2026), 18px before it
         for (const e of phone ? [] : document.querySelectorAll('.rk-pick [aria-selected="true"]')) {
           if (!shown(e)) continue;
           const row = e.parentElement!.matches('li') ? e.parentElement! : e;
@@ -189,7 +205,8 @@ for (const w of widths) {
           if (line.width !== '2px' || line.left !== '-2px' || line.transform !== 'none') add('list-line', e, `width ${line.width}, left ${line.left}, ${line.transform}`);
           if (!row.matches(':hover') && [row, e].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)')) add('list-fill', e, 'the picked row has a background');
           const b = e.querySelector('b, .t');
-          if (b && px(b) !== 18) add('list-name', e, `${px(b)}px, should be 18px`);
+          const name = studio ? 20 : 18;
+          if (b && px(b) !== name) add('list-name', e, `${px(b)}px, should be ${name}px`);
         }
 
         // How we work on phones: one step showing at a time

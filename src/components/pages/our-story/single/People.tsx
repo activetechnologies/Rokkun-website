@@ -7,14 +7,14 @@ export default function People() {
   return (
     <section className="ab-band os-band" id="people">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.people.leadership}
+            <span className="ab-k eb">{c.people.leadership}
             </span>
-            <h2 className="ab-h2">{c.people.thePeopleBehindRokkun}
+            <h2 className="ab-h2 h2">{c.people.thePeopleBehindRokkun}
             </h2>
           </div>
-          <p className="ab-intro">{c.people.seniorPeopleLeadEvery}
+          <p className="ab-intro st-lead">{c.people.seniorPeopleLeadEvery}
           </p>
         </div>{" "}
         <div className="ap-gr">
@@ -106,14 +106,6 @@ export default function People() {
             </li>
             <li className="ap-c ap-cc">
               <span className="ap-cn">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-                  <circle cx="32" cy="16" r="7" className="k" />
-                  <circle cx="12" cy="32" r="6" />
-                  <circle cx="52" cy="32" r="6" />
-                  <circle cx="20" cy="50" r="6" />
-                  <circle cx="44" cy="50" r="6" />
-                  <path d="M32 23v9M18 32h28M24 46l8-14 8 14" />
-                </svg>
                 <b>{c.people.catalystCouncil}
                 </b>
                 <span>{c.people.fiveStrategicMentorsWho}

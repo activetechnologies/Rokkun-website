@@ -1,5 +1,4 @@
 /* ai-engineering · desktop · section "faq". Words live in src/content/pages/ai-engineering.ts. */
-import PaperLink from '@/components/shared/PaperLink';
 import { content } from '@/content/pages/ai-engineering';
 
 const c = content.sections;
@@ -14,34 +13,8 @@ export default function Faq() {
           </p>
           <h2 className="h2" data-rv="">{c.faq.beforeYouBringIn}
           </h2>{" "}
-          <p className="rk-lead fq-intro" data-rv="">{c.faq.straightAnswersToWhat}
+          <p className="rk-lead fq-intro st-lead" data-rv="">{c.faq.straightAnswersToWhat}
           </p>{" "}
-          <div className="fq-card" data-rv="">{" "}
-            <div>
-              <p className="fq-lbl">{c.faq.theRightFitWhen}
-              </p>
-              <ul className="fq-ul">
-                <li>{c.faq.youHaveAnAI}
-                </li>
-                <li>{c.faq.youCanShareReal}
-                </li>
-                <li>{c.faq.someoneCanDecideWhat}
-                </li>
-              </ul>
-            </div>{" "}
-            <div className="fq-n">
-              <p className="fq-lbl">{c.faq.notTheRightFit}
-              </p>
-              <ul className="fq-ul n">
-                <li>{c.faq.youNeedADemo}
-                </li>
-                <li>{c.faq.yourDataIsntCollected}{" "}
-                  <a className="fq-il" href="/tech-startups/data-engineering">{c.offer.dataEngineering}
-                  </a>{")"}
-                </li>
-              </ul>
-            </div>{" "}
-          </div>{" "}
           <a className="lk fq-ask" href="/contact" data-rv="">
             <span>{c.faq.stillHaveAQuestion}
             </span>{" "}
@@ -51,7 +24,34 @@ export default function Faq() {
         </div>{" "}
         <div className="fq-list" id="faqList" />{" "}
       </div>{" "}
-      <PaperLink page="ai-engineering" />
+      <div className="wrap">
+        <div className="fq-card" data-rv="">{" "}
+          <div>
+            <p className="fq-lbl">{c.faq.theRightFitWhen}
+            </p>
+            <ul className="fq-ul">
+              <li>{c.faq.youHaveAnAI}
+              </li>
+              <li>{c.faq.youCanShareReal}
+              </li>
+              <li>{c.faq.someoneCanDecideWhat}
+              </li>
+            </ul>
+          </div>{" "}
+          <div className="fq-n">
+            <p className="fq-lbl">{c.faq.notTheRightFit}
+            </p>
+            <ul className="fq-ul n">
+              <li>{c.faq.youNeedADemo}
+              </li>
+              <li>{c.faq.yourDataIsntCollected}{" "}
+                <a className="fq-il" href="/tech-startups/data-engineering">{c.offer.dataEngineering}
+                </a>{")"}
+              </li>
+            </ul>
+          </div>{" "}
+        </div>{" "}
+      </div>
     </section>
   );
 }

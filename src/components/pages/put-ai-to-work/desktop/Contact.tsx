@@ -5,8 +5,8 @@ const c = content.sections;
 
 export default function Contact() {
   return (
-    <section className="close mos" id="contact" data-in="">{" "}
-      <canvas className="mosaic" id="mosaic" aria-hidden="true" />{" "}
+    <section className="close" id="contact" data-in="">{" "}
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />{" "}
       <div className="wrap card nxc" data-rv="">{" "}
         <div className="nxc-l">
           <p className="eb">{c.contact.yourNextStep}
@@ -15,7 +15,7 @@ export default function Contact() {
           </h2>
         </div>{" "}
         <div className="nxc-r">{" "}
-          <p className="nxc-t">{c.contact.wellShowYouHow}
+          <p className="nxc-t st-lead">{c.contact.wellShowYouHow}
           </p>{" "}
           <div className="nxc-a">
             <a href="/contact" className="btn">
@@ -29,20 +29,6 @@ export default function Contact() {
             </a>
           </div>{" "}
           <p className="nxc-n">{c.contact.a30MinuteConversation}
-          </p>{" "}
-          <p className="nxc-k">
-            <a href="/ai-transformation/prepare-your-data-and-systems" className="lk">
-              <span>{c.contact.backToPrepareYour}
-              </span>
-            </a>
-            <span aria-hidden="true">{"·"}
-            </span>
-            <a href="/ai-transformation/run-and-scale" className="lk">
-              <span>{c.contact.nextRunAndScale}
-              </span>{" "}
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
           </p>{" "}
         </div>{" "}
       </div>{" "}

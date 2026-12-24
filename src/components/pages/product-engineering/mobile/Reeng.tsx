@@ -13,7 +13,7 @@ export default function Reeng() {
           </span>
           <h2 className="h2 kt">{c.reeng.rebuildWhatSlowsYou}
           </h2>
-          <p className="ld rv">{c.reeng.bigBangRewritesStall}
+          <p className="ld rv st-lead">{c.reeng.bigBangRewritesStall}
           </p>
         </div>{" "}
         <OpenRows>

@@ -6,6 +6,7 @@ const c = content.sections;
 
 export const caseStudies: CaseStudiesProps = {
   id: 'cases',
+  studio: true,
   eyebrow: c.cases.caseStudies,
   title: c.cases.sovereignAIInPractice,
   intro: c.cases.resultsAreShared,

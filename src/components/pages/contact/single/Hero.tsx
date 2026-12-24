@@ -11,11 +11,12 @@ const data = { form };
 export default function Hero() {
   return (
     <section className="ab-hero ct-hero" id="contact">
+      <div className="st-drift" aria-hidden="true" />
       <div className="ab-w">
         <div>
-          <span className="ab-k">{c.eyebrow}</span>
+          <span className="ab-k eb">{c.eyebrow}</span>
           <h1>{c.title} <span>{c.titleEnd}</span></h1>
-          <p className="ab-lead">{c.lead}</p>
+          <p className="ab-lead st-lead">{c.lead}</p>
         </div>
         <div className="ab-card ct-card" id="ctCard" data-step="1">
           <div className="ct-top">

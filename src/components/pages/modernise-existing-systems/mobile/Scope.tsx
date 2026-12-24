@@ -12,7 +12,7 @@ export default function Scope() {
           </span>
           <h2 className="h2 kt">{c.scope.yourDataComesWith}
           </h2>
-          <p className="ld rv">{c.scope.dataIsUsuallyThe}
+          <p className="ld rv st-lead">{c.scope.dataIsUsuallyThe}
           </p>
         </div>{" "}
         <div className="rc8 rv" id="rc8" data-unique="" data-r="97.8,99.6,100">{" "}

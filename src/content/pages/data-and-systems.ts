@@ -389,8 +389,6 @@ export const content = {
       bringUsTheAI: "Bring us the AI use case your data keeps holding back.",
       wellMapTheData: "We'll map the data and systems it needs, show you what to fix first, and tell you how readiness will be confirmed.",
       a30MinuteConversation: "A 30-minute conversation with a specialist. No proposal, no commitment.",
-      backToAIStrategy: "Back to AI strategy",
-      nextPutAITo: "Next: Put AI to work",
     },
     dk: {
       openChapters: "Open chapters",

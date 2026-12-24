@@ -16,7 +16,7 @@ const ways = [
 
 export default function Ways() {
   return (
-    <section className="ab-band" id="ways">
+    <section className="ab-band st-core" id="ways">
       <div className="ab-w">
         <Head label={w.waysToWorkWith} title={w.fourWaysToWork} intro={w.fourWaysToWork2} />
         <div className="hm-wl" id="hmL" data-st="">

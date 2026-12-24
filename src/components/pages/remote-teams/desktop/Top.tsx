@@ -6,6 +6,7 @@ const c = content.sections;
 export default function Top() {
   return (
     <section className="hero hx" id="top">{" "}
+      <div className="st-drift" aria-hidden="true" />
       <div className="wrap hgrid">{" "}
         <div>{" "}
           <p className="eb" data-rv="">{c.top.remoteTeams}
@@ -18,7 +19,7 @@ export default function Top() {
               </span>
             </i>
           </h1>{" "}
-          <p className="lead" data-rv="">{c.top.aIFirstEngineersWho}
+          <p className="lead st-lead" data-rv="">{c.top.aIFirstEngineersWho}
           </p>{" "}
           <div className="hbtns" data-rv="">
             <a href="/contact" className="btn">

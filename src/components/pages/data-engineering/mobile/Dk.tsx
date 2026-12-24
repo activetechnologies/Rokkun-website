@@ -11,8 +11,8 @@ export default function Dk() {
           <svg viewBox="0 0 40 40" aria-hidden="true">
             <defs>
               <linearGradient id="dkg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#F2C894" />
-                <stop offset=".5" stopColor="#7FD0D8" />
+                <stop offset="0" stopColor="#FFDC94" />
+                <stop offset=".5" stopColor="#7FA6FB" />
                 <stop offset="1" stopColor="#386AF8" />
               </linearGradient>
             </defs>

@@ -80,8 +80,8 @@ html.v-d body #portfolio .th>.on::before{content:"";position:absolute;left:0;rig
 html.v-d body #portfolio .po{margin-top:32px;padding:32px}
 html.v-d body #portfolio .sc-h{font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html.v-d body #portfolio .sc-h b{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em;color:#172C50}
-html.v-d body #portfolio .po-hd{margin-top:24px;padding-bottom:12px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
-html.v-d body #portfolio .po-l li{padding:16px 0;border-color:var(--ln);transition:background .3s}
+html.v-d body #portfolio .po-hd{margin-top:24px;padding:0 16px 12px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+html.v-d body #portfolio .po-l li{padding:16px;border-color:var(--ln);transition:background .3s}
 html.v-d body #portfolio .po-u b{font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
 html.v-d body #portfolio :is(.po-u small,.po-t small){font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html.v-d body #portfolio :is(.po-a,.po-n){font:400 13px/1.5 Inter,Arial,sans-serif;color:#172C50}
@@ -167,10 +167,9 @@ html.v-d body #run .nt4 b{font-weight:500;color:#172C50}
 html.v-d body #run .notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin-top:40px;padding-top:0;border:0}
 html.v-d body #run .notes p{margin-top:12px;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-d body #run .notes>:first-child{grid-column:1/-1}
-html.v-d body #run .notes .own3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:4px;padding-bottom:0}
-html.v-d #contact .nxc-k{display:flex;flex-flow:row wrap;gap:8px 32px}}
+html.v-d body #run .notes .own3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:4px;padding-bottom:0}}
 @media (hover:hover){.bd-i button:hover{color:#143DB2}
-html.v-d body #portfolio .po-l li:hover{background:var(--ds-w)}
+html.v-d body #portfolio .po-l li:hover{background:#F1F6FF}
 html.v-d body section :is(.rvw,.own3) li:hover{color:#143DB2}
 html.v-d body #trace .cs8-sp li:hover b{color:#143DB2}}
 @media (min-width:981px) and (max-width:1180px){/* one column: the graphic first, its key in one row under it */

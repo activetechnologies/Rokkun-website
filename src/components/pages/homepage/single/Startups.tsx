@@ -14,6 +14,8 @@ export default function Startups() {
           </p>
           <h2 id="sh">{c.startups.theEngineeringTeamBehind}
           </h2>
+        </div>
+        <div className="st-side">
           <p className="lead st-lead">{c.startups.trustedByBayArea}
           </p>
         </div>

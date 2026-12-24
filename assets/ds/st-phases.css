@@ -51,9 +51,7 @@
 .phz-s>p{padding-top:16px;border-top:1px solid var(--ln);font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
 @media (hover:hover){.phz-n [aria-selected=false]:hover{color:#143DB2}
 .phz-x:hover span{background-size:100% 1.5px}
-.phz-x:hover i{transform:translateX(4px)}
-.phz-kv li{transition:background .25s}
-.phz-kv li:hover{background:#F1F6FF}}
+.phz-x:hover i{transform:translateX(4px)}}
 @media (min-width:981px) and (max-width:1180px){.phz-n{gap:24px}
 .phz-n button{font-size:40px}}
 @media (max-width:980px){.phz{display:flex;flex-direction:column}

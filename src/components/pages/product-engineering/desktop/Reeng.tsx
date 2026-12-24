@@ -8,14 +8,14 @@ export default function Reeng() {
     <section className="sec" id="reeng">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.reeng.reEngineering}
             </p>
             <h2 className="h2" data-rv="">{c.reeng.rebuildWhatSlowsYou}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.reeng.bigBangRewritesStall}
+          <p className="st-lead" data-rv="">{c.reeng.bigBangRewritesStall}
           </p>
         </div>{" "}
         <div className="rgx" id="rgx" data-s="0">{" "}

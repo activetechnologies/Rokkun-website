@@ -8,14 +8,14 @@ export default function People() {
     <section className="sec grey" id="people">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.people.whoYouWorkWith}
             </p>
             <h2 className="h2" data-rv="">{c.people.seniorPeopleOnBoth}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.people.eachPersonOnYour}
+          <p className="st-lead" data-rv="">{c.people.eachPersonOnYour}
           </p>
         </div>{" "}
         <div className="ppx" id="ppx" data-pp={"{\"ent\": [[\"Business sponsor\", \"Engagement lead\", \"Agree the outcome, approve each Rokkun MOVE™ gate and meet at the monthly steering check-in.\"], [\"Process owner\", \"Business analyst\", \"Map how the work runs today, agree the rules and check results on real cases.\"], [\"IT and data owners\", \"Data and integration engineers\", \"Grant access, agree definitions and review every integration test.\"], [\"Risk and compliance\", \"Security and governance lead\", \"Set the guardrails, then review access, approvals and the audit trail before launch.\"], [\"Teams who use the agents\", \"AI engineers\", \"Test each agent on real work, give feedback every sprint and own it after rollout.\"]], \"st\": [[\"Founder or CTO\", \"Engagement lead\", \"Agree the outcome, set the roadmap and meet at the monthly steering check-in.\"], [\"Product owner\", \"Tech lead\", \"Set priorities every sprint, review each demo and accept releases.\"], [\"Designer\", \"Product engineers\", \"Turn designs into working screens and review them together in every demo.\"], [\"Data and system owners\", \"Data and integration engineers\", \"Grant access, agree definitions and review every integration test.\"], [\"Your engineers\", \"Rokkun engineers\", \"Review each other’s code, pair on the hard parts and take over at handover.\"]]}"} data-rv="">{" "}

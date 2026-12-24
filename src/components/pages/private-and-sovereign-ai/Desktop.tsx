@@ -4,7 +4,7 @@ import Pnav from './desktop/Pnav';
 import Value from './desktop/Value';
 import Levels from './desktop/Levels';
 import Journey from './desktop/Journey';
-import Offer from './desktop/Offer';
+import Offer from './sections/Offer';
 import Lyzr from './desktop/Lyzr';
 import Cases from './desktop/Cases';
 import Rokkun from './desktop/Rokkun';
@@ -19,7 +19,7 @@ export function DesktopPart0() {
       <Value />
       <Levels />
       <Journey />
-      <Offer />
+      <Offer v="d" />
       <Lyzr />
       <Cases />
       <Rokkun />

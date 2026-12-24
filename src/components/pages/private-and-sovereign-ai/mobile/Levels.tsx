@@ -13,7 +13,7 @@ export default function Levels() {
           </span>
           <h2 className="h2 kt">{c.levels.notEveryUseCase}
           </h2>
-          <p className="ld rv">{c.levels.theRightSetupDepends}
+          <p className="ld rv st-lead">{c.levels.theRightSetupDepends}
           </p>
         </div>{" "}
         <div className="ucm-w rv">

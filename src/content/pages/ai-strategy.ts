@@ -254,7 +254,6 @@ export const content = {
       bringUsTheAI: "Bring us the AI initiative that stalled, or the one you haven't started.",
       wellShowYouWhere: "We'll show you where AI can move your P&L, what it will take, and how the return will be measured.",
       a30MinuteConversation: "A 30-minute conversation with an AI specialist. No proposal, no commitment.",
-      seeHowThisWorks: "See how this works in your industry",
       a30MinuteConversation2: "A 30-minute conversation with an AI specialist. No proposal, no commitment.",
     },
     start: {

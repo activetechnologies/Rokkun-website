@@ -8,11 +8,11 @@ export default function Faq() {
     <section className="sec rk-faq ab-faq" id="faq">{" "}
       <div className="wrap fq-grid">{" "}
         <div className="fq-left" data-rv="">{" "}
-          <span className="ab-k">{c.faq.questionsCandidatesAsk}
+          <span className="ab-k eb">{c.faq.questionsCandidatesAsk}
           </span>
-          <h2 className="ab-h2">{c.faq.beforeYouApply}
+          <h2 className="ab-h2 h2">{c.faq.beforeYouApply}
           </h2>{" "}
-          <p className="fq-intro">{c.faq.straightAnswersToWhat}
+          <p className="fq-intro st-lead">{c.faq.straightAnswersToWhat}
           </p>{" "}
           <a className="ab-lk fq-ask" href="/contact">
             <span>{c.faq.stillHaveAQuestion}

@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Habits() {
   return (
-    <section className="ab-band ab-paper soft" id="habits">{" "}
+    <section className="ab-band ab-paper soft st-core" id="habits">{" "}
       <div className="ab-w la-hb">{" "}
         <div className="la-hb-l">
-          <span className="ab-k">{c.habits.howWeWorkTogether}
+          <span className="ab-k eb">{c.habits.howWeWorkTogether}
           </span>
-          <h2 className="ab-h2">{c.habits.fourHabitsYoullSee}
+          <h2 className="ab-h2 h2">{c.habits.fourHabitsYoullSee}
           </h2>
-          <p className="ab-intro">{c.habits.theyShowUpIn}
+          <p className="ab-intro st-lead">{c.habits.theyShowUpIn}
           </p>{" "}
           <ol className="la-hb-idx" id="laIdx">
             <li>

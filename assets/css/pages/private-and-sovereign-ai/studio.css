@@ -1,0 +1,220 @@
+/* Private and sovereign AI in the studio theme (docs/STYLE.md). The page keeps its own sections, words and graphics; here they get the theme's
+   colours, type, square corners and white cards. Shared parts and the --ds- values are in the ds/st- files. */
+:root{--sv-i:Inter,Arial,sans-serif}
+/* What we do: the samples at their staging size, on the quiet grey beside the words */
+.stb-v:has(.svs){background:var(--ds-w)}
+.svs{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;max-width:528px;height:100%;margin:0 auto;padding:40px;color:#172C50;font:400 13px/1.4 var(--sv-i)}
+.svs-h{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px!important;color:#3D4C68}
+.svs-h b{font-weight:500;color:#172C50;font-variant-numeric:tabular-nums}
+.svs li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 72px;gap:4px 12px;align-items:center;min-height:48px;padding:8px 0;border-top:1px solid var(--ln);color:#4A5872}
+.svs li:last-child{border-bottom:1px solid var(--ln)}
+.svs li b{font:500 16px/1.4 var(--sv-i);color:#172C50}
+.svs li b:nth-last-child(2){grid-column:1/3}
+.svs em{display:flex;gap:6px;align-items:center;justify-self:end;padding:4px 8px;background:#EAF0FF;color:#143DB2;font:500 13px/1.2 var(--sv-i);white-space:nowrap;transition:opacity .4s var(--ds-e)}
+.svs .wait em{background:#FFDC94;color:#172C50}
+.svs .ck{padding:4px}
+.svs svg{flex:none;width:10px;height:10px;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:square}
+.svs-f{display:flex;gap:8px;align-items:center;margin-top:16px!important;font-weight:500;color:#143DB2;transition:opacity .4s var(--ds-e)}
+.svs.todo li:not(.on) em,.svs.todo .svs-f{opacity:0}
+.st-core .stb-n>.of-q{display:grid;flex:0 1 auto;gap:4px;font-size:13px;line-height:1.4;color:#3D4C68}
+.of-q .stb-l{font-size:16px;line-height:1.5}
+/* case study: the drawing in blues on the pale sky, never on solid colour */
+html body #cases .rkc-cv{background:#DAE5FF}
+html body #cases .rkc-cv::after{display:none}
+html body #cases .rkc-cv [id$="-cg"] stop{stop-color:#C3D5FF}
+html body #cases .rkc-cv [id$="-cg"] stop:first-child{stop-color:#F1F5FF}
+html body #cases .rkc-cv [id$="-cd"] circle{fill:#143DB2;fill-opacity:.2}
+html body #cases .rkc-art [stroke="#fff"]{stroke:#143DB2}
+html body #cases .rkc-art [stroke="#fff"] [stroke-opacity]{stroke-opacity:.5}
+html body #cases .rkc-art [stroke="#fff"] [stroke-opacity=".9"]{stroke-opacity:1}
+html body #cases .rkc-art [fill="#fff"]{fill:#143DB2}
+html body #cases :is(.rkc-st,.rkc-i){border:0;box-shadow:var(--ds-c)}
+html body #cases .rkc-t{font-size:16px;line-height:1.5}
+/* the two names in the partnership */
+html body #lyzr .lz-dot{border-radius:0}
+/* How we work: one straight blue line */
+html body #journey .rkh-k span{background-image:var(--ds-a)}
+html.v-d body #journey .rkh-l::after{background:linear-gradient(90deg,#B7CCFF,#386AF8 50%,#143DB2)}
+@media (min-width:981px){
+html.v-d body #top .lead{--down:32px}
+/* why it matters: eight reasons in a hairline grid, two figures, one closing line */
+html.v-d body #value .vg{margin:48px 0 0;border-color:var(--ln)}
+html.v-d body #value .vg-c{display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:32px 24px;border-color:var(--ln);background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 0/0 2px;transition:background-size .5s var(--ds-e),background-color .3s}
+html.v-d body #value .vg-c small{margin-bottom:12px}
+html.v-d body #value .vg-c h3{margin-bottom:12px;font-size:24px;line-height:1.2;letter-spacing:-.03em;text-wrap:balance;transition:transform .4s var(--ds-e)}
+html.v-d body #value .vg-b{margin-bottom:24px;font-size:16px;line-height:1.5;color:#4A5872}
+html.v-d body #value .vg-t{margin-top:0;padding-top:16px;border-top:1px solid var(--ln)}
+html.v-d body #value .vg-t span{color:#3D4C68}
+html.v-d body #value .vg-t ul{gap:8px}
+html.v-d body #value .vg-t li{padding:6px 10px;border:1px solid var(--ln);background:var(--ds-w);box-shadow:none;line-height:1.4}
+html.v-d body #value .rk-stats{margin-top:64px;border-color:var(--ln)}
+html.v-d body #value .rk-cell{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:28px 32px}
+html.v-d body #value .rk-cell:first-child{padding-left:24px}
+html.v-d body #value .rk-cell+.rk-cell{border-left:1px solid var(--ln)}
+html.v-d body #value .rk-cell b{font:500 40px/1.15 var(--ds-s);letter-spacing:-.04em;color:#1D4CD0}
+html.v-d body #value .rk-cell b span{color:inherit}
+html.v-d body #value .rk-cell>span{margin:0;font:400 16px/1.5 var(--sv-i);color:#4A5872}
+html.v-d body #value .dt-src{margin-top:16px;color:#3D4C68}
+html.v-d body #value .dt-src a{background-image:linear-gradient(90deg,#143DB2,#386AF8);color:#3D4C68}
+html.v-d body #value .sv-end{max-width:760px;margin:48px 0 0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em;color:#172C50;text-wrap:pretty}
+/* three ways to run AI: one white card holds the choice of use case, the comparison and what is always built in */
+html.v-d body #levels .sv-card{margin-top:48px;background:#fff;box-shadow:var(--ds-c)}
+html.v-d body #levels .ucs{margin:0;padding:32px}
+html.v-d body #levels .ucs-l{margin-bottom:16px;font:500 16px/1.5 var(--sv-i);color:#172C50}
+html.v-d body #levels .uc{padding:10px 14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,61,178,.28);font:500 13px/1.4 var(--sv-i);color:#143DB2;transition:background-color .3s,color .3s,box-shadow .3s}
+html.v-d body #levels .uc::before{display:none}
+html.v-d body #levels .uc[aria-pressed=true]{background:var(--ds-d);box-shadow:none;color:#fff}
+html.v-d body #levels .ucs-n{margin-top:16px;color:#3D4C68}
+html.v-d body #levels .lv{border-color:var(--ln)}
+html.v-d body #levels .lv-t :is(td:first-child,tbody th){width:19%;padding-left:32px}
+html.v-d body #levels .lv-t :is(thead th,thead td){padding:28px 24px;background:var(--ds-w)}
+html.v-d body #levels .lv-t thead td{padding-left:32px}
+html.v-d body #levels .lv-uh{color:#3D4C68}
+html.v-d body #levels .lv-t thead th::before{background:var(--ds-a)}
+html.v-d body #levels .lv-t thead th small{margin-bottom:12px;color:#3D4C68}
+html.v-d body #levels .lv-t thead th b{font-size:24px;line-height:1.2;letter-spacing:-.03em}
+html.v-d body #levels .lv-t thead th span{margin-top:12px;font-size:16px;color:#4A5872}
+html.v-d body #levels .lv-t tbody :is(th,td){padding-block:16px;padding-right:24px;border-top-color:var(--ln);font-size:16px;line-height:1.5}
+html.v-d body #levels .lv-t tbody :is(th,td){transition:background-color .3s}
+html.v-d body #levels .lv-t tbody td{padding-left:24px;color:#4A5872}
+html.v-d body #levels .lv-t :is(tbody td+td,thead th+th){border-left:1px solid var(--ln)}
+html.v-d body #levels .lv-t [data-c].on{background:#F1F6FF}
+html.v-d body #levels .lv-t td.on{color:#172C50}
+html.v-d body #levels .lv-t thead th.on small{color:#143DB2}
+html.v-d body #levels .lv-t thead th.on b{transform:translateX(6px)}
+html.v-d body #levels .lv-all{grid-template-columns:minmax(0,1fr);gap:20px;margin:0;padding:28px 32px 32px;background:var(--ds-w)}
+html.v-d body #levels .lv-all p{font:500 16px/1.5 var(--sv-i)}
+html.v-d body #levels .lv-all ul{gap:12px 32px}
+html.v-d body #levels .lv-all li{padding-left:32px;font-size:16px;line-height:1.5;color:#4A5872}
+html.v-d body #levels .tk{top:3px;width:18px;height:18px;background:#1D4CD0;color:#fff}
+/* your AI journey */
+html.v-d body #journey .rkh-l{margin-top:48px}
+html.v-d body #journey .rkh-n em{background:#EAF0FF}
+html.v-d body #journey .rkh-l>li{transition:background-color .3s}
+html.v-d body #journey li h3{font-size:24px;line-height:1.2;letter-spacing:-.03em}
+html.v-d body #journey .rkh-t{margin-bottom:20px;font-size:16px;line-height:1.5}
+html.v-d body #journey .rkh-r{font-size:16px}
+html.v-d body #journey .rkh-f{max-width:48em;margin-top:32px;font-size:16px;line-height:1.5;color:#4A5872}
+/* the partnership: words left, who brings what on a white card right */
+html.v-d body #lyzr .lz-pair{margin:0 0 24px}
+html.v-d body #lyzr .lz-pair :is(.lz-rk,.lz-wm){font-size:24px}
+html.v-d body #lyzr .lz-n b{color:#172C50}
+html.v-d body #lyzr .lz-k{margin-top:24px}
+html.v-d body #lyzr .lz-card{background:#fff;box-shadow:var(--ds-c)}
+html.v-d body #lyzr .lz-col{padding:32px}
+html.v-d body #lyzr .lz-col+.lz-col{border-left:1px solid var(--ln)}
+html.v-d body #lyzr .lz-h{margin-bottom:16px;font:500 13px/1.4 var(--sv-i);color:#3D4C68}
+html.v-d body #lyzr .lz-col li{padding:14px 0;border-top-color:var(--ln);transform:none}
+html.v-d body #lyzr .lz-col li:last-child{padding-bottom:0}
+html.v-d body #lyzr .lz-col li b{margin-bottom:4px;transition:transform .4s var(--ds-e),color .3s}
+html.v-d body #lyzr .lz-col li span{font-size:13px;line-height:1.5;color:#4A5872}
+html.v-d body #cases .rkc-w{margin-top:48px}
+html.v-d body #cases .rkc-b h3{font-size:24px;letter-spacing:-.03em}
+/* the next step box: size, type and placement as on the MOVE pages (measured against AI strategy) */
+html.v-d body #contact{padding-inline:40px!important}}
+@media (hover:hover) and (min-width:981px){
+/* one hover on the whole page. A cell: sky tint, blue line along the top, its name slides. A row or list point: its words turn blue and slide */
+html.v-d body #value .vg-c:hover,html.v-d body section#value .rk-cell.rk-cell:hover,html.v-d body #journey .rkh-l>li:hover{background-color:rgba(226,236,255,.55)}
+html.v-d body #value .vg-c:hover{background-size:100% 2px}
+html.v-d body section:not(#_):not(#_):not(#_) .vg-c{background-image:var(--ds-a)!important}
+html.v-d body #journey .rkh-l>li:hover h3{transform:translateX(6px)}
+html.v-d body #levels .lv-t tbody tr:hover :is(th,td:not(.on)){background:rgba(226,236,255,.55)}
+html.v-d body #levels .lv-t .rk-il:hover{color:#143DB2}
+html.v-d body #value .vg-c:hover h3{transform:translateX(6px)}
+html.v-d body #levels .uc:not([aria-pressed=true]):hover{background:#EAF0FF}
+html.v-d body #lyzr .lz-col li:hover b{transform:translateX(6px);color:#143DB2}}
+@media (min-width:981px) and (max-width:1180px){
+html.v-d body #levels .lv-t :is(td,th){padding-inline:16px}
+html.v-d body #levels .lv-t :is(td:first-child,tbody th){padding-left:24px}
+html.v-d body #lyzr .lz-col{padding:24px 20px}
+.svs{padding:32px 24px}}
+/* phone and tablet: the same parts on white cards, blue in place of the old three colours */
+@media (max-width:980px){
+html.v-m body{--grad:var(--ds-a);--gradv:linear-gradient(180deg,#143DB2,#386AF8)}
+html.v-m body .pm::before,html.v-m body .pm::after{height:2px;margin-top:-1px;border-radius:0}
+html.v-m body #value .rk-rows::before{background:var(--ds-a)}
+html.v-m body #value .rk-row-h{font-size:20px}
+html.v-m body #value .rk-ct-d{font-size:16px;line-height:1.5}
+html.v-m body #value .rk-ct-ol{font-size:13px;line-height:1.4;color:#3D4C68}
+html.v-m body #value .rk-ct-o{gap:8px}
+html.v-m body #value .rk-ct-o li{padding:6px 10px;border-color:var(--ln);background:var(--ds-w)}
+html.v-m body #value .dst{max-width:none;margin-top:40px;border:solid var(--ln);border-width:1px 0;background:none}
+html.v-m body #value .dst>div{padding:20px 16px 20px 0;border-color:var(--ln)}
+html.v-m body #value .dst>div:nth-child(2){padding:20px 0 20px 16px}
+html.v-m body #value .dst b{font-size:32px;letter-spacing:-.04em;color:#1D4CD0}
+html.v-m body #value .dst b em{font-size:20px}
+html.v-m body #value .dst>div>span{margin-top:8px;line-height:1.5;color:#4A5872}
+html.v-m body #value .src{display:flex;flex-wrap:wrap;gap:0 24px}
+html.v-m body #value .src a{background-image:var(--ds-a);color:#3D4C68}
+html.v-m body #value .dcl{margin-top:40px;padding:0;font-size:24px;letter-spacing:-.03em;text-wrap:pretty}
+html.v-m body #value .dcl::before{display:none}
+html.v-m body #levels .ucm-w{margin-bottom:32px}
+html.v-m body #levels .ucm-l{font:500 16px/1.5 var(--sv-i);color:#172C50}
+html.v-m body #levels .ucm{min-height:44px;font-size:13px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,61,178,.28);color:#143DB2}
+html.v-m body #levels .ucm[aria-pressed=true]{background:var(--ds-d);box-shadow:none;color:#fff}
+html.v-m body #levels .ucm-n{color:#3D4C68}
+/* the three setups: a joined row on top of the card; all three share the tallest one's height */
+html.v-m body #levels .lvs-seg{gap:0;margin:0;padding:0;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.08)}
+html.v-m body #levels .lvs-seg button,html.v-m body #levels .lvs-seg button span{font-size:13px}
+html.v-m body #levels .lvs-seg button{min-height:64px;background:var(--ds-w);color:#4A5872}
+html.v-m body #levels .lvs-seg button+button{border-left:1px solid var(--ln)}
+html.v-m body #levels .lvs-seg button::before{left:0;right:0;background:var(--ds-a)}
+html.v-m body #levels .lvs-seg button[aria-selected=true]{background:#fff;box-shadow:none;color:#172C50}
+html.v-m body #levels .lvm{box-shadow:var(--ds-c);background:#fff}
+html.v-m body #levels .lvm-c{display:block;grid-area:1/1;visibility:hidden;padding:24px 20px 8px;border:0;background:none}
+html.v-m body #levels .lvm-c.on{visibility:visible}
+html.v-m body #levels .lvm-c::before{display:none}
+html.v-m body #levels .lvm-c h3{font-size:24px;line-height:1.2;letter-spacing:-.03em}
+html.v-m body #levels .lvm-f{margin-top:12px;padding:0 0 12px;background:none;font-size:16px;color:#4A5872}
+html.v-m body #levels .lvm-r{margin:0}
+html.v-m body #levels .lvm-r>div{padding:12px 0;border:0;border-top:1px solid var(--ln)}
+html.v-m body #levels .lvm-r dt{color:#3D4C68}
+html.v-m body #levels .lvm-r dd{font-size:16px}
+html.v-m body #levels .lvm-all{margin:0;padding:24px 20px;background:var(--ds-w);box-shadow:var(--ds-c)}
+html.v-m body #levels .lvm-all p{font-size:16px;line-height:1.5}
+html.v-m body #levels .lvm-all ul{gap:12px 24px}
+html.v-m body #levels .lvm-all li{padding-left:32px;font-size:16px;line-height:1.5;color:#4A5872}
+html.v-m body #levels .svm-tk{top:3px;width:18px;height:18px;background:#1D4CD0;color:#fff}
+/* your AI journey, one step at a time */
+html.v-m body .rkh .rkh-c{border:0;background:#fff;box-shadow:var(--ds-c)}
+html.v-m body .rkh :is(p:not(.rkh-n),.rkh-t,.rkh-own,.rkh-f,.rkh-ft button){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
+html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
+html.v-m body .rkh .rkh-own{background:var(--ds-w)}
+html.v-m body .rkh .rkh-ft button{background:#EAF0FF}
+html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
+html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}
+html.v-m body .st-core .stb-n{gap:20px}
+html.v-m body .stb-n>span{flex:0 0 100%}
+/* the partnership: one card, two parts */
+html.v-m body #lyzr .lz-pair{margin:4px 0 16px}
+html.v-m body #lyzr .lz-pair :is(.lz-rk,.lz-wm,i){font-size:20px}
+html.v-m body #lyzr .lzm{gap:0;background:#fff;box-shadow:var(--ds-c)}
+html.v-m body #lyzr .lzm-c{padding:24px 20px 12px;border:0;background:none}
+html.v-m body #lyzr .lzm-c+.lzm-c{border-top:1px solid var(--ln)}
+html.v-m body #lyzr .lzm-h{font-weight:500;color:#3D4C68}
+html.v-m body #lyzr .lzm-c ul{margin-top:12px}
+html.v-m body #lyzr .lzm-c li{padding:12px 0;border-color:var(--ln)}
+html.v-m body #lyzr .lzm-c li span{margin-top:4px;font-size:16px;line-height:1.5;color:#4A5872}
+html.v-m body #lyzr .lzm-n{max-width:none;margin-top:32px;padding:20px 0;border:solid var(--ln);border-width:1px 0;font-size:16px;line-height:1.5;color:#4A5872}
+html.v-m body #cases .rkc-b h3{font-size:24px;letter-spacing:-.03em}
+html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
+html.v-m body #rokkun .rcp-t b{background-image:var(--ds-a)}
+html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}
+html.v-m #faq .fc{box-shadow:none;border:1px solid var(--ln)}
+/* the sheet of chapters: square, one blue line, a pale close button */
+html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
+html.v-m body #sh .sh-x{background:#EAF0FF}
+html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}}
+@media (max-width:359px){html.v-m body #levels .lvs-seg button+button{border-left:0;border-top:1px solid var(--ln)}
+html.v-m body #levels .lvs-seg button{min-height:48px}
+html.v-m body #value .src a{background:none;text-decoration:underline;text-underline-offset:4px}}
+@media (min-width:600px) and (max-width:980px){html.v-m body #contact h2{max-width:480px}}
+@media (min-width:720px) and (max-width:980px){html.v-m body #lyzr .lzm-c+.lzm-c{border-top:0;border-left:1px solid var(--ln)}}
+@media (max-width:980px){.svs{padding:28px 24px;height:auto}}
+@media (max-width:599px){.svs{padding:24px 20px}
+.svs li{grid-template-columns:minmax(0,1fr) auto}
+.svs li b:nth-last-child(2){grid-column:1}
+.svs li span{grid-row:2;margin-top:-4px}
+.svs li span+em{grid-area:1/2/3/3}}
+html body :is(#top,#contact) a.btn{border-radius:0!important}
+html body #contact a.btn,html body #contact .btn-lb{font-size:16px}
