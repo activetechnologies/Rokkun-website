@@ -301,6 +301,10 @@ The script moves the page's own parts, never copies them. A new section is added
 - **What we build:** names in one row, one box, a button that names the next one (`ds/st-bento.js`, "pick").
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. Contact and White papers have none: Contact is the next step, and White papers keeps its closing section.
 - **A choice never changes the height of the page:** the script makes every panel as tall as the tallest.
+- **One accordion row open at a time (Akshay, 24 Dec 2026),** on every page, the homepage, the footer and inside drawers. Opening one closes the others, and the row that was tapped stays under the finger.
+- **Hand gestures (Akshay, 24 Dec 2026),** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px
+  and more than twice the way up or down. It never starts on something that moves sideways itself, on a slider or a form field, within 24px of the edge (there it means "go back"), or while the page is zoomed. A drawer closes with a pull on its top bar.
+  A gesture is always an extra: the same thing can be done with a tap.
 - **No scene holds the scroll.** The story and the MOVE block move with their arrows.
 
 Why these patterns: Nielsen Norman Group on bottom sheets, accordions, carousels and tables on phones, Baymard on tabs and long pages, Smashing Magazine on carousels.

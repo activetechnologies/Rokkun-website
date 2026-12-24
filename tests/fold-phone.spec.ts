@@ -103,6 +103,66 @@ test('cards to swipe say where you are', async ({ browser }) => {
   await context.close();
 });
 
+test('a sideways swipe turns tabs, steps and boxes, and stops at the ends; an up or down swipe does not', async ({ browser }) => {
+  const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
+  const page = await context.newPage(), cdp = await context.newCDPSession(page);
+  const swipe = async (selector: string, dx: number, dy = 0) => {
+    await page.locator(selector).first().evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
+    const b = (await page.locator(selector).first().boundingBox())!, x = 195 - dx / 2, y = b.y + Math.min(b.height / 2, 60);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let k = 1; k <= 4; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + (dx * k) / 4, y: y + (dy * k) / 4 }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  await ready(page, '/tech-startups/ai-engineering');
+  const box = page.locator('#rk-bento .nm button');
+  await swipe('#rk-bento .t.sel .t-tx', -120);
+  await expect(box.nth(1)).toHaveAttribute('aria-current', 'true');
+  await swipe('#rk-bento .t.sel .t-tx', 120);
+  await swipe('#rk-bento .t.sel .t-tx', 120);
+  await expect(box.nth(0)).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('.sf-pop.on')).toHaveCount(0);
+  await swipe('.rkh-c.on', -120);
+  await expect(page.locator('.rkh-c.on')).toContainText('Step 2 of 4');
+  await ready(page, '/about/trust-and-security');
+  await swipe('#tmCp0', -120);
+  await expect(page.locator('#tmCt [role=tab]').nth(1)).toHaveAttribute('aria-selected', 'true');
+  await swipe('#tmCp1', 30, -160);
+  await expect(page.locator('#tmCt [role=tab]').nth(1)).toHaveAttribute('aria-selected', 'true');
+  await context.close();
+});
+
+// the four MOVE pages have their own parts: tests/move-phone.spec.ts
+for (const path of paths.filter((p) => !/ai-strategy|prepare-your|put-ai|run-and/.test(p))) {
+  test(`${path}: opening an accordion row closes the others, and the tapped row stays where it is`, async ({ browser }) => {
+    const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await ready(page, path);
+    const wrong = await page.evaluate(async () => {
+      const out: string[] = [], row = 'button[aria-expanded]:not([aria-haspopup])', wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+      const lists = new Set<Element>();
+      document.querySelectorAll<HTMLElement>(`main ${row}, footer ${row}`).forEach((b) => {
+        if (!b.offsetWidth || b.closest('.rk-pop')) return;
+        const own = document.getElementById(b.getAttribute('aria-controls') ?? '');
+        for (let p = b.parentElement; p && !p.matches('section, footer, main'); p = p.parentElement) if ([...p.querySelectorAll<HTMLElement>(row)].some((x) => x !== b && x.offsetWidth && !own?.contains(x))) { lists.add(p); break; }
+      });
+      for (const list of lists) {
+        const rows = [...list.querySelectorAll<HTMLElement>(row)].filter((b) => b.offsetWidth).slice(0, 3);
+        for (const b of rows) {
+          if (b.getAttribute('aria-expanded') === 'true' || !b.offsetWidth) continue;
+          b.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(30);
+          const top = b.getBoundingClientRect().top; b.click(); await wait(700);
+          const name = `${list.className || list.id}: ${b.textContent!.trim().slice(0, 30)}`;
+          if (rows.filter((x) => x.getAttribute('aria-expanded') === 'true').length > 1) out.push(`${name} leaves another row open`);
+          if (Math.abs(b.getBoundingClientRect().top - top) > 2) out.push(`${name} moved by ${Math.round(b.getBoundingClientRect().top - top)}px`);
+        }
+      }
+      return out;
+    });
+    expect(wrong).toEqual([]);
+    await context.close();
+  });
+}
+
 test('a wide screen keeps the desktop page', async ({ page }) => {
   await page.setViewportSize({ width: 1180, height: 820 });
   await ready(page, '/tech-startups/ai-engineering');

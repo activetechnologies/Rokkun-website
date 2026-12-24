@@ -131,6 +131,64 @@
     if (end) new IntersectionObserver(es => { html.classList.toggle('sfe', es[0].isIntersecting || es[0].boundingClientRect.top < 0); dispatchEvent(new Event('scroll')); }, { rootMargin: '0px 0px -72px 0px' }).observe(end);
   }
 
+  /* ---- accordions: one open at a time, and the row that was tapped stays under the finger while a longer one above it closes ---- */
+  const ROW = 'button[aria-expanded]:not([aria-haspopup])';
+  const others = b => { /* the open rows beside this one, not those inside its own text */
+    const own = document.getElementById(b.getAttribute('aria-controls') || '');
+    for (let p = b.parentElement; p && !p.matches('section,main,footer,.rk-pop-b'); p = p.parentElement) {
+      const list = $$(ROW, p.matches('.rf-g') ? p.parentElement : p).filter(x => x !== b && x.offsetWidth && !(own && own.contains(x)));
+      if (list.length) return list;
+    }
+    return [];
+  };
+  let pin = 0; const letGo = () => { cancelAnimationFrame(pin); };
+  ['touchstart', 'wheel'].forEach(t => addEventListener(t, letGo, { passive: true }));
+  let first = 0, closing = false;
+  document.addEventListener('click', e => { const b = !closing && e.target.closest && e.target.closest(ROW); if (b) first = b.getBoundingClientRect().top; }, true);
+  document.addEventListener('click', e => {
+    const b = !closing && e.target.closest && e.target.closest(ROW); if (!b || !b.closest('main,footer,.rk-pop') || b.getAttribute('aria-expanded') !== 'true') return;
+    closing = true; others(b).filter(x => x.getAttribute('aria-expanded') === 'true').forEach(x => x.click()); closing = false;
+    if (b.getAttribute('aria-expanded') !== 'true') return;
+    const box = b.closest('.rk-pop-b'), top = first, until = performance.now() + 600; letGo();
+    const hold = now => {
+      const by = b.getBoundingClientRect().top - top; if (Math.abs(by) > .5) { if (box) box.scrollTop += by; else scrollBy({ top: by, behavior: 'instant' }); }
+      if (now < until) pin = requestAnimationFrame(hold);
+    };
+    pin = requestAnimationFrame(hold);
+  });
+
+  /* ---- hand gestures: a sideways swipe on a block with tabs or steps opens the next or the previous one ----
+     48px or more, and more than twice the way up or down. Never on something that moves sideways itself, on a slider or a form
+     field, from the edge of the screen (there it means "go back") or while the page is zoomed. It stops at the first and the last one. */
+  const TABS = '[role=tablist],[role=radiogroup],[role=group]:not(.sf-sw,.ks-fil,.fk,.wh,.pwm-sg)';
+  const areas = new Map();
+  $$(TABS).filter(t => t.closest('main') && !t.closest('.rk-pop,.ks-fil,.fk') && t.querySelectorAll('button').length > 1).forEach(t => areas.set(t.closest('#rc8') || t.parentElement, () => $$('button', t).filter(b => b.offsetWidth)));
+  const picked = b => b.matches('[aria-selected=true],[aria-checked=true],[aria-pressed=true],[aria-current=true],.on');
+  const STEPS = [['.rkh-c', '.rkh-bk', '.rkh-nx'], ['.sm-sg', '#smB0', '#smB1'], ['.hm-dl', '#hmD0', '#hmD1']];
+  function stepper(path) { /* the innermost block that can turn, or nothing if another part answers to the finger first */
+    for (const n of path) {
+      if (n.nodeType !== 1) continue; if (n === document.body) return null;
+      if (n.matches('input,textarea,select,canvas,.rk-pop,[role=slider]')) return null;
+      const c = getComputedStyle(n); if (/none|pan-y/.test(c.touchAction) || /auto|scroll/.test(c.overflowX) && n.scrollWidth > n.clientWidth + 4) return null;
+      if (n.rkStep) return n.rkStep;
+      const s = STEPS.find(x => n.matches(x[0]));
+      if (s) return d => { const b = n.querySelector(d > 0 ? s[2] : s[1]); if (b && !b.disabled && b.offsetWidth) b.click(); };
+      if (areas.has(n)) return d => { const bs = areas.get(n)(), b = bs[bs.findIndex(picked) + d]; if (b && bs.some(picked)) b.click(); };
+    }
+    return null;
+  }
+  let touch = null;
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0]; touch = null;
+    if (e.touches.length > 1 || t.clientX < 24 || t.clientX > innerWidth - 24 || (window.visualViewport && visualViewport.scale > 1.05)) return;
+    const turn = stepper(e.composedPath()); if (turn) touch = { x: t.clientX, y: t.clientY, turn };
+  }, { passive: true });
+  document.addEventListener('touchcancel', () => { touch = null; });
+  document.addEventListener('touchend', e => {
+    if (!touch) return; const t = e.changedTouches[0], x = t.clientX - touch.x, y = t.clientY - touch.y, turn = touch.turn; touch = null;
+    if (Math.abs(x) >= 48 && Math.abs(x) > 2 * Math.abs(y)) turn(x < 0 ? 1 : -1);
+  });
+
   /* the arrow of a link never stands alone on a line */
   $$('main a>[aria-hidden]:last-child').forEach(b => { const t = b.previousSibling; if (t && t.nodeType === 3 && !t.data.trim()) t.data = '\u00a0'; });
 

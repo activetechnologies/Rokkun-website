@@ -304,7 +304,7 @@ if(PICK){(function(){var box=document.createElement('div'),nm=document.createEle
   nm.scrollTo({left:bs[i].offsetLeft-(nm.clientWidth-bs[i].offsetWidth)/2,behavior:RM||still?'auto':'smooth'});
   nx.innerHTML='<span>'+W.next+'</span> <b></b><i aria-hidden="true">\u2192</i>';nx.querySelector('b').textContent=D[(i+1)%D.length][1];
   if(!still&&!RM)tiles[i].animate([{opacity:0,transform:'translateX(20px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})}
- nx.addEventListener('click',function(){show((now+1)%D.length)});show(0,true)})()}
+ nx.addEventListener('click',function(){show((now+1)%D.length)});host.rkStep=function(d){var i=now+d;if(i<0||i>=D.length)return false;show(i);return true};show(0,true)})()}
 
 /* the box grows into a full-width section; every other box slides to its new place (FLIP) */
 
