@@ -63,20 +63,21 @@ const SIZES = {
   phone: { headline: 32, intro: 16, closing: 28 },
 };
 
-/** The pages of the Insights menu: White papers, the Industries overview and the eight industries. */
-const INSIGHTS = ['/insights/white-papers', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
 /** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems',
-  '/ai-transformation/run-and-scale',
-  '/digital-twins/physical-assets', '/digital-twins/operations', ...INSIGHTS]);
+  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale',
+  '/digital-twins/physical-assets', '/digital-twins/operations']);
 /** Studio pages whose lead lines follow the rule of 24 Dec 2026: Inter, 18px on every screen. Add a page here when its lead lines are moved. */
 const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-systems',
-  '/ai-transformation/run-and-scale',
-  '/digital-twins/physical-assets', '/digital-twins/operations', ...INSIGHTS]);
+  '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale',
+  '/digital-twins/physical-assets', '/digital-twins/operations']);
 const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
 };
+/** The pages of the Insights menu: White papers, the Industries overview and the eight industries. */
+const INSIGHTS = ['/insights/white-papers', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
+for (const path of INSIGHTS) { STUDIO.add(path); INTER_LEAD.add(path); }
 
 for (const w of widths) {
   for (const p of pages) {
