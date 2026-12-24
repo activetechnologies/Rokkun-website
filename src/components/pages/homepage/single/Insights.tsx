@@ -15,16 +15,15 @@ export default function Insights() {
           <h2 id="ih">{c.insights.worthReadingBefore}{" "}
             <br />{c.insights.yourNextAIDecision}
           </h2>
-        </div>
-        <p className="lead">{c.insights.shortPapersOnWhat}
-          <br />
+          <p className="lead st-lead">{c.insights.shortPapersOnWhat}
+          </p>
           <a className="lk" href={href('white-papers')}>
             <span>{c.insights.allWhitePapers}
             </span>
             <b aria-hidden="true">{"→"}
             </b>
           </a>
-        </p>
+        </div>
       </div>{" "}
       <div className="inp">
         <a href={href('white-papers', 'cost-per-outcome')}>

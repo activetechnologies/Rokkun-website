@@ -17,7 +17,7 @@ export default function Enterprise() {
             <span>{c.enterprise.toAnAIFirst}
             </span>
           </h2>
-          <p className="lead">
+          <p className="lead st-lead">
             <b>{c.enterprise.rokkunMOVE}
             </b>{" "}{c.enterprise.takesYouThereIn}
           </p>
