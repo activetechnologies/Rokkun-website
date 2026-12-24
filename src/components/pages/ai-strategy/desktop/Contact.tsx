@@ -38,7 +38,7 @@ export default function Contact() {
             </b>
           </a>
           <a href="/ai-transformation/prepare-your-data-and-systems" className="lk">
-            <span>{c.path.nextPrepareYourData}
+            <span>{c.offer.nextStage}
             </span>{" "}
             <b aria-hidden="true">{"→"}
             </b>

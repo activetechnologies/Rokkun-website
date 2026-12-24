@@ -2,6 +2,7 @@
 import type { PagePlan } from '@/components/site/plan-types';
 
 export const plan: PagePlan = {
+  "theme": "studio",
   "head": [
     {
       "kind": "preconnect",
@@ -125,11 +126,6 @@ export const plan: PagePlan = {
       "id": "rk-std"
     },
     {
-      "kind": "css",
-      "src": "ds/rk-wwd-clean.css",
-      "id": "rk-wwd-clean"
-    },
-    {
       "kind": "js",
       "src": "js/pages/ai-strategy/09-body-script.js",
       "gate": "d"
@@ -140,14 +136,6 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/ai-strategy/10-body.css"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/ai-strategy/11-body-script.js",
-      "gate": "d"
-    },
-    {
-      "kind": "run"
     },
     {
       "kind": "js",
@@ -187,129 +175,6 @@ export const plan: PagePlan = {
       "src": "ds/rk-why.js",
       "gate": "d",
       "id": "rk-why-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/cx-tabs.css",
-      "media": "(min-width:981px)",
-      "id": "cx-tabs"
-    },
-    {
-      "kind": "js",
-      "src": "ds/cx-tabs.js",
-      "gate": "d",
-      "id": "cx-tabs-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/lp-std.css",
-      "media": "(min-width:981px)",
-      "id": "lp-std"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-type.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-type"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-space.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-space"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-space-2.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-space"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/ai-strategy/13-lp-std-js.js",
-      "gate": "d",
-      "id": "lp-std-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-ux.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-ux"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-ux.js",
-      "gate": "d",
-      "id": "rk-wwd-ux-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-foot.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-foot"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-foot.js",
-      "gate": "d",
-      "id": "rk-wwd-foot-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-example.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-example"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-example.js",
-      "gate": "d",
-      "id": "rk-wwd-example-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-mob.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-mob"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-mob.js",
-      "gate": "d",
-      "id": "rk-wwd-mob-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-head.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-head"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/ai-strategy/14-rk-wwd-head-js.js",
-      "gate": "d",
-      "id": "rk-wwd-head-js"
     },
     {
       "kind": "run"
@@ -372,6 +237,26 @@ export const plan: PagePlan = {
       "kind": "js",
       "src": "ds/rk-hero-ribs.js",
       "id": "rk-hero-ribs-js"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-inner.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-tabs.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-move.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/ai-strategy/studio.css"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-tabs.js"
     }
   ]
 };

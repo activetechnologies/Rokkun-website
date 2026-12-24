@@ -216,7 +216,7 @@ export default function Faq() {
                 <div className="fa-in">
                   <p>{c.faq.youReceiveAPilot}
                   </p>
-                  <a className="tl" href="#path">
+                  <a className="tl" href="#move">
                     <span>{c.faq.seeThePathForward}
                     </span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

@@ -7,10 +7,10 @@
 #waysList{margin-top:28px!important}
 .w-sit{padding:14px 22px 14px}
 .w-l{margin-bottom:4px;font-size:13px}
-.w-sit p{font:500 15px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.w-sit p{font:500 16px/1.4 Inter,Arial,sans-serif;color:#4A5872}
 .w-op{padding:16px 22px 0}
 #waysList .nm{font-size:20px;letter-spacing:-.3px}
-.w-d{margin-top:6px;padding:0 22px;font-size:15px;line-height:1.55}
+.w-d{margin-top:6px;padding:0 22px;font-size:16px;line-height:1.55}
 .w-ft{padding:14px 22px 18px}
 #waysList .lk{font-size:14px}
 @media (max-width:640px){.w-sit,.w-op,.w-ft{padding-left:18px;padding-right:18px}.w-d{padding:0 18px}}

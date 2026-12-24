@@ -2,6 +2,7 @@
 import Top from './mobile/Top';
 import Gap from './mobile/Gap';
 import Start from './mobile/Start';
+import Move from './mobile/Move';
 import How from './mobile/How';
 import Offer from './mobile/Offer';
 import Outcomes from './mobile/Outcomes';
@@ -18,6 +19,7 @@ export function MobilePart0() {
       <Top />
       <Gap />
       <Start />
+      <Move />
       <How />
       <Offer />
       <Outcomes />

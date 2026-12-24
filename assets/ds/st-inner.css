@@ -1,0 +1,131 @@
+/* Studio theme on inner pages (docs/STYLE.md): restyles the shared parts of an approved page. Loaded after the page's own stylesheets, so it wins.
+   html.v-d is the desktop build, html.v-m the phone and tablet build. A page's own parts go in css/pages/<id>/studio.css. */
+:root{--G:linear-gradient(90deg,#143DB2,#386AF8);--ln:rgba(23,44,80,.12);--dash:rgba(23,44,80,.12);--grey:#fff;--gr:#EAF0FF;--hv:#F1F6FF;--tint:#EAF0FF}
+/* square corners everywhere */
+html body .pnav,html body .dk,html body .dk *,html body .dk *::before{border-radius:0!important}
+html body section *,html body section *::before,html body section *::after,html body section::before{border-radius:0!important}
+/* backgrounds: white, with one hairline between sections. .st-core: the sky gradient (What we do). .st-quiet: pale blue (Why Rokkun) */
+html body section:is(.sec,.s){background-color:#fff!important}
+html body section.st-core{position:relative;background:radial-gradient(60% 75% at 100% 0,#A9CBFF 0,rgba(169,203,255,0) 100%),radial-gradient(55% 70% at 0 100%,#A8E6F2 0,rgba(168,230,242,0) 100%),radial-gradient(55% 65% at 100% 100%,#FFE7AE 0,rgba(255,231,174,0) 100%),radial-gradient(60% 60% at 0 0,#DCE9FF 0,rgba(220,233,255,0) 100%),#E6F1FF!important}
+html body section:is(#rokkun,.st-quiet){background:#F1F6FF!important}
+html body section .sep{border-top:1px solid var(--ln)!important}
+html.v-m body main section.s{border-top:0!important;background-image:none}
+html.v-m body main section.s::after{display:none!important}
+html.v-m body main section.s+section.s:not(.st-core,#rokkun)::before{content:"";position:absolute;z-index:1;top:0;left:var(--g);right:var(--g);height:1px;background:var(--ln)}
+html.v-m body main section.s{position:relative}
+html.v-m body main :is(.st-core,#rokkun)+section.s::before{display:none!important}
+/* type */
+html.v-d body section:not(#contact):not(#x):not(#y) .h2{font-size:52px!important;line-height:1.06!important;letter-spacing:-.04em!important}
+html.v-d body section:not(#top):not(#x):not(#y):not(#z) :is(.rk-lead,.rk-lead *,.head>p,.head>p *,.fq-intro){font:500 20px/1.4 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.02em;color:#172C50!important}
+html.v-d body .eb{margin-bottom:16px}
+html.v-m body main section:not(#top):not(#contact):not(#x) .hd .ld{font:500 18px/1.4 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.02em;color:#172C50!important;margin-top:16px}
+html.v-m body main .eb::before{display:none!important}
+html.v-m body main .eb{padding-left:0!important}
+@media (min-width:600px) and (max-width:980px){html.v-m body main section:not(#contact) .h2{font-size:40px!important;line-height:1.1!important}html.v-m body main section:not(#top):not(#contact):not(#x) .hd .ld{font-size:20px!important}}
+/* text links: one blue line */
+html body section :is(.lk>span,.tl>span,.ul){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
+html body section :is(.lk,.tl){font-size:16px!important}
+/* the strip under the header, and the phone's dock */
+html body .pnav{border-top:0;background:#fff;backdrop-filter:none}
+html body .pnav nav a.cur{color:#143DB2}
+html body .prog,html body .pnav nav a::after{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
+html body .dk{border:1px solid var(--ln);background:#fff!important;box-shadow:0 1px 2px rgba(23,44,80,.05),0 12px 32px rgba(23,44,80,.14)!important}
+html body .dk #dkg stop{stop-color:#386AF8}
+/* labels and rails that carried the old three-colour line */
+html body section .rk-call::before,html body section .gl{background:linear-gradient(180deg,#143DB2,#386AF8)!important}
+/* Why Rokkun: four reasons and the facts row */
+html.v-d body .rkw-head{max-width:none;width:760px}
+html.v-d body .rkw-cols::before,html.v-d body .rkw-cols::after,html.v-d body .rkw-cols li::before{display:none!important}
+html.v-d body .rkw-cols{border-top:1px solid rgba(20,61,178,.4)}
+html.v-d body .rkw-cols li{border-color:rgba(20,61,178,.22)!important}
+html.v-d body .rkw-cols h3{font-size:24px!important;line-height:1.25!important;letter-spacing:-.03em!important}
+html.v-d body .rkw-cols li p{font-size:16px!important;line-height:1.5!important}
+html.v-d body .rkw-proof{border-color:rgba(20,61,178,.4)!important}
+html.v-d body .rkw-c{background-image:linear-gradient(90deg,#143DB2,#386AF8)!important;border-color:rgba(20,61,178,.4)!important;border-left-style:solid!important}
+html.v-d body .rkw-c :is(b,b i){font-size:40px!important;line-height:1.1!important;letter-spacing:-.04em!important;color:#172C50!important}
+html.v-d body .rkw-c span{font-size:14px!important;line-height:1.4!important;color:#3D4C68!important}
+/* questions */
+html.v-d body .fq-list{border-color:var(--ln)}
+html.v-d body .fq-i{border-color:var(--ln)!important}
+html.v-d body .fq-q{font-size:20px!important;letter-spacing:-.02em!important;transition:color .3s}
+html.v-d body .fq-b:hover .fq-q{color:#143DB2!important}
+html.v-d body .fq-i :is(.fq-a>div,.fq-b){background:none!important}
+html.v-d body .fq-i::before{background:linear-gradient(180deg,#143DB2,#386AF8)!important}
+html.v-d body .fq-a p{font-size:16px!important;line-height:1.55!important}
+html body section :is(.fq-c,.pm){background:#EAF0FF!important;box-shadow:none!important;color:#143DB2!important}
+html body section :is(.fq-c,.pm)::before,html body section :is(.fq-c,.pm)::after{background:#143DB2!important}
+html.v-d body .fq-card{background:#fff;border:1px solid var(--ln);box-shadow:none!important}
+html.v-d body .fq-ul li{font-size:16px!important;line-height:1.45!important}
+html body section .fq-n{background:#F1F6FF!important}
+/* the white paper row */
+html body section .rk-pl.rk-pl{background:#fff!important;border:1px solid var(--ln)!important;box-shadow:none!important;transition:border-color .3s,box-shadow .3s}
+html body section .rk-pl:hover{border-color:#386AF8!important;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)!important}
+html body section .rk-pl-a{background:#C9D9FF!important}
+html body section .rk-pl-t b{font-size:24px!important;letter-spacing:-.03em!important}
+html body section .rk-pl-t>span{font-size:16px!important}
+html body section .rk-pl-go>span{background-image:linear-gradient(90deg,#143DB2,#386AF8)!important;font-size:16px}
+/* next step: the page keeps its own pattern, in blues with a little yellow */
+html.v-d body #contact .nxc{box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)!important}
+html.v-d body #contact h2{font-size:36px!important;line-height:1.15!important;letter-spacing:-.035em!important}
+html.v-d body #contact .nxc p:not(.eb){font-size:16px}
+html.v-m body main #contact .nx-c{box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)!important}
+/* cards: one shadow */
+html.v-d body .card:not(.nxc){box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)!important}
+/* phone rows that open: the plus and minus are blue on a pale tile, never navy */
+html body section :is(.pm,.rk-row-x),html body section :is(.on>.wc-h .pm,.xp.on .pm,.wc-h:hover .pm,.xp>button:hover .pm,details[open] .rk-row-x,summary:hover .rk-row-x){background:#EAF0FF!important;box-shadow:none!important}
+html body section :is(.pm,.rk-row-x)::before,html body section :is(.pm,.rk-row-x)::after{background:#143DB2!important}
+html body #rokkun :is(.pm,.rk-row-x),html body #rokkun details[open] .rk-row-x{background:#fff!important}
+/* phone Why Rokkun: the track record on strong sky, not navy */
+html body .trk{background:#C9D9FF!important;color:#172C50!important;box-shadow:none!important}
+html body .trk *{color:#172C50!important;border-color:rgba(20,61,178,.4)!important}
+html body .trk :is(small,span){color:#3D4C68!important}
+html body .trk::before{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
+html body section :is(.rk-row,.rk-row-x,.pill-gl)::before{background-image:none!important}
+html body section .rk-row::before{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
+html body section .pill-gl::before{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
+/* no hairline where the colour changes */
+html body section:is(#rokkun,.st-core) .sep,html body section:is(#rokkun,.st-core)+section .sep{display:none}
+html.v-d body .st-core .head{margin-bottom:48px}
+html.v-m body main #contact .lr .tl{gap:4px;letter-spacing:-.015em}
+/* the homepage's type, exactly: headlines 1.12 and -.03em, lead lines two or three short lines in a 304px column, sentences in st-t */
+html.v-d body section:not(#contact):not(#x):not(#y) .h2{line-height:1.12!important;letter-spacing:-.03em!important}
+html.v-d body section:is(.hero,.hx) h1{letter-spacing:-.04em;font-weight:500}
+html.v-d body section:not(#top):not(#x):not(#y):not(#z) :is(.rk-lead,.rk-lead *,.head>p,.head>p *,.fq-intro){letter-spacing:-.02em!important}
+html body section :is(.rk-lead,.ld,.st-t){text-wrap:pretty}
+html.v-d body section .rk-lead{text-wrap:balance}
+html.v-d body section .st-t{max-width:32em;margin:12px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+@media (min-width:981px){html.v-d body section:not(#x):not(#y) .wrap>.head{display:grid!important;grid-template-columns:minmax(0,1fr) 304px!important;gap:24px!important;align-items:end!important}html.v-d body section .wrap>.head>p{max-width:none!important}}
+html.v-d body section :is(.lb,.eb+small){color:#4A5872;font-size:13px!important;line-height:1.4}
+html.v-d body #rokkun :is(.rkw-c b,.rkw-c b i){line-height:1.15!important;letter-spacing:-.03em!important}
+html.v-d body #rokkun .rkw-c span{font-size:15px!important;line-height:1.5!important;color:#172C50!important}
+html.v-d body #rokkun .rkw-cols li p{color:#4A5872!important}
+html.v-d body section :is(.fq-ul li,.fq-a p){color:#4A5872}
+html.v-d body #rokkun .rkw-l{max-width:34em}
+/* one hover for every cell: the sky tint and a 2px blue line along the top. Pages add their own cells with the class names below */
+html body section :is(.rkw-cols li,.rkw-c,.st-cell){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important;background-repeat:no-repeat!important;background-position:0 0!important;background-size:0 2px!important;transition:background-size .5s cubic-bezier(.22,1,.36,1),background-color .3s!important}
+html body #rokkun :is(.rkw-cols li,.rkw-c) :is(h3,p,b,span){transform:none!important}
+@media (hover:hover){html body section :is(.rkw-cols li,.rkw-c,.st-cell):hover{background-size:100% 2px!important;background-color:rgba(226,236,255,.55)!important}
+html body #rokkun :is(.rkw-cols li,.rkw-c):hover{background-color:rgba(255,255,255,.7)!important}
+html.v-d body section .fq-ul li:hover{color:#143DB2}
+html body section .rk-pl:hover .rk-pl-go>span{background-size:100% 1.5px!important}
+html body section .rk-pl:hover .rk-pl-a svg{transform:scale(1.05)}}
+html body section .rk-pl-a{overflow:hidden}html body section .rk-pl-a svg{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+html body section .lk:focus-visible,html body section button:focus-visible{outline:2px solid #386AF8;outline-offset:3px}
+/* next step: the homepage's card, the full content width, headline left, text and button right */
+@media (min-width:981px){html.v-d body #contact.close .nxc{box-sizing:border-box;width:min(1080px,100% - 80px)!important;max-width:none!important;padding:64px 48px!important;grid-template-columns:minmax(0,1fr) 400px!important;gap:56px!important;align-items:start!important}
+html.v-d body #contact h2{line-height:1.2!important;letter-spacing:-.03em!important}
+html.v-d body #contact .nxc .nxc-t{margin:-4px 0 24px;line-height:1.5;color:#4A5872}
+html.v-d body #contact .nxc .nxc-n{font-size:13px!important;color:#4A5872}}
+html.v-d body #contact .nxc-k{border-color:var(--ln)}
+/* the self-check window */
+html body .mbox,html body .mbox *{border-radius:0!important}
+html body .mbox .opt{border:1px solid rgba(20,61,178,.4);color:#143DB2;font-weight:500;transition:background .3s,color .3s}
+html body .mbox .opt:hover,html body .mbox .opt:focus-visible{background:#DAE5FF;color:#143DB2}
+html.v-d body section .fq-i :is(.fq-q,.fq-b>*):not(.fq-c){transform:none!important}
+@media (hover:hover){html.v-d body #faq .fq-ul li:hover{color:#143DB2!important}}
+/* no trace of the old three-colour line, dashes or rounded tabs: every shared hover line is blue, every divider a plain hairline */
+@media (hover:hover){html body section:not(#_):not(#_):not(#_) :is(.stat,.pb-c,.rkw-c,.rk-hv,.rk-cell){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}}
+html body section:not(#_):not(#_):not(#_) :is(.sit,.rk-pl){background-image:none!important}
+html.v-d body section .pb-ev>.stat+.stat,html.v-d body .rkw-c{border-left:1px solid var(--ln)!important}
+html.v-d body section:not(#_):not(#_) .pill{border-radius:0!important}
+html body .hero:not(#_) h1 .hl:last-child::after{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
