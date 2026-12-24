@@ -7,7 +7,7 @@ backgrounds follow this file. Where it differs from older rules, this file wins 
 ## How a page joins
 
 1. Set `theme: 'studio'` in the page's `plan.ts`. The shell then loads `assets/ds/st-theme.css` (buttons, footer) and
-   `assets/ds/st-nav.js` (header and menu), and closes the footer with the large wordmark.
+   `assets/ds/st-nav.js` and `st-menu.js` (header and menu), and closes the footer with the large wordmark.
 2. At the end of the plan's body add `ds/st-inner.css`: square corners, white sections, headline sizes, blue lines, Why Rokkun, the
    questions, the white paper row and the next step, the same on every inner page. Then the shared pieces the page uses, each with
    its own files: `st-drift.css` (banner), `st-move` (MOVE steps), `st-phases`, `st-picker`, `st-paper.css`, `st-mosaic.js` (next step).
@@ -211,6 +211,13 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
 - **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, the data mosaic on the four MOVE pages (`ds/st-mosaic.js`): tiles in cream and pale cyan at the edges, blue towards the card. It is the one from staging, with square corners, the same on every MOVE page (Akshay, 24 Dec 2026). No bars.
+
+- **Menu (`ds/st-menu.js`, Akshay, 24 Dec 2026):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
+  Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
+  each menu carries a picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between
+  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template: the name turns blue and one small arrow
+  square travels from link to link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
+  item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
 
 ## The inner page, section by section
 
