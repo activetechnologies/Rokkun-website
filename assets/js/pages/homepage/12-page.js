@@ -12,7 +12,7 @@
   if (small.matches && !calm) {
     const still = () => { lay(); tint(1); }; still(); document.fonts.ready.then(still); addEventListener('resize', still);
     inked.forEach((x, i) => x.style.setProperty('--i', i));
-    if (sec.getBoundingClientRect().top > innerHeight * .8) { sec.classList.add('wait'); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); sec.classList.remove('wait'); } }, { rootMargin: '0px 0px -30% 0px' }).observe($('.a', sec)); }
+    if (!CSS.supports('animation-timeline:view()') && sec.getBoundingClientRect().top > innerHeight * .8) { sec.classList.add('wait'); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); sec.classList.remove('wait'); } }, { rootMargin: '0px 0px -30% 0px' }).observe($('.a', sec)); }
   } else if (!calm) {
     const el = $$(':is(.s1,.s2) i', sec), facts = $$('li', sec), soft = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); }; sec.classList.add('run');
     lay(); document.fonts.ready.then(() => { lay(); run(); });
@@ -92,7 +92,7 @@
   wp.onclick = () => { const off = wall.classList.toggle('still'); wp.classList.toggle('off', off); wp.setAttribute('aria-label', off ? 'Play the logos' : 'Pause the logos'); };
 
   /* things rise once as they come in; everything is visible without this */
-  if (!calm) {
+  if (!calm && !small.matches) { /* phones have their own entrances: 18-phone.js */
     const rise = (e, d, y = 36) => e.animate([{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], { duration: 850, delay: d, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
     const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { const t = e.target; io.unobserve(t); rise(t, i * 90); }), { threshold: .12 });
     $$('.B .top h2, .mh h2, .fx b, .fx em').forEach(e => e.getBoundingClientRect().top > innerHeight && io.observe(e));

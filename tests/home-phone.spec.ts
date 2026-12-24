@@ -37,3 +37,27 @@ for (const [width, tall] of [[320, 640], [390, 844], [430, 932]] as const) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
+
+test('the logos keep moving after a finger has touched them', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const rows = page.locator('.sg-m');
+  await rows.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1200); // the page glides to the rows
+  const box = (await rows.boundingBox())!;
+  await page.touchscreen.tap(box.x + 100, box.y + 40);
+  const at = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.sg-r')!).transform).e);
+  const first = await at();
+  await expect.poll(at).toBeLessThan(first - 5);
+  await page.close();
+});
+
+test('with motion on, every part of the phone homepage is shown once it is reached', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const end = await height(page);
+  for (let y = 0; y < end; y += 500) { await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y); await page.waitForTimeout(120); }
+  await expect(page.locator('.pre')).toHaveCount(0);
+  expect(await height(page)).toBe(end);
+  await page.close();
+});

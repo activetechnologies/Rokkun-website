@@ -237,13 +237,17 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 Designed for phones (640px and below), not the desktop layout made narrow. Tablets keep their own layout. Files: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js`,
 and the phone part of the case studies in `12-page.js`; tested in `tests/home-phone.spec.ts`. The words are the same as on desktop.
 
-- **Who we are:** one screen. The words and facts come in once by themselves; nothing is tied to the scroll position.
+- **Edge to edge (Akshay, 24 Dec 2026):** Who we are, the MOVE card and the three startup sheets run from one side of the screen to the other; their words keep 20px from the side. No dashed line around these sections.
+- **Who we are:** one screen, the statement as large as the screen is wide (9.6vw, 42px at most). Its words come in as the visitor scrolls, without holding the page.
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun.
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
 - **Case studies:** the names stand above the picture.
 - **Insights:** one white sheet, one paper per row.
-- **Motion:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
+- **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the large MOVE letter, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
+- **Logos:** no mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
+- **Footer:** the large wordmark runs off the lower edge as on desktop; "All rights reserved." has its own line.
+- **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
   window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
 
 ## The inner page, section by section

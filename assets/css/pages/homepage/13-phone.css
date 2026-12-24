@@ -3,9 +3,11 @@
 @media (max-width:640px){
 /* Who we are: one screen, no scene to scroll through */
 html .B .say.say{height:auto!important;overflow:hidden}
-html .B .say.say .sb{display:block;height:auto;padding:0 0 64px}
-html .B .say.say .gr{display:block}
-html .B .say.say .a{padding:64px 20px 32px}
+html .B .say.say .sb{display:grid;height:auto;min-height:calc(100svh - 64px);padding:0}
+html .B .say.say .gr{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;width:100%}
+html .B .say.say .a{align-self:center;padding:64px 20px 48px}
+/* the one statement of the page: as large as the screen is wide */
+html .B .say .a .s1.s1{font-size:min(9.6vw,42px);line-height:1.1;letter-spacing:-.04em}
 .say :is(.s1,.s2) i{will-change:auto;transition:opacity .6s var(--E) calc(var(--i,0)*32ms),transform .8s var(--E) calc(var(--i,0)*32ms)}
 .say.wait .s1 i{opacity:.12;transform:translateY(.3em)}
 .say .gr>ul>li{transition:opacity .7s var(--E),transform .9s var(--E)}
@@ -14,9 +16,12 @@ html .B .say.say .a{padding:64px 20px 32px}
 .say.wait .gr>ul>li{opacity:0;transform:translateY(20px)}
 /* facts: three in one row, the same in Who we are and Why Rokkun */
 html .B .say .gr>ul,html .B .why .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;margin:0 20px;border-block:1px solid var(--ln)}
+html .B .say .gr>ul{margin:0;border-bottom:0}
 html .B .why .fx{margin-top:32px}
 html .B :is(.say .gr>ul,.why .fx)>li{display:block;padding:16px 8px 16px 12px;border:0}
-html .B :is(.say .gr>ul,.why .fx)>li:first-child{padding-left:0}
+html .B .why .fx>li:first-child{padding-left:0}
+html .B .say .gr>ul>li{padding-block:20px 24px}
+html .B .say .gr>ul>li:first-child{padding-left:20px}
 html .B :is(.say .gr>ul,.why .fx)>li+li{border-left:1px solid var(--ln)}
 .say ul::before,.say li+li::before{display:none}
 .B :is(.say,.why) .fc{display:block}
@@ -25,15 +30,17 @@ html .B :is(.say .fc,.why .fx) em{margin-top:6px;font-size:13px;line-height:1.4}
 html .B .why .fx b small{font-size:13px;line-height:1;letter-spacing:0;font-family:Inter,Arial,sans-serif;margin-right:4px}
 
 /* For enterprises: one card with the four letters on top, one step at a time */
-.ent.one .mh{margin-bottom:0}
 .B .ent.one .mh{margin-bottom:0}
+/* edge to edge: colour changes mark these sections, so they need no dashed line */
+.B>section:is(.say,.ent,.sta,.why)::after{display:none}
+.ent.one :is(.mwn,.mwc,.mwx){margin-inline:-20px}
 .ent.one{--p:#EAF0FF;--q1:#DAE5FF}
 .ent.one[data-step="1"]{--p:#DAE5FF;--q1:#C9D9FF}
 .ent.one[data-step="2"]{--p:#C9D9FF;--q1:#B7CCFF}
 .ent.one[data-step="3"]{--p:#B7CCFF;--q1:#EAF0FF}
-.one .mwn{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;box-shadow:inset 0 1px rgba(23,44,80,.12)}
+.one .mwn{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;box-shadow:inset 0 1px rgba(23,44,80,.12);overflow:hidden}
 .one .mwn::before{content:"";position:absolute;inset:0 auto 0 0;width:25%;background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/100% 2px no-repeat,var(--p);transform:translateX(calc(var(--k,0)*100%));transition:transform .5s var(--E),background-color .35s}
-.one .mwn button{position:relative;padding:14px 0 14px 12px;color:#56627A;font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;transition:color .3s}
+.one .mwn button{position:relative;padding:16px 0 14px 20px;color:#56627A;font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;transition:color .3s}
 .one .mwn button[aria-current=true]{color:var(--ink)}
 .one .mwn button b{font-weight:500}
 .one .mwn i{position:relative;display:block;width:max-content;margin-bottom:8px;color:#C3D5FF;font:600 44px/1 var(--sg);letter-spacing:-.03em}
@@ -49,33 +56,34 @@ html .B .why .fx b small{font-size:13px;line-height:1;letter-spacing:0;font-fami
 .one .mwc>li{position:relative;top:auto;grid-area:1/1;height:auto;min-height:0;visibility:hidden}
 .one .mwc>li.old{visibility:visible;z-index:1}
 .one .mwc>li.vis{visibility:visible;z-index:2}
-.one .mwc svg{display:none}
-html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
+.one .mwc svg{right:20px;bottom:-2px;height:148px}
+html .B .ent.one .mwi{padding:32px 20px 28px}
 .one .mwk{display:none}
 .B .one .mwc h3{max-width:none}
 .one .mwf{display:flex;flex:1;flex-direction:column}
-.one .mwd{max-width:none;margin-bottom:20px}
+.one .mwd{max-width:none;margin-bottom:104px}
 .one .mwd li:last-child{border-bottom:0}
 .one .mwg{margin-top:auto}
-.one .mwx{display:flex;align-items:center;gap:4px;width:100%;height:56px;padding:0 24px;background:var(--q1);color:var(--ink);font:500 16px/1.5 Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .35s}
+.one .mwx{display:flex;align-items:center;gap:4px;width:calc(100% + 40px);height:64px;padding:0 20px;background:var(--q1);color:var(--ink);font:500 16px/1.5 Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .35s}
 .one .mwx span{color:#3D4C68}
 .one .mwx b{font-weight:500}
 .one .mwx i{margin-left:auto;font-style:normal;color:#143DB2;transition:transform .3s var(--E)}
 .one .mwx:active i{transform:translateX(4px)}
 
 /* For tech startups: three sheets on top of each other */
-.tr.stk{display:block;overflow:clip}
+.tr.stk{display:block;width:100%;overflow:clip}
+.B>section.sta.sta{padding-bottom:0!important}
 .stk .trt{position:absolute;inset:0 0 auto;padding:0;transform:translate3d(0,var(--y,0),0);-webkit-tap-highlight-color:transparent}
 .stk.ready .trt{transition:transform .62s var(--E)}
-.stk .trn{padding:22px 60px 20px 24px}
-.stk .trl,.stk .trt.on .trl{display:block;padding:4px 24px 24px;animation:none;visibility:hidden;opacity:0;transform:translate3d(0,16px,0)}
+.stk .trn{padding:24px 64px 20px 20px}
+.stk .trl,.stk .trt.on .trl{display:block;padding:8px 20px 32px;animation:none;visibility:hidden;opacity:0;transform:translate3d(0,16px,0)}
 .stk .trt.on .trl{visibility:visible;opacity:1;transform:none}
 .stk.ready .trl{transition:opacity .2s,transform .3s,visibility 0s .2s}
 .stk.ready .trt.on .trl{transition:opacity .45s .12s,transform .7s var(--E) .08s,visibility 0s}
 .stk .trh{margin-top:0!important}
 .B .tr.stk ul{margin:16px 0}
 /* the mark at the right: a plus on a closed sheet, gone on the open one */
-.stk .tra{top:27px;right:24px;width:18px;height:18px;font-size:0}
+.stk .tra{top:29px;right:20px;width:18px;height:18px;font-size:0}
 .stk .tra::before,.stk .tra::after{content:"";position:absolute;inset:8px 0;background:currentColor}
 .stk .tra::after{transform:rotate(90deg)}
 .stk .trt.on .tra{transform:rotate(90deg)}
@@ -114,7 +122,10 @@ html .B .ins .inp>a:active{background:#F1F6FF}
 html .B .sta .stk .tr2 li{border-color:rgba(255,255,255,.4)}
 }
 @media (max-width:359px){
-.one .mwn button{padding-left:8px;font-size:13px}
+.one .mwn button{padding-left:12px;font-size:13px}
+.one .mwn button:first-child{padding-left:20px}
+.one .mwc svg{height:84px}
+.one .mwd{margin-bottom:64px}
 html .B .why .fx b small{display:block;margin:0 0 4px}
 html .B .why .fx>li{display:flex;flex-direction:column}
 html .B .why .fx em{margin-top:auto;padding-top:6px}
@@ -123,3 +134,38 @@ html .B .why .fx em{margin-top:auto;padding-top:6px}
 .is.zo li span{white-space:nowrap;letter-spacing:-.04em}
 .sc .lg0{gap:12px;letter-spacing:-.02em}
 }
+/* Entrances: 18-phone.js. A word rises out of its own line; .pre holds a part back until it is reached */
+.pre{opacity:0}
+html .B section :is(h1,h2) .wd{display:inline-block;overflow:clip;overflow-clip-margin:0px;padding:.04em .04em .18em;margin:-.04em -.04em -.18em;vertical-align:top}
+html .B section :is(h1,h2) .wd>span{display:inline-block;transform-origin:0 100%}
+/* What follows the finger, in both directions. The browser runs these itself, without script. Where it cannot, the page simply stands still here.
+   A timeline is named on the section, because parts that clip their content cannot measure the page's scroll */
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.hero{view-timeline:--hero block}
+.hero .w{animation:ph-leave linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+.say{view-timeline:--say block}
+.say .s1 i{animation:ph-ink linear both;animation-timeline:--say;animation-range:cover calc(16% + var(--i,0)*1.15%) cover calc(25% + var(--i,0)*1.15%)}
+.say .cf{animation:ph-drift linear both;animation-timeline:--say;animation-range:cover 0% cover 100%}
+.say .fc{animation:ph-rise linear both;animation-timeline:--say;animation-range:cover 34% cover 48%}
+.say li:nth-child(2) .fc{animation-range:cover 37% cover 51%}
+.say li:nth-child(3) .fc{animation-range:cover 40% cover 54%}
+.mwc{view-timeline:--move block}
+.one .mwc svg{animation:ph-letter linear both;animation-timeline:--move;animation-range:cover 10% cover 60%}
+.tr{view-timeline:--team block}
+.stk .trt{animation:ph-sheet linear both;animation-timeline:--team;animation-range:entry 0% cover 42%}
+.stk .tr0{--far:0px}
+.stk .tr1{--far:90px}
+.stk .tr2{--far:200px}
+.cs{view-timeline:--work block}
+.cs .cfm .fr{transform-origin:50% 0;animation:ph-grow linear both;animation-timeline:--work;animation-range:cover 14% cover 40%}
+.nx{view-timeline:--next block}
+.nxw{animation:ph-card linear both;animation-timeline:--next;animation-range:cover 0% cover 45%}
+}}
+@keyframes ph-leave{to{opacity:.1;transform:translate3d(0,120px,0)}}
+@keyframes ph-ink{from{opacity:.14;transform:translate3d(0,.28em,0)}}
+@keyframes ph-drift{from{transform:translate3d(0,-60px,0) scale(1.3)}to{transform:translate3d(0,60px,0) scale(1.3)}}
+@keyframes ph-rise{from{opacity:0;transform:translate3d(0,28px,0)}}
+@keyframes ph-letter{from{translate:0 70%}}
+@keyframes ph-sheet{from{translate:0 var(--far)}}
+@keyframes ph-grow{from{scale:.9}}
+@keyframes ph-card{from{translate:0 90px}}
