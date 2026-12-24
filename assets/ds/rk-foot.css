@@ -24,7 +24,7 @@
 @media (min-width:981px){html body footer.fz .fz-pat{background: radial-gradient(45% 80% at 96% 100%, rgba(56, 106, 248, 0.1) 0%, rgba(56, 106, 248, 0) 70%), radial-gradient(35% 70% at 62% 110%, rgba(127, 208, 216, 0.04) 0%, rgba(127, 208, 216, 0) 70%) !important;}}
 @media (min-width:981px){html body footer.fz.ga{overflow: hidden; isolation: isolate; background: rgb(245, 245, 245) !important; color: rgb(10, 10, 10) !important; padding: 0px !important; border-top: 1px solid rgb(229, 229, 229) !important;}}
 @media (min-width:981px){html body footer.fz.ga .fz-pat{background: radial-gradient(45% 80% at 96% 100%, rgba(127, 166, 251, 0.2) 0%, rgba(127, 166, 251, 0) 70%), radial-gradient(35% 70% at 62% 110%, rgba(205, 239, 243, 0.5) 0%, rgba(205, 239, 243, 0) 70%) !important;}}
-@media (min-width:981px){html body footer.fz .vh{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px);}}
+@media (min-width:981px){html body footer.fz .vh{position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path:inset(50%);}}
 @media (min-width:981px){html body footer.fz .ga-top{display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr;}}
 @media (min-width:981px){html body footer.fz .ga-top > *{padding: 40px 24px;}}
 @media (min-width:981px){html body footer.fz .ga-top > * + *{border-left: 1px solid rgb(229, 229, 229);}}
@@ -127,7 +127,7 @@ html body footer.fz .fz-pat svg{position: absolute; inset: 0px; width: 100%; hei
 html body footer.fz .fz-pat{background: radial-gradient(45% 80% at 96% 100%, rgba(56, 106, 248, 0.1) 0%, rgba(56, 106, 248, 0) 70%), radial-gradient(35% 70% at 62% 110%, rgba(127, 208, 216, 0.04) 0%, rgba(127, 208, 216, 0) 70%) !important;}
 html body footer.fz.ga{overflow: hidden; isolation: isolate; background: rgb(245, 245, 245) !important; color: rgb(10, 10, 10) !important; padding: 0px !important; border-top: 1px solid rgb(229, 229, 229) !important;}
 html body footer.fz.ga .fz-pat{background: radial-gradient(45% 80% at 96% 100%, rgba(127, 166, 251, 0.2) 0%, rgba(127, 166, 251, 0) 70%), radial-gradient(35% 70% at 62% 110%, rgba(205, 239, 243, 0.5) 0%, rgba(205, 239, 243, 0) 70%) !important;}
-html body footer.fz .vh{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px);}
+html body footer.fz .vh{position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path:inset(50%);}
 html body footer.fz .ga-top{display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr;}
 html body footer.fz .ga-top > *{padding: 40px 24px;}
 html body footer.fz .ga-top > * + *{border-left: 1px solid rgb(229, 229, 229);}
