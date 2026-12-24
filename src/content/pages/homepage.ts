@@ -50,7 +50,7 @@ export const content = {
       toAnAIFirst: "to an AI‑first enterprise.",
       rokkunMOVE: "Rokkun MOVE™",
       takesYouThereIn: "takes you there in four steps, each with a result you can measure.",
-      stagesOfRokkunMOVE: "Stages of Rokkun MOVE",
+      stagesOfRokkunMOVE: "Stages of Rokkun MOVE™",
       m: "M",
       easure: "easure",
       o: "O",
