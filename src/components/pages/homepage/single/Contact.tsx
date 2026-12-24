@@ -20,7 +20,7 @@ export default function Contact() {
           </h2>
         </div>
         <div className="nxr">
-          <p>{c.contact.in30MinutesAn}
+          <p className="st-lead">{c.contact.in30MinutesAn}
           </p>
           <a className="btn" href={href('contact')}>
             <span className="btn-lb">{c.hx.discussYourProject}
