@@ -5,10 +5,11 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="hero hx" id="top">{" "}
+    <section className="hero hx" id="top">
+      <div className="st-drift" aria-hidden="true" />{" "}
       <div className="wrap hgrid">{" "}
         <div>{" "}
-          <p className="eb" data-rv="">{c.top.putAIToWork}
+          <p className="eb" data-rv="">{c.top.putAIToWork} <span className="pw-step">{c.top.stepOfMove}</span>
           </p>{" "}
           <h1 className="rk-hl">
             <i className="hl">{c.top.proveAIOnReal}
@@ -18,7 +19,7 @@ export default function Top() {
               </span>
             </i>
           </h1>{" "}
-          <p className="lead" data-rv="">{c.top.weTakeOneUse}
+          <p className="lead st-lead" data-rv="">{c.top.weTakeOneUse}
           </p>{" "}
           <div className="hbtns" data-rv="">
             <a href="/contact" className="btn">

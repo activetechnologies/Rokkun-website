@@ -112,12 +112,12 @@ export function CaseStudiesDesktop(p: CaseStudiesProps) {
     <section className="sec grey rkc" id={p.id}>
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{p.eyebrow}</p>
             <h2 className="h2" data-rv="">{p.title}</h2>
           </div>
-          {p.intro && <p data-rv=""><LinkedText text={p.intro} /></p>}
+          {p.intro && <p className="st-lead" data-rv=""><LinkedText text={p.intro} /></p>}
         </div>
         <div className="rkc-w" data-rkc="">
           <div className="rkc-st">
@@ -161,7 +161,7 @@ export function CaseStudiesMobile(p: CaseStudiesProps) {
         <div className="hd">
           <span className="eb rv">{p.eyebrow}</span>
           <h2 className="h2 kt">{p.title}</h2>
-          {p.intro && <p className="ld rv"><LinkedText text={p.intro} /></p>}
+          {p.intro && <p className="ld rv st-lead"><LinkedText text={p.intro} /></p>}
         </div>
         <div className="rkc-a">
           {p.cases.map((story, i) => (

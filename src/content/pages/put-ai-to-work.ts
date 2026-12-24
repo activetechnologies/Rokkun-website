@@ -26,6 +26,7 @@ export const content = {
     },
     top: {
       putAIToWork: "Put AI to work",
+      stepOfMove: "Step 3 of Rokkun MOVE™",
       proveAIOnReal: "Prove AI on real work.",
       beforeYouScaleIt: "Before you scale it.",
       weTakeOneUse: "We take one use case live with a small team, and prove it against how the work runs today.",
@@ -310,7 +311,7 @@ export const content = {
       whatWeBuild6: "What we build · 6 techniques",
       documentAIAndOCR: "Document AI and OCR",
       readScansPDFsAnd: "Read scans, PDFs and forms, and show the evidence behind each field.",
-      forExample: "For example:",
+      forExample: "Example",
       pullTotalsAndLine: "Pull totals and line items from supplier invoices.",
       computerVision: "Computer vision",
       inspectDetectAndClassify: "Inspect, detect and classify from images and video.",

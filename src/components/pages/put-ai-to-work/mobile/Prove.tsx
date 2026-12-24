@@ -12,7 +12,7 @@ export default function Prove() {
           </span>
           <h2 className="h2 kt">{c.score.judgedOnCostPer}
           </h2>
-          <p className="ld rv">{c.prove.targetsAreSetBefore}
+          <p className="ld rv st-lead">{c.prove.targetsAreSetBefore}
           </p>
         </div>{" "}
         <div className="sc2 rv" id="sc2">{" "}
