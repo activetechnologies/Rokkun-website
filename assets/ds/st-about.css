@@ -99,7 +99,7 @@ html body .ab-hero h1,html body #top h1{font-weight:500}
 html body .ab-close.ab-close .ab-k{display:block;margin:0 0 16px;font-size:12px;font-weight:600;line-height:1}
 html body .ab-close.ab-close .btn .btn-lb{font-size:16px}
 html body .ab-close.ab-close .ab-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:#4A5872}
-html body .ab-close.ab-close .ab-lks{display:grid;gap:6px;margin-top:14px;padding-top:13px;border-top:1px solid var(--ln);font-size:16px;line-height:24px;color:#56627A}
+html body .ab-close.ab-close .ab-lks{display:grid;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln);font-size:16px;line-height:24px;color:#56627A}
 html body .ab-close.ab-close .ab-lks p{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;font-size:16px;line-height:24px;color:#56627A}
 html body .ab-close.ab-close .ab-lks .ab-lk{min-height:0;padding:0;line-height:24px}
 @media (min-width:981px){
@@ -107,7 +107,7 @@ html body .ab-close.ab-close{padding:96px 40px}
 html body .ab-close.ab-close .ab-w{box-sizing:border-box;width:100%;max-width:min(1080px,100% - 80px);min-height:448px;gap:56px;align-content:center}
 html.v-d body #contact.close{padding:96px 40px!important}
 html.v-d body #contact.close .nxc{width:min(1080px,100% - 80px)!important;min-height:448px;padding-block:48px!important;align-content:center}
-html.v-d body #contact.close .nxc-k{display:grid;grid-template-columns:max-content max-content;gap:6px 10px;margin:14px 0 0;padding:13px 0 0;border-top:1px solid var(--ln);font-size:16px;line-height:22px}
+html.v-d body #contact.close .nxc-k{display:grid;grid-template-columns:max-content max-content;gap:6px 10px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--ln);font-size:16px;line-height:22px}
 html.v-d body #contact.close .nxc-n{margin-bottom:0}
 html.v-d body #contact.close .btn .btn-lb{font-size:16px}}
 @media (max-width:980px){
