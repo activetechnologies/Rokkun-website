@@ -30,6 +30,9 @@ section: one line in the banner says which step this is.
 What it shares with other pages is in `ds/st-graphic.css`: the `--ds-` values, the step in the banner (`.ds-step`), words left and graphic right
 (`.ds-g`, `.ds-w`, `.ds-stage card`) and the Rokkun ONICX™ graphic. Load it straight before the page's `studio.css`.
 
+The two digital twin pages (physical assets, operations) share `ds/st-twin.css`: the sample pictures in What we do (`TwinSamples.tsx`),
+the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`.
+
 Next: Put AI to work, and Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
 
 ## Corrections (Akshay, 24 Dec 2026)
