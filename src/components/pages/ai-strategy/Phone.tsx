@@ -1,6 +1,6 @@
 /* ai-strategy: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/ai-strategy.ts. */
 import { content, leaders, measurePhases as mp, movePath, offerTabs, startingPoints } from '@/content/pages/ai-strategy';
-import { Cross, Deck, Faq, Go, Head, Hero, NextStep, Offer, Paragraph, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import { Cross, Deck, Faq, Go, Head, Hero, NextStep, Offer, Paragraph, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
@@ -99,12 +99,11 @@ function Engagement() {
         <ol>{[h.whereWillAICreate, h.areOurDataAnd, h.whatArchitectureLetsUs, h.whatShouldWeFund].map((q, i) => <li key={q}><small>{`0${i + 1}`}</small>{q}</li>)}</ol>
         <p>{e.theOutputIsNot} <b>{e.anInvestmentCaseA}</b></p>
       </div>
-      <div className="ph-no">
-        <p className="pk-lb">{e.whatItIsNot}</p>
+      <Rows items={[{ q: e.whatItIsNot, a: (
         <ul className="pk-ul">
           {[[h.aStrategyDeck, h.everyRecommendationIsCosted], [h.vendorLedAdvice, h.weRecommendWhatFits], [h.aBuildInDisguise, h.engineeringStartsOnlyWhen]].map(([t, x]) => <li key={t}><Cross /><span><b>{t}</b><br />{x}</span></li>)}
         </ul>
-      </div>
+      ) }]} />
     </Section>
   );
 }
@@ -181,8 +180,7 @@ function Outcomes() {
     <Section id="outcomes">
       <Head eyebrow={o.definedOutcomes} title={o.youLeaveWithA} lead={o.everyOutputIsYours} />
       <Deck look="scroll" tone="bare" className="ph-ld" next={false} label={o.whatEachLeaderGets} items={leaders.map(([who, what]) => ({ name: who, tab: who, body: <><p className="pk-lb in">{o.whatEachLeaderGets}</p><h3 className="in">{what}</h3></> }))} />
-      <p className="pk-lb ph-ev">{o.everyEngagementDelivers}</p>
-      <Ticks items={rows.map(([b, t]) => <><b>{b}</b> {t}</>)} />
+      <Rows items={[{ q: o.everyEngagementDelivers, a: <Ticks items={rows.map(([b, t]) => <><b>{b}</b> {t}</>)} /> }]} />
     </Section>
   );
 }
@@ -202,9 +200,8 @@ function Rokkun() {
   return (
     <Why c={r} title={r.strategyFromThePeople} lead={r.strategyFirmsAdviseAnd2} end={[r.accountableFor, r.whetherItWorks]}
       reasons={[[r.seniorEngineersFromDay, r.ledByASenior2], [r.provenWhereTheBar, r.bayAreaStartupsWhose2], [r.evidenceBeforeCommitment, r.aIOptionsAreTested2], [r.independentAndYours, r.everyOutputAndThe]]}>
-      <h3 className="ph-ct">{r.eightQuestionsToAsk}</h3>
-      <Deck look="seg" className="cmp" next={false} label={r.howWeCompare} items={who.map((name) => ({ name, tab: name, body: null }))}
-        top={<dl className="ph-cm">{rows.map(([q, firm, vendor, us]) => <div key={q}><dt>{q}</dt><dd><Swap of={[us, firm, vendor]} /></dd></div>)}</dl>} />
+      <Rows items={[{ q: r.eightQuestionsToAsk, a: <Deck look="seg" className="cmp" next={false} label={r.howWeCompare} items={who.map((name) => ({ name, tab: name, body: null }))}
+        top={<dl className="ph-cm">{rows.map(([q, firm, vendor, us]) => <div key={q}><dt>{q}</dt><dd><Swap of={[us, firm, vendor]} /></dd></div>)}</dl>} /> }]} />
     </Why>
   );
 }

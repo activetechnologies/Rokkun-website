@@ -149,9 +149,8 @@ function Loop() {
             </>
           ),
         }))} />
-      <p className="pk-lb ph-ev">{l.atEveryStep}</p>
-      <Ticks items={[l.aISeesOnlyWhat, l.sensitiveFieldsMasked, l.approvalAboveASet, c.top.everyActionLogged, l.manualFallbackAtAny]} />
       <p className="pk-tx">{l.aPilotRunsFrom}</p>
+      <Rows items={[{ q: l.atEveryStep, a: <Ticks items={[l.aISeesOnlyWhat, l.sensitiveFieldsMasked, l.approvalAboveASet, c.top.everyActionLogged, l.manualFallbackAtAny]} /> }]} />
     </Section>
   );
 }

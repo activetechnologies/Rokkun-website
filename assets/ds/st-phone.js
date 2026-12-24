@@ -60,7 +60,7 @@
 
   /* rows: the answer is uncovered by the rows below it, which glide as one with the rest of the page */
   const after = x => { const out = []; for (let e = x; e && e !== document.body; e = e.parentElement) for (let s = e.nextElementSibling; s; s = s.nextElementSibling) if (s.getClientRects().length) out.push(s); return out; };
-  all('[data-rows] button').forEach(b => {
+  all('[data-rows] h3>button').forEach(b => {
     const row = b.closest('.pk-r'), box = row.querySelector('.pk-ra'); let busy = [];
     b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true', was = busy.length > 0; busy.forEach(a => a.finish()); busy = [];
