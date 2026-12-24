@@ -54,7 +54,7 @@ html body #faq .fq-a p{font-size:16px;color:#4A5872}
 html body #faq .fq-ul li{font-size:16px}
 }
 /* the picture on an industry's card fills its own frame, so it stands on the pale sky */
-.ic-p{background:linear-gradient(150deg,#F1F5FF,#DAE5FF)}
+.ic-p{background:#F7F8FB}
 /* colours of the theme for parts laid out in industry.css and industry-m.css */
 .sm-g i.a{background:#FFC44D;box-shadow:0 0 0 3px #FFF1CF}
 .trk{background:#C9D9FF}
