@@ -23,6 +23,8 @@
 .stb-c dl{display:grid;gap:12px;margin:-4px 0 28px}
 .stb-c dt{font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
 .stb-c dd{margin:0;font-weight:500}
+/* names in a list, e.g. "Built with": chips to read, not to press */
+.stb-c .stb-k{display:inline-block;margin:8px 8px 0 0;padding:6px 10px;border:1px solid var(--ln);background:#F7F8FB;color:#172C50;font:500 13px/1.4 Inter,Arial,sans-serif}
 .stb-c .stb-l{margin-top:auto}
 .stb-l{font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:none}
 .stb-l>span{padding-bottom:4px;background:var(--act,linear-gradient(90deg,#143DB2,#386AF8)) 0 100%/0 1.5px no-repeat;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
