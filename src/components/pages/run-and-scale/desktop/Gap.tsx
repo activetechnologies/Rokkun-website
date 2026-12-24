@@ -5,17 +5,17 @@ const c = content.sections;
 
 export default function Gap() {
   return (
-    <section className="sec grey" id="gap">{" "}
+    <section className="sec" id="gap">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "720px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.gap.whyScalingStalls}
             </p>
-            <h2 className="h2" data-rv="">{c.gap.oneWorkingUseCase}
+            <h2 className="h2" data-rv="">{c.gap.oneUseCaseIs}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.gap.mostGrowingCompaniesHave}
+          <p className="st-lead" data-rv="">{c.gap.mostCompaniesHaveAI}
           </p>
         </div>{" "}
         <div className="mx card pb-body" id="mx">{" "}

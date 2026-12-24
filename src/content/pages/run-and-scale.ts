@@ -26,6 +26,7 @@ export const content = {
     },
     top: {
       runAndScale: "Run and scale",
+      stepOfMove: "Step 4 of Rokkun MOVE™",
       moreTeamsMoreAI: "More teams. More AI.",
       rOIThatKeepsRising: "ROI that keeps rising.",
       weRollAIOut: "We roll AI out team by team: governed, traced and improving after launch.",
@@ -131,7 +132,7 @@ export const content = {
     },
     layer: {
       theApproach: "The approach",
-      everyAgentWeBuild: "Every agent we build runs on Rokkun ONICX.",
+      everyAgentWeBuild: "Every agent we build runs on Rokkun ONICX™.",
       theSixLayersYou: "The six layers you built in Get AI-ready and Put AI to work, now run at scale on three rails.",
       builtEarlier: "Built earlier",
       theSixLayersFrom: "The six layers, from Get AI-ready and Put AI to work.",
@@ -567,6 +568,7 @@ export const content = {
       paySupplier: "Pay supplier",
       s12400: "12,400",
       checkingLimit: "Checking limit",
+      aboveLimitWaits: "Above limit · waits for a person",
       everyAISystemGets: "Every AI system gets an identity, an owner and limits, with rules enforced and evidence kept on every request.",
       youGet: "You get",
       riskRegister: "Risk register",
@@ -597,6 +599,7 @@ export const content = {
       previousOffering: "Previous offering",
       nextOffering: "Next offering",
       s1Of3: "1 of 3",
+      approvedByFinance: "Approved by finance",
       askAboutPrivateAnd: "Ask about private and sovereign AI",
     },
     dk: {

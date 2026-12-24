@@ -12,7 +12,7 @@ export default function Layer() {
           </span>
           <h2 className="h2 kt">{c.layer.everyAgentWeBuild}
           </h2>
-          <p className="ld rv">{c.layer.theSixLayersYou}
+          <p className="ld rv st-lead">{c.layer.theSixLayersYou}
           </p>
         </div>{" "}
         <div className="oxm rv">
@@ -46,6 +46,7 @@ export default function Layer() {
               </em>{c.layer.runAndAssureObservability}
             </li>
           </ul>
+          <div className="oxs-g">
           <div className="ox-p3" data-say={"{\"Integrations\": \"A supplier invoice arrives from the ERP\", \"Data and ontology\": \"Matched to one supplier and PO record\", \"Context and knowledge\": \"The contract and coding rules are attached\", \"Decision layer\": \"Rules match the PO and the price\", \"Agents and workflows\": \"An agent drafts the exception, a person approves\", \"Applications\": \"Shown in the AP queue, then posted to the ERP\", \"Outcome\": \"Cost per invoice tracked against the baseline\"}"}>
             <svg className="ox-w3" aria-hidden="true">
               <defs>
@@ -235,6 +236,7 @@ export default function Layer() {
               <span>{" "}
               </span>
             </p>
+          </div>
           </div>
         </div>{" "}
         <p className="c4-note rv">
