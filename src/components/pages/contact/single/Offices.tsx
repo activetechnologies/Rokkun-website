@@ -12,12 +12,12 @@ export default function Offices() {
   return (
     <section className="ab-band" id="offices">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.eyebrow}</span>
-            <h2 className="ab-h2">{c.title}</h2>
+            <span className="ab-k eb">{c.eyebrow}</span>
+            <h2 className="ab-h2 h2">{c.title}</h2>
           </div>
-          <p className="ab-intro">{c.lead}</p>
+          <p className="ab-intro st-lead">{c.lead}</p>
         </div>
         <div className="ct-tabs" id="ctTabs" role="group" aria-label={c.choose}>
           {offices.map((o) => <button key={o.id} type="button" aria-pressed={o.hq}>{o.short}</button>)}

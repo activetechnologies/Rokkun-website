@@ -13,14 +13,14 @@ const documents: [string, string, boolean?][] = [
 
 export default function Review() {
   return (
-    <section className="ab-band ts-grey" id="review">
+    <section className="ab-band ts-grey st-quiet" id="review">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{r.securityPack}</span>
-            <h2 className="ab-h2">{r.getTheDocumentsYour}</h2>
+            <span className="ab-k eb">{r.securityPack}</span>
+            <h2 className="ab-h2 h2">{r.getTheDocumentsYour}</h2>
           </div>
-          <p className="ab-intro">{r.tickWhatYourTeam}</p>
+          <p className="ab-intro st-lead">{r.tickWhatYourTeam}</p>
         </div>
         <div className="tm-pk" id="tmPk" data-nodock="">
           <ul id="tsDocs">

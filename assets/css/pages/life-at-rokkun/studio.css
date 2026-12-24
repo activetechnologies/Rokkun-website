@@ -1,0 +1,17 @@
+/* life-at-rokkun in the studio theme (docs/STYLE.md): what only this page has. The shared part is ds/st-about.css. */
+/* what we look after: white cards, the pictures in blues */
+html body .la-care li{background:#fff;box-shadow:var(--ab-c)}
+html body .la-g>svg .p{fill:#fff;stroke:#143DB2}
+html body .la-g>svg .n{stroke:#143DB2}
+html body .la-g>svg .g{stroke:#143DB2}
+html body .la-care .kit .p{fill:#EAF0FF}
+html body .la-care .home .n{fill:#FFCF6B}html body .la-care .home path.n{fill:none}
+html body .la-g-cal i{background:#DAE5FF}
+html body .la-g-cal .we{background:#F1F6FF}
+html body .la-g-cal .off{background:#386AF8}
+html body .la-g-hrs b{background:#F1F6FF}
+html body .la-g-card{box-shadow:0 0 0 1px var(--ln)}
+/* the week: the open day is pale blue */
+html body .la-wd1:not(.on){background:#F7F8FB}
+html body .la-wd1:not(.on):hover{background:#EAF0FF}
+html body .la-care li:is(.health,.leave,.home,.kit,.mentor,.hours){background:#fff}

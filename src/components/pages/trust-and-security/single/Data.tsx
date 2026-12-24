@@ -7,14 +7,14 @@ export default function Data() {
   return (
     <section className="ab-band" id="data">{" "}
       <div className="ab-w">{" "}
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.data.followYourData}
+            <span className="ab-k eb">{c.data.followYourData}
             </span>
-            <h2 className="ab-h2">{c.data.whereYourDataGoes}
+            <h2 className="ab-h2 h2">{c.data.whereYourDataGoes}
             </h2>
           </div>{" "}
-          <p className="ab-intro">{c.data.oneCustomerRecordFrom}
+          <p className="ab-intro st-lead">{c.data.oneCustomerRecordFrom}
           </p>
         </div>{" "}
         <div className="ts-j" id="tsJ" data-rv="">{" "}

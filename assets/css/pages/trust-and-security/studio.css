@@ -1,0 +1,4 @@
+/* trust-and-security in the studio theme (docs/STYLE.md): what only this page has. The shared part is ds/st-about.css. */
+/* the certificate name says it: no emblem on top of the box */
+html body .ts-seal{display:none}
+html body .ts-it.big .ts-it-hd{justify-content:flex-start}

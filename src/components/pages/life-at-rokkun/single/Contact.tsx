@@ -9,13 +9,13 @@ export default function Contact() {
       <canvas id="laC" aria-hidden="true" />{" "}
       <div className="ab-w" data-rv="">{" "}
         <div>
-        <span className="ab-k">{c.contact.yourNextStep}
+        <span className="ab-k eb">{c.contact.yourNextStep}
         </span>{" "}
         <h2>{c.contact.likeWhatYouSee}
         </h2>
         </div>
         <div>
-        <p className="ab-intro">{c.contact.seeTheRolesOpen}
+        <p className="ab-intro st-lead">{c.contact.seeTheRolesOpen}
         </p>{" "}
         <a href="/careers" className="btn">
           <span className="btn-lb">{c.top.seeOpenRoles}

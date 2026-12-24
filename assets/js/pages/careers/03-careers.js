@@ -6,7 +6,7 @@
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
 var R=window.CR_ROLES,SK=window.CR_SK,TEAMS=window.CR_TEAMS;
-var TC={ai:'#386AF8',product:'#7FD0D8',data:'#F2C894',delivery:'#172C50',early:'#2F6B33'};
+var TC={ai:'#386AF8',product:'#7FA6FB',data:'#FFCF6B',delivery:'#172C50',early:'#143DB2'};
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 var TICK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>',DASH='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6"/></svg>';
 var ARR='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
@@ -229,22 +229,22 @@ fromHash();addEventListener('hashchange',fromHash);
 /* ---------------- benefits: three expanding panels (option B) ---------------- */
 (function(){
 const B=[
- {t:'Health insurance for your family',s:'Health insurance',d:'Medical cover for you, your partner, children and parents, so the people who matter are looked after.',g:0,c:'#FBE1BD',i:'<path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/><path d="M16 13v7M12.5 16.5h7"/>'},
- {t:'Time to recharge',s:'Time to recharge',d:'Paid leave, public holidays and flexible hours on days that need them.',g:0,c:'#FBE1BD',i:'<circle cx="16" cy="16" r="10"/><path d="M16 10v6l4 3"/>'},
- {t:'A research and development mindset',s:'R&D mindset',d:'Test new models and tools on real problems, build our reusable systems, and share what works at the quarterly research lab briefing. 11% of revenue goes into research.',g:1,c:'#CDEDF0',i:'<path d="M12 5h8M14 5v8l-7 12a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-7-12V5"/><path d="M10 20h12"/>'},
- {t:'Thought leadership',s:'Thought leadership',d:'Write, speak and publish with our backing: articles, white papers, meetups and conference talks under your own name.',g:1,c:'#CDEDF0',i:'<path d="M6 8h20v13H14l-6 5v-5H6z"/><path d="M11 13h10M11 17h6"/>'},
- {t:'Learning, paid for',s:'Paid learning',d:'Courses and certifications in AI, cloud and engineering, with time in the week to do them.',g:1,c:'#CDEDF0',i:'<path d="M4 12l12-6 12 6-12 6z"/><path d="M9 15v6c4 3 10 3 14 0v-6M28 12v7"/>'},
- {t:'Senior mentors and a clear growth path',s:'Mentors and growth',d:'A senior engineer as your buddy, a written first-year plan, and routes into tech lead, architect and engagement lead roles.',g:1,c:'#CDEDF0',i:'<path d="M6 24l7-7 5 5 9-11"/><path d="M21 11h6v6"/>'},
- {t:'Global startups and growing companies',s:'Global clients',d:'Work with Bay Area founders and growing companies in more than eight countries, from health and fintech to manufacturing.',g:2,c:'#D5E1FE',i:'<circle cx="16" cy="16" r="10"/><path d="M6 16h20M16 6c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z"/>'},
- {t:'The latest AI tools',s:'Latest AI tools',d:'Access to the AI coding assistants and model platforms you need to do your best work.',g:2,c:'#D5E1FE',i:'<rect x="6" y="6" width="20" height="20" rx="4"/><path d="M12 13l-3 3 3 3M20 13l3 3-3 3M17 11l-2 10"/>'},
- {t:'100+ engineers to learn from',s:'100+ engineers',d:'Join a team of 100+ engineers, 40+ of them in AI and ML, with peer review on every change.',g:2,c:'#D5E1FE',i:'<circle cx="11" cy="11" r="4"/><circle cx="22" cy="13" r="3"/><path d="M4 26c0-4 3-7 7-7s7 3 7 7M18 26c0-3 2-5 4-5s4 2 4 5"/>'}
+ {t:'Health insurance for your family',s:'Health insurance',d:'Medical cover for you, your partner, children and parents, so the people who matter are looked after.',g:0,c:'#DAE5FF',i:'<path d="M16 27s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/><path d="M16 13v7M12.5 16.5h7"/>'},
+ {t:'Time to recharge',s:'Time to recharge',d:'Paid leave, public holidays and flexible hours on days that need them.',g:0,c:'#DAE5FF',i:'<circle cx="16" cy="16" r="10"/><path d="M16 10v6l4 3"/>'},
+ {t:'A research and development mindset',s:'R&D mindset',d:'Test new models and tools on real problems, build our reusable systems, and share what works at the quarterly research lab briefing. 11% of revenue goes into research.',g:1,c:'#EAF0FF',i:'<path d="M12 5h8M14 5v8l-7 12a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-7-12V5"/><path d="M10 20h12"/>'},
+ {t:'Thought leadership',s:'Thought leadership',d:'Write, speak and publish with our backing: articles, white papers, meetups and conference talks under your own name.',g:1,c:'#EAF0FF',i:'<path d="M6 8h20v13H14l-6 5v-5H6z"/><path d="M11 13h10M11 17h6"/>'},
+ {t:'Learning, paid for',s:'Paid learning',d:'Courses and certifications in AI, cloud and engineering, with time in the week to do them.',g:1,c:'#EAF0FF',i:'<path d="M4 12l12-6 12 6-12 6z"/><path d="M9 15v6c4 3 10 3 14 0v-6M28 12v7"/>'},
+ {t:'Senior mentors and a clear growth path',s:'Mentors and growth',d:'A senior engineer as your buddy, a written first-year plan, and routes into tech lead, architect and engagement lead roles.',g:1,c:'#EAF0FF',i:'<path d="M6 24l7-7 5 5 9-11"/><path d="M21 11h6v6"/>'},
+ {t:'Global startups and growing companies',s:'Global clients',d:'Work with Bay Area founders and growing companies in more than eight countries, from health and fintech to manufacturing.',g:2,c:'#DAE5FF',i:'<circle cx="16" cy="16" r="10"/><path d="M6 16h20M16 6c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z"/>'},
+ {t:'The latest AI tools',s:'Latest AI tools',d:'Access to the AI coding assistants and model platforms you need to do your best work.',g:2,c:'#DAE5FF',i:'<rect x="6" y="6" width="20" height="20" rx="4"/><path d="M12 13l-3 3 3 3M20 13l3 3-3 3M17 11l-2 10"/>'},
+ {t:'100+ engineers to learn from',s:'100+ engineers',d:'Join a team of 100+ engineers, 40+ of them in AI and ML, with peer review on every change.',g:2,c:'#DAE5FF',i:'<circle cx="11" cy="11" r="4"/><circle cx="22" cy="13" r="3"/><path d="M4 26c0-4 3-7 7-7s7 3 7 7M18 26c0-3 2-5 4-5s4 2 4 5"/>'}
 ];
 
 /* B */
 const S=['Health cover and time off, so life outside work is looked after.','Time, money and mentors to keep you learning.','Real products for startups and growing companies in 8+ countries.'];
-const G=[['01','Care for you','p1','<circle cx="130" cy="130" r="110" fill="#F8CE95"/><circle cx="130" cy="130" r="70" fill="#FBE1BD"/><circle cx="130" cy="130" r="30" fill="#F2B866"/>'],
-         ['02','Grow faster','p2','<rect x="30" y="150" width="50" height="90" rx="10" fill="#9FDDE3"/><rect x="100" y="100" width="50" height="140" rx="10" fill="#7FD0D8"/><rect x="170" y="40" width="50" height="200" rx="10" fill="#5BBFCA"/>'],
-         ['03','Work that matters','p3','<circle cx="130" cy="130" r="105" fill="none" stroke="#9DBBFB" stroke-width="14"/><ellipse cx="130" cy="130" rx="50" ry="105" fill="none" stroke="#7FA6FB" stroke-width="14"/><path d="M25 130h210" stroke="#7FA6FB" stroke-width="14"/>']];
+const G=[['01','Care for you','p1','<circle cx="130" cy="130" r="110" fill="#C9D9FF"/><circle cx="130" cy="130" r="70" fill="#DAE5FF"/><circle cx="130" cy="130" r="30" fill="#FFCF6B"/>'],
+         ['02','Grow faster','p2','<rect x="30" y="150" width="50" height="90" rx="10" fill="#C9D9FF"/><rect x="100" y="100" width="50" height="140" rx="10" fill="#7FA6FB"/><rect x="170" y="40" width="50" height="200" rx="10" fill="#386AF8"/>'],
+         ['03','Work that matters','p3','<circle cx="130" cy="130" r="105" fill="none" stroke="#C9D9FF" stroke-width="14"/><ellipse cx="130" cy="130" rx="50" ry="105" fill="none" stroke="#7FA6FB" stroke-width="14"/><path d="M25 130h210" stroke="#7FA6FB" stroke-width="14"/>']];
 const pn=document.getElementById('crPn');
 pn.innerHTML=G.map((g,k)=>`<button type="button" class="${g[2]}" aria-expanded="${k===0}"><span class="cr-pn-n">${g[0]}</span><span class="cr-pn-t">${g[1]}</span><span class="cr-pn-s">${S[k]}</span><svg class="cr-pn-art" viewBox="0 0 260 260" aria-hidden="true">${g[3]}</svg><span class="cr-pn-b">${B.filter(b=>b.g===k).map(b=>`<span class="cr-pn-c"><b>${b.s}</b><span>${b.d}</span></span>`).join('')}</span><span class="cr-pn-more">${B.filter(b=>b.g===k).length} benefits</span></button>`).join('');
 const pbs=[...pn.children],open=b=>pbs.forEach(x=>x.setAttribute('aria-expanded',x===b));
@@ -263,8 +263,6 @@ var ST=[
 (function(){
  var map=$('#crHpMap'),card=$('#crHpCard');if(!map||!card)return;
  var svg=$('.cr-hp-ln',map),bg=$('.bg',svg),fg=$('.fg',svg),you=$('#crHpYou'),grad=$('#crHpG'),tabs=[],pans=[],at=0;
- var EYE='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14s4-7 11-7 11 7 11 7-4 7-11 7S3 14 3 14z"/><circle cx="14" cy="14" r="3.2"/></svg>',
-     BAG='<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="9" width="20" height="14" rx="3"/><path d="M10 9V7a2 2 0 012-2h4a2 2 0 012 2v2M4 15h20"/></svg>';
  ST.forEach(function(s,i){
   var b=el('button','cr-hp-s');b.type='button';b.id='crHpT'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','crHpP'+i);
   b.appendChild(el('i',null,String(i+1)));b.appendChild(el('b',null,s.n));b.appendChild(el('small',null,s.t));
@@ -275,8 +273,8 @@ var ST=[
   nx.appendChild(el('span',null,i<ST.length-1?'Next: '+ST[i+1].n:'Start with step 1: see open roles'));var ar=el('b',null,'\u2192');ar.setAttribute('aria-hidden','true');nx.appendChild(document.createTextNode(' '));nx.appendChild(ar);
   nx.addEventListener('click',function(){if(i<ST.length-1){set(i+1,true);tabs[i+1].focus({preventScroll:true})}else{var r=$('#roles');if(r)r.scrollIntoView({behavior:RM?'auto':'smooth'})}});
   l.appendChild(nx);p.appendChild(l);
-  var q=el('div','cr-hp-q'),a=el('div'),c=el('div');a.innerHTML=EYE;a.appendChild(el('h4',null,'What we look at'));a.appendChild(el('p',null,s.look));
-  c.innerHTML=BAG;c.appendChild(el('h4',null,'How to prepare'));c.appendChild(el('p',null,s.prep));q.appendChild(a);q.appendChild(c);p.appendChild(q);
+  var q=el('div','cr-hp-q'),a=el('div'),c=el('div');a.appendChild(el('h4',null,'What we look at'));a.appendChild(el('p',null,s.look));
+  c.appendChild(el('h4',null,'How to prepare'));c.appendChild(el('p',null,s.prep));q.appendChild(a);q.appendChild(c);p.appendChild(q);
   card.appendChild(p);pans.push(p)});
  function centre(i){var m=map.getBoundingClientRect(),r=$('i',tabs[i]).getBoundingClientRect();return [r.left-m.left+r.width/2,r.top-m.top+r.height/2,r.height/2]}
  function line(){var m=map.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+m.width+' '+m.height);
@@ -340,7 +338,7 @@ var cv=$('#crCv');if(cv){var cx=cv.getContext('2d'),W=0,H=0,dpr=1,paths=[],dots=
   cx.lineWidth=1.2;cx.strokeStyle='rgba(56,106,248,.13)';paths.forEach(function(p){cx.beginPath();cx.moveTo(p.a[0],p.a[1]);cx.bezierCurveTo(p.c1[0],p.c1[1],p.c2[0],p.c2[1],p.b[0],p.b[1]);cx.stroke()});
   
   
-  dots.forEach(function(d){if(run){d.t+=d.v*dt*3;if(d.t>1){d.t=0;d.p=Math.floor(Math.random()*paths.length)}}var q=pt(paths[d.p],d.t);cx.fillStyle=d.t>.9?'#7FD0D8':'#386AF8';cx.globalAlpha=Math.min(1,d.t*4)*.85;cx.beginPath();cx.arc(q[0],q[1],2.4,0,7);cx.fill()});cx.globalAlpha=1;
+  dots.forEach(function(d){if(run){d.t+=d.v*dt*3;if(d.t>1){d.t=0;d.p=Math.floor(Math.random()*paths.length)}}var q=pt(paths[d.p],d.t);cx.fillStyle=d.t>.9?'#7FA6FB':'#386AF8';cx.globalAlpha=Math.min(1,d.t*4)*.85;cx.beginPath();cx.arc(q[0],q[1],2.4,0,7);cx.fill()});cx.globalAlpha=1;
   if(run&&!RM)raf=requestAnimationFrame(draw)}
  setup();draw(0);addEventListener('resize',function(){setup();draw(performance.now())});
  new IntersectionObserver(function(es){run=es[0].isIntersecting&&!RM;cancelAnimationFrame(raf);last=0;if(run)raf=requestAnimationFrame(draw)}).observe(cv)}

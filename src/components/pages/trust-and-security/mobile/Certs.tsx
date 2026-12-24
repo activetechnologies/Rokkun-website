@@ -35,14 +35,14 @@ const regions = [['all', c.everywhere], ['in', c.india], ['eu', c.eUAndUK], ['us
 
 export default function Certs() {
   return (
-    <section className="ab-band ts-grey" id="certs">
+    <section className="ab-band ts-grey st-core" id="certs">
       <div className="ab-w">
-        <div className="ab-head" data-rv="">
+        <div className="ab-head st-head" data-rv="">
           <div>
-            <span className="ab-k">{c.certificationsAndCompliance}</span>
-            <h2 className="ab-h2">{c.whatWeHoldWhat}</h2>
+            <span className="ab-k eb">{c.certificationsAndCompliance}</span>
+            <h2 className="ab-h2 h2">{c.whatWeHoldWhat}</h2>
           </div>
-          <p className="ab-intro">{c.threeDifferentPromisesKept}</p>
+          <p className="ab-intro st-lead">{c.threeDifferentPromisesKept}</p>
         </div>
         <button type="button" className="tm-rg" id="tmRg" aria-haspopup="dialog">
           <span><small>{c.whereAreYourUsers}</small><b id="tmRgN">{c.everywhere}</b></span>

@@ -5,16 +5,17 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="ab-hero" id="top">{" "}
+    <section className="ab-hero" id="top">
+      <div className="st-drift" aria-hidden="true" />
       <div className="ab-w">{" "}
         <div>{" "}
-          <span className="ab-k live">{c.top.hiringInBengaluru}
+          <span className="ab-k eb live">{c.top.hiringInBengaluru}
           </span>{" "}
           <h1>{c.top.buildAIPeople}{" "}
             <span>{c.top.relyOnEveryDay}
             </span>
           </h1>{" "}
-          <p className="ab-lead">{c.top.joinTheEngineersWho}
+          <p className="ab-lead st-lead">{c.top.joinTheEngineersWho}
           </p>{" "}
           <div className="ab-hb">
             <a href="#roles" className="btn">
