@@ -7,7 +7,13 @@
   let spot = [], wide = 0;
   const lay = () => { const a = $('.a', sec).getBoundingClientRect(); wide = Math.min(a.width, 1152); spot = inked.map(x => { const r = x.getBoundingClientRect(); return r.left - a.left + (r.top - a.top) * .55; }); inked.forEach(x => x.style.backgroundSize = wide * 3.6 + 'px 100%'); };
   const tint = p => { const at = wide * 1.36 * p; inked.forEach((x, i) => x.style.backgroundPosition = -(spot[i] + at) + 'px 0'); };
-  if (!calm) {
+  /* phones: no scene to scroll through. The words and facts come in once, by themselves, as the section arrives */
+  const small = matchMedia('(max-width:640px)');
+  if (small.matches && !calm) {
+    const still = () => { lay(); tint(1); }; still(); document.fonts.ready.then(still); addEventListener('resize', still);
+    inked.forEach((x, i) => x.style.setProperty('--i', i));
+    if (sec.getBoundingClientRect().top > innerHeight * .8) { sec.classList.add('wait'); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); sec.classList.remove('wait'); } }, { rootMargin: '0px 0px -30% 0px' }).observe($('.a', sec)); }
+  } else if (!calm) {
     const el = $$(':is(.s1,.s2) i', sec), facts = $$('li', sec), soft = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); }; sec.classList.add('run');
     lay(); document.fonts.ready.then(() => { lay(); run(); });
     const run = () => { const r = sec.getBoundingClientRect(), H = innerHeight, p = Math.min(1, Math.max(0, (H * .6 - r.top) / (r.height - H * .5)));
@@ -39,11 +45,29 @@
         s.a.style.visibility = s.b.style.visibility = come <= .34 || go >= .37 ? 'hidden' : '';
         if (from >= 0 && inc && come > .3) s.el.classList.add('go');
       });
-      pg.forEach((b, k) => { b.classList.toggle('on', k === open); if (k === open) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      mark();
     };
     const at = now => from < 0 || !start ? 1 : clamp((now - start) / TIME);
     /* the stories share one box, as tall as the longest needs */
+    const mark = () => pg.forEach((b, k) => { b.classList.toggle('on', k === open); if (k === open) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const cfp = $('.cfp', cf), tray = $('.pg', cf);
+    /* phones: the names stand above the story, and CSS gives the stories one shared height, so nothing is measured here */
+    const flat = () => { cancelAnimationFrame(raf); from = -1; cf.classList.add('pin'); cf.classList.remove('tall'); if (cfp.firstElementChild !== tray) cfp.prepend(tray); se.forEach((s, k) => { [s.el, s.zm, s.pc, s.a, s.b].forEach(x => x.removeAttribute('style')); s.el.classList.toggle('vis', k === open); }); mark(); };
+    /* the chosen story slides in from its own side while the open one fades; only position and opacity move */
+    const slide = k => {
+      const old = se[open], s = se[k], dir = k > open ? 1 : -1, ease = 'cubic-bezier(.22,1,.36,1)'; open = k; mark();
+      se.forEach(x => { x.el.classList.toggle('vis', x === s); x.el.classList.toggle('old', x === old && !calm); });
+      if (calm) { s.el.classList.add('go'); return; }
+      const come = (x, px, d, ms) => x.animate([{ opacity: 0, transform: `translate3d(${dir * px}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: ms, delay: d, easing: ease, fill: 'backwards' });
+      /* the new picture slides over the open one, which gives way a little; the old words are gone before the new ones arrive */
+      const left = [old.a, old.b].map(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'both' }));
+      left.push(old.pc.animate([{ transform: 'none' }, { transform: `translate3d(${dir * -18}%,0,0)` }], { duration: 560, easing: ease, fill: 'both' }));
+      s.pc.animate([{ transform: `translate3d(${dir * 100}%,0,0)` }, { transform: 'none' }], { duration: 560, easing: ease }).onfinish = () => { if (se[open] !== old) old.el.classList.remove('old'); left.forEach(a => a.cancel()); };
+      come(s.a, 28, 130, 520); come(s.b, 28, 190, 520);
+      setTimeout(() => s.el.classList.add('go'), 180);
+    };
     const measure = () => {
+      if (small.matches) return flat(); if (cfp.lastElementChild !== tray) cfp.append(tray);
       const w = cf.clientWidth, vh = innerHeight, tall = innerWidth <= 980;
       cf.classList.add('pin'); cf.classList.toggle('tall', tall); put('--fh', 'auto');
       const words = Math.max(...se.map(s => s.a.offsetHeight + s.b.offsetHeight + (parseFloat(getComputedStyle(s.b).marginTop) || 0)));
@@ -53,7 +77,7 @@
     };
     const step = now => { const p = at(now); draw(p); raf = p < 1 ? requestAnimationFrame(step) : 0; };
     pg.forEach((b, k) => b.addEventListener('click', () => {
-      if (k === open) return; cancelAnimationFrame(raf); from = open; open = k;
+      if (k === open) return; if (small.matches) return slide(k); cancelAnimationFrame(raf); from = open; open = k;
       if (calm) { se[k].el.classList.add('go'); draw(1); return; }
       start = performance.now(); raf = requestAnimationFrame(step);
     }));

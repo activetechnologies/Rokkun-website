@@ -232,6 +232,20 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
   name turns blue and a 1.5px blue line draws under it from the left, like every text link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
   item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
 
+## The homepage on phones (24 Dec 2026)
+
+Designed for phones (640px and below), not the desktop layout made narrow. Tablets keep their own layout. Files: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js`,
+and the phone part of the case studies in `12-page.js`; tested in `tests/home-phone.spec.ts`. The words are the same as on desktop.
+
+- **Who we are:** one screen. The words and facts come in once by themselves; nothing is tied to the scroll position.
+- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun.
+- **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
+- **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
+- **Case studies:** the names stand above the picture.
+- **Insights:** one white sheet, one paper per row.
+- **Motion:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
+  window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
+
 ## The inner page, section by section
 
 The order and the look of every stage page, from AI strategy. A page leaves out what it has no content for; it does not invent a new look.

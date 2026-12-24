@@ -1,0 +1,39 @@
+/** The homepage on phones: MOVE, For tech startups and the case studies change in place, and the page never moves by itself. */
+import { expect, test, type Page } from '@playwright/test';
+
+const height = (page: Page) => page.evaluate(() => document.documentElement.scrollHeight);
+
+for (const [width, tall] of [[320, 640], [390, 844], [430, 932]] as const) {
+  test(`homepage at ${width}px: every choice opens in place`, async ({ page }) => {
+    await page.setViewportSize({ width, height: tall });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const start = await height(page);
+
+    const steps = page.locator('.mwn button'), open = page.locator('.mwc > li.vis');
+    await steps.nth(2).click();
+    await expect(open).toHaveCount(1);
+    await expect(open.locator('h3')).toHaveText('Prove it on live work.');
+    await expect(steps.nth(2)).toHaveAttribute('aria-current', 'true');
+    await page.locator('.mwx').click();
+    await expect(open.locator('h3')).toHaveText('Scale what works.');
+    await expect(page.locator('.mwx')).toContainText('Back to Measure');
+
+    for (const k of [2, 1, 0]) {
+      const name = page.locator('.trt h3 button').nth(k);
+      await name.click();
+      await expect(name).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.locator('.trt .trl:visible')).toHaveCount(1);
+      await expect(page.locator('.trt').nth(k).locator('a.lk')).toBeVisible();
+    }
+
+    const tabs = page.locator('#work .pg'), story = page.locator('#work .fr');
+    expect((await tabs.boundingBox())!.y).toBeLessThan((await story.boundingBox())!.y);
+    await tabs.locator('button').nth(1).click();
+    await expect(page.locator('#work .se.vis h3')).toHaveText('A CRM the firm owns, in place of one it rented.');
+    await expect(page.locator('#work .se.vis')).toHaveCount(1);
+
+    expect(await height(page), 'nothing below a choice may move').toBe(start);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}

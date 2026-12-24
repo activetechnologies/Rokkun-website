@@ -1,0 +1,125 @@
+/* The homepage on phones (640px and below), designed for phones on 24 Dec 2026. Tablets and desktop never read this file.
+   Only transform and opacity move, so scrolling stays smooth. Behaviour: 18-phone.js and 12-page.js */
+@media (max-width:640px){
+/* Who we are: one screen, no scene to scroll through */
+html .B .say.say{height:auto!important;overflow:hidden}
+html .B .say.say .sb{display:block;height:auto;padding:0 0 64px}
+html .B .say.say .gr{display:block}
+html .B .say.say .a{padding:64px 20px 32px}
+.say :is(.s1,.s2) i{will-change:auto;transition:opacity .6s var(--E) calc(var(--i,0)*32ms),transform .8s var(--E) calc(var(--i,0)*32ms)}
+.say.wait .s1 i{opacity:.12;transform:translateY(.3em)}
+.say .gr>ul>li{transition:opacity .7s var(--E),transform .9s var(--E)}
+.say .gr>ul>li:nth-child(2){transition-delay:.09s}
+.say .gr>ul>li:nth-child(3){transition-delay:.18s}
+.say.wait .gr>ul>li{opacity:0;transform:translateY(20px)}
+/* facts: three in one row, the same in Who we are and Why Rokkun */
+html .B .say .gr>ul,html .B .why .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;margin:0 20px;border-block:1px solid var(--ln)}
+html .B .why .fx{margin-top:32px}
+html .B :is(.say .gr>ul,.why .fx)>li{display:block;padding:16px 8px 16px 12px;border:0}
+html .B :is(.say .gr>ul,.why .fx)>li:first-child{padding-left:0}
+html .B :is(.say .gr>ul,.why .fx)>li+li{border-left:1px solid var(--ln)}
+.say ul::before,.say li+li::before{display:none}
+.B :is(.say,.why) .fc{display:block}
+html .B :is(.say .fc,.why .fx) b{display:block;min-width:0;font-size:26px;line-height:1.15}
+html .B :is(.say .fc,.why .fx) em{margin-top:6px;font-size:13px;line-height:1.4}
+html .B .why .fx b small{font-size:13px;line-height:1;letter-spacing:0;font-family:Inter,Arial,sans-serif;margin-right:4px}
+
+/* For enterprises: one card with the four letters on top, one step at a time */
+.ent.one .mh{margin-bottom:0}
+.B .ent.one .mh{margin-bottom:0}
+.ent.one{--p:#EAF0FF;--q1:#DAE5FF}
+.ent.one[data-step="1"]{--p:#DAE5FF;--q1:#C9D9FF}
+.ent.one[data-step="2"]{--p:#C9D9FF;--q1:#B7CCFF}
+.ent.one[data-step="3"]{--p:#B7CCFF;--q1:#EAF0FF}
+.one .mwn{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;box-shadow:inset 0 1px rgba(23,44,80,.12)}
+.one .mwn::before{content:"";position:absolute;inset:0 auto 0 0;width:25%;background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/100% 2px no-repeat,var(--p);transform:translateX(calc(var(--k,0)*100%));transition:transform .5s var(--E),background-color .35s}
+.one .mwn button{position:relative;padding:14px 0 14px 12px;color:#56627A;font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;transition:color .3s}
+.one .mwn button[aria-current=true]{color:var(--ink)}
+.one .mwn button b{font-weight:500}
+.one .mwn i{position:relative;display:block;width:max-content;margin-bottom:8px;color:#C3D5FF;font:600 44px/1 var(--sg);letter-spacing:-.03em}
+.one .mwn i::after{content:attr(data-m);position:absolute;inset:0;color:#2456DE;clip-path:inset(100% 0 0);transition:clip-path .55s var(--E)}
+.one .mwn :is(.full i,.on i)::after{clip-path:inset(0)}
+.one .dry button i::after{clip-path:inset(100% 0 0)!important}
+.one .wave button i::after{animation:mw-fill 1.1s var(--E) both}
+.one .wave button:nth-child(2) i::after{animation-delay:.13s}
+.one .wave button:nth-child(3) i::after{animation-delay:.26s}
+.one .wave button:nth-child(4) i::after{animation-delay:.39s}
+.one .wave button.full i::after{animation-name:mw-stay}
+.one .mwc{display:grid;overflow:hidden}
+.one .mwc>li{position:relative;top:auto;grid-area:1/1;height:auto;min-height:0;visibility:hidden}
+.one .mwc>li.old{visibility:visible;z-index:1}
+.one .mwc>li.vis{visibility:visible;z-index:2}
+.one .mwc svg{display:none}
+html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
+.one .mwk{display:none}
+.B .one .mwc h3{max-width:none}
+.one .mwf{display:flex;flex:1;flex-direction:column}
+.one .mwd{max-width:none;margin-bottom:20px}
+.one .mwd li:last-child{border-bottom:0}
+.one .mwg{margin-top:auto}
+.one .mwx{display:flex;align-items:center;gap:4px;width:100%;height:56px;padding:0 24px;background:var(--q1);color:var(--ink);font:500 16px/1.5 Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .35s}
+.one .mwx span{color:#3D4C68}
+.one .mwx b{font-weight:500}
+.one .mwx i{margin-left:auto;font-style:normal;color:#143DB2;transition:transform .3s var(--E)}
+.one .mwx:active i{transform:translateX(4px)}
+
+/* For tech startups: three sheets on top of each other */
+.tr.stk{display:block;overflow:clip}
+.stk .trt{position:absolute;inset:0 0 auto;padding:0;transform:translate3d(0,var(--y,0),0);-webkit-tap-highlight-color:transparent}
+.stk.ready .trt{transition:transform .62s var(--E)}
+.stk .trn{padding:22px 60px 20px 24px}
+.stk .trl,.stk .trt.on .trl{display:block;padding:4px 24px 24px;animation:none;visibility:hidden;opacity:0;transform:translate3d(0,16px,0)}
+.stk .trt.on .trl{visibility:visible;opacity:1;transform:none}
+.stk.ready .trl{transition:opacity .2s,transform .3s,visibility 0s .2s}
+.stk.ready .trt.on .trl{transition:opacity .45s .12s,transform .7s var(--E) .08s,visibility 0s}
+.stk .trh{margin-top:0!important}
+.B .tr.stk ul{margin:16px 0}
+/* the mark at the right: a plus on a closed sheet, gone on the open one */
+.stk .tra{top:27px;right:24px;width:18px;height:18px;font-size:0}
+.stk .tra::before,.stk .tra::after{content:"";position:absolute;inset:8px 0;background:currentColor}
+.stk .tra::after{transform:rotate(90deg)}
+.stk .trt.on .tra{transform:rotate(90deg)}
+
+/* Why Rokkun: each reason has its own marker, so nothing changes size while the page scrolls */
+.wyl::after{display:none}
+.wyl li::before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#386AF8,#143DB2);opacity:0;transition:opacity .4s}
+.wyl li.now::before{opacity:1}
+
+/* Case studies: the names first, then the picture, then the story */
+html .B .cs .pin .pg{margin:0 0 12px}
+.cs .pin .fr{display:grid;height:auto;overflow:hidden}
+.cs .pin .se{position:relative;inset:auto;grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.cs .pin .se.old{visibility:visible;z-index:1}
+.cs .pin .se.vis{z-index:2}
+.cs .pin .pc{grid-area:1/1;height:288px;will-change:auto}
+.cs .pin .tx{grid-area:2/1;gap:16px}
+.cs .pin :is(.zm,.tx>div){will-change:auto}
+
+/* Insights: one sheet, one paper per row */
+html .B .ins .inp{display:block;height:auto;margin-top:32px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)}
+html .B .ins .inp>a,html .B .ins .inp.wait>a{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:16px;height:auto;padding:16px;box-shadow:none;transform:none}
+.inp a+a::before{content:"";position:absolute;inset:0 16px auto;height:1px;background:rgba(23,44,80,.12)}
+.inp a .ina{grid-area:1/1;height:88px;align-self:start}
+.inp a .int{grid-area:1/2;padding:0}
+html .B .ins .inp h3{margin-top:4px;font-size:20px;line-height:1.25}
+.inp .inl{margin-top:4px}
+.inp .inr{display:none}
+.inp .inm span+span{display:inline}
+html .B .ins .inp>a:active{background:#F1F6FF}
+}
+@keyframes mw-fill{0%{clip-path:inset(100% 0 0)}45%,60%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
+@keyframes mw-stay{0%{clip-path:inset(100% 0 0)}45%,100%{clip-path:inset(0)}}
+@media (max-width:640px){
+.ent.one[data-step="3"] .mwx i{transform:rotate(180deg)}
+html .B .sta .stk .tr2 li{border-color:rgba(255,255,255,.4)}
+}
+@media (max-width:359px){
+.one .mwn button{padding-left:8px;font-size:13px}
+html .B .why .fx b small{display:block;margin:0 0 4px}
+html .B .why .fx>li{display:flex;flex-direction:column}
+html .B .why .fx em{margin-top:auto;padding-top:6px}
+.inp .inm span+span{display:none}
+.lg0 span{white-space:nowrap}
+.is.zo li span{white-space:nowrap;letter-spacing:-.04em}
+.sc .lg0{gap:12px;letter-spacing:-.02em}
+}

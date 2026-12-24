@@ -23,18 +23,26 @@ export default function Enterprise() {
           </p>
           <div className="mwn" role="group" aria-label={c.enterprise.stagesOfRokkunMOVE}>
             <button type="button">
+              <i data-m={c.enterprise.m} aria-hidden="true">{c.enterprise.m}
+              </i>
               <b>{c.enterprise.m}
               </b>{c.enterprise.easure}
             </button>
             <button type="button">
+              <i data-m={c.enterprise.o} aria-hidden="true">{c.enterprise.o}
+              </i>
               <b>{c.enterprise.o}
               </b>{c.enterprise.rganise}
             </button>
             <button type="button">
+              <i data-m={c.enterprise.v} aria-hidden="true">{c.enterprise.v}
+              </i>
               <b>{c.enterprise.v}
               </b>{c.enterprise.alidate}
             </button>
             <button type="button">
+              <i data-m={c.enterprise.e} aria-hidden="true">{c.enterprise.e}
+              </i>
               <b>{c.enterprise.e}
               </b>{c.enterprise.volve}
             </button>
@@ -178,6 +186,14 @@ export default function Enterprise() {
             </a>
           </li>
         </ol>
+        {/* phones: one step at a time; the script writes the name of the next step after "Next:" */}
+        <button type="button" className="mwx" data-last={c.enterprise.backTo} hidden>
+          <span>{c.enterprise.next}
+          </span>{" "}
+          <b />
+          <i aria-hidden="true">{"→"}
+          </i>
+        </button>
         <div className="obl">
           <p>{c.enterprise.payForValue}
           </p>
