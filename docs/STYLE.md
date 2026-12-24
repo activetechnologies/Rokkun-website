@@ -13,18 +13,51 @@ backgrounds follow this file. Where it differs from older rules, this file wins 
    its own files: `st-drift.css` (banner), `st-move` (MOVE steps), `st-phases`, `st-picker`, `st-paper.css`, `st-squares.js` (next step).
 3. What we do: use `src/components/shared/StudioTabs.tsx` with `ds/st-tabs.css` and `ds/st-tabs.js`, inside a section with the class
    `st-core` (the sky gradient). The page brings its words and one picture per tab: `Ranking`, `Steps` or `Base`.
-4. Put what only this page has in `assets/css/pages/<id>/studio.css`, after the shared files.
-5. Add the page to `STUDIO` in `tests/standards.spec.ts`, which measures it against this file.
+4. Two more shared files, last, after the page's own `studio.css`: `ds/st-lead.css` (put the class `st-lead` on every lead line and `st-head` on
+   a row that wraps headline and lead) and `ds/st-faq.css` (desktop only; the "right fit" card in its own `wrap` after `.fq-grid`).
+5. Put what only this page has in `assets/css/pages/<id>/studio.css`, after the shared files.
+6. Add the page to `STUDIO` in `tests/standards.spec.ts`, which measures it against this file.
 
 First page done: AI strategy (approved 24 Dec 2026). Use it as the example: "The inner page, section by section" below is taken from it.
 
 Styles that more than one stage page needs are in `ds/st-sections.css` (banner words, Why Rokkun, questions, next step, the size fixes). It loads
 after the other `st-` files and before the page's `studio.css`. When a page needs a style another page has, move it there; never copy it.
 
-Second page: Data and systems (24 Dec 2026, waiting for approval). It shows how a page keeps its own graphics: the words, the layout with text beside
-the graphic, and the graphics themselves stay as they were; only colours, type, corners and stages change. The headline and words stand beside
-the graphic, which stands on a white card. It has no MOVE section: one line in the banner
-says which step this is. These styles are the page's own until approved.
+Second page: Data and systems (24 Dec 2026, waiting for approval). Use it as the example for a page that has its own graphics. The sections, their
+order, the full text and the graphics stay as they are on staging; only colours, type, corners, lines and spacing change. It has no MOVE
+section: one line in the banner says which step this is.
+
+Next: Put AI to work, and Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
+
+## Corrections (Akshay, 24 Dec 2026)
+
+What was sent back on AI strategy and Data and systems, so no page repeats it. The full rule is in the section named in brackets.
+
+**Keep the page**
+- Restyle, never rebuild. The same sections, graphics and text as on staging, also the words left of a graphic.
+- Never shorten the text. Shorter text leaves holes in the layout.
+- No full section for a page's own step of Rokkun MOVE™ on the stages after the first: one line in the banner.
+- The style must not make the page raw. Compare each section with staging: if staging looks more polished, it is not finished.
+
+**Headlines and lead lines** (Type, Lead lines)
+- Every section headline has one size, also a second one inside a section. The names in rows of columns have one size too.
+- Every lead line: Inter 500, 18px, `#3D4C68`, always under its headline on the same left edge, never beside it.
+- Nothing small directly under a lead line. It goes 32px lower, between two hairlines.
+
+**Graphics** (Side by side, Behind a graphic, Text inside a graphic)
+- Words left, graphic right: the headline is in the left column, never across the top, so the left side is not empty.
+- Figures such as "60%" stand below the lead line, not at the bottom of the column.
+- White card behind a graphic. Blue and yellow behind graphics were both sent back; the site must not look "way too blue".
+- Text in a graphic, and the key that explains it, is smaller than the page's text.
+- Names of tools are chips.
+
+**Movement and lines** (Steps, FAQ)
+- How it runs is clean and straight: one line in blues. No coloured steps, no wave.
+- The FAQ moves on scroll.
+- A hairline between every two white sections, also before a graphic that starts a new subject.
+- Tabs change on a click only, and nothing on the page jumps when one is chosen.
+
+Being tried on AI strategy, not a rule yet: the white paper's light blue `#EAF0FF` behind a few graphics. Do not use it on other pages until Akshay has said yes.
 
 ## Character
 
@@ -94,8 +127,7 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 **Inner pages use fewer steps.** Desktop: 92 (hero), 52, 40 (facts), 36 (white paper, next step, open phase), 24 (names), 20 (small names), 18 (leads), 16, 13, 12.
 Phone: the hero, 32 (headlines and facts), 28 (next step and phase names), 24, 20, 18 (leads), 16, 13, 12. Nothing in between; the footer keeps its own 14px links.
 
-Beside a graphic, the headline stands
-in the left column with the words (see "Side by side").
+Beside a graphic, the headline stands in the left column with the words (see "Side by side").
 
 Text is left aligned. In a side by side section the words are centred on the graphic; elsewhere text beside a panel starts at the panel's top.
 
@@ -105,7 +137,8 @@ Text is left aligned. In a side by side section the words are centred on the gra
 |---|---|---|
 | Above and below a section | 96 | 64 |
 | Headline block to content | 48 | 32 |
-| Eyebrow to headline, headline to lead, lead to link | 16, 24, 14 | same |
+| Eyebrow to headline, headline to lead line | 16, 24 | 12, 16 |
+| Lead line to a figure, list or second sentence under it | 32 | 32 |
 | Inside a panel or card | 32 | 24 |
 | Between cards | 24 | 12 to 24 |
 | Side of the screen | 40 | 40 tablet, 20 phone |
@@ -175,14 +208,15 @@ The order and the look of every stage page, from AI strategy. A page leaves out 
 | The problem | three cells between hairlines (number 13, name 24, sentence 16), then a row of facts (40, words 16), then one closing line in 24 without a side bar | one white card, its three parts between hairlines; facts in two columns at 32 |
 | Where leaders start | rows with one hairline each: number, name 24, sentence 16 | rows that open, then the matching way to start on a white card |
 | MOVE steps | four letters in a row, this page's step in blue | the same, stacked |
-| The engagement | headline across the full width; below it the words on the left and a quiet `#F1F6FF` panel with the questions on the right, both ending on one line. The questions are plain 16px sentences, never bold | the words, then the same quiet panel |
-| How it runs | Phases | Phases, with the sample below |
+| The engagement | headline and lead line across the full width; below them the words on the left and a quiet `#F1F6FF` panel with the questions on the right, both ending on one line. The questions are plain 16px sentences, never bold | the words, then the same quiet panel |
+| How it runs | Phases, or on pages with named steps the four columns under one line (Steps) | Phases, with the sample below; steps one at a time on a white card |
+| Words with a graphic | side by side: words left, the graphic on a white card right | the words, then the graphic |
 | What we do | tabs on the sky gradient, the page's one core section | rows that open |
 | Ways to start | one white card, three columns between hairlines, the top row on `#F7F8FB`; names 24 | part of "Where leaders start" |
 | Outcomes | the sample on its white card, what the client leaves with as rows; then the Picker across the full width | the same, stacked |
 | White paper | one wide panel, straight before Why Rokkun | the same, stacked |
 | Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | a plain white panel, the record on `#C9D9FF` |
-| Questions | headline and the fit card left, the questions right | rows that open |
+| Questions | headline, lead line and link stay in place left, the questions pass on the right; the fit card below both, in two columns | rows that open |
 | Next step | white card over the field of squares | the same |
 
 Panels that step up in blue strength are no longer used (Akshay, 24 Dec 2026: too blue).
@@ -200,8 +234,9 @@ A panel that only holds text to read is the quiet `#F1F6FF`.
 1. `npm run typecheck`, `lint`, `check:rules`, `check:links`, `check:seo`, and the page's own tests.
 2. List every text size on the page. Desktop 10 at most, phone 9 at most, all from the table under Type.
 3. Look at every section at 1440, 1024, 768, 390 and 320, and open everything that opens: no movement, no sideways scroll.
-4. Read it once from top to bottom: no message twice, no lead line over four lines, no price in a line about time.
-5. Speed (Lighthouse) at least 0.9. Anything that moves starts after the page has loaded.
+4. Put it next to staging, section by section: nothing missing, no text shorter, nothing less polished. Go through "Corrections" line by line.
+5. Read it once from top to bottom: no message twice, no price in a line about time.
+6. Speed (Lighthouse) at least 0.9. Anything that moves starts after the page has loaded.
 
 ## Words
 
