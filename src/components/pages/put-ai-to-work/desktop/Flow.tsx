@@ -8,14 +8,14 @@ export default function Flow() {
     <section className="sec" id="flow">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "680px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.flow.design}
             </p>
             <h2 className="h2" data-rv="">{c.flow.notEverythingNeedsAn}
             </h2>
-          </div>{" "}
-          <p data-rv="">{c.flow.weSplitTheWork}
+          </div>
+          <p className="st-lead" data-rv="">{c.flow.weSplitTheWork}
           </p>
         </div>{" "}
         <div className="bmd-w" data-rv="">
@@ -110,11 +110,9 @@ export default function Flow() {
                 </div>
               </div>
             </div>{" "}
+            <p className="bmd-f" id="bmdf" />
           </div>
         </div>{" "}
-        <p className="bmd-f" id="bmdf" data-rv="" />{" "}
-        <p className="wf-note" data-rv="">{c.flow.everyBuildStartsFrom}
-        </p>{" "}
         <div className="p5-l" data-stagger="">
           <p>
             <b>{c.flow.rules}
@@ -129,6 +127,8 @@ export default function Flow() {
             </b>{" "}{c.flow.onlyWhereTheNext}
           </p>
         </div>{" "}
+        <p className="wf-note" data-rv="">{c.flow.everyBuildStartsFrom}
+        </p>{" "}
       </div>{" "}
     </section>
   );

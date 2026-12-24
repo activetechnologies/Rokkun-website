@@ -8,16 +8,14 @@ export default function Decide() {
     <section className="sec" id="decide">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead dch">
+        <div className="head st-head">
           <div>
             <p className="eb" data-rv="">{c.decide.decide}
             </p>
             <h2 className="h2" data-rv="">{c.decide.atTheEndA}
             </h2>
           </div>
-          <p data-rv="">
-            <span className="dc-dr">{c.decide.thePilotsResultsAre}
-            </span>
+          <p className="st-lead" data-rv="">{c.decide.thePilotsResultsAre}
           </p>
         </div>{" "}
         <div className="dfork" data-rv="">{" "}
@@ -56,13 +54,6 @@ export default function Decide() {
             </div>
           </div>{" "}
           <svg className="df-l" aria-hidden="true">
-            <defs>
-              <linearGradient id="dfg" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#F2C894" />
-                <stop offset=".5" stopColor="#7FD0D8" />
-                <stop offset="1" stopColor="#386AF8" />
-              </linearGradient>
-            </defs>
             <path className="b1" />
             <path className="b2" />
             <path className="p1" />
@@ -199,7 +190,7 @@ export default function Decide() {
               <h4>{c.decide.whatComesNext}
               </h4>
               <p>{c.decide.rolloutToMoreTeams}{" "}
-                <a className="fq-il" href="/ai-transformation/run-and-scale">{c.decide.runAndScale}
+                <a className="rk-il" href="/ai-transformation/run-and-scale">{c.decide.runAndScale}
                 </a>{"."}
               </p>
             </div>

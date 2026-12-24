@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Flow() {
   return (
-    <section className="s gy" id="flow" data-ch="Design">{" "}
+    <section className="s wh" id="flow" data-ch="Design">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.flow.design}
           </span>
           <h2 className="h2 kt">{c.flow.notEverythingNeedsAn}
           </h2>
-          <p className="ld rv">{c.flow.weSplitTheWork}
+          <p className="ld rv st-lead">{c.flow.weSplitTheWork}
           </p>
         </div>{" "}
         <div className="wf rv" id="wf">{" "}
