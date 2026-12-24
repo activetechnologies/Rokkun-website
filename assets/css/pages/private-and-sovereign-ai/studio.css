@@ -199,8 +199,8 @@ html.v-m body #lyzr .lzm-c li{padding:12px 0;border-color:var(--ln)}
 html.v-m body #lyzr .lzm-c li span{margin-top:4px;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-m body #lyzr .lzm-n{max-width:none;margin-top:32px;padding:20px 0;border:solid var(--ln);border-width:1px 0;font-size:16px;line-height:1.5;color:#4A5872}
 /* the next step box: the size it has on the MOVE pages, so each link stands close under its label and the label is part of the tap area */
-html.v-m body #contact .lr .nx6-k{margin:0;padding-top:2px;font-size:13px;line-height:18px;color:#3D4C68}
-html.v-m body #contact .lr .tl{position:relative;min-height:22px;line-height:22px}
+html.v-m body #contact .lr .nx6-k{margin:0;padding-top:2px;font-size:16px;line-height:20px;color:#4A5872}
+html.v-m body #contact .lr .tl{position:relative;min-height:22px;line-height:20px}
 html.v-m body #contact .lr .tl::before{content:"";position:absolute;inset:-22px 0 0}
 html.v-m body #cases .rkc-b h3{font-size:24px;letter-spacing:-.03em}
 html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
