@@ -87,6 +87,7 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
       <JsonLd route={route} description={description} title={meta.title} />
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}
       {studio && <script src={asset('ds/st-nav.js')} />}
+      {studio && <script src={asset('ds/st-menu.js')} />}
       <script src={asset('js/site/site.js')} />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>
