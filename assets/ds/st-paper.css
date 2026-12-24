@@ -1,0 +1,27 @@
+/* Studio theme: a page's white paper as one wide panel (src/components/shared/PaperFeature.tsx) */
+.stp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:400px;background:#EAF0FF;color:#172C50;text-decoration:none;transition:background-color .3s}
+.stp-t{display:flex;flex-direction:column;align-items:flex-start;padding:40px 48px 40px 32px}
+.stp-k{font:600 12px/1.2 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
+.stp-t>b{margin-top:16px;font:500 36px/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.stp-s{margin-top:16px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#3D4C68}
+.stp-t>small{margin-top:16px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#3D4C68}
+.stp-l{margin-top:auto;padding-top:32px;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2}
+.stp-l>span{padding-bottom:2px;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
+.stp-l>i{display:inline-block;margin-left:2px;font-style:normal;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.stp-a{position:relative;overflow:hidden;background:linear-gradient(160deg,#DAE5FF,#B7CCFF)}
+.stp-a svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.stp-a rect{transform-box:fill-box;transform-origin:0 100%;transition:transform .9s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*60ms)}
+.stp:focus-visible{outline:2px solid #386AF8;outline-offset:3px}
+@media (hover:hover){.stp:hover{background-color:#DAE5FF}
+.stp:hover .stp-l>span{background-size:100% 1.5px}
+.stp:hover .stp-l>i{transform:translateX(4px)}
+.stp:hover rect{transform:scaleY(calc(1.12 - var(--i,0)*.05))}}
+@media (max-width:980px){.stp{min-height:360px}
+.stp-t{padding:32px 24px}
+.stp-t>b{font-size:28px}}
+@media (max-width:599px){.stp{grid-template-columns:minmax(0,1fr);min-height:0}
+.stp-t{padding:24px 20px}
+.stp-t>b{font-size:26px}
+.stp-l{padding-top:24px}
+.stp-a{height:180px}}
+@media (prefers-reduced-motion:reduce){.stp,.stp *{transition:none!important}}

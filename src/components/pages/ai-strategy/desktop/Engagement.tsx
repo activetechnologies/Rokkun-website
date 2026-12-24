@@ -13,14 +13,15 @@ export default function Engagement() {
           </p>{" "}
           <h2 className="h2" data-rv="">{c.engagement.aFixedScopeEngagement}
           </h2>{" "}
-          <p className="rk-lead" data-rv="" style={{ "margin": "24px 0 0", "lineHeight": "1.65" }}>{c.engagement.aIStrategyTypicallyRuns}
+          <p className="rk-lead" data-rv="" >{c.engagement.aIStrategyTypicallyRuns}
+          </p>{" "}
+          <p className="st-t" data-rv="">{c.engagement.ledBy}
           </p>{" "}
           <p className="lb" data-rv="" style={{ "margin": "32px 0 12px" }}>{c.engagement.whatItIsNot}
           </p>{" "}
           <div id="nots" data-stagger="" />{" "}
         </div>{" "}
         <div className="card" data-rv="" style={{ "flex": "1 1 480px", "padding": "36px 40px", "position": "relative", "overflow": "hidden" }} data-in="">{" "}
-          <span className="gl" aria-hidden="true" />{" "}
           <p className="lb" style={{ "margin": "0 0 8px" }}>{c.engagement.togetherWithYourLeadership}
           </p>{" "}
           <div id="qs" />{" "}

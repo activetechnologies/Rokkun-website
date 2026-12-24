@@ -5,12 +5,13 @@ import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Gap from './desktop/Gap';
 import Situations from './desktop/Situations';
+import Move from './desktop/Move';
 import Engagement from './desktop/Engagement';
 import Method from './desktop/Method';
 import Offer from './desktop/Offer';
 import Ways from './desktop/Ways';
 import Outcomes from './desktop/Outcomes';
-import Path from './desktop/Path';
+import Paper from './desktop/Paper';
 import Rokkun from './desktop/Rokkun';
 import Faq from './desktop/Faq';
 import Contact from './desktop/Contact';
@@ -25,12 +26,13 @@ export function DesktopPart0() {
       <Pnav />
       <Gap />
       <Situations />
+      <Move />
       <Engagement />
       <Method />
       <Offer />
       <Ways />
       <Outcomes />
-      <Path />
+      <Paper />
       <Rokkun />
       <Faq />
       <Contact />

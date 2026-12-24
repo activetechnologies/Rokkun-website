@@ -1,6 +1,0 @@
-.hx h1 .hl,.hx h1 .hl span{font-style:normal!important}
-/* Homepage hero, brighter morning sky v2 (9 Dec 2026): same layout, columns and motion; white base, softer warm corner */
-.hx-bg{background:radial-gradient(50% 70% at 0% 75%,#B4EEF2 0%,transparent 70%),radial-gradient(34% 44% at 22% 0%,#FFF1DF 0%,transparent 70%),radial-gradient(45% 60% at 55% 0%,#B3CEFF 0%,transparent 72%),radial-gradient(58% 78% at 99% 14%,#6E9AFC 0%,transparent 72%),radial-gradient(36% 46% at 76% 70%,#C2D7FF 0%,transparent 75%),linear-gradient(180deg,#FFFFFF 0%,#F3F7FF 100%)!important}
-.hx-glass polygon:nth-child(1){fill-opacity:.34;stroke-opacity:.2}
-.hx-glass g:nth-child(even) polygon:nth-child(1){fill-opacity:.24}
-.hx-glass polygon:nth-child(2){fill-opacity:.95}

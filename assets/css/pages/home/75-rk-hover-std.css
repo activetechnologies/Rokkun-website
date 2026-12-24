@@ -1,3 +1,0 @@
-/* hover on white bands: rgba(255,255,255,.75) is invisible on white, use #F7F8FB (same as inner pages) */
-html body .lg-cell:hover,html body #edge .wk-fc:hover,html body .wk-ct:hover,html body #outcome .pl-cell:hover .pl-front{background:#F7F8FB!important}
-html body #edge .wk-fc,html body .wk-ct,html body .lg-cell,html body #outcome .pl-front{transition:background .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}

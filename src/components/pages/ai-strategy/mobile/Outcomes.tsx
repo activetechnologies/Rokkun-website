@@ -38,13 +38,8 @@ export default function Outcomes() {
             </span>
             <p id="rlt" aria-live="polite">{c.outcomes.whereAIMovesThe}
             </p>
-            <span className="seat-h">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M8 2v12M5 5l3-3 3 3M5 11l3 3 3-3" />
-              </svg>{c.outcomes.scrollToChangeRole}
-            </span>
           </div>{" "}
-        </div>{" "}
+          </div>{" "}
         <div className="kit al" id="kit">{" "}
           <div className="kit-h">
             <span className="lab">{c.outcomes.everyEngagementDelivers}
@@ -125,78 +120,6 @@ export default function Outcomes() {
           </ul>{" "}
           <p className="own">{c.outcomes.everyOutputIsYours}
           </p>{" "}
-        </div>{" "}
-        <div className="path rv" id="path">{" "}
-          <h3>{c.outcomes.thenEachStageIs}
-          </h3>
-          <p>{c.outcomes.youDecideWhoBuilds}
-          </p>{" "}
-          <div className="lad" id="lad">
-            <span className="lad-f" aria-hidden="true" />{" "}
-            <button type="button" className="on" data-g="<b>Strategy.</b> Where you are now. Ends with an approved investment case.">
-              <span className="dt" />
-              <span>{c.path.strategy}
-              </span>
-            </button>{" "}
-            <button type="button" data-g="<b>Readiness.</b> Starts once the strategy is approved.">
-              <span className="dt" />
-              <span>{c.path.readiness}
-              </span>
-            </button>{" "}
-            <button type="button" data-g="<b>Put AI to work.</b> Starts once readiness is confirmed.">
-              <span className="dt" />
-              <span>{c.path.putAIToWork}
-              </span>
-            </button>{" "}
-            <button type="button" data-g="<b>Run and scale.</b> Only once ROI is proven against the baseline.">
-              <span className="dt" />
-              <span>{c.path.runAndScale}
-              </span>
-            </button>{" "}
-          </div>{" "}
-          <p className="lad-g" id="ladg" aria-live="polite">
-            <b>{c.outcomes.strategy}
-            </b>{" "}{c.outcomes.whereYouAreNow}
-          </p>{" "}
-          <div className="xp" id="xp">
-            <button type="button" aria-expanded="false" aria-controls="skc">{c.path.whatSkippingStrategyUsually}
-              <i className="pm" aria-hidden="true" />
-            </button>
-            <div className="cl" id="skc">
-              <div>
-                <ul>{" "}
-                  <li>
-                    <span className="x">
-                      <svg viewBox="0 0 12 12">
-                        <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                      </svg>
-                    </span>{c.outcomes.monthsOfEngineeringOn}
-                  </li>{" "}
-                  <li>
-                    <span className="x">
-                      <svg viewBox="0 0 12 12">
-                        <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                      </svg>
-                    </span>{c.outcomes.aPilotThatWorks}
-                  </li>{" "}
-                  <li>
-                    <span className="x">
-                      <svg viewBox="0 0 12 12">
-                        <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                      </svg>
-                    </span>{c.outcomes.inferenceAndMaintenanceCosts}
-                  </li>{" "}
-                  <li>
-                    <span className="x">
-                      <svg viewBox="0 0 12 12">
-                        <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" />
-                      </svg>
-                    </span>{c.outcomes.competingInitiativesEachFunded}
-                  </li>{" "}
-                </ul>
-              </div>
-            </div>
-          </div>{" "}
         </div>{" "}
       </div>{" "}
     </section>

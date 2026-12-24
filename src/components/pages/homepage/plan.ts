@@ -5,7 +5,7 @@ export const plan: PagePlan = {
   theme: 'studio',
   head: [
     { kind: 'ext-css', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap' },
-    { kind: 'css', src: 'css/pages/home/07-rk-nav-css.css' },
+    { kind: 'css', src: 'css/pages/homepage/07-rk-nav.css' },
     { kind: 'css', src: 'ds/rk-foot.css' },
     { kind: 'css', src: 'ds/btn-hover-6f4a.css' },
     { kind: 'css', src: 'css/pages/homepage/01-base.css' },
@@ -25,7 +25,7 @@ export const plan: PagePlan = {
     { kind: 'footer' },
     { kind: 'js', src: 'ds/rk-nav.js' },
     { kind: 'js', src: 'ds/btn-hover-6f4a.js' },
-    { kind: 'js', src: 'js/pages/homepage/11-field.js' },
+    { kind: 'js', src: 'ds/st-field.js' },
     { kind: 'js', src: 'js/pages/homepage/12-page.js' },
     { kind: 'js', src: 'js/pages/homepage/13-move.js' },
     { kind: 'js', src: 'js/pages/homepage/14-startups.js' },

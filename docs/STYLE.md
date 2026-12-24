@@ -6,10 +6,16 @@ backgrounds follow this file. Where it differs from older rules, this file wins 
 
 ## How a page joins
 
-1. Set `theme: 'studio'` in the page's `plan.ts`. The shell then loads `assets/ds/st-theme.css` (corners, buttons, footer) and
+1. Set `theme: 'studio'` in the page's `plan.ts`. The shell then loads `assets/ds/st-theme.css` (buttons, footer) and
    `assets/ds/st-nav.js` (header and menu), and closes the footer with the large wordmark.
-2. Put the page's own changes in `assets/css/pages/<id>/studio.css`, last in the plan.
-3. Add the page to `STUDIO` in `tests/standards.spec.ts`, which measures it against this file.
+2. At the end of the plan's body add `ds/st-inner.css`: square corners, white sections, headline sizes, blue lines, Why Rokkun, the
+   questions, the white paper row and the next step, the same on every inner page.
+3. What we do: use `src/components/shared/StudioTabs.tsx` with `ds/st-tabs.css` and `ds/st-tabs.js`, inside a section with the class
+   `st-core` (the sky gradient). The page brings its words and one picture per tab: `Ranking`, `Steps` or `Base`.
+4. Put what only this page has in `assets/css/pages/<id>/studio.css`, after the shared files.
+5. Add the page to `STUDIO` in `tests/standards.spec.ts`, which measures it against this file.
+
+First page done: AI strategy. Use it as the example.
 
 ## Character
 
@@ -23,7 +29,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 | Role | Background | Homepage | Inner pages |
 |---|---|---|---|
 | Core section, exactly one | Sky gradient: `#D4E8FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right | For tech startups | What we do (What we build on the engineering pages) |
-| Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | The section with the page's proof or outcomes, in the lower half |
+| Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | Why Rokkun, with the facts |
 | Everything else | White | | |
 
 - At least one white section lies between the two coloured ones.
@@ -71,7 +77,10 @@ Space Grotesk 500 for headlines, names and lead lines. Inter 400 for sentences, 
 | Sentences, list points, links | 16 | 16 | 16 |
 | Labels, notes | 13 | 13 | 13 |
 | Eyebrow, capitals, 2px letter spacing | 12 | 12 | 12 |
-| Facts: number and words | 40 and 15 | 40 and 15 | 26 and 13 |
+| Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 and 13 |
+
+The lead line beside a headline is Space Grotesk 500 in navy. A headline that would need three lines runs across the full width,
+with the words and the panel starting on one line below it.
 
 Text is left aligned. Text beside a panel starts at the panel's top, never centred against it.
 
@@ -104,19 +113,31 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
 
+Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
+
+Inner page hero: the homepage's bands of light in the pale sky colours (`data-field="sky"`, `ds/st-field.js`), leaning gently with the mouse.
+
+Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row. Tabs still change only by click.
+
 Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Everything that moves has a still version for people who ask for
 less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the page, also after a click on a tab or the menu.
 
 ## Components
 
 - **Button:** one label, one arrow square. Blue; white on the deep blue hero.
+- **Tabs of every kind:** the first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do. In the homepage's case studies the results stand under the picture in two lines (figure, caption) and the industry stands above the story's headline.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
 - **Startup tabs** (saved for inner pages, What we do): a row of joined tabs over one white panel on the sky gradient. Square, the open
-  tab white, the others tinted sky, a 2px blue line on the open tab.
+  tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
+  edge. On phones and tablets the tabs become rows that open.
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each.
+- **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`). Only the link at the foot of a step is clickable.
+- **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
+- **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
+- **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
-- **Next step:** a white card with headline left, text and button right.
+- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on stage pages (`ds/st-squares.js`). No bars.
 
 ## Words
 

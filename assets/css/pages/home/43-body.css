@@ -1,4 +1,0 @@
-/* industries rail: same as Why Rokkun — faint full-height track, gradient fill grows to the selected row */
-#industries .il-list{position:relative}
-#industries .il-list::before{content:"";position:absolute;left:0;top:var(--il-t,0);bottom:0;width:2px;border-radius:2px;background:rgba(23,44,80,.08);z-index:0}
-#industries .il-slider{z-index:1;width:2px!important;border-radius:2px!important;background:linear-gradient(180deg,#F5B97A 0%,#9F9BF0 50%,#386AF8 100%)!important;transition:height .6s cubic-bezier(0.22,1,0.36,1),top .6s cubic-bezier(0.22,1,0.36,1)!important}

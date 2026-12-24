@@ -42,6 +42,8 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
   const route = routeById(routeId);
   const url = SITE_URL + route.path;
   const description = meta.description || route.summary;
+  // the theme must come after the page's own stylesheets; the older pages load some of theirs in the body
+  const themeLast = plan.theme === 'studio' && plan.body.some((it) => it.kind === 'css');
   const body = (it: BodyItem, i: number): ReactNode => {
     switch (it.kind) {
       case 'header': return <SiteHeader key={i} fixed={it.fixed} deep={it.deep} />;
@@ -76,10 +78,11 @@ export default function PageShell({ routeId, meta, plan, desktop, mobile, single
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {plan.head.map(headItem)}
         <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />
-        {plan.theme === 'studio' && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
+        {plan.theme === 'studio' && !themeLast && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {plan.body.map(body)}
+      {themeLast && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
       {plan.theme === 'studio' && <script src={asset('ds/st-nav.js')} />}
       <script src={asset('js/site/site.js')} />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}

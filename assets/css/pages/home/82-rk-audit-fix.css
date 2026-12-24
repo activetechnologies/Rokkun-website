@@ -1,4 +1,0 @@
-/* hero headline: two lines as the design intends (navy line, then blue line) */
-html body .hx h1 .hl{display:block}
-/* header sits inside the column guides: logo and CTA align with the 1080px content edges */
-@media(min-width:1240px){html body .rk-hd{padding-left:calc((100% - 1080px)/2)!important;padding-right:calc((100% - 1080px)/2)!important}}

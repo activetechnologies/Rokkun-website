@@ -1,4 +1,0 @@
-/* One bold call-to-action style site-wide: flat navy, Rokkun blue on hover */
-a.btn,.nx-btn{background:#172C50!important;color:#FFFFFF!important;font-weight:600!important;border:0!important;border-radius:10px!important;box-shadow:none!important;transition:background .2s ease!important}
-a.btn:hover,.nx-btn:hover{background:#386AF8!important}
-a.btn:focus-visible,.nx-btn:focus-visible{outline:3px solid rgba(56,106,248,.35);outline-offset:3px}
