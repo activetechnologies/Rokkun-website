@@ -10,7 +10,7 @@ backgrounds follow this file. Where it differs from older rules, this file wins 
    `assets/ds/st-nav.js` (header and menu), and closes the footer with the large wordmark.
 2. At the end of the plan's body add `ds/st-inner.css`: square corners, white sections, headline sizes, blue lines, Why Rokkun, the
    questions, the white paper row and the next step, the same on every inner page. Then the shared pieces the page uses, each with
-   its own files: `st-drift.css` (banner), `st-move` (MOVE steps), `st-phases`, `st-picker`, `st-paper.css`, `st-squares.js` (next step).
+   its own files: `st-drift.css` (banner), `st-move` (MOVE steps), `st-phases`, `st-picker`, `st-paper.css`, `st-mosaic.js` (next step).
 3. What we do: use `src/components/shared/StudioTabs.tsx` with `ds/st-tabs.css` and `ds/st-tabs.js`, inside a section with the class
    `st-core` (the sky gradient). The page brings its words and one picture per tab: `Ranking`, `Steps` or `Base`.
 4. Two more shared files, last, after the page's own `studio.css`: `ds/st-lead.css` (put the class `st-lead` on every lead line and `st-head` on
@@ -26,6 +26,9 @@ after the other `st-` files and before the page's `studio.css`. When a page need
 Second page: Data and systems (approved 24 Dec 2026). Use it as the example for a page that has its own graphics. The sections, their
 order, the full text and the graphics stay as they are on staging; only colours, type, corners, lines and spacing change. It has no MOVE
 section: one line in the banner says which step this is.
+
+What it shares with other pages is in `ds/st-graphic.css`: the `--ds-` values, the step in the banner (`.ds-step`), words left and graphic right
+(`.ds-g`, `.ds-w`, `.ds-stage card`) and the Rokkun ONICX™ graphic. Load it straight before the page's `studio.css`.
 
 Next: Put AI to work, and Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
 
@@ -80,7 +83,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
 - Hero: deep ribbed blue on the homepage only. Inner pages have a flat banner in one very pale cream (`#FFFBF1`):
   no ribs, no gradient. The mustard before it was too bright (Akshay, 24 Dec 2026). The whole colour turns slowly towards pale apricot (`#FDF1E2` at half strength) and back (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
-- Closing section: white, with the page's own faint pattern behind a white card. Footer: pale sky on every page.
+- Closing section: white, with a faint pattern behind a white card: the data mosaic on every MOVE page. Footer: pale sky on every page.
 
 ## Colour
 
@@ -198,7 +201,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Phones and tablets:** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
-- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, small squares that swell in waves on stage pages (`ds/st-squares.js`). No bars.
+- **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, the data mosaic on the four MOVE pages (`ds/st-mosaic.js`): tiles in cream and pale cyan at the edges, blue towards the card. It is the one from staging, with square corners, the same on every MOVE page (Akshay, 24 Dec 2026). No bars.
 
 ## The inner page, section by section
 
@@ -219,7 +222,7 @@ The order and the look of every stage page, from AI strategy. A page leaves out 
 | White paper | one wide panel, straight before Why Rokkun | the same, stacked |
 | Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | a plain white panel, the record on `#C9D9FF` |
 | Questions | headline, lead line and link stay in place left, the questions pass on the right; the fit card below both, in two columns | rows that open |
-| Next step | white card over the field of squares | the same |
+| Next step | white card over the data mosaic | the same |
 
 Panels that step up in blue strength are no longer used (Akshay, 24 Dec 2026: too blue).
 A panel that only holds text to read is the quiet `#F1F6FF`.
