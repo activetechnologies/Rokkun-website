@@ -19,7 +19,7 @@ export default function Top() {
               </span>
             </i>
           </h1>{" "}
-          <p className="lead" data-rv="">{c.top.findWhereAIPays}
+          <p className="lead st-lead" data-rv="">{c.top.findWhereAIPays}
           </p>{" "}
           <div style={{ "display": "flex", "gap": "32px", "flexWrap": "wrap", "alignItems": "center" }} data-rv="">{" "}
             <a href="/contact" className="btn">

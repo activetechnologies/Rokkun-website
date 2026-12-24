@@ -7,7 +7,7 @@ export default function Ways() {
   return (
     <section className="sec grey" id="ways">{" "}
       <div className="wrap">{" "}
-        <div className="head">{" "}
+        <div className="head st-head">{" "}
           <div>
             <p className="eb" data-rv="">{c.ways.whereToStart}
             </p>

@@ -9,14 +9,14 @@ export default function Offer() {
   return (
     <section className="sec st-core" id="offer">{" "}
       <div className="wrap">{" "}
-        <div className="head">{" "}
+        <div className="head st-head">{" "}
           <div style={{ "maxWidth": "720px" }}>
             <p className="eb" data-rv="">{c.offer.whatWeDo}
             </p>
             <h2 className="h2 xl" data-rv="">{c.offer.threeOfferingsTogetherA}
             </h2>
           </div>{" "}
-          <p data-rv="" style={{ "color": "var(--ink)", "maxWidth": "360px" }}>{c.offer.mostClientsTakeAll}
+          <p className="st-lead" data-rv="">{c.offer.mostClientsTakeAll}
           </p>{" "}
         </div>{" "}
         <OfferTabs />

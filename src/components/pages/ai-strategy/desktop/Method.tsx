@@ -11,7 +11,7 @@ export default function Method() {
       <div className="wrap">
         <p className="eb" data-rv="">{c.ourMethod}</p>
         <h2 className="h2 phz-h">{c.headline}</h2>
-        <div data-rv=""><MeasurePhases id="mpd" lead={<p className="rk-lead">{c.mostAIStrategiesStop}</p>} /></div>
+        <div data-rv=""><MeasurePhases id="mpd" lead={<p className="rk-lead st-lead">{c.mostAIStrategiesStop}</p>} /></div>
       </div>
     </section>
   );
