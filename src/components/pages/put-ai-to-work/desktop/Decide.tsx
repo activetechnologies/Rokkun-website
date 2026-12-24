@@ -190,7 +190,7 @@ export default function Decide() {
               <h4>{c.decide.whatComesNext}
               </h4>
               <p>{c.decide.rolloutToMoreTeams}{" "}
-                <a className="fq-il" href="/ai-transformation/run-and-scale">{c.decide.runAndScale}
+                <a className="rk-il" href="/ai-transformation/run-and-scale">{c.decide.runAndScale}
                 </a>{"."}
               </p>
             </div>
