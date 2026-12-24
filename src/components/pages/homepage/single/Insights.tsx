@@ -15,6 +15,8 @@ export default function Insights() {
           <h2 id="ih">{c.insights.worthReadingBefore}{" "}
             <br />{c.insights.yourNextAIDecision}
           </h2>
+        </div>
+        <div className="st-side">
           <p className="lead st-lead">{c.insights.shortPapersOnWhat}
           </p>
           <a className="lk" href={href('white-papers')}>

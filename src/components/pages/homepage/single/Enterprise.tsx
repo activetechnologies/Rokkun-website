@@ -178,6 +178,16 @@ export default function Enterprise() {
             </a>
           </li>
         </ol>
+        <div className="obl">
+          <p>{c.enterprise.payForValue}
+          </p>
+          <a className="lk" href={href('how-we-work', 'obp')}>
+            <span>{c.enterprise.outcomeBasedPricing}
+            </span>{" "}
+            <b aria-hidden="true">{"→"}
+            </b>
+          </a>
+        </div>
       </div>
     </section>
   );
