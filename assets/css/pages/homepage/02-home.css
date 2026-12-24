@@ -189,8 +189,7 @@
 /* proof: independent checks and what goes back into the work */
 @media (max-width:1240px){.wh{padding-inline:var(--px)}}
 @media (max-width:980px){.wh{grid-template-columns:minmax(0,1fr);padding-block:64px 36px}}
-@media (max-width:640px){.B .wh h2{font-size:clamp(28px,8.4vw,32px)}
-}
+@media (max-width:640px){.B .wh h2{font-size:clamp(28px,8.4vw,32px)}}
 /* findings */.bar{display:block;height:44px;margin-top:22px;background:linear-gradient(90deg,var(--c) var(--v),#DFE6F3 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 60%,transparent 60% 100%) 0 0/2% 100%;mask:repeating-linear-gradient(90deg,#000 0 60%,transparent 60% 100%) 0 0/2% 100%}
 /* closing */
 @media (max-width:1240px){.B>section::before{display:none}
@@ -307,8 +306,7 @@ details>div{padding:0 14px 20px}}
 @media (max-width:900px){.hrow{grid-template-columns:minmax(0,1fr);gap:14px}
 .B .rate{justify-self:start;align-items:flex-start;text-align:left}}
 @media (max-width:599px){.B .hero h1{font-size:min(10.6vw,42px);line-height:1.08;text-wrap:balance}
-.B .hero h1 span{text-wrap:balance}
-}
+.B .hero h1 span{text-wrap:balance}}
 /* page frame, as on the staging homepage: two faint upright lines, and one dashed line across the content between sections */
 .B,.say.lite{--ln:rgba(23,44,80,.1)}
 .B>section:is(.wall,.say,.ent,.sta,.cs,.why,.ins)::before{border-color:rgba(23,44,80,.06)}
@@ -350,12 +348,12 @@ details>div{padding:0 14px 20px}}
 .B .csh h2{font-size:clamp(40px,4.7vw,52px);line-height:1.12;letter-spacing:-.03em}
 .csh h2 span{display:block}
 .fr{position:relative}
-.se{position:relative;display:grid;grid-template-columns:calc(100%/3) minmax(0,1fr)}
+.se{position:relative;display:grid;grid-template-columns:calc((100% + 16px)/3) minmax(0,1fr)}
 .se+.se{margin-top:56px}
 .pc{position:relative;height:560px;background:#fff}
 .pc::after{content:"";position:absolute;inset:0;border:1px solid rgba(23,44,80,.14);pointer-events:none}
 .zm{height:100%}
-.dv,.pg{display:none}
+.dv{display:none}
 .tx{display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;z-index:2}
 .tx>div:first-child{padding-right:40px}
 .tx>div{display:flex;flex-direction:column;align-items:flex-start}
@@ -403,22 +401,6 @@ details>div{padding:0 14px 20px}}
 .pin .tl::after{display:none}
 .pin .tl .lk{color:#143DB2}
 .pin .tl .cr{display:none}
-.pin .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(23,44,80,.14);border-bottom:1px solid rgba(23,44,80,.14);margin-top:-1px;position:relative;z-index:3}
-.pg button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:20px 28px 22px;border:0;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
-.pg button+button{border-left:1px solid rgba(23,44,80,.12)}
-.pg i{position:absolute;inset:0;background:#FFC44D;clip-path:inset(0 100% 0 0);will-change:clip-path}
-.pg button:nth-child(2) i{background:#BFEBF5}
-.pg button:nth-child(3) i{background:#DCE8FF}
-.pg span{position:relative;display:block;transition:transform .4s var(--E)}
-.gx{font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
-.pg .on .gx{color:var(--ink)}
-.rsl b{display:block;margin-top:6px;font:500 40px/1.15 var(--sg);letter-spacing:-.035em}
-.rsl em{display:block;margin-top:4px;font:400 15px/1.5 Inter,Arial,sans-serif}
-.rsl.soon b{font-size:24px;line-height:46px;letter-spacing:-.6px;color:#4A5872}
-.pg button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
-.pg button:hover::after{transform:none}
-.pg button:not(.on):hover span{transform:translateX(4px)}
-.pg button:focus-visible{outline:2px solid #386AF8;outline-offset:-4px}
 .pin.tall .se{display:block}
 .pin.tall .pc{height:var(--ry)}
 .pin.tall .tx{position:absolute;left:0;top:var(--ry);width:100%;justify-content:flex-end}
@@ -438,9 +420,6 @@ details>div{padding:0 14px 20px}}
 .tx .tl{padding:22px 24px 20px}
 .B .pin .tx h3{font-size:28px}
 .pin .tx .tl{padding:0 28px 28px 0}
-.pg button{padding:18px 20px 20px}
-.rsl b{font-size:34px}
-.rsl.soon b{font-size:22px;line-height:39px}
 .B .tx h3{font-size:28px;letter-spacing:-.7px}}
 @media (max-width:980px){.csh{grid-template-columns:minmax(0,1fr)}
 .se{display:flex;flex-direction:column-reverse}
@@ -468,10 +447,6 @@ details>div{padding:0 14px 20px}}
 .pin.tall .tx{position:absolute;left:0;top:var(--ry);width:100%;justify-content:flex-end}}
 @media (max-width:640px){.pin .tx .tl{display:flex;flex-direction:column;align-items:flex-start;padding:14px 0 20px}
 .pin .tl .cr{display:block;margin:0 0 10px;padding-top:14px;border-top:1px solid var(--ln)}
-.B .pin .tx h3{font-size:24px}
-.rsl{display:none!important}
-.pin .pg{grid-template-columns:1.2fr .95fr 1.05fr}
-.pg button{min-height:56px;justify-content:center;padding:8px 4px 8px 12px}
-.gx{font-size:13px;line-height:1.3;color:var(--ink)}}
+.B .pin .tx h3{font-size:24px}}
 /* square corners everywhere */
 html body *,html body *::before,html body *::after,html body a.btn.btn,html body a.btn.btn::before{border-radius:0!important}

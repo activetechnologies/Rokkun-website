@@ -289,6 +289,12 @@ export default function Work() {
               <i aria-hidden="true" />
               <span className="gx">{c.work.manufacturing}
               </span>
+              <span className="vc">{c.work.viewCase}
+                <b aria-hidden="true">{"→"}
+                </b>
+              </span>
+              <span className="nw">{c.work.nowShowing}
+              </span>
               <span className="rsl">
                 <b>{c.work.s19To10}
                 </b>
@@ -300,6 +306,12 @@ export default function Work() {
               <i aria-hidden="true" />
               <span className="gx">{c.work.financialServices}
               </span>
+              <span className="vc">{c.work.viewCase}
+                <b aria-hidden="true">{"→"}
+                </b>
+              </span>
+              <span className="nw">{c.work.nowShowing}
+              </span>
               <span className="rsl">
                 <b>{c.work.s40}
                 </b>
@@ -310,6 +322,12 @@ export default function Work() {
             <button type="button">
               <i aria-hidden="true" />
               <span className="gx">{c.work.recruitment}
+              </span>
+              <span className="vc">{c.work.viewCase}
+                <b aria-hidden="true">{"→"}
+                </b>
+              </span>
+              <span className="nw">{c.work.nowShowing}
               </span>
               <span className="rsl soon">
                 <b>{c.work.resultToCome}

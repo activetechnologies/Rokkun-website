@@ -200,6 +200,8 @@ export const content = {
       candidate: "Candidate",
       whatTheRoleNeeds: "What the role needs",
       goToACase: "Go to a case study",
+      viewCase: "View case",
+      nowShowing: "Now showing",
     },
     insights: {
       insights: "Insights",
