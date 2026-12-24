@@ -6,7 +6,7 @@ const c = content.sections;
 export default function Contact() {
   return (
     <section className="nx" id="contact" data-ch="Your next step">{" "}
-      <div className="st-ribs" aria-hidden="true"><i /></div>{" "}
+      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />{" "}
       <div className="w">
         <div className="nx-c rv">
           <span className="eb">{c.contact.yourNextStep}
