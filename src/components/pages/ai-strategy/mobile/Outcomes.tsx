@@ -1,5 +1,6 @@
 /* ai-strategy · mobile · section "outcomes". Words live in src/content/pages/ai-strategy.ts. */
-import { content } from '@/content/pages/ai-strategy';
+import Picker from '@/components/shared/Picker';
+import { content, leaders } from '@/content/pages/ai-strategy';
 
 const c = content.sections;
 
@@ -13,33 +14,6 @@ export default function Outcomes() {
           <h2 className="h2 kt">{c.outcomes.youLeaveWithA}
           </h2>
         </div>{" "}
-        <div className="seat rv" id="seat">{" "}
-          <div className="seat-w">
-            <span className="seat-l" aria-hidden="true" />
-            <div className="drum" id="drum" tabIndex={0} role="listbox" aria-label={c.outcomes.yourRole}>
-              <ul>{" "}
-                <li role="option" aria-selected="true" className="on">{c.outcomes.cEO}
-                </li>
-                <li role="option" aria-selected="false">{c.outcomes.cFO}
-                </li>
-                <li role="option" aria-selected="false">{c.outcomes.cMO}
-                </li>
-                <li role="option" aria-selected="false">{c.outcomes.cTOCIO}
-                </li>
-                <li role="option" aria-selected="false">{c.outcomes.cOO}
-                </li>
-              </ul>
-            </div>
-          </div>{" "}
-          <div className="seat-r">
-            <span className="lab">{c.outcomes.ifYoureThe}{" "}
-              <span id="rln">{c.outcomes.cEO}
-              </span>{c.outcomes.youGet}
-            </span>
-            <p id="rlt" aria-live="polite">{c.outcomes.whereAIMovesThe}
-            </p>
-          </div>{" "}
-          </div>{" "}
         <div className="kit al" id="kit">{" "}
           <div className="kit-h">
             <span className="lab">{c.outcomes.everyEngagementDelivers}
@@ -121,6 +95,7 @@ export default function Outcomes() {
           <p className="own">{c.outcomes.everyOutputIsYours}
           </p>{" "}
         </div>{" "}
+        <div className="ldr rv"><Picker id="ldm" label={c.outcomes.whatEachLeaderGets} items={leaders} /></div>{" "}
       </div>{" "}
     </section>
   );

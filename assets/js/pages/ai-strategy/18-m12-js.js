@@ -91,12 +91,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classLis
  shp.addEventListener('touchmove',function(e){if(y0===null)return;var y=e.touches[0].clientY,d=y-y0;if(d<0)d=-Math.pow(-d,.7);if(d>0&&$('#shc').scrollTop>0){y0=null;shp.classList.remove('drag');return}dy=d;last=y;lt=performance.now();shp.style.setProperty('--dy',dy+'px');sh.querySelector('.sh-bd').style.opacity=CL(1-dy/400)},{passive:true});
  shp.addEventListener('touchend',function(e){if(y0===null)return;var v=(e.changedTouches[0].clientY-last)/Math.max(1,performance.now()-lt);y0=null;shp.classList.remove('drag');sh.querySelector('.sh-bd').style.opacity='';if(dy>120||(dy>16&&v>.45))closeSheet();else shp.style.removeProperty('--dy');dy=0})})();
 
-/* ===== role drum ===== */
-(function(){var d=$('#drum');if(!d)return;var li=$$('li',d),T=['Where AI moves the P&L, with a board-ready plan.','Investment case per priority, baseline metrics, and build-and-run costs.','Where AI lifts pipeline, conversion and customer experience.','Target architecture that scales from one agent to hundreds.','Redesigned workflows with clear human review and handoff points.'],cur=0,tm,p=$('#rlt');
- function set(n){if(n===cur)return;cur=n;li.forEach(function(l,j){l.classList.toggle('on',j===n);l.setAttribute('aria-selected',j===n)});$('#rln').textContent=li[n].textContent;p.classList.add('sw');clearTimeout(tm);tm=setTimeout(function(){p.textContent=T[n];p.classList.remove('sw')},180);if(navigator.vibrate&&!RM)try{navigator.vibrate(4)}catch(e){}}
- li.forEach(function(l,j){l.addEventListener('click',function(){set(j)})});
- d.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();set(Math.max(0,Math.min(4,cur+k)))})})();
-
 /* ===== kit: ticks follow the scroll ===== */
 (function(){var k=$('#kit');if(!k)return;var li=$$('li',k),n=$('#kitn'),bar=$('.kit-p i',k),last=-1;
  function upd(c){if(c===last)return;last=c;li.forEach(function(l,j){l.classList.toggle('on',j<c)});n.textContent=c+' of '+li.length;bar.style.setProperty('--k',c/li.length)}

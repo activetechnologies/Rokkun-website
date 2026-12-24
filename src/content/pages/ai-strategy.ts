@@ -189,17 +189,7 @@ export const content = {
       investmentAndReturn: "Investment and return",
       paybackWindow: "Payback window",
       stagedRoadmap: "Staged roadmap",
-      leadershipRole: "Leadership role",
       whatEachLeaderGets: "What each leader gets",
-      yourRole: "Your role",
-      cEO: "CEO",
-      cFO: "CFO",
-      cMO: "CMO",
-      cTOCIO: "CTO / CIO",
-      cOO: "COO",
-      ifYoureThe: "If you're the",
-      youGet: ", you get",
-      whereAIMovesThe: "Where AI moves the P&L, with a board-ready plan.",
       everyEngagementDelivers: "Every engagement delivers",
       s0Of6: "0 of 6",
       aRankedUseCase: "A ranked use-case portfolio,",
@@ -442,3 +432,12 @@ export const measurePhases = {
     { title: 'One decision for the board', rows: [['Priority use case', 'Enquiry triage'], ['Investment and return', 'Costed per stage'], ['Payback window', 'Against baseline'], ['Decision', 'Fund the pilot']], note: 'What to fund first, and in what sequence.' },
   ],
 } as const;
+
+/** Defined outcomes: what each leader gets (src/components/shared/Picker.tsx) */
+export const leaders = [
+  ['CEO', 'Where AI moves the P&L, with a board-ready plan.'],
+  ['CFO', 'Investment case per priority, baseline metrics, and build-and-run costs.'],
+  ['CMO', 'Where AI lifts pipeline, conversion and customer experience.'],
+  ['CTO / CIO', 'Target architecture that scales from one agent to hundreds.'],
+  ['COO', 'Redesigned workflows with clear human review and handoff points.'],
+] as const;

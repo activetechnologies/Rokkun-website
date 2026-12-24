@@ -34,8 +34,8 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 
 - At least one white section lies between the two coloured ones.
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
-- Hero: deep ribbed blue on the homepage only. Inner pages have a flat light apricot banner (`#FFF7E6`), without ribs, over
-  which white, mustard and deeper apricot washes keep moving (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
+- Hero: deep ribbed blue on the homepage only. Inner pages have a flat banner in one light mustard (`#FFF1CF`):
+  no ribs, no gradient. The whole colour turns slowly towards light apricot and back (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
 - Closing section: white, with the page's own faint pattern behind a white card. Footer: pale sky on every page.
 
 ## Colour
@@ -119,7 +119,7 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
-Inner page hero: three soft washes moving over a flat light apricot, 11 to 17 seconds each way (`ds/st-drift.css`).
+Inner page hero: one flat colour that turns from light mustard to light apricot and back, 9 seconds each way (`ds/st-drift.css`).
 
 Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row. Tabs still change only by click.
 

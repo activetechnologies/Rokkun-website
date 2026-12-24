@@ -254,6 +254,10 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/st-picker.css"
+    },
+    {
+      "kind": "css",
       "src": "css/pages/ai-strategy/studio.css"
     },
     {
@@ -271,6 +275,10 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/st-phases.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-picker.js"
     }
   ]
 };
