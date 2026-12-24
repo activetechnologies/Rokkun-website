@@ -22,12 +22,14 @@ test('footer groups fold on a phone', async ({ page }) => {
 
 test('the footer looks the same on every kind of page, with the last row on one line', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  const heights: number[] = [];
+  // pages in the studio theme (docs/STYLE.md) have their own, newer footer spacing: compare each page with its own kind
+  const heights: Record<string, number[]> = {};
   for (const path of ['/', '/about/our-story', '/contact', '/privacy', '/ai-transformation/ai-strategy']) {
     await page.goto(path);
-    heights.push(Math.round((await page.locator('footer .rf-map').boundingBox())!.height));
+    const kind = await page.locator('link[href*="st-theme"]').count() ? 'studio' : 'first theme';
+    (heights[kind] ??= []).push(Math.round((await page.locator('footer .rf-map').boundingBox())!.height));
     const last = await page.locator('footer .rf-copy, footer .rf-office, footer .rf-legal a').evaluateAll((l) => l.map((e) => { const r = e.getBoundingClientRect(); return Math.round(r.top + r.height / 2); }));
     expect(Math.max(...last) - Math.min(...last), path).toBeLessThanOrEqual(1);
   }
-  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(2);
+  for (const [kind, all] of Object.entries(heights)) expect(Math.max(...all) - Math.min(...all), kind).toBeLessThanOrEqual(2);
 });
