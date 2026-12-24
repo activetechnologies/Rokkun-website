@@ -23,7 +23,7 @@ after the other `st-` files and before the page's `studio.css`. When a page need
 
 Second page: Data and systems (24 Dec 2026, waiting for approval). It shows how a page keeps its own graphics: the words, the layout with text beside
 the graphic, and the graphics themselves stay as they were; only colours, type, corners and stages change. A graphic stands on a blue stage (`.ds-stage`:
-sky, deep or pale), the headline runs across the full width, and the words stand beside the graphic. It has no MOVE section: one line in the banner
+sky, deep or pale), and the headline and words stand beside it. It has no MOVE section: one line in the banner
 says which step this is. These styles are the page's own until approved.
 
 ## Character
@@ -92,8 +92,8 @@ Space Grotesk 500 for headlines, names and lead lines. Inter 400 for sentences, 
 **Inner pages use fewer steps.** Desktop: 92 (hero), 52, 40 (facts), 36 (white paper, next step, open phase), 24 (names), 20 (leads), 16, 13, 12.
 Phone: the hero, 32 (headlines and facts), 28 (next step and phase names), 24, 20, 18 (leads), 16, 13, 12. Nothing in between; the footer keeps its own 14px links.
 
-The lead line beside a headline is Space Grotesk 500 in navy. A headline that would need three lines runs across the full width,
-with the words and the panel starting on one line below it.
+The lead line beside a headline is Space Grotesk 500 in navy. Beside a graphic, the headline stands
+in the left column with the words (see "Side by side").
 
 Text is left aligned. Text beside a panel starts at the panel's top, never centred against it.
 
@@ -149,7 +149,8 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Picker (`Picker.tsx`, `ds/st-picker.css`, `ds/st-picker.js`):** one short answer for each of a few choices, such as what the CEO, CFO, CMO, CTO and COO each get (approved 24 Dec 2026). The answer stands on a `#EAF0FF` panel: a 13px label, then one sentence of about ten words in the 24px name size (20 on phones). The choices are joined in one row under it, on white with hairlines, in 20px (16 on phones). The chosen one is solid button blue with white words, and the blue slides from one to the next. All answers share one height. Use it for three to five short names, one sentence each; anything longer is Phases or rows.
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
 - **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
-- **Words beside a graphic:** everything starts at the top and reads in one run: lead line, sentence, then 32px below it the figure, list or link. Nothing is pushed to the bottom of the column to line up with the graphic.
+- **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, one sentence, then 32px below it a figure, list or link if there is one. The right column holds the graphic. Columns 10 to 13, 48px apart, both starting on one line. The headline never runs above the graphic, because that leaves the left column empty.
+- **Steps (How it runs):** one flow on white. A single blue line runs through the steps, with a small square where each one starts. No coloured panels.
 - **Phones and tablets:** panels are flat blue tints (`#EAF0FF`, `#DAE5FF`, `#C9D9FF`) without shadow or side bars; lists are rows with hairlines.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.

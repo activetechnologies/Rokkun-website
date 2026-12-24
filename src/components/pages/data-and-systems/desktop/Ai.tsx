@@ -17,10 +17,10 @@ export default function Ai() {
   return (
     <section className="sec" id="ai">
       <div className="wrap">
-        <p className="eb" data-rv="">{c.builtForAI}</p>
-        <h2 className="h2" data-rv="">{c.reportsCanWaitFor}</h2>
         <div className="ds-g">
           <div className="ds-w">
+            <p className="eb" data-rv="">{c.builtForAI}</p>
+            <h2 className="h2" data-rv="">{c.reportsCanWaitFor}</h2>
             <p className="rk-lead" data-rv="">{c.aIReadsAndActs}</p>
             <p className="st-t" data-rv="">{c.aPlatformBuilt}</p>
           </div>

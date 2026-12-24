@@ -18,10 +18,10 @@ export default function Ready() {
     <section className="sec" id="ready">
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
-        <p className="eb" data-rv="">{c.whatReadyMeans}</p>
-        <h2 className="h2" data-rv="">{c.readyIsSomethingYou}</h2>
         <div className="ds-g">
           <div className="ds-w">
+            <p className="eb" data-rv="">{c.whatReadyMeans}</p>
+            <h2 className="h2" data-rv="">{c.readyIsSomethingYou}</h2>
             <p className="rk-lead" data-rv="">{c.readyDoesntMeanPerfect}</p>
             <p className="st-t" data-rv="">{c.beforeAIGoes}</p>
             <ul className="so-pts" data-stagger="">

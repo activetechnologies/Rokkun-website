@@ -3,16 +3,16 @@
 :root{--ds-d:linear-gradient(112deg,#1D4CD0,#3565F2);--ds-a:linear-gradient(90deg,#143DB2,#386AF8);--ds-b:rgba(20,61,178,.4);--ds-e:cubic-bezier(.22,1,.36,1);--ds-s:'Space Grotesk',Arial,sans-serif}
 /* banner: which step of Rokkun MOVE this is */
 .ds-step{display:inline-block;margin-left:12px;padding-left:12px;border-left:1px solid rgba(23,44,80,.4);color:#172C50}
-/* headline across the full width; under it the words on the left and the page's own graphic on the right, both ending on one line */
-@media (min-width:981px){html.v-d body section:not(#contact):not(#x):not(#y) .ds-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;margin-top:48px}
-html.v-d body section:is(#signs,#ready,#ai,#scope) .h2{max-width:none}
-html.v-d body #ready .h2{max-width:15em}
+/* side by side: eyebrow, headline and words in the left column, the page's own graphic on the right, both starting on one line */
+@media (min-width:981px){html.v-d body section:not(#contact):not(#x):not(#y) .ds-g{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,13fr);gap:48px;margin-top:0}
 html.v-d body section:not(#contact):not(#x):not(#y) #doc{margin:0}
-html.v-d body section#ready:not(#x):not(#y) .ds-g{grid-template-columns:minmax(0,328px) minmax(0,1fr)}
-html.v-d body #ready .ds-stage{padding:32px}
+html.v-d body #ready .ds-stage{padding:16px}
+html.v-d body #scope .ds-stage{padding:32px 24px}
 html.v-d body .ds-w{display:flex;flex-direction:column;min-width:0}
 html.v-d body .ds-w>*{margin:0}
-html.v-d body .ds-w .rk-lead{margin:0!important;text-wrap:pretty}
+html.v-d body section:not(#contact):not(#x):not(#y) .ds-w>.eb{margin:0 0 16px!important}
+html.v-d body section:not(#contact):not(#x):not(#y) .ds-w>.h2{max-width:none;margin:0!important;text-wrap:balance}
+html.v-d body .ds-w .rk-lead{margin:24px 0 0!important;text-wrap:pretty}
 html.v-d body .ds-stage{display:grid;align-content:center;min-width:0;padding:40px;background:linear-gradient(160deg,#C9D9FF,#7FA6FB)}
 html.v-d body .ds-stage.deep{background:linear-gradient(135deg,#143DB2,#386AF8)}
 html.v-d body .ds-stage.pale{background:linear-gradient(160deg,#EAF0FF,#C9D9FF)}
@@ -20,7 +20,7 @@ html.v-d body .ds-stage.pale{background:linear-gradient(160deg,#EAF0FF,#C9D9FF)}
 .ds-f{margin-top:32px!important;padding-top:24px;border-top:1px solid var(--ln)}
 .ds-f>b{display:block;font:500 92px/1 var(--ds-s);letter-spacing:-.05em;color:#1D4CD0}
 .ds-f p{margin:12px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-.ds-f a{color:#143DB2;font-weight:500}
+.ds-f a{color:#143DB2;font-weight:500;white-space:nowrap}
 html.v-d body #signs .chk{padding:12px 32px 24px;background:#fff;box-shadow:0 20px 50px rgba(20,61,178,.2)}
 html.v-d body #signs .chk button{align-items:center;gap:20px;min-height:72px;padding:12px 0;border-bottom:1px solid var(--ln);line-height:1.5;transition:color .3s}
 html.v-d body #signs .bx{width:24px;height:24px;margin:0;border:1px solid var(--ds-b)}
@@ -37,12 +37,12 @@ html.v-d body #ready .so-pts{margin-top:32px}
 html.v-d body #ready .so-pts li{padding:14px 0;border-top:1px solid var(--ln);font-size:16px;color:#4A5872}
 html.v-d body #ready .so-pts li:last-child{border-bottom:1px solid var(--ln)}
 html.v-d body #ready .so-pts b{font-weight:500}
-html.v-d body #ready .doc{padding:8px 32px 0;overflow:hidden;box-shadow:0 20px 50px rgba(11,31,99,.3);transform:none}
+html.v-d body #ready .doc{padding:8px 24px 0;overflow:hidden;box-shadow:0 20px 50px rgba(11,31,99,.3);transform:none}
 html.v-d body #ready .doc::before{display:none}
-html.v-d body #ready .doc-l li{grid-template-columns:24px minmax(0,1fr) 176px;gap:0 16px;padding:16px 0;border-bottom:1px solid var(--ln);opacity:.5}
+html.v-d body #ready .doc-l li{grid-template-columns:24px minmax(0,1fr) 148px;gap:0 12px;padding:16px 0;border-bottom:1px solid var(--ln);opacity:.5}
 html.v-d body #ready .doc-l li:last-child{border-bottom:0}
 html.v-d body #ready .doc-l li.on{opacity:1}
-html.v-d body #ready .doc-l li::after{inset:0 -32px;background:linear-gradient(90deg,#DAE5FF,rgba(218,229,255,0))}
+html.v-d body #ready .doc-l li::after{inset:0 -24px;background:linear-gradient(90deg,#DAE5FF,rgba(218,229,255,0))}
 html.v-d body #ready .doc-b{width:24px;height:24px;margin:0;border:1px solid var(--ds-b)}
 html.v-d body #ready .on .doc-b{border-color:#1D4CD0;background:#1D4CD0}
 html.v-d body #ready .doc-c{font:500 20px/1.2 var(--ds-s);letter-spacing:-.02em}
@@ -50,7 +50,7 @@ html.v-d body #ready .doc-d{margin-top:4px;font-size:16px;line-height:1.5;color:
 html.v-d body #ready .doc-e{gap:8px;padding:8px 12px;background:#EAF0FF;font:500 13px/1.4 Inter,Arial,sans-serif;color:#172C50}
 html.v-d body #ready .doc-e svg{width:16px;height:16px;margin-top:1px;stroke:#143DB2}
 html.v-d body #ready .doc-p{padding:8px 12px;background:#FFDC94;font:500 13px/1.4 Inter,Arial,sans-serif;color:#172C50}
-html.v-d body #ready .doc-st{flex-wrap:nowrap;gap:24px;margin:0 -32px;padding:20px 32px;border:0;background:#EAF0FF}
+html.v-d body #ready .doc-st{flex-wrap:nowrap;gap:24px;margin:0 -24px;padding:20px 24px;border:0;background:#EAF0FF}
 html.v-d body #ready .doc-sg i{width:28px;height:8px;background:#fff}
 html.v-d body #ready .doc-sg i.on{background:#386AF8!important}
 html.v-d body #ready .doc-sx{font-size:13px;line-height:1.4;color:#3D4C68!important}
@@ -183,21 +183,23 @@ html body .of{--sh:0 20px 50px rgba(20,61,178,.18);position:relative;display:gri
 .of-l li.pick+li{border-color:transparent}
 .of-l li.off{opacity:0;transform:translateY(12px)}
 /* how it runs: four steps, each panel stronger than the last */
-@media (min-width:981px){html.v-d body #run .rkh-l{gap:0 4px;margin-top:48px}
+@media (min-width:981px){html.v-d body #run .rkh-l{margin-top:48px;padding-top:80px}
 html.v-d body section#run:not(#x):not(#y):not(#z) .wrap>.rkh-hd>p:last-child{text-wrap:balance;font:500 20px/1.4 var(--ds-s)!important;letter-spacing:-.02em;color:#172C50!important}
-html.v-d body #run .rkh-l::before{display:none}
-html.v-d body #run .rkh-l::after{z-index:1;top:-4px;background:var(--ds-a)}
-html.v-d body #run .rkh-l>li{padding:32px 24px;border:0;background:#EAF0FF;transition:background .3s}
-html.v-d body #run .rkh-l>li:nth-child(2){background:#DAE5FF}
-html.v-d body #run .rkh-l>li:nth-child(3){background:#C9D9FF}
-html.v-d body #run .rkh-l>li:nth-child(4){background:var(--ds-d);color:#fff}
-html.v-d body #run .rkh-n{min-height:24px;margin-bottom:48px}
-html.v-d body #run .rkh-n em{background:#fff}
+html.v-d body #run .rkh-l::before,html.v-d body #run .rkh-l::after{height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 56' preserveAspectRatio='none'%3E%3Cpath d='M0 28C45 4 90 4 135 28S225 52 270 28' fill='none' stroke='%23C9D9FF' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/25% 100% repeat-x}
+html.v-d body #run .rkh-l::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 56' preserveAspectRatio='none'%3E%3Cpath d='M0 28C45 4 90 4 135 28S225 52 270 28' fill='none' stroke='%23386AF8' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 3.2s cubic-bezier(.22,1,.36,1)}
+html.v-d body #run .rkh-l.in::after{clip-path:inset(0)}
+html.v-d body #run .rkh-l>li{position:relative;padding:0 40px 0 0;border:0;background:none}
+html.v-d body #run .rkh-l>li::before{content:"";position:absolute;z-index:1;left:0;top:-60px;width:16px;height:16px;border:2px solid #C9D9FF;background:#fff;transition:background .4s,border-color .4s}
+html.v-d body #run .rkh-l.in>li::before{border-color:#1D4CD0;background:#1D4CD0}
+html.v-d body #run .rkh-l.in>li:nth-child(2)::before{transition-delay:.3s}
+html.v-d body #run .rkh-l.in>li:nth-child(3)::before{transition-delay:.6s}
+html.v-d body #run .rkh-l.in>li:nth-child(4)::before{transition-delay:1s}
+html.v-d body #run .rkh-n{min-height:24px;margin-bottom:16px}
+html.v-d body #run .rkh-n em{background:#EAF0FF}
 html.v-d body #run li h3{margin-bottom:12px;font-size:24px;letter-spacing:-.03em}
-html.v-d body #run .rkh-t{margin-bottom:32px;font-size:16px;line-height:1.5;color:#3D4C68}
-html.v-d body #run .rkh-r{padding:16px 0 0;border-color:var(--ds-b);font-size:16px}
-html.v-d body #run .rkh-r span{margin-bottom:4px;color:#3D4C68}
-html.v-d body #run .rkh-l>li:nth-child(4) :is(p,h3,b,span){border-color:rgba(255,255,255,.4);color:#fff}
+html.v-d body #run .rkh-t{margin-bottom:32px;font-size:16px;line-height:1.5;color:#4A5872}
+html.v-d body #run .rkh-r{padding:16px 0 0;border-color:var(--ln);font-size:16px}
+html.v-d body #run .rkh-r span{margin-bottom:4px;color:#56627A}
 html.v-d body #run .rkh-f{max-width:48em;margin-top:32px;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-d body #run .notes{gap:48px;margin-top:48px;padding-top:32px;border-color:var(--ln)}
 html.v-d body #run .notes h4{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
@@ -214,7 +216,7 @@ html.v-d body #ai .c2r:hover{background:#F1F6FF}
 @media (min-width:981px) and (max-width:1180px){html.v-d body section:not(#contact):not(#x):not(#y) .h2{font-size:40px!important}
 html.v-d body section:not(#contact):not(#x):not(#y) .ds-g{gap:32px}
 html.v-d body .ds-stage,html.v-d body .oxs-g{padding:24px}
-html.v-d body .bk{gap:8px;padding:0 8px}
+html.v-d body .bk{gap:8px;padding:0 8px;font-size:13px}
 html.v-d body #ready .doc-ok{padding:12px}
 html.v-d body .oxs{grid-template-columns:minmax(0,1fr);gap:32px}
 html.v-d body .oxs-k{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}

@@ -10,10 +10,10 @@ export default function Signs() {
   return (
     <section className="sec" id="signs">
       <div className="wrap">
-        <p className="eb" data-rv="">{s.theReadinessGap}</p>
-        <h2 className="h2" data-rv="">{s.aIRarelyFailsBecause}</h2>
         <div className="ds-g">
           <div className="ds-w">
+            <p className="eb" data-rv="">{s.theReadinessGap}</p>
+            <h2 className="h2" data-rv="">{s.aIRarelyFailsBecause}</h2>
             <p className="rk-lead" data-rv="">{s.itFailsWhenIt}</p>
             <p className="st-t" data-rv="">{s.theseSignsShow}</p>
             <div className="ds-f" data-rv="" data-in="">
