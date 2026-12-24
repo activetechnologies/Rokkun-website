@@ -153,7 +153,6 @@ html.v-d body #ready .ql-card:hover,html.v-d body section .rkc-st:hover,html.v-d
 @media (max-width:980px){html.v-m body{--grad:var(--ds-a);--gradv:linear-gradient(180deg,#143DB2,#386AF8)}
 .stb-v:has(>:is(.g1,.g2,.g3,.m1,.m2,.m3)){padding:32px 24px}
 html.v-m body .st-core .stb-n{gap:20px}
-html.v-m body section.rkc :is(.rkc-pm,[aria-expanded=true] .rkc-pm){background:#EAF0FF;color:#143DB2}
 html.v-m body .dk .dk-u{background:#EAF0FF!important;color:#143DB2}
 html.v-m body .dk .dk-u svg{stroke:#143DB2}
 html.v-m body .stb-n>span{flex:0 0 100%}

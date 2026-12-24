@@ -7,7 +7,6 @@ import Build from './desktop/Build';
 import Fit from './desktop/Fit';
 import Loop from './desktop/Loop';
 import Feature from './desktop/Feature';
-import Cases from './desktop/Cases';
 import Rokkun from './desktop/Rokkun';
 import Faq from './desktop/Faq';
 import Contact from './desktop/Contact';
@@ -24,7 +23,6 @@ export function DesktopPart0() {
         <Fit />
         <Loop />
         <Feature />
-        <Cases />
         <Rokkun />
         <Faq />
         <Contact />

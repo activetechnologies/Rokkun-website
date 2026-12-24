@@ -13,7 +13,8 @@ for (const w of widths) {
       await page.waitForTimeout(800);
       expect(errors, 'script errors').toEqual([]);
       const hasLayouts = await page.locator('template#rk-vd').count();
-      if (hasLayouts) await expect(page.locator('html')).toHaveClass(new RegExp(`\\bv-${w.width > 980 ? 'd' : 'm'}\\b`));
+      const small = await page.locator('template#rk-vp').count() ? 'p' : 'm'; // the MOVE pages have a layout made for phones
+      if (hasLayouts) await expect(page.locator('html')).toHaveClass(new RegExp(`\\bv-${w.width > 980 ? 'd' : small}\\b`));
       await expect(page.locator('#rk-hd')).toBeVisible();
       await expect(page.locator('h1:visible')).toHaveCount(1);
       // no sideways scroll

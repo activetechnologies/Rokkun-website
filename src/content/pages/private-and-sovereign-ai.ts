@@ -165,10 +165,10 @@ export const content = {
       sovereignAIInPractice: "Sovereign AI, in practice.",
       resultsAreShared: "Results are shared once the system is live, with the client's approval.",
       sovereignAI: "Sovereign AI",
-      cloudProviderMumbai: "Cloud provider, Mumbai",
+      cloudProviderAsia: "Cloud provider, Asia",
       inProgress: "In progress, not yet live",
-      sovereignAIForA: "Sovereign AI for a cloud provider in Mumbai",
-      weAreBuilding: "We are building sovereign AI with a Mumbai-based cloud provider, using open models on infrastructure the client runs. The work is in progress, so we can share what it is, not results.",
+      sovereignAIForA: "Sovereign AI for a cloud provider",
+      weAreBuilding: "We are building sovereign AI with a cloud provider in Asia, using open models on infrastructure the client runs. The work is in progress, so we can share what it is, not results.",
     },
     journey: {
       partOfYourAI: "Part of your AI journey",

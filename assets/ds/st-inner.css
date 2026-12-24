@@ -147,3 +147,5 @@ html body section.rkc:not(#_) .rkc-ls li:hover{background-color:#F1F6FF;backgrou
 html body section .rk-pick:not(#_):not(#_):not(#_)>li:has(>[aria-selected=true]):hover{background:none}}
 /* the questions, on every screen: weight 400. At 500 a list of ten read as ten headlines (Akshay, 24 Dec 2026) */
 html body #faq:not(#_):not(#_):not(#_):not(#_) :is(.fq-b,.fq-q,.fa>button>span){font-weight:400!important}
+/* the + of a case study row on phones, as on every other row that opens */
+html.v-m body section.rkc :is(.rkc-pm,[aria-expanded=true] .rkc-pm){background:#EAF0FF;color:#143DB2}

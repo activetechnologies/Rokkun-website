@@ -90,7 +90,7 @@
   function held() { return !track.classList.contains('flat'); }
   function place() {
     var tall = document.documentElement.clientHeight, own = stage.offsetHeight;
-    track.classList.toggle('flat', own + 72 > tall);
+    track.classList.toggle('flat', own + 72 > tall || innerWidth <= 980); /* phones never hold the page (Akshay, 24 Dec 2026) */
     base = 72 + Math.max(0, Math.round((tall - 72 - own) / 2));
     stage.style.top = base + 'px';
   }

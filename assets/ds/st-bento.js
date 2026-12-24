@@ -214,6 +214,28 @@ svg.wire path.fl{stroke:#7FA6FB;stroke-dasharray:4 10;animation:fl 1.6s linear i
 /* pointing at a box: the pale sky tint of every box on the site */
 .t{transition:background-color .3s var(--E)}
 @media (hover:hover){.t:not(.open):not(.cur):hover{background-color:#F1F6FF}.t:not(.open):hover .t-n{color:var(--blue)}}
+
+/* phones and portrait tablets: one box at a time under a row of names; its details stand in a drawer (docs/STYLE.md, "Every other page on phones") */
+.nm,.nxb{display:none}
+.pick .nm{position:relative;display:flex;gap:20px;margin:0 -20px;padding:0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-bottom:1px solid rgba(23,44,80,.12)}
+.pick .nm::-webkit-scrollbar{display:none}
+.nm button{position:relative;flex:none;min-height:48px;padding:0;border:0;background:none;color:#56627A;font:500 16px/1.3 Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nm button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--G);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
+.nm button[aria-current=true]{color:var(--ink)}.nm button[aria-current=true]::after{transform:none}
+.nm button:focus-visible,.nxb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.pick .bg{gap:0!important;margin-top:16px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.pick .bg>.t{grid-area:1/1!important;visibility:hidden;box-shadow:none;transform:none!important}
+.pick .bg>.t.sel{visibility:visible;z-index:1}
+.pick .bg>.t .t-v{flex:1 1 auto!important}
+.pick .t-s{display:block!important;grid-column:2/-1!important;grid-row:2!important;margin:0!important;font-size:16px;line-height:1.5;color:var(--body)}
+.pick .nxb{display:flex;align-items:center;gap:6px;width:100%;min-height:60px;padding:8px 20px;border:0;background:#EAF0FF;color:var(--ink);font:500 16px/1.35 Inter,Arial,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:var(--sh)}
+.nxb span{color:#3D4C68}.nxb b{font-weight:500}.nxb i{margin-left:auto;font-style:normal;color:var(--blue)}
+@media (min-width:600px){.pick .bg{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}
+.pick .bg>.t:nth-child(n){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;min-height:380px}
+.pick .bg>.t:nth-child(n) .t-v{order:0!important;height:auto!important;margin:8px!important}
+.pick .bg>.t:nth-child(n) .t-tx{order:1!important;display:grid!important;padding:24px!important;align-content:center;grid-template-rows:none!important}
+.pick .bg>.t .t-o{display:block!important}.pick .bg>.t .t-b{display:block!important}.pick .bg>.t .t-s{display:none!important}.pick .nm{margin:0;padding:0;gap:28px}}
+.sheet .t-x{display:block!important;padding:8px 0 0!important}.sheet .x-hd,.sheet .x-nv{display:none!important}.sheet .t,.sheet .t::before{box-shadow:none;animation:none}.sheet .t::before{display:none}.sheet .t-x>*{animation:none!important}
 ` + (P.css || '');
 var D = P.items, SH = P.short, FB = P.ask;
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -254,6 +276,8 @@ function mount(box,key){var x=X[key],w=document.createElement('div');w.className
 /* tiles */
 
 var host=document.getElementById('rk-bento');if(!host||host.shadowRoot)return;var PRE=host.getAttribute('data-pre')||'build',root=host.attachShadow({mode:'open'});root.innerHTML='<style>'+CSS+'</style><div class="bg" id="bg"></div>';
+/* phones: names on top, one box, its details in a drawer (st-fold.js brings the drawer) */
+var PICK=matchMedia('(max-width:980px)').matches&&!!document.getElementById('foldW'),W=PICK&&JSON.parse(document.getElementById('foldW').textContent);
 var g=root.getElementById('bg'),tiles=[],openI=-1,kb=false;
 D.forEach(function(d,i){var t=document.createElement('article');t.className='t p'+(i+1)+[' w',' s',' s',' w',' s',' s',' tl',' w'][i];t.id=PRE+'-'+d[0];
  var lk=d[6]||FB;
@@ -265,7 +289,22 @@ D.forEach(function(d,i){var t=document.createElement('article');t.className='t p
   '<div class="x-tw"><p class="lbl">Often built with</p><div class="x-tl">'+d[5].split(' · ').map(function(s){return '<span>'+s+'</span>'}).join('')+'</div></div>'+
   '<div class="x-f"><div class="x-nv"><button class="ib x-p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg></button><button class="ib x-n2" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></button></div><a class="lk" href="'+lk[0]+'"><span>'+lk[1]+'</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5"/></svg></a></div></div>';
  g.appendChild(t);tiles.push(t);mount(t.querySelector('.t-v'),d[0]);
- t.addEventListener('click',function(e){kb=e.detail===0;if(e.target.closest('a'))return;if(!mob.matches){if(e.target.closest('.x-hd .pm')){ovClose();return}if(e.target.closest('.x-p')){ovStep(-1);return}if(e.target.closest('.x-n2')){ovStep(1);return}if(e.target.closest('.t-x'))return;ovOpen(i);return}if(e.target.closest('.t-x .pm')){toggle(-1);return}if(e.target.closest('.x-p')){toggle((i+D.length-1)%D.length);return}if(e.target.closest('.x-n2')){toggle((i+1)%D.length);return}if(openI!==i)toggle(i)})});
+ t.addEventListener('click',function(e){kb=e.detail===0;if(e.target.closest('a'))return;if(PICK){sheet(i);return}if(!mob.matches){if(e.target.closest('.x-hd .pm')){ovClose();return}if(e.target.closest('.x-p')){ovStep(-1);return}if(e.target.closest('.x-n2')){ovStep(1);return}if(e.target.closest('.t-x'))return;ovOpen(i);return}if(e.target.closest('.t-x .pm')){toggle(-1);return}if(e.target.closest('.x-p')){toggle((i+D.length-1)%D.length);return}if(e.target.closest('.x-n2')){toggle((i+1)%D.length);return}if(openI!==i)toggle(i)})});
+
+var drawers=[];
+function sheet(i){if(!RK.foldBox)return;var d=drawers[i];if(!d){d=drawers[i]=RK.foldBox(host,D[i][1]);var h=document.createElement('div'),r=h.attachShadow({mode:'open'});d.slot.textContent='';d.slot.appendChild(h);
+ r.innerHTML='<style>'+CSS+'</style><div class="sheet"><div class="t open"></div></div>';r.querySelector('.t').appendChild(tiles[i].querySelector('.t-x').cloneNode(true));
+ r.querySelectorAll('a[href="#contact"]').forEach(function(a){a.href='/contact'});dispatchEvent(new CustomEvent('rk-part',{detail:h}))}
+ d.open(tiles[i].querySelector('.t-tx .pm'))}
+if(PICK){(function(){var box=document.createElement('div'),nm=document.createElement('div'),nx=document.createElement('button'),now=0;box.className='pick';nm.className='nm';nx.className='nxb';nx.type='button';
+ nm.setAttribute('role','group');nm.setAttribute('aria-label',W.deliver);g.parentNode.insertBefore(box,g);box.appendChild(nm);box.appendChild(g);box.appendChild(nx);
+ var bs=D.map(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d[1];b.addEventListener('click',function(){show(i)});nm.appendChild(b);return b});
+ tiles.forEach(function(t){t.querySelector('.t-tx .pm').setAttribute('aria-haspopup','dialog');t.querySelector('.t-tx .pm').removeAttribute('aria-expanded');t.querySelector('.t-tx .pm').removeAttribute('aria-controls')});
+ function show(i,still){now=i;tiles.forEach(function(t,k){t.classList.toggle('sel',k===i)});bs.forEach(function(b,k){b.setAttribute('aria-current',k===i)});
+  nm.scrollTo({left:bs[i].offsetLeft-(nm.clientWidth-bs[i].offsetWidth)/2,behavior:RM||still?'auto':'smooth'});
+  nx.innerHTML='<span>'+W.next+'</span> <b></b><i aria-hidden="true">\u2192</i>';nx.querySelector('b').textContent=D[(i+1)%D.length][1];
+  if(!still&&!RM)tiles[i].animate([{opacity:0,transform:'translateX(20px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})}
+ nx.addEventListener('click',function(){show((now+1)%D.length)});host.rkStep=function(d){var i=now+d;if(i<0||i>=D.length)return false;show(i);return true};show(0,true)})()}
 
 /* the box grows into a full-width section; every other box slides to its new place (FLIP) */
 
