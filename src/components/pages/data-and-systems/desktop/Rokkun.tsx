@@ -16,7 +16,6 @@ export default function Rokkun() {
           <p className="rk-lead rkw-l">{c.rokkun.dataWorkAndAI}
           </p>
         </div>
-        <p className="st-t">{c.rokkun.dataWorkIsOften}</p>{" "}
         <ol className="rkw-cols">
           <li>
             <span className="rkw-n">{"01"}

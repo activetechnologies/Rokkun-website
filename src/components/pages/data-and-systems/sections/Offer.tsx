@@ -29,12 +29,12 @@ const tabs = [
 
 export default function Offer({ v }: { v: Layout }) {
   return (
-    <StudioSection v={v} id="offer" core chapter={c.whatWeDo} eyebrow={c.whatWeDo} title={c.threeOfferingsTogetherData} lead={c.weRecommendTheMix2}>
-      <StudioTabs tabs={tabs.map((t) => ({ ...t, href: '/contact' }))} />
+    <StudioSection v={v} id="offer" core chapter={c.whatWeDo} eyebrow={c.whatWeDo} title={v === 'd' ? c.threeOfferingsTogetherData : c.threeOfferingsTogether} lead={c.weRecommendTheMix2}>
+      <StudioTabs tabs={tabs.map((t) => ({ ...t, pointsLabel: c.weDeliver, href: '/contact' }))} />
       <p className="stb-n">
         <span><b>{c.vendorNeutral}</b> {c.weRecommendThePlatform}</span>
-        <a className="stb-l" href={href('build-ai-first-software')}><span>{c.buildAIFirstSoftware}</span> <b aria-hidden="true">→</b></a>
-        <a className="stb-l" href={href('modernise-existing-systems')}><span>{c.moderniseExistingSystems}</span> <b aria-hidden="true">→</b></a>
+        <span className="of-q">{c.newAppsOrPortals}<a className="stb-l" href={href('build-ai-first-software')}><span>{c.buildAIFirstSoftware}</span> <b aria-hidden="true">→</b></a></span>
+        <span className="of-q">{c.replacingASystem}<a className="stb-l" href={href('modernise-existing-systems')}><span>{c.moderniseExistingSystems}</span> <b aria-hidden="true">→</b></a></span>
       </p>
     </StudioSection>
   );

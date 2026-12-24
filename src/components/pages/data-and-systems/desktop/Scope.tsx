@@ -42,8 +42,7 @@ export default function Scope() {
           <div className="ds-w">
             <p className="eb" data-rv="">{c.howWeScopeIt}</p>
             <h2 className="h2" data-rv="">{c.scopedToOneUse}</h2>
-            <p className="rk-lead" data-rv="">{c.weBuildWhatYour}</p>
-            <p className="st-t" data-rv="">{c.weDontStartWith}</p>
+            <p className="rk-lead" data-rv="">{c.weDontStartWith}</p>
             <p className="st-t" data-rv="">{c.theSecondUseCase}</p>
           </div>
           <div className="ds-stage card">
@@ -67,7 +66,7 @@ export default function Scope() {
             <p className="eb" data-rv="">{c.rokkunONICX}</p>
             <h3 className="oxs-h3" data-rv="">{c.theFoundationEveryAgent}</h3>
           </div>
-          <p className="st-t" data-rv="">{c.whatWeBuildHere}</p>
+          <p className="rk-lead" data-rv="">{c.whatWeBuildHere}</p>
         </div>
         <Onicx v="d" />
       </div>

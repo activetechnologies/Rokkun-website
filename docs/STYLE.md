@@ -75,7 +75,7 @@ No plus signs where lines cross. Content never touches the vertical lines.
 
 ## Type
 
-Space Grotesk 500 for headlines, names and lead lines. Inter 400 for sentences, 500 for links and labels.
+Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead lines, links and labels.
 
 | Step | Desktop | Tablet | Phone |
 |---|---|---|---|
@@ -83,16 +83,16 @@ Space Grotesk 500 for headlines, names and lead lines. Inter 400 for sentences, 
 | Large item (the open panel) | 36 | 32 | 28 |
 | Medium item (a step, a case) | 28 | 26 | 26 |
 | Small item (a name in a list or card) | 24 | 22 | 22 |
-| Lead line beside a headline | 20 | 20 | 18 |
+| Lead line | 18 | 18 | 18 |
 | Sentences, list points, links | 16 | 16 | 16 |
 | Labels, notes | 13 | 13 | 13 |
 | Eyebrow, capitals, 2px letter spacing | 12 | 12 | 12 |
 | Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 and 13 |
 
-**Inner pages use fewer steps.** Desktop: 92 (hero), 52, 40 (facts), 36 (white paper, next step, open phase), 24 (names), 20 (leads), 16, 13, 12.
+**Inner pages use fewer steps.** Desktop: 92 (hero), 52, 40 (facts), 36 (white paper, next step, open phase), 24 (names), 20 (small names), 18 (leads), 16, 13, 12.
 Phone: the hero, 32 (headlines and facts), 28 (next step and phase names), 24, 20, 18 (leads), 16, 13, 12. Nothing in between; the footer keeps its own 14px links.
 
-The lead line beside a headline is Space Grotesk 500 in navy. Beside a graphic, the headline stands
+Beside a graphic, the headline stands
 in the left column with the words (see "Side by side").
 
 Text is left aligned. In a side by side section the words are centred on the graphic; elsewhere text beside a panel starts at the panel's top.
@@ -148,9 +148,12 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on the right, with the thin line and soft shadow of every graphic and no blue behind it. All phases share one height, so choosing one never moves the page. The sample slides in and plays once. The same on phones, with the sample below the words. A link with `data-ph="2"` opens the third phase.
 - **Picker (`Picker.tsx`, `ds/st-picker.css`, `ds/st-picker.js`):** one short answer for each of a few choices, such as what the CEO, CFO, CMO, CTO and COO each get (approved 24 Dec 2026). The answer stands on a `#EAF0FF` panel: a 13px label, then one sentence of about ten words in the 24px name size (20 on phones). The choices are joined in one row under it, on white with hairlines, in 20px (16 on phones). The chosen one is solid button blue with white words, and the blue slides from one to the next. All answers share one height. Use it for three to five short names, one sentence each; anything longer is Phases or rows.
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
-- **Lead lines:** two or three short lines at most. The rest of the thought goes in a plain 16px sentence below.
-- **Lead line beside a headline:** it starts exactly where the text of a column below it starts (the third of four columns, the last of three tabs), and its last line stands on the headline's last line.
-- **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, one sentence, then 32px below it a figure, list or link if there is one. The right column holds the graphic. Two equal columns 64px apart (10 to 13 for a wide table); the shorter column is centred on the taller one. The headline never runs above the graphic, because that leaves the left column empty.
+- **Lead lines, one rule for every page (Akshay, 24 Dec 2026):** the text straight under or beside a headline, banner and next step included.
+  - *Look, always the same:* Inter 500, 18px on every screen, line height 1.55, letter spacing -0.01em, `#3D4C68`. Never Space Grotesk, no second weight or colour inside it. Headlines and names are Space Grotesk; everything that is read as a sentence is Inter.
+  - *Position 1, below the headline:* on its left edge, 24px under it (16px on phones), at most 760px wide. Always used beside a graphic, on phones, and for a text of more than four lines.
+  - *Position 2, beside the headline:* only above a row of columns or tabs. It starts exactly where the text of a column below starts (the third of four, the last of three), and its last line stands on the headline's last line. In the next step card it stands above the button, level with the top of the headline.
+  - *Words:* a page moved to this theme keeps its full text; nothing is shortened to fit. Where the text runs past four lines, the last sentence may follow as a plain 16px sentence, 12px below.
+- **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, then 32px below it a figure, list or link if there is one. The right column holds the graphic. Two equal columns 64px apart (10 to 13 for a wide table); the shorter column is centred on the taller one. The headline never runs above the graphic, because that leaves the left column empty.
 - **Behind a graphic:** no colour, neither blue nor yellow (Akshay, 24 Dec 2026). Every graphic stands on one white card: 1px navy line at 8%, soft shadow `0 24px 48px -16px rgba(23,44,80,.16)`, 32px inside. Groups inside it, and the sample beside a list, use the near-white `#F7F8FB`. Blue stays for the one thing that matters: the active block, the ticks, the thin line.
 - **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. At the page's own sizes a graphic looks crowded.
 - **Steps (How it runs):** the shared section as it was: one straight 2px line on top that draws from left to right, `#B7CCFF` to `#386AF8` to `#143DB2`, and white columns with hairlines between them. No coloured panels, no wave.
@@ -165,7 +168,7 @@ The order and the look of every stage page, from AI strategy. A page leaves out 
 
 | Section | Desktop | Phone and tablet |
 |---|---|---|
-| Banner | flat mustard that turns slowly to apricot, navy words, a 20px lead, one button | the same, 18px lead |
+| Banner | flat mustard that turns slowly to apricot, navy words, the lead line, one button | the same |
 | The problem | three cells between hairlines (number 13, name 24, sentence 16), then a row of facts (40, words 16), then one closing line in 24 without a side bar | one white card, its three parts between hairlines; facts in two columns at 32 |
 | Where leaders start | rows with one hairline each: number, name 24, sentence 16 | rows that open, then the matching way to start on a white card |
 | MOVE steps | four letters in a row, this page's step in blue | the same, stacked |
@@ -175,7 +178,7 @@ The order and the look of every stage page, from AI strategy. A page leaves out 
 | Ways to start | one white card, three columns between hairlines, the top row on `#F7F8FB`; names 24 | part of "Where leaders start" |
 | Outcomes | the sample on its white card, what the client leaves with as rows; then the Picker across the full width | the same, stacked |
 | White paper | one wide panel, straight before Why Rokkun | the same, stacked |
-| Why Rokkun | pale blue, four reasons and the facts row; lead line beside the headline | a plain white panel, the record on `#C9D9FF` |
+| Why Rokkun | pale blue, four reasons and the facts row; lead line below or beside the headline | a plain white panel, the record on `#C9D9FF` |
 | Questions | headline and the fit card left, the questions right | rows that open |
 | Next step | white card over the field of squares | the same |
 
@@ -194,7 +197,7 @@ A panel that only holds text to read is the quiet `#F1F6FF`.
 1. `npm run typecheck`, `lint`, `check:rules`, `check:links`, `check:seo`, and the page's own tests.
 2. List every text size on the page. Desktop 10 at most, phone 9 at most, all from the table under Type.
 3. Look at every section at 1440, 1024, 768, 390 and 320, and open everything that opens: no movement, no sideways scroll.
-4. Read it once from top to bottom: no message twice, no lead line over three lines, no price in a line about time.
+4. Read it once from top to bottom: no message twice, no lead line over four lines, no price in a line about time.
 5. Speed (Lighthouse) at least 0.9. Anything that moves starts after the page has loaded.
 
 ## Words

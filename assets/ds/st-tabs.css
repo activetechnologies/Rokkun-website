@@ -16,6 +16,8 @@
 .stb-c h4{font:500 24px/1.2 var(--sg);letter-spacing:-.03em;text-wrap:balance}
 .stb-c>p{margin-top:16px;color:#4A5872}
 .stb-c ul{width:100%;margin:24px 0 28px;border-top:1px solid var(--ln)}
+.stb-c>.stb-pl{margin-top:24px;font:500 13px/1.4 Inter,Arial,sans-serif}
+.stb-c>.stb-pl+ul{margin-top:8px}
 .stb-c li{transition:color .3s;position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--ln)}
 .stb-c li::before{content:"";position:absolute;left:0;top:16px;width:16px;height:16px;background:#E9EFFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 18 18' fill='none' stroke='%23143DB2' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M2.6 6.2l2.2 2.2 4.6-4.9'/%3E%3C/svg%3E")}
 .stb-c dl{display:grid;gap:12px;margin:-4px 0 28px}

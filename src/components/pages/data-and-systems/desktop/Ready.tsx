@@ -23,7 +23,6 @@ export default function Ready() {
             <p className="eb" data-rv="">{c.whatReadyMeans}</p>
             <h2 className="h2" data-rv="">{c.readyIsSomethingYou}</h2>
             <p className="rk-lead" data-rv="">{c.readyDoesntMeanPerfect}</p>
-            <p className="st-t" data-rv="">{c.beforeAIGoes}</p>
             <ul className="so-pts" data-stagger="">
               <li><b>{c.fiveConditions}</b> {c.eachWithEvidenceYou}</li>
               <li><b>{c.checkedByUs}</b> {c.onYourLiveData}</li>

@@ -92,8 +92,6 @@ html.v-d body .ikl em{color:#3D4C68}
 /* Rokkun ONICX under it */
 html.v-d body .oxs-sub{margin-top:96px;padding-top:0;border:0}
 html.v-d body .oxs-sub::before{content:"";display:block;height:1px;margin-bottom:96px;background:var(--ln)}
-.ds-t{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:end}
-html.v-d body section .ds-t .st-t{margin:0}
 html.v-d body .oxs-h3{max-width:none;font:500 36px/1.15 var(--ds-s);letter-spacing:-.03em}
 html.v-d body .oxs{grid-template-columns:212px minmax(0,1fr);gap:40px;align-items:stretch;margin-top:40px}
 html.v-d body .oxs-k{align-content:start;gap:32px}
@@ -127,7 +125,9 @@ html body section .ox-w3b{stroke:rgba(20,61,178,.2)}
 html body section .ox-w3p{stroke:#386AF8}
 html body section .ox-st3{align-items:center!important;min-height:24px;font:500 13px/1.5 Inter,Arial,sans-serif}
 html body section .ox-st3 i{margin:0}
-/* What we do: the three samples */
+/* What we do: the two small questions beside the links, and the three samples */
+.st-core .stb-n>.of-q{display:grid;flex:0 1 auto;gap:4px;font-size:13px;line-height:1.4;color:#3D4C68}
+.of-q .stb-l{font-size:16px;line-height:1.5}
 html body .of{--sh:0 24px 48px -16px rgba(23,44,80,.24);position:relative;display:grid;align-content:center;height:100%;min-height:480px;margin:0;padding:40px 32px 64px;background:var(--ds-w);color:#172C50;font:400 16px/1.5 Inter,Arial,sans-serif}
 .of figcaption{position:absolute;left:32px;bottom:20px;font-size:13px;line-height:1.4;color:#3D4C68}
 .of :is(ul,ol,p){margin:0;padding:0;list-style:none}
@@ -183,12 +183,12 @@ html body .of{--sh:0 24px 48px -16px rgba(23,44,80,.24);position:relative;displa
 .of-l li.off{opacity:0;transform:translateY(12px)}
 /* how it runs: four steps, each panel stronger than the last */
 @media (min-width:981px){html.v-d body #run .rkh-l::after{background:linear-gradient(90deg,#B7CCFF,#386AF8 50%,#143DB2)}
-html.v-d body section#run:not(#x):not(#y):not(#z) .wrap>.rkh-hd>p:last-child{text-wrap:balance;font:500 20px/1.4 var(--ds-s)!important;letter-spacing:-.02em;color:#172C50!important}
 /* a lead line beside a headline starts on the text of the column under it, and ends on the headline's last line */
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.rkw-head,.head){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;align-items:end!important;align-items:last baseline!important}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>:is(.rkh-hd,.head){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;align-items:end!important;align-items:last baseline!important}
 html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
 html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkh-hd>p:last-child{max-width:none;margin:0;padding-left:28px}
-html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head>.rk-lead{padding-left:24px}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head{display:block}
+html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.rkw-head>.rk-lead{max-width:760px;margin:24px 0 0!important}
 html.v-d body section:not(#w):not(#x):not(#y):not(#z) .wrap>.head>p{padding-left:32px}
 html.v-d body #run .rkh-n em{background:#EAF0FF}
 html.v-d body #run li h3{letter-spacing:-.02em}
@@ -198,7 +198,6 @@ html.v-d body #run .rkh-f{max-width:48em;margin-top:32px;font-size:16px;line-hei
 html.v-d body #run .notes{gap:48px;margin-top:48px;padding-top:32px;border-color:var(--ln)}
 html.v-d body #run .notes h4{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
 html.v-d body #run .notes p{font-size:16px;line-height:1.5;color:#4A5872}
-html.v-d body #rokkun .rkw-head+.st-t{max-width:44em;margin-top:16px}
 html.v-d #contact .nxc-k{display:flex;flex-wrap:wrap;gap:8px 32px}}
 @media (hover:hover){html.v-d body #signs .chk button:hover{color:#143DB2}
 html.v-d body #signs .chk button:hover .bx{border-color:#1D4CD0}
@@ -283,3 +282,9 @@ html body .of{min-height:0;padding:32px 24px 56px}
 .of-l li{gap:12px;padding:8px 0}
 .of-l li.pick{margin-inline:-16px;padding-inline:16px}
 .of-d li{flex-wrap:wrap;gap:0 12px}}
+/* every lead line looks the same (docs/STYLE.md, "Lead lines"). Until ds/st-lead.css is on main */
+html body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) :is(.rk-lead,.lead,.ld,.nxc-t,.rkh-hd>p,.head>p){font:500 18px/1.55 Inter,Arial,sans-serif!important;letter-spacing:-.01em!important;color:#3D4C68!important;text-wrap:pretty}
+@media (min-width:981px){html.v-d body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) :is(.fq-intro,.ds-t .rk-lead,.rkw-l,.lead){max-width:760px;margin-top:24px!important}
+html.v-d body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .lead{max-width:600px}}
+@media (max-width:980px){html.v-m body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .ld{margin-top:16px!important}}
+html body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .rkh-hd>p{text-wrap:balance}

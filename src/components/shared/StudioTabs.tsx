@@ -8,6 +8,8 @@ import type { ReactNode } from 'react';
 export type StudioTab = { name: string; title: string; text: string; points: readonly string[]; link: string; href: string; picture: ReactNode;
   /** Optional labelled lines under the points, e.g. "You get". */
   gets?: readonly (readonly [string, string])[];
+  /** Optional small label above the points, e.g. "We deliver". */
+  pointsLabel?: string;
 };
 
 export default function StudioTabs({ tabs }: { tabs: StudioTab[] }) {
@@ -26,6 +28,7 @@ export default function StudioTabs({ tabs }: { tabs: StudioTab[] }) {
             <div className="stb-c">
               <h4>{t.title}</h4>
               <p>{t.text}</p>
+              {t.pointsLabel && <p className="stb-pl">{t.pointsLabel}</p>}
               <ul>{t.points.map((x) => <li key={x}>{x}</li>)}</ul>
               {t.gets && <dl>{t.gets.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>}
               <a className="stb-l" href={t.href}><span>{t.link}</span> <b aria-hidden="true">→</b></a>
