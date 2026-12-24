@@ -43,7 +43,7 @@ html.v-d body .st-core .stb-n>span:first-child{flex:0 0 100%}}
 .sts-sorted li>b.on{background:#143DB2;color:#fff}
 .sts-sorted li.wait>b{opacity:0}
 .sts-change li.wait>b{background:#FFF1CF;color:#172C50}
-.sts-progress li>span{flex:0 1 128px}
+.sts-progress li>span{flex:0 1 176px}
 .sts-progress li>i{flex:1 1 0;height:8px;background:#EAF0FF}
 .sts-progress li>i em{display:block;width:var(--w);height:100%;background:var(--ds-a);transform-origin:0 50%;transition:transform .8s var(--ds-e)}
 .sts-progress li.wait>i em{transform:scaleX(0)}
