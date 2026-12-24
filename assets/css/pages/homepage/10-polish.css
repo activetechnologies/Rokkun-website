@@ -64,3 +64,13 @@ html .B .hero .hx-lead b{font:inherit;color:inherit}
 /* the link of a section stands below its lead line, on the same left edge */
 html .B :is(.csh,.wyh,.ins .top) a.lk{display:flex;width:max-content;margin-top:32px;font:500 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0}
 html .B .nx .nxr p{margin:-4px 0 24px;max-width:none}
+/* headlines above a full-width block: lead line and link stand on the right, on the left edge of that block's last column and level with
+   the headline's last line, so the space beside the headline is not empty (Akshay, 24 Dec 2026). Below 981px they stand under it */
+html .B .st-side .st-lead{margin:0;max-width:none}
+html .B .st-side{margin-top:16px}
+@media (min-width:981px){html .B :is(.sx,.csh,.ins .top){display:grid;grid-template-columns:minmax(0,1fr) calc((100% - var(--gaps))/3);align-items:end}
+html .B .st-side{margin:0 0 6px}
+html .B .sx{--gaps:12px}
+html .B .csh{--gaps:32px}
+html .B .ins .top{--gaps:48px}
+html .B .st-side a.lk{margin-top:16px}}
