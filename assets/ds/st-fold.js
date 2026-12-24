@@ -71,7 +71,7 @@
   /* ---- cards to swipe ---- */
   function swipe(list) {
     if (!list) return; const items = [...list.children].filter(x => x.matches('article,li,button')); if (items.length < 2) return;
-    list.classList.add('sf-sw'); list.tabIndex = 0; list.setAttribute('role', 'group'); list.setAttribute('aria-label', W.cards);
+    list.classList.add('sf-sw'); list.tabIndex = 0; if (!list.matches('ul,ol')) list.setAttribute('role', 'group'); list.setAttribute('aria-label', W.cards);
     const bar = el('div', 'sf-nav'), n = el('span'), arrow = (t, d) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', t); b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`; return b; };
     const back = arrow(W.previous, 'M10 3L5 8l5 5'), next = arrow(W.next, 'M6 3l5 5-5 5'); bar.append(n, back, next); list.after(bar);
     let k = -1, due = false;
@@ -123,6 +123,9 @@
   /* ---- the bar with Chapters and Get in touch replaces the closing section ---- */
   if ($('#dk,#abD')) {
     html.classList.add('sfd');
+    // Careers: a general application stands under the open roles
+    const send = $('#contact [data-apply]'), roles = $('#crGrid');
+    if (send && roles) { const ask = el('div', 'sf-ask'); ask.append(el('p', '', $('#contact h2').textContent.trim()), send); (roles.closest('.ab-w') || roles.parentElement).append(ask); }
     $$('a[href="#contact"]').forEach(a => { a.href = '/contact'; });
     const end = $('footer .rf-end'); /* the bar steps aside for the last lines of the footer */
     if (end) new IntersectionObserver(es => { html.classList.toggle('sfe', es[0].isIntersecting || es[0].boundingClientRect.top < 0); dispatchEvent(new Event('scroll')); }, { rootMargin: '0px 0px -72px 0px' }).observe(end);

@@ -33,6 +33,10 @@
 .sfon .ucm-b{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;gap:8px;margin-inline:-20px;padding:2px 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 .sfon .ucm-b::-webkit-scrollbar{display:none}
 
+/* Careers: a general application, under the open roles */
+.sf-ask{margin-top:32px;padding-top:24px;border-top:1px solid rgba(23,44,80,.12)}
+.sf-ask p{margin:0 0 16px;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
+
 /* the drawer */
 .sf-pop[popover]{width:auto;height:auto;margin:0;border:0;background:none;color:inherit;overflow:visible;max-width:none;max-height:none}
 .sf-pop[popover]:not(:popover-open){display:none}
