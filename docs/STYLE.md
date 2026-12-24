@@ -218,8 +218,8 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Menu (`ds/st-menu.js`, Akshay, 24 Dec 2026):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
   Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
   each menu carries a picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between
-  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template: the name turns blue and one small arrow
-  square travels from link to link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
+  hairlines, names 18px. On hover no tint and no blue line on top, because that looked like a template, and no arrow: people did not like it (Akshay, 24 Dec 2026). The
+  name turns blue and a 1.5px blue line draws under it from the left, like every text link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
   item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
 
 ## The inner page, section by section
