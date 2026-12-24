@@ -18,8 +18,12 @@ backgrounds follow this file. Where it differs from older rules, this file wins 
 
 First page done: AI strategy (approved 24 Dec 2026). Use it as the example: "The inner page, section by section" below is taken from it.
 
-When the second stage page joins, move the section styles both pages need out of `css/pages/ai-strategy/studio.css` into a shared
-`ds/st-` file first. Never copy them into the next page.
+Styles that more than one stage page needs are in `ds/st-sections.css` (banner words, Why Rokkun, questions, next step, the size fixes). It loads
+after the other `st-` files and before the page's `studio.css`. When a page needs a style another page has, move it there; never copy it.
+
+Second page: Data and systems (24 Dec 2026, waiting for approval). Its sections are one file each in `sections/`, used by desktop and phone, inside
+the shared frame `StudioSection.tsx`. Its own pieces (signs to tick, conditions, comparison table, scope panels, ONICX bands) are not shared
+styles until approved.
 
 ## Character
 

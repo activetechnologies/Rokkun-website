@@ -5,7 +5,8 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="hero hx" id="top">{" "}
+    <section className="hero hx" id="top">
+      <div className="st-drift" aria-hidden="true" />{" "}
       <div className="wrap hgrid">{" "}
         <div>{" "}
           <p className="eb" data-rv="">{c.top.prepareYourDataAnd}

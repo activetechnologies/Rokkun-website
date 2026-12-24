@@ -5,13 +5,14 @@ const c = content.sections;
 
 export default function Top() {
   return (
-    <section className="hx" id="top" data-ch="Start">{" "}
+    <section className="hx" id="top" data-ch="Start">
+      <div className="st-drift" aria-hidden="true" />{" "}
       <div className="w hx-in">{" "}
         <span className="eb">{c.top.prepareYourDataAnd}
         </span>{" "}
         <h1>
           <i>{c.top.getYourDataReady}
-          </i>
+          </i>{" "}
           <i>{c.top.beforeAIGoesLive}
           </i>
         </h1>{" "}

@@ -1,0 +1,135 @@
+/* Data and systems in the studio theme (docs/STYLE.md). Shared parts are in the ds/st- files; here is only what this page has of its own. */
+:is(.sgn,.rdy,.rnt,.cmpt,.scp,.onx){--E:cubic-bezier(.22,1,.36,1);--bl:rgba(20,61,178,.4);--sg:'Space Grotesk',Arial,sans-serif;color:#172C50;font:400 16px/1.5 Inter,Arial,sans-serif}
+:is(.sgn,.rdy,.rnt,.cmpt,.scp,.onx) *{box-sizing:border-box}
+:is(.sgn,.rdy,.rnt,.scp,.onx) :is(h3,p,ul){margin:0;padding:0;list-style:none}
+:is(.sgn,.rdy,.cmpt,.scp) small{font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
+:is(.sgn,.rdy) i{display:block}
+:is(.sgn,.rdy) i svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.6;opacity:0;transform:scale(.6);transition:opacity .25s,transform .4s var(--E)}
+/* the readiness gap: signs to tick, and what they add up to */
+.sgn{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px}
+.sgn>div:first-child{border-top:1px solid var(--ln)}
+.sgn button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:20px;align-items:center;width:100%;min-height:76px;padding:12px 0;border:0;border-bottom:1px solid var(--ln);background:none;color:#172C50;font:400 16px/1.5 Inter,Arial,sans-serif;text-align:left;cursor:pointer;transition:color .3s}
+.sgn button>i{width:24px;height:24px;padding:4px;border:1px solid var(--bl);background:#fff;transition:background .3s,border-color .3s}
+.sgn [aria-checked=true]>i{border-color:#386AF8;background:#386AF8}
+.sgn [aria-checked=true] svg,.rdy .on svg{opacity:1;transform:none}
+.sgn-p{display:flex;flex-direction:column;padding:32px;background:#EAF0FF}
+.sgn-p small{color:#3D4C68}
+.sgn .sgn-s{min-height:60px;margin-top:12px;font:500 24px/1.25 var(--sg);letter-spacing:-.03em;text-wrap:balance}
+.sgn .sgn-b{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:24px}
+.sgn-b i{height:8px;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 0/0 100% #fff;transition:background-size .5s var(--E)}
+.sgn-b i.on{background-size:100% 100%}
+.sgn-f{margin-top:auto;padding-top:24px}
+.sgn-f::before{content:"";display:block;height:1px;margin-bottom:24px;background:var(--bl)}
+.sgn-f b{display:block;font:500 40px/1.15 var(--sg);letter-spacing:-.03em}
+.sgn-f p{margin-top:8px}
+.sgn-f a{color:#143DB2;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* what ready means: five conditions */
+.rdy{margin:0;padding:0;list-style:none;border-top:1px solid var(--ln)}
+.rdy li{display:grid;grid-template-columns:24px 252px minmax(0,1fr) 252px;gap:0 24px;align-items:start;padding:20px 0;border-bottom:1px solid var(--ln)}
+.rdy i{width:24px;height:24px;margin-top:4px;padding:4px;background:#C9D9FF;transition:background .3s}
+.rdy .on i{background:#386AF8}
+.rdy h3{font:500 24px/1.25 var(--sg);letter-spacing:-.03em;transition:color .3s,transform .4s var(--E)}
+.rdy li>p{color:#4A5872}
+.rdy .rdy-e{color:#172C50}
+.rdy-e small{display:block;margin-bottom:2px}
+html body .rdy-s{margin:24px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
+.rdy-t{transition:opacity .4s}
+.rdy:has(li:not(.on))+.rdy-s .rdy-t{opacity:0}
+.rdy-s b{font-weight:500;color:#143DB2}
+/* under the four steps: what the client brings, what other stages cover */
+.rnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:64px;padding-top:24px;border-top:1px solid var(--ln)}
+.rnt h3{font:500 16px/1.5 Inter,Arial,sans-serif}
+.rnt p{margin-top:4px;color:#4A5872}
+/* built for AI: line by line */
+.cmpt{border-top:1px solid var(--ln)}
+.cmpt [role=row]{display:grid;grid-template-columns:212px minmax(0,1fr) minmax(0,1.2fr);border-bottom:1px solid var(--ln)}
+.cmpt [role=row]>*{padding:18px 24px}
+.cmpt [role=row]>:first-child{padding-left:0}
+.cmpt [role=row]>:last-child{background:#EAF0FF;transition:background .3s}
+.cmpt [role=columnheader]{font-weight:500;font-size:13px;color:#4A5872}
+.cmpt [role=columnheader]:last-child{color:#143DB2}
+.cmpt b{font:500 24px/1.25 var(--sg);letter-spacing:-.03em;transition:color .3s}
+.cmpt [role=cell]{align-content:center;color:#4A5872}
+.cmpt [role=cell]:last-child{font-weight:500;color:#172C50}
+/* how we scope it: one use case, then the next */
+.scp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.scp>div{padding:32px;background:#EAF0FF}
+.scp>div+div{background:#DAE5FF}
+.scp .scp-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;margin-bottom:24px}
+.scp-h small{grid-column:1/-1}
+.scp-h b{font:500 24px/1.25 var(--sg);letter-spacing:-.03em}
+.scp-h span{color:#3D4C68}
+.scp li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--bl);transition:color .3s}
+.scp small{color:#3D4C68}
+.scp .new{margin-inline:-32px;padding-inline:32px;border-color:transparent;background:linear-gradient(112deg,#1D4CD0,#3565F2);color:#fff;font-weight:500}
+.scp .new small{color:#fff}
+html body .scp-n{max-width:44em;margin:24px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+/* Rokkun ONICX: what is built here carries the rest */
+.onx{display:grid;gap:4px}
+.onx>div{display:grid;grid-template-columns:212px minmax(0,1fr);background:#EAF0FF}
+.onx .next{background:#C9D9FF}
+.onx .here{background:linear-gradient(112deg,#1D4CD0,#3565F2);color:#fff}
+.onx>div>p{padding:24px;font:500 13px/1.4 Inter,Arial,sans-serif}
+.onx ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.onx li{padding:24px 16px 28px 24px;border-left:1px solid var(--bl);transition:background .3s}
+.onx .here li{padding-block:32px;border-color:rgba(255,255,255,.45)}
+.onx b{display:block;font:500 24px/1.25 var(--sg);letter-spacing:-.03em}
+.onx .far b{font-size:20px;letter-spacing:-.02em}
+.onx li span{display:block;margin-top:4px;color:#3D4C68}
+.onx .here li span{color:#fff}
+@media (hover:hover){.sgn button:hover,.rdy li:hover h3,.cmpt [role=row]:hover b,.scp li:not(.new):hover{color:#143DB2}
+.sgn button:hover>i{border-color:#386AF8}
+.cmpt [role=row]:not(:first-child):hover>:last-child{background:#DAE5FF}
+.onx .far li:hover{background:#DAE5FF}
+.onx .next li:hover{background:#B7CCFF}
+.onx .here li:hover{background:rgba(255,255,255,.12)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){:is(.rdy h3,.cmpt b,.scp li>span,.onx b){transition:color .3s,transform .4s var(--E)}
+.rdy li:hover h3,.cmpt [role=row]:hover b,.scp li:hover>span,.onx li:hover b{transform:translateX(6px)}}
+@media (max-width:980px){.sgn{grid-template-columns:minmax(0,1fr);gap:32px}
+.sgn-p{padding:24px}
+.sgn .sgn-s{min-height:56px;font-size:22px}
+.sgn-f{margin-top:24px;padding-top:0}
+.rdy li{grid-template-columns:24px minmax(0,1fr);gap:0 16px}
+.rdy h3{font-size:22px}
+.rdy li>p{grid-column:2;margin-top:8px}
+.rnt{gap:32px;margin-top:40px}
+.cmpt [role=row]{grid-template-columns:152px minmax(0,1fr) minmax(0,1.2fr)}
+.cmpt [role=row]>*{padding:16px}
+.cmpt b,.scp-h b,.onx b{font-size:22px}
+.scp{gap:12px}
+.scp>div{padding:24px}
+.scp .new{margin-inline:-24px;padding-inline:24px}
+.onx>div{grid-template-columns:minmax(0,1fr)}
+.onx>div>p{padding:20px 20px 0}
+.onx li{padding:12px 12px 20px 20px}
+.onx .here li{padding-block:12px 24px}
+.onx li:first-child{border-left:0}}
+@media (max-width:599px){.rnt,.scp{grid-template-columns:minmax(0,1fr)}
+.rnt{gap:24px}
+.sgn-f b{font-size:32px}
+.cmpt [role=row]:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cmpt [role=row]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmpt [role=row]>*{padding:12px}
+.cmpt b[role=rowheader]{grid-column:1/-1;padding:16px 0 4px}
+.cmpt [role=cell]{align-content:start}
+.cmpt [role=cell]:nth-child(2){padding-left:0}
+.cmpt [role=cell]::before{content:attr(data-l);display:block;margin-bottom:4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.cmpt [role=cell]:last-child::before{color:#143DB2}
+.onx ul{grid-auto-flow:row}
+.onx li,.onx .here li{padding:16px 0;margin-inline:20px;border:0}
+.onx li+li{border-top:1px solid var(--bl)}}
+@media (prefers-reduced-motion:reduce){:is(.sgn,.rdy,.cmpt,.scp,.onx) *{transition:none!important}}
+/* headlines keep to two lines; what follows starts 48px below */
+@media (min-width:981px){html.v-d .head+:is(.sgn,.rdy,.cmpt,.scp,.onx){margin-top:48px}
+html.v-d body section:is(#move,#offer) .head .h2{max-width:none}
+html.v-d #contact .nxc-k{display:flex;flex-wrap:wrap;gap:8px 32px}}
+html.v-m body #top h1 i{display:inline!important}
+html.v-m #faq .fc{box-shadow:none;border:1px solid var(--ln)}
+@media (max-width:980px){.scp .scp-h{grid-template-columns:minmax(0,1fr)}
+html.v-m body #ready>.w{display:block}
+html.v-m body #ready .rdy{box-shadow:none;background:none}}
+@media (min-width:981px) and (max-width:1180px){html.v-d body section:not(#contact):not(#x):not(#y) .head .h2{font-size:40px!important}}
+/* phone: sentences 16, one blue line, a panel without its old shadow */
+html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
+html.v-m body #rokkun .rcp-t b{background-image:linear-gradient(90deg,#143DB2,#386AF8)}
+html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}

@@ -1,15 +1,17 @@
-/* data-and-systems: the desktop layout. Section order is the page order. */
+/* data-and-systems: the desktop layout. Section order is the page order. Sections in sections/ are shared with the phone layout. */
 import Hdr from './desktop/Hdr';
 import Menu from './desktop/Menu';
 import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
-import Signs from './desktop/Signs';
-import Ready from './desktop/Ready';
-import Offer from './desktop/Offer';
-import Ai from './desktop/Ai';
-import Scope from './desktop/Scope';
-import Run from './desktop/Run';
-import Proof from './desktop/Proof';
+import Signs from './sections/Signs';
+import Ready from './sections/Ready';
+import Move from './sections/Move';
+import Run from './sections/Run';
+import Offer from './sections/Offer';
+import Ai from './sections/Ai';
+import Scope from './sections/Scope';
+import Onicx from './sections/Onicx';
+import Paper from './sections/Paper';
 import Rokkun from './desktop/Rokkun';
 import Faq from './desktop/Faq';
 import Contact from './desktop/Contact';
@@ -21,13 +23,15 @@ export function DesktopPart0() {
       <Menu />
       <Top />
       <Pnav />
-      <Signs />
-      <Ready />
-      <Offer />
-      <Ai />
-      <Scope />
-      <Run />
-      <Proof />
+      <Signs v="d" />
+      <Ready v="d" />
+      <Move v="d" />
+      <Run v="d" />
+      <Offer v="d" />
+      <Ai v="d" />
+      <Scope v="d" />
+      <Onicx v="d" />
+      <Paper v="d" />
       <Rokkun />
       <Faq />
       <Contact />
