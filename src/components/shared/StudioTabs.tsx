@@ -5,7 +5,11 @@
  */
 import type { ReactNode } from 'react';
 
-export type StudioTab = { name: string; title: string; text: string; points: readonly string[]; link: string; href: string; picture: ReactNode;
+export type StudioTab = { name: string; title: string; text: string; points: readonly string[];
+  /** The page's own picture; without one the words fill the panel. */
+  picture?: ReactNode;
+  /** Optional link at the foot of the words. */
+  link?: string; href?: string;
   /** Optional labelled lines under the points, e.g. "You get". A list of names, e.g. "Built with", is drawn as chips. */
   gets?: readonly (readonly [string, string | readonly string[]])[];
   /** Optional small label above the points, e.g. "We deliver". */
@@ -29,11 +33,11 @@ export default function StudioTabs({ tabs }: { tabs: StudioTab[] }) {
               <h4>{t.title}</h4>
               <p>{t.text}</p>
               {t.pointsLabel && <p className="stb-pl">{t.pointsLabel}</p>}
-              <ul>{t.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              {t.points.length > 0 && <ul>{t.points.map((x) => <li key={x}>{x}</li>)}</ul>}
               {t.gets && <dl>{t.gets.map(([label, text]) => <div key={label}><dt>{label}</dt>{typeof text === 'string' ? <dd>{text}</dd> : text.map((x) => <dd className="stb-k" key={x}>{x}</dd>)}</div>)}</dl>}
-              <a className="stb-l" href={t.href}><span>{t.link}</span> <b aria-hidden="true">→</b></a>
+              {t.link && <a className="stb-l" href={t.href}><span>{t.link}</span> <b aria-hidden="true">→</b></a>}
             </div>
-            <div className="stb-v">{t.picture}</div>
+            {t.picture && <div className="stb-v">{t.picture}</div>}
           </div>,
         ];
       })}

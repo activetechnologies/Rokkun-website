@@ -6,14 +6,14 @@ const c = content.sections;
 
 export default function Twin() {
   return (
-    <section className="s gy" id="twin" data-ch="What a twin does">{" "}
+    <section className="s wh" id="twin" data-ch="What a twin does">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.twin.whatATwinDoes}
           </span>
           <h2 className="h2 kt">{c.twin.fourJobsEveryMinute}
           </h2>
-          <p className="ld rv">{c.twin.itWatchesLikeYour2}
+          <p className="ld rv st-lead">{c.twin.itWatchesLikeYour2}
           </p>
         </div>{" "}
         <OpenRows>

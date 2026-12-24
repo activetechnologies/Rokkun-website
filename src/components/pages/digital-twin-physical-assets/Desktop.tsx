@@ -4,7 +4,7 @@ import Pnav from './desktop/Pnav';
 import Signs from './desktop/Signs';
 import Twin from './desktop/Twin';
 import Value from './desktop/Value';
-import Offer from './desktop/Offer';
+import Offer from './sections/Offer';
 import Hood from './desktop/Hood';
 import Size from './desktop/Size';
 import Uses from './desktop/Uses';
@@ -21,7 +21,7 @@ export function DesktopPart0() {
       <Signs />
       <Twin />
       <Value />
-      <Offer />
+      <Offer v="d" />
       <Hood />
       <Size />
       <Uses />

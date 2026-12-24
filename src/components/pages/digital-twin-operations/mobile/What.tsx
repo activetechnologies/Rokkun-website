@@ -12,7 +12,7 @@ export default function What() {
           </span>
           <h2 className="h2 kt">{c.what.aLiveCopyOf}
           </h2>
-          <p className="ld rv">{c.what.yourERPCRMHelpdesk}
+          <p className="ld rv st-lead">{c.what.yourERPCRMHelpdesk}
           </p>
         </div>{" "}
         <div className="rv">

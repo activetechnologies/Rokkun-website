@@ -8,14 +8,14 @@ export default function Signs() {
     <section className="sec" id="signs">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.signs.whyATwin}
             </p>
             <h2 className="h2" data-rv="">{c.signs.yourMachinesHoldAnswers}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.signs.everyPLCMeterAnd}
+          <p className="st-lead" data-rv="">{c.signs.everyPLCMeterAnd}
           </p>
         </div>{" "}
         <div data-rv="">

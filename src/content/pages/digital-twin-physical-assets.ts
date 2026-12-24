@@ -324,7 +324,8 @@ export const content = {
       canWeSeeEvery: "Can we see every machine as it runs?",
       illustrationDataFeedsInto: "Illustration: data feeds into the twin, each checked for freshness",
       dataFeedsSample: "Data feeds · Sample",
-      s0Of5Fresh: "0 of 5 fresh",
+      s5Of5Fresh: "5 of 5 fresh",
+      fresh: "Fresh",
       pLCTags: "PLC tags",
       currentPressureRunHours: "Current, pressure, run hours",
       checking: "Checking",
@@ -750,7 +751,6 @@ export const content = {
       aFixedFeeFor: "A fixed fee for an agreed scope, or time and materials. Ranges are confirmed per project after scoping.",
     },
     contact: {
-      relatedLead: "Plant data can't leave your site?",
       yourNextStep: "Your next step",
       whichMachineOrLine: "Which machine or line costs you most?",
       tellUsWellLook: "Tell us. We'll look at it, the data it already gives and where a twin would pay back first, in uptime, power, scrap or output. If it won't pay back, we'll say so.",

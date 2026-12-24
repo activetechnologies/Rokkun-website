@@ -12,7 +12,7 @@ export default function Uses() {
           </span>
           <h2 className="h2 kt">{c.uses.startWhereYourPlant}
           </h2>
-          <p className="ld rv">{c.uses.pickWhatYouWant2}
+          <p className="ld rv st-lead">{c.uses.pickWhatYouWant2}
           </p>
         </div>{" "}
         <div className="pb rv" id="pb">

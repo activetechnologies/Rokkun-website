@@ -5,14 +5,14 @@ const c = content.sections;
 
 export default function Signs() {
   return (
-    <section className="s gy" id="signs" data-ch="Why you need one">{" "}
+    <section className="s wh" id="signs" data-ch="Why you need one">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.signs.whyYouNeedOne}
           </span>
           <h2 className="h2 kt">{c.signs.decisionsGetMadeWithout}
           </h2>
-          <p className="ld rv">{c.signs.eachTeamSeesIts}
+          <p className="ld rv st-lead">{c.signs.eachTeamSeesIts}
           </p>
         </div>{" "}
         <ol className="msg rv">

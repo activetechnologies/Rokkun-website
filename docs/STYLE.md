@@ -37,6 +37,12 @@ Third page: Put AI to work (24 Dec 2026, waiting for approval). What it adds:
 - **States in a graphic:** met or correct is blue on `#EAF0FF`, missed or waiting is `#FFF1CF` or `#FFDC94` with navy text. No green, no orange.
 - **Steps with a graphic beside them** (Go live) open on a click; the drawing follows the open step.
 
+The two digital twin pages (physical assets, operations) share `ds/st-twin.css`: the sample pictures in What we do (`TwinSamples.tsx`),
+the facts row, How we work and the phone cards. Only what one page needs is in its own `studio.css`. Their closing section has its own background,
+`ds/st-twin-field.js`: a wave of small coloured dashes above the card and its twin below it, a moment later. Closing graphics are flat: one simple mark
+repeated across the whole section, cream and cyan at the edges, blue towards the card, as on staging. No 3D scenes and no line drawings (Akshay, 24 Dec 2026).
+The next step card has one size on every page, that of the MOVE pages: 1080 wide, at most 448 high, 64/48 inside (Akshay, 24 Dec 2026). When the text needs more, the links go bottom left.
+
 Next: Run and scale. Read "Corrections" below before you start; each line was a round of changes on the first two pages.
 
 ## Corrections (Akshay, 24 Dec 2026)
@@ -60,6 +66,8 @@ What was sent back on AI strategy and Data and systems, so no page repeats it. T
 - White card behind a graphic. Blue and yellow behind graphics were both sent back; the site must not look "way too blue".
 - Text in a graphic, and the key that explains it, is smaller than the page's text.
 - Names of tools are chips.
+- No icons on top of boxes (digital twin pages, 24 Dec 2026). Sample pictures keep their form from staging: a compact white card, not stretched rows.
+- Point at every box when checking a page: the old warm gradient can still be in a hover line, where a still picture does not show it.
 - What the client gets ("You get") stands directly under the text, not at the bottom of the column.
 
 **Movement and lines** (Steps, FAQ)

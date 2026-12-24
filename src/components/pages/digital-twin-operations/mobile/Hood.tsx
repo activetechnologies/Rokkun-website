@@ -12,7 +12,7 @@ export default function Hood() {
           </span>
           <h2 className="h2 kt">{c.hood.yourDataStaysPut}
           </h2>
-          <p className="ld rv">{c.hood.nothingLeavesYourCompany}
+          <p className="ld rv st-lead">{c.hood.nothingLeavesYourCompany}
           </p>
         </div>{" "}
         <div className="uhw-r rv">

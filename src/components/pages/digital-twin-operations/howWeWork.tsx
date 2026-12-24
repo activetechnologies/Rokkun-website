@@ -5,8 +5,9 @@ import type { HowWeWorkProps } from '@/components/shared/HowWeWork';
 const c = content.sections;
 
 export const howWeWork: HowWeWorkProps = {
+  under: true,
   id: 'run',
-  grey: true,
+  grey: false,
   eyebrow: c.run.howWeWork,
   title: c.run.fromFirstRecordsTo,
   intro: c.run.oneWorkflowOneDecision,

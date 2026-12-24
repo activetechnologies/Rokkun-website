@@ -8,14 +8,14 @@ export default function Hood() {
     <section className="sec" id="hood">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="qhead">
+        <div className="qhead st-head">
           <div>
             <p className="eb" data-rv="">{c.hood.underTheHood}
             </p>
             <h2 className="h2" data-rv="">{c.hood.safeForYourMachines}
             </h2>
           </div>{" "}
-          <p data-rv="">{c.hood.whatYourPlantHead}
+          <p className="st-lead" data-rv="">{c.hood.whatYourPlantHead}
           </p>
         </div>{" "}
         <div className="uhd" id="uhd" data-rv="">
