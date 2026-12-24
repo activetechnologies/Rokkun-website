@@ -8,12 +8,12 @@ export default function Rokkun() {
     <section className="sec rkw" id="rokkun">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="rkw-head">
+        <div className="rkw-head st-head">
           <p className="eb">{c.rokkun.whyRokkun}
           </p>
           <h2 className="h2">{c.rokkun.weEngineerWhatSits}
           </h2>
-          <p className="rk-lead rkw-l">{c.rokkun.mostAIWorkStops}
+          <p className="rk-lead rkw-l st-lead">{c.rokkun.mostAIWorkStops}
           </p>
         </div>{" "}
         <ol className="rkw-cols">

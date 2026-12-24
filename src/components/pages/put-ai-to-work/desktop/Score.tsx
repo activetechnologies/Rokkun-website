@@ -5,17 +5,17 @@ const c = content.sections;
 
 export default function Score() {
   return (
-    <section className="sec grey" id="score">{" "}
+    <section className="sec" id="score">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head">
-          <div style={{ "maxWidth": "700px" }}>
+        <div className="head st-head">
+          <div>
             <p className="eb" data-rv="">{c.score.prove}
             </p>
             <h2 className="h2" data-rv="">{c.score.judgedOnCostPer}
             </h2>
-          </div>{" "}
-          <p data-rv="">{c.score.beforeThePilotStarts}
+          </div>
+          <p className="st-lead" data-rv="">{c.prove.targetsAreSetBefore}
           </p>
         </div>{" "}
         <div className="sc card" id="sc" aria-label={c.score.illustrationAPilotScorecard}>{" "}

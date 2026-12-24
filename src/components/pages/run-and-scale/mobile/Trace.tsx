@@ -12,7 +12,7 @@ export default function Trace() {
           </span>
           <h2 className="h2 kt">{c.trace.everyRunRecordedEvery}
           </h2>
-          <p className="ld rv">{c.trace.tracingStartsInThe2}
+          <p className="ld rv st-lead">{c.trace.tracingStartsInThe2}
           </p>
         </div>{" "}
         <ul className="ci4 rv" id="ci4">

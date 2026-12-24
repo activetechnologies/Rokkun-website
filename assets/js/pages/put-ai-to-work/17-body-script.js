@@ -3,34 +3,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>';
 const once=(el,fn,th=.35)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();fn()}}),{threshold:th});o.observe(el)};
-const NAV=[['gap','Why pilots stall'],['build','What we do'],['flow','Design'],['loop','Go live'],['score','Prove'],['decide','Decide'],['proof','Case studies'],['rokkun','Why Rokkun'],['faq','FAQ']];
-const OWN=[['Test set from your cases','Test results'],['Shadow comparison'],['Pilot dashboard','Staff feedback'],['Pilot report','Runbooks']];
+const NAV=[['gap','Why pilots stall'],['offer','What we do'],['flow','Design'],['loop','Go live'],['score','Prove'],['decide','Decide'],['proof','Case studies'],['rokkun','Why Rokkun'],['faq','FAQ']];
 const FQ=[['The pilot',[['How long does a pilot take?','From a few weeks to a few months, depending on the scope: the use case, how many systems it touches and how many cases it handles. We agree the length, with the targets, before the build starts.'],['How is a pilot priced?','Either a fixed fee for an agreed scope, or time and materials when the scope is still moving. We agree which before the build starts.'],['How many people take part?','A small group who do the work today, enough to cover the cases that matter. More teams join in Run and scale.'],['What if the pilot misses its targets?','You see why: the data, the model, the workflow or adoption. We fix what can be fixed, or you stop with the evidence in hand. Either way, the decision rests on numbers.']]],
 ['Accuracy and models',[['Which model do you use?','The one that does each step best on your cases, weighing accuracy, speed, cost and where your data may go. Often it is a mix of rules, machine learning and one or more language models.'],['How do you stop made-up answers?','Answers come from your approved sources with citations, outputs are checked against your rules, and uncertain cases go to a person. We measure the error rate on your cases before release.'],['Do you fine-tune models?',"When prompting and retrieval aren't enough and there are enough examples. That includes fine-tuning from feedback and reinforcement learning, used only when held-out tests show it helps."],['Is our data used to train outside models?','No. We use provider terms that exclude training on your data, mask sensitive fields, and can run models in your cloud or on-premises.']]],
 ['Running it',[['What does it cost to run each month?','It depends on volume and the models used. We track cost per correct outcome from the first live case and show you the monthly figure before you scale.'],['Can we roll back if something goes wrong?','Yes. Every release is versioned, and one switch returns the work to your team or to the previous version.'],['What happens when a provider changes its model?','We pin model versions and re-run your test cases before any change goes live.']]]];
-/* footer glass + bars + nav + menu (shared) */
-function cols(n,bx,by,w,step,h0,hs){let o='';for(let i=0;i<n;i++){const x=bx+i*step,y=by-i*18,h=h0+i*hs,d=w*.5;
- const f=[x,y,x+w,y+d*.58,x+w,y+d*.58-h,x,y-h],s=[x+w,y+d*.58,x+w+w*.7,y+d*.58-w*.4,x+w+w*.7,y+d*.58-w*.4-h,x+w,y+d*.58-h],t=[x,y-h,x+w,y+d*.58-h,x+w+w*.7,y+d*.58-w*.4-h,x+w*.7,y-w*.4-h];
- o+=`<g><polygon points="${f}" fill="none" stroke="#D3DAE6"/><polygon points="${s}" fill="none" stroke="#D3DAE6"/><polygon points="${t}" fill="none" stroke="#D3DAE6"/></g>`}return o}
-if($('#fglass'))$('#fglass').innerHTML=cols(5,260,400,60,120,60,40);
-const bc=['#FFF3E2','#FFF3E2','#FBEFE0','#CDEFF3','#CDEFF3','#CCDDFF','#CCDDFF','#A9C2FC','#A9C2FC','#CCDDFF','#CDEFF3','#CDEFF3','#FFF3E2','#FFF3E2'];
-/* closing band: case stream (page 3) */
-(()=>{const sec=$('#contact'),cv=$('#mosaic');if(!cv)return;const cx=cv.getContext('2d');
- const C=['#F2C894','#7FD0D8','#A9C2FC','#7FA6FB','#386AF8'];let W,H,cc,L=[],vis=false,last=0;
- const rr=(x,y,w,h,r)=>{cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()};
- function build(){const d=Math.min(2,devicePixelRatio||1);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  const c=sec.querySelector('.card').getBoundingClientRect(),r=sec.getBoundingClientRect();cc=(c.left+c.right)/2-r.left;L=[];
-  for(let y=14;y<H-8;y+=34){const sp=22+Math.random()*26,items=[];let x=-Math.random()*200;while(x<W+200){items.push({x,w:26+Math.random()*34,c:C[Math.floor(Math.random()*5)],a:.16+Math.random()*.3,f:Math.random()<.08});x+=60+Math.random()*120}L.push({y,sp,items})}}
- function draw(dt){cx.clearRect(0,0,W,H);
-  for(const l of L)for(const it of l.items){it.x+=l.sp*dt;if(it.x>W+60){it.x=-80-Math.random()*120;it.f=Math.random()<.08}
-   const near=1-Math.min(1,Math.abs(it.x+it.w/2-cc)/(W*.6));let y=l.y;
-   if(it.f){const p=it.x/W;y=l.y-Math.sin(Math.min(1,Math.max(0,(p-.15)/.25))*Math.PI)*16}
-   cx.globalAlpha=it.a*(.5+near*.7);cx.fillStyle=it.f&&it.x>W*.4?'#7FD0D8':it.c;rr(it.x,y,it.w,12,6);cx.fill()}
-  cx.globalAlpha=1}
- const loop=n=>{const dt=last?Math.min(.05,(n-last)/1000):0;last=n;draw(dt);if(vis)requestAnimationFrame(loop)};
- build();draw(0);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();draw(0)},150)});
- if(RM)return;new IntersectionObserver(es=>es.forEach(e=>{const was=vis;vis=e.isIntersecting;if(vis&&!was){last=0;requestAnimationFrame(loop)}}),{threshold:.1}).observe(sec);
-})();
 if($('#hdr')&&$('#menu')){/* pre-v2 header retired: the site header replaces it */
 $('#pnav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-sec="${n[0]}">${n[1]}</a>`).join('');
 $('#menuList').innerHTML=[['For enterprises','/'],['For tech startups','/#startups'],['Industries','/#industries-we-know'],['Insights','/#insights'],['About','/about/our-story']].map(([t,u],i)=>`<a class="mi" href="${u}" data-close><em>0${i+1}</em>${t}</a>`).join('');
@@ -50,47 +26,11 @@ if($('#subForm'))$('#subForm').addEventListener('submit',e=>{e.preventDefault();
 function countIn(root){if(RM)return;root.querySelectorAll('[data-count]').forEach(el=>{const end=parseFloat(el.dataset.count);if(isNaN(end))return;const t0=performance.now();
  const f=n=>{const k=Math.min(1,(n-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
-/* 2. demo vs live, 3. five steps */
+/* 2. demo vs live */
 [['#dv',.35]].forEach(([s,t])=>{const el=$(s);if(el)once(el,()=>el.classList.add('in'),t)});
-(()=>{const ts=$$('#flow .wf-t'),ps=$$('#flow .p5');if(!ps.length)return;const show=i=>{ts.forEach((t,j)=>t.setAttribute('aria-selected',j===i));ps.forEach((p,j)=>{p.classList.toggle('on',j===i);p.classList.remove('in')});void ps[i].offsetWidth;requestAnimationFrame(()=>ps[i].classList.add('in'))};
- ts.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(i+k+ts.length)%ts.length;show(n);ts[n].focus()})});
- once($('#flow .wf-tabs'),()=>ps[0].classList.add('in'),.3)})();
-
-/* 4. offerings explorer */
-(()=>{const ts=$$('#ox .ox-t'),ps=$$('#ox .ox-p');const sel=i=>{ts.forEach((t,j)=>t.setAttribute('aria-selected',j===i));ps.forEach((p,j)=>p.classList.toggle('on',j===i));const tr=ps[i].querySelector('.ox-cards');if(tr){tr.scrollLeft=0;tr.dispatchEvent(new Event('scroll'))}};
- ts.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));
-  t.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(i+k+ts.length)%ts.length;sel(n);ts[n].focus()})})})();
-
-
-/* 4. what we do: list + panels */
-(()=>{const rows=$$('#build .ofr-r'),chips=$$('#build .of-chip'),ps=$$('#build .ofp'),S=$('#ofs');if(!rows.length)return;
- const slide=()=>{const r=$('#build .ofr-r.on');if(!r||!r.offsetParent)return;S.style.top=r.offsetTop+'px';S.style.height=r.offsetHeight+'px'};
- const show=i=>{rows.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});chips.forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-  ps.forEach((p,j)=>p.classList.toggle('on',j===i));setTimeout(slide,20);setTimeout(slide,430)};
- rows.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();const n=(i+k+rows.length)%rows.length;show(n);rows[n].focus()})});
- chips.forEach((b,i)=>b.addEventListener('click',()=>show(i)));addEventListener('resize',slide);slide();setTimeout(slide,600)})();
-
-/* 4b. offering cards progress (phones) */
-$$('#ox .ox-p').forEach(p=>{const tr=p.querySelector('.ox-cards'),ds=[...p.querySelectorAll('.ox-dots i')];if(!ds.length)return;const up=()=>{const cs=[...tr.children];let k=0,best=1e9;cs.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().left-tr.getBoundingClientRect().left-20);if(d<best){best=d;k=i}});ds.forEach((d,i)=>d.classList.toggle('on',i===k))};tr.addEventListener('scroll',()=>requestAnimationFrame(up),{passive:true});up()});
-
-/* 5. go live dial: steps through once on view, then free to click */
-(()=>{const d=$('#dial');if(!d)return;const ss=$$('#dial .dl-s'),ps=$$('#dial .dl-p');let auto=null;
- const set=i=>{d.style.setProperty('--s',i);ss.forEach((s,j)=>{s.setAttribute('aria-selected',j===i);s.classList.toggle('done',j<i)});ps.forEach((p,j)=>p.classList.toggle('on',j===i))};
- const stop=()=>{clearInterval(auto);auto=null};
- ss.forEach((s,i)=>{s.addEventListener('click',()=>{stop();set(i)});s.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();stop();const n=Math.max(0,Math.min(ss.length-1,i+k));set(n);ss[n].focus()})});
- set(0);if(RM)return;
- once(d,()=>{let k=0;auto=setInterval(()=>{k++;set(k);if(k>=ss.length-1)stop()},2600)},.45)})();
-
 /* 6. scorecard */
 (()=>{const sc=$('#sc');if(!sc)return;const g=$$('#sc .sc-g li'),n=$$('#sc ol li').length;
  once(sc,()=>{sc.classList.add('run');const t=RM?0:(n-1)*260+1700;g.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),RM?0:t+i*420));setTimeout(()=>sc.classList.add('pass'),RM?0:t+g.length*420+200)},.35)})();
-
-/* what we do: homepage bars laid out horizontally */
-(()=>{const W=$('#hbw');if(!W)return;const bs=$$('#hbw .hb'),ps=$$('#hbw .hb-p');
- const show=i=>{bs.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});ps.forEach((p,j)=>p.classList.toggle('on',j===i))};
- bs.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=(i+k+bs.length)%bs.length;show(n);bs[n].focus()})});
- W.addEventListener('click',e=>{const ob=e.target.closest('.ac-o button');if(!ob)return;const o=ob.parentNode,box=o.parentNode,was=o.getAttribute('aria-expanded')==='true';box.querySelectorAll('.ac-o').forEach(x=>x.setAttribute('aria-expanded','false'));if(!was)o.setAttribute('aria-expanded','true')})})();
-
 
 /* 9. faq groups */
 let fg=0;function drawFaq(g){fg=g;$('#ftabs').innerHTML=FQ.map((f,j)=>`<button class="pill" role="tab" aria-selected="${j===g}" data-g="${j}">${f[0]}</button>`).join('');

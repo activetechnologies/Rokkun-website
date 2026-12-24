@@ -2,6 +2,7 @@
 import type { PagePlan } from '@/components/site/plan-types';
 
 export const plan: PagePlan = {
+  "theme": "studio",
   "head": [
     {
       "kind": "preconnect",
@@ -46,12 +47,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-stage.css",
-      "media": "(min-width:981px)",
-      "id": "rk-stage"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-hero.css",
       "media": "(min-width:981px)",
       "id": "rk-hero"
@@ -59,10 +54,6 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/put-ai-to-work/02-rk-std-1210.css"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/put-ai-to-work/03-p3-case.css"
     },
     {
       "kind": "css",
@@ -84,19 +75,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/put-ai-to-work/09-rk-yg-chips.css"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/put-ai-to-work/10-rk-gap-inv.css"
-    },
-    {
-      "kind": "css",
       "src": "css/pages/put-ai-to-work/11-rk-pk-css.css"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/put-ai-to-work/12-rk-wwd-clean.css"
     },
     {
       "kind": "css",
@@ -118,11 +97,6 @@ export const plan: PagePlan = {
       "kind": "css",
       "src": "ds/rk-hero-sky.css",
       "id": "rk-hero-sky"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-ribs.css",
-      "id": "rk-hero-ribs"
     }
   ],
   "body": [
@@ -215,179 +189,16 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/cx-tabs.css",
-      "media": "(min-width:981px)",
-      "id": "cx-tabs"
-    },
-    {
-      "kind": "js",
-      "src": "ds/cx-tabs.js",
-      "gate": "d",
-      "id": "cx-tabs-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/lp-std.css",
-      "media": "(min-width:981px)",
-      "id": "lp-std"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-type.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-type"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-space.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-space"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-space-2.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-space"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/put-ai-to-work/20-lp-std-js.js",
-      "gate": "d",
-      "id": "lp-std-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-ux.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-ux"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-ux.js",
-      "gate": "d",
-      "id": "rk-wwd-ux-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-foot.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-foot"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-foot.js",
-      "gate": "d",
-      "id": "rk-wwd-foot-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-example.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-example"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-example.js",
-      "gate": "d",
-      "id": "rk-wwd-example-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-mob.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-mob"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-wwd-mob.js",
-      "gate": "d",
-      "id": "rk-wwd-mob-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-head.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-head"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/put-ai-to-work/21-rk-wwd-head-js.js",
-      "gate": "d",
-      "id": "rk-wwd-head-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-sh-std.css",
       "media": "(min-width:981px)",
       "id": "rk-sh-std"
     },
     {
-      "kind": "css",
-      "src": "ds/rk-sh-copy.css",
-      "media": "(min-width:981px)",
-      "id": "rk-sh-copy"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/put-ai-to-work/22-rk-sh-copy-js.js",
-      "gate": "d",
-      "id": "rk-sh-copy-js"
-    },
-    {
       "kind": "run"
     },
     {
       "kind": "css",
-      "src": "ds/rk-pb.css",
-      "media": "(min-width:981px)",
-      "id": "rk-pb"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/put-ai-to-work/23-body.css"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-pb-hover.css",
-      "media": "(min-width:981px)",
-      "id": "rk-pb-hover"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-pb-cells.css",
-      "media": "(min-width:981px)",
-      "id": "rk-pb-cells"
-    },
-    {
-      "kind": "css",
       "src": "css/pages/put-ai-to-work/24-rk-decide2.css"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/put-ai-to-work/25-rk-decide2-js.js",
-      "gate": "d",
-      "id": "rk-decide2-js"
     },
     {
       "kind": "run"
@@ -432,13 +243,57 @@ export const plan: PagePlan = {
       "kind": "run"
     },
     {
+      "kind": "css",
+      "src": "ds/st-inner.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-tabs.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-drift.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-paper.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-sections.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-graphic.css"
+    },
+    {
+      "kind": "css",
+      "src": "css/pages/put-ai-to-work/studio.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-lead.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-faq.css",
+      "media": "(min-width:981px)"
+    },
+    {
       "kind": "js",
       "src": "js/pages/put-ai-to-work/30-body-script.js"
     },
     {
       "kind": "js",
-      "src": "ds/rk-hero-ribs.js",
-      "id": "rk-hero-ribs-js"
+      "src": "ds/st-tabs.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-mosaic.js"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/put-ai-to-work/studio.js"
     }
   ]
 };
