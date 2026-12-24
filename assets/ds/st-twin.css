@@ -5,36 +5,39 @@
 .stb-c dl{margin-bottom:0}
 /* the sample pictures */
 .stb-v:has(.twp){background:var(--ds-w)}
-.twp{display:flex;flex-direction:column;height:100%;padding:32px;color:#172C50;font:400 13px/1.5 Inter,Arial,sans-serif}
-.twp-h{display:flex;justify-content:space-between;gap:16px;padding-bottom:16px!important;color:#4A5872}
-.twp-h b{flex:none;font-weight:500;color:#143DB2}
-.twp-l{flex:1;display:grid;grid-auto-rows:1fr;border-top:1px solid var(--ln)}
-.twp-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-content:center;min-height:68px;padding:12px 0;border-bottom:1px solid var(--ln);transition:color .3s}
+.twp{display:flex;flex-direction:column;justify-content:center;height:100%;padding:32px;color:#172C50;font:400 13px/1.5 Inter,Arial,sans-serif}
+.twp-h{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px!important;color:#4A5872}
+.twp-h b{flex:none;font-weight:500;color:#172C50}
+.twp-w{background:#fff;box-shadow:0 0 0 1px var(--ln),0 12px 28px -14px rgba(23,44,80,.18)}
+.twp .twp-l{padding:8px 20px}
+.twp-l li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) auto;gap:0 16px;align-items:center;min-height:52px;transition:color .3s}
+.twp-l li+li{border-top:1px solid var(--ln)}
 .twp-l b{font:500 16px/1.4 Inter,Arial,sans-serif}
-.twp-l span{grid-row:2;color:#4A5872}
-.twp-l em{grid-area:1/2/3/3;display:flex;gap:8px;align-items:center;font-style:normal;font-weight:500;color:#143DB2}
-.twp svg:not(.twp-c){flex:none;width:16px;height:16px;padding:2px;background:#EAF0FF;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:square}
-.twp-c{flex:1;width:100%;min-height:240px;border:solid var(--ln);border-width:1px 0;background:#fff;fill:none;stroke-width:2}
+.twp-l span{color:#4A5872}
+.twp :is(.twp-l em,.twp-k b){display:flex;gap:6px;align-items:center;padding:4px 10px;background:#EAF0FF;font-style:normal;font-weight:500;color:#143DB2}
+.twp .twp-k .look{background:#FFDC94;color:#172C50}
+.twp svg:not(.twp-c){flex:none;width:12px;height:12px;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:square}
+.twp-c{display:block;width:100%;height:232px;fill:none;stroke-width:2}
 .twp-c path{vector-effect:non-scaling-stroke}
 .twp-c .g{stroke:rgba(23,44,80,.08);stroke-width:1}
 .twp-c .band{fill:#DAE5FF;opacity:.7}
 .twp-c .act{stroke:#172C50}
-.twp-c .mod{stroke:#386AF8;stroke-width:3}
-.twp-c .now{stroke:#7FA6FB;stroke-width:1}
-.twp-k{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px!important;color:#4A5872}
+.twp-c .mod{stroke:#386AF8;stroke-dasharray:5 4}
+.twp-c .now{stroke:#4A5872;stroke-width:1;stroke-dasharray:3 3}
+.twp-k{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:16px!important;color:#4A5872}
 .twp-k span{display:flex;gap:8px;align-items:center}
-.twp-k i{width:16px;height:2px;background:#172C50}
-.twp-k .mod{height:3px;background:#386AF8}
+.twp-k b{margin-left:auto}
+.twp-k i{width:14px;height:2px;background:#172C50}
+.twp-k .mod{background:linear-gradient(90deg,#386AF8 5px,transparent 5px 9px,#386AF8 9px)}
 .twp-k .band{height:10px;background:#DAE5FF}
-.twp-r{display:flex;gap:8px;align-items:flex-start;margin-top:16px!important;padding-top:16px!important;border-top:1px solid var(--ln);font:500 16px/1.5 Inter,Arial,sans-serif}
-.twp-r svg{margin-top:4px}
-.twp-n{margin-block:auto;padding:24px;background:#fff;box-shadow:0 0 0 1px var(--ln)}
+.twp-r{display:flex;gap:8px;align-items:center;margin-top:16px!important;font-weight:500;color:#143DB2}
+.twp-n{padding:24px}
 .twp-n .twp-t{margin-bottom:8px;font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em;color:#172C50;text-wrap:balance}
 .twp-n p{color:#4A5872}
-.stb-v .twp-n dl{margin:20px 0;border-top:1px solid var(--ln)}
-.twp-n dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--ln)}
-.twp-n dt{color:#4A5872}
-.twp-n dd{margin:0;font-weight:500}
+.stb-v .twp-n dl{margin:16px 0 20px;border-top:1px solid var(--ln)}
+.twp-n dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.twp-n dt{flex:none;color:#4A5872}
+.twp-n dd{margin:0;font-weight:500;text-align:right}
 .twp-a{display:flex;gap:8px}
 .twp-a s{padding:8px 16px;box-shadow:inset 0 0 0 1px rgba(23,44,80,.2);font:500 13px/1.5 Inter,Arial,sans-serif;text-decoration:none;color:#172C50}
 .twp-a s:first-child{background:var(--ds-d);box-shadow:none;color:#fff}
@@ -48,7 +51,13 @@
 .stb-p.on .twp-c .mod{animation-delay:.25s}}
 @keyframes twp-w{from{clip-path:inset(-10px 100% -10px 0)}}
 @media (max-width:599px){.twp{padding:24px 20px}
-.twp-n{padding:20px}}
+.twp-n{padding:20px}
+.twp{padding:24px 16px}
+.twp .twp-l{padding:4px 16px}
+.twp-l li{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}
+.twp-l span{grid-row:2}
+.twp-l em{grid-area:1/2/3/3}
+.twp-c{height:170px}}
 /* desktop: what both pages have in common */
 @media (min-width:981px){
 html.v-d body #top .lead{--down:32px}
@@ -106,3 +115,8 @@ html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}
 /* the banner and closing buttons are square, like every other button */
 html body :is(#top,#contact) a.btn{border-radius:0!important}
+/* any old warm hover line left in these pages: the theme's blue one */
+@media (hover:hover){html body section:not(#_):not(#_):not(#_) :is(.qc,.aq-fx>li){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}}
+/* your next step: room above and below the card for the two landscapes (ds/st-twin-field.js) */
+html.v-d body #contact.close:has([data-twin]){padding-block:168px!important;background:linear-gradient(180deg,#fff,#F1F6FF 50%,#fff)}
+html.v-m body main #contact:has([data-twin]){padding-block:136px!important;background:linear-gradient(180deg,#fff,#F1F6FF 50%,#fff)}

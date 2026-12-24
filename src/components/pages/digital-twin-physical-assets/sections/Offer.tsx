@@ -24,7 +24,7 @@ const tabs: StudioTab[] = [
     gets: [[o.youGet, [o.healthScores, o.processModels, o.accuracyReport].join(' · ')], [o.builtWith, o.pythonScikitLearnPyTorch.split(' · ')]],
     picture: (
       <Lines label={o.illustrationAForecastLine} caption={o.bearingVibrationNext14} state={top.forecast}
-        keys={[o.actual, top.forecast, o.likelyRange]} result={twin.alarmInAbout9} now={220}
+        keys={[o.actual, top.forecast, o.likelyRange]} result={twin.alarmInAbout9} look now={220}
         band="M220 70 C260 60 300 50 340 34 L400 22 L400 96 L340 98 C300 104 260 108 220 104Z"
         actual="M0 120 C30 112 60 118 90 100 S150 96 180 88 S210 90 220 87"
         model="M220 87 C260 82 300 74 340 64 L400 56" />

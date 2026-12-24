@@ -242,7 +242,7 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "ds/st-squares.js"
+      "src": "ds/st-twin-field.js"
     }
   ]
 };

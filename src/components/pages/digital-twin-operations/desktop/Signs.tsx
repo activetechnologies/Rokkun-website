@@ -20,13 +20,6 @@ export default function Signs() {
         </div>{" "}
         <div className="mg4" data-stagger="">
           <div className="qc">
-            <span className="qi" aria-hidden="true">
-              <svg viewBox="0 0 44 44">
-                <circle cx="22" cy="23" r="14" className="f" />
-                <circle cx="22" cy="23" r="10" className="k" />
-                <path d="M22 16v7l5 3M19 6h6M22 6v3" />
-              </svg>
-            </span>
             <small>{"01"}
             </small>
             <h3>{c.signs.delaysHideBetweenTeams}
@@ -35,13 +28,6 @@ export default function Signs() {
             </p>
           </div>
           <div className="qc">
-            <span className="qi" aria-hidden="true">
-              <svg viewBox="0 0 44 44">
-                <rect x="8" y="7" width="28" height="30" rx="3" className="f" />
-                <path d="M8 15h28M8 23h28M8 31h28M18 7v30" />
-                <rect x="18" y="15" width="18" height="8" className="k" />
-              </svg>
-            </span>
             <small>{"02"}
             </small>
             <h3>{c.signs.changesAreTriedOn}
@@ -50,12 +36,6 @@ export default function Signs() {
             </p>
           </div>
           <div className="qc">
-            <span className="qi" aria-hidden="true">
-              <svg viewBox="0 0 44 44">
-                <path d="M22 7 38 35H6Z" className="k" />
-                <path d="M22 17v9M22 30v.5" />
-              </svg>
-            </span>
             <small>{"03"}
             </small>
             <h3>{c.signs.problemsAreSeenAfter}
@@ -64,13 +44,6 @@ export default function Signs() {
             </p>
           </div>
           <div className="qc">
-            <span className="qi" aria-hidden="true">
-              <svg viewBox="0 0 44 44">
-                <path d="M22 6 36 14v16L22 38 8 30V14Z" className="f" />
-                <path d="M8 14l14 8 14-8M22 22v16" />
-                <path d="M22 6 36 14 22 22 8 14Z" className="k" />
-              </svg>
-            </span>
             <small>{"04"}
             </small>
             <h3>{c.signs.nobodyAgreesOnThe}
