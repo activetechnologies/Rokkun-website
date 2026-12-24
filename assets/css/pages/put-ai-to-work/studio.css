@@ -323,3 +323,5 @@ html.v-m body #offer .viz{padding:20px}}
 @media (prefers-reduced-motion:reduce){.tq *,.tq li::before{transition:none!important}}
 /* phones: the name in the sentence that opens the list is easy to tap; the line of text keeps its height */
 html.v-m body #flow .rk-pk .pk-b::before{content:"";position:absolute;inset:-8px 0}
+/* the line of the chosen case study: the site's blue */
+html.v-d body #proof.rkc .rkc-tb i{background:linear-gradient(90deg,#143DB2,#386AF8)}
