@@ -12,7 +12,7 @@ export default function Scope() {
           </span>
           <h2 className="h2 kt">{c.scope.builtRightOnceSo}
           </h2>
-          <p className="ld rv">{c.scope.earlyChoicesInA}
+          <p className="ld rv st-lead">{c.scope.earlyChoicesInA}
           </p>
         </div>{" "}
         <div className="fd5" id="fd5" data-unique="">{" "}

@@ -12,7 +12,7 @@ export default function Signs() {
           </span>
           <h2 className="h2 kt">{c.signs.softwareYouCouldntJustify}
           </h2>
-          <p className="ld rv">{c.signs.customToolsUsedTo}
+          <p className="ld rv st-lead">{c.signs.customToolsUsedTo}
           </p>
         </div>{" "}
         <ol className="tn5" id="tn5" data-unique="">

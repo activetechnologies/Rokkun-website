@@ -1,0 +1,176 @@
+/* Studio theme: what the two AI-first software pages share (Build AI-first software, Modernise existing systems; docs/STYLE.md): the columns and
+   the figure in Why now, the list beside a sample, the six rows, the comparison table, the sample screens, How we work and Case studies.
+   Loaded after ds/st-graphic.css, before the page's own studio.css. Behaviour: ds/st-software.js. */
+.st-core .stb-n>.of-q{display:grid;flex:0 1 auto;gap:4px;font-size:13px;line-height:1.4;color:#3D4C68}
+.of-q .stb-l{font-size:16px;line-height:1.5}
+.stb-c dl{margin-bottom:0}
+.stb-c dd{font-weight:400;color:#172C50}
+@media (min-width:981px){
+html.v-d body #top .lead{--down:32px}
+html.v-d body section .eb{color:#143DB2}
+/* why now: columns with a name, a sentence and what it leads to; then one figure */
+html.v-d body #signs .mg4{margin-top:48px;border:solid var(--ln);border-width:1px 0}
+html.v-d body #signs .qc:not(#_):not(#_){padding:32px 24px!important;border-color:var(--ln)}
+html.v-d body #signs .qc:first-child:not(#_):not(#_){padding-left:24px!important}
+html.v-d body #signs .qc small{margin-bottom:12px}
+html.v-d body #signs .qc h3{margin-bottom:12px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
+html.v-d body #signs .qc .mt{margin-bottom:24px!important;font-size:16px;line-height:1.5;color:#4A5872}
+html.v-d body #signs .qc .mfit{padding-top:16px;border-color:var(--ln);line-height:1.5}
+html.v-d body #signs .qc .mfit span{margin-bottom:4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+html.v-d body #signs .qc .mfit b{font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
+html.v-d body #signs .qc a.mfit :is(b,i){color:#143DB2}
+html.v-d body #signs .qc a.mfit i{margin-left:8px}
+html.v-d body #signs .qproof{margin:0;padding:0;border:0}
+html.v-d body #signs .qproof-s{gap:24px;padding:32px 24px;background:none}
+html.v-d body #signs .qproof-s b,html.v-d body #signs .qproof-s b span{font:500 40px/1.15 var(--ds-s);letter-spacing:-.04em;color:#172C50}
+html.v-d body #signs .qproof-s p{max-width:560px;font-size:16px;line-height:1.5;color:#4A5872}
+html.v-d body #signs .qproof-s a{font-weight:500;color:#143DB2}
+/* the list on the left, a sample of the chosen one on the right: all four stand on one place, so nothing moves when another is chosen */
+html.v-d body #ready .ql{gap:64px;align-items:stretch;margin-top:48px}
+html.v-d body #ready .ql-list:not(#_):not(#_){border:solid var(--ln);border-width:1px 0 0 2px}
+html.v-d body #ready .ql-list:not(#_):not(#_)>button{border-bottom:1px solid var(--ln)}
+html.v-d body #ready .ql-list:not(#_):not(#_)>button::before{left:-2px;background:linear-gradient(180deg,#143DB2,#386AF8)}
+html.v-d body #ready .ql-list:not(#_):not(#_) [role=tab]{padding:20px 24px!important}
+html.v-d body #ready .ql-list:not(#_):not(#_) [role=tab] b{font:500 20px/1.3 var(--ds-s)!important;letter-spacing:-.02em;color:#4A5872}
+html.v-d body #ready .ql-list:not(#_):not(#_) [role=tab][aria-selected=true] b{color:#172C50}
+html.v-d body #ready .ql-list em{font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html.v-d body #ready .ql-list [aria-selected=true] em{max-height:120px}
+html.v-d body #ready .ql-ps{display:grid}
+html.v-d body #ready .ql-card{position:static;display:flex;flex-direction:column;grid-area:1/1;border:0;background:#fff;box-shadow:var(--ds-c)}
+html.v-d body #ready .ql-card[hidden]{visibility:hidden}
+html.v-d body #ready .ql-art{flex:1;min-height:264px;padding:32px;background:var(--ds-w)!important}
+html.v-d body #ready .ql-ui{padding:20px;box-shadow:0 0 0 1px var(--ln),0 12px 28px -14px rgba(23,44,80,.18)}
+html.v-d body #ready .ql-flow{padding:12px 32px}
+html.v-d body #ready .ql-flow li{gap:16px;align-items:baseline;padding:12px 0;border-color:var(--ln);font-size:16px;line-height:1.5}
+html.v-d body #ready .ql-card[hidden] :is(.ql-ui,.ql-flow li){animation:none}
+.ql-ui .k{font-size:13px}
+.ql-ui li,.ql-ui .q,.ql-ui p.a{font-size:13px;line-height:1.5}
+.ql-ui li s{font:500 13px/1.5 Inter,Arial,sans-serif;color:#143DB2}
+.ql-ui .btns .y{background:var(--ds-d)}
+.ql-ui .btns span:not(.y){background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.2)}
+/* six rows, the words beside them stay in place */
+html.v-d body #scope .dz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+html.v-d body #scope .dz-l{top:176px}
+html.v-d body #scope .dz-l .h2{margin:0}
+html.v-d body #scope .dz-n{margin:32px 0 24px;padding-top:24px;border-top:1px solid var(--ln);font-size:16px;line-height:1.5;color:#4A5872}
+html.v-d body #scope .dz-n b{font-weight:500}
+html.v-d body #scope .dz-r{border-color:var(--ln)}
+html.v-d body #scope .dz-r li{grid-template-columns:24px minmax(0,1fr);gap:4px 16px;padding:20px 16px;border-color:var(--ln)}
+html.v-d body #scope .dz-r h3{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em;color:#172C50}
+html.v-d body #scope .dz-r p{grid-column:2;font-size:16px;line-height:1.5;color:#4A5872}
+/* who's there when it fails: the comparison, Rokkun in blue */
+html.v-d body #ai .qt:not(#_){margin-top:48px;border:0!important;background:#fff;box-shadow:var(--ds-c)!important}
+html.v-d body #ai .qt-r>span{padding:20px;border-color:var(--ln)!important;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872!important}
+html.v-d body #ai .qt-r [role=rowheader]{font-weight:500;color:#172C50!important}
+html.v-d body #ai .qt-hd>span{padding-block:20px;font:500 16px/1.5 var(--ds-s)}
+html.v-d body #ai .qt-r .qk:not(#_){background:#EAF0FF!important;font-weight:500;color:#172C50!important}
+html.v-d body #ai .qt-hd .qk:not(#_){box-shadow:inset 0 2px 0 #386AF8!important;color:#143DB2!important}
+html.v-d body #ai .qt-r:not(.qt-hd):hover>span{background:#F1F6FF!important}
+html.v-d body #ai .qt-r:not(.qt-hd):hover>.qk:not(#_){background:#DAE5FF!important}
+/* the closing line under it is one quiet sentence, no headline and no line under the words (Akshay, 24 Dec 2026) */
+html.v-d body #ai .qpull{margin-top:32px;font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:-.01em;color:#4A5872}
+html.v-d body #ai .qpull span{padding:0;background:none;color:#172C50}}
+@media (min-width:981px) and (max-width:1180px){html.v-d body .st-core .stb-n{flex-wrap:wrap;gap:20px 32px}
+html.v-d body .st-core .stb-n>span{flex:0 0 100%}
+html.v-d body #ready .ql,html.v-d body #scope .dz{gap:32px}
+html.v-d body #ready .ql-list:not(#_):not(#_) [role=tab]{padding:16px!important}
+html.v-d body #ready .ql-art{padding:24px 16px}
+html.v-d body #ai .qt-r>span{padding:16px 12px}}
+/* the sample screens in What we do: the ones from staging, at their size, square and in the theme's blues */
+.stb-v:has(>:is(.g1,.g2,.g3,.m1,.m2,.m3)){display:grid;align-content:center;padding:40px 32px;background:var(--ds-w)}
+html body .stb-v>*{width:100%;max-width:488px;margin:0 auto}
+html body .stb-v>.g1{max-width:400px}
+.stb-v :is(.g1-web,.g2,.g3-doc,.g3-ag,.m1-map,.m2-new,.m3){border:0;box-shadow:0 0 0 1px var(--ln),0 12px 28px -14px rgba(23,44,80,.18)}
+.stb-v :is(.g1-bar span,.g1-k,.g1-st li,.g1-ask,.g1-ans,.g1-ans em,.g2-h span,.g2-ch,.g2-card b,.g2-card span,.g2-card em,.g2-f,.g3-fn,.g3-k,.g3-ag li,.g3-ap,.g3-ap b,.g3-u,.m1-n b,.m1-n span,.m1-n em,.m2-h,.m2-card .k,.m2-card .row,.m2-card s,.m2-ai,.m2-f,.m3-h span,.m3-t,.m3-t th,.m3-t s,.m3-f){font-size:13px}
+.stb-v :is(.g1-k,.g1-ans,.g1-bar span,.g2-ch,.g2-card span,.g2-f,.g3-u,.m1-n span,.m2-h,.m2-card .k,.m2-card .row,.m3-h span,.m3-t th,.m3-f){color:#4A5872}
+.stb-v :is(.g1-t,.g2-h p,.m2-card .t,.m3-h p){font-size:20px;letter-spacing:-.02em}
+.g1-st li:not(.on),.g3-ag li:not(.on){color:#56627A}
+.g1-ask{background:#EAF0FF}
+.g2-ai,.g2-ok,.m1-n em,.m3-t s.ok{background:#EAF0FF!important;color:#143DB2!important}
+.g2-ok,.m1-n .t-mod{background:#143DB2!important;color:#fff!important}
+.g2-dn{opacity:1}
+.m2-ai{background:#EAF0FF}
+.g2-c{background:var(--ds-w)}
+.g2-f span,.g3-ag li.on::before{background-color:#386AF8}
+.g3-ln i.h.on{background:#FFDC94;box-shadow:0 0 0 3px #FFF1CF}
+.stb-v .g3-scan{background:linear-gradient(180deg,rgba(183,204,255,0),rgba(183,204,255,.6),rgba(183,204,255,0))}
+.g3-ap{background:#FFF1CF;color:#172C50}
+.m1-n .t-ret{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(23,44,80,.2);color:#4A5872!important}
+.m2-old{background:rgba(23,44,80,.06)}
+.m2-old tr.hl td,.m2-card s,.m3-t s.bad{background:#FFDC94;color:#172C50}
+.m2-f .okc{background:#143DB2}
+.stb-v :is(.m1-n em,.g2-card em,.m2-card s,.m3-t s){padding:2px 8px;font-weight:500;line-height:1.5}
+/* small round marks stay round */
+html body section:not(#_):not(#_) :is(.g1-bar i,.g2-f span),html body section:not(#_):not(#_) :is(.g1-st li,.g3-ag li)::before{border-radius:50%!important}
+/* the four options' small drawings */
+html.v-d body #ready .ql-art:has(>.mo){padding:32px 16px}
+.mo :is(.api,.arc){white-space:nowrap}
+/* How we work: one straight blue line */
+html.v-d body .rkh{margin-top:48px}
+html.v-d body #run .rkh-l::after{background:linear-gradient(90deg,#B7CCFF,#386AF8 50%,#143DB2)}
+html.v-d body #run .rkh-n em{background:#EAF0FF}
+html.v-d body #run li h3{font-size:24px;letter-spacing:-.03em}
+html.v-d body #run .rkh-t{margin-bottom:20px;font-size:16px;line-height:1.5}
+html.v-d body #run .rkh-r{font-size:16px}
+html.v-d body #run .rkh-f{max-width:48em;margin-top:32px;font-size:16px;line-height:1.5;color:#4A5872}
+/* Case studies: the cover in blue, also in the small copy the phone shows first; the line of the open tab and of the quote too */
+html body section:not(#_):not(#_) [role=tablist] button[id^=rkc-t]>i{right:0!important;left:0!important;width:auto!important;border-radius:0;background:var(--ds-a)!important}
+html.v-d body section.rkc .rkc-tb :is(b,span,small){color:#4A5872}
+html.v-d body section.rkc .rkc-tb [aria-selected=true] b{color:#172C50}
+html body #run .st-lead a:not(#_){color:#143DB2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background-image:none!important}
+html body section.rkc [id$="-cg"] stop{stop-color:#143DB2}
+html body section.rkc [id$="-cg"] stop:first-child{stop-color:#386AF8}
+html body section .rkc-cv::after{background:linear-gradient(180deg,rgba(20,61,178,0),rgba(20,61,178,.4))}
+html body section :is(.rkc-st,.rkc-i){border:0;box-shadow:var(--ds-c)}
+html.v-d body section .rkc-ms b{font-size:40px;letter-spacing:-.04em}
+html.v-d body section .rkc-b h3{font-size:24px;letter-spacing:-.03em}
+html body section.rkc :is(.rkc-t,.rkc-ch li){font-size:16px;line-height:1.5;color:#4A5872}
+/* any old warm hover line left in these pages: the theme's blue one */
+html body section:not(#_):not(#_):not(#_) :is(.qc,.qproof-s,.dz-r>li){background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
+/* the banner and closing buttons are square, like every other button */
+html body :is(#top,#contact) a.btn{border-radius:0!important}
+html body a.btn{font-size:16px}
+@media (max-width:980px){html.v-m body .st-core a.stb-l{display:inline-flex;align-items:center;min-height:40px}}
+/* next step: the box, sizes and places of AI strategy; the button and its note only, no extra links (Akshay, 24 Dec 2026) */
+@media (min-width:981px){html.v-d body #contact.mos{padding-inline:40px!important}
+html.v-d body #contact.close .nxc{min-height:448px;align-content:center}
+}
+/* pointing at a box: the pale sky tint and the blue line over its full width; white cards get a deeper shadow, names turn blue */
+@media (hover:hover) and (min-width:981px){html.v-d body section:not(#_):not(#_):not(#_):not(#_) :is(.qc,.qproof-s,.dz-r>li,.rkh-l>li,.ql-list>button,.rkc-tb>button):hover{background-color:#F1F6FF!important}
+html.v-d body section:not(#_):not(#_) :is(.qc:hover h3,.dz-r>li:hover h3,.rkh-l>li:hover h3,.rkc-tb>button:hover b),html.v-d body #ready .ql-list:not(#_):not(#_)>button:hover b{color:#143DB2}
+/* rows of the comparison: tint, a blue line over the full width, the name in blue */
+html.v-d body #ai .qt-r:not(.qt-hd){position:relative}
+html.v-d body #ai .qt-r:not(.qt-hd)::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:2px;background:var(--ds-a);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+html.v-d body #ai .qt-r:not(.qt-hd):hover::before{transform:none}
+html.v-d body #ai .qt-r:not(.qt-hd):hover [role=rowheader]{color:#143DB2!important}
+/* small rows inside a sample or graphic, and the short lists beside it, have no hover (Akshay, 24 Dec 2026) */
+/* a link inside a lead line: the line under it turns bold */
+html body #run .st-lead a:not(#_):hover{text-decoration-thickness:2px}
+html.v-d body section :is(.ql-card,.rkc-st){transition:box-shadow .3s cubic-bezier(.22,1,.36,1)}
+html.v-d body #ready .ql-card:hover,html.v-d body section .rkc-st:hover,html.v-d body #ai .qt:not(#_):hover{box-shadow:0 1px 2px rgba(23,44,80,.06),0 28px 64px rgba(23,44,80,.16)!important}
+}
+/* phone and tablet: the same parts on white cards, one blue line instead of the old three colours */
+@media (max-width:980px){html.v-m body{--grad:var(--ds-a);--gradv:linear-gradient(180deg,#143DB2,#386AF8)}
+.stb-v:has(>:is(.g1,.g2,.g3,.m1,.m2,.m3)){padding:32px 24px}
+html.v-m body .st-core .stb-n{gap:20px}
+html.v-m body section.rkc :is(.rkc-pm,[aria-expanded=true] .rkc-pm){background:#EAF0FF;color:#143DB2}
+html.v-m body .dk .dk-u{background:#EAF0FF!important;color:#143DB2}
+html.v-m body .dk .dk-u svg{stroke:#143DB2}
+html.v-m body .stb-n>span{flex:0 0 100%}
+html.v-m body .rkh .rkh-c{border:0;background:#fff;box-shadow:var(--ds-c)}
+html.v-m body .rkh :is(p:not(.rkh-n),.rkh-t,.rkh-own,.rkh-f,.rkh-ft button){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
+html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
+html.v-m body .rkh .rkh-own{background:var(--ds-w)}
+html.v-m body .rkh .rkh-ft button{background:#EAF0FF}
+html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
+html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}
+html.v-m body section .rkc-ms b{font-size:32px}
+html.v-m body section .rkc-b h3{font-size:24px}
+html.v-m body #faq :is(p,li):not(.st-lead),html.v-m body #signs .w>:not(.hd) p:not([class]),html.v-m body #ready .op8-n{font-size:16px;line-height:1.5}
+/* the phone's sheet: square, its line straight, a pale close button */
+html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
+html.v-m body #sh .sh-p::after{height:2px;-webkit-mask:none;mask:none}
+html.v-m body #sh .sh-x{background:#EAF0FF}
+html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}}
+@media (max-width:599px){.stb-v:has(>:is(.g1,.g2,.g3,.m1,.m2,.m3)){padding:24px 16px}}
+@media (max-width:980px){html.v-m body #ai :is(.vs5-n,.wh6-n),html.v-m body #ai :is(.vs5-n,.wh6-n) b{font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}}
