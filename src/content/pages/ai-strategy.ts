@@ -7,8 +7,8 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "AI strategy consulting and readiness assessment · Rokkun",
-    description: "An AI consulting company in Bengaluru, India. In about 4 to 6 weeks, find where AI pays back, check you are ready and leave with a board-ready investment case.",
+    title: "AI consulting services, strategy and readiness assessment · Rokkun",
+    description: "Rokkun is an AI consulting company in India. Our AI consulting services show in 4 to 6 weeks where AI pays back, and end in a board-ready investment case.",
   },
   sections: {
     hdr: {
@@ -99,8 +99,8 @@ export const content = {
     },
     offer: {
       whatWeDo: "What we do",
-      threeOfferingsTogetherA: "Three offerings that together make a complete AI strategy.",
-      mostClientsTakeAll: "Most of our clients take all three of these offerings. If you are already further along with your AI strategy, you may find that you need only one or two of them.",
+      threeOfferingsTogetherA: "Our AI consulting services: three parts, one complete strategy.",
+      mostClientsTakeAll: "Most of our clients take all three of these parts. If you are already further along with your AI strategy, you may find that you need only one or two of them.",
       mostClientsTakeAll2: "Most clients take all three. We recommend the scope after the first conversation.",
       whereAIPaysBack: "Where AI pays back · Illustrative",
       fundFirst: "Fund first",
@@ -233,6 +233,9 @@ export const content = {
       aIIsTheGoal: "AI is the goal, rather than a measurable return",
       leadershipCantTakePart: "Leadership can't take part in prioritisation",
       stillHaveAQuestion: "Still have a question? Ask a specialist",
+      whatDoServices: "What do your AI consulting services include?",
+      threePartsA: "Three parts: a strategy that ranks your use cases by value, a workflow design that shows how work will change, and an architecture that every later agent can share. You can also start with the readiness assessment alone.",
+      seeTheThreeParts: "See the three parts",
       howLongDoesIt: "How long does it take?",
       typically46Weeks: "Typically 4–6 weeks, depending on scope and number of processes.",
       seeHowItWorks: "See how it works",
