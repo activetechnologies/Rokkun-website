@@ -3,7 +3,7 @@ import { calcWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'AI implementation cost in India: 2026 price ranges | Rokkun',
+    title: 'AI implementation and development cost in India 2026 | Rokkun',
     description: 'AI implementation cost in India in 2026: price ranges by size of project, what each part of a quote pays for, monthly running costs and a payback calculator.',
   },
   need: 'AI',
@@ -17,7 +17,7 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'bars', id: 'price', chapter: 'Prices by size', eyebrow: 'AI project price range', title: 'AI project prices in India, from one task to your own model',
+      type: 'bars', id: 'price', chapter: 'Prices by size', eyebrow: 'AI development cost in India', title: 'AI project prices in India, from one task to your own model',
       lead: 'We compared price lists that Indian suppliers published in 2026 and left out the lowest and highest offers. Rokkun works in the same range. GST is usually charged on top.',
       unit: '₹ lakh', max: 100, ticks: [0, 25, 50, 75, 100],
       rows: [
