@@ -48,10 +48,8 @@ export interface CaseStudiesProps {
   id: string;
   eyebrow: string;
   title: string;
-  /** May hold links: see LinkedText. */
+  /** May hold links: see LinkedText. Left out on phones and in low laptop windows, where there is no room for it. */
   intro?: string;
-  /** The lead line on a phone: one line. */
-  short?: string;
   /** One to three. */
   cases: CaseStory[];
   /** Label over the client logos; without it the logos are left out. */
@@ -125,13 +123,6 @@ function Body({ story }: { story: CaseStory }) {
   );
 }
 
-/** The lead line, by the room there is: whole; its first sentence in a low laptop window (.rkc-mo hides); the short line on a phone (.rkc-so). */
-export function CaseLead({ text, short }: { text: string; short?: string }) {
-  const end = text.indexOf('. ') + 1;
-  const whole = end ? <>{text.slice(0, end)}<span className="rkc-mo">{' '}<LinkedText text={text.slice(end + 1)} /></span></> : <LinkedText text={text} />;
-  return short ? <><span className="rkc-lo">{whole}</span><span className="rkc-so">{short}</span></> : whole;
-}
-
 /** Phone and tablet: the picture and the result; on a phone they stand side by side. */
 function Top({ story }: { story: CaseStory }) {
   return (
@@ -176,7 +167,7 @@ export function CaseStudiesDesktop(p: CaseStudiesProps) {
             <p className="eb" data-rv="">{p.eyebrow}</p>
             <h2 className="h2" data-rv="">{p.title}</h2>
           </div>
-          {p.intro && <p className={p.studio ? 'st-lead' : undefined} data-rv=""><CaseLead text={p.intro} /></p>}
+          {p.intro && <p className={p.studio ? 'st-lead' : undefined} data-rv=""><LinkedText text={p.intro} /></p>}
         </div>
         <div className="rkc-w" data-rkc="">
           <div className="rkc-st">
@@ -219,7 +210,7 @@ export function CaseStudiesMobile(p: CaseStudiesProps) {
         <div className="hd">
           <span className="eb rv">{p.eyebrow}</span>
           <h2 className="h2 kt">{p.title}</h2>
-          {p.intro && <p className={p.studio ? 'ld rv st-lead' : 'ld rv'}><CaseLead text={p.intro} short={p.short} /></p>}
+          {p.intro && <p className={p.studio ? 'ld rv st-lead' : 'ld rv'}><LinkedText text={p.intro} /></p>}
         </div>
         <div className="rkc-a">
           <div className="rkc-i" data-rkc-m="">

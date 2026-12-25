@@ -613,8 +613,6 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .ph-did p+p{margin-top:4px}
 .ph-did b{color:var(--ink)}
 .ph-cs>a{margin-top:auto;padding-top:20px;align-self:flex-start}
-/* the lead line of the case studies on a phone: one short line (CaseLead) */
-.rkc-so{display:none}
 /* one screen, as on every page (rk-cases.css): the picture takes the height that is left */
 .pk-w:has(>.ph-cd){display:flex;flex-direction:column;min-height:min(100vh + 64px,1024px);min-height:min(100svh + 64px,1024px)}
 .ph-cd,.ph-cd>.pk-ps{flex:1}
@@ -623,8 +621,7 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .ph-top>.ph-shot{flex:1 1 200px;height:auto;min-height:200px}
 .pk-m .ph-top>.ph-csr{min-height:0}
 @media (min-width:641px){.ph-shot{margin:-24px -32px 0}.ph-cd>.pk-ts .pk-t{font-size:18px}}
-@media (max-width:640px){.rkc-so{display:inline}
-.rkc-lo,.ph-cd .ph-did,.pk-m .ph-cd>.pk-nx{display:none}
+@media (max-width:640px){.pk-hd:has(+.ph-cd)>.st-lead,.ph-cd .ph-did,.pk-m .ph-cd>.pk-nx{display:none}
 .ph-cd>.pk-ts .pk-t{min-height:48px;padding-block:4px}
 .ph-cd>.pk-ps>.pk-p{padding:0 24px 4px}
 .ph-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:104px;margin:0 -24px 16px;border-bottom:1px solid var(--ln)}

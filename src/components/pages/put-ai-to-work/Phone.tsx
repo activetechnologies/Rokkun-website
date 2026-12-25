@@ -3,8 +3,6 @@ import type { ReactNode } from 'react';
 import { agentRun, content, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows } from '@/content/pages/put-ai-to-work';
 import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
 import Shot from '@/components/pages/case-studies/Shot';
-import { pickWords } from '@/content/pages/case-picks';
-import { CaseLead } from '@/components/shared/CaseStudies';
 import { storiesFor } from '@/components/shared/caseStories';
 import LinkedText from '@/components/shared/LinkedText';
 import PaperFeature from '@/components/shared/PaperFeature';
@@ -203,7 +201,7 @@ function Proof() {
   return (
     <Section id="proof">
       <i className="st-arr" aria-hidden="true" />
-      <Head eyebrow={p.caseStudies} title={p.title} lead={<CaseLead text={p.intro} short={pickWords.short['put-ai-to-work']} />} />
+      <Head eyebrow={p.caseStudies} title={p.title} lead={p.intro} />
       <Deck look="names" className="ph-cd" label={p.caseStudies} items={storiesFor('put-ai-to-work').map((x) => ({
         name: x.name, tab: x.name,
         body: (

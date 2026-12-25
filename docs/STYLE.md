@@ -157,7 +157,7 @@ windows too. `npm run test:spacing` measures every section of every page. After 
 **The case studies fit one screen on every page**, on computers, tablets and phones: from the small title to the choices everything is seen at once under the header, on inner pages under the chapter bar too.
 On phones that is the height Safari leaves with its bars showing, about 660px on an iPhone.
 The picture takes the height that is left; the words keep their size and are never cut, so on a very short window the section runs on.
-On inner pages the lead line gives way first: a laptop window up to 860px high shows its first sentence, a phone one short line (`pickWords.short`). "What we engineered" is left out on phones and in windows up to 740px high. A new headline takes three lines at most on a phone. `tests/case-studies.spec.ts` measures it.
+On inner pages the lead line gives way first: phones and laptop windows up to 860px high leave it out, never with a filler line in its place. "What we engineered" is left out on phones and in windows up to 740px high. A new headline takes three lines at most on a phone. `tests/case-studies.spec.ts` measures it.
 
 ## Shape and depth
 

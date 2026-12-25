@@ -18,17 +18,4 @@ export const picks: Record<string, ArtId[]> = {
   'modernise-existing-systems': ['debt', 'ats', 'donors'],
 };
 
-export const pickWords = {
-  /** The lead line on a phone, by page: one line, so that the section fits the screen. */
-  short: {
-    'ai-engineering': 'Three projects, without client names.',
-    'product-engineering': 'Three projects, without client names.',
-    'data-engineering': 'Three projects, without client names.',
-    'devops-cloud-engineering': 'Three projects, without client names.',
-    'qa-engineering': 'Three projects, without client names.',
-    'cybersecurity-ai-security': 'Three projects, without client names.',
-    'remote-teams': 'Three projects, without client names.',
-    'put-ai-to-work': 'From a factory to a hospital group.',
-    'build-ai-first-software': 'Three products, built around AI.',
-    'modernise-existing-systems': 'Two CRMs and a hiring system.',
-  } as Record<string, string>, did: 'What we engineered', read: 'Read the case study', enterprise: 'Enterprise', startup: 'Startup' };
+export const pickWords = { did: 'What we engineered', read: 'Read the case study', enterprise: 'Enterprise', startup: 'Startup' };
