@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact 661d81d8-0d01-4d54-b21b-acd0e920f2a3.
  */
-import type { PageContent, StartupOfferContent, ToolArea } from '@/content/types';
+import type { PageContent, StartupOfferContent } from '@/content/types';
 
 export const content = {
   meta: {
@@ -525,15 +525,3 @@ export const offer = {
     { lead: "Need the cloud set up properly first?", name: "DevOps and cloud engineering", to: "devops-cloud-engineering" },
   ],
 } as const satisfies StartupOfferContent;
-
-/** Technologies on phones: each area with its open source and its commercial tools. */
-export const stack = [
-  { name: "Code and dependencies", text: "Flaws and secrets caught before they merge", open: ["Semgrep", "Trivy", "Gitleaks", "OWASP ZAP"], paid: ["Snyk", "GitHub Advanced Security"] },
-  { name: "Cloud and infrastructure", text: "Misconfigurations found and fixed in code", open: ["Checkov", "Prowler", "Open Policy Agent"], paid: ["Wiz", "AWS Security Hub", "Google Security Command Center"] },
-  { name: "Exposure management", text: "Everything an attacker can see, ranked", open: ["Nuclei", "Amass"], paid: ["ThreatWorx"] },
-  { name: "Identity and access", text: "Who can reach what, and for how long", open: ["Keycloak"], paid: ["Okta", "Google Workspace", "HashiCorp Vault", "1Password"] },
-  { name: "AI security", text: "Red teaming, guardrails and assurance for AI features", open: ["garak", "PyRIT", "Promptfoo", "NeMo Guardrails", "Llama Guard"], paid: ["TrustModel", "Lakera"] },
-  { name: "Detection and response", text: "Alerts on what matters, and a plan to act", open: ["Wazuh", "Falco", "OpenTelemetry"], paid: ["Datadog", "PagerDuty"] },
-  { name: "Edge protection", text: "Bots, abuse and attacks stopped before the app", open: ["ModSecurity"], paid: ["Cloudflare", "AWS WAF"] },
-  { name: "Compliance", text: "Evidence collected as you work", open: [], paid: ["Vanta", "Drata", "ThreatWorx Provenance AI"] },
-] as const satisfies ToolArea[];

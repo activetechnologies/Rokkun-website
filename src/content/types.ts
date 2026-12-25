@@ -41,6 +41,3 @@ export type StartupOfferContent = {
   /** `to` is a route id, or a section of the same page ("#design"). */
   links: readonly { lead: string; name: string; to: string }[];
 };
-
-/** One area of a page's technologies, for the phone layout. */
-export type ToolArea = { name: string; text: string; open: readonly string[]; paid: readonly string[] };

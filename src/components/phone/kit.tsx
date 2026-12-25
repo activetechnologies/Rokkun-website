@@ -152,13 +152,13 @@ export function Rows({ items, numbers = false }: { items: readonly { q: string; 
  * Long or less important parts: one row that opens a drawer from the bottom (the site's pop-up frame, ds/rk-pop.js). A pop-up on
  * desktop is a drawer here. Use Rows for a short answer, Drawers for a long list, a comparison or a large graphic.
  */
-export function Drawers({ items, className = '' }: { items: readonly { q: string; hint?: string; /** the drawer's own title, when it is not the words of the row */ title?: string; a: ReactNode }[]; className?: string }) {
+export function Drawers({ items, className = '' }: { items: readonly { q: string; hint?: string; a: ReactNode }[]; className?: string }) {
   return (
     <div className={`pk-dr ${className}`}>
-      {items.map(({ q, hint, title, a }) => (
+      {items.map(({ q, hint, a }) => (
         <div key={q}>
           <button type="button" className="pk-do" data-drawer="" aria-haspopup="dialog"><span>{q}{hint && <small>{hint}</small>}</span><Up /></button>
-          <Sheet title={title ?? q}>{a}</Sheet>
+          <Sheet title={q}>{a}</Sheet>
         </div>
       ))}
     </div>
@@ -194,7 +194,7 @@ export const Paragraph = ({ text, link }: { text: ReactNode; link?: readonly [st
 
 /** Why Rokkun: the reasons as cards to swipe, then the record in figures. `c` is the page's own "rokkun" words. */
 type WhyWords = Readonly<Record<'whyRokkun' | 's19' | 'yrs' | 'softwareAndDataEngineering' | 's100' | 'engineers40InAI' | 's37' | 'mo' | 'averageEngagement' | 's92' | 's10' | 'ratedByOurClients' | 'iSO900127001' | 'certifiedForQualityAnd', string>>;
-export function Why({ c, title, lead, reasons, end, children }: { c: WhyWords; title: string; lead?: string; reasons: readonly (readonly [string, string])[]; end: readonly [string, string]; children?: ReactNode }) {
+export function Why({ c, title, lead, reasons, end, children }: { c: WhyWords; title: string; lead: string; reasons: readonly (readonly [string, string])[]; end: readonly [string, string]; children?: ReactNode }) {
   const facts = [[c.s19, c.yrs, c.softwareAndDataEngineering], [c.s100, '+', c.engineers40InAI], [c.s37, c.mo, c.averageEngagement], [c.s92, c.s10, c.ratedByOurClients]];
   return (
     <Section id="rokkun" tone="pale">
@@ -216,8 +216,7 @@ export function Faq({ c, title, fit, items }: { c: FaqWords; title: string; fit:
     <Section id="faq">
       <Head eyebrow={c.questionsLeadersAsk} title={title} lead={c.straightAnswersToWhat} />
       <Deck className="fit" look="seg" label={fit[0][0]} next={false} items={fit.map(([name, list, more], i) => ({ tab: name, name, body: <><ul className="pk-ul">{list.map((x, k) => <li className="in" key={k}>{i ? <Cross /> : <Tick />}<span>{x}</span></li>)}</ul>{more}</> }))} />
-      <Rows numbers items={items.length > 7 ? items.slice(0, 5) : items} />
-      {items.length > 7 && <Drawers className="qs" items={[{ q: w.moreQuestions.replace('{n}', String(items.length - 5)), a: <Rows items={items.slice(5)} /> }]} />}
+      <Rows numbers items={items} />
       <Go to={href('contact')} className="up">{c.stillHaveAQuestion}</Go>
     </Section>
   );

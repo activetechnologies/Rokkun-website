@@ -130,7 +130,6 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         {!phone && <link rel="stylesheet" href={asset('ds/st-fold.css')} />}
         {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
         {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
-        {phone && <link rel="stylesheet" href={asset('ds/st-phone-more.css')} media="(max-width:980px)" />}
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
         {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) + CANVAS }} />}
       </Head>

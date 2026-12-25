@@ -341,17 +341,6 @@ page's other styles or scripts. The words come from the same content file as on 
 - **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
 - **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner follows the finger. With reduced motion nothing moves.
 
-## The For tech startups pages on phones (25 Dec 2026)
-
-Each page has a `Phone.tsx` like the MOVE pages, on the same parts (Akshay, 25 Dec 2026: every page designed for phones from the ground up). The sections they share are in `src/components/phone/startup.tsx`, their styles at the end of `ds/st-phone.css` (`ps-`):
-
-- **Situations:** a list of four, one open; each leads to the sheet where the work starts. The closing line fills with ink as the page scrolls.
-- **What we do (`StartupOffer`):** three sheets with a sample screen each. What we deliver, what you get and what it is built with stand in one drawer.
-- **What we build (`Build`):** a row of names over one live sample screen. The samples and their words are the desktop's own (`js/pages/<page>/bento.js`); only the sample in view plays. Details stand in a drawer.
-- **Technologies (`Stack`):** an index in two columns; an area opens its tools, open source and commercial apart.
-- **How we work (`How`):** one step at a time; what AI speeds up and what our engineer decides change above the words.
-- **More than seven questions:** five stay on the page, the rest stand in a drawer.
-
 ## Every other page on phones (24 Dec 2026)
 
 980px and below is one approach for phones and upright tablets; tablets on their side and computers share the desktop layout (Akshay, 24 Dec 2026). Pages without a `Phone.tsx`

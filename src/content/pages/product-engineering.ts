@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact dd17652e-1402-4a22-9f91-f010092e75ce.
  */
-import type { PageContent, StartupOfferContent, ToolArea } from '@/content/types';
+import type { PageContent, StartupOfferContent } from '@/content/types';
 
 export const content = {
   meta: {
@@ -659,17 +659,3 @@ export const offer = {
     { lead: "Need the design too?", name: "Design and UX", to: "#design" },
   ],
 } as const satisfies StartupOfferContent;
-
-/** Technologies on phones: each area with its open source and its commercial tools. */
-export const stack = [
-  { name: "Web front end", text: "Fast, accessible web apps and portals", open: ["React", "Next.js", "TypeScript", "Vue", "Angular", "Tailwind CSS", "Storybook", "Workbox for PWAs"], paid: ["Vercel"] },
-  { name: "Mobile", text: "iOS and Android, native or cross-platform", open: ["Swift", "Kotlin", "React Native", "Flutter", "Expo"], paid: ["Firebase", "App Store Connect", "Google Play Console"] },
-  { name: "Backend and APIs", text: "Services, APIs and business logic", open: ["Node.js", "NestJS", "Python", "FastAPI", "Django", "Go", "Java and Spring Boot", ".NET", "GraphQL"], paid: [] },
-  { name: "Data and storage", text: "Databases, caching and search", open: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "Prisma"], paid: ["Supabase", "DynamoDB"] },
-  { name: "Real-time and messaging", text: "Live updates, events and background jobs", open: ["WebSockets", "Kafka", "RabbitMQ", "Temporal"], paid: ["Amazon SQS", "Pusher"] },
-  { name: "Payments and integrations", text: "Money, messages, maps and partners", open: [], paid: ["Stripe", "Razorpay", "Adyen", "Plaid", "Twilio", "SendGrid", "Google Maps Platform", "Auth0"] },
-  { name: "AI in the product", text: "Models and tooling for AI features", open: ["Llama", "LangGraph", "pgvector", "MCP"], paid: ["OpenAI", "Anthropic Claude", "Google Gemini"] },
-  { name: "Cloud and DevOps", text: "Where it runs and how it ships", open: ["Docker", "Kubernetes", "Terraform"], paid: ["AWS", "Google Cloud", "Azure", "AWS Lambda", "Cloudflare Workers", "GitHub Actions"] },
-  { name: "Testing", text: "Checks on every change", open: ["Jest", "Vitest", "Playwright", "Cypress", "Pytest", "k6", "SonarQube"], paid: ["covlant.ai", "BrowserStack"] },
-  { name: "Monitoring and security", text: "Errors, speed, uptime and safety", open: ["OpenTelemetry", "Grafana", "PostHog", "OWASP ZAP", "Vault"], paid: ["Sentry", "Datadog", "Snyk"] },
-] as const satisfies ToolArea[];

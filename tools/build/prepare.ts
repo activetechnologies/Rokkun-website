@@ -7,7 +7,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { buildNav } from '../nav/build-nav';
 import { darkSheets } from './dark';
 import { routes } from '../../src/config/routes';
@@ -28,17 +27,6 @@ const open = Object.entries(facts).filter(([, f]) => f.open).map(([key, f]) => (
 if (SITE_ENV === 'production' && open.length) {
   throw new Error(`Go-live blocked: confirm these facts in src/content/site/company.ts first:\n${open.map((f) => `  ${f.key}: ${f.note}`).join('\n')}`);
 }
-
-// 1c · What we build on the phone pages: the boxes of each page's bento.js as data, so their words stand in one place
-const boxes: Record<string, unknown> = {};
-for (const id of fs.readdirSync(path.join(ROOT, 'assets/js/pages'))) {
-  const file = path.join(ROOT, 'assets/js/pages', id, 'bento.js');
-  if (id === 'industries' || !fs.existsSync(file)) continue; // the industry pages read their boxes from the page itself
-  const window: { rkBento?: { ai: string; ask: string[]; items: unknown[]; short: Record<string, string> } } = {};
-  vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
-  if (window.rkBento) boxes[id] = { ai: window.rkBento.ai, ask: window.rkBento.ask, items: window.rkBento.items, short: window.rkBento.short };
-}
-W(path.join(ROOT, 'src/generated/build-boxes.json'), JSON.stringify(boxes, null, 1));
 
 // 2 · hashed assets
 const out = path.join(ROOT, 'public/_assets');
