@@ -33,6 +33,8 @@ for (const r of routes.filter((x) => x.status !== 'system')) {
   const canon = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   if (canon !== SITE + r.path && !(r.path === '/' && canon === SITE + '/')) err(`${r.path}: canonical is ${canon}`);
   if (!/property="og:title"/.test(html) || !/property="og:url"/.test(html)) err(`${r.path}: Open Graph tags missing`);
+  const share = html.match(/property="og:image" content="([^"]*)"/)?.[1];
+  if (!share?.startsWith(SITE) || !fs.existsSync(path.join(OUT, share.slice(SITE.length)))) err(`${r.path}: share picture missing (og:image is ${share})`);
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   if (!PROD && !noindex) err(`${r.path}: staging page is indexable (no noindex)`);
   if (PROD && noindex) err(`${r.path}: production page has noindex`);

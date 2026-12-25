@@ -28,6 +28,9 @@ import { fold } from '@/content/site/fold';
 
 type Parts = (() => ReactNode)[];
 
+/** The picture that WhatsApp, LinkedIn, Slack and others show with a shared link: the homepage banner. */
+const SHARE = { src: '/images/site/share.jpg', alt: 'Rokkun: Enterprise AI that scales. Startup AI that ships.' };
+
 const NOT_PHONE = '(min-width:981px)';
 function skipOnPhone<T extends BodyItem>(it: T): T {
   if (it.kind !== 'css' || it.media || PHONE_KEEPS.test(it.src)) return it;
@@ -128,6 +131,10 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
+        <meta property="og:image" content={SITE_URL + SHARE.src} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={SHARE.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         {layouts && <script dangerouslySetInnerHTML={{ __html: EARLY(phone ? 'p' : 'm') }} />}
         {layouts && <style dangerouslySetInnerHTML={{ __html: WAIT }} />}
