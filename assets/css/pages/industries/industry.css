@@ -100,7 +100,6 @@ html body .hero>.wrap{width:100%}
 @keyframes hcIn{from{opacity:0;transform:translateY(8px)}}
 @keyframes hcX{from{transform:scaleX(0)}}
 @keyframes hcPop{from{background:#E9EFFE;box-shadow:none}}
-@keyframes hcClip{from{clip-path:inset(-30px 100% -30px -10px)}to{clip-path:inset(-30px -10px -30px -10px)}}
 @keyframes hcDr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
 /* reports and data samples; five tabs */

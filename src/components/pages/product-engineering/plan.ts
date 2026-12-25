@@ -63,12 +63,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-pend.css",
-      "media": "(min-width:981px)",
-      "id": "rk-pend"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-hero.css",
       "media": "(min-width:981px)",
       "id": "rk-hero"
@@ -76,10 +70,6 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/product-engineering/06-rk-std-1210.css"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/product-engineering/07-rk-yc4.css"
     },
     {
       "kind": "css",

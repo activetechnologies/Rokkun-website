@@ -4,7 +4,5 @@
 .mb{display:flex;gap:3px;height:8px;margin:18px 0 6px;background:rgba(23,44,80,.06);border-radius:3px}
 .mb i{height:100%;border-radius:3px;width:0;transition:width 1s var(--E)}
 .mb i.n{background:linear-gradient(90deg,#7FD0D8,#386AF8)}
-.mbl{margin:0!important;font:500 12px Inter,Arial,sans-serif!important;color:#56627A!important}
-#run .mtag{font-size:12px}
 
 }

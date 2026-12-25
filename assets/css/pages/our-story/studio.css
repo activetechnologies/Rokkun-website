@@ -2,12 +2,12 @@
 html body #believe .os-st.h2{max-width:none;margin:0}
 html body #believe .os-st span,html body #believe .os-st.on span{background:none;color:#143DB2}
 html body #people .ap-cn b,html body #people .cc b{margin-top:0}
-html body #numbers .ab-card,html body .as-st{box-shadow:var(--ab-c)}
+html body .as-st{box-shadow:var(--ab-c)}
 html body .aw-pts b{color:#4A5872}
-html body .aw-gc,html body .aw-ch{background:#fff;box-shadow:var(--ab-c)}
+html body .aw-ch{background:#fff;box-shadow:var(--ab-c)}
 html body #numbers,html body #trust{background:#fff}
 html body #numbers .rc-l li:hover{background-color:#F1F6FF}
-@media (max-width:980px){html body .sm-why{background:#fff;box-shadow:var(--ab-c)}html body .sm-why output,html body .sm-why .cd{background:#F7F8FB}}
+@media (max-width:980px){html body .sm-why{background:#fff;box-shadow:var(--ab-c)}html body .sm-why output{background:#F7F8FB}}
 @media (max-width:640px){html body #believe .os-st.h2{font-size:32px}}
 @media (min-width:641px) and (max-width:980px){html body #believe .os-st.h2{font-size:40px}}
 /* small laptops: the chart is drawn smaller, so its words are set larger */

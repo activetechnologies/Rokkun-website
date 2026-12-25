@@ -1,5 +1,4 @@
 /* rk-stage: one sample stage (proposal 9 Dec 2026). On a white band a sample sits on a flat #F7F8FB stage; on a grey band it is a white card with no stage. No gradients or pale-blue tints behind samples. */
 .ql-art{background:#F7F8FB!important}
-#method .mviz,#offer .oviz,#outcomes .media{background:#F7F8FB!important}
-.hp-r,.ac-offs{background:#F7F8FB!important}
-.mx-v,.tw-d,.sc-g,.dc-a{background:#F7F8FB!important}
+#outcomes .media{background:#F7F8FB!important}
+.mx-v,.sc-g{background:#F7F8FB!important}

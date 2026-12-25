@@ -89,7 +89,6 @@ html body section.rkc [id$="-cg"] stop:first-child{stop-color:#386AF8}
 html body section .rkc-cv::after{background:linear-gradient(180deg,rgba(20,61,178,0),rgba(20,61,178,.4))}
 html body section :is(.rkc-st,.rkc-i){border:0;box-shadow:var(--ds-c)}
 html body section.rkc blockquote::before{background:var(--gradv,linear-gradient(180deg,#143DB2,#386AF8))}
-html.v-d body section .rkc-ms b{font-size:40px;letter-spacing:-.04em}
 html.v-d body section .rkc-b h3{font-size:24px;letter-spacing:-.03em}
 html body section.rkc :is(.rkc-t,.rkc-ch li){font-size:16px;line-height:1.5;color:#4A5872}
 html body section .st-lead a:not(#_){color:#143DB2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background-image:none!important}
@@ -141,7 +140,6 @@ html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
 html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}
 html.v-m body #problem .dcl:not(#_){padding:0}
 html.v-m body #problem .dcl:not(#_)::before,html.v-m body #problem .dcl:not(#_) span::before{display:none}
-html.v-m body section .rkc-ms b{font-size:32px}
 html.v-m body section .rkc-b h3:not(#_){font-size:24px}
 html.v-m body #faq :is(p,li):not(.st-lead){font-size:16px;line-height:1.5}
 /* the phone's sheet: square, its line straight, a pale close button */

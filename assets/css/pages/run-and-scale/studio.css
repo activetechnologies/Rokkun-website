@@ -181,94 +181,16 @@ html.v-d body #run :is(.rm-hd,.rm-r){grid-template-columns:minmax(0,1fr) 72px 60
 /* phone and tablet: the same graphics on white cards, one blue line instead of the old three colours, yellow only where something waits for a person */
 @media (max-width:980px){html.v-m body{--grad:var(--ds-a);--gradv:linear-gradient(180deg,#143DB2,#386AF8)}
 html.v-m body #top h1 i{display:inline!important}
-html.v-m body #top.hx .cta{margin-top:32px}
-html.v-m body :is(.sp4,.rm4,.sh4){margin-top:0;padding:24px 20px;border:0;background:#fff;box-shadow:var(--ds-c)}
-html.v-m body :is(.sp4-c em,.rm4-h em,.sh4-f em,.sp4-k,.sp4-r .k,.rm4-y li,.rm4-x,.rm4-l small,.sh4-k .sh4-st,.sh4-r p span,.sh4-t){font-size:13px;line-height:1.4;color:#4A5872}
-html.v-m body .sp4-sw{border:1px solid var(--ln);background:var(--ds-w)}
-html.v-m body .sh4-r.em ul::before{font-size:13px;color:#4A5872}
-html.v-m body .sp4-c em{padding:0;white-space:nowrap}
-html.v-m body .sp4-c{align-items:center}
-html.v-m body .sp4-sw button{font-size:13px;color:#4A5872}
-html.v-m body .sp4-sw button[aria-selected=true]{color:#172C50}
-html.v-m body .sp4-kn::after{background:var(--ds-a)}
-html.v-m body .sp4-nn b{font-size:40px;letter-spacing:-.04em}
 html.v-m body :is(.sp4-nn span,.sp4-r .vv span,.rm4-h b,.rm4-c b,.rm4-l b,.rm4-f,.rm4-k,.rm4-rv,.rm4-rv b,.sh4-d,.sh4-r p,.yo4 p,.yo4 li span,.nd4 p,.nt4,.st4 span){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5;letter-spacing:0}
 html.v-m body :is(.sp4-nn span,.sp4-r .vv span,.rm4-h b,.rm4-c b,.rm4-l b,.rm4-rv b,.sh4-r p,.yo4 li span,.nt4 b){font-weight:500;color:#172C50}
 html.v-m body :is(.rm4-f,.rm4-k,.rm4-rv,.sh4-d,.yo4 p,.nd4 p,.nt4,.st4 span){color:#4A5872}
-html.v-m body :is(.sp4-tr,.sh4-tr){background:#DAE5FF}
-html.v-m body .sp4-v .ln{stroke:#C9D9FF}
-html.v-m body .sp4-v .ln.w.on{stroke:#FFC44D}
-html.v-m body .sp4-v :is(.nd,.tb){stroke-width:1.5}
-html.v-m body .sp4-v .tb{stroke:#B7CCFF;rx:0}
-html.v-m body .sp4-v text{fill:#172C50}
-html.v-m body .sp4-v .qt rect{fill:#FFDC94;stroke:none;rx:0}
-html.v-m body .sp4-v .qt text{fill:#172C50;font-weight:500}
-html.v-m body .sp4-r li{padding:16px 0;border-color:var(--ln)}
-html.v-m body .sp4-r em{padding:4px 8px;font:500 13px/1.2 Inter,Arial,sans-serif;background:#FFDC94;color:#172C50}
-html.v-m body .sp4-r li .sp4-i,html.v-m body .sp4-r li.on4 .sp4-i{background:#EAF0FF}
-html.v-m body .sp4-i svg,html.v-m body .sp4-r li.on4 .sp4-i svg{stroke:#143DB2}
-html.v-m body .sp4-r li.on4 .vv .b{color:#172C50}
-html.v-m body .st4{margin-top:48px;border-top:1px solid var(--ln);border-color:var(--ln)}
-html.v-m body .st4 li{padding:20px 0 16px}
-html.v-m body .st4 li+li{border-color:var(--ln)}
-html.v-m body .st4 b{font-size:32px;letter-spacing:-.04em}
-html.v-m body .call4{max-width:640px;margin-top:40px;padding-left:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em}
-html.v-m body .call4::before{display:none}
-html.v-m body .c4-note{margin-top:32px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-html.v-m body .oxm .oxs-k{grid-template-columns:repeat(2,max-content);gap:8px 24px}
-html.v-m body .oxm .oxs-o{margin:24px 0 0;padding:0;border:0}
-html.v-m body .rm4-g{margin-top:20px}
-html.v-m body .rm4-y li{border-top:1px solid var(--ln)}
-html.v-m body .rm4-y li:first-child{border-top:0}
-html.v-m body .rm4-a{border-width:1px;border-color:#B7CCFF}
-html.v-m body section:not(#_):not(#_) :is(.rm4-d,.rm4-l .rm4-r>i,.sh4-kn),html.v-m body section:not(#_):not(#_) .sh4-kn::after,html.v-m body .rn4-l li:not(#_):not(#_)::before{border-radius:50%!important}
-html.v-m body :is(.rm4-d,.rm4-l .rm4-r>i){font:500 13px/1 Inter,Arial,sans-serif;color:#172C50}
-html.v-m body :is(.rm4-pr i,.rn4-p i){background:#DAE5FF}
-html.v-m body .rm4-pr i.on{background:var(--ds-a)}
-html.v-m body :is(.rm4-l,.rm4-l li){border-color:var(--ln)}
-html.v-m body .rm4-l .rm4-r{padding:12px 0}
-html.v-m body .rm4-rv{border-top:1px solid var(--ln);margin-top:16px;padding-top:16px}
-html.v-m body .ci4{margin-top:0;border-color:var(--ln)}
-html.v-m body .ci4 li+li{border-color:var(--ln)}
-html.v-m body .ci4-i{background:#EAF0FF;box-shadow:none}
-html.v-m body .ci4-i svg{stroke:#143DB2}
-html.v-m body .ci4 b{font-size:20px;letter-spacing:-.02em}
-html.v-m body .ci4 small{font-size:13px;color:#4A5872}
-html.v-m body .ci4-pk{transform:none!important;box-shadow:inset 0 0 0 1px var(--ln);background:var(--ds-w)}
-html.v-m body .ci4-pk-t i.h{background:#FFC44D}
-html.v-m body .ci4-pk-v{font-weight:500;font-size:13px}
-html.v-m body .ci4-pk-v b{color:#143DB2}
-html.v-m body .sh4-d{border-top:1px solid var(--ln)}
-html.v-m body .sh4-k .sh4-st.on{font-weight:500;color:#172C50}
-html.v-m body .sh4-r{padding:16px 16px 20px;background:var(--ds-w)}
-html.v-m body .sh4-r::after{left:16px;right:16px;height:2px;background:#DAE5FF}
-html.v-m body .sh4-r[data-s=r]::after{background:var(--ds-a)}
-html.v-m body .sh4-r[data-s=y]::after{background:#FFC44D}
-html.v-m body .sh4-t{box-shadow:0 0 0 1px var(--ln);color:#172C50}
-html.v-m body .yo4{margin-top:48px}
 html.v-m body :is(.yo4,.nd4) h3{font-size:20px;letter-spacing:-.02em}
-html.v-m body .yo4 li{border-color:var(--ln)}
-html.v-m body .yo4 li small{font:500 13px/1.4 Inter,Arial,sans-serif}
 html.v-m body .nt4{border-color:var(--ln);padding-top:24px}
 html.v-m body .nd4{border-top:1px solid var(--ln)}
 /* the two sheets: example trace and the improvement loop */
-html.v-m body :is(.tr4-h small,.tr4-h em,.tr4-l .ty,.tr4-l .tm,.tr4-d small,.tr4-d dt,.tr4-f,.rn4-h small,.rn4-v,.rn4-l small,.rn4-f){font-size:13px;line-height:1.4;font-weight:500}
 html.v-m #offer .stb-c dl{margin-bottom:0}
-html.v-m body :is(.tr4-l .nm,.tr4-d dl,.tr4-d p,.rn4-l p){font-size:16px;line-height:1.5}
-html.v-m body :is(.tr4-h b,.rn4-h div b,.tr4-d h3){font-size:20px;letter-spacing:-.02em}
-html.v-m body :is(.tr4-l .hum .ty,.tr4-l .hum .ty *){background:#FFDC94;color:#172C50}
-html.v-m body .tr4-l .hum .bar i{background:#FFC44D}
-html.v-m body .tr4-f b{color:#172C50}
-html.v-m body .tr4-d{background:var(--ds-w)}
-html.v-m body .rn4.rel .rn4-v{background:#DAE5FF}
-html.v-m body .rn4.rel .rn4-v b{color:#143DB2}
-html.v-m body :is(.rn4-l li,.rn4-f){border-top:1px solid var(--ln)}
-html.v-m body .rn4-l p{opacity:1}
-html.v-m body #faq .fc{box-shadow:none;border:1px solid var(--ln)}
-html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
-html.v-m body #rokkun .rcp-t b{background-image:var(--ds-a)}
-html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}}
-@media (min-width:600px) and (max-width:980px){html.v-m body :is(.sp4,.rm4,.sh4,.rn4,.tr4){max-width:none;padding:32px}
+html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}}
+@media (min-width:600px) and (max-width:980px){
 html.v-m body :is(.st4,.yo4,.nd4,.nt4,.ci4){max-width:none}}
 /* small laptops: the picture is drawn smaller, so its words are set larger */
 @media (min-width:981px) and (max-width:1180px){html.v-d body #gap #mxs text{font-size:13.5px;letter-spacing:-.35px}}

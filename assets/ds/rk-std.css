@@ -20,12 +20,7 @@ html body p.rk-lead:not(#_):not(#_){font:400 18px/1.55 Inter,Arial,sans-serif!im
 }
 /* switch: grey group, white pill that slides, gradient line on top */
 #outcomes .roles [role=tablist]{align-items:center}
-#outcomes #roleBtns{position:relative;display:inline-flex!important;gap:2px;padding:4px;border-radius:8px;background:#fff;border:1px solid rgba(23,44,80,.08)}
-#outcomes #roleBtns .pill{position:relative;z-index:1;border:0!important;background:none!important;border-radius:6px!important;padding:10px 16px!important;color:#56627A!important;transition:color .25s cubic-bezier(.22,1,.36,1)}
-#outcomes #roleBtns .pill:hover,#outcomes #roleBtns .pill[aria-selected=true]{color:#172C50!important}
-#outcomes #roleBtns .pill-gl{overflow:hidden;border-radius:6px;background:#F2F4F7;transition:left .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),top .5s cubic-bezier(.22,1,.36,1)}
-#outcomes #roleBtns .pill-gl::before{content:"";position:absolute;top:0;left:2px;right:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}
-@media (prefers-reduced-motion:reduce){.pill-gl,.hwy-st *,.aq-fx *,.rgx-og *,.tm-st *,.tiers *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.hwy-st *,.aq-fx *,.rgx-og *,.tm-st *,.tiers *{transition:none!important}}
 
 /* the last block on every page: a white card, headline left, text and button right */
 .nxc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;max-width:920px;margin:0 auto!important;padding:40px 48px}
@@ -33,10 +28,7 @@ html body p.rk-lead:not(#_):not(#_){font:400 18px/1.55 Inter,Arial,sans-serif!im
 .nxc h2{margin:0;font:500 32px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.6px;color:#172C50;text-wrap:balance}
 .nxc-t{margin:0 0 20px;font-size:15px;line-height:1.6}
 .nxc-n{margin:14px 0 0;font-size:13px;line-height:1.5;color:#56627A}
-.nxc-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(23,44,80,.08);font-size:15px;color:#56627A}
-.nxc-k .lk{font-size:15px}
 @media (max-width:860px){.nxc{grid-template-columns:1fr;padding:30px 24px 32px}.nxc h2{font-size:28px}}
-@media (max-width:480px){.nxc-k{flex-direction:column;gap:10px}.nxc-k>span[aria-hidden]{display:none}}
 
 /* lists you pick from: a line down the left marks the selected row, the other names are pale.
    Names are 18px, so they stay smaller than the headline of the panel beside them. Add rk-pick to the tablist. */
@@ -112,10 +104,6 @@ html body .rk-row-h h3:not(#_){margin:0;font:500 18px/1.3 "Space Grotesk",Arial,
 @media (prefers-reduced-motion:reduce){.rk-row-x,.rk-row-x::before,.rk-row-x::after,.rk-row::before{transition:none}}
 .rk-row-h em{transition:color .4s}
 .rk-row.ok .rk-row-h em{color:#143DB2}
-.pl-rows{display:none}
-.pl-rows p{font:400 15px/1.55 Inter,Arial,sans-serif;color:#4A5872}
-.pl-rows p.pl-rk{margin:14px 0 4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
-@media (max-width:980px){html body #outcome .pl-rows{display:block}html body #outcome .pl-grid:not(#_){display:none!important}}
 .rk-row-p .ev{margin-top:16px}
 .rk-row-p .rgw{margin-top:14px}
 
@@ -156,7 +144,6 @@ html body a.rk-pl{display:grid;grid-column:1/-1;grid-template-columns:152px minm
 .rk-pl-a{display:flex;align-items:flex-end;height:112px;padding:16px 16px 0;border-radius:12px;overflow:hidden;box-sizing:border-box;background:#D5E1FE}
 .rk-pl-a.peach{background:#FBE1BD}
 .rk-pl-a.aqua{background:#CDEDF0}
-.rk-pl-a.mint{background:#D9F0DC}
 .rk-pl-a svg{display:block;width:100%;height:100%}
 .rk-pl-t>*{display:block}
 .rk-pl-t small{font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}

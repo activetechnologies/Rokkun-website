@@ -3,7 +3,6 @@
 :where(.im) :is(ul,ol,dl,dd){list-style:none;margin:0;padding:0}
 .im button,.cs button,#cs button{font-family:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .im-l{font:500 13px/1.4 Inter,Arial,sans-serif;color:var(--mut2)}
-#hcC{pointer-events:none}
 
 /* ---- the problem: one card per team, their day above the line and our answer below it ---- */
 .hv{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
