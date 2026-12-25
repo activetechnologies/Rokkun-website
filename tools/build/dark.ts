@@ -155,7 +155,7 @@ export async function darkSheets(): Promise<Record<string, string>> {
     ].filter(Boolean).join('\n');
     sheets[`css/dark/${plan.dark}.css`] = !phone ? page : [
       `@media (min-width:981px){${page}}`,
-      `@media (max-width:980px){${[write([...css.filter(({ src }) => PHONE_KEEPS.test(src) || /rk-foot-map|st-theme/.test(src)), { src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/st-phone.css', media: undefined }]), read('ds/st-dark.css'), read('ds/st-phone-dark.css')].join('\n')}}`,
+      `@media (max-width:980px){${[write([...css.filter(({ src }) => PHONE_KEEPS.test(src) || /rk-foot-map|st-theme/.test(src)), { src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/st-phone.css', media: undefined }, { src: 'ds/st-phone-more.css', media: undefined }]), read('ds/st-dark.css'), read('ds/st-phone-dark.css')].join('\n')}}`,
     ].join('\n');
   }
   return sheets;
