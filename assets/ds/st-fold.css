@@ -167,3 +167,10 @@ html body:not(#_) :is(.dk,.abd) .btn{height:52px!important;min-height:52px!impor
 /* the list of chapters has one look on every page: "On this page", and a tag on the chapter you are in, at the end of its row */
 .sfon #sh .chs li button i{display:none}
 .sfon #sh .chs li.on em{margin-right:0;padding:4px 8px;border-radius:0;background:#E9EFFE;font:600 12px/1.2 Inter,Arial,sans-serif}
+/* the homepage has no chapter bar: Get in touch alone, small and quiet in the corner of the thumb. Tapped, it turns blue (st-tap.css) (Akshay, 25 Dec 2026) */
+.qt{position:fixed;z-index:60;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 16px;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.12),0 4px 16px rgba(23,44,80,.08);font:500 16px/1 Inter,Arial,sans-serif;color:#172C50;text-decoration:none;opacity:0;visibility:hidden;transform:translate3d(0,calc(100% + 40px),0);transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s .3s}
+.qt svg{width:16px;height:16px;fill:none;stroke:#143DB2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.qt.on{opacity:1;visibility:visible;transform:none;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s}
+html.sfe .qt.on{opacity:0;visibility:hidden;transform:translate3d(0,calc(100% + 40px),0)}
+.qt:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.qt,.qt.on{transition:none}}
