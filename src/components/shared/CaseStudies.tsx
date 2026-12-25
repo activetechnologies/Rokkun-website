@@ -97,7 +97,7 @@ function Body({ story }: { story: CaseStory }) {
       {story.result && (
         <div className="rkc-r">
           <p><b>{story.result.value}</b> <span>{story.result.label}</span></p>
-          {story.more && <a href={story.more.href} aria-label={`${story.more.label}: ${story.title}`}><span>{story.more.label}</span> <b aria-hidden="true">→</b></a>}
+          {story.more && <a href={story.more.href} aria-label={`${story.more.label}: ${story.title}`}><span>{story.more.label}</span><b aria-hidden="true">→</b></a>}
         </div>
       )}
       {story.change && (
