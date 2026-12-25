@@ -19,6 +19,7 @@ import AboutDock, { type Chapter } from '@/components/shared/AboutDock';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import JsonLd from './JsonLd';
+import Visits from './Visits';
 import { isGoogleFonts, webFonts } from './web-fonts';
 import { asset } from '@/lib/assets';
 import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
@@ -180,6 +181,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {plan.dark && <script src={asset('ds/st-dark.js')} />}
       <script src={asset('ds/st-rows.js')} />
       <script src={asset('js/site/site.js')} />
+      <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>
   );

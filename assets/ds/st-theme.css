@@ -11,8 +11,8 @@ html body footer.fz.ga{--ln:rgba(20,61,178,.16);border-top:0!important;backgroun
 html body footer.fz.ga .fz-pat{display:none}
 html body footer.fz.ga :is(.rf-map,.rf-end,.rf-g){border-color:var(--ln)!important}
 html body footer.fz .rf-top{padding:44px 0 32px}html body footer.fz.ga .ga-tag{font:500 20px/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.4px;margin-top:16px}
-html body footer.fz .rf-l a,html body footer.fz .rf-end,html body footer.fz .rf-legal a{color:#3D4C68}
-html body footer.fz .rf-l a,html body footer.fz .rf-legal a{background-image:linear-gradient(90deg,#143DB2,#386AF8)}
+html body footer.fz .rf-l a,html body footer.fz .rf-end,html body footer.fz .rf-legal :is(a,button){color:#3D4C68}
+html body footer.fz .rf-l a,html body footer.fz .rf-legal :is(a,button){background-image:linear-gradient(90deg,#143DB2,#386AF8)}
 html body footer.fz.ga .rf-top .ga-social{gap:8px;margin:0}html body footer.fz.ga .rf-top .ga-social a{background:#fff;border-radius:0;color:#2456DE!important}html body footer.fz.ga .rf-top .ga-social a:hover{background:#2456DE!important;color:#fff!important}
 html body footer.fz .rf-map{padding:32px 0 32px}html body footer.fz .rf-end{padding:20px 0}
 .fmk{position:relative;z-index:1;width:min(1080px,100% - 2*var(--px,20px));margin:8px auto 0;overflow:hidden;line-height:0;aspect-ratio:91.2/11.4}.fmk svg{display:block;width:100%;height:auto}.fmk path{fill:#fff;fill-opacity:.9}.fmk{-webkit-mask-image:linear-gradient(#000 25%,rgba(0,0,0,.18));mask-image:linear-gradient(#000 25%,rgba(0,0,0,.18))}
@@ -25,7 +25,7 @@ html body footer.fz .rf-l a{padding:6px 0;background-position:0 calc(100% - 3px)
 html body footer.fz a[href^='tel:']{white-space:nowrap}
 /* tablet: the three lower groups get the same hairlines */
 @media (min-width:600px) and (max-width:980px){html body footer.fz .rf-map{gap:0}html body footer.fz .rf-g.wide{padding:0 0 28px}html body footer.fz .rf-g:not(.wide){padding:28px 20px 36px}html body footer.fz .rf-g:nth-child(2){padding-left:0}html body footer.fz .rf-g:last-child{padding-right:0}html body footer.fz .rf-g:nth-child(n+3){border-left:1px solid var(--ln)!important}html body footer.fz .rf-map{padding-bottom:0}html body footer.fz .rf-l a{padding:10px 0}}
-@media (hover:hover){html body footer.fz .rf-l a:hover,html body footer.fz .rf-legal a:hover{color:#143DB2}}
+@media (hover:hover){html body footer.fz .rf-l a:hover,html body footer.fz .rf-legal :is(a,button):hover{color:#143DB2}}
 /* phones: the wordmark runs off the lower edge as on desktop, "All rights reserved." has its own line, followed by the office, and the lines have room (Akshay, 24 Dec 2026) */
 @media (max-width:640px){html body footer.fz .rf-end{display:flex;flex-wrap:wrap;gap:12px;padding:20px 0 40px}
 html body footer.fz .rf-legal{gap:24px;margin-bottom:8px}
