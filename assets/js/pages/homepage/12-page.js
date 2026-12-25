@@ -6,7 +6,12 @@
   /* one wide gradient lies behind all the words; moving it sends the colour through them. It stays in view at the end */
   let spot = [], wide = 0;
   const lay = () => { const a = $('.a', sec).getBoundingClientRect(); wide = Math.min(a.width, 1152); spot = inked.map(x => { const r = x.getBoundingClientRect(); return r.left - a.left + (r.top - a.top) * .55; }); inked.forEach(x => x.style.backgroundSize = wide * 3.6 + 'px 100%'); };
-  const tint = p => { const at = wide * 1.36 * p; inked.forEach((x, i) => x.style.backgroundPosition = -(spot[i] + at) + 'px 0'); };
+  let at0 = 0, sway = 0;
+  const paint = () => { const at = wide * (1.36 * at0 + sway); inked.forEach((x, i) => x.style.backgroundPosition = -(spot[i] + at) + 'px 0'); };
+  const tint = p => { at0 = p; paint(); };
+  /* the blue never stands still: while the section is in view it drifts slowly through the words and back (Akshay, 25 Dec 2026) */
+  if (!calm) { let on = false; const drift = t => { if (!on) return; sway = .42 * Math.sin(t / 1000 * Math.PI * 2 / 7); paint(); requestAnimationFrame(drift); };
+    new IntersectionObserver(es => { const now = es[es.length - 1].isIntersecting; if (now && !on) { on = true; requestAnimationFrame(drift); } else on = now; }).observe(sec); }
   /* phones: nothing holds the page. While the section passes, the blue runs through the words and the figures count up;
      the words and facts themselves rise by CSS (13-phone.css) */
   const small = matchMedia('(max-width:640px)');

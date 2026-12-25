@@ -317,7 +317,7 @@ Designed for phones (640px and below), not the desktop layout made narrow. Table
 and the phone part of the case studies in `12-page.js`; tested in `tests/home-phone.spec.ts`. The words are the same as on desktop.
 
 - **Chosen by Akshay, 24 Dec 2026:** this is the first phone version he saw. Two others were turned down: everything edge to edge with one large statement (it read as static, running text), and the tablet components in one column with a scene that holds the scroll (it felt stuck). Sheets and cards keep their 20px margin.
-- **Who we are:** as tall as the screen below the header and never held in place: the sentence stands in the middle at its usual size, the facts above the chapter bar (Akshay, 25 Dec 2026; shorter than the screen, it looked too small). While it passes, the words rise, the blue runs through them, the picture moves and the figures count up.
+- **Who we are:** as tall as the screen below the header and never held in place: the sentence stands in the middle at its usual size, the facts above the chapter bar (Akshay, 25 Dec 2026; shorter than the screen, it looked too small). While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. The blue in the sentence drifts slowly through the words and back while the section is in view, on every screen size; it stands still for people who ask for less motion.
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure (Akshay, 25 Dec 2026).
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
