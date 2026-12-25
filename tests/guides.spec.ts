@@ -211,3 +211,9 @@ test('the Guides page filters its guides, shows six at a time and keeps the choi
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.locator('.gl-now p')).toHaveText(`${total} guides`);
 });
+
+test('the pictures of the guides show the sign of a currency, never its placeholder', async ({ page }) => {
+  await page.goto('/insights/guides');
+  await expect(page.locator('main .gp-calc').first()).toContainText('₹');
+  expect(await page.locator('main').innerHTML()).not.toContain('{cur}');
+});
