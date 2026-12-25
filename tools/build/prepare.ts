@@ -1,7 +1,8 @@
 /**
  * Runs before `next build` (and `npm run dev`):
  *  1. builds the navigation component from src/content/site/navigation.ts
- *  2. copies assets/ (css, js, ds) to public/_assets with a content hash and writes src/generated/asset-manifest.json
+ *  2. copies assets/ (css, js, ds) to public/_assets with a content hash and writes src/generated/asset-manifest.json;
+ *     hover styles are kept away from fingers on the way (touch.ts)
  *  3. writes robots.txt, _headers, sitemap.xml and llms.txt for the build environment (staging blocks all crawling)
  */
 import crypto from 'node:crypto';
@@ -9,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildNav } from '../nav/build-nav';
 import { darkSheets } from './dark';
+import { touch } from './touch';
 import { routes } from '../../src/config/routes';
 import { company, facts } from '../../src/content/site/company';
 
@@ -33,7 +35,8 @@ const out = path.join(ROOT, 'public/_assets');
 fs.rmSync(out, { recursive: true, force: true });
 const manifest: Record<string, string> = {};
 const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-const publish = (rel: string, buf: Buffer) => {
+const publish = (rel: string, raw: Buffer) => {
+  const buf = rel.endsWith('.css') ? Buffer.from(touch(raw.toString(), rel)) : raw;
   const h = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
   const hashed = rel.replace(/(\.[a-z0-9]+)$/i, `.${h}$1`);
   W(path.join(out, hashed), buf);

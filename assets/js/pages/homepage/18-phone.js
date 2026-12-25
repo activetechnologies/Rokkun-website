@@ -49,17 +49,13 @@
       if (!phone.matches || k === open) return; open = k;
       part.forEach((p, i) => { p.s.classList.toggle('on', i === k); p.btn.setAttribute('aria-expanded', i === k); }); place();
       /* the chosen sheet may end up behind the header: the page follows it */
-      const y = tr.getBoundingClientRect().top + top(k), min = 80; if (y < min) scrollBy({ top: y - min, behavior: calm ? 'instant' : 'smooth' });
+      const y = tr.getBoundingClientRect().top + top(k), min = 80; if (y < min) RK.glide(y - min);
     }));
     measure(); document.fonts.ready.then(measure); phone.addEventListener('change', measure);
     /* only a new width matters: the browser's address bar changes the height while people scroll */
     addEventListener('resize', () => { if (innerWidth !== wide) measure(); });
     requestAnimationFrame(() => requestAnimationFrame(() => tr.classList.add('ready')));
   }
-
-  /* The figures in Who we are and Why Rokkun: a phone has no hover, so a tap draws the line; it stays until another tap */
-  const facts = [...document.querySelectorAll('.say .gr>ul>li,.why .fx>li')];
-  document.addEventListener('click', e => { if (phone.matches) { const hit = e.target.closest('.say .gr>ul>li,.why .fx>li'); facts.forEach(x => x.classList.toggle('tap', x === hit)); } });
 
   /* Entrances. Every headline comes up word by word, then its lead line and link; rows and cards follow as they are reached.
      Each plays once. What follows the scroll itself is in the CSS (animation-timeline), so the browser can run it on its own */

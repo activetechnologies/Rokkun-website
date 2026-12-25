@@ -161,7 +161,7 @@ for (const path of paths) test(`${path}: a swipe changes the card, and leaves sc
   await page.close();
 });
 
-for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row open at a time, the tapped one stays under the finger (motion: ${reducedMotion})`, async ({ browser }) => {
+for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row open at a time, the page does not scroll and the tapped one stays on the screen (motion: ${reducedMotion})`, async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true, reducedMotion });
   for (const path of paths) {
     await page.goto(path);
@@ -172,9 +172,11 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row 
         await rows.nth(k).scrollIntoViewIfNeeded();
         await rows.nth(k).evaluate((e) => window.scrollBy({ top: e.getBoundingClientRect().top - 300, behavior: 'instant' }));
         if (!k) await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 1300); /* the list has arrived */
-        const before = await rows.nth(k).evaluate((e) => { const { top } = e.getBoundingClientRect(); (e as HTMLElement).click(); return top; });
+        const before = await rows.nth(k).evaluate((e) => { const y = scrollY; (e as HTMLElement).click(); return y; });
         await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 650);
-        expect(Math.abs(await rows.nth(k).evaluate((e) => e.getBoundingClientRect().top) - before), 'the tapped row did not move').toBeLessThanOrEqual(1);
+        const now = await rows.nth(k).evaluate((e) => ({ top: e.getBoundingClientRect().top, y: scrollY }));
+        expect(now.top, 'below the header').toBeGreaterThanOrEqual(79);
+        if (now.top > 81) expect(now.y, 'the page did not scroll').toBe(before);
         await expect(lists.nth(l).locator('[aria-expanded=true]')).toHaveCount(1);
         await expect(rows.nth(k)).toHaveAttribute('aria-expanded', 'true');
         await expect(lists.nth(l).locator('.pk-ra:visible')).toHaveCount(1);

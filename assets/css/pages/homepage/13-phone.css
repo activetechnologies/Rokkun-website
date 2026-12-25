@@ -24,15 +24,9 @@ html .B :is(.say .fc,.why .fx) b{display:block;min-width:0;font-size:26px;line-h
 html .B :is(.say .fc,.why .fx) em{margin-top:6px;font-size:13px;line-height:1.4}
 html .B .why .fx b small{font-size:13px;line-height:1;letter-spacing:0;font-family:Inter,Arial,sans-serif;margin-right:4px}
 
-/* a tapped figure answers as it does under a mouse: sky tint and the gradient line drawn along the top */
-html .B :is(.say .gr>ul,.why .fx)>li{-webkit-tap-highlight-color:transparent;cursor:pointer}
-html .B :is(.say .gr>ul,.why .fx)>li.tap{background:rgba(226,236,255,.55)}
-html .B :is(.say .gr>ul,.why .fx)>li.tap::after{transform:none}
 
 /* the first cell reaches 12px further out, so its words stand clear of the tint; the words themselves stay on the page's edge */
 html .B :is(.say .gr>ul,.why .fx)>li:first-child{margin-left:-12px;padding-left:12px}
-/* a phone keeps the last touch as a hover: only the tapped cell is coloured */
-@media (hover:none){html .B :is(.say .gr>ul,.why .fx)>li:hover:not(.tap){background:none}}
 
 /* For enterprises: one card with the four letters on top, one step at a time */
 .ent.one .mh{margin-bottom:0}

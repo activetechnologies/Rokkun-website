@@ -133,7 +133,7 @@ test('a sideways swipe turns tabs, steps and boxes, and stops at the ends; an up
 
 // the four MOVE pages have their own parts: tests/move-phone.spec.ts
 for (const path of paths.filter((p) => !/ai-strategy|prepare-your|put-ai|run-and/.test(p))) {
-  test(`${path}: opening an accordion row closes the others, and the tapped row stays where it is`, async ({ browser }) => {
+  test(`${path}: opening an accordion row closes the others, and the tapped row stays on the screen`, async ({ browser }) => {
     const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await ready(page, path);
@@ -150,10 +150,10 @@ for (const path of paths.filter((p) => !/ai-strategy|prepare-your|put-ai|run-and
         for (const b of rows) {
           if (b.getAttribute('aria-expanded') === 'true' || !b.offsetWidth) continue;
           b.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(30);
-          const top = b.getBoundingClientRect().top; b.click(); await wait(700);
+          b.click(); await wait(60);
           const name = `${list.className || list.id}: ${b.textContent!.trim().slice(0, 30)}`;
           if (rows.filter((x) => x.getAttribute('aria-expanded') === 'true').length > 1) out.push(`${name} leaves another row open`);
-          if (Math.abs(b.getBoundingClientRect().top - top) > 2) out.push(`${name} moved by ${Math.round(b.getBoundingClientRect().top - top)}px`);
+          const top = b.getBoundingClientRect().top; if (top < 79 || top > innerHeight) out.push(`${name} stands at ${Math.round(top)}px`);
         }
       }
       return out;

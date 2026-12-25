@@ -131,6 +131,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
         {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
+        <link rel="stylesheet" href={asset('ds/st-tap.css')} />
         {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) + CANVAS }} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
@@ -150,6 +151,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {studio && <script src={asset('ds/st-menu.js')} />}
       {plan.dark && <script src={asset('ds/st-dark-map.js')} />}
       {plan.dark && <script src={asset('ds/st-dark.js')} />}
+      <script src={asset('ds/st-rows.js')} />
       <script src={asset('js/site/site.js')} />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>

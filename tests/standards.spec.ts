@@ -171,9 +171,9 @@ for (const w of widths) {
           if (l.parentElement!.querySelector('.fq-card')) add('faq-still', l, 'the card stands in the same block, so the headline slides over it');
         }
 
-        // the questions are read, not scanned as headlines: weight 400 (Akshay, 24 Dec 2026)
+        // the questions: weight 400 on a computer (Akshay, 24 Dec 2026), 500 on phones, as on the MOVE pages (25 Dec 2026)
         for (const q of studio ? document.querySelectorAll('#faq .fq-q, #faq .fa > button > span') : []) {
-          if (shown(q) && getComputedStyle(q).fontWeight !== '400') add('question-weight', q, getComputedStyle(q).fontWeight);
+          if (shown(q) && getComputedStyle(q).fontWeight !== (innerWidth > 980 ? '400' : '500')) add('question-weight', q, getComputedStyle(q).fontWeight);
         }
 
         // banner: the button never sits right under the lead line

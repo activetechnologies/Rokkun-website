@@ -2,7 +2,8 @@
    docs/STYLE.md, "Every other page on phones". Styles: st-fold.css. Words: src/content/site/fold.ts. Drawers: rk-pop.js (RK.pop).
      keep(list, n)    the first n stay, the rest stand in a drawer
      drawer(nodes)    parts that back a section up stand in a drawer behind one row
-     rows(items)      names stay, their text opens in place
+     rows(items)      names stay, their text opens in place (how rows move, on every page: st-rows.js)
+     fit(host)        "the right fit when" and "not the right fit when": one card with a switch, as on the MOVE pages (kit.tsx, Faq)
      swipe(list)      cards of equal weight stand side by side, the next one always shows at the edge
    Nodes are moved, never copied, so every script of the page keeps working on them. */
 (() => {
@@ -55,17 +56,33 @@
   };
 
   /* ---- rows that open in place ---- */
-  function rows(items, head, { open = -1 } = {}) {
+  const evens = [];
+  function rows(items, head, { open = -1, even = false } = {}) {
+    const texts = [];
     items.forEach((it, k) => {
       const h = it.querySelector(head); if (!h) return;
       const home = h.parentElement, rest = [...home.childNodes].filter(n => n !== h && !(n.nodeType === 3 && !n.data.trim()));
       const b = el('button', 'sf-b'), i = el('i'), box = el('div', 'sf-x'), inn = el('div'), id = 'sf-' + (++ids);
       b.type = 'button'; i.setAttribute('aria-hidden', 'true'); b.append(...h.childNodes, i); h.append(b); h.classList.add('sf-h');
-      inn.append(...rest.filter(n => !(n.nodeType === 1 && n.matches('small,.n,[class$="-n"]') && n.compareDocumentPosition(h) & 4))); box.id = id; box.append(inn); home.append(box); b.setAttribute('aria-controls', id);
+      inn.append(...rest.filter(n => !(n.nodeType === 1 && n.matches('small,.n,[class$="-n"]') && n.compareDocumentPosition(h) & 4))); box.id = id; box.append(inn); home.append(box); texts.push(inn); b.setAttribute('aria-controls', id);
       it.classList.add('sf-i');
       const set = on => { it.classList.toggle('sf-on', on); b.setAttribute('aria-expanded', on); box.inert = !on; };
       set(k === open); b.addEventListener('click', () => set(!it.classList.contains('sf-on')));
     });
+    /* short texts of one card take the same room, so choosing another one moves nothing below the list */
+    if (even) evens.push(texts);
+  }
+
+  /* ---- two lists, one switch ---- */
+  function fit(host, sides) {
+    const box = el('div', 'sf-fit'), bar = el('div', 'sf-ft'), all = el('div', 'sf-fp'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', sides[0][0]);
+    const tabs = sides.map(([name, list], k) => {
+      const t = el('button', '', name), p = el('div'), id = 'sf-' + (++ids); t.type = 'button'; t.id = id + 't'; t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', id);
+      p.id = id; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id); list.classList.toggle('no', k > 0); p.append(list); bar.append(t); all.append(p); return t;
+    });
+    const pick = (k, focus) => { tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === k); t.tabIndex = i === k ? 0 : -1; all.children[i].inert = i !== k; all.children[i].classList.toggle('on', i === k); }); bar.style.setProperty('--k', k); if (focus) tabs[k].focus(); };
+    tabs.forEach((t, k) => { t.addEventListener('click', () => pick(k)); t.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); pick(1 - k, true); } }); });
+    pick(0); box.append(bar, all); host.replaceWith(box);
   }
 
   /* ---- cards to swipe ---- */
@@ -88,9 +105,15 @@
 
   /* ---- where each one stands ---- */
   // every page
-  $$('#faq .fq2, #faqList, #hmF').forEach(l => keep(l, 4, W.moreQuestions));
+  // questions: the same on every page as on the MOVE pages. Up to seven stand there, of a longer list five and a drawer
+  $$('#faq .fc').forEach(f => fit(f, $$('.fc-x', f).map(x => [x.querySelector('button').textContent.trim(), x.querySelector('ul')])));
+  $$('#faq .ft').forEach(f => fit(f, $$('details', f).map(x => [x.querySelector('summary').textContent.trim(), x.querySelector('ul')])));
+  $$('#faq .fq-b').forEach(b => { if (!b.querySelector('small')) b.prepend(el('small', 'n', String([...b.parentElement.parentElement.children].indexOf(b.parentElement) + 1).padStart(2, '0'))); });
+  $$('#faq .fq2, #faqList, #hmF').forEach(l => { l.classList.add('sf-q'); if (l.children.length > 7) keep(l, 5, W.moreQuestions); });
+  // the technologies stand in a drawer
+  $$('.txg-b').forEach(b => b.setAttribute('aria-haspopup', 'dialog'));
   $$('.stb-p>.stb-c').forEach(c => { const n = $$(':scope>.stb-pl,:scope>ul,:scope>dl', c); if (n.length) drawer(n, W.deliver); });
-  rows($$('.rcp-i>li'), 'div>b', { open: 0 });
+  $$('.rcp-i').forEach(l => rows($$(':scope>li', l), 'div>b', { open: 0, even: true }));
   // cards of equal weight
   ['#stk', '#wgStk', '#ms6Stk', '#tn5', '#gap .hv', '#lmPh'].forEach(q => swipe($(q)));
   // digital twins
@@ -133,32 +156,6 @@
     if (end) new IntersectionObserver(es => { html.classList.toggle('sfe', es[0].isIntersecting || es[0].boundingClientRect.top < 0); dispatchEvent(new Event('scroll')); }, { rootMargin: '0px 0px -72px 0px' }).observe(end);
   }
 
-  /* ---- accordions: one open at a time, and the row that was tapped stays under the finger while a longer one above it closes ---- */
-  const ROW = 'button[aria-expanded]:not([aria-haspopup])';
-  const others = b => { /* the open rows beside this one, not those inside its own text */
-    const own = document.getElementById(b.getAttribute('aria-controls') || '');
-    for (let p = b.parentElement; p && !p.matches('section,main,footer,.rk-pop-b'); p = p.parentElement) {
-      const list = $$(ROW, p.matches('.rf-g') ? p.parentElement : p).filter(x => x !== b && x.offsetWidth && !(own && own.contains(x)));
-      if (list.length) return list;
-    }
-    return [];
-  };
-  let pin = 0; const letGo = () => { cancelAnimationFrame(pin); };
-  ['touchstart', 'wheel'].forEach(t => addEventListener(t, letGo, { passive: true }));
-  let first = 0, closing = false;
-  document.addEventListener('click', e => { const b = !closing && e.target.closest && e.target.closest(ROW); if (b) first = b.getBoundingClientRect().top; }, true);
-  document.addEventListener('click', e => {
-    const b = !closing && e.target.closest && e.target.closest(ROW); if (!b || !b.closest('main,footer,.rk-pop') || b.getAttribute('aria-expanded') !== 'true') return;
-    closing = true; others(b).filter(x => x.getAttribute('aria-expanded') === 'true').forEach(x => x.click()); closing = false;
-    if (b.getAttribute('aria-expanded') !== 'true') return;
-    const box = b.closest('.rk-pop-b'), top = first, until = performance.now() + 600; letGo();
-    const hold = now => {
-      const by = b.getBoundingClientRect().top - top; if (Math.abs(by) > .5) { if (box) box.scrollTop += by; else scrollBy({ top: by, behavior: 'instant' }); }
-      if (now < until) pin = requestAnimationFrame(hold);
-    };
-    pin = requestAnimationFrame(hold);
-  });
-
   /* ---- hand gestures: a sideways swipe on a block with tabs or steps opens the next or the previous one ----
      48px or more, and more than twice the way up or down. Never on something that moves sideways itself, on a slider or a form
      field, from the edge of the screen (there it means "go back") or while the page is zoomed. It stops at the first and the last one. */
@@ -196,6 +193,7 @@
 
   /* ---- a choice never changes the height of the page: every panel is as tall as the tallest ---- */
   function level() {
+    evens.forEach(ts => { ts.forEach(t => t.style.removeProperty('--even')); const h = Math.max(...ts.map(t => t.scrollHeight)); ts.forEach(t => t.style.setProperty('--even', h + 'px')); });
     // tabs that name their panels
     const sets = new Map();
     $$('main [role=tab][aria-controls]').forEach(t => {

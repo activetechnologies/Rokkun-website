@@ -252,10 +252,9 @@ var VZ={};
 /* ===== v6: FAQ fit check + accordion ===== */
 (function(){var fc=$('#fc');if(!fc)return;var ins=$$('.fk input',fc),n=$('#fcn'),r=$('#fcr'),m=$('.fc-m',fc),M=["Tick what's true for you.","A good start. Worth a conversation.","Close. Worth a conversation.","A strong fit."];
  if($('.fk',fc))ins.forEach(function(i){i.addEventListener('change',function(){var c=ins.filter(function(x){return x.checked}).length;n.textContent=c+'/3';m.style.setProperty('--k',c/3);r.style.opacity=0;setTimeout(function(){r.textContent=M[c];r.style.opacity=1},150);fc.classList.toggle('full',c===3);if(navigator.vibrate&&!RM)try{navigator.vibrate(c===3?[6,40,10]:5)}catch(e){}})});
- var fa=$$('.fa');function open(a,scroll){fa.forEach(function(x){var on=x===a&&!x.classList.contains('on');x.classList.toggle('on',on);$('button',x).setAttribute('aria-expanded',on)});
-  if(scroll&&a.classList.contains('on'))setTimeout(function(){var b=a.getBoundingClientRect();if(b.top<80||b.top>VH*.6)scrollBy({top:b.top-96,behavior:RM?'auto':'smooth'})},360)}
- fa.forEach(function(a){$('button',a).addEventListener('click',function(){open(a,true);if(a.classList.contains('on'))history.replaceState(null,'','#'+a.id)})});
- var h=location.hash.match(/^#faq-(\d)$/);if(h){var a=$('#faq-'+h[1]);if(a)setTimeout(function(){open(a,false);a.scrollIntoView()},300)}})();
+ var fa=$$('.fa');function open(a){fa.forEach(function(x){var on=x===a&&!x.classList.contains('on');x.classList.toggle('on',on);$('button',x).setAttribute('aria-expanded',on)});}
+ fa.forEach(function(a){$('button',a).addEventListener('click',function(){open(a);if(a.classList.contains('on'))history.replaceState(null,'','#'+a.id)})});
+ var h=location.hash.match(/^#faq-(\d)$/);if(h){var a=$('#faq-'+h[1]);if(a)setTimeout(function(){open(a);a.scrollIntoView()},300)}})();
 
 
 /* ===== v6: every block rises with the scroll (scrubbed, eased with inertia) ===== */

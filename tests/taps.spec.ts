@@ -1,0 +1,72 @@
+/**
+ * What a finger feels, on every page of a phone (Akshay, 25 Dec 2026): nothing jerks while a row or a button is tapped, and no hover is left behind.
+ * Every frame after the tap is measured, with movement on. The other tests look before and after, or with movement off, and missed the jerks.
+ */
+import { expect, test, type Page } from '@playwright/test';
+import { pages } from './pages';
+
+const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' as const };
+const ready = async (page: Page, path: string) => { await page.goto(path); await page.waitForLoadState('load'); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(400); };
+
+for (const { path } of pages) {
+  test(`${path}: rows and buttons move without a jerk`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    const context = await browser.newContext(phone), page = await context.newPage();
+    await ready(page, path);
+    const wrong = await page.evaluate(async () => {
+      const ROW = 'button[aria-expanded]:not([aria-haspopup]),[role=button][aria-expanded]:not([aria-haspopup]),summary', out: string[] = [];
+      const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
+      /** Taps and notes where the tapped thing and the page stand in every frame. */
+      const tap = async (b: HTMLElement, ms: number) => {
+        b.scrollIntoView({ block: 'center', behavior: 'instant' });
+        for (let k = 0, same = 0, at = NaN; k < 25 && same < 3; k++) { const now = b.getBoundingClientRect().top; same = now === at ? same + 1 : 0; at = now; await wait(80); } // its entrance is over
+        const seen: [number, number, number][] = [[b.getBoundingClientRect().top, scrollY, performance.now()]]; b.click();
+        for (const end = performance.now() + ms; performance.now() < end;) { await new Promise((r) => { requestAnimationFrame(r); }); seen.push([b.getBoundingClientRect().top, scrollY, performance.now()]); }
+        return seen;
+      };
+      // .lm-hw is a wheel of names: the chosen one turns to the top
+      const shown = (b: HTMLElement) => b.offsetWidth > 0 && !b.closest('.lm-hw,.rk-pop,[inert],[aria-hidden=true],dialog,form') && getComputedStyle(b).visibility !== 'hidden';
+      const name = (b: HTMLElement) => `${b.closest('section,footer')?.id || 'footer'} "${b.textContent!.trim().slice(0, 28)}"`;
+      const some = (list: HTMLElement[]) => { const from = new Map<Element, number>(); return list.filter((b) => { const s = b.parentElement!.parentElement!.parentElement!, n = from.get(s) ?? 0; from.set(s, n + 1); return n < 3; }); };
+
+      for (const b of some([...document.querySelectorAll<HTMLElement>(`main :is(${ROW}),footer :is(${ROW})`)].filter(shown))) {
+        if (!shown(b)) continue;
+        const seen = await tap(b, 620), tops = seen.map((x) => x[0]), first = tops[0], last = tops[tops.length - 1], low = Math.min(first, last) - 2, high = Math.max(first, last) + 2;
+        const off = tops.find((t) => t < low || t > high); if (off !== undefined) out.push(`${name(b)}: from ${Math.round(first)} to ${Math.round(last)} by way of ${Math.round(off)}`);
+        const turns = new Set(seen.slice(1).map((x) => x[1])).size; if (turns > 2) out.push(`${name(b)}: the page scrolled ${turns} times`);
+        if (last < 0 || last > innerHeight) out.push(`${name(b)}: left the screen`);
+        // a slow test machine may skip frames; only a jump between two frames in a row is one
+        const jump = Math.max(0, ...tops.slice(1).map((t, i) => (seen[i + 1][2] - seen[i][2] < 34 ? Math.abs(t - tops[i]) : 0))), way = Math.abs(last - first);
+        if (way > 60 && jump > way * .5) out.push(`${name(b)}: jumped ${Math.round(jump)}px in one frame`);
+      }
+      // a tab, a step, a choice: it stays where it is and the page does not scroll
+      const choice = ':is([role=tab],[aria-pressed],[role=radio],[aria-current],.pk-t,.pk-nx,.rkh-nx,.nxb):is(button)';
+      for (const b of some([...document.querySelectorAll<HTMLElement>(`main ${choice}:not([aria-expanded],[aria-haspopup],[data-go])`)].filter(shown))) {
+        if (!shown(b) || (b as HTMLButtonElement).disabled) continue;
+        const seen = await tap(b, 420), y = seen[0][1], bad = seen.find((x) => Math.abs(x[0] - seen[0][0]) > 2 || Math.abs(x[1] - y) > 1);
+        if (bad) out.push(`${name(b)}: moved from ${Math.round(seen[0][0])} to ${Math.round(bad[0])}, the page from ${Math.round(y)} to ${Math.round(bad[1])}`);
+      }
+      return out;
+    });
+    expect(wrong).toEqual([]);
+    await context.close();
+  });
+
+  test(`${path}: a finger leaves no hover behind`, async ({ browser }) => {
+    const context = await browser.newContext(phone), page = await context.newPage();
+    await ready(page, path); await page.waitForTimeout(1000);
+    const left = await page.evaluate(() => {
+      const out: string[] = [];
+      const walk = (rules: CSSRuleList) => { for (const r of rules) {
+        if (r instanceof CSSMediaRule && !matchMedia(r.conditionText).matches) continue;
+        if (r instanceof CSSStyleRule && /:hover/.test(r.selectorText)) out.push(r.selectorText.slice(0, 120));
+        if ('cssRules' in r) walk(r.cssRules as CSSRuleList);
+      } };
+      const parts = [document, ...[...document.querySelectorAll('*')].flatMap((e) => (e.shadowRoot ? [e.shadowRoot] : []))];
+      parts.forEach((p) => [...p.styleSheets].forEach((s) => { if (!s.disabled && matchMedia(s.media.mediaText || 'all').matches) try { walk(s.cssRules); } catch { /* from elsewhere */ } }));
+      return out.slice(0, 5);
+    });
+    expect(left).toEqual([]);
+    await context.close();
+  });
+}
