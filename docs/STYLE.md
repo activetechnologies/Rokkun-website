@@ -279,7 +279,7 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure.
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
-- **Case studies:** the names stand above the picture, and the section fits one screen, as on a computer (see "Spacing"). "See all case studies" stands beside the small title, and the result stands in the picture, beside the drawing.
+- **Case studies:** the names stand above the picture, and the section fits one screen, as on a computer (see "Spacing"). "See all case studies" stands beside the small title, and the result stands in the picture, beside the drawing, which has no small labels there.
 - **Why Rokkun:** the reasons are swipe cards with the next one showing at the edge and a line that follows, as on the inner pages.
 - **Get in touch, no Chapters:** the homepage has no chapter bar. A small, quiet Get in touch stands in the lower right corner, 12px from the edges and 44px high: white, a thin line, navy words. It comes up after the banner,
   steps aside for the footer and turns into the blue button when it is tapped. The same on upright tablets (`QuietTouch.tsx`). It takes the place of the closing next step section, as the chapter bar does elsewhere.
