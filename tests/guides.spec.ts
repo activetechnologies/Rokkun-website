@@ -147,7 +147,35 @@ for (const [path, c] of ALL) {
 
 test('the Guides page leads to every guide, and stands under Insights in the menu', async ({ page }) => {
   await page.goto('/insights/guides');
-  const paths = await page.locator('.gd-cards a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+  const paths = await page.locator('.gl-i h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
   expect(paths.sort()).toEqual([PAGE, ...Object.keys(guides).map((s) => `/insights/guides/${s}`)].sort());
   expect(await page.locator('header a[href="/insights/guides"]').count()).toBeGreaterThan(0);
+});
+
+test('the Guides page filters its guides, shows six at a time and keeps the choice in the address', async ({ page }) => {
+  await page.goto('/insights/guides');
+  const shown = page.locator('.gl-i:visible'), pages = page.locator('.gl-pages li button');
+  const total = Object.keys(guides).length + 1;
+  await expect(shown).toHaveCount(6);
+  await expect(pages).toHaveCount(Math.ceil(total / 6));
+  // the shared count-up of figures must leave the page numbers alone once they are in view
+  await page.locator('.gl-pages').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  await expect(pages).toHaveText([...Array(Math.ceil(total / 6)).keys()].map((n) => String(n + 1)));
+  const seen = await shown.locator('h3').allTextContents();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page).toHaveURL(/\?page=2$/);
+  expect((await shown.locator('h3').allTextContents()).filter((t) => seen.includes(t))).toEqual([]);
+  expect(await page.locator('.gl-now').evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThan(60);
+  await expect(shown.first().locator('h3 a')).toBeFocused();
+  // a filter starts on the first page again, and an option says how many guides it leaves
+  await page.locator('[data-pick=topic] .gl-pick-b').click();
+  const twins = page.locator('[data-pick=topic] [data-v=twins]'), n = Number(await twins.locator('small').textContent());
+  await twins.click();
+  await expect(page.locator('.gl-now p')).toHaveText(`${n} guides`);
+  await expect(page).toHaveURL(/\?topic=twins$/);
+  await page.reload();
+  await expect(page.locator('.gl-now p')).toHaveText(`${n} guides`);
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.locator('.gl-now p')).toHaveText(`${total} guides`);
 });

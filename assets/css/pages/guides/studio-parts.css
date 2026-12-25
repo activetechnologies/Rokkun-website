@@ -221,29 +221,9 @@ html body main #enquiry .gd-enq h2{margin-top:16px;font:500 52px/1.1 "Space Grot
 .gd-gaps li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:16px;line-height:1.5;color:#fff}
 @media (min-width:981px){.gd-check .gd-out>div{position:sticky;top:136px}}
 
-/* the Guides page */
-.gd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0;padding:0;list-style:none}
-.gd-cards a{display:flex;flex-direction:column;height:100%;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1);color:inherit;text-decoration:none}
-.gd-cards a>:not(div){margin-inline:24px}
-.gd-cards h3{margin-top:24px}
-.gd-cards a>p{margin-top:12px}
-.gd-cards a>.gd-has{margin-block:auto 0;padding:24px 0;font-weight:500;color:#143DB2}
-.gd-has b{display:inline-block;transition:transform .3s}
-.gd-x{display:flex;flex-direction:column;justify-content:center;gap:16px;height:208px;padding:24px;overflow:hidden;background:#EAF0FF}
-.gd-x p{font-size:13px;line-height:1.4;color:#172C50}
-.gd-x-bars i{display:block;height:12px;margin-top:4px;background:linear-gradient(90deg,#1D4CD0,#3565F2)}
-.gd-x-calc{gap:8px;background:linear-gradient(160deg,#1D4CD0,#143DB2);color:#fff}
-.gd-x-calc b{font:500 44px/1.08 "Space Grotesk",Arial,sans-serif;letter-spacing:-.03em}
-.gd-x-check p{position:relative;padding-left:28px}
-.gd-x-check p::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border:1px solid #8590A4;background:#fff}
-.gd-x-check .on::before{border-color:#143DB2;background:#143DB2}
-.gd-x-check .on::after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-@media (hover:hover){.gd-cards a:hover h3{color:#143DB2}.gd-cards a:hover .gd-has b{transform:translateX(4px)}}
-
 @media (max-width:980px){
 .gd-flow[data-n]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
 .gd-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.gd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gd-links a{padding-inline:0}
 }
 @media (max-width:640px){
@@ -260,6 +240,4 @@ html body main #enquiry .gd-enq h2{margin-top:16px;font:500 52px/1.1 "Space Grot
 .gd-ticks{padding:8px 20px}
 .gd-t.gd-even th[data-h]::before{content:attr(data-h);display:block;font-size:13px;line-height:1.5;color:#4A5872}
 .gd-check .gd-big{font-size:32px}
-.gd-cards{grid-template-columns:minmax(0,1fr);gap:20px}
-.gd-cards a>:not(div){margin-inline:20px}
 }
