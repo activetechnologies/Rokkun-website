@@ -405,3 +405,61 @@ export const stack = [
   { name: "Data for AI and ML", text: "Embeddings, features, labels and experiments", open: ["pgvector", "Weaviate", "Feast", "MLflow", "Label Studio", "Unstructured"], paid: ["Pinecone", "Weights & Biases"] },
   { name: "Cloud and infrastructure", text: "Where it runs and how it is deployed", open: ["Terraform", "Docker", "Kubernetes"], paid: ["AWS", "Google Cloud", "Azure", "GitHub Actions"] },
 ] as const satisfies ToolArea[];
+
+/** Startup stages: n name, w when, d what it needs, b build now, x skip for now, nx when the next stage starts, t typical stack, l how far each layer of the stack is. */
+export const stages = [
+  {
+    n: "First users",
+    w: "Pre-seed and seed",
+    d: "Product analytics and one source of truth for the few numbers investors ask about.",
+    b: [
+      "An event tracking plan, so data is right from day one",
+      "A read copy of the app database with a few dbt models",
+      "Simple dashboards for usage, revenue and retention",
+    ],
+    x: "A separate warehouse, streaming and a data team.",
+    nx: "You have more than a handful of sources, or reporting queries start slowing the app.",
+    t: "PostHog · PostgreSQL · dbt · Metabase",
+    l: ["on", "lite", "off", "lite", "on", "off", "off", "off"],
+  },
+  {
+    n: "Product-market fit",
+    w: "Series A",
+    d: "Metrics the whole company trusts, and data ready for the first AI features.",
+    b: [
+      "A cloud warehouse with managed connectors",
+      "Tested metric definitions and a board pack that builds itself",
+      "Clean history and embeddings for the first AI features",
+    ],
+    x: "Streaming everywhere, a data lake and a home-built platform.",
+    nx: "The product needs live data, or the data bill grows faster than usage.",
+    t: "Airbyte · BigQuery or Snowflake · dbt · pgvector",
+    l: ["on", "on", "on", "on", "on", "lite", "off", "lite"],
+  },
+  {
+    n: "Scaling",
+    w: "Series B and beyond",
+    d: "Live data in the product, AI at scale, and the controls large customers ask about.",
+    b: [
+      "Streaming for tracking, fraud checks or recommendations",
+      "Feature pipelines and evaluation data for AI in production",
+      "Access controls, lineage and audit for SOC 2, HIPAA or PCI DSS",
+      "Cost tracking per team and per query",
+    ],
+    x: "Tools nobody owns. Every part of the platform gets an owner.",
+    nx: "You keep growing. We review the stack with you every quarter.",
+    t: "Kafka · Databricks or Snowflake · Dagster · DataHub",
+    l: ["on", "on", "on", "on", "on", "on", "on", "on"],
+  },
+];
+/** The words around them. */
+export const stageWords = {
+  now: "Build now",
+  skip: "Skip for now",
+  next: "Time for the next stage when",
+  stack: "A typical stack",
+  on: "In place",
+  lite: "Light version",
+  off: "Not yet",
+  diagram: "Your data stack",
+};

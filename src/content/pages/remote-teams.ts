@@ -112,6 +112,7 @@ export const content = {
       australia: "Australia",
       yourDayWithUs: "Your day with us",
       rokkunEngineersInBengaluru: "Rokkun engineers in Bengaluru: 2:30 pm to 11:30 pm",
+      rokkunEngineersIn: "Rokkun engineers in Bengaluru:",
       illustrationYourWorkingDay: "Illustration: your working day and our engineers’ working day on one 24-hour line, with the hours together highlighted",
       together: "Together",
       s8AmTo10: "8 am to 10 am",
@@ -368,3 +369,153 @@ export const offer = {
     { lead: "Want us to own a build end to end?", name: "Product and software engineering", to: "product-engineering" },
   ],
 } as const satisfies StartupOfferContent;
+
+/** Sample teams: n goal, q the question, r who joins (role, level, work, what their AI agents do), m the first weeks. */
+export const teams = [
+  {
+    n: "Add AI to your product",
+    q: "An AI feature customers are asking for?",
+    r: [
+      ["AI engineer", "Senior", "Agents and search inside your product", "Answer scoring on real questions"],
+      ["Full-stack engineer", "Senior", "The screens and APIs around the AI", "Code and tests from the ticket"],
+      ["Data engineer", "Mid to senior", "Your data, ready for the model", "Checks that flag broken records"],
+      ["QA engineer", "Mid to senior", "Release checks for AI answers", "Test cases from each change"],
+    ],
+    m: [
+      ["Day 5", "First standup with your team"],
+      ["Week 2", "First pull request merged"],
+      ["Week 6", "The AI feature with your first users"],
+    ],
+  },
+  {
+    n: "Ship the MVP",
+    q: "A new product to put in front of users?",
+    r: [
+      ["Tech lead", "Senior", "Architecture and the first release", "Scaffolding and docs"],
+      ["Full-stack engineer", "Senior", "Web app and APIs", "Code and tests from the ticket"],
+      ["Mobile engineer", "Senior", "iOS and Android in one codebase", "UI tests across devices"],
+      ["Product designer", "Senior", "Flows users get without help", "Screen drafts and variants"],
+    ],
+    m: [
+      ["Day 5", "First standup with your team"],
+      ["Week 3", "A clickable build to test with users"],
+      ["Week 10", "The MVP with its first users"],
+    ],
+  },
+  {
+    n: "Scale after the round",
+    q: "A bigger roadmap than your team can carry?",
+    r: [
+      ["Engineering lead", "Senior", "Runs the new squads with your CTO", "Delivery signals across teams"],
+      ["Back-end engineers", "Senior", "Platform, APIs and integrations", "Code and reviews"],
+      ["Front-end engineers", "Mid to senior", "Features on your roadmap", "Components and tests"],
+      ["DevOps engineer", "Senior", "Releases and cloud cost", "Infrastructure code"],
+    ],
+    m: [
+      ["Day 5", "First squad in your standup"],
+      ["Week 4", "Second squad joins"],
+      ["Month 3", "Both squads shipping every sprint"],
+    ],
+  },
+  {
+    n: "Rebuild the old platform",
+    q: "An old platform slowing every release?",
+    r: [
+      ["Architect", "Senior", "The target design and the migration plan", "A map of the old code"],
+      ["Back-end engineers", "Senior", "Modules moved piece by piece", "Migration drafts"],
+      ["QA engineer", "Senior", "Old and new behave the same", "Comparison tests"],
+      ["DevOps engineer", "Mid to senior", "Old and new running side by side", "Infrastructure code"],
+    ],
+    m: [
+      ["Day 5", "First standup with your team"],
+      ["Week 3", "The old code mapped"],
+      ["Week 8", "First module live on the new stack"],
+    ],
+  },
+];
+
+/** Sample days: n city, r region, c the working day there, u the hours of our engineers on the same clock, b those hours in Bengaluru, t the hours together, e the day. */
+export const cities = [
+  {
+    n: "San Francisco",
+    r: "US West",
+    c: [8, 17],
+    u: [1, 10],
+    b: "2:30 pm to 11:30 pm",
+    t: "8 am to 10 am",
+    e: [
+      [
+        "Overnight",
+        "They build while you sleep",
+        "Your Bengaluru engineers work through your night. AI runs the full test suite on every pull request.",
+      ],
+      ["8 am", "Standup together", "A demo of yesterday’s work, blockers and today’s priorities, on your call."],
+      ["8:30 to 10 am", "Reviews and pairing", "You review what is ready and pair on anything hard before they sign off."],
+    ],
+  },
+  {
+    n: "New York",
+    r: "US East",
+    c: [9, 18],
+    u: [3, 12],
+    b: "1:30 pm to 10:30 pm",
+    t: "9 am to noon",
+    e: [
+      ["Early morning", "Work ready for review", "Pull requests and notes are waiting when you log in."],
+      ["9 am", "Standup together", "Yesterday’s work, blockers and today’s priorities."],
+      ["9:30 am to noon", "Pairing, reviews and planning", "Your morning is shared working time."],
+    ],
+  },
+  {
+    n: "London",
+    r: "UK",
+    c: [9, 18],
+    u: [5.5, 14.5],
+    b: "11 am to 8 pm",
+    t: "9 am to 2:30 pm",
+    e: [
+      ["9 am", "Standup together", "Your Bengaluru engineers have been working since 5:30 your time."],
+      ["9:30 am to 2:30 pm", "One team, same hours", "Pairing, reviews and calls, live."],
+      ["2:30 pm", "Written handover", "The day’s work, what is next and any questions. AI drafts the notes; engineers check them."],
+    ],
+  },
+  {
+    n: "Berlin",
+    r: "Europe",
+    c: [9, 18],
+    u: [6, 15],
+    b: "10:30 am to 7:30 pm",
+    t: "9 am to 3 pm",
+    e: [
+      ["9 am", "Standup together", "Everyone starts the day on the same call."],
+      ["9 am to 3 pm", "Most of the day together", "Pairing, reviews and planning, live."],
+      ["3 pm", "Written handover", "The day’s work and what is next, ready for your afternoon."],
+    ],
+  },
+  {
+    n: "Singapore",
+    r: "APAC",
+    c: [9, 18],
+    u: [12, 21],
+    b: "9:30 am to 6:30 pm",
+    t: "noon to 6 pm",
+    e: [
+      ["9 am", "Your morning", "Plan the day; questions wait in your channel."],
+      ["Noon", "Standup together", "Yesterday’s work, blockers and the afternoon’s priorities."],
+      ["Noon to 6 pm", "The afternoon together", "Pairing, reviews and calls, live."],
+    ],
+  },
+  {
+    n: "Sydney",
+    r: "Australia",
+    c: [9, 18],
+    u: [13.5, 22.5],
+    b: "8 am to 5 pm",
+    t: "1:30 pm to 6 pm",
+    e: [
+      ["9 am", "Your morning", "Plan the day; yesterday’s work is ready to review."],
+      ["1:30 pm", "Standup together", "Bengaluru starts its day with yours."],
+      ["1:30 to 6 pm", "The afternoon together", "Pairing, reviews and calls, live."],
+    ],
+  },
+];
