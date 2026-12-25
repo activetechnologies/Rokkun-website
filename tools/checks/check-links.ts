@@ -25,6 +25,7 @@ const ALWAYS_OK = new Set(['', 'top']);
 /** Anchors that a page's script handles instead of scrolling. Each needs a reason. */
 const SCRIPT_ANCHORS: { route: string; hash: string; why: string }[] = [
   { route: '/careers', hash: 'apply', why: 'careers.js opens the application form on [data-apply] links' },
+  { route: '/insights/guides/digital-twin-cost', hash: 'contact', why: 'st-fold.js only looks for such links; a guide ends in its own form, #enquiry' },
 ];
 /** Asset and file paths that are not pages. */
 const isFile = (p: string) => /^\/(_assets|images|_next)\//.test(p) || /\.(svg|png|jpe?g|webp|ico|xml|txt|pdf|css|js)$/.test(p);

@@ -32,6 +32,11 @@ card in Deskmate says when the key can only send.
 
 In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
 
+## Guides
+
+The small form at the end of each guide (`src/components/pages/guides/Enquiry.tsx`) uses the same Read and Send steps, with no file, country or company.
+The message ends with the name of the guide, so that the email shows where the enquiry came from.
+
 ## White papers
 
 The forms on `/insights/white-papers` use the same Worker, key and Deskmate connection: `POST /api/paper` with the paper's `id`, the address and the

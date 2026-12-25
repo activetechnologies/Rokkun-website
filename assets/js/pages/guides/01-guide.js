@@ -1,4 +1,4 @@
-/* Guides: the questions open and close, and the payback calculator works. Nothing the reader types is sent or stored. */
+/* Guides: the questions open and close, and the payback calculator works. The numbers leave the page only with an enquiry the reader sends (02-enquiry.js). */
 RK.faq(document.getElementById('faqList'));
 (() => {
   'use strict';
@@ -30,6 +30,8 @@ RK.faq(document.getElementById('faqList'));
     if (net <= 0) { out('label').hidden = true; out('big').textContent = W.never; why.textContent = W.neverText; why.hidden = false; return; }
     out('big').textContent = W.months.replace('{n}', short(v.build / net * 12));
   }
+  /* the numbers as one sentence, for the enquiry form */
+  window.gdNumbers = () => W.sentence.replace(/\{(\w+)\}/g, (m, k) => (k === 'result' ? [out('label').hidden ? '' : W.label, out('big').textContent].join(' ').trim() : form.elements[k].value.trim()));
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('input', work);
   form.addEventListener('change', e => { const n = num(e.target); if (!Number.isNaN(n)) e.target.value = n.toLocaleString('en-IN'); });

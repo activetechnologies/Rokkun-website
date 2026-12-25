@@ -2,7 +2,7 @@
 import { content as c, questions } from '@/content/pages/guide-digital-twin-cost';
 import FaqList from '@/components/shared/FaqList';
 import Arrow from '@/components/pages/contact/single/Arrow';
-import { href } from '@/lib/href';
+import Enquiry from './Enquiry';
 import Payback from './Payback';
 import { Head, Src } from './parts';
 
@@ -15,7 +15,8 @@ function Hero() {
       <div className="ab-w">
         <p className="eb">{c.hero.eyebrow}</p>
         <h1>{c.hero.title}</h1>
-        <p className="rk-lead st-lead">{c.hero.lead}<Src n={1} /><Src n={2} /></p>
+        <p className="rk-lead st-lead">{c.hero.lead}<Src n={1} /></p>
+        <a href="#enquiry" className="btn"><span className="btn-lb">{c.hero.button}</span><Arrow /></a>
         <ul>{c.hero.facts.map((f) => <li key={f}>{f}</li>)}</ul>
       </div>
     </section>
@@ -134,25 +135,12 @@ function Sources() {
       <div className="sep" />
       <div className="ab-w">
         <Head c={s} />
-        <ol>{s.items.map((x, i) => <li key={x.url} id={`source-${i + 1}`}><a className="rk-il" href={x.url} target="_blank" rel="noopener">{x.by}</a><p>{x.what}</p></li>)}</ol>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  const k = c.contact;
-  return (
-    <section className="close" id="contact">
-      <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />
-      <div className="card nxc">
-        <div><p className="eb">{k.eyebrow}</p><h2>{k.title}</h2></div>
-        <div><p className="nxc-t st-lead">{k.text}</p><a href={href('contact')} className="btn"><span className="btn-lb">{k.button}</span><Arrow /></a></div>
+        <ol>{s.items.map((x, i) => <li key={x.by} id={`source-${i + 1}`}>{x.url ? <a className="rk-il" href={x.url} target="_blank" rel="noopener">{x.by}</a> : <b>{x.by}</b>}<p>{x.what}</p></li>)}</ol>
       </div>
     </section>
   );
 }
 
 export default function DigitalTwinCost() {
-  return <main id="main"><Hero /><Price /><Parts /><Drivers /><Need /><Payback c={c.payback} /><Quote /><Faq /><Sources /><Contact /></main>;
+  return <main id="main"><Hero /><Price /><Parts /><Drivers /><Need /><Payback c={c.payback} /><Quote /><Faq /><Sources /><Enquiry c={c.enquiry} guide={c.hero.title} need="Digital twin" /></main>;
 }

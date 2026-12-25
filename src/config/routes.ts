@@ -61,7 +61,7 @@ export const routes: RouteDef[] = [
   // one page per case study told on the shared story page
   ...stories.map((s): RouteDef => ({ id: storyRoute(s.id), path: `/insights/case-studies/${s.slug}`, title: `Case study: ${s.built.charAt(0).toLowerCase()}${s.built.slice(1)}`, group: 'insights', status: 'live', parent: 'case-studies', summary: s.lead })),
   { id: 'white-papers', path: '/insights/white-papers', title: 'White papers', group: 'insights', status: 'live', parent: 'home', summary: 'What to know before you start.' },
-  { id: 'guide-digital-twin-cost', path: '/insights/guides/digital-twin-cost', title: 'How much does a digital twin cost?', group: 'insights', status: 'live', parent: 'home', summary: 'Published prices of digital twins in India, what each line of a quote pays for, and a payback calculator.' },
+  { id: 'guide-digital-twin-cost', path: '/insights/guides/digital-twin-cost', title: 'How much does a digital twin cost?', group: 'insights', status: 'live', parent: 'home', summary: 'Prices of digital twins in India, what each line of a quote pays for, and a payback calculator.' },
   { id: 'industries', path: '/industries', title: 'Industries', group: 'industries', status: 'live', parent: 'home', summary: 'The industries Rokkun builds AI and software for, and the everyday problems they share.', sourceArtifact: 'e0540d3a-05bc-4abf-bbf2-1082d213f9f5' },
   // one page per industry, from the one list of industries
   ...industries.map((i): RouteDef => ({ id: industryRoute(i.id), path: `/industries/${i.id}`, title: i.name, group: 'industries', status: 'live', parent: 'industries', summary: i.summary })),
