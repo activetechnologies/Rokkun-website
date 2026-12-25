@@ -141,5 +141,13 @@ ${over} .tg.tg{color:#fff}
   });
   /* the device changes while the page is open: follow it, unless the visitor chose for themselves */
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change', (e) => { let own; try { own = localStorage.getItem('rk-theme'); } catch { /* none */ } if (!own) turn(e.matches); });
+  /* the choice was made elsewhere: on another page, before the visitor came back to this one as the browser had kept it, or in another tab */
+  const follow = () => {
+    let own; try { own = localStorage.getItem('rk-theme'); } catch { /* none */ }
+    const dark = own ? own === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+    if (dark !== isDark()) turn(dark);
+  };
+  addEventListener('pageshow', (e) => { if (e.persisted) follow(); });
+  addEventListener('storage', (e) => { if (e.key === 'rk-theme') follow(); });
   show();
 })();

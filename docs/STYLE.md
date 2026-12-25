@@ -274,6 +274,7 @@ dark theme by itself. Never write a dark rule for something the map can do: corr
    A page with a layout of its own on phones and upright tablets (`Phone.tsx`) gets a separate dark part for 980px and below, from `ds/st-phone.css` and by hand in `ds/st-phone-dark.css`.
    The shared phone layer (`ds/st-fold.css`), the pop-up frame and the chapter bar are in every page's dark stylesheet, and the page behind an open drawer goes darker. A class that a script puts on `<html>` itself must be named in `under()` in `dark.ts`.
 4. A picture drawn on a canvas chooses its own colours: read `document.documentElement.dataset.theme` and listen for the `rk-theme` event (see `ds/st-field.js`).
+   A page that the browser kept (Back in Safari) and other open tabs follow the visitor's newest choice (`follow` in `ds/st-dark.js`).
    Navy lines in a picture turn pale blue by themselves (`CANVAS` in `PageShell.tsx`). A picture made for a white page is dimmed in the page's `dark.css`.
 
 | Use | Light | Dark |
