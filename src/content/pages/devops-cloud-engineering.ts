@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact 36029ea4-c628-47ec-bf39-0da4e2950b80.
  */
-import type { PageContent, StartupOfferContent } from '@/content/types';
+import type { PageContent, StartupOfferContent, ToolArea } from '@/content/types';
 
 export const content = {
   meta: {
@@ -387,3 +387,15 @@ export const offer = {
     { lead: "Need the product built as well?", name: "Product and software engineering", to: "product-engineering" },
   ],
 } as const satisfies StartupOfferContent;
+
+/** Technologies on phones: each area with its open source and its commercial tools. */
+export const stack = [
+  { name: "Cloud platforms", text: "Where your product runs", open: [], paid: ["AWS", "Google Cloud", "Azure", "Cloudflare", "Vercel", "Render", "Fly.io"] },
+  { name: "Infrastructure as code", text: "Every resource defined, reviewed and repeatable", open: ["OpenTofu", "Pulumi", "AWS CDK", "Ansible", "Terragrunt"], paid: ["Terraform"] },
+  { name: "CI/CD and releases", text: "Build, test, deploy and roll back", open: ["Argo CD", "Flux", "Argo Rollouts", "Unleash"], paid: ["GitHub Actions", "GitLab CI", "LaunchDarkly"] },
+  { name: "Containers and orchestration", text: "Packaging and running services", open: ["Docker", "Kubernetes", "Helm", "Karpenter", "KEDA"], paid: ["Amazon ECS", "Amazon EKS", "Google GKE", "Cloud Run"] },
+  { name: "Monitoring and on-call", text: "Logs, metrics, traces and alerts", open: ["OpenTelemetry", "Prometheus", "Grafana", "Loki"], paid: ["Sentry", "Datadog", "PagerDuty", "incident.io"] },
+  { name: "Security and compliance", text: "Access, secrets, scanning and audit", open: ["Trivy", "Checkov", "Open Policy Agent"], paid: ["HashiCorp Vault", "AWS Security Hub", "Vanta", "Drata"] },
+  { name: "AI infrastructure", text: "Serving models and LLM calls in production", open: ["vLLM", "Ray Serve", "LiteLLM", "Langfuse", "NVIDIA Triton"], paid: ["Amazon Bedrock", "Vertex AI", "Azure OpenAI"] },
+  { name: "Cost control", text: "Seeing and cutting the cloud bill", open: ["Kubecost", "Infracost", "OpenCost"], paid: ["AWS Cost Explorer", "Vantage"] },
+] as const satisfies ToolArea[];
