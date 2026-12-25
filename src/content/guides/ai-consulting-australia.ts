@@ -120,7 +120,7 @@ export const guide: GuideContent = {
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan your first step with AI: three pages that help you begin', lead: 'The first page shows how we choose a use of AI and what you have at the end. The others explain why trials get stuck, and how engineers in India join a team in Australia.',
       items: [
-        { name: 'AI strategy', text: 'Our 4 to 6 week engagement that ends in an investment decision.', to: 'ai-strategy' },
+        { name: 'AI consulting services', text: 'Our 4 to 6 week AI strategy engagement that ends in an investment decision.', to: 'ai-strategy' },
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a check to run before you go live.', to: 'guide-ai-pilots-to-production' },
         { name: 'Build remote teams', text: 'AI engineers in India who work as part of your team.', to: 'remote-teams' },
       ],

@@ -105,7 +105,7 @@ export const guide: GuideContent = {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'From the cost of AI to a decision: where to go from here', lead: 'The first page helps you to avoid a trial that never reaches daily use. The other two show how we find the right task, build it and keep it running for companies in India.',
       items: [
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a check to run before you go live.', to: 'guide-ai-pilots-to-production' },
-        { name: 'AI strategy', text: 'Find where AI pays back first, in about 4 to 6 weeks.', to: 'ai-strategy' },
+        { name: 'AI consulting services', text: 'An AI strategy in about 4 to 6 weeks that shows where AI pays back first.', to: 'ai-strategy' },
         { name: 'AI transformation company in India', text: 'What Rokkun does, from the first use case to daily use.', to: 'ai-transformation-india' },
       ],
     },
