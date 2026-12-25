@@ -146,6 +146,8 @@ test('the note names the campaign, tells nobody by itself, and Decline deletes i
   const posts: string[] = [];
   page.on('request', (r) => { if (r.method() === 'POST') posts.push(r.url()); });
   await live(page, false, '/privacy');
+  // The first page makes its own note after a few seconds: wait for it, so it cannot come after the removal.
+  await expect.poll(async () => (await note(page))?.pages.length, { timeout: 9000 }).toBe(1);
   await page.evaluate(() => localStorage.removeItem('rk-visit'));
   await page.goto('/privacy?utm_source=news&utm_campaign=twins&secret=1');
   await expect.poll(async () => (await note(page))?.pages.length, { timeout: 9000 }).toBe(1);
