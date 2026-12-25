@@ -3,8 +3,8 @@ import type { IndustryContent } from './types';
 
 export const manufacturing: IndustryContent = {
   meta: {
-    title: 'AI and software for manufacturing · Rokkun',
-    description: 'AI and software for manufacturers. Everyday problems explained by department: what happens today and what we can build for you.',
+    title: 'AI consulting for manufacturing companies · Rokkun',
+    description: 'AI consulting and software for manufacturing companies: visual inspection, predictive maintenance, quotes and scheduling. See what we can build for each team.',
   },
   name: 'Manufacturing',
   hero: {

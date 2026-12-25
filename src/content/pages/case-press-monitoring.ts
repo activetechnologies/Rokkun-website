@@ -3,8 +3,8 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: 'Case study: defective parts from 15% to 11% | Rokkun',
-    description: 'How a components manufacturer cut defective parts from 15% to 11% within six months, with cameras that show staff which press to clean.',
+    title: 'Case study: AI camera inspection in manufacturing | Rokkun',
+    description: 'How AI visual inspection of moulding presses helped a components manufacturer cut defective parts from 15% to 11% within six months.',
   },
   sections: {
     top: {
