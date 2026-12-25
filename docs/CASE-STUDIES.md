@@ -34,6 +34,12 @@ Two stories have a page of their own, with a special graphic. To make another on
 
 Every project has a written story under the banner of its page: `src/content/pages/case-texts.ts`, 150 to 260 words. A title that fits on two lines, an opening, three short passages and one sentence with the idea behind the project. Say who needed what, what made it hard, what we engineered and why it was built that way. Use only facts from the project's record: no invented motives, no invented numbers. The steps and the figures follow further down the page, so explain here and don't list.
 
+On the page it is short (Akshay, 25 Dec 2026: the description was too long): the title, the opening and the idea are in view, and the three passages are rows that open, one at a time.
+
+## The next case study
+
+The next story stands in a band of its own at the end, from edge to edge: light blue (`#E4EDFF`, `#1C3166` in dark) with a pattern of arrows that point on and drift slowly, and its picture cut by the lower edge. On white it read as part of the story above it, and strong blue was too much (Akshay, 25 Dec 2026).
+
 ## The name request
 
 "Ask who" is on each project's own page, never on the overview. It opens one form. Rokkun decides what it can share, so no page may promise that the client is asked. It posts to `/api/enquiry`, the same Worker route as the contact form ([CONTACT-FORM.md](CONTACT-FORM.md)), with `need` set to "Case study name request" and the project in the message. Rokkun gets it as an enquiry. Without the Deskmate key in Cloudflare the form says that it is a preview and sends nothing.
