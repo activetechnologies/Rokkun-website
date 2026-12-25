@@ -2,19 +2,20 @@
  * Runs before `next build` (and `npm run dev`):
  *  1. builds the navigation component from src/content/site/navigation.ts
  *  2. copies assets/ (css, js, ds) to public/_assets with a content hash and writes src/generated/asset-manifest.json
- *  3. writes robots.txt, _headers, sitemap.xml and llms.txt for the build environment (staging blocks all crawling)
+ *  3. writes robots.txt, _headers, _redirects, sitemap.xml and llms.txt for the build environment (staging blocks all crawling)
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildNav } from '../nav/build-nav';
 import { darkSheets } from './dark';
-import { routes } from '../../src/config/routes';
+import { routeById, routes } from '../../src/config/routes';
+import { redirects } from '../../src/config/redirects';
 import { company, facts } from '../../src/content/site/company';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const SITE_ENV = process.env.SITE_ENV ?? 'staging';
-const SITE_URL = (process.env.SITE_URL ?? 'https://www.rokkun.io').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL ?? 'https://rokkun.io').replace(/\/$/, '');
 const W = (p: string, s: string | Buffer) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
 
 // 1 · navigation
@@ -60,14 +61,17 @@ W(path.join(ROOT, 'public/_headers'), [
   '  Cache-Control: public, max-age=31536000, immutable',
   '',
 ].join('\n'));
-const today = new Date().toISOString().slice(0, 10);
-W(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// old addresses: exact ones first, then those that end in * (Cloudflare reads them in this order)
+const moved = Object.entries(redirects).flatMap(([id, from]) => from.map((f) => `${f} ${routeById(id).path} 301`));
+W(path.join(ROOT, 'public/_redirects'), [...moved.filter((l) => !l.includes('*')), ...moved.filter((l) => l.includes('*'))].join('\n') + '\n');
+// no <lastmod>: the build date on every page is not a real change date, and search engines stop trusting such dates
+W(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 const group = (g: string, title: string) => {
   const rs = live.filter((r) => r.group === g);
   return rs.length ? `\n## ${title}\n\n${rs.map((r) => `- [${r.title}](${SITE_URL}${r.path}): ${r.summary}`).join('\n')}\n` : '';
 };
-W(path.join(ROOT, 'public/llms.txt'), `# ${company.name}\n\n> ${company.description}\n\nRokkun is based in ${company.city}, India. Contact: the contact page at /contact, or ${company.phoneDisplay}.\n` +
+W(path.join(ROOT, 'public/llms.txt'), `# ${company.name}\n\n> ${company.description}\n\nRokkun is based in ${company.city}, India. Contact: ${SITE_URL}${routeById('contact').path} or ${company.phoneDisplay}.\n` +
   group('home', 'Start here') + group('enterprise', 'For enterprises: AI transformation') + group('twins', 'For enterprises: digital twins') +
-  group('software', 'For enterprises: AI-first software') + group('startups', 'For tech startups') + group('industries', 'Industries') + group('about', 'About Rokkun'));
+  group('software', 'For enterprises: AI-first software') + group('startups', 'For tech startups') + group('industries', 'Industries') + group('insights', 'Case studies and white papers') + group('about', 'About Rokkun'));
 
 console.log(`prepare: ${Object.keys(manifest).length} assets, env ${SITE_ENV}, nav ${nav.js.length} bytes`);

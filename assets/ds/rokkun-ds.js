@@ -7,10 +7,10 @@ if(h){var d=false;var f=function(){if(d)return;d=true;requestAnimationFrame(func
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('run');io.unobserve(e.target)}})},{threshold:.4});
 document.querySelectorAll('[data-call]').forEach(function(c){io.observe(c)})})();
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.5});document.querySelectorAll('.qpull').forEach(function(q){io.observe(q)})})();
-/* FAQ: RK.faq(listElement, [[question, answer],...], [[linkLabel, href] or null,...]) */
+/* FAQ: RK.faq(listElement, [[question, answer],...], [[linkLabel, href] or null,...]). Without questions it opens and closes those already in the page (FaqList.tsx). */
 window.RK=window.RK||{};
 RK.faq=function(list,Q,L){L=L||[];var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- list.innerHTML=Q.map(function(f,i){var l=L[i];return '<div class="fq-i" id="faq-'+(i+1)+'"><button class="fq-b" aria-expanded="false" aria-controls="fqa'+i+'" id="fqb'+i+'"><span class="fq-q">'+f[0]+'</span><span class="fq-c" aria-hidden="true"></span></button><div class="fq-a" id="fqa'+i+'" role="region" aria-labelledby="fqb'+i+'"><div><p>'+f[1]+'</p>'+(l?'<a class="lk" href="'+l[1]+'"><span>'+l[0]+'</span> <b aria-hidden="true">\u2192</b></a>':'<span class="fq-sp"></span>')+'</div></div></div>'}).join('');
+ if(Q)list.innerHTML=Q.map(function(f,i){var l=L[i];return '<div class="fq-i" id="faq-'+(i+1)+'"><button class="fq-b" aria-expanded="false" aria-controls="fqa'+i+'" id="fqb'+i+'"><span class="fq-q">'+f[0]+'</span><span class="fq-c" aria-hidden="true"></span></button><div class="fq-a" id="fqa'+i+'" role="region" aria-labelledby="fqb'+i+'"><div><p>'+f[1]+'</p>'+(l?'<a class="lk" href="'+l[1]+'"><span>'+l[0]+'</span> <b aria-hidden="true">\u2192</b></a>':'<span class="fq-sp"></span>')+'</div></div></div>'}).join('');
  function set(it,o){it.classList.toggle('open',o);it.querySelector('.fq-b').setAttribute('aria-expanded',o)}
  list.addEventListener('click',function(e){var b=e.target.closest('.fq-b');if(!b)return;var it=b.parentElement,o=!it.classList.contains('open');list.querySelectorAll('.fq-i').forEach(function(x){set(x,false)});if(o){set(it,true);history.replaceState(null,'','#'+it.id)}});
  var h=location.hash.match(/^#faq-(\d+)$/);if(h){var it=document.getElementById('faq-'+h[1]);if(it){set(it,true);setTimeout(function(){it.scrollIntoView({block:'center'})},300)}}

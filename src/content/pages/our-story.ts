@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact 32d60ddc-c844-4635-9373-955257491ce5.
  */
-import type { PageContent } from '@/content/types';
+import type { PageContent, Question } from '@/content/types';
 
 export const content = {
   meta: {
@@ -222,3 +222,13 @@ export const content = {
     },
   },
 } as const satisfies PageContent;
+
+/** The questions and answers, drawn by src/components/shared/FaqList.tsx. */
+export const questions: Question[] = [
+  { q: 'Where is Rokkun based?', a: 'Our engineering studio and headquarters are in Bengaluru, India. Partners in the United Kingdom, Australia and India work close to our clients there.' },
+  { q: 'Do you work with startups or with larger companies?', a: 'Both. Tech startups bring us in for AI and product engineering, remote teams and forward deployment. Growing companies and enterprises work with us on AI transformation, data, cloud and modernising older systems. The standards are the same; where we start is different.', link: { label: 'For tech startups', to: 'ai-engineering' } },
+  { q: 'Who will work on our project?', a: 'Senior people lead every engagement. Before the work starts, we tell you who is on each part of it.', link: { label: 'Meet the leadership', to: '#people' } },
+  { q: 'Who owns the code and the IP?', a: 'You do. Code and IP are yours under contract, documented and handed over so your own team can run it.' },
+  { q: 'Are you certified?', a: 'Yes. We are ISO 27001:2022 certified for information security and ISO 9001:2015 certified for quality, and we work in line with GDPR, HIPAA, India’s DPDP Act, the UAE Health Data Law, PCI DSS and AML rules.', link: { label: 'See trust and security', to: 'trust-and-security' } },
+  { q: 'How do we start?', a: 'With a conversation with one of our specialists about what you are building. We ask the hard questions and tell you honestly where we can help.', link: { label: 'Discuss your project', to: 'contact' } },
+];

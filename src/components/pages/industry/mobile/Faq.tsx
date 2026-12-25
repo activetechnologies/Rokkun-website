@@ -2,7 +2,8 @@
 import { shared } from '@/content/industries/shared';
 import type { IndustryContent } from '@/content/industries/types';
 import { href } from '@/lib/href';
-import { MoreLink, Sep } from '../parts';
+import FaqList from '@/components/shared/FaqList';
+import { linkHref, MoreLink, Sep } from '../parts';
 
 export default function Faq({ c }: { c: IndustryContent['faq'] }) {
   const s = shared.faq;
@@ -17,7 +18,7 @@ export default function Faq({ c }: { c: IndustryContent['faq'] }) {
             <details><summary><span>{s.notFit}</span><i aria-hidden="true" /></summary><ul className="fq-ul n"><li>{c.notFit}</li><li>{s.noTask}<a className="fq-il" href={href('ai-strategy')}>{s.noTaskLink}</a>)</li></ul></details>
           </div>
         </div>
-        <div className="fq-list" id="faqList" />
+        <FaqList items={c.questions.map(({ link, ...f }) => (link ? { ...f, link: { label: link.label, to: linkHref(link) } } : f))} />
       </div>
       <div className="wrap ft-f">
         <MoreLink to={href('contact')}>{s.ask}</MoreLink>
