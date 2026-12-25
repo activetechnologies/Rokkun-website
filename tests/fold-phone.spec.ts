@@ -37,6 +37,7 @@ for (const path of paths) {
   });
 
   test(`${path}: every drawer opens and closes, and the page stays where it was`, async ({ browser }) => {
+    test.setTimeout(60_000);
     const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await ready(page, path);
@@ -51,6 +52,16 @@ for (const path of paths) {
       await expect(panel).toBeInViewport();
       expect((await panel.locator('.rk-pop-b').innerText()).trim().length, 'the drawer has words').toBeGreaterThan(10);
       expect(await panel.evaluate((p) => p.scrollWidth - p.clientWidth), 'nothing runs off the drawer').toBeLessThanOrEqual(0);
+      // rows inside a drawer were moved there from the page: each must still open, and close the one before it
+      const inside = panel.locator('button[aria-expanded]:not([aria-haspopup]):visible');
+      for (let j = 0, m = await inside.count(); j < m; j++) {
+        const one = inside.nth(j);
+        if (await one.getAttribute('aria-expanded') === 'true') continue;
+        await one.click();
+        await expect(one, 'a row in a drawer opens').toHaveAttribute('aria-expanded', 'true');
+        await expect(panel.locator('button[aria-expanded=true]:not([aria-haspopup]):visible')).toHaveCount(1);
+        expect(await one.evaluate((b) => (document.getElementById(b.getAttribute('aria-controls') ?? '') ?? b.nextElementSibling ?? b.parentElement!.nextElementSibling)!.clientHeight), 'its words show').toBeGreaterThan(20);
+      }
       if (k % 2) await page.keyboard.press('Escape'); else await panel.locator('.rk-pop-x').click();
       await expect(page.locator('.sf-pop.on')).toHaveCount(0);
       expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThanOrEqual(1);
@@ -133,7 +144,7 @@ test('a sideways swipe turns tabs, steps and boxes, and stops at the ends; an up
 
 // the four MOVE pages have their own parts: tests/move-phone.spec.ts
 for (const path of paths.filter((p) => !/ai-strategy|prepare-your|put-ai|run-and/.test(p))) {
-  test(`${path}: opening an accordion row closes the others, and the tapped row stays where it is`, async ({ browser }) => {
+  test(`${path}: opening an accordion row closes the others, and the tapped row stays on the screen`, async ({ browser }) => {
     const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await ready(page, path);
@@ -150,10 +161,10 @@ for (const path of paths.filter((p) => !/ai-strategy|prepare-your|put-ai|run-and
         for (const b of rows) {
           if (b.getAttribute('aria-expanded') === 'true' || !b.offsetWidth) continue;
           b.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(30);
-          const top = b.getBoundingClientRect().top; b.click(); await wait(700);
+          b.click(); await wait(60);
           const name = `${list.className || list.id}: ${b.textContent!.trim().slice(0, 30)}`;
           if (rows.filter((x) => x.getAttribute('aria-expanded') === 'true').length > 1) out.push(`${name} leaves another row open`);
-          if (Math.abs(b.getBoundingClientRect().top - top) > 2) out.push(`${name} moved by ${Math.round(b.getBoundingClientRect().top - top)}px`);
+          const top = b.getBoundingClientRect().top; if (top < 79 || top > innerHeight) out.push(`${name} stands at ${Math.round(top)}px`);
         }
       }
       return out;

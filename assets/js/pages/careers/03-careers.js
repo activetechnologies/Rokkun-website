@@ -248,7 +248,7 @@ const G=[['01','Care for you','p1','<circle cx="130" cy="130" r="110" fill="#C9D
 const pn=document.getElementById('crPn');
 pn.innerHTML=G.map((g,k)=>`<button type="button" class="${g[2]}" aria-expanded="${k===0}"><span class="cr-pn-n">${g[0]}</span><span class="cr-pn-t">${g[1]}</span><span class="cr-pn-s">${S[k]}</span><svg class="cr-pn-art" viewBox="0 0 260 260" aria-hidden="true">${g[3]}</svg><span class="cr-pn-b">${B.filter(b=>b.g===k).map(b=>`<span class="cr-pn-c"><b>${b.s}</b><span>${b.d}</span></span>`).join('')}</span><span class="cr-pn-more">${B.filter(b=>b.g===k).length} benefits</span></button>`).join('');
 const pbs=[...pn.children],open=b=>pbs.forEach(x=>x.setAttribute('aria-expanded',x===b));
-pbs.forEach(b=>{b.addEventListener('click',()=>open(b));b.addEventListener('focus',()=>open(b));
+pbs.forEach(b=>{b.addEventListener('click',()=>open(b));b.addEventListener('focus',()=>{if(matchMedia('(min-width:981px)').matches)open(b)}); /* on a phone a tap also brings the focus, and the card would open before its click */
  if(matchMedia('(hover:hover) and (min-width:981px)').matches)b.addEventListener('pointerenter',()=>open(b))});
 
 })();

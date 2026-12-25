@@ -113,9 +113,10 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 |---|---|---|---|
 | Core section, exactly one | Sky gradient: `#D4E8FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right | For tech startups | What we do (What we build on the engineering pages) |
 | Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | Why Rokkun, with the facts |
+| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it. On white it read as part of the section before it (Akshay, 25 Dec 2026) | the same band `#E4EDFF`, with its own tabs in a `#DAE5FF` tray | the shared section, on every page |
 | Everything else | White | | |
 
-- At least one white section lies between the two coloured ones.
+- At least one white section lies between the two coloured ones. The case studies band may stand right before Why Rokkun: it is one step stronger.
 - Two white sections in a row are separated by one hairline across the content width, never by a change of colour.
 - Hero: deep ribbed blue on the homepage only. Inner pages have a flat banner in one very pale cream (`#FFFBF1`):
   no ribs, no gradient. The mustard before it was too bright (Akshay, 24 Dec 2026). The whole colour turns slowly towards pale apricot (`#FDF1E2` at half strength) and back (`ds/st-drift.css`, a `<div className="st-drift">` first in the hero).
@@ -208,13 +209,14 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
 
-Boxes, cards, tabs, logos, table rows and numbered lists beside a graphic have a hover background you can see: pale sky, never white on white and never near-white grey. **Small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list) have none**: they are read, not chosen. A step on a line (a square with a number and a name, such as How attacks work) is no box either: its square turns pale blue with a blue edge and the name turns blue, with no tint around them (Akshay, 24 Dec 2026). The blue line belongs to boxes; rows of plain text, such as a numbered list, only tint. The tint never touches the words: at least 16px of room left and right, also in the first cell of a row (Akshay, 24 Dec 2026).
+Boxes, cards, tabs, logos, table rows and numbered lists beside a graphic have a hover background you can see: pale sky, never white on white and never near-white grey. **Small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list) have none**: they are read, not chosen. A step on a line (a square with a number and a name, such as How attacks work) is no box either: its square turns pale blue with a blue edge and the name turns blue, with no tint around them (Akshay, 24 Dec 2026). The blue line belongs to boxes; rows of plain text, such as a numbered list, only tint. The tint never touches the words: at least 16px of room left and right, also in the first cell of a row (Akshay, 24 Dec 2026), and the same goes for a picture, an icon or an arrow in it. Rows that stand flush with the edge on a phone get their 16px back wherever there is a mouse (`ds/st-tap.css`, "Room inside a hover"); a new flush row that tints goes on that list. `tests/hover-room.spec.ts` switches on every hover of every page at three widths and measures the room (Akshay, 25 Dec 2026).
 
 Names in a list you pick from (`.rk-pick`) are 20px on every page, also when the name is a sentence.
 
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
 Inner page hero: one flat colour that turns from pale cream to pale apricot and back, 9 seconds each way (`ds/st-drift.css`).
+Every page banner fills the whole screen on phones (`100svh`), the enterprise pages too (Akshay, 25 Dec 2026); only the legal pages, the lists and the case studies start with their content. The colour of the browser's bar follows the banner while it is at the top (`ds/st-dark.js`): Safari up to iOS 18 and Chrome on Android use it, Chrome on iPhone and newer Safari choose their own.
 
 Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row. Tabs still change only by click.
 
@@ -245,7 +247,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Behind a graphic:** no colour, neither blue nor yellow (Akshay, 24 Dec 2026). Every graphic stands on one white card: 1px navy line at 8%, soft shadow `0 24px 48px -16px rgba(23,44,80,.16)`, 32px inside. Groups inside it, and the sample beside a list, use the near-white `#F7F8FB`. Blue stays for the one thing that matters: the active block, the ticks, the thin line. A picture that fills its own sample screen, such as the press camera in the case studies, stands on the pale sky `#F1F5FF` to `#C3D5FF`, never on solid blue (Akshay, 24 Dec 2026). It never looks like an app: no title bar, tabs, boxed or selected rows, or checkboxes, because visitors click them. Notes beside it are plain names with a thin line for the score.
 - **Banner:** the button stands 32px under the lead line, on every page and screen (Akshay, 24 Dec 2026).
 - **A filter row** (Trust and security): the question, the choices and the result are one line, so all are 16px Inter; the question in navy 500, the result in 400.
-- **Questions** are Space Grotesk 400, 20px, on every page and screen; at 500 the list read as a stack of headlines (Akshay, 24 Dec 2026). Shared in `ds/st-inner.css`.
+- **Questions** are Space Grotesk 400, 20px, on every page on a computer (phones: 17px, weight 500, below); at 500 the list read as a stack of headlines (Akshay, 24 Dec 2026). Shared in `ds/st-inner.css`.
 - **FAQ, it moves on scroll (Akshay, 24 Dec 2026):** on desktop the headline, the lead line and the link stay in place, 176px from the top, while the questions pass beside them. That column holds nothing else, because it must be at least 200px shorter than the questions or nothing moves. The "right fit" card stands under both, in two columns, as its own block after the questions, so the headline never slides over it. Shared style `ds/st-faq.css`; the standards test measures it. Phones and tablets: one plain column.
 - **Chips** are for short names in a row, such as the tools under "Built with" (Akshay, 24 Dec 2026): 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
 - **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. At the page's own sizes a graphic looks crowded. The key beside or above a graphic (what each colour means) belongs to the graphic: names 14px, text 13px (Akshay, 24 Dec 2026).
@@ -316,10 +318,13 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 
 - **Chosen by Akshay, 24 Dec 2026:** this is the first phone version he saw. Two others were turned down: everything edge to edge with one large statement (it read as static, running text), and the tablet components in one column with a scene that holds the scroll (it felt stuck). Sheets and cards keep their 20px margin.
 - **Who we are:** shorter than the screen and never held in place. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up.
-- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap draws the gradient line and the sky tint, because a phone has no hover (Akshay, 24 Dec 2026).
+- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure (Akshay, 25 Dec 2026).
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
 - **Case studies:** the names stand above the picture.
+- **Why Rokkun:** the reasons are swipe cards with the next one showing at the edge and a line that follows, as on the inner pages (25 Dec 2026).
+- **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice; the chapter bar turns to the next chapter. `tests/home-phone.spec.ts` swipes with a real finger.
+- **Who we are:** one large line, "AI that delivers. We stay until it does.", and one smaller line under it that says who we are (Akshay's choice, 25 Dec 2026).
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
@@ -339,7 +344,7 @@ page's other styles or scripts. The words come from the same content file as on 
 - **What we do (`Sheets`):** three sheets on top of each other, one open, its sample below the words. **Longer lists (`Rows`)** open where they stand and everything below glides.
 - **Save space, the right part for each job (Akshay, 24 Dec 2026, for the whole site):**
   - *Drawer (`Drawers`, `Sheet`)*: long lists, comparisons, large graphics and less important parts stand behind one row and rise from the bottom. A pop-up on desktop is always a drawer on a phone. It is the site's one pop-up frame, `RK.pop`.
-  - *Accordion (`Rows`)*: questions and short answers, opened in place. One open at a time: opening one closes the other, and the row that was tapped stays under the finger (Akshay, 24 Dec 2026).
+  - *Accordion (`Rows`)*: questions and short answers, opened in place. One open at a time: opening one closes the other (Akshay, 24 Dec 2026).
   - *Swipe cards (`Swipe`)*: three to six equal points, such as the reasons in Why Rokkun. The next card always shows at the edge and a line follows. Nothing needed to understand the page stands only on a later card's end.
   - *Row of names that scrolls (`Deck` "scroll")*: four or more choices with names too long for one row.
   - *Names down the left (`Deck` "side")*: three to five steps with short names.
@@ -348,20 +353,36 @@ page's other styles or scripts. The words come from the same content file as on 
 - **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
 - **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner follows the finger. With reduced motion nothing moves.
 
+## Accordions, drawers and taps on phones (25 Dec 2026)
+
+Akshay, 25 Dec 2026: accordions jerked, drawers showed a plus, a tapped figure lit up and the next card did not. So each of these has one file, for every page.
+
+- **Accordions: `ds/st-rows.js` moves every one,** on the MOVE pages, the homepage, the footer and inside drawers too. A row is a button with `aria-expanded` or a `<summary>`. A page's own script only says open or closed; it never sets a height, scrolls or closes the other rows.
+  - One row is open at a time in a list.
+  - The new places are set at once, then everything glides there. The page does not scroll, unless the tapped row would end up under the header.
+  - Short texts of one card (the reasons in Why Rokkun) take the same room, so nothing below the list moves.
+  - A plain plus or minus: it opens here. **An arrow up in its square: a drawer comes up.** Never a plus on something that opens a drawer.
+- **Taps: `ds/st-tap.css`.** A phone has no hover.
+  - *Answers a tap:* a link, a button, a tab, a row that opens, a card that leads somewhere. It dims to 60% for as long as the finger is on it. Nothing moves, grows or changes colour.
+  - *Does not answer:* figures and stats, cards that only hold words, lists, pictures. If it does nothing, it shows nothing.
+  - Write hover styles as always. `tools/build/touch.ts` keeps every `:hover` and `:active` rule for devices with a pointer when the site is built.
+- **Questions:** one look on every page: the card with the switch "The right fit when / Not the right fit when", then numbered rows, 17px, weight 500, with a plain plus. They were 20px, the desktop size, which on a phone ran over three lines and stood larger than anything but the headline (Akshay, 25 Dec 2026). Up to seven stand there; of a longer list five, and a drawer.
+- **Tests:** `tests/taps.spec.ts` taps rows and buttons on every page with movement on and measures every frame: no row turns back, jumps or takes the page with it, and no hover rule reaches a finger.
+
 ## Every other page on phones (24 Dec 2026)
 
 980px and below is one approach for phones and upright tablets; tablets on their side and computers share the desktop layout (Akshay, 24 Dec 2026). Pages without a `Phone.tsx`
 keep their `mobile/` or single layout, and one shared layer shortens it: `ds/st-fold.css` and `ds/st-fold.js`, words in `src/content/site/fold.ts`, tested in `tests/fold-phone.spec.ts`.
 The script moves the page's own parts, never copies them. A new section is added in its list "where each one stands".
 
-- **Questions:** four stay, the rest stand in a drawer that says how many. **Rows that open:** reasons, use cases, beliefs, design steps, the sections of Privacy and Terms.
+- **Rows that open:** reasons, use cases, beliefs, design steps, the sections of Privacy and Terms.
 - **Drawers:** what a service delivers, comparisons, lists for the IT team, and everything a box of What we build says after its first line.
 - **Swipe cards:** the four situations, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
 - **What we build:** names in one row, one box, a button that names the next one (`ds/st-bento.js`, "pick").
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. Contact and White papers have none: Contact is the next step, and White papers keeps its closing section.
 - **A choice never changes the height of the page:** the script makes every panel as tall as the tallest.
-- **One accordion row open at a time (Akshay, 24 Dec 2026),** on every page, the homepage, the footer and inside drawers. Opening one closes the others, and the row that was tapped stays under the finger.
-- **Hand gestures (Akshay, 24 Dec 2026),** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px
+- **One accordion row open at a time (Akshay, 24 Dec 2026),** on every page, the homepage, the footer and inside drawers. Opening one closes the others. See "Accordions, drawers and taps on phones".
+- **Hand gestures (Akshay, 24 Dec 2026),** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px One element has one swipe: a page's own handler on a block that has the shared one moves two steps at once.
   and more than twice the way up or down. It never starts on something that moves sideways itself, on a slider or a form field, within 24px of the edge (there it means "go back"), or while the page is zoomed. A drawer closes with a pull on its top bar.
   A gesture is always an extra: the same thing can be done with a tap.
 - **No scene holds the scroll.** The story and the MOVE block move with their arrows.

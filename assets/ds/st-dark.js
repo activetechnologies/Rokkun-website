@@ -111,13 +111,22 @@ ${over} .tg.tg{color:#fff}
   /* ---------- light or dark ---------- */
   const bar = document.querySelector('meta[name=theme-color]');
   const light = bar && bar.content;
+  /* browsers that let a page colour their bar (Safari up to iOS 18, Chrome on Android) take the colour of the banner while it is at the top */
+  const hero = document.querySelector('main section');
+  let atTop = !!hero;
+  const tint = () => {
+    if (!bar) return;
+    const s = atTop && getComputedStyle(hero), own = s && (/^rgb\(/.test(s.backgroundColor) ? s.backgroundColor : (s.backgroundImage.match(/rgb\([^)]*\)/) || [])[0]);
+    bar.content = own || (isDark() ? '#0B1120' : light);
+  };
+  if (hero) new IntersectionObserver((e) => { atTop = e[e.length - 1].isIntersecting; tint(); }, { rootMargin: '0px 0px -98% 0px' }).observe(hero);
   const show = () => {
     const dark = isDark(), label = dark ? words.toLight : words.toDark;
     host.toggleAttribute('data-theme', dark);
     if (dark) host.setAttribute('data-theme', 'dark');
     button.setAttribute('aria-label', label);
     button.title = label;
-    if (bar) bar.content = dark ? '#0B1120' : light;
+    tint();
     paint();
   };
   const turn = (dark) => {

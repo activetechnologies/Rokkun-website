@@ -19,17 +19,17 @@ export default function Who() {
             <p className="k">{c.who.whoWeAre}
             </p>
             <p className="s1">
-              <span className="vh">{c.who.weAreAnOutcome}
+              <span className="vh">{c.who.aiThatDelivers}
               </span>
               <span aria-hidden="true">
-                <span className="ln">{split(c.who.weAreAnOutcome)}</span>
+                <span className="ln">{split(c.who.aiThatDelivers)}</span>
               </span>
             </p>
             <p className="s1 s3">
-              <span className="vh">{c.who.enterprisesAndStartupsCome}
+              <span className="vh">{c.who.rokkunIsAnApplied}
               </span>
               <span aria-hidden="true">
-                <span className="ln">{split(c.who.enterprisesAndStartupsCome)}</span>
+                <span className="ln">{split(c.who.rokkunIsAnApplied)}</span>
               </span>
             </p>
           </div>

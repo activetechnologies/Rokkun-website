@@ -148,6 +148,10 @@ html body section.rkc:not(#_) .rkc-ls li:hover{background-color:#F1F6FF;backgrou
 @media (hover:hover){html body section .rk-pick:not(#_):not(#_):not(#_)>:is(li:not(:has(>[aria-selected=true])),button:not([aria-selected=true])):hover{background-color:#F1F6FF}
 html body section .rk-pick:not(#_):not(#_):not(#_)>li:has(>[aria-selected=true]):hover{background:none}}
 /* the questions, on every screen: weight 400. At 500 a list of ten read as ten headlines (Akshay, 24 Dec 2026) */
-html body #faq:not(#_):not(#_):not(#_):not(#_) :is(.fq-b,.fq-q,.fa>button>span){font-weight:400!important}
+@media (min-width:981px){html body #faq:not(#_):not(#_):not(#_):not(#_) :is(.fq-b,.fq-q,.fa>button>span){font-weight:400!important}}
 /* the + of a case study row on phones, as on every other row that opens */
 html.v-m body section.rkc :is(.rkc-pm,[aria-expanded=true] .rkc-pm){background:#EAF0FF;color:#143DB2}
+/* a section of its own: other people's stories stand on a pale blue band from edge to edge, on every page, one step stronger than Why Rokkun
+   (Akshay, 25 Dec 2026: on white it read as part of the section before it). On the MOVE pages on phones: st-phone.css */
+html body section.rkc:not(#_):not(#_){background:#E4EDFF!important}
+html body section.rkc:not(#_):not(#_)>.sep{display:none}
