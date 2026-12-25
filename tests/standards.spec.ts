@@ -245,7 +245,7 @@ for (const w of widths) {
         if (phone) {
           for (const e of document.querySelectorAll('section *')) {
             if (!shown(e) || !/auto|scroll/.test(getComputedStyle(e).overflowX) || e.scrollWidth <= e.clientWidth + 8) continue;
-            if ((e.matches('.sf-sw') || e.parentElement!.matches('[data-swipe]')) && e.children[1].getBoundingClientRect().left < innerWidth - 24) continue;
+            if ((e.matches('.sf-sw,.wyl') || e.parentElement!.matches('[data-swipe]')) && e.children[1].getBoundingClientRect().left < innerWidth - 24) continue;
             const tabs = e.matches('[role="tablist"]') || e.querySelector('button, [role="tab"]') !== null;
             if (!tabs || e.clientHeight > 120) add('card-swipe', e, `${e.scrollWidth}px wide in ${e.clientWidth}px`);
           }

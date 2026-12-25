@@ -19,7 +19,10 @@ for (const { path } of pages) {
       /** Taps and notes where the tapped thing and the page stand in every frame. */
       const tap = async (b: HTMLElement, ms: number) => {
         b.scrollIntoView({ block: 'center', behavior: 'instant' });
-        for (let k = 0, same = 0, at = NaN; k < 25 && same < 3; k++) { const now = b.getBoundingClientRect().top; same = now === at ? same + 1 : 0; at = now; await wait(80); } // its entrance is over
+        for (let k = 0, same = 0, at = NaN; k < 25 && same < 3; k++) { const now = b.getBoundingClientRect().top; same = now === at ? same + 1 : 0; at = now; await wait(80); }
+        // its entrance is over: a slow machine can stand still for a moment in the middle of one
+        const comesIn = () => { for (let n: Element | null = b; n; n = n.parentElement) if (n.getAnimations().some((x) => x.playState === 'running' && x.timeline === document.timeline && Number.isFinite(x.effect?.getComputedTiming().endTime))) return true; return false; };
+        for (let k = 0; k < 40 && comesIn(); k++) await wait(50);
         const seen: [number, number, number][] = [[b.getBoundingClientRect().top, scrollY, performance.now()]]; b.click();
         for (const end = performance.now() + ms; performance.now() < end;) { await new Promise((r) => { requestAnimationFrame(r); }); seen.push([b.getBoundingClientRect().top, scrollY, performance.now()]); }
         return seen;
