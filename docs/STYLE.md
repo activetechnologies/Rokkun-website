@@ -113,7 +113,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 |---|---|---|---|
 | Core section, exactly one | Sky gradient: `#D4E8FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right | For tech startups | What we do (What we build on the engineering pages) |
 | Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | Why Rokkun, with the facts |
-| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it. On white it read as part of the section before it (Akshay, 25 Dec 2026) | the same band `#E4EDFF`, with its own tabs in a `#DAE5FF` tray | the shared section, on every page |
+| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it, with the slowly moving arrows of the next story on the case study pages behind them (`ds/st-arrows.css`). On white it read as part of the section before it (Akshay, 25 Dec 2026) | the same band `#E4EDFF`, with its own tabs in a `#DAE5FF` tray | the shared section, on every page |
 | Everything else | White | | |
 
 - At least one white section lies between the two coloured ones. The case studies band may stand right before Why Rokkun: it is one step stronger.
@@ -231,6 +231,8 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Startup tabs** (saved for inner pages, What we do): a row of joined tabs over one white panel on the sky gradient. Square, the open
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
   edge. On phones and tablets the tabs become rows that open.
+- **Case studies on phones and tablets:** the industries are tabs on top of the card, one story at a time, and a button below names the
+  next one. Never cards that scroll sideways (Akshay, 25 Dec 2026).
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each. On the homepage, one sentence and the link to outcome-based pricing stand after them (`.obl`): on desktop under the step names, level with the panels' bottom edge.
 - **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`). Only the link at the foot of a step is clickable.
 - **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on the right, with the thin line and soft shadow of every graphic and no blue behind it. All phases share one height, so choosing one never moves the page. The sample slides in and plays once. The same on phones, with the sample below the words. A link with `data-ph="2"` opens the third phase.

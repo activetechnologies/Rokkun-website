@@ -1,0 +1,7 @@
+/* The pale blue band of other people's stories: slowly moving arrows behind it, the same as behind the next story on the case study pages
+   (Akshay, 25 Dec 2026). Put <i className="st-arr" aria-hidden="true" /> first in the section. Faint behind the words, clearer lower down.
+   Dark: st-dark.css. Only a transform moves, so nothing is drawn again for it. */
+section:has(.st-arr){position:relative;isolation:isolate}
+.st-arr{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.st-arr::after{content:"";position:absolute;inset:0 0 0 -96px;background:linear-gradient(180deg,rgba(143,176,255,.12),rgba(143,176,255,.16) 30%,rgba(143,176,255,.42));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='144'%3E%3Cpath d='M0 0h28l48 72-48 72H0l48-72z'/%3E%3C/svg%3E") 0 0/96px 144px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='144'%3E%3Cpath d='M0 0h28l48 72-48 72H0l48-72z'/%3E%3C/svg%3E") 0 0/96px 144px}
+@media (prefers-reduced-motion:no-preference){.st-arr::after{animation:st-arr 24s linear infinite}@keyframes st-arr{to{transform:translate3d(96px,0,0)}}}

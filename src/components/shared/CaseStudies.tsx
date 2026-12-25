@@ -1,10 +1,11 @@
 /**
  * The one case study section, used on every page (23 Dec 2026). Takes one to three stories.
  * Desktop: one story card, with tabs under it when there is more than one.
- * Phone and tablet: the first story open, the others as rows that open. One story has no rows and no controls.
+ * Phone and tablet: one story at a time under tabs, with the next one named below it. One story has no tabs and no controls.
  * Styles and behaviour: assets/ds/rk-cases.css and rk-cases.js. A page passes its own words from its content file.
  */
 import type { ComponentType } from 'react';
+import { phoneWords } from '@/content/site/phone';
 import LinkedText from './LinkedText';
 import CaseArt, { type CaseArtName } from './CaseArt';
 import Shot from '@/components/pages/case-studies/Shot';
@@ -22,7 +23,7 @@ export interface CaseStory {
   /** The picture: artwork, or the product screen of a case study (see caseStories.ts). */
   art?: CaseArtName;
   shot?: ArtId;
-  /** Short name: the tab on desktop, the row on a phone. */
+  /** Short name: the tab. */
   name: string;
   /** Industry or client, on the cover and under the tab name. */
   client: string;
@@ -96,7 +97,7 @@ function Body({ story }: { story: CaseStory }) {
       {story.result && (
         <div className="rkc-r">
           <p><b>{story.result.value}</b> <span>{story.result.label}</span></p>
-          {story.more && <a href={story.more.href} aria-label={`${story.more.label}: ${story.title}`}><span>{story.more.label}</span> <b aria-hidden="true">→</b></a>}
+          {story.more && <a href={story.more.href} aria-label={`${story.more.label}: ${story.title}`}><span>{story.more.label}</span><b aria-hidden="true">→</b></a>}
         </div>
       )}
       {story.change && (
@@ -121,6 +122,21 @@ function Body({ story }: { story: CaseStory }) {
   );
 }
 
+/** On a phone: the result first, then the story and what we engineered. */
+function Short({ story }: { story: CaseStory }) {
+  return (
+    <div className="rkc-b">
+      <p className="rkc-v"><b>{story.result!.value}</b> <span>{story.result!.label}</span></p>
+      <h3>{story.title}</h3>
+      <p className="rkc-t">{story.text}</p>
+      {story.did?.rows.map((x) => (
+        <div className="rkc-e" key={x.name}><p>{story.did!.label}</p><p><b>{x.name}.</b> {x.how}</p></div>
+      ))}
+      {story.more && <a className="rkc-go" href={story.more.href} aria-label={`${story.more.label}: ${story.title}`}><span>{story.more.label}</span><b aria-hidden="true">→</b></a>}
+    </div>
+  );
+}
+
 function Logos({ label }: { label: string }) {
   return (
     <div className="rkc-ls">
@@ -134,6 +150,7 @@ export function CaseStudiesDesktop(p: CaseStudiesProps) {
   const many = p.cases.length > 1;
   return (
     <section className="sec grey rkc" id={p.id}>
+      <i className="st-arr" aria-hidden="true" />
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
         <div className={p.studio ? 'qhead st-head' : 'qhead'}>
@@ -181,6 +198,7 @@ export function CaseStudiesMobile(p: CaseStudiesProps) {
   const many = p.cases.length > 1;
   return (
     <section className="s gy rkc" id={p.id} data-ch={p.eyebrow}>
+      <i className="st-arr" aria-hidden="true" />
       <div className="w">
         <div className="hd">
           <span className="eb rv">{p.eyebrow}</span>
@@ -188,23 +206,34 @@ export function CaseStudiesMobile(p: CaseStudiesProps) {
           {p.intro && <p className={p.studio ? 'ld rv st-lead' : 'ld rv'}><LinkedText text={p.intro} /></p>}
         </div>
         <div className="rkc-a">
-          {p.cases.map((story, i) => (
-            <article key={story.name} className={i === 0 ? 'rkc-i on' : 'rkc-i'}>
-              {many && (
-                <button type="button" className={story.art ? undefined : 'plain'} aria-expanded={i === 0} aria-controls={`rkc-m${i}`}>
-                  {story.art && <span className="rkc-th" aria-hidden="true"><CaseArt name={story.art} /></span>}
-                  <span className="rkc-nm"><b>{story.name}</b> <span>{story.client}</span></span>
-                  <i className="rkc-pm" aria-hidden="true" />
-                </button>
-              )}
-              <div className="rkc-x" id={`rkc-m${i}`}>
-                <div>
-                  <Cover story={story} />
-                  <Body story={story} />
-                </div>
+          <div className="rkc-i" data-rkc-m="">
+            {many && (
+              <div className="rkc-ts" role="tablist" aria-label={p.eyebrow} style={{ '--n': p.cases.length }}>
+                {p.cases.map((story, i) => (
+                  <button
+                    key={story.name} type="button" role="tab" id={`rkc-n${i}`} aria-controls={`rkc-m${i}`}
+                    aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}
+                  >{story.name}</button>
+                ))}
               </div>
-            </article>
-          ))}
+            )}
+            <div className="rkc-ps">
+              {p.cases.map((story, i) => (
+                <article
+                  key={story.name} className={i === 0 ? 'rkc-m on' : 'rkc-m'} id={`rkc-m${i}`}
+                  {...(many && { role: 'tabpanel', 'aria-labelledby': `rkc-n${i}`, 'aria-hidden': i > 0 })}
+                >
+                  <Cover story={story} />
+                  {story.result ? <Short story={story} /> : <Body story={story} />}
+                </article>
+              ))}
+            </div>
+            {many && (
+              <button type="button" className="rkc-nx" data-next={phoneWords.next} data-back={phoneWords.backTo}>
+                <span>{phoneWords.next}</span> <b>{p.cases[1].name}</b><i aria-hidden="true">→</i>
+              </button>
+            )}
+          </div>
         </div>
         {p.logosLabel && <Logos label={p.logosLabel} />}
       </div>
