@@ -17,7 +17,7 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'bars', id: 'price', chapter: 'Prices in pounds', eyebrow: 'Digital twin cost in the UK', title: 'What a digital twin of a first machine costs in the UK',
+      type: 'bars', id: 'price', chapter: 'Prices in pounds', eyebrow: 'Digital twin cost in the UK', title: 'What a digital twin costs in the UK, for one machine to begin with',
       lead: 'These are prices that suppliers in the UK and Europe published in 2026. Use them to set a budget or to test a quote, and compare only quotes that answer the same question.',
       unit: '£ thousand', max: 120, ticks: [0, 30, 60, 90, 120],
       rows: [
@@ -54,8 +54,8 @@ export const guide: GuideContent = {
       note: 'A grant lowers the bill but does not make the case. The official evaluation of the Made Smarter programme found no statistically significant effect on turnover, jobs or productivity up to December 2024, although firms reported better planning and lower costs. Choose a project that would pay back without the grant.', noteSource: 4,
     },
     {
-      type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'Will it pay for itself? Work it out for your own machine', currency: 'GBP',
-      lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example of one machine that stops for eight hours a month, with a price from the range above.',
+      type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'Will a twin pay for itself? Work it out for your own machine', currency: 'GBP',
+      lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example of one machine that stops for eight hours a month.',
       fields: [
         { id: 'hours', label: 'Unplanned stops, hours a month', help: 'From the log of this one machine.', value: 8 },
         { id: 'rate', label: 'Cost of one stopped hour, £', help: 'Lost margin, idle wages and scrap. Use margin, not sales.', value: 1200 },

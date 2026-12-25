@@ -17,7 +17,7 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'bars', id: 'price', chapter: 'Prices in A$', eyebrow: 'AI consulting cost in Australia', title: 'What AI consulting costs in Australia, one step at a time',
+      type: 'bars', id: 'price', chapter: 'Prices in A$', eyebrow: 'AI consulting cost in Australia', title: 'What AI consulting costs in Australia, one step after another',
       lead: 'These are prices that Australian consultancies published in 2026. The steps build on each other, and you can stop after any of them and keep what was made up to that point.',
       unit: 'A$ thousand', max: 300, ticks: [0, 75, 150, 225, 300],
       rows: [

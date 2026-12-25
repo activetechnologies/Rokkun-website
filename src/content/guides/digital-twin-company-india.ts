@@ -52,7 +52,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'gulf', chapter: 'UAE and Saudi Arabia', eyebrow: 'Digital twin consulting in the Gulf', title: 'Digital twin projects in the UAE and Saudi Arabia',
+      type: 'table', id: 'gulf', chapter: 'UAE and Saudi Arabia', eyebrow: 'Digital twin consulting in the Gulf', title: 'How we work on digital twins in the UAE and Saudi Arabia',
       lead: 'The engineering is done in Bengaluru, with planned visits to your site. This is how we would set up a project in the Gulf, from working hours to the place where data is kept.',
       head: ['Topic', 'How we handle it'],
       rows: [
@@ -64,7 +64,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'stats', id: 'why', chapter: 'Why Rokkun', eyebrow: 'Why Rokkun', title: 'The engineering company behind your digital twin',
+      type: 'stats', id: 'why', chapter: 'Why Rokkun', eyebrow: 'Why Rokkun', title: 'The engineering company that stands behind your digital twin',
       lead: 'One company builds the data connections, the model and the software around it. That is useful when a twin has to reach your maintenance system and not only a screen on a wall.',
       items: [
         { value: '19 years', text: 'of software and data engineering' },

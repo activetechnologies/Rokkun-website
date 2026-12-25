@@ -17,8 +17,8 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'bars', id: 'numbers', chapter: 'What the studies say', eyebrow: 'AI pilot failure rate', title: 'What the studies on failed AI pilots really measured',
-      lead: 'Three figures are quoted everywhere, and often wrongly. This is what each of them measured, who was asked and when. They count different things, so they cannot be compared.',
+      type: 'bars', id: 'numbers', chapter: 'What the studies say', eyebrow: 'AI pilot failure rate', title: 'What the studies on failed AI pilots measured, and what not',
+      lead: 'Three figures are quoted everywhere, and often wrongly. This is what each of them measured and when. They count different things, so do not compare them.',
       unit: '% of companies or projects', max: 100, ticks: [0, 25, 50, 75, 100],
       rows: [
         { name: 'Trials dropped before production', text: 'The average company’s share of proofs of concept that it scrapped. About 1,000 companies in North America and Europe.', price: '46%', time: 'Survey, late 2024', from: 0, to: 46, source: 1 },
@@ -58,8 +58,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'check', id: 'ready', chapter: 'Go-live check', eyebrow: 'Go-live check', title: 'Is your AI pilot ready to go live? Ten points to tick',
-      lead: 'Tick what is true today, and see what to do next. Be strict with yourself: “we are working on it” counts as a no. It works best if the owner and an engineer do it together.',
+      type: 'check', id: 'ready', chapter: 'Go-live check', eyebrow: 'Go-live check', title: 'Is your AI pilot ready to go live? Tick what is true today',
+      lead: 'Ten points show what is missing and what to do next. Be strict with yourself: “we are working on it” counts as a no. It works best if the owner and an engineer do it together.',
       items: [
         { text: 'One number should change, and we know its value today', help: 'Such as minutes per case, or cost per order.', gap: 'Measure the number today, before the AI changes it.' },
         { text: 'One person in the business owns the result', help: 'Not in IT, and not the supplier.', gap: 'Name an owner in the team that does the work.' },
@@ -82,7 +82,7 @@ export const guide: GuideContent = {
       send: 'Send us these answers', chip: 'Your answers', sentence: 'From the go-live check: {n} of {total}. Not in place yet: {gaps}.', caveat: 'Nothing is sent unless you send it to us.',
     },
     {
-      type: 'table', id: 'decide', chapter: 'Fix, stop or scale', eyebrow: 'The decision', title: 'Fix it, stop it or scale it: five situations to compare',
+      type: 'table', id: 'decide', chapter: 'Fix, stop or scale', eyebrow: 'The decision', title: 'Fix it, stop it or scale it: what to do in five situations',
       lead: 'Put a date in the calendar, find your situation in the first column and choose one. A pilot that never gets a decision costs money every month and blocks the next idea.',
       head: ['What you see', 'Decision', 'Next step'], strong: 1,
       rows: [
@@ -125,7 +125,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where the figures on failed AI pilots in this guide come from', lead: 'This guide cites the studies and not the headlines about them, which often leave out what was counted. Each measures something different in a different group, so do not add them up.',
+    eyebrow: 'Sources', title: 'Where the figures on failed AI pilots in this guide come from', lead: 'This guide cites the studies and not the headlines about them, which often leave out what was counted. Each measures something different, so do not add them up.',
     items: [
       { by: 'S&P Global Market Intelligence', what: 'Voice of the Enterprise: AI & Machine Learning, Use Cases 2025. 1,006 respondents, October to November 2024.' },
       { by: 'MIT NANDA', what: 'The GenAI Divide: State of AI in Business 2025, July 2025. 52 interviews, 153 survey answers and a review of over 300 public AI projects.' },

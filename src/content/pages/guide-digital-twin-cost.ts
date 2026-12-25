@@ -84,8 +84,8 @@ export const content = {
   },
   payback: {
     eyebrow: 'Payback calculator',
-    title: 'Will it pay for itself? Work it out for your own machine',
-    lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example of one machine, with a project price from the middle of the range shown above.',
+    title: 'Will a twin pay for itself? Work it out for your own machine',
+    lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example, with a project price from the middle of the range above.',
     fields: [
       { id: 'hours', label: 'Unplanned stops, hours a month', help: 'From the maintenance log of this one machine.', value: 10, step: 1, money: false },
       { id: 'rate', label: 'Cost of one stopped hour, ₹', help: 'Lost margin, idle wages and scrap. Use margin, not sales, and leave it out if you make up the output later.', value: 40000, step: 1000, money: true },
