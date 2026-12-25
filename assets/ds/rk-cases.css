@@ -73,31 +73,39 @@ html body section .rkc-cv.rkc-sh::after{display:none}
 .rkc .rkc-ls li{display:grid;place-items:center;height:104px;margin:0;padding:0 20px;border-right:1px solid rgba(23,44,80,.1);border-bottom:1px solid rgba(23,44,80,.1);color:#8A96AB;transition:background .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
 .rkc .rkc-ls li:hover{background:rgba(255,255,255,.75);color:#172C50}
 .rkc .rkc-ls svg{display:block;width:auto;max-width:min(170px,100%)}
-/* phone and tablet: the first story open, the others as rows */
-.rkc .rkc-a{display:grid;gap:12px;margin-top:32px}
-.rkc .rkc-i{overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
-.rkc .rkc-i>button{display:grid;grid-template-columns:52px minmax(0,1fr) 36px;gap:14px;align-items:center;width:100%;margin:0;padding:14px 16px;border:0;background:none;text-align:left;cursor:pointer}
-.rkc .rkc-th{position:relative;width:52px;height:52px;overflow:hidden;border-radius:12px}
-.rkc .rkc-nm b{display:block;font:500 18px/1.25 "Space Grotesk",Inter,sans-serif;letter-spacing:-.2px;color:#172C50}
-.rkc .rkc-nm span{display:block;margin-top:2px;font:400 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
-.rkc .rkc-pm{position:relative;width:36px;height:36px;border-radius:4px;background:#F2F4F7;color:#172C50}
-.rkc .rkc-pm::before,.rkc .rkc-pm::after{content:"";position:absolute;left:12px;top:17px;width:12px;height:2px;background:currentColor;transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.rkc .rkc-pm::after{transform:rotate(90deg)}
-.rkc [aria-expanded=true] .rkc-pm{background:#172C50;color:#fff}
-.rkc [aria-expanded=true] .rkc-pm::after{transform:none}
-.rkc .rkc-x{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),visibility 0s .4s}
-.rkc .on .rkc-x{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
-.rkc .rkc-x>div{min-height:0;overflow:hidden}
+/* phone and tablet: one story at a time under tabs. All stories share one place, so choosing another moves nothing below them */
+.rkc .rkc-a{margin-top:32px}
+.rkc .rkc-i{background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
+.rkc .rkc-ts{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-bottom:1px solid rgba(23,44,80,.1)}
+.rkc .rkc-ts::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(100%/var(--n));background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/100% 2px no-repeat;transform:translate3d(calc(var(--k,0)*100%),0,0);transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.rkc .rkc-ts button{min-height:56px;margin:0;padding:8px 4px;border:0;background:none;font:500 15px/1.25 Inter,Arial,sans-serif;text-align:center;text-wrap:balance;color:#56627A;cursor:pointer;transition:color .3s}
+.rkc .rkc-ts [aria-selected=true]{color:#172C50}
+.rkc .rkc-ps{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.rkc .rkc-m{grid-area:1/1;display:flex;flex-direction:column;min-width:0;visibility:hidden}
+.rkc .rkc-m.on{visibility:visible;z-index:1}
+.rkc .rkc-nx{display:flex;align-items:center;gap:6px;width:100%;min-height:60px;margin:0;padding:8px 24px;border:0;background:#E9EFFE;font:500 16px/1.35 Inter,Arial,sans-serif;text-align:left;color:#172C50;cursor:pointer}
+.rkc .rkc-nx span{color:#4A5872}
+.rkc .rkc-nx b{font-weight:500}
+.rkc .rkc-nx i{margin-left:auto;font-style:normal;color:#143DB2}
+.rkc .rkc-nx.back i{transform:rotate(180deg)}
+.rkc .rkc-v{min-height:92px;padding-bottom:12px;border-bottom:1px solid rgba(23,44,80,.12);font:400 14px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.rkc .rkc-v b{display:block;font:500 32px/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;color:#172C50}
+.rkc .rkc-e{margin-top:16px;font:400 14px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.rkc .rkc-e p:first-child{margin-bottom:4px;font-size:13px;font-weight:500;color:#56627A}
+.rkc .rkc-e b{font-weight:500;color:#172C50}
+.rkc .rkc-go{display:inline-flex;align-items:flex-end;align-self:flex-start;gap:6px;min-height:44px;margin-top:auto;padding-top:20px;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:none}
+.rkc .rkc-go b{font-weight:500}
 .rkc .rkc-a .rkc-cv{min-height:260px;padding:20px}
-.rkc .rkc-i>button.plain{grid-template-columns:minmax(0,1fr) 36px;padding:16px 20px}
-html body section .rkc-a .rkc-cv.rkc-sh{min-height:360px}
+html body section .rkc-a .rkc-cv.rkc-sh{flex:none;height:260px;min-height:0;border-bottom:1px solid rgba(23,44,80,.1)}
+@media (min-width:641px){html body section .rkc-a .rkc-cv.rkc-sh{height:360px}.rkc .rkc-ts button{font-size:18px}.rkc .rkc-nx{padding-inline:32px}.rkc .rkc-a .rkc-b.rkc-b{padding:24px 32px 32px}}
+@media (max-width:359px){.rkc .rkc-ts button{padding-inline:0;font-size:13px;letter-spacing:-.02em}}
 .rkc .rkc-a .rkc-art{transform:translateY(-104px)}
 .rkc .rkc-a .rkc-lg{width:150px;height:48px}
 .rkc .rkc-a .rkc-ms p{padding-top:14px}
 .rkc .rkc-a .rkc-ms p+p{padding-left:16px}
 .rkc .rkc-a .rkc-ms b{margin-bottom:4px;font-size:32px;letter-spacing:-.8px}
-.rkc .rkc-a .rkc-b{padding:20px 20px 24px}
-.rkc .rkc-a .rkc-b h3{margin-top:12px;font-size:22px;letter-spacing:-.4px}
+.rkc .rkc-a .rkc-b{flex:1;padding:20px 24px 24px}
+.rkc .rkc-a .rkc-b h3{margin-top:16px;font-size:22px;letter-spacing:-.4px}
 .rkc .rkc-a :is(blockquote,.rkc-ch){margin-top:20px}
 .rkc .rkc-a .rkc-ch{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding-top:0}
 .rkc .rkc-a~.rkc-ls{margin-top:40px}

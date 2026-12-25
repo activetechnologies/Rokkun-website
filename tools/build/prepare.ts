@@ -64,8 +64,9 @@ W(path.join(ROOT, 'public/_headers'), [
   '  Cache-Control: public, max-age=31536000, immutable',
   '',
 ].join('\n'));
-// old addresses: exact ones first, then those that end in * (Cloudflare reads them in this order)
-const moved = Object.entries(redirects).flatMap(([id, from]) => from.map((f) => `${f} ${routeById(id).path} 301`));
+// old addresses: exact ones first, then those that end in * (Cloudflare reads them in this order).
+// Each exact one also with a slash at the end: Cloudflare matches the address as it is written, and the old site accepted both
+const moved = Object.entries(redirects).flatMap(([id, from]) => from.flatMap((f) => (f.endsWith('*') ? [f] : [f, `${f}/`])).map((f) => `${f} ${routeById(id).path} 301`));
 W(path.join(ROOT, 'public/_redirects'), [...moved.filter((l) => !l.includes('*')), ...moved.filter((l) => l.includes('*'))].join('\n') + '\n');
 // no <lastmod>: the build date on every page is not a real change date, and search engines stop trusting such dates
 W(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join('\n')}\n</urlset>\n`);

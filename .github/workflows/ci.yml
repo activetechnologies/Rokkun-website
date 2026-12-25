@@ -1,6 +1,6 @@
 # Checks, sized to save GitHub Actions minutes (private repos: 2,000 free minutes a month).
 #   Every push to main and every pull request: the quick checks (about 2 minutes).
-#   Pull requests, and on demand (Actions > CI > Run workflow): also the browser tests (about 8 minutes).
+#   Pull requests, and on demand (Actions > CI > Run workflow): also the browser tests (about 10 minutes, in parallel).
 # Changes to docs or Markdown only do not run anything. Cloudflare builds and hosts the site itself.
 name: CI
 
@@ -43,26 +43,41 @@ jobs:
         run: npm run check:links
       - name: SEO check
         run: npm run check:seo
-      - name: Behaviour on every page
-        if: github.event_name != 'push'
-        run: npm run test:site
-      - name: Site standards (sizes, switches, swipes and cut text, measured on every page)
-        if: github.event_name != 'push'
-        run: npm run test:standards
-      - name: Accessibility (WCAG 2.2 AA)
-        if: github.event_name != 'push'
-        run: npm run test:a11y
-      - name: Visual regression
-        if: github.event_name != 'push'
-        run: npm run test:visual
-      - name: Lighthouse
-        if: github.event_name != 'push'
-        run: npm run test:lighthouse
+
+  # The browser tests run side by side, each part on its own machine, so a pull request has its answer in about 10 minutes.
+  browser:
+    name: ${{ matrix.name }}
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 'Behaviour on every page, 1 of 3', run: 'npm run test:site -- --shard=1/3' }
+          - { name: 'Behaviour on every page, 2 of 3', run: 'npm run test:site -- --shard=2/3' }
+          - { name: 'Behaviour on every page, 3 of 3', run: 'npm run test:site -- --shard=3/3' }
+          - { name: 'Site standards', run: 'npm run test:standards' } # sizes, switches, swipes, cut text and section spacing, measured on every page
+          - { name: 'Accessibility and pictures', run: 'npx playwright test tests/a11y.spec.ts tests/visual.spec.ts' } # WCAG 2.2 AA, visual regression
+          - { name: 'Lighthouse', run: 'npm run test:lighthouse' }
+    env:
+      SITE_ENV: staging
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
       - name: Keep reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: reports
+          name: reports-${{ strategy.job-index }}
           path: |
             playwright-report
             test-results

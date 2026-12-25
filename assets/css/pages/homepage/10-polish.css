@@ -18,9 +18,8 @@ html .B :is(.sta .trn h3 button,.why .wyl h3,.why .wyl h3 span,.ins .inp h3){fon
 @media (max-width:640px){html .B .say .a .s1.s1{font-size:clamp(28px,8.4vw,32px)}
 html .B .sta .trl .trh{font-size:28px}
 }
-/* spacing: section edges 96 (64 below 981px), the two window-high sections share one rule; heading to content 48 (32); inside boxes 32 / 24 / 24 */
-@media (min-width:981px){html .B .ent.ent,html .B .sta.sta{--s:clamp(24px,calc((100svh - 600px)*.2),96px)}
-html .B .ent .mwi{padding-left:32px;padding-right:32px;padding-top:32px}
+/* spacing: section edges 96 (64 below 981px), whatever the height of the window; heading to content 48 (32); inside boxes 32 / 24 / 24 */
+@media (min-width:981px){html .B .ent .mwi{padding-left:32px;padding-right:32px;padding-top:32px}
 html .B .sta :is(.trn,.trl){left:32px}
 html .B .sta .trl{width:648px}
 html .B :is(.say .gr>ul,.why .fx) li.li,html .B :is(.say,.why) :is(.gr>ul,.fx)>li{padding-inline:32px}
@@ -74,6 +73,3 @@ html .B .sx{--gaps:12px}
 html .B .csh{--gaps:-8px}
 html .B .ins .top{--gaps:48px}
 html .B .st-side a.lk{margin-top:16px}}
-/* who we are: one message in the large line; the line under it says who we are, at reading size (Akshay, 25 Dec 2026) */
-html .B .say .a .s1.s1.s3{max-width:30em;margin-top:20px;font-size:24px;line-height:1.35;letter-spacing:-.02em}
-@media (max-width:640px){html .B .say .a .s1.s1.s3{margin-top:16px;font-size:20px}}

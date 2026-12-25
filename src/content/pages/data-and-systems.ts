@@ -324,7 +324,7 @@ export const content = {
       theWorkIsLed: "The work is led by senior engineers, not handed down from a sales team. You meet them before you sign.",
       builtToHandOver: "Built to hand over",
       documentedPipelinesRunbooksAnd: "Documented pipelines, runbooks and metric definitions your team can run, with support only if you want it.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

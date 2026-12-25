@@ -12,6 +12,7 @@ html body :is(a[href],button,summary,[role=button],[role=tab],label:has(input)):
 @media (hover:hover) and (max-width:980px){
 html body :is(.ct-ot a,.ks-rows button,.sp-p li a,.ks-tech>div,.ks-calls li,.aq-fx>li,.tm-st>li,.pb-row):not(#_):not(#_):not(#_):not(#_){padding-inline:16px!important}
 html body .tm-st>li:not(#_):not(#_):not(#_):not(#_){padding-block:16px!important}
+html body :is(.cvm .cv-t,#cmMatch .cr-try button):not(#_):not(#_){padding-inline:16px}
 html body .cv-t:not(#_):hover b{transform:none}
 html body .ks-tab tbody tr:hover{background:#F1F6FF}
 html body .ks-tab tbody tr:hover :is(th,td){background:none}

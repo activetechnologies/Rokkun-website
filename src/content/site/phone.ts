@@ -6,6 +6,7 @@ export const phoneWords = {
   close: 'Close',
   chapters: 'Chapters',
   onThisPage: 'On this page',
+  here: 'You’re here',
   whitePaper: 'White paper',
   getInTouch: 'Get in touch',
   onicx: 'Rokkun ONICX™',

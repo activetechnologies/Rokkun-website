@@ -113,7 +113,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 |---|---|---|---|
 | Core section, exactly one | Sky gradient: `#D4E8FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right | For tech startups | What we do (What we build on the engineering pages) |
 | Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | Why Rokkun, with the facts |
-| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it. On white it read as part of the section before it (Akshay, 25 Dec 2026) | the same band `#E4EDFF`, with its own tabs in a `#DAE5FF` tray | the shared section, on every page |
+| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it, with the slowly moving arrows of the next story on the case study pages behind them (`ds/st-arrows.css`). On white it read as part of the section before it (Akshay, 25 Dec 2026) | the same band `#E4EDFF`, with its own tabs in a `#DAE5FF` tray | the shared section, on every page |
 | Everything else | White | | |
 
 - At least one white section lies between the two coloured ones. The case studies band may stand right before Why Rokkun: it is one step stronger.
@@ -151,7 +151,7 @@ No plus signs where lines cross. Content never touches the vertical lines.
 Where the lines run on desktop, on every page (measured by `tests/standards.spec.ts`):
 
 - **Vertical:** both lines run without a break from the first section below the banner to the last section before the closing one, and again through the footer. None in the banner or behind the closing card.
-- **Horizontal:** one hairline, 1080px wide, between two white sections. None where the colour changes, none right under the chapter bar (it has its own line), none above the closing section (its pattern marks the start).
+- **Horizontal:** one dashed line, 1.5px `#D3DAE6`, 1080px wide, above every section, also where the background changes colour (Akshay, 25 Dec 2026). `ds/st-sep.css` draws it on every page, so a new section needs nothing; the homepage draws the same line in `homepage/02-home.css`. None above the first section after the banner (the banner or the chapter bar marks the start) and none above the closing section (its pattern does).
 - **The line under a link** is `var(--st-line)`, never a colour of its own. It is blue; on a strong blue surface it is white, in both themes, because blue on blue cannot be seen. Give the surface the class `st-on-blue` and every link in it follows (Akshay, 24 Dec 2026). `tests/hover-lines.spec.ts` measures every line on every page, also with the pointer on it.
 
 ## Type
@@ -191,8 +191,9 @@ Text is left aligned. In a side by side section the words are centred on the gra
 | Between cards | 24 | 12 to 24 |
 | Side of the screen | 40 | 40 tablet, 20 phone |
 
-A section with one large component may fill the browser window exactly (window height less the 72px header). Its top and bottom
-space then shrinks on shorter windows so nothing needs a second scroll.
+The space around a section never depends on the height of the window (Akshay, 25 Dec 2026). A large component may follow the window's height,
+but the 96 above and below it, and the 48 under its headline, stay on short laptop windows too. Only banners and the closing band may differ.
+`npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
 
 ## Shape and depth
 
@@ -231,6 +232,8 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **Startup tabs** (saved for inner pages, What we do): a row of joined tabs over one white panel on the sky gradient. Square, the open
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
   edge. On phones and tablets the tabs become rows that open.
+- **Case studies on phones and tablets:** the industries are tabs on top of the card, one story at a time, and a button below names the
+  next one. Never cards that scroll sideways (Akshay, 25 Dec 2026).
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each. On the homepage, one sentence and the link to outcome-based pricing stand after them (`.obl`): on desktop under the step names, level with the panels' bottom edge.
 - **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`). Only the link at the foot of a step is clickable.
 - **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on the right, with the thin line and soft shadow of every graphic and no blue behind it. All phases share one height, so choosing one never moves the page. The sample slides in and plays once. The same on phones, with the sample below the words. A link with `data-ph="2"` opens the third phase.
@@ -238,7 +241,7 @@ less motion. Up, Down, Page Up, Page Down, Space, Home and End always scroll the
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
 - **Lead lines, one rule for every page (Akshay, 24 Dec 2026):** the text straight under a headline, banner and next step included.
   - *Look, always the same:* Inter 500, 18px on every screen, line height 1.55, letter spacing -0.01em, `#3D4C68`. Never Space Grotesk, no second weight or colour inside it. Headlines and names are Space Grotesk; everything that is read as a sentence is Inter.
-  - *Line breaks (Akshay, 25 Dec 2026):* on desktop, above a full-width block, the headline takes two even lines and so does its lead line, and the longer line of each fills about 70% of the 1080px, so the right side is not empty. Write to that length: about 54 to 62 characters for the headline, 155 to 175 for the lead line, using only what the page already says. `tests/standards.spec.ts` accepts 60% to 80%. Small text (card names, lists, steps, tables, questions) that spills over by a word or two is shortened too. Text that needs two lines has two full ones (`text-wrap: pretty` in `ds/st-theme.css`). Facts, official names and certificates are never shortened.
+  - *Line breaks (Akshay, 25 Dec 2026):* on desktop, above a full-width block, the headline takes two even lines and so does its lead line, and the longer line of each fills about 70% of the 1080px, so the right side is not empty. Write to that length: about 54 to 62 characters for the headline, 155 to 175 for the lead line, using only what the page already says. `tests/standards.spec.ts` accepts 60% to 80%. Where Akshay asks for a shorter head, his wish wins: mark that `.st-head` with `data-short` (so far only "Our AI consulting services" on the AI strategy page, 25 Dec 2026). Small text (card names, lists, steps, tables, questions) that spills over by a word or two is shortened too. Text that needs two lines has two full ones (`text-wrap: pretty` in `ds/st-theme.css`). Facts, official names and certificates are never shortened.
   - *Position (Akshay, 25 Dec 2026: one below the other, without an empty right side):* always below the headline, on its left edge. On desktop, above a full-width block (`.st-head`), the headline is at most 840px wide and the lead line 780px, 20px apart. In a column beside a graphic it is 24px below and at most 760px wide; on phones and tablets 16px. The next step card, which has two columns, keeps it above the button.
   - *Homepage:* the same type. In For tech startups, Case studies and Insights, where a short headline stands above a full-width block, the lead line and its link stand on the right (`.st-side`), on the left edge of that block's last column and level with the headline's last line. Under the headline they left the right side empty (Akshay, 24 Dec 2026). Below 981px they stand under it. Why Rokkun and For enterprises have a graphic or list on the right, so there the lead line stays under the headline. The hero stands on deep blue, so its lead line is white (`.hx-lead`).
   - *Words:* a page moved to this theme keeps its full text; only headlines and lead lines are written to length, and small texts that spill over are shortened (Akshay, 25 Dec 2026). A second, smaller sentence never stands right under a lead line, because the two read as one block with mixed sizes. It goes 32px below, between two hairlines, 16px, where a figure or a list would stand (Akshay, 24 Dec 2026).
@@ -317,14 +320,14 @@ Designed for phones (640px and below), not the desktop layout made narrow. Table
 and the phone part of the case studies in `12-page.js`; tested in `tests/home-phone.spec.ts`. The words are the same as on desktop.
 
 - **Chosen by Akshay, 24 Dec 2026:** this is the first phone version he saw. Two others were turned down: everything edge to edge with one large statement (it read as static, running text), and the tablet components in one column with a scene that holds the scroll (it felt stuck). Sheets and cards keep their 20px margin.
-- **Who we are:** shorter than the screen and never held in place. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up.
+- **Who we are:** as tall as the screen below the header and never held in place: the sentence stands in the middle at its usual size, the facts above the chapter bar (Akshay, 25 Dec 2026; shorter than the screen, it looked too small). While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. The blue in the sentence drifts slowly through the words and back while the section is in view, on every screen size; it stands still for people who ask for less motion.
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure (Akshay, 25 Dec 2026).
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
 - **Case studies:** the names stand above the picture.
 - **Why Rokkun:** the reasons are swipe cards with the next one showing at the edge and a line that follows, as on the inner pages (25 Dec 2026).
 - **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice; the chapter bar turns to the next chapter. `tests/home-phone.spec.ts` swipes with a real finger.
-- **Who we are:** one large line, "AI that delivers. We stay until it does.", and one smaller line under it that says who we are (Akshay's choice, 25 Dec 2026).
+- **Who we are:** one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for enterprises and startups." It says one thing: applied AI, outcome-driven (Akshay's choice, 25 Dec 2026, after a smaller line under a slogan was tried and turned down).
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
@@ -350,6 +353,7 @@ page's other styles or scripts. The words come from the same content file as on 
   - *Names down the left (`Deck` "side")*: three to five steps with short names.
 - **Chapter bar (`Dock`), on every page on a phone (Akshay, 24 Dec 2026):** a ring with the number of the section you are in, "Chapters" (opens the list in a drawer) and Get in touch. It comes up when the banner leaves and goes away at the footer. It looks the same on every page and never changes its width or its words: 12px from both sides on a phone, 440px in the middle on a portrait tablet (`st-phone.css` for the MOVE pages, the end of `st-fold.css` for the others). The chapters are the page's sections, named by their small titles. Because Get in touch is always in reach, **a phone page has no closing next step section**; the desktop layout keeps it.
 - **Hand gestures (Akshay, 24 Dec 2026; `ds/st-swipe.js`):** a swipe on a card goes to the next or previous choice; the words and the line over the choices follow the finger. A swipe along the chapter bar goes to the next or previous chapter; a pull on a drawer's bar closes it. Every gesture is a shortcut: a button always does the same. Left to the phone: up and down (scroll), two fingers (zoom), the 24px at each edge (back). A card inside a card, and a zoomed page, answer to taps only.
+- **List of chapters:** one look on every page: the title "On this page", a number and a name per row, and the tag "You’re here" at the end of the row you are in.
 - **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
 - **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner follows the finger. With reduced motion nothing moves.
 

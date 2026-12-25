@@ -3,6 +3,7 @@
  * check-rules.ts reads the stylesheets; this file reads the result, so a page style that wins over a shared one is caught too.
  * An exception needs a written reason in EXCEPTIONS and Akshay's approval.
  */
+import { guides } from '../src/content/guides';
 import { routes } from '../src/config/routes';
 import { expect, test, type Page } from '@playwright/test';
 import { pages, widths } from './pages';
@@ -12,10 +13,10 @@ import { pages, widths } from './pages';
  * stylesheet draws them. Read from the drawn page, so a new section or page type without them fails. Returns the sections without.
  */
 async function sectionsWithoutGuides(page: Page): Promise<string[]> {
-  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand, .ks-top';
+  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand, .ks-top, .gd-hero';
   const count = await page.evaluate((hero) => {
     const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
-      && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact');
+      && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact' && s.id !== 'enquiry');
     all.forEach((s, i) => s.setAttribute('data-guide', String(i)));
     return all.length;
   }, HERO);
@@ -55,49 +56,43 @@ async function sectionsWithoutGuides(page: Page): Promise<string[]> {
 }
 
 /**
- * Desktop: one hairline, 1080px wide, between two white sections; none where the colour changes and none right under the
- * chapter bar, which has its own. The closing section starts with its pattern instead. Read from the drawn page.
+ * Desktop: one dashed line, 1080px wide, above every section, also where the background changes colour (Akshay, 25 Dec 2026).
+ * None above the first section after the banner, where the banner or the chapter bar marks the start, and none above the closing one.
  */
 async function wrongSeparators(page: Page): Promise<string[]> {
-  const pairs = await page.evaluate(() => {
-    const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
-      && s.checkVisibility() && s.getBoundingClientRect().height > 60);
-    all.forEach((s, i) => s.setAttribute('data-line', String(i)));
-    return all.map((s, i) => ({ i, name: s.id || s.className, closing: s.id === 'contact',
-      touches: i > 0 && Math.abs(s.getBoundingClientRect().top - all[i - 1].getBoundingClientRect().bottom) < 2,
-      doubled: !!s.previousElementSibling?.matches('.pnav') && !!s.querySelector('.sep')?.checkVisibility() }));
+  return page.evaluate(() => {
+    const home = document.querySelector('main.B, main .B') !== null;
+    const all = [...document.querySelectorAll<HTMLElement>(home ? '.B > section' : 'main > section')].filter((s) => s.checkVisibility() && s.getBoundingClientRect().height > 60);
+    const wrong: string[] = [];
+    all.forEach((s, i) => {
+      if (i === 0) return;
+      const own = [...s.querySelectorAll<HTMLElement>(':scope > .sep')].filter((e) => e.checkVisibility());
+      const lines = (['::before', '::after'] as const).map((at) => getComputedStyle(s, at)).filter((c) => c.content !== 'none' && c.display !== 'none' && c.width !== 'auto'
+        && parseFloat(c.height) <= 2 && parseFloat(c.width) > 200);
+      const none = i === 1 || ['contact', 'enquiry'].includes(s.id);
+      const name = `separator: #${s.id || s.className}`;
+      if (own.length) wrong.push(`${name} (a second line)`);
+      if (none && lines.length) wrong.push(`${name} (a line under the banner or above the closing section)`);
+      if (none) return;
+      if (lines.length !== 1) { wrong.push(`${name} (${lines.length} lines above it, not one)`); return; }
+      const line = lines[0]!;
+      const faint = /, 0\)$/.test(line.borderTopColor) || line.opacity === '0';
+      if (line.borderTopStyle !== 'dashed' || parseFloat(line.borderTopWidth) < 1 || faint) wrong.push(`${name} (the line is not dashed)`);
+      if (Math.round(parseFloat(line.width)) !== 1080 || Math.abs(parseFloat(line.top)) > 1) wrong.push(`${name} (line ${line.width} wide, ${line.top} from the top)`);
+    });
+    return wrong;
   });
-  const wrong = pairs.filter((s) => s.doubled).map((s) => `separator: #${s.name} (a second line under the chapter bar)`);
-  // homepage #enterprise: the statement above it fades to pale blue on the right only, so its line cannot be read by colour
-  for (const { i, name } of pairs.filter((s) => s.touches && !s.closing && s.name !== 'enterprise')) {
-    const y = await page.evaluate((k) => {
-      const e = document.querySelector<HTMLElement>(`[data-line="${k}"]`)!;
-      window.scrollTo({ top: Math.round(e.getBoundingClientRect().top + scrollY) - 450, behavior: 'instant' });
-      return Math.round(e.getBoundingClientRect().top);
-    }, i);
-    if (y < 160) continue;
-    await page.waitForTimeout(80);
-    const shot = (await page.screenshot({ clip: { x: 150, y: y - 14, width: 1140, height: 28 } })).toString('base64');
-    const seen = await page.evaluate(async (b64) => {
-      const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
-      const canvas = new OffscreenCanvas(img.width, img.height);
-      const ctx = canvas.getContext('2d')!;
-      ctx.drawImage(img, 0, 0);
-      const { data, width } = ctx.getImageData(0, 0, img.width, img.height);
-      const light = (x: number, row: number) => data[(row * width + x) * 4] + data[(row * width + x) * 4 + 1] + data[(row * width + x) * 4 + 2];
-      const middle = (row: number) => [...Array(width).keys()].map((x) => light(x, row)).sort((a, b) => a - b)[width >> 1];
-      let line: number[] = [];
-      for (let row = 11; row <= 17; row++) {
-        const on = [...Array(width).keys()].filter((x) => Math.min(light(x, row - 2), light(x, row + 2)) - light(x, row) >= 9);
-        if (on.length > line.length) line = on;
-      }
-      return { sameColour: Math.abs(middle(2) - middle(25)) <= 15, share: line.length / 1080, from: line[0] + 150, to: line[line.length - 1] + 150 };
-    }, shot);
-    if (seen.sameColour && seen.share < 0.95) wrong.push(`separator: #${name} (no line above it)`);
-    else if (seen.sameColour && (Math.abs(seen.from - 180) > 1 || Math.abs(seen.to - 1259) > 1)) wrong.push(`separator: #${name} (line runs from ${seen.from} to ${seen.to})`);
-    else if (!seen.sameColour && seen.share > 0.5) wrong.push(`separator: #${name} (a line where the colour changes)`);
-  }
-  return wrong;
+}
+
+/** Phone: a line between two sections is dashed and can be seen, wherever a page draws one. */
+async function undashedLines(page: Page): Promise<string[]> {
+  return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main section')].filter((s) => !s.parentElement!.closest('section') && s.checkVisibility() && s.offsetHeight > 60).flatMap((s) => {
+    const lines = (['::before', '::after'] as const).map((at) => getComputedStyle(s, at)).filter((c) => c.content !== 'none' && c.display !== 'none' && c.position === 'absolute'
+      && parseFloat(c.height) <= 2 && parseFloat(c.width) > 200 && Math.abs(parseFloat(c.top)) <= 1);
+    const own = [...s.querySelectorAll(':scope > .sep')].map((e) => getComputedStyle(e)).filter((c) => c.display !== 'none');
+    const drawn = [...lines, ...own].filter((c) => parseFloat(c.height) + parseFloat(c.borderTopWidth) > 0);
+    return drawn.filter((c) => c.borderTopStyle !== 'dashed' || parseFloat(c.borderTopWidth) < 1).map(() => `separator: #${s.id || s.className} (the line above it is not dashed)`);
+  }));
 }
 
 /** "page path | check | selector the message names": reason */
@@ -136,9 +131,11 @@ const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
 };
-/** The pages of the Insights menu: White papers, the Industries overview and the eight industries. */
-const INSIGHTS = ['/insights/white-papers', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
-for (const path of INSIGHTS) { STUDIO.add(path); INTER_LEAD.add(path); }
+/** The pages of the Insights menu: White papers, the guides, the Industries overview and the eight industries. */
+const INSIGHTS = ['/insights/white-papers', '/insights/guides', '/insights/guides/digital-twin-cost', ...Object.keys(guides).map((slug) => `/insights/guides/${slug}`), '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
+/** The overview service pages are built from the same parts as the guides. */
+const COMPANY = ['/digital-twins/company-in-india', '/ai-transformation/company-in-india'];
+for (const path of [...INSIGHTS, ...COMPANY]) { STUDIO.add(path); INTER_LEAD.add(path); }
 
 for (const w of widths) {
   for (const p of pages) {
@@ -190,15 +187,16 @@ for (const w of widths) {
         for (const t of leads.length ? document.querySelectorAll('.lead, .rk-lead, .fq-intro, .ld, .nxc-t, .head > p') : []) if (shown(t) && !t.matches('.st-lead')) add('lead-class', t, 'a lead line without st-lead');
         for (const t of leads) {
           for (const e of [t, ...t.querySelectorAll('*')]) {
+            if (e.closest('.gd-src')) continue; // the small number of a source, in the guides
             const c = getComputedStyle(e);
             const saw = `${c.fontFamily.split(',')[0]} ${c.fontWeight} ${c.fontSize} ${c.color}`;
             if (saw !== 'Inter 500 18px rgb(61, 76, 104)') add('lead-style', e, saw);
           }
         }
         // desktop, above a full-width block (not in a case study or on a legal page): headline and lead line take two lines each, the longer
-        // one 60% to 80% of the content width, so the right side is not empty (docs/STYLE.md, "Line breaks")
+        // one 60% to 80% of the content width, so the right side is not empty (docs/STYLE.md, "Line breaks"); [data-short] marks a head that Akshay asked to be shorter
         if (!phone) {
-          for (const head of document.querySelectorAll('main section:not(#contact) :is(.st-head, .rkw-head):not(.ks *)')) {
+          for (const head of document.querySelectorAll('main section:not(#contact) :is(.st-head, .rkw-head):not(.ks *, [data-short])')) {
             const width = head.getBoundingClientRect().width;
             if (width < 1000) continue;
             for (const e of head.querySelectorAll(':scope h2.h2, :scope > .st-lead')) {
@@ -362,7 +360,7 @@ for (const w of widths) {
       }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path) });
 
       const found = await measure();
-      const guides = w.name === 'desktop' ? [...await sectionsWithoutGuides(page), ...await wrongSeparators(page)] : [];
+      const guides = w.name === 'desktop' ? [...await sectionsWithoutGuides(page), ...await wrongSeparators(page)] : await undashedLines(page);
       // open every tab, switch and row that opens, and measure again each time
       const n = await page.evaluate(() => {
         const all = [...document.querySelectorAll<HTMLElement>('section :is([role="tab"], button[aria-pressed], [role="radio"], summary, button[aria-expanded="false"])')]
@@ -399,4 +397,18 @@ for (const w of widths) {
       expect([...new Set([...broken, ...guides])], 'see the rules at the top of tests/standards.spec.ts').toEqual([]);
     });
   }
+}
+
+/* the list of chapters looks the same on every page, whichever script opens it (25 Dec 2026) */
+for (const [path, bar] of [['/', '#abDc'], ['/industries/healthcare', '#abDc'], ['/ai-transformation/ai-strategy', '.pk-dc'], ['/tech-startups/ai-engineering', '#dkc'], ['/digital-twins/operations', '#dkc']] as const) {
+  test(`${path}: the list of chapters has the one look`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(path);
+    await page.evaluate(() => scrollTo({ top: 2500, behavior: 'instant' })); await page.waitForTimeout(900);
+    await page.locator(bar).click();
+    const list = page.locator('[role=dialog]:visible').filter({ hasText: 'On this page' });
+    await expect(list).toBeVisible();
+    await expect(list.locator('em:visible')).toHaveText([/^You.re here$/]);
+    const end = await list.locator('em:visible').evaluate((e) => [e.getBoundingClientRect().right, e.closest('li')!.getBoundingClientRect().right].map(Math.round));
+    expect(Math.abs(end[0] - end[1])).toBeLessThanOrEqual(1);
+  });
 }

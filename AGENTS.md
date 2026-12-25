@@ -89,6 +89,7 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 - **Add a white paper**: add it to `papers` in `src/content/pages/white-papers.ts` and draw its cover in
   `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Name
   the pages it fits in `pages`; each of those pages shows it with `<PaperLink page="<route-id>" />` after its questions.
+- **Write a guide** (`/insights/guides`): add a content file made of blocks in `src/content/guides/` (shapes in `types.ts`), list it in `index.ts` there and in `src/config/routes.ts` as `guide-<slug>`. The page, its card, its calculator and its tests follow from that. Name sources in plain text, never link to another website (tested), and never name a competitor.
 - **Fix a review batch**: see docs/REVIEW.md.
 
 ## Adding a page
@@ -107,6 +108,7 @@ Build and approve the page as an artifact first (as every page so far). Then:
 ```
 npm run check          # types, ESLint + Stylelint, design rules, build, links, SEO
 npm run test:site      # every page: no script errors, right layout, one h1, no sideways scroll, menus, review tool
+npm run test:spacing   # space around every section on every page, desktop, tablet, phone and short windows (also part of test:standards); on purpose? npm run test:spacing:baseline
 npm run test:a11y      # axe-core, WCAG 2.2 AA, desktop and phone
 npm run test:standards # the 15 style choices measured on every page: sizes, switches, tabs, phone swipes, cut text, column guides; tabs never move the page
 npm run test:visual    # first screen of every page, desktop and phone
@@ -123,8 +125,8 @@ Browser tests use Google Chrome at `/usr/bin/google-chrome` (set `CHROME_PATH` e
 ## Hosting
 
 Cloudflare builds every push (Workers with static assets, `wrangler.jsonc`: build `npm run build`, deploy `npx wrangler deploy`; or Pages with output `out`). `main` is staging (`SITE_ENV=staging`); every
-branch gets a preview address. Go-live is a separate production project or environment with
-`SITE_ENV=production`, after the open facts are confirmed and the privacy and terms pages have real text.
+branch gets a preview address. The live site is a Worker of its own (`env.production` in `wrangler.jsonc`, branch `live`, `SITE_ENV=production`),
+after the open facts are confirmed and the privacy and terms pages have real text. Steps and the way back: [docs/GO-LIVE.md](docs/GO-LIVE.md).
 
 The contact form is the only server code: `worker/index.ts`, run for `/api/*` only. It passes enquiries to Deskmate with one secret set in Cloudflare; see `docs/CONTACT-FORM.md`.
 

@@ -26,7 +26,7 @@ export default function Numbers() {
               </span>
             </p>{" "}
             <p className="rc-big">
-              <span data-to="19">{c.numbers.s19}
+              <span data-to="18">{c.numbers.s19}
               </span>
               <em>{c.numbers.yearsOf}
                 <br />{c.numbers.engineering}
@@ -55,7 +55,6 @@ export default function Numbers() {
                 <i style={{ "--k": "16" }} />
                 <i style={{ "--k": "17" }} />
                 <i style={{ "--k": "18" }} />
-                <i style={{ "--k": "19" }} />
                 <b className="rc-dot" />
               </div>{" "}
               <div className="rc-ends">

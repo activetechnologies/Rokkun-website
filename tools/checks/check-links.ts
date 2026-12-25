@@ -1,6 +1,6 @@
 /**
  * Link check: fails the build when any internal link points at a page or anchor that does not exist.
- * Reads the exported site in out/, including both layouts inside <template> elements and link strings inside the
+ * Reads the exported site in out/, including both layouts inside <template> elements, old addresses in page data and link strings inside the
  * site's own scripts (the menu is built by rk-nav.js). External links are listed, not fetched.
  * Usage: npm run check:links            (after npm run build)
  */
@@ -23,8 +23,9 @@ for (const f of pages) {
 /** Ids that browsers handle without an element. */
 const ALWAYS_OK = new Set(['', 'top']);
 /** Anchors that a page's script handles instead of scrolling. Each needs a reason. */
-const SCRIPT_ANCHORS: { route: string; hash: string; why: string }[] = [
+const SCRIPT_ANCHORS: { route: string | RegExp; hash: string; why: string }[] = [
   { route: '/careers', hash: 'apply', why: 'careers.js opens the application form on [data-apply] links' },
+  { route: /^\/insights\/guides|\/company-in-india$/, hash: 'contact', why: 'st-fold.js only looks for such links; these pages end in their own form, #enquiry' },
 ];
 /** Asset and file paths that are not pages. */
 const isFile = (p: string) => /^\/(_assets|images|_next)\//.test(p) || /\.(svg|png|jpe?g|webp|ico|xml|txt|pdf|css|js)$/.test(p);
@@ -52,7 +53,7 @@ function check(from: string, raw: string, where: string) {
     return;
   }
   if (!ids.has(target)) { errors.push(`${from} (${where}): no page at ${href}`); return; }
-  if (SCRIPT_ANCHORS.some((a) => a.route === target && a.hash === hash)) return;
+  if (SCRIPT_ANCHORS.some((a) => (typeof a.route === 'string' ? a.route === target : a.route.test(target)) && a.hash === hash)) return;
   if (!ALWAYS_OK.has(hash) && !ids.get(target)!.has(hash)) errors.push(`${from} (${where}): no #${hash} on ${target}`);
 }
 
@@ -63,6 +64,8 @@ for (const [route, src] of html) {
     if (m[1] === '#') { emptyHash++; continue; }
     check(route, m[1], 'html');
   }
+  // Links kept in a page's data (JSON in an attribute), which a script puts on the page later: addresses of the first design pages.
+  for (const m of src.matchAll(/(?:&quot;|")([\w/-]+\.html)(?:&quot;|")/g)) errors.push(`${route} (page data): legacy .html link ${m[1]}`);
   // Links built by the page's own scripts: route-like strings in each script the page loads.
   for (const m of src.matchAll(/<script[^>]*\ssrc="(\/_assets\/[^"]+\.js)"/g)) {
     const js = fs.readFileSync(path.join(OUT, m[1]), 'utf8');

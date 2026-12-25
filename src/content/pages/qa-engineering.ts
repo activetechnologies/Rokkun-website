@@ -211,7 +211,7 @@ export const content = {
       rokkunIsISO9001: "Rokkun is ISO 9001 certified for quality management. We run the same release discipline we set up for you.",
       yoursFromDayOne: "Yours from day one",
       testsPipelinesReportsAnd: "Tests, pipelines, reports and runbooks live in your repositories. Signed contract to first standup in five business days.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

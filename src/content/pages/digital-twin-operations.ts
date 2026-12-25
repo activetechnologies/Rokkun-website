@@ -516,7 +516,7 @@ export const content = {
       everyRouteAndEvery: "Every route and every assumption is reviewed with the person who runs the work, before anyone decides.",
       seniorEngineersLeadIt: "Senior engineers lead it",
       notHandedDownFrom: "Not handed down from a sales team. You meet them before you sign.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

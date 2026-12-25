@@ -315,13 +315,11 @@ details>div{padding:0 14px 20px}}
 .B .rate{justify-self:start;align-items:flex-start;text-align:left}}
 @media (max-width:599px){.B .hero h1{font-size:min(10.6vw,42px);line-height:1.08;text-wrap:balance}
 .B .hero h1 span{text-wrap:balance}}
-/* page frame, as on the staging homepage: two faint upright lines, and one hairline across the content between sections */
+/* page frame, as on the staging homepage: two faint upright lines, and one dashed line across the content between sections, also where the background changes colour (Akshay, 25 Dec 2026) */
 .B,.say.lite{--ln:rgba(23,44,80,.1)}
 .B>section:is(.wall,.say,.ent,.sta,.cs,.why,.ins)::before{border-color:rgba(23,44,80,.06)}
 .B>section.end::before,.B>section.end::after{display:none}
-.B>section:is(.say,.ent,.sta,.cs,.why,.ins)::after{top:0;height:0;left:max(var(--px),calc(50% - 540px));right:max(var(--px),calc(50% - 540px));width:auto;background:none;border-top:1px solid rgba(23,44,80,.12)}
-/* none where the background changes colour */
-.B>section:is(.sta,.cs,.why,.ins)::after{display:none}
+.B>section:is(.say,.ent,.sta,.cs,.why,.ins)::after{top:-.75px;height:0;left:max(var(--px),calc(50% - 540px));right:max(var(--px),calc(50% - 540px));width:auto;background:none;border-top:1.5px dashed #D3DAE6}
 /* one spacing for every section: --s above and below, --h from the heading to its content, --a from a box to what follows it */
 .B{--s:96px;--h:48px;--a:32px}
 @media (max-width:980px){.B{--s:64px;--h:32px;--a:24px}}

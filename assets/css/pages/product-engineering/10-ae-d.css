@@ -873,7 +873,7 @@
 #build .fw-bar{height:42px}
 #build .pw-bar{display:flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-bottom:1px solid rgba(23,44,80,.08)}
 #build .pw-bar i{width:10px;height:10px;border-radius:50%;background:#E3E7EE}
-#build .pw-bar span{margin-left:14px;padding:4px 12px;border-radius:4px;background:#F7F8FB;font:500 13px Inter;color:var(--mu)}
+#build .pw-bar span{margin-left:14px;padding:4px 12px;border-radius:4px;background:#F7F8FB;font:500 13px Inter;color:var(--mut2,#56627A)}
 #build .pw-b{display:grid;grid-template-columns:256px minmax(0,1fr)}
 #build .pw-s{padding:12px 12px 16px;border-right:1px solid rgba(23,44,80,.08);background:#FBFCFD}
 #build .pw-gr{position:relative;padding:10px 0 10px 12px}

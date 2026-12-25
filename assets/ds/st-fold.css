@@ -50,7 +50,7 @@ html .sf-pop .rk-pop-x{background:#EAF0FF;padding:0}
 html .sf-pop .rk-pop-x::before,html .sf-pop .rk-pop-x::after{background:#143DB2}
 .sf-pop .rk-pop-b{padding-top:12px;padding-bottom:max(32px,env(safe-area-inset-bottom));font:400 16px/1.5 Inter,Arial,sans-serif;text-align:left}
 .sf-pop .sf-t{margin:0;font:500 20px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
-.sf-un{all:unset!important;display:block!important}
+.sf-un{all:unset!important;display:block!important;list-style:none!important}
 .sf-un::before,.sf-un::after{content:none!important}
 
 /* rows that open where they stand */
@@ -164,3 +164,6 @@ html body:not(#_) :is(.dk,.abd) .btn{height:52px!important;min-height:52px!impor
 /* rows that open a drawer: their arrow points up, not to the side */
 @media (max-width:980px){.sfon :is(.rvm-b,.tm-rt>li>button[aria-haspopup=dialog])>:is(svg,i:has(svg)){rotate:-90deg}
 .sfon .rvm-b:not(#_){padding-inline:16px}}
+/* the list of chapters has one look on every page: "On this page", and a tag on the chapter you are in, at the end of its row */
+.sfon #sh .chs li button i{display:none}
+.sfon #sh .chs li.on em{margin-right:0;padding:4px 8px;border-radius:0;background:#E9EFFE;font:600 12px/1.2 Inter,Arial,sans-serif}

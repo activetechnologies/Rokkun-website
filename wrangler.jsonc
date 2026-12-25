@@ -14,5 +14,21 @@
     "not_found_handling": "404-page"
   },
   "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io" },
-  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }]
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }],
+  // The preview address of every branch: staging settings, its own request limit and no DESKMATE_KEY, so its forms send nothing.
+  "previews": {
+    "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io" },
+    "ratelimits": [{ "name": "LIMIT", "namespace_id": "4103", "simple": { "limit": 8, "period": 60 } }]
+  },
+  // The live site, a Worker of its own so that staging can never change it. See docs/GO-LIVE.md.
+  // No workers.dev or preview address: only the domain added by hand in Cloudflare shows it. It needs its own DESKMATE_KEY secret.
+  "env": {
+    "production": {
+      "name": "rokkun-website-live",
+      "workers_dev": false,
+      "preview_urls": false,
+      "vars": { "SITE_ENV": "production", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io" },
+      "ratelimits": [{ "name": "LIMIT", "namespace_id": "4102", "simple": { "limit": 8, "period": 60 } }]
+    }
+  }
 }

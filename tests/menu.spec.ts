@@ -84,15 +84,15 @@ for (const [look, start] of LOOKS) {
 
   // one test per width: crossing 981px reloads the page, which would race with the next navigation
   const industries = navigation.ind.map(([name]) => name);
-  const insights = [...industries, 'Case studies', 'White papers'];
+  const insights = [...industries, 'Case studies', 'White papers', 'Guides'];
 
   test(`Insights lists every industry, case studies and white papers on desktop, ${look}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await go(page, start);
     await openPanel(page, 2);
-    // on desktop the menu shows case studies and white papers as boxes of their own
+    // on desktop the menu shows case studies, white papers and guides as boxes of their own
     await expect(page.locator('.dd.on .pn.on .it-t')).toHaveText(industries);
-    for (const name of ['Case studies', 'White papers']) await expect(page.locator('.dd.on .pn.on').getByText(name, { exact: true })).toBeVisible();
+    for (const name of ['Case studies', 'White papers', 'Guides']) await expect(page.locator('.dd.on .pn.on').getByText(name, { exact: true })).toBeVisible();
     await openPanel(page, 0);
     await expect(page.locator('.dd.on .pn.on').getByText('Industries')).toHaveCount(0);
   });
