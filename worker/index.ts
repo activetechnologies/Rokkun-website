@@ -1,25 +1,19 @@
 /**
- * The server side of the contact form and the white paper forms. Everything else on the site is a static file that Cloudflare serves without this Worker.
+ * The server side of the contact form, the white paper forms and the jobs on Careers. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
  *   POST /api/paper         has Deskmate email a white paper to a work address
+ *   GET  /api/jobs          the open jobs for Careers, kept in Deskmate (worker/jobs.ts)
  * Deskmate (Rokkun's internal platform) holds the Claude and email keys, sends the visitor's confirmation and reports a bounce.
  * This Worker holds one secret, the key it shows Deskmate. It is set in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
 import { form } from '../src/content/pages/contact';
 import { papers } from '../src/content/pages/white-papers';
+import { deskmate, type Env } from './deskmate';
+import { jobs } from './jobs';
 
-export interface Env {
-  ASSETS: { fetch(request: Request): Promise<Response> };
-  /** The staging Worker, which holds the key. The live site hands its forms over while it has no key of its own. */
-  FORMS?: { fetch(request: Request): Promise<Response> };
-  LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
-  DESKMATE_URL?: string;
-  DESKMATE_KEY?: string;
-  SITE_ENV?: string;
-  CAREERS_INBOX?: string;
-}
+export type { Env };
 
 const NEEDS = form.topics.map((t) => t.label);
 const INDUSTRIES = form.industries.map((t) => t.label);
@@ -35,21 +29,6 @@ const reply = (body: object, status = 200) => Response.json(body, { status, head
 /** One line of visitor text: no line breaks or control characters, cut to length. */
 const line = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, ' ').trim().slice(0, max) : '');
 const block = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim().slice(0, max) : '');
-
-/** Calls Deskmate, server to server. null when it does not answer in time or not with JSON. */
-async function deskmate(env: Env, path: string, body: object, ms: number): Promise<{ ok: boolean; body: Record<string, unknown> } | null> {
-  if (!env.DESKMATE_URL || !env.DESKMATE_KEY) return null;
-  try {
-    const r = await fetch(`${env.DESKMATE_URL}/api/website/${path}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Website-Key': env.DESKMATE_KEY }, body: JSON.stringify(body), redirect: 'manual', signal: AbortSignal.timeout(ms),
-    });
-    if (!r.ok) console.error(`deskmate ${path} answered`, r.status);
-    return { ok: r.ok, body: (await r.json()) as Record<string, unknown> };
-  } catch {
-    console.error(`deskmate ${path} did not answer`);
-    return null;
-  }
-}
 
 async function read(body: Record<string, unknown>, env: Env) {
   const message = block(body.message, 4000);
@@ -94,6 +73,15 @@ async function check(body: Record<string, unknown>, _env: Env, request: Request)
   return reply({ country, mail: ADDRESS.test(email) ? await takesMail(email) : null });
 }
 
+/** What an application adds to its message, for Jobs in Deskmate: the job, and what the applicant filled in. */
+function application(v: unknown) {
+  if (!v || typeof v !== 'object') return undefined;
+  const a = v as Record<string, unknown>, job = typeof a.job === 'string' && /^[a-z0-9-]{1,120}$/.test(a.job) ? a.job : '';
+  const link = typeof a.link === 'string' && a.link.length <= 300 && /^https?:\/\/\S+$/i.test(a.link) ? a.link : '';
+  const fit = typeof a.fit === 'number' && a.fit >= 0 && a.fit <= 100 ? Math.round(a.fit) : null;
+  return { job, link, note: block(a.note, 2500), fit, keep: a.keep === true };
+}
+
 async function send(body: Record<string, unknown>, env: Env) {
   if (line(body.website, 10)) return reply({ sent: true }); // hidden field: only bots fill it in
   const name = line(body.name, 100), email = line(body.email, 200), message = block(body.message, 4000);
@@ -115,6 +103,7 @@ async function send(body: Record<string, unknown>, env: Env) {
   const need = line(body.need, 60);
   const r = await deskmate(env, 'enquiry', {
     ...(need === 'Job application' && env.CAREERS_INBOX ? { to: env.CAREERS_INBOX } : {}), // set here, never by the page
+    ...(need === 'Job application' ? { application: application(body.application) } : {}),
     name, email, message, file, email_type: personal(email) ? 'Personal' : 'Work',
     company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need,
     industry: line(body.industry, 60), timing: line(body.timing, 60), question: line(body.question, 160), answer: line(body.answer, 400),
@@ -138,6 +127,7 @@ async function paper(body: Record<string, unknown>, env: Env) {
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/api/jobs') return request.method === 'GET' ? reply({ jobs: await jobs(env) }) : reply({ error: 'method' }, 405);
     const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
