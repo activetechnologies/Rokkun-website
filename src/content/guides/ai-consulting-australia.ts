@@ -1,10 +1,10 @@
-/** Guide "AI consulting for mid-sized companies in Australia". To check the figures again: team400.ai/blog/2026-04-03-ai-consulting-cost-australia, osher.com.au/ai-consulting-services, aivy.com.au/resources/ai-consulting-costs-australia, rba.gov.au Bulletin November 2025 "Technology Investment and AI", NAB "SME AI adoption" April 2026, OAIC fact sheet APP 1.7 to 1.9 and APP Guidelines chapter 8, ai.gov.au "Guidance for AI Adoption". */
+/** Guide "AI consulting for mid-sized companies in Australia". To check the figures again: team400.ai/blog/2026-04-03-ai-consulting-cost-australia, osher.com.au/ai-consulting-services, aivy.com.au/resources/ai-consulting-costs-australia, rba.gov.au Bulletin November 2025 "Technology Investment and AI", NAB "SME AI adoption" April 2026, OAIC fact sheet APP 1.7 to 1.9 and APP Guidelines chapter 8, ai.gov.au "Guidance for AI Adoption", nsw.gov.au/imaf, business.vic.gov.au Digital Jobs Program, business.qld.gov.au AI Uplift. The cities were asked for by Akshay on 25 Dec 2026. */
 import { calcWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
     title: 'AI consulting for mid-sized companies in Australia | Rokkun',
-    description: 'AI consulting for mid-sized companies in Australia: what it costs in A$, what to get for it, the new privacy rule on automated decisions, and what to ask.',
+    description: 'AI consulting for mid-sized companies in Australia: what it costs in A$, what to get for it, the new privacy rule, and state support in Sydney, Melbourne and Brisbane.',
   },
   need: 'AI',
   hero: {
@@ -93,6 +93,17 @@ export const guide: GuideContent = {
       ],
     },
     {
+      type: 'table', id: 'cities', chapter: 'Sydney, Melbourne, Brisbane', eyebrow: 'By city', title: 'AI consulting in Sydney, Melbourne and Brisbane: what differs',
+      lead: 'Prices and privacy rules are the same in all three. What changes is the state support you may get, mostly for manufacturers, and the hours you share with a team in India.',
+      head: ['City', 'State support for new technology', 'When it is 9 AM in Bengaluru'], strong: 0,
+      rows: [
+        { cells: ['Sydney', 'New South Wales plans a second round of its manufacturing technology fund for early 2027, with A$5 million in grants. In the first round, work done outside the state had to be justified, so ask before you choose a supplier', '2:30 PM in summer, 1:30 PM in winter'], sources: [7] },
+        { cells: ['Melbourne', 'Victoria pays for six-week courses, AI and data among them, for staff of manufacturers and builders with fewer than 200 employees. The last round starts in February 2027', '2:30 PM in summer, 1:30 PM in winter'], sources: [8] },
+        { cells: ['Brisbane', 'Queensland ran an AI trial for manufacturers with services worth up to A$250,000 each. It closed on 6 November 2026, so watch for a new round', '1:30 PM all year, because Queensland does not change its clocks'], sources: [9] },
+      ],
+      note: 'Checked on 25 December 2026. Programmes open and close quickly, so confirm the dates with the state before you plan around one.',
+    },
+    {
       type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Choosing a consultant', title: 'Eight questions to ask an AI consultant before you sign',
       lead: 'Ask everyone on your list the same questions, us included. The answers show who will do the work, what you will own at the end and whether you can stop after the first test.',
       items: [
@@ -121,6 +132,7 @@ export const guide: GuideContent = {
       { q: 'Are we big enough for AI consulting?', a: 'You are if one task costs you far more than the project. In a company of 80 people, a team of three who type orders all day can be reason enough. If you cannot name such a task, start with an assistant on subscription.' },
       { q: 'How long until something is in use?', a: 'With one clear task, three to six months from the first talk to daily use is realistic. Most of that goes into data, connections and testing. Approval by your own IT and legal teams can add weeks, so involve them at the start.' },
       { q: 'Do small and mid-sized companies in Australia really use AI?', a: 'Yes. In a bank survey of about 670 firms at the end of 2025, 42% used AI, 14% planned to and 44% did not. Using it in one task is common. Changing a whole process with it is still rare.' },
+      { q: 'Do you work with companies in Sydney, Melbourne and Brisbane?', a: 'Yes. Our engineers work from Bengaluru, by video and inside your own systems, and we plan a visit when the work needs people in one room. If you need someone on site every week, a local firm suits you better.' },
       { q: 'Will it replace staff?', a: 'About half of the firms the Reserve Bank asked expect AI to reduce headcount slightly over three years, all else equal. In mid-sized companies the first effect is usually that a team handles more work without hiring. Tell your people early what will change.' },
       { q: 'What does Rokkun charge Australian companies?', a: 'We agree a fixed fee for a set scope, or time and materials, after a first conversation. Travel is charged at cost and agreed before booking.', link: { label: 'See our AI strategy work', to: 'ai-strategy' } },
     ],
@@ -134,6 +146,9 @@ export const guide: GuideContent = {
       { by: 'Office of the Australian Information Commissioner', what: 'Australian Privacy Principles guidelines, chapter 8: cross-border disclosure of personal information.' },
       { by: 'National AI Centre, Australian Government', what: 'Guidance for AI Adoption: Foundations, October 2025.' },
       { by: 'National Australia Bank', what: 'Survey of about 670 small and medium firms, November to December 2025, published in April 2026.' },
+      { by: 'NSW Government', what: 'Innovative Manufacturing Adoption Fund, stage 1 rules and announcement of stage 2, 2026.' },
+      { by: 'Business Victoria', what: 'Digital Jobs Program, programme overview and questions, September 2026.' },
+      { by: 'Business Queensland', what: 'Queensland Manufacturing AI Uplift Trial Program, updated in November 2026.' },
     ],
   },
   enquiry: {
