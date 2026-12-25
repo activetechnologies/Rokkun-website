@@ -26,7 +26,7 @@
 .mwc>li:hover svg{transform:translateX(-10px)}}
 .mwn{display:none}
 /* desktop: exactly one window high */
-@media (min-width:981px){.B .ent{--s:clamp(28px,calc((100svh - 560px)*.16),80px);padding-bottom:var(--s)!important}
+@media (min-width:981px){.B .ent{padding-bottom:var(--s)!important}
 .mst{display:grid;grid-template-columns:minmax(0,1fr) 592px;gap:24px 40px;padding-top:var(--s)}
 .B .ent .mh{display:flex;flex-direction:column}
 .mwc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -36,8 +36,8 @@
 @media (min-width:981px) and (max-width:1160px){.mst{grid-template-columns:minmax(0,1fr) 500px;gap:32px}
 .B .ent .mh h2{font-size:42px}}
 /* held in place while the sheets slide */
-@media (min-width:981px) and (min-height:600px) and (prefers-reduced-motion:no-preference){.B>section.ent.ent{height:calc(100svh - var(--hd) + 150svh);padding-bottom:0!important}
-.mst{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));padding-block:var(--s);align-content:center;grid-template-rows:minmax(0,720px)}
+@media (min-width:981px) and (min-height:600px) and (prefers-reduced-motion:no-preference){/* --i: the space inside the held window, which shrinks on short windows; the section adds the rest above and below, so it always has the full --s */.B>section.ent.ent{--i:clamp(24px,calc((100svh - 600px)*.2),96px);box-sizing:content-box;height:calc(100svh - var(--hd) + 150svh);padding-block:calc(var(--s) - var(--i))!important}
+.mst{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));padding-block:var(--i);align-content:center;grid-template-rows:minmax(0,720px)}
 .B .ent .mh{height:100%}
 .mwc{display:block;position:relative;overflow:hidden;height:100%}
 .mwc>li{position:absolute;inset:0;min-height:0;transform:translateY(calc(101% - var(--q,0)*101%));will-change:transform}
