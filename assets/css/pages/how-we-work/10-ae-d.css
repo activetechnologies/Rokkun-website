@@ -685,10 +685,10 @@
 .rhx-cell{position:relative;min-height:62px;padding:12px 6px 6px;border-radius:0;background:#F7F8FB;display:flex;flex-direction:column;gap:4px;align-items:stretch}
 .rhx-sb{position:absolute;top:5px;left:6px;right:6px;height:3px;border-radius:0;background:#DCE2EC;transition:background .35s var(--E)}
 .rhx-pl{display:block;padding:4px 6px;border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1);font:500 12px/1.2 Inter,Arial,sans-serif;color:#4A5872;white-space:nowrap;overflow:hidden;text-overflow:clip;transition:background .35s var(--E),color .35s var(--E),box-shadow .35s var(--E),opacity .35s var(--E)}
-.rhx-card[data-on] .rhx-pl{opacity:.55}
+.rhx-card[data-on] .rhx-pl{opacity:.85}
 .rhx-card[data-on="demo"] .rhx-pl[data-m="demo"],.rhx-card[data-on="plan"] .rhx-pl[data-m="plan"],.rhx-card[data-on="rel"] .rhx-pl[data-m="rel"],.rhx-card[data-on="steer"] .rhx-pl[data-m="steer"]{opacity:1;background:#E9EFFE;color:#143DB2;box-shadow:inset 0 0 0 1px rgba(20,61,178,.25)}
 .rhx-card[data-on="stand"] .rhx-sb{background:linear-gradient(90deg,#7FA6FB,#386AF8)}
-.rhx-card[data-on="stand"] .rhx-pl{opacity:.55}
+.rhx-card[data-on="stand"] .rhx-pl{opacity:.85}
 .rhx-pl.hit{animation:rhHit .7s var(--E) both;animation-delay:calc(var(--d,0) * 40ms)}
 @keyframes rhHit{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:none}}
 .rhx-q{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 20px 0;padding:12px 14px;border-radius:0;background:#F7F8FB}
@@ -797,7 +797,7 @@
 .owx-m.on .owx-pin{background:#386AF8;box-shadow:inset 0 0 0 1.5px #386AF8,0 0 0 4px rgba(56,106,248,.15)}
 .owx-m.on b{color:var(--ink)}
 .owx-m button:focus-visible{outline:2px solid #386AF8;outline-offset:2px;border-radius:0}
-.owx-ax{display:flex;justify-content:space-between;font:500 12px/1 Inter,Arial,sans-serif;color:#8590A4;margin-top:2px}
+.owx-ax{display:flex;justify-content:space-between;font:500 12px/1 Inter,Arial,sans-serif;color:var(--mut2,#56627A);margin-top:2px}
 .owx-dt{display:grid;grid-template-columns:140px 280px minmax(0,1fr);gap:24px;align-items:baseline;padding:20px 40px 24px;border-top:1px solid rgba(23,44,80,.08);background:#F7F8FB}
 .owx-dt small{font:600 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
 .owx-dt b{font:500 20px/1.3 "Space Grotesk",Inter,sans-serif;color:var(--ink)}
