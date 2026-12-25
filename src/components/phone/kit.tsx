@@ -234,7 +234,7 @@ export function Dock({ chapters }: { chapters: readonly (readonly [id: string, n
         <span>{w.chapters}</span><Up />
       </button>
       <Sheet title={w.onThisPage}>
-        <ol className="pk-dl">{chapters.map(([id, name], i) => <li key={id}><a href={`#${id}`}><small>{i + 1}</small><span>{name}</span></a></li>)}</ol>
+        <ol className="pk-dl">{chapters.map(([id, name], i) => <li key={id}><a href={`#${id}`}><small>{i + 1}</small><span>{name}</span><em>{w.here}</em></a></li>)}</ol>
       </Sheet>
       <Button>{w.getInTouch}</Button>
     </div>
