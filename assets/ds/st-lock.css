@@ -4,4 +4,4 @@ html,body{overflow-x:clip;max-width:100%}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:980px),(pointer:coarse){html :is(input:not([type=file],[type=range],[type=checkbox],[type=radio]),select,textarea):not(#_){font-size:16px!important}}
 /* a bar that floats over the page steps aside while the page is zoomed */
-html.zoomed :is(.dk,.abd,.pk-dock){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html.zoomed :is(.dk,.abd,.pk-dock,.qt){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
