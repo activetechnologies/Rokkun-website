@@ -59,6 +59,7 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 
 /* the banner */
 .pk-hero{position:relative;margin-top:-64px;isolation:isolate;display:flex;flex-direction:column;min-height:max(600px,100svh);overflow:hidden;background:#FFFBF1} /* the banner fills the screen, like on every other page (Akshay, 25 Dec 2026) */
+@media (min-width:768px){.pk-hero{margin-top:-72px}} /* the header is 72px high there */
 .pk-hero.rest *{animation-play-state:paused!important}
 .pk-hx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;margin-block:auto;padding:104px var(--px) 56px}
 .pk-m .pk-hx h1{margin-top:20px}
