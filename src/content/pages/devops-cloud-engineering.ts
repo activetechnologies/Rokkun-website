@@ -214,7 +214,7 @@ export const content = {
       weBuildWhatYour: "We build what your stage needs and say what can wait, so you never pay for a platform meant for a company ten times your size.",
       yoursFromDayOne: "Yours from day one",
       infrastructureCodePipelinesAnd: "Infrastructure code, pipelines and runbooks live in your accounts. Signed contract to first standup in five business days.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

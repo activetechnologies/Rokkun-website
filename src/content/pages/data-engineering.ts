@@ -221,7 +221,7 @@ export const content = {
       dataIsModelledSo: "Data is modelled so new reports, customer analytics and AI features slot in later without a rebuild.",
       yoursFromDayOne: "Yours from day one",
       pipelinesWarehouseAndDocumentation: "Pipelines, warehouse and documentation live in your accounts. Signed contract to first standup in five business days.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

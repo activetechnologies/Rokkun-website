@@ -376,7 +376,7 @@ export const content = {
       weReportCostSpeed: "We report cost, speed and accuracy per correct case, not tokens or demo scores.",
       onePartnerFromData: "One partner from data to deployment",
       theDataTheAI: "The data, the AI and the platform it runs on, so a problem is traced to its source and fixed.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

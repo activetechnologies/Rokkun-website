@@ -51,7 +51,7 @@ export default function Rokkun() {
         <div className="rkw-proof">
           <div className="rkw-c">
             <b>
-              <i data-to="19" style={{ "fontStyle": "normal" }}>{c.rokkun.s19}
+              <i data-to="18" style={{ "fontStyle": "normal" }}>{c.rokkun.s19}
               </i>{" "}{c.rokkun.yrs}
             </b>
             <span>{c.rokkun.softwareAndDataEngineering}
