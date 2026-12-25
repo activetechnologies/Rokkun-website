@@ -191,8 +191,9 @@ Text is left aligned. In a side by side section the words are centred on the gra
 | Between cards | 24 | 12 to 24 |
 | Side of the screen | 40 | 40 tablet, 20 phone |
 
-A section with one large component may fill the browser window exactly (window height less the 72px header). Its top and bottom
-space then shrinks on shorter windows so nothing needs a second scroll.
+The space around a section never depends on the height of the window (Akshay, 25 Dec 2026). A large component may follow the window's height,
+but the 96 above and below it, and the 48 under its headline, stay on short laptop windows too. Only banners and the closing band may differ.
+`npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
 
 ## Shape and depth
 

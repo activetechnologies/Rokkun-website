@@ -17,9 +17,9 @@
 .tr2 .lk,.tr2 .lk b{color:#fff}
 .tra{position:absolute;font:500 24px/1 Inter,Arial,sans-serif;transition:opacity .3s,transform .4s var(--Z)}
 .trt.on .tra{opacity:0}
-@media (min-width:981px){.B>section.sta.sta{--s:clamp(20px,calc((100svh - 600px)*.2),96px);--h:clamp(24px,calc((100svh - 560px)*.13),48px);padding-block:var(--s)!important}
+@media (min-width:981px){.B>section.sta.sta{padding-block:var(--s)!important}
 .B .sta .sx{padding-block:0 var(--h)}
-/* the section fills the window under the header; the tiles take whatever height is left */.B>section.sta.sta{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:calc(100svh - var(--hd))}
+/* the tiles follow the window height; the space around them never does */.B>section.sta.sta{--air:calc(2*clamp(24px,calc((100svh - 600px)*.2),96px) + clamp(24px,calc((100svh - 560px)*.13),48px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:calc(100svh - var(--hd) + 2*var(--s) + var(--h) - var(--air))}
 .B .sta .sx{flex:none}
 .tr{flex:1 1 352px;min-height:352px;max-height:640px}
 .trt{position:absolute;left:0;top:0;width:calc(66.666% - var(--g)/2);height:100%;z-index:2;transition:left .6s var(--M) .28s,width .6s var(--M) .28s,top .55s var(--M) .08s,height .55s var(--M) .08s}

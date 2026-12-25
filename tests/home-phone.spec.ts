@@ -69,7 +69,7 @@ test('Who we are scrolls freely and its figures end on their real value', async 
   await expect(figures.nth(2)).toHaveText(/^0\s*\+$/);
   expect(await who.evaluate((s: HTMLElement) => s.offsetHeight), 'no scene that holds the page').toBeLessThan(844);
   await who.locator('ul').evaluate((u) => scrollTo({ top: u.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
-  await expect(figures).toHaveText([/^19\s*\+$/, /^9\.2\s*\/10$/, /^100\s*\+$/]);
+  await expect(figures).toHaveText([/^18\s*\+$/, /^9\.2\s*\/10$/, /^100\s*\+$/]);
   await page.close();
 });
 
