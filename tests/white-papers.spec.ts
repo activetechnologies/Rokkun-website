@@ -36,6 +36,13 @@ for (const [name, width, height] of [['desktop', 1440, 900], ['phone', 390, 844]
   });
 }
 
+test('every paper is sent as the full version, and the form says so', async ({ page }) => {
+  for (const p of papers) expect(p.file, p.id).toMatch(/_Full\.pdf$/);
+  await page.goto(PAGE);
+  const labels = await page.locator('.wp-d form .btn-lb').allTextContents();
+  expect(labels).toEqual(papers.map(() => 'Email me the full paper'));
+});
+
 test('the form takes work email addresses only', async ({ page }) => {
   await page.goto(`${PAGE}#cost-per-outcome`);
   const form = page.locator('.wp-d.on form');
