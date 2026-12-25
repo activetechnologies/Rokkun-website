@@ -2,7 +2,7 @@
 
 > Applied AI engineering for growing enterprises and tech startups: AI strategy, data, AI in production, digital twins and AI-first software.
 
-Rokkun is based in Bengaluru, India. Contact: the contact page at /contact, or +91 98868 73001.
+Rokkun is based in Bengaluru, India. Contact: https://www.rokkun.io/contact or +91 98868 73001.
 
 ## Start here
 
@@ -48,6 +48,51 @@ Rokkun is based in Bengaluru, India. Contact: the contact page at /contact, or +
 - [Recruitment](https://www.rokkun.io/industries/recruitment): AI and software for recruitment agencies, staffing firms and hiring teams: sourcing, screening, scheduling and compliance.
 - [Education](https://www.rokkun.io/industries/education): AI and software for schools and universities: marking, admissions, student support and reports.
 - [Hospitality](https://www.rokkun.io/industries/hospitality): AI and software for hotels, resorts and restaurants: bookings, guest messages, pricing, housekeeping and events.
+
+## Case studies and white papers
+
+- [Case studies](https://www.rokkun.io/insights/case-studies): What changed after we shipped: AI and software projects for enterprises and startups.
+- [Case study: camera AI on moulding presses](https://www.rokkun.io/insights/case-studies/press-monitoring): How a components manufacturer cut defective parts from 15% to 11% within six months.
+- [Case study: AI dental screening](https://www.rokkun.io/insights/case-studies/dental-screening): How a dental care startup went from raw images to a launched AI product.
+- [Case study: email advertising platform with its own data platform](https://www.rokkun.io/insights/case-studies/email-advertising): A media startup wanted advertisers and publishers on one platform. We built it, from the contact data to the invoice.
+- [Case study: passenger and driver apps, call centre and demand forecasting](https://www.rokkun.io/insights/case-studies/ride-hailing): We built a ride-hailing service from its first app, then gave it the data to see demand coming.
+- [Case study: parking sensors, driver app and operator platform](https://www.rokkun.io/insights/case-studies/smart-parking): A parking startup had the idea. We built the sensors’ software, the driver app and the system that runs the car parks.
+- [Case study: first version of an ad platform with camera AI](https://www.rokkun.io/insights/case-studies/outdoor-advertising): An outdoor media company wanted proof that its ads were seen. We built a first version and ran it on 25 screens.
+- [Case study: verification platform with client and partner portals](https://www.rokkun.io/insights/case-studies/background-checks): A screening company checked people by hand and in separate systems. Now requests, partners and reports share one platform.
+- [Case study: rent app, payment platform and operations console](https://www.rokkun.io/insights/case-studies/digital-rent-payments): In this market, rent is often paid with a few large post-dated cheques. We built the platform that replaces them.
+- [Case study: property platform with AI agents on WhatsApp](https://www.rokkun.io/insights/case-studies/ai-property-manager): Property managers spend their day passing messages along. We built AI agents that do it, and ask before they spend.
+- [Case study: aI platform for cloud infrastructure and security checks](https://www.rokkun.io/insights/case-studies/ai-cloud-platform): An AI platform that builds and runs cloud infrastructure from a chat, designed and built by us from the first sketch.
+- [Case study: medical profile, QR code and admin platform](https://www.rokkun.io/insights/case-studies/emergency-medical-profile): A health startup keeps a person’s critical medical facts behind a QR code. We rebuilt the product from scratch.
+- [Case study: production-ready code, new hosting and landing page](https://www.rokkun.io/insights/case-studies/care-team-platform): A founder with no coding background built a working product with an AI assistant. We made it ready for real users.
+- [Case study: aI invoice reading with checks](https://www.rokkun.io/insights/case-studies/invoice-data-extraction): A company was changing its ERP, and years of invoices were locked in documents. AI read them, handwriting included.
+- [Case study: first version of a shift booking tool](https://www.rokkun.io/insights/case-studies/nurse-shift-booking): Hospitals posted open shifts, and the first agency to answer got them. We built a tool that answered for the agency.
+- [Case study: cV reading and candidate matching](https://www.rokkun.io/insights/case-studies/cv-matching): A recruitment agency had more CVs than hours. AI now reads each one and compares it with the job.
+- [Case study: job portal for students, universities and employers](https://www.rokkun.io/insights/case-studies/student-job-portal): International students and employers struggled to find each other. We built the portal where they meet.
+- [Case study: donor CRM and iPad app for collectors](https://www.rokkun.io/insights/case-studies/donor-crm): A charity had outgrown its systems. We built its CRM, and an iPad app for the people who knock on doors.
+- [Case study: the firm’s own CRM, in place of a rented one](https://www.rokkun.io/insights/case-studies/debt-management-crm): People in debt often have to send papers. This firm’s customers now send them on WhatsApp, and they file themselves.
+- [Case study: cash flow reporting for property projects](https://www.rokkun.io/insights/case-studies/property-cash-flow): A property developer built its cash flow report by hand, from one spreadsheet after another. We made the report build itself.
+- [Case study: chat and voice AI agents for property sales](https://www.rokkun.io/insights/case-studies/property-lead-agents): A property developer got most of its enquiries in the evening, when nobody was there to reply. We built AI agents that answer, call back and follow up.
+- [Case study: data warehouse, dashboards and forecasts](https://www.rokkun.io/insights/case-studies/university-analytics): Each department kept its own data. We brought it together, so leaders can decide on what is happening now.
+- [Case study: hotel operations platform on web and mobile](https://www.rokkun.io/insights/case-studies/hotel-operations): A hospitality startup wanted hotels to run on foresight. We built the platform for staff, rooms and guests.
+- [Case study: music licensing marketplace](https://www.rokkun.io/insights/case-studies/music-licensing): Independent musicians had tracks and no safe way to sell them. We built the marketplace that licensed their work.
+- [Case study: booking app, job management and CRM](https://www.rokkun.io/insights/case-studies/car-care-bookings): A car care startup ran its bookings by hand and kept overbooking. We built the app and the system behind it.
+- [Case study: internal workspace with AI agents](https://www.rokkun.io/insights/case-studies/ai-workspace): A large recruitment firm wanted its daily tools in one place. We built its workspace the way we built Deskmate, the platform we run our own company on.
+- [Case study: invoicing, payment and reconciliation platform](https://www.rokkun.io/insights/case-studies/business-payments): Companies send an invoice in one system, get paid in another and match them by hand. We built one platform, with AI doing the matching.
+- [Case study: marketplace, live auctions, contracts and mobile apps](https://www.rokkun.io/insights/case-studies/coal-trading-platform): Coal is often traded through calls and contacts. We built one of the largest private marketplaces of its kind, from the first offer to the signed contract.
+- [Case study: aI assistant for supply planners, with a remote team](https://www.rokkun.io/insights/case-studies/ai-supply-chain-planner): A startup is building an AI assistant for supply chain planners in the car industry. Our remote engineers work on it as part of its team.
+- [Case study: patient app backend, pharmacy orders and delivery app](https://www.rokkun.io/insights/case-studies/patient-app): A hospital group wanted its clinics, pharmacy and test results in one app. We built the engine room behind it.
+- [Case study: a remote team for an AI planning product](https://www.rokkun.io/insights/case-studies/demand-forecasting-team): A startup was building AI that helps large companies plan their stock. Five of our engineers worked in its team.
+- [Case study: a remote team for an audit platform on Azure](https://www.rokkun.io/insights/case-studies/audit-platform-team): A technology company was building the audit platform of a global audit firm, and needed more hands. We gave it a full team.
+- [Case study: aI web app, designed, built and run by our own team](https://www.rokkun.io/insights/case-studies/ai-astrology-app): A horoscope in a newspaper is written for millions. This app writes for one person, from the minute they were born.
+- [Case study: aI product for finding deals, with a remote team](https://www.rokkun.io/insights/case-studies/deal-introductions): In finance, a deal often starts with an introduction. Our remote engineers worked with a startup whose AI finds both.
+- [Case study: aI training app for iPhone, with a remote team](https://www.rokkun.io/insights/case-studies/ai-strength-coach): A sports startup wanted good coaching for every athlete, whatever they train with. Our remote engineers work on its app.
+- [Case study: three clinical AI systems, now in a pilot](https://www.rokkun.io/insights/case-studies/clinical-ai): A hospital group asked where AI could help patients most. We designed and built three systems, now in a pilot, and doctors keep every decision.
+- [Case study: insurance checks and admission agents](https://www.rokkun.io/insights/case-studies/insurance-verification): Dental practices lost days on the phone with insurers. We joined a health startup’s team and built the checks into its platform.
+- [Case study: applicant tracking system and client portal](https://www.rokkun.io/insights/case-studies/recruitment-platform): A recruitment agency had outgrown its hiring system. We built a new one, and gave its clients a portal of their own.
+- [Case study: marketplace on the web, iPhone and Android](https://www.rokkun.io/insights/case-studies/supplier-marketplace): A startup wanted business buyers and suppliers to meet without a commission. We built its marketplace and ran it for them.
+- [Case study: custom-fit tool for online clothing shops](https://www.rokkun.io/insights/case-studies/custom-fit-clothing): A clothing founder wanted every online shop to offer a custom fit. We built the engine, and other brands licensed it.
+- [Case study: customer ordering app and Salesforce automation](https://www.rokkun.io/insights/case-studies/repeat-orders): A manufacturer’s staff typed in the same orders again and again. We built an app for its customers, and the repeats now create themselves.
+- [White papers](https://www.rokkun.io/insights/white-papers): What to know before you start.
 
 ## About Rokkun
 
