@@ -336,7 +336,7 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
  sb.forEach(function(b,j){b.querySelector('b').addEventListener('animationend',function(){if(j===k&&play)set((k+1)%N)});b.addEventListener('click',function(){stop();set(j);bz(5)})});
  pz.addEventListener('click',function(){if(play)stop();else{play=true;pz.innerHTML=PZ;pz.setAttribute('aria-label','Pause');r.classList.remove('uh-st0');rs(sb[k]);sync()}bz(5)});
  Q('.uh-ctl .cb[data-d]').forEach(function(b){b.addEventListener('click',function(){stop();set((k+(+b.dataset.d)+N)%N);bz(5)})});
- var sx=0,wf=document.getElementById('uhwf');wf.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});wf.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){stop();set((k+(dx<0?1:N-1))%N)}},{passive:true});
+ var wf=document.getElementById('uhwf'); /* a swipe comes from ds/st-fold.js; a second one here would move two steps at once */
  if(RMq)stop();set(0);
  new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync()},{threshold:.4}).observe(wf)})();
 /* v22 Why a twin: page 1 stacking cards (earlier cards shrink and dim as later ones stack; icons draw in) */

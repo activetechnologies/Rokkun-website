@@ -15,6 +15,9 @@ for (const { path } of pages) {
     await ready(page, path);
     const wrong = await page.evaluate(async () => {
       const ROW = 'button[aria-expanded]:not([aria-haspopup]),[role=button][aria-expanded]:not([aria-haspopup]),summary', out: string[] = [];
+      /** The blocks under the tapped row, to see that they do not snap to another place when the glide ends. */
+      const under = (b: HTMLElement) => [...document.querySelectorAll<HTMLElement>('main section,main section>.w>*')].filter((e) => e.offsetHeight > 0 && (b.compareDocumentPosition(e) & 4) > 0);
+      let snap = 0;
       const wait = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
       /** Taps and notes where the tapped thing and the page stand in every frame. */
       const tap = async (b: HTMLElement, ms: number) => {
@@ -23,8 +26,13 @@ for (const { path } of pages) {
         // its entrance is over: a slow machine can stand still for a moment in the middle of one
         const comesIn = () => { for (let n: Element | null = b; n; n = n.parentElement) if (n.getAnimations().some((x) => x.playState === 'running' && x.timeline === document.timeline && Number.isFinite(x.effect?.getComputedTiming().endTime))) return true; return false; };
         for (let k = 0; k < 40 && comesIn(); k++) await wait(50);
-        const seen: [number, number, number][] = [[b.getBoundingClientRect().top, scrollY, performance.now()]]; b.click();
-        for (const end = performance.now() + ms; performance.now() < end;) { await new Promise((r) => { requestAnimationFrame(r); }); seen.push([b.getBoundingClientRect().top, scrollY, performance.now()]); }
+        const blocks = under(b); let before: number[] = []; snap = 0; const start = performance.now();
+        const seen: [number, number, number][] = [[b.getBoundingClientRect().top, scrollY, performance.now()]]; b.focus({ preventScroll: true }); b.click();
+        for (const end = performance.now() + ms; performance.now() < end;) { await new Promise((r) => { requestAnimationFrame(r); }); seen.push([b.getBoundingClientRect().top, scrollY, performance.now()]);
+          const now = blocks.map((e) => (Number(getComputedStyle(e).opacity) > .6 ? e.getBoundingClientRect().top : NaN)), n = seen.length; // one that is only just coming in cannot be seen yet
+          if (seen[n - 1][2] - start > 330 && seen[n - 1][2] - seen[n - 2][2] < 34) now.forEach((t, i) => { const d = Math.abs(t - before[i]); if (t < innerHeight && d > snap) snap = d; });
+          before = now;
+        }
         return seen;
       };
       // .lm-hw is a wheel of names: the chosen one turns to the top
@@ -36,6 +44,7 @@ for (const { path } of pages) {
         if (!shown(b)) continue;
         const seen = await tap(b, 620), tops = seen.map((x) => x[0]), first = tops[0], last = tops[tops.length - 1], low = Math.min(first, last) - 2, high = Math.max(first, last) + 2;
         const off = tops.find((t) => t < low || t > high); if (off !== undefined) out.push(`${name(b)}: from ${Math.round(first)} to ${Math.round(last)} by way of ${Math.round(off)}`);
+        if (snap > 9) out.push(`${name(b)}: a block under it snapped ${Math.round(snap)}px at the end`);
         const turns = new Set(seen.slice(1).map((x) => x[1])).size; if (turns > 2) out.push(`${name(b)}: the page scrolled ${turns} times`);
         if (last < 0 || last > innerHeight) out.push(`${name(b)}: left the screen`);
         // a slow test machine may skip frames; only a jump between two frames in a row is one
@@ -73,3 +82,21 @@ for (const { path } of pages) {
     await context.close();
   });
 }
+
+/* the focus comes before the click: a card that already opens on the focus moves away under the finger */
+test('/careers: the last benefit card opens in place while the first one closes', async ({ browser }) => {
+  const context = await browser.newContext(phone), page = await context.newPage();
+  await ready(page, '/careers');
+  const cards = page.locator('#join .cr-pn>button'), last = cards.last();
+  await expect(cards.first()).toHaveAttribute('aria-expanded', 'true');
+  await last.evaluate((b) => { scrollBy({ top: b.getBoundingClientRect().top - innerHeight * .6, behavior: 'instant' }); }); await page.waitForTimeout(700);
+  const tops = await last.evaluate(async (b: HTMLElement) => {
+    const out = [b.getBoundingClientRect().top]; b.focus({ preventScroll: true }); b.click();
+    for (const end = performance.now() + 620; performance.now() < end;) { await new Promise((r) => { requestAnimationFrame(r); }); out.push(b.getBoundingClientRect().top); }
+    return out;
+  });
+  await expect(last).toHaveAttribute('aria-expanded', 'true'); await expect(cards.first()).toHaveAttribute('aria-expanded', 'false');
+  expect(Math.abs(tops[1] - tops[0])).toBeLessThan(Math.max(60, Math.abs(tops[tops.length - 1] - tops[0]) * .5));
+  expect(tops[tops.length - 1]).toBeGreaterThanOrEqual(78);
+  await context.close();
+});

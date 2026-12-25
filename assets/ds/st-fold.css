@@ -158,3 +158,9 @@ html body:not(#_) :is(.dk,.abd) .btn{height:52px!important;min-height:52px!impor
 }
 @media (min-width:600px) and (max-width:980px){html body :is(.dk.il,.abd):not(#_),html body :is(.dk.il,.abd).on:not(#_){left:50%;right:auto;width:440px;margin-left:-220px}}
 @media (max-width:359px){html body :is(.dk.il,.abd).on:not(#_){left:8px;right:8px;gap:8px;padding-left:8px}html body:not(#_) :is(.dk .dk-u,.abd .abd-u){display:none!important}html body:not(#_) :is(.dk,.abd) .btn{gap:8px;padding:0 8px 0 10px}html body:not(#_) :is(.dk,.abd) :is(.dk-c,.abd-c){gap:8px}html body:not(#_) :is(.dk .rg,.abd-r){width:36px!important;height:36px!important}}
+/* the four options on Modernise: the plus in their corner is an arrow too */
+.sfon .bn6-t .bn6-pm::before{width:8px;height:8px;margin:-2px 0 0 -4px;border:solid #143DB2;border-width:1.6px 0 0 1.6px;background:none;transform:rotate(45deg)}
+.sfon .bn6-t .bn6-pm::after{content:none}
+/* rows that open a drawer: their arrow points up, not to the side */
+@media (max-width:980px){.sfon :is(.rvm-b,.tm-rt>li>button[aria-haspopup=dialog])>:is(svg,i:has(svg)){rotate:-90deg}
+.sfon .rvm-b:not(#_){padding-inline:16px}}

@@ -211,6 +211,7 @@ Names in a list you pick from (`.rk-pick`) are 20px on every page, also when the
 Names in rows and cells slide 6px to the right on hover. Sentences, figures and headlines stay still.
 
 Inner page hero: one flat colour that turns from pale cream to pale apricot and back, 9 seconds each way (`ds/st-drift.css`).
+Every page banner fills the whole screen on phones (`100svh`), the enterprise pages too (Akshay, 25 Dec 2026); only the legal pages, the lists and the case studies start with their content. The colour of the browser's bar follows the banner while it is at the top (`ds/st-dark.js`): Safari up to iOS 18 and Chrome on Android use it, Chrome on iPhone and newer Safari choose their own.
 
 Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row. Tabs still change only by click.
 
@@ -316,6 +317,7 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Case studies:** the names stand above the picture.
 - **Why Rokkun:** the reasons are swipe cards with the next one showing at the edge and a line that follows, as on the inner pages (25 Dec 2026).
 - **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice; the chapter bar turns to the next chapter. `tests/home-phone.spec.ts` swipes with a real finger.
+- **Who we are:** one large line, "AI that delivers. We stay until it does.", and one smaller line under it that says who we are (Akshay's choice, 25 Dec 2026).
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
@@ -373,7 +375,7 @@ The script moves the page's own parts, never copies them. A new section is added
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. Contact and White papers have none: Contact is the next step, and White papers keeps its closing section.
 - **A choice never changes the height of the page:** the script makes every panel as tall as the tallest.
 - **One accordion row open at a time (Akshay, 24 Dec 2026),** on every page, the homepage, the footer and inside drawers. Opening one closes the others. See "Accordions, drawers and taps on phones".
-- **Hand gestures (Akshay, 24 Dec 2026),** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px
+- **Hand gestures (Akshay, 24 Dec 2026),** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px One element has one swipe: a page's own handler on a block that has the shared one moves two steps at once.
   and more than twice the way up or down. It never starts on something that moves sideways itself, on a slider or a form field, within 24px of the edge (there it means "go back"), or while the page is zoomed. A drawer closes with a pull on its top bar.
   A gesture is always an extra: the same thing can be done with a tap.
 - **No scene holds the scroll.** The story and the MOVE block move with their arrows.

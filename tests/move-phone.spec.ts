@@ -246,3 +246,14 @@ test('ticking the signs counts them', async ({ page }) => {
   await expect(card.locator('.pk-sgn')).toHaveText('2');
   await expect(card.locator('.pk-sgt')).toHaveText('Two to sort out first');
 });
+
+/* the banner reaches from the top to the bottom of the screen, on every phone (Akshay, 25 Dec 2026) */
+for (const path of ['/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems', '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale']) {
+  test(`${path}: the banner fills the screen`, async ({ page }) => {
+    for (const size of [{ width: 375, height: 667 }, { width: 402, height: 682 }, { width: 430, height: 932 }, { width: 820, height: 1180 }]) {
+      await page.setViewportSize(size); await page.goto(path);
+      const box = await page.locator('.pk-hero').evaluate((e) => { const z = e.getBoundingClientRect(); return [z.left, z.top, z.right, z.bottom].map(Math.round); });
+      expect(box).toEqual([0, 0, size.width, size.height]);
+    }
+  });
+}

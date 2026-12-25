@@ -62,11 +62,12 @@
     const time = { duration: open ? 440 : 360, easing: EASE }, runs = [], tidy = [];
     const run = (x, frames, more) => { const a = x.animate(frames, { ...time, ...more }); runs.push(a); return a; };
     /* how far each part has to glide, without what the part around it already does */
+    /* `translate`, added to what is there: a block that still rises with the scroll keeps its own transform, else it would snap back to it at the end */
     const by = new Map(); was.forEach((z, x) => { if (x.isConnected) by.set(x, z.top - top(x)); });
     by.forEach((d, x) => {
       let p = x.parentElement; while (p && !by.has(p)) p = p.parentElement;
       const step = d - (p ? by.get(p) : 0), z = x.getBoundingClientRect();
-      if (Math.abs(step) > .5 && Math.min(z.top, z.top + d) < innerHeight && Math.max(z.bottom, z.bottom + d) > 0) run(x, [{ transform: `translate3d(0,${step}px,0)` }, { transform: 'translate3d(0,0,0)' }]);
+      if (Math.abs(step) > .5 && Math.min(z.top, z.top + d) < innerHeight && Math.max(z.bottom, z.bottom + d) > 0) run(x, [{ translate: `0 ${step}px` }, { translate: '0 0' }], { composite: 'add' });
     });
     const cut = (t, low) => `inset(${t}px -${AIR}px ${low}px -${AIR}px)`;
     /* the opened row uncovers its text at the same pace */
