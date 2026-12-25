@@ -60,8 +60,8 @@ W(path.join(ROOT, 'public/_headers'), [
   '  Cache-Control: public, max-age=31536000, immutable',
   '',
 ].join('\n'));
-const today = new Date().toISOString().slice(0, 10);
-W(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// no <lastmod>: the build date on every page is not a real change date, and search engines stop trusting such dates
+W(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 const group = (g: string, title: string) => {
   const rs = live.filter((r) => r.group === g);
   return rs.length ? `\n## ${title}\n\n${rs.map((r) => `- [${r.title}](${SITE_URL}${r.path}): ${r.summary}`).join('\n')}\n` : '';
