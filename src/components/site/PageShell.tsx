@@ -2,7 +2,7 @@
  * Every page renders through this shell: head (title, description, robots, canonical, social card, structured data),
  * the page's own assets in their approved order, the shared header and footer, and the layout loader.
  *
- * Layouts: pages with a separate phone and tablet build keep both layouts in <template> elements.
+ * Layouts: pages with a separate phone and tablet build hold the phone layout in the page and the desktop layout in a <template>.
  * The loader picks one by screen width (desktop from 981px, phone and tablet below) and runs only that layout's scripts;
  * crossing 981px reloads. This is the approved merge method (what-we-do/merge/merge.py).
  *
@@ -40,9 +40,16 @@ const withoutMobile = (items: BodyItem[]) => {
   return items.filter((it, i) => !old(it) && !(it.kind === 'run' && old(items[i - 1])) && !(it.kind === 'layout' && it.variant === 'mobile'));
 };
 
-const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),pq=document.getElementById('rk-vp')&&matchMedia('(max-width:980px)'),v=pq&&pq.matches?'p':mq.matches?'m':'d';document.documentElement.classList.add('v-'+v);
-var t=document.getElementById('rk-v'+v);t.parentNode.insertBefore(t.content.cloneNode(true),t);
-[mq,pq].forEach(function(q){q&&q.addEventListener('change',function(){location.reload()})});
+/**
+ * The phone layout stands in the page itself, so that readers that run no scripts (most AI crawlers) get the full text; the desktop layout
+ * waits in a <template>. EARLY runs in the head and names the layout; until the loader runs, a wide screen does not draw the phone layout.
+ * The loader then either unwraps the phone layout or takes it out and puts the desktop layout in its place.
+ */
+const EARLY = (small: 'm' | 'p') => `document.documentElement.classList.add('v-'+(matchMedia('(max-width:980px)').matches?'${small}':'d'))`;
+const WAIT = '.v-d #rk-vm,.v-d #rk-vp{display:none}';
+const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),s=document.getElementById('rk-vp')||document.getElementById('rk-vm'),h=document.documentElement,v=h.classList.contains('v-d')?'d':s.id==='rk-vp'?'p':'m';
+if(v==='d'){var t=document.getElementById('rk-vd');s.remove();t.parentNode.insertBefore(t.content.cloneNode(true),t)}else s.replaceWith.apply(s,[].slice.call(s.childNodes));
+mq.addEventListener('change',function(){location.reload()});
 return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
 var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src?'<script'+id+' src="'+src+'"><\\/script>':'<script'+id+'>'+s.textContent+'<\\/script>')}}})();`;
 
@@ -77,6 +84,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
   const plan: PagePlan = phone ? { ...approved, head: approved.head.map(skipOnPhone), body: withoutMobile(approved.body).map(skipOnPhone) } : approved;
   // Every page without its own phone layout: drawers, rows and swipe cards on phones (ds/st-fold.*), on the shared pop-up frame.
   const hasPop = [...plan.head, ...plan.body].some((it) => it.kind === 'js' && it.src === 'ds/rk-pop.js');
+  const layouts = plan.body.some((it) => it.kind === 'loader');
   const url = SITE_URL + route.path;
   const description = meta.description || route.summary;
   // Studio pages: every stylesheet goes in the head, in the plan's order and the theme last. Left in the body, the page is first drawn
@@ -89,11 +97,12 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       case 'header': return <SiteHeader key={i} fixed={it.fixed} deep={it.deep} />;
       case 'footer': return <SiteFooter key={i} wordmark={plan.theme === 'studio'} />;
       case 'layout': {
-        const parts = it.variant === 'desktop' ? desktop : mobile;
-        return <template key={i} id={it.variant === 'desktop' ? 'rk-vd' : 'rk-vm'}>{parts?.map((P, k) => <P key={k} />)}</template>;
+        return it.variant === 'desktop'
+          ? <template key={i} id="rk-vd">{desktop?.map((P, k) => <P key={k} />)}</template>
+          : <div key={i} id="rk-vm">{mobile?.map((P, k) => <P key={k} />)}</div>;
       }
       case 'loader': return [
-        phone && <template key="p" id="rk-vp">{phone.map((P, k) => <P key={k} />)}</template>,
+        phone && <div key="p" id="rk-vp">{phone.map((P, k) => <P key={k} />)}</div>,
         <script key={i} id="rk-view" dangerouslySetInnerHTML={{ __html: LOADER }} />,
       ];
       case 'run': return <script key={i} dangerouslySetInnerHTML={{ __html: 'RKV.run()' }} />;
@@ -120,6 +129,8 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
         <meta name="twitter:card" content="summary_large_image" />
+        {layouts && <script dangerouslySetInnerHTML={{ __html: EARLY(phone ? 'p' : 'm') }} />}
+        {layouts && <style dangerouslySetInnerHTML={{ __html: WAIT }} />}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {plan.head.map(headItem)}
         <link rel="stylesheet" href={asset('ds/rk-foot-map.css')} />

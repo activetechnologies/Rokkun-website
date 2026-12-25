@@ -13,8 +13,10 @@ for (const w of widths) {
       await page.waitForTimeout(800);
       expect(errors, 'script errors').toEqual([]);
       const hasLayouts = await page.locator('template#rk-vd').count();
-      const small = await page.locator('template#rk-vp').count() ? 'p' : 'm'; // the MOVE pages have a layout made for phones
-      if (hasLayouts) await expect(page.locator('html')).toHaveClass(new RegExp(`\\bv-${w.width > 980 ? 'd' : small}\\b`));
+      if (hasLayouts) {
+        await expect(page.locator('html')).toHaveClass(w.width > 980 ? /\bv-d\b/ : /\bv-[mp]\b/); // p: the layout made for phones on the MOVE pages
+        await expect(page.locator('#rk-vm, #rk-vp'), 'the loader leaves one layout').toHaveCount(0);
+      }
       await expect(page.locator('#rk-hd')).toBeVisible();
       await expect(page.locator('h1:visible')).toHaveCount(1);
       // no sideways scroll
@@ -70,4 +72,12 @@ test('nothing on a page is highlighted as an unconfirmed fact', async ({ page })
   await page.goto('/about/our-story?review');
   await expect(page.locator('#rk-review')).toHaveCount(1);
   await expect(page.locator('mark')).toHaveCount(0);
+});
+
+test('every page can be read without scripts', async ({ request }) => {
+  for (const p of pages) {
+    const html = (await (await request.get(p.path)).text()).replace(/<template[\s\S]*?<\/template>|<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+    expect((html.match(/<h1[\s>]/g) ?? []).length, `${p.path}: headings`).toBe(1);
+    expect(html.replace(/<footer[\s\S]*?<\/footer>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).length, `${p.path}: words`).toBeGreaterThan(150);
+  }
 });

@@ -36,11 +36,11 @@ for (const r of routes.filter((x) => x.status !== 'system')) {
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   if (!PROD && !noindex) err(`${r.path}: staging page is indexable (no noindex)`);
   if (PROD && noindex) err(`${r.path}: production page has noindex`);
-  // one h1 per layout: count outside templates, and inside each template
-  const tpl = [...html.matchAll(/<template id="rk-v[dm]">([\s\S]*?)<\/template>/g)].map((m) => m[1]);
-  const outside = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  // one h1 per layout. The phone layout stands in the page (readers without scripts get its text), the desktop one in a template
+  const inPage = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  const tpl = html.match(/<template id="rk-vd">([\s\S]*?)<\/template>/)?.[1];
   const h1 = (s: string) => (s.match(/<h1[\s>]/g) ?? []).length;
-  const counts = tpl.length ? tpl.map((t) => h1(t) + h1(outside)) : [h1(outside)];
+  const counts = tpl === undefined ? [h1(inPage)] : [h1(tpl) + h1(inPage.replace(/<div id="rk-v[mp]">[\s\S]*?<script id="rk-view">/, '')), h1(inPage)];
   if (counts.some((c) => c !== 1)) err(`${r.path}: expected one <h1> per layout, found ${counts.join(' / ')}`);
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch { err(`${r.path}: JSON-LD does not parse`); }
