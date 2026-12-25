@@ -1,0 +1,110 @@
+/* The Guides page (/insights/guides): three filters that look like those of the case studies, one guide per row with its button, and pages. docs/STYLE.md; markup: Overview.tsx, Peek.tsx. */
+.gl-hero h1{max-width:640px}
+.gl-all{--E:cubic-bezier(.22,1,.36,1);--sg:"Space Grotesk",Arial,sans-serif;--line:linear-gradient(90deg,#143DB2,#386AF8)}
+.gl-all :is(ul,ol){margin:0;padding:0;list-style:none}
+.gl-all :is(p,h3){margin:0}
+.gl-all [hidden]{display:none!important}
+.gl-all button{border:0;border-radius:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+
+/* the filters */
+.gl-fil{position:relative;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.12)}
+.gl-pick{position:relative}
+.gl-pick+.gl-pick{border-left:1px solid rgba(23,44,80,.12)}
+.gl-all .gl-pick-b{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:4px 16px;align-content:center;width:100%;height:88px;padding:0 24px;transition:background-color .3s}
+.gl-pick small{font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.gl-pick-b b{grid-column:1;overflow:hidden;font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:#172C50;white-space:nowrap;text-overflow:ellipsis}
+.gl-pick-b svg{grid-column:2;grid-row:1/3;align-self:center;width:20px;fill:none;stroke:#143DB2;stroke-width:1.6;transition:transform .4s var(--E)}
+.gl-pick-b::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+.gl-pick-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.gl-pick-b[aria-expanded=true]::before,.gl-pick.on .gl-pick-b::before{transform:none}
+.gl-pick.on .gl-pick-b b{color:#143DB2}
+.gl-pick>ul{position:absolute;z-index:2;left:-1px;right:-1px;top:100%;padding:12px;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.12),0 32px 64px -16px rgba(23,44,80,.32)}
+.gl-pick:has([aria-expanded=true]){z-index:2}
+.gl-all .gl-pick li button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:44px;padding:8px 12px;transition:background-color .2s}
+.gl-pick li b{font:400 16px/1.4 Inter,Arial,sans-serif;color:#172C50}
+.gl-pick li [aria-pressed=true]{box-shadow:inset 2px 0 #386AF8}
+.gl-pick li [aria-pressed=true] b{font-weight:500;color:#143DB2}
+.gl-now{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:26px;margin-top:40px}
+html body main .gl-all .gl-now p{font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:#172C50}
+.gl-all .gl-now button{font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;white-space:nowrap}
+.gl-now span,.gl-step span{padding-bottom:2px;background:var(--st-line) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
+
+/* one guide per row */
+.gl-list{margin-top:40px!important}
+.gl-i{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center;margin-top:72px}
+.gl-i.first,.gl-i:first-child{margin-top:0}
+html body main .gl-all .gl-m{font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
+html body main .gl-all .gl-i h3{margin-top:12px;font:500 36px/1.15 var(--sg);letter-spacing:-.03em;color:#172C50;text-wrap:balance}
+.gl-i h3 a{color:inherit;text-decoration:none}
+html body main .gl-all .gl-t{margin-top:16px;font-size:16px;line-height:1.5;text-wrap:pretty}
+.gl-i .btn{margin-top:32px}
+
+/* a piece of the guide, on pale sky */
+.gl-pic{display:block;height:380px;padding:40px 40px 0;overflow:hidden;background:linear-gradient(160deg,#F1F5FF,#C3D5FF);color:inherit;text-decoration:none}
+.gp{min-height:100%;padding:24px;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.08),0 24px 48px -16px rgba(23,44,80,.16);transition:transform .5s var(--E)}
+html body main .gl-all .gp :is(p,b,span){font-size:13px;line-height:1.5;color:#4A5872}
+html body main .gl-all .gp .gp-k{padding-bottom:12px;color:#143DB2;font-weight:500}
+.gp>div{padding:12px 0;border-top:1px solid rgba(23,44,80,.12)}
+.gp :is(b,span,strong,i,u){display:block;font-style:normal;text-decoration:none}
+html body main .gl-all .gp b{font-size:16px;font-weight:500;color:#172C50}
+.gp strong{font:500 24px/1.25 var(--sg);letter-spacing:-.03em;color:#172C50}
+.gp-bars i{margin-top:8px;background:#EAF0FF}
+.gp-bars u{height:12px;background:linear-gradient(90deg,#1D4CD0,#3565F2)}
+.gp-calc>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+html body main .gl-all .gp-calc>div span{font-size:16px;color:#172C50}
+html body main .gl-all .gp-calc .gp-o{margin:12px -24px 0;padding:20px 24px 24px;background:linear-gradient(112deg,#1D4CD0,#3565F2)}
+html body main .gl-all .gp-o span{color:#fff}
+.gp .gp-o strong{color:#fff}
+.gp-check>div{position:relative;padding-left:32px}
+.gp-check>div::before{content:"";position:absolute;left:0;top:15px;width:16px;height:16px;border:1px solid #8590A4;background:#fff}
+.gp-check .on::before{border-color:#143DB2;background:#143DB2}
+.gp-check .on::after{content:"";position:absolute;left:6px;top:18px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* the pages */
+.gl-pages{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:72px;border-top:1px solid rgba(23,44,80,.12);font:500 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.gl-pages ol{display:flex}
+.gl-pages li{display:grid;place-items:center;min-width:48px;height:56px}
+.gl-pages li button{position:relative;width:48px;height:56px;text-align:center;transition:color .3s,background-color .3s}
+.gl-pages li button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+.gl-pages [aria-current]{color:#172C50;cursor:default}
+.gl-pages [aria-current]::before{transform:none!important}
+.gl-all .gl-step{min-width:88px;height:56px;color:#143DB2}
+.gl-all .gl-step.on{text-align:right}
+.gl-step:disabled{visibility:hidden}
+
+@media (hover:hover){
+.gl-all .gl-pick-b:hover{background-color:#F1F6FF}
+.gl-pick-b:hover::before{transform:none}
+.gl-all .gl-pick li button:hover{background-color:#EAF0FF}
+.gl-now button:hover span,.gl-step:hover span{background-size:100% 1.5px}
+.gl-i h3 a{transition:color .3s}
+.gl-i h3 a:hover{color:#143DB2}
+.gl-pic:hover .gp{transform:translateY(-8px)}
+.gl-pages li button:not([aria-current]):hover{background-color:#F1F6FF;color:#143DB2}
+.gl-pages li button:hover::before{transform:none}
+}
+@media (max-width:980px){
+.gl-i{gap:32px;margin-top:56px}
+.gl-pic{height:340px;padding:24px 24px 0}
+html body main .gl-all .gl-i h3{font-size:32px}
+.gl-pages{margin-top:56px}
+}
+@media (max-width:767px){
+.gl-fil{grid-template-columns:minmax(0,1fr)}
+.gl-pick+.gl-pick{border-left:0;border-top:1px solid rgba(23,44,80,.12)}
+.gl-all .gl-pick-b{height:72px;padding:0 16px}
+.gl-pick>ul{padding:8px 4px}
+.gl-now{margin-top:32px}
+.gl-list{margin-top:24px!important}
+.gl-i{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px;margin-top:48px}
+.gl-pic{height:220px}
+.gp{padding:20px}
+html body main .gl-all .gl-i h3{margin-top:8px;font-size:28px}
+html body main .gl-all .gl-t{margin-top:12px}
+html body .gl-i .btn{display:flex!important;justify-content:space-between!important;margin-top:24px}
+.gl-pages{flex-wrap:wrap;gap:0;margin-top:48px}
+.gl-pages ol{order:-1;flex:1 0 100%;justify-content:center;border-bottom:1px solid rgba(23,44,80,.12)}
+.gl-pages li{min-width:40px}
+.gl-pages li button{width:40px}
+}
+@media (prefers-reduced-motion:reduce){.gl-all *,.gl-all *::before{transition:none!important}}
