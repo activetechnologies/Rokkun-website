@@ -92,6 +92,7 @@ for (const w of widths) {
         test(`${p.path} ${colorScheme}: every line under a link can be seen`, async ({ page }) => {
           await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
           await page.goto(p.path, { waitUntil: 'networkidle' });
+          await page.waitForLoadState('load'); // on a busy machine the network can rest before the header is drawn
           expect(await faint(page)).toEqual([]);
         });
       }
