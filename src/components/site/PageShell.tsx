@@ -79,9 +79,10 @@ function headItem(it: HeadItem, i: number) {
   }
 }
 
-export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters }: {
+export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters, dock }: {
   routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; phone?: Parts; single?: Parts;
   /** A page with one layout and no chapter bar of its own gets one on phones, in place of its closing section. */ chapters?: Chapter[];
+  /** Where the bar's button leads, when the page has its own enquiry form. */ dock?: { href: string; label: string };
 }) {
   const route = routeById(routeId);
   const plan: PagePlan = phone ? { ...approved, head: approved.head.map(skipOnPhone), body: withoutMobile(approved.body).map(skipOnPhone) } : approved;
@@ -164,7 +165,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {phone && <script type="text/rk-p" src={asset('ds/st-phone.js')} />}
       {phone && body({ kind: 'run' }, -1)}
       {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}
-      {chapters && <div className="sf-dock"><AboutDock chapters={chapters} /></div>}
+      {chapters && <div className="sf-dock"><AboutDock chapters={chapters} action={dock} /></div>}
       {chapters && <script src={asset('ds/rk-about-m.js')} />}
       {!phone && <script src={asset('ds/st-fold.js')} />}
       {studio && <script src={asset('ds/st-nav.js')} />}

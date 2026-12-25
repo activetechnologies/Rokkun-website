@@ -42,6 +42,7 @@ export const navigation = {
   ins: [
     ['Case studies', 'How did it work for others?', 'cases'],
     ['White papers', 'What should we know before we start?', 'book'],
+    ['Guides', 'What will it cost, and where do we begin?', 'route'],
   ] as NavItem[],
   co: [
     ['Our story', 'Who is Rokkun?', 'flag'],
@@ -63,7 +64,7 @@ export const navLinks: Record<string, NavLink[]> = {
   ind: industries.map(({ id }) => ({ route: industryRoute(id) })),
   eng: [{ route: 'ai-engineering' }, { route: 'product-engineering' }, { route: 'data-engineering' }, { route: 'devops-cloud-engineering' }, { route: 'qa-engineering' }, { route: 'cybersecurity-ai-security' }],
   ways: [{ route: 'forward-deployment-engineering' }, { route: 'remote-teams' }],
-  ins: [{ route: 'case-studies' }, { route: 'white-papers' }],
+  ins: [{ route: 'case-studies' }, { route: 'white-papers' }, { route: 'guides' }],
   co: [{ route: 'our-story' }, { route: 'how-we-work' }, { route: 'trust-and-security' }],
   ppl: [{ route: 'life-at-rokkun' }, { route: 'careers' }],
 };

@@ -89,6 +89,7 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 - **Add a white paper**: add it to `papers` in `src/content/pages/white-papers.ts` and draw its cover in
   `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Name
   the pages it fits in `pages`; each of those pages shows it with `<PaperLink page="<route-id>" />` after its questions.
+- **Write a guide** (`/insights/guides`): add a content file made of blocks in `src/content/guides/` (shapes in `types.ts`), list it in `index.ts` there and in `src/config/routes.ts` as `guide-<slug>`. The page, its card, its calculator and its tests follow from that. Name sources in plain text, never link to another website (tested), and never name a competitor.
 - **Fix a review batch**: see docs/REVIEW.md.
 
 ## Adding a page
