@@ -83,16 +83,78 @@
 .pm-wall .pk-cap b{font-size:14px}
 .pm-fd .pk-p{min-height:148px}
 
+/* a question people ask, with its figure */
+.pm-sg .pk-p>*+*{margin-top:12px}
+.pm-sg .pk-p>.pk-out{margin-top:auto}
+.pm-sf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:16px;background:var(--t1);font-size:14px}
+.pm-sf>b{font:500 32px/1.1 var(--sg);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.pk-m .pm-sf a{color:var(--acc);font-weight:500}
+.pm-big.two b{font-size:32px;letter-spacing:-.03em}
+
+/* one system, four options: its six parts change where they stand */
+.pm-op>.pk-ts{padding:0 24px}
+.pm-sys{padding:24px 24px 0}
+.pm-sys .pk-cap b{font-size:14px}
+.pm-sys>div{position:relative;margin-top:16px;padding-bottom:84px}
+.pm-sys ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px}
+.pm-sys li{position:relative;display:flex;align-items:flex-end;min-height:56px;padding:8px;background:var(--t2);font-size:13px;line-height:1.25;color:var(--lead);transition:opacity .4s}
+.pm-sys li::before{content:"";position:absolute;inset:0;background:var(--B);opacity:0;transition:opacity .4s calc(var(--i)*70ms)}
+.pm-sys li>span{position:relative;transition:color .4s}
+/* the ring around the system, and what hangs on it */
+.pm-sys>div::before{content:"";position:absolute;inset:0 0 84px;border:2px solid #2456DE;transition:opacity .4s}
+.pm-sys .api{position:absolute;left:0;right:0;bottom:56px;height:28px;display:grid;place-items:center;background:#2456DE;color:#fff;font-size:13px;font-weight:500;transition:opacity .4s}
+.pm-sys .ag{position:absolute;left:50%;bottom:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;white-space:nowrap;background:var(--card);border:1px solid var(--ln);font-size:13px;color:var(--ink);transform:translate3d(-50%,0,0);transition:opacity .4s,transform .6s var(--E)}
+.pm-sys .ag::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:16px;background:#2456DE}
+.pm-sys .ag .pk-tk{margin:0}
+.pk-dk:not([data-step="0"]) .pm-sys :is(.api,.ag){opacity:0}
+.pk-dk:not([data-step="0"]) .pm-sys .ag{transform:translate3d(-50%,-16px,0)}
+.pk-dk:not([data-step="0"]) .pm-sys>div::before{opacity:0}
+:is([data-step="1"] .pm-sys li:nth-child(-n+3),[data-step="2"] .pm-sys li)::before{opacity:1}
+:is([data-step="1"] .pm-sys li:nth-child(-n+3),[data-step="2"] .pm-sys li)>span{color:#fff}
+[data-step="3"] .pm-sys li:not(:last-child){opacity:.3}
+[data-step="3"] .pm-sys li:last-child{background:var(--yel2);color:#172C50}
+.pm-op .pk-ul{margin-top:8px}
+.pm-op .pk-ul li:last-child{border:0;padding-bottom:0}
+
+/* the old screen and the new one */
+.pm-2s table{width:100%;margin-bottom:20px;border-collapse:collapse;background:#172C50;color:#C9D9FF;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.pm-2s :is(th,td){padding:6px 8px;text-align:left;font-weight:400}
+.pm-2s th{color:#B7CCFF}
+.pm-2s .nw{background:var(--card);border:1px solid var(--ln);color:var(--lead)}
+.pm-2s .nw p{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px}
+.pm-2s .nw p+p{border-top:1px solid var(--ln)}
+.pm-ui :is(.nw,figcaption,li) b{color:var(--ink)}
+.pm-2s em{padding:2px 8px;background:var(--yel2);font-style:normal;font-size:13px;color:#172C50}
+.pm-ui li>b{font-size:13px;font-variant-numeric:tabular-nums}
+
+/* records on their way from the old system to the new one */
+.pm-mv{padding:24px 24px 0}
+.pm-mv .pk-cap b{font-size:14px}
+.pm-mg{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);margin:16px 0 8px}
+.pm-mg>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.pm-mg i{height:16px;background:var(--t3);box-shadow:inset 0 0 0 1px var(--t4);transition:background-color .4s calc(var(--i)*30ms),opacity .4s calc(var(--i)*30ms),transform .6s var(--E) calc(var(--i)*30ms)}
+.pm-mg svg{width:100%;height:116px;fill:none;stroke:#2456DE}
+.pm-mg path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--E);vector-effect:none}
+.pm-mg .new i{background:none}
+:is([data-step="1"],[data-step="2"]) .pm-mg .old .bad{background:var(--yel);box-shadow:none}
+:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .pm-mg path{stroke-dashoffset:0}
+:is([data-step="3"],[data-step="4"],[data-step="5"]) .pm-mg i.bad{opacity:.2}
+:is([data-step="4"],[data-step="5"]) .pm-mg .new i:not(.bad){background:#7FA6FB;box-shadow:none}
+[data-step="5"] .pm-mg i:not(.bad){background:#2456DE!important;box-shadow:none}
+.pm-mv .ok{display:flex;gap:6px;align-items:center;font-weight:500;color:var(--acc);opacity:0;transform:translate3d(0,-6px,0);transition:opacity .4s .5s,transform .6s var(--E) .5s}
+.pm-mv .ok .pk-tk{margin:0}
+[data-step="5"] .pm-mv .ok{opacity:1;transform:none}
+.pm-dt .pk-p{min-height:148px}
+
 /* Rokkun beside the alternatives */
 .pk-m .pm-cl+.pk-dk.cmp{margin-top:12px}
-.pm-vt{background:linear-gradient(var(--t1),var(--t1)) 100% 0/54% 100% no-repeat}
-.pm-vt>div{display:grid;grid-template-columns:46% 54%;padding-bottom:18px;border-top:1px solid var(--ln)}
-.pm-vt h3{grid-column:1/-1;padding:16px 0 10px 16px;font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:var(--mut)}
-.pm-vt>div>p{display:flex;gap:8px;padding:0 12px 0 16px;font-size:14px;line-height:1.45}
-.pm-vt>div>p:last-child{color:var(--ink)}
+.pm-vt>div{display:grid;grid-template-columns:46% 54%;border-top:1px solid var(--ln)}
+.pm-vt h3{grid-column:1/-1;padding:14px 16px 10px;font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:var(--mut)}
+.pm-vt>div>p{display:flex;gap:8px;padding:12px 12px 14px 16px;font-size:14px;line-height:1.45}
+.pm-vt>div>p:last-child{background:var(--t1);color:var(--ink)}
 .pm-vt .pk-tk{margin:0}
 .pm-vt>div>p:last-child .pk-tk{background:var(--card)}
-.pm-vt .hd{padding:16px 0;border-top:0}
+.pm-vt .hd{border-top:0}
 .pm-vt .hd>p{font:500 16px/1.3 var(--sg);color:var(--ink)}
 .pm-vt .hd>p:last-child{color:var(--acc)}
 
@@ -111,6 +173,9 @@
 .pm-cs>a{margin-top:auto;padding-top:16px;align-self:flex-start}
 
 @media (min-width:641px){
+.pm-op>.pk-ts,.pm-sys,.pm-mv{padding-inline:32px}
+.pm-sys li{min-height:72px;font-size:14px}
+.pm-mg{grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr)}
 .pm-tr>div{padding:32px}
 .pm-tg{grid-template-columns:minmax(0,1fr) 240px}
 .pm-tr h3{font-size:24px}
