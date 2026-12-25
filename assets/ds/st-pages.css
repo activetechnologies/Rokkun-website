@@ -1,0 +1,31 @@
+/* Page numbers under a long list: left, which entries these are; right, one joined bar in the look of the filters (docs/STYLE.md, "Page numbers"). Script: ds/st-pages.js. */
+.st-pages{--E:cubic-bezier(.22,1,.36,1);display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:64px}
+.st-pages[hidden]{display:none}
+html body main .st-pages p{margin:0;font:500 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.st-pages-b{display:flex;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.16);font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
+.st-pages ol{display:flex;margin:0;padding:0;list-style:none}
+.st-pages li{display:grid;place-items:center;width:56px;height:56px;margin:0;border-left:1px solid rgba(23,44,80,.12)}
+html body main .st-pages button{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit;cursor:pointer;transition:color .3s,background-color .3s}
+.st-pages button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+html body main .st-pages .st-pages-s{width:auto;padding:0 20px;color:#143DB2}
+html body main .st-pages .on{border-left:1px solid rgba(23,44,80,.12)}
+.st-pages svg{width:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.st-pages .back svg{transform:scaleX(-1)}
+html body main .st-pages .st-pages-s:disabled{color:#8590A4;cursor:default}
+html body main .st-pages [aria-current]{background:linear-gradient(112deg,#1D4CD0,#3565F2);color:#fff;cursor:default}
+.st-pages .st-pages-n{display:none}
+@media (hover:hover){
+html body main .st-pages button:not([aria-current],:disabled):hover{background-color:#F1F6FF;color:#143DB2}
+.st-pages button:not([aria-current],:disabled):hover::before{transform:none}
+}
+@media (max-width:980px){
+.st-pages{margin-top:56px}
+html body main .st-pages .st-pages-s{width:56px;padding:0}
+.st-pages-s span{display:none}
+}
+@media (max-width:767px){
+.st-pages{flex-direction:column;align-items:stretch;gap:16px;margin-top:48px}
+.st-pages ol{display:none}
+html body main .st-pages .st-pages-n{display:grid;flex:1;place-items:center;border-left:1px solid rgba(23,44,80,.12);color:#172C50}
+}
+@media (prefers-reduced-motion:reduce){.st-pages *,.st-pages *::before{transition:none!important}}
