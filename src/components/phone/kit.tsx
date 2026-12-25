@@ -241,7 +241,7 @@ export function Dock({ chapters }: { chapters: readonly (readonly [id: string, n
   );
 }
 
-/** Rokkun ONICX™: which layers are built, in place, started or still to come (docs/STYLE.md; skill rokkun-onicx-stack-graphic). */
+/** Rokkun ONICX™: which layers are built, in place, started or still to come (docs/STYLE.md). */
 export type Plate = readonly [name: string, line: string, state: 'built' | 'before' | 'start' | 'later'];
 export function Onicx({ key4, outcome, groups, rails, small }: { /** a small picture of the stack that opens the full one in a drawer */ small?: boolean; key4: readonly (readonly [Plate[2], string])[]; outcome: Plate; groups: readonly { name: string; stage: string; plates: readonly Plate[] }[]; rails: { name: string; plates: readonly Plate[] }}) {
   let n = 9;

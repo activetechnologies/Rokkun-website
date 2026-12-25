@@ -1,6 +1,6 @@
 /**
- * Design rules engine: checks every stylesheet and inline style against the Rokkun website UI rules
- * (skill rokkun-website-ui-rules): colours, fonts, smallest text size, easing and spacing.
+ * Design rules engine: checks every stylesheet and inline style against the design rule book
+ * (docs/STYLE.md): colours, fonts, smallest text size, easing and spacing. It also refuses the names of retired designs.
  * The approved pages came in with some exceptions, recorded in tools/checks/baselines/rules.json.
  * The build fails when a file gains a new exception. Fix old ones, then run: npm run check:rules -- --update
  */
@@ -13,8 +13,8 @@ const BASE = path.join(import.meta.dirname, 'baselines/rules.json');
 /** Brand palette (lower-case hex). Anything else is reported as 'colour-off-palette'. */
 const PALETTE = new Set([
   '#172c50', '#4a5872', '#6b7790', '#56627a', '#8590a4', '#143db2', '#386af8', '#7fa6fb', '#e9effe', '#d6e2fe',
-  '#ffffff', '#fff', '#f2f4f7', '#f7f8fb', '#f5f5f5', '#e5e5e5', '#d3dae6', '#c5cddb', '#c9d3e6', '#a9bffb', '#8a96ab',
-  '#f2c894', '#7fd0d8', '#fff3e2', '#cdeff3', '#bfd5ff', '#ccddff', '#f7f6f2', '#eef2fa', '#f7f7f5', '#eef2f8', '#f4f7fe',
+  '#ffffff', '#fff', '#f7f8fb', '#f5f5f5', '#e5e5e5', '#d3dae6', '#c5cddb', '#c9d3e6', '#a9bffb', '#8a96ab',
+  '#f4f7fe', '#fffbf1',
   '#e5f4e4', '#2f6b33', '#8a5a12', '#e8b04b', '#f5f8ff', '#000', '#000000',
   // the four soft cover colours: About kit and white papers (approved 23 Dec 2026)
   '#d5e1fe', '#fbe1bd', '#cdedf0', '#d9f0dc',
@@ -53,6 +53,14 @@ const FORBIDDEN_COLOURS = new Map([
   ['#f2f5fe', 'pale-blue sample background: use #F7F8FB or white'], ['#f5f7fb', 'near-grey sample background: use #F7F8FB'],
   ['#f7f9fc', 'near-grey sample background: use #F7F8FB'], ['#fafbfd', 'near-grey sample background: use #F7F8FB'],
 ]);
+/** Colours of retired designs (docs/STYLE.md, "Turned down"). Rules that a newer file covers still hold them, counted in the baseline; a new use fails. */
+for (const [why, list] of [
+  ['the three-colour line is retired: use var(--st-line), blue', ['#f2c894', '#7fd0d8']],
+  ['the sky gradient of the old banner is retired: the banner is flat #FFFBF1', ['#fff3e2', '#cdeff3', '#bfd5ff', '#ccddff', '#f7f6f2', '#eef2fa', '#f7f7f5', '#eef2f8']],
+  ['grey bands are retired: use white, or #F7F8FB for a panel', ['#f2f4f7']],
+] as const) for (const hex of list) FORBIDDEN_COLOURS.set(hex, why);
+/** Names of retired designs and rule sources. Nothing that a designer or an agent reads here may point to them. */
+const RETIRED = /horizon sky|rk-hero-sky|rk-hero-ribs|rokkun-website-ui-rules|rokkun-website-stage-page-template|rokkun-website-illustration-style|rokkun-site-navigation|rokkun-why-rokkun-block|rokkun-what-we-build-block|rokkun-onicx-stack-graphic|\/mnt\/project-files\/(?:hero-sky|design-system|component-library|emphasis)/gi;
 const FONTS = /^(inter|space grotesk|sans-serif|serif|monospace|ui-monospace|sfmono-regular|menlo|consolas|monaco|courier new|system-ui|-apple-system|blinkmacsystemfont|segoe ui|roboto|helvetica|helvetica neue|arial|inherit|initial|unset)$/;
 const EASINGS = new Set(['0.22,1,0.36,1', '.22,1,.36,1', '.32,.72,0,1', '0.32,0.72,0,1', '.4,0,.6,1', '0.4,0,0.6,1']);
 
@@ -112,6 +120,16 @@ for (const f of files) {
     (where[k] ??= []).push(`${f}:${f.endsWith('.tsx') ? '(inline style)' : h.line} ${h.rule}: ${h.text}`);
   }
 }
+const retired: string[] = [];
+const readFrom = (dir: string): string[] => fs.readdirSync(path.join(ROOT, dir), { recursive: true }).map((f) => path.join(dir, String(f)));
+for (const f of ['AGENTS.md', 'CLAUDE.md', 'README.md', ...['assets', 'src', 'docs', 'tests'].flatMap(readFrom)]) {
+  if (!/\.(?:css|js|mjs|ts|tsx|md|json|html)$/.test(f)) continue;
+  fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n').forEach((text, i) => { for (const m of text.matchAll(RETIRED)) retired.push(`${f}:${i + 1} ${m[0]}`); });
+}
+if (retired.length) {
+  console.error('Design rules: names of retired designs. The only source of design rules is docs/STYLE.md:\n' + retired.map((l) => '  ' + l).join('\n'));
+  process.exit(1);
+}
 const total = Object.values(now).reduce((a, b) => a + b, 0);
 if (process.argv.includes('--update')) {
   fs.writeFileSync(BASE, JSON.stringify(Object.fromEntries(Object.entries(now).sort()), null, 2) + '\n');
@@ -121,7 +139,7 @@ if (process.argv.includes('--update')) {
 const base: Record<string, number> = fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {};
 const fresh = Object.keys(now).filter((k) => now[k] > (base[k] ?? 0));
 if (fresh.length) {
-  console.error('Design rules: new exceptions (see rokkun-website-ui-rules):\n' + fresh.flatMap((k) => where[k]).slice(0, 200).map((l) => '  ' + l).join('\n'));
+  console.error('Design rules: new exceptions (see docs/STYLE.md):\n' + fresh.flatMap((k) => where[k]).slice(0, 200).map((l) => '  ' + l).join('\n'));
   process.exit(1);
 }
 const byRule: Record<string, number> = {};
