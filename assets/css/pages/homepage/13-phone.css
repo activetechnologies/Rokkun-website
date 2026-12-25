@@ -1,11 +1,11 @@
 /* The homepage on phones (640px and below), designed for phones on 24 Dec 2026. Tablets and desktop never read this file.
    Only transform and opacity move, so scrolling stays smooth. Behaviour: 18-phone.js and 12-page.js */
 @media (max-width:640px){
-/* Who we are: one screen, no scene to scroll through */
+/* Who we are: as tall as the screen below the header, the sentence in the middle, the facts above the chapter bar (Akshay, 25 Dec 2026). Nothing holds the scroll */
 html .B .say.say{height:auto!important;overflow:hidden}
-html .B .say.say .sb{display:block;height:auto;padding:0 0 64px}
-html .B .say.say .gr{display:block}
-html .B .say.say .a{padding:64px 20px 32px}
+html .B .say.say .sb{display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding:0 0 104px}
+html .B .say.say .gr{display:flex;flex-direction:column;flex:1}
+html .B .say.say .a{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 20px}
 .say :is(.s1,.s2) i{will-change:auto;transition:opacity .6s var(--E) calc(var(--i,0)*32ms),transform .8s var(--E) calc(var(--i,0)*32ms)}
 .say.wait .s1 i{opacity:.12;transform:translateY(.3em)}
 .say .gr>ul>li{transition:opacity .7s var(--E),transform .9s var(--E)}
@@ -153,9 +153,9 @@ html .B section :is(h1,h2) .wd>span{display:inline-block;transform-origin:0 100%
 .say{view-timeline:--say block}
 .say .s1 i{animation:ph-ink linear both;animation-timeline:--say;animation-range:cover calc(16% + var(--i,0)*1.15%) cover calc(25% + var(--i,0)*1.15%)}
 .say .cf{animation:ph-drift linear both;animation-timeline:--say;animation-range:cover 0% cover 100%}
-.say .fc{animation:ph-rise linear both;animation-timeline:--say;animation-range:cover 38% cover 52%}
-.say li:nth-child(2) .fc{animation-range:cover 41% cover 55%}
-.say li:nth-child(3) .fc{animation-range:cover 44% cover 58%}
+.say .fc{animation:ph-rise linear both;animation-timeline:--say;animation-range:cover 36% cover 44%}
+.say li:nth-child(2) .fc{animation-range:cover 38% cover 45%}
+.say li:nth-child(3) .fc{animation-range:cover 40% cover 46%}
 .tr{view-timeline:--team block}
 .stk .trt{animation:ph-sheet linear both;animation-timeline:--team;animation-range:entry 0% cover 42%}
 .stk .tr0{--far:0px}
