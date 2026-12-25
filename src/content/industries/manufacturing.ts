@@ -706,31 +706,6 @@ export const manufacturing: IndustryContent = {
       },
     ],
   },
-  founders: {
-    heading: 'Bring your industrial product from an idea to real use.',
-    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
-    proof: 'We built and deployed camera AI that watches moulding presses for a components maker in Asia.',
-    needs: [
-      {
-        kind: 'idea',
-        need: 'We have an idea, but no product.',
-        answer: 'We start with the riskiest part, usually the AI, and prove it on real factory data or pictures. Then we build the first version you can put in front of users and investors.',
-        link: { label: 'Build your first version', route: 'product-engineering' },
-      },
-      {
-        kind: 'demo',
-        need: 'Our AI works in the demo, but not in a real plant.',
-        answer: 'Dust, bad light, old machines and missing data break most demos. We train on real conditions, build the data pipelines, and make the AI run on site when the internet is down.',
-        link: { label: 'Improve your AI', route: 'ai-engineering' },
-      },
-      {
-        kind: 'live',
-        need: 'The first plant is live. The next ten are all different.',
-        answer: 'We act as your forward-deployed engineers. We connect your product to each plant’s machines and systems, and answer the IT team’s security questions, while your team keeps building.',
-        link: { label: 'Set up each customer', route: 'forward-deployment-engineering' },
-      },
-    ],
-  },
   why: {
     heading: 'A partner who knows that the line can’t stop for software.',
     points: [
@@ -750,7 +725,7 @@ export const manufacturing: IndustryContent = {
     fit: [
       'One problem costs your plant hours or scrap every week',
       'Someone can decide on budget and system access',
-      'Or you are building an industrial product',
+      'Someone who knows the line can join us for a few hours a week',
     ],
     notFit: 'You want AI to run a safety function with no person or safety system behind it',
     questions: [
