@@ -15,7 +15,7 @@ const page = (dark: string, css: BodyItem[], content: BodyItem[], js: string[]):
     { kind: 'css', src: 'ds/rk-foot.css', id: 'rk-foot' },
     { kind: 'css', src: 'ds/rk-std.css', id: 'rk-std' },
     ...(css as PagePlan['head']),
-    { kind: 'css', src: 'ds/rk-hero-sky.css', id: 'rk-hero-sky' },
+    { kind: 'css', src: 'ds/rk-banner.css', id: 'rk-banner' },
   ],
   body: [
     { kind: 'header', fixed: true },

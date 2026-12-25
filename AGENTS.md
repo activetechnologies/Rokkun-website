@@ -16,10 +16,10 @@ scripts, kept exactly as approved. Read this file before changing anything.
 2. **Every internal link uses a route.** Routes are in `src/config/routes.ts`; link with `href('<route-id>', 'hash')`
    from `src/lib/href.ts`. Never write a path or an `.html` name by hand. `npm run check:links` fails on any broken
    link or anchor, including links inside the menu script.
-3. **Follow the Rokkun UI rules** (skills `rokkun-website-ui-rules`, `rokkun-site-navigation`, `rokkun-why-rokkun-block`,
-   `rokkun-what-we-build-block`, `rokkun-onicx-stack-graphic`). Colours, fonts, smallest text size, easing and spacing
-   are checked by `npm run check:rules`.
-   Pages in the studio theme (`theme: 'studio'` in the plan: the homepage first) follow [docs/STYLE.md](docs/STYLE.md), which wins over those rules.
+3. **Read the design rule book, [docs/STYLE.md](docs/STYLE.md), before you design or change anything a visitor sees**, also a preview, a mock-up or a single section.
+   Start with "Before you design", "The ten rules" and "Turned down", and check every version against them before Akshay sees it. It is the only source of
+   design rules: ignore what a skill, an artifact, an older page, a file in the project folder or a code comment says about the look. If it has no answer, ask Akshay.
+   A new decision by Akshay replaces the old rule there in the same pull request. `npm run check:rules` and `npm run test:standards` measure what can be measured.
 4. **Shared pieces change once, for every page.** Shared files are in `assets/ds/` (design system pieces, FAQ, Why
    Rokkun, hero, What we build). The menu is generated: change `src/content/site/navigation.ts` or
    `tools/nav/prototype.html`, never `assets/ds/rk-nav.js`. The footer is `src/components/site/SiteFooter.tsx`.
@@ -49,8 +49,8 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `src/pages/` | One file per address; each renders `PageShell` |
 | `assets/ds/` | Shared design-system CSS and JS. Every pop-up uses the frame `rk-pop.css` + `rk-pop.js` (`RK.pop`): a pop-up on desktop, a drawer from the bottom at 980px and below |
 | `assets/css/pages/<id>/`, `assets/js/pages/<id>/` | A page's own CSS and scripts |
-| `assets/ds/st-dark-map.js`, `st-dark.css`, `st-dark.js`, `tools/build/dark.ts` | The dark theme: colour map, hand-written rest, header switch, and the build step that makes each page's dark stylesheet (docs/STYLE.md, "Dark theme") |
-| `assets/ds/st-theme.css`, `st-nav.js`, `st-menu.js` | The studio theme's shared pieces: corners, buttons, footer, header and menu (docs/STYLE.md) |
+| `assets/ds/st-dark-map.js`, `st-dark.css`, `st-dark.js`, `tools/build/dark.ts` | The dark theme: colour map, hand-written rest, header switch, and the build step that makes each page's dark stylesheet (docs/THEME-FILES.md) |
+| `assets/ds/st-theme.css`, `st-nav.js`, `st-menu.js` | The studio theme's shared pieces: corners, buttons, footer, header and menu (docs/THEME-FILES.md) |
 | `src/components/pages/homepage/` | The homepage since 24 Dec 2026. |
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
 | `public/images/pages/<id>/` | Page images |
@@ -60,7 +60,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `tools/checks/` | Link, SEO, design-rules and Stylelint checks with their baselines |
 | `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
 | `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |
-| `source/approved-pages/` | Snapshots of the approved artifacts (record only; do not edit) |
+| `source/approved-pages/` | Snapshots of the pages as they were on 21 Dec 2026, in the design before this one. A record only: never design from them |
 
 ## How a page works
 
@@ -94,7 +94,7 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 
 ## Adding a page
 
-Build and approve the page as an artifact first (as every page so far). Then:
+Read docs/STYLE.md first, and use the shared parts it names. Build and approve the page as a preview. Then:
 
 1. Add the route in `src/config/routes.ts` with `sourceArtifact`.
 2. Save the artifact's files in `source/approved-pages/<id>/` (index.html, ds/, images).

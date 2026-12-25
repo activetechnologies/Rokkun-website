@@ -119,13 +119,8 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-hero-sky.v-47296398.css",
-      "id": "rk-hero-sky"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-hero-ribs.css",
-      "id": "rk-hero-ribs"
+      "src": "ds/rk-banner.css",
+      "id": "rk-banner"
     }
   ],
   "body": [
@@ -341,11 +336,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "run"
-    },
-    {
-      "kind": "js",
-      "src": "ds/rk-hero-ribs.js",
-      "id": "rk-hero-ribs-js"
     },
     {
       "kind": "css",

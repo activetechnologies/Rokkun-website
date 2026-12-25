@@ -109,5 +109,5 @@ button{font:inherit}
 /* company pages (Our story, How we work, Trust and security): alternate bands use the lighter warm tone */
 .ab-paper.soft{background:var(--grey)}
 
-/* hero text standard (21 Dec 2026, same as /mnt/project-files/hero-sky/rk-hero-text.css): headline Space Grotesk 450 navy with no underline; lead Inter 400, 22px desktop, 18.5px at 980px and below. Load Space Grotesk as wght@300..700 */
+/* hero text standard (21 Dec 2026): headline Space Grotesk 450 navy with no underline; lead Inter 400, 22px desktop, 18.5px at 980px and below. Load Space Grotesk as wght@300..700 */
 @media (max-width:980px){.ab-hero .ab-lead{font-size:18.5px}}

@@ -1,7 +1,7 @@
 /* =====================================================================
    Rokkun design system · v1 · 9 Dec 2026
    The single source for every standardised piece of the Rokkun website.
-   Rules: rokkun-website-ui-rules skill. Change a piece here first, then roll it out.
+   Rules: docs/STYLE.md. Change a piece here first, then roll it out.
    ===================================================================== */
 :root{--ink:#172C50;--body:#4A5872;--mut:#6B7790;--mut2:#56627A;--acc:#143DB2;--blue:#386AF8;/* non-text accents only: arrows, dots, gradients, focus rings. All blue text uses --acc #143DB2 (9 Dec 2026) */--grey:#F2F4F7;--hov:#F7F8FB;--dash:#D3DAE6;--hair:rgba(23,44,80,.12);
 --G:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);--GV:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);--E:cubic-bezier(.22,1,.36,1);

@@ -1,20 +1,21 @@
 # The checklist for every page
 
-Every rule a page is tested against, in one place. The rules themselves live in [STYLE.md](STYLE.md), which wins if the two differ.
+Every rule a page is tested against, in one place. The rules themselves live in [STYLE.md](STYLE.md), the design rule book, which wins if the two differ.
 **Auto** means a test measures it on every page; **eye** means a person (or Claude, with screenshots) looks.
 
 ## 1. Look
 
 | Check | How |
 |---|---|
-| Section headlines 52px desktop, 40px small laptop and tablet, 32px phone; two lines at most | Auto: `test:standards` (size); eye (lines) |
-| Lead line under the headline: Inter 500, 18px, `#3D4C68`, 760px at most, on the headline's left edge | Auto: `test:standards` |
+| Section headlines 52px desktop, 40px tablet, 32px phone; two lines at most | Auto: `test:standards` (size); eye (lines) |
+| Lead line under the headline: Inter 500, 18px, `#3D4C68`, on the headline's left edge | Auto: `test:standards` |
 | Text 16px in sections, nothing under 12px, ten sizes at most on desktop and nine on phones | Auto: `check:rules`, `test:standards`; eye |
-| Square corners everywhere, ticks and tags included | Eye |
+| Square corners everywhere, ticks and tags included | Auto: `test:standards` |
 | No navy fills. Buttons in the blue gradient; the active line runs `#143DB2` to `#386AF8`, edge to edge | Eye |
-| Two coloured sections at most (one sky, one pale), never next to each other; a hairline between white sections | Eye |
+| One sky section and one pale one at most, never next to each other, and the case studies band; no grey bands | Eye |
+| A dashed line above every section, none above the first after the banner or above the closing one | Auto: `test:standards` |
 | 96px above and below a section, 64px on tablets and phones; both column guides drawn down every section | Auto: `test:standards` (guides); eye (space) |
-| Banner: one flat cream that drifts slowly, one button, nothing else | Eye |
+| Banner: one flat cream that drifts slowly, one button at most, nothing else | Auto: `test:standards` |
 | Next step: the same white box, sizes and order on every page, text in the middle, one button | Eye |
 | Footer: pale sky, square icons, WhatsApp and LinkedIn, no crowded lines on phones | Auto: `test:site`; eye |
 | Graphics are original, say something about the section and are not oversized; no icons on boxes | Eye |
@@ -39,7 +40,7 @@ Every rule a page is tested against, in one place. The rules themselves live in 
 
 | Check | How |
 |---|---|
-| Nothing scrolls sideways, no card swipes, no cut text | Auto: `test:site`, `test:standards` |
+| Nothing scrolls sideways, cards are swiped only in the shared swipe part, no cut text | Auto: `test:site`, `test:standards` |
 | Everything on desktop is also on the phone, in words | Eye |
 | Things to tap are at least 36px high | Eye |
 | Small text in drawings is 12px as shown, down to a 320px screen | Eye |
