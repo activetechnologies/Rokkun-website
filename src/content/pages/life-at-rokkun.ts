@@ -114,7 +114,7 @@ export const content = {
     },
     grow: {
       learningAndGrowth: "Learning and growth",
-      youGrowByBuilding: "You grow by building, and by teaching what you learn.",
+      youGrowByBuilding: "You grow by building and by teaching.",
       everyEngineerGetsA: "Every engineer gets a mentor, research time and a way into AI work, whatever role they joined in.",
       s11: "11%",
       ofRevenueSpentOn: "of revenue spent on research",

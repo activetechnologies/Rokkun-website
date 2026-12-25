@@ -382,10 +382,10 @@ export const content = {
     run: {
       status: "Status",
       howWeWork: "How we work",
-      fourStepsTheBusiness: "Four steps. The business keeps running throughout.",
+      fourStepsTheBusiness: "Four steps, while the business runs.",
       weUseThe: "We use the",
       stranglerFigPattern: "strangler fig pattern ↗",
-      theNewSystemGrows: ": the new system grows around the old one, a slice at a time, until the old one can be switched off.",
+      theNewSystemGrows: ": the new system grows around the old one, a slice at a time, until the old one is off.",
       startHere: "Start here",
       understand: "Understand",
       weMapTheSystem: "We map the system and capture what it does today in tests, with AI helping read the old code. We also watch how your teams use it and where they lose time.",
@@ -453,7 +453,7 @@ export const content = {
     },
     ai: {
       lowerRisk: "Lower risk",
-      bigEnoughToCarry: "How we compare with a freelancer or a consultancy.",
+      bigEnoughToCarry: "How we compare with the other options.",
       aFailedCutoverOn: "Consultancies are priced for the Fortune 500. Freelancers rarely have the team. We've done this for 19 years.",
       whosThereWhenIt: "Who's there when it fails",
       whosThereWhenIt2: "Help when it fails",
@@ -505,7 +505,7 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      aPartnerYouCan: "A partner you can trust with software your business runs on.",
+      aPartnerYouCan: "A partner for software you depend on.",
       s19YearsOfBusiness: "19 years of business-critical software",
       complexSystemsBuiltAnd: "Complex systems built and run for growing businesses and listed companies.",
       builtToTheBay: "Built to the Bay Area standard",

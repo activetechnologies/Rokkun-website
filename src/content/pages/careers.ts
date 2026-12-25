@@ -61,7 +61,7 @@ export const content = {
     },
     grow: {
       yourFirstYear: "Your first year",
-      learnByBuildingNext: "Learn by building, next to people who have done it.",
+      learnByBuildingNext: "Learn by building, next to experts.",
       youLearnFastestOn: "You learn fastest on real work, beside senior engineers, with time set aside to explore.",
       week1: "Week 1",
       settleIn: "Settle in",

@@ -526,7 +526,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
     items: [
       {
         key: 'mes',
@@ -684,7 +684,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A wrong decision can hurt someone or stop a customer’s line. So your engineers and supervisors approve anything that affects safety, quality or delivery.',
+    intro: 'A wrong decision can hurt someone. So your engineers and supervisors approve anything that affects safety or quality.',
     rows: [
       { work: 'Scrap or good part', ai: 'Marks parts that look unusual', team: 'The inspector decides on scrap or rework' },
       {
@@ -703,7 +703,7 @@ export const manufacturing: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the machines and systems that work. We connect to them, so your teams see the results on the screens they already know.',
+    intro: 'Keep the systems that work. We connect to them, so your teams see the results on the screens they already know.',
     items: [
       { name: 'ERP', text: 'Reads orders, parts and stock' },
       { name: 'Machines and sensors', text: 'Reads speed, temperature and stops from PLC and SCADA, also on older machines' },
@@ -811,7 +811,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who knows the line can’t stop for software.',
+    heading: 'A partner who knows the line can’t stop.',
     points: [
       {
         title: 'We start on the shop floor',

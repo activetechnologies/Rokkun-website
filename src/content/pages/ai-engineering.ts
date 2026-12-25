@@ -58,7 +58,7 @@ export const content = {
     },
     problem: {
       theGapAfterThe: "The gap after the demo",
-      theDemoWorkedReal: "Real customer data breaks what worked in the demo.",
+      theDemoWorkedReal: "Real customer data breaks the demo.",
       aIFeaturesRarelyFail: "AI features fail when real documents, permissions and volume arrive. These are the four situations we hear most.",
       aNewAINative: "A new AI product",
       aIIsTheProduct: "AI is the product. Investors and first customers expect it to work on day one, at a cost per user you can sell.",
@@ -85,8 +85,8 @@ export const content = {
     },
     capabilities: {
       aIAndMLCapabilities: "AI and ML capabilities",
-      everyKindOfAI: "Every kind of AI and ML, used only where it pays.",
-      lLMsAndAgentsClassic: "We start with the simplest option that passes your tests, and add more only when the numbers say so. Open a piece to look inside.",
+      everyKindOfAI: "Every kind of AI, used only where it pays.",
+      lLMsAndAgentsClassic: "We start with the simplest option that passes your tests, and add more only when the numbers say so.",
       whatWeBuild: "What we build",
     },
     tech: {
@@ -204,7 +204,7 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromFirst: "How an AI feature goes from test set to customers.",
+      fourStepsFromFirst: "From test set to customers, step by step.",
       aIToolsSpeedUp: "Nothing moves on until you have seen the result.",
       startHere: "Start here",
       setTheBar: "Set the bar",
@@ -235,11 +235,11 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups shipping AI with us.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
+      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      seniorAIEngineersWho: "Senior AI engineers who answer for the result.",
+      seniorAIEngineersWho: "Senior AI engineers who own the result.",
       engineeringUnderTheHood: "Engineering under the hood",
       weFineTuneRoute: "We fine-tune, route and combine models, and use plain code where AI isn’t needed. 40+ of our 100+ engineers work in AI and ML.",
       measuredNotDemoed: "Measured results",
@@ -330,7 +330,7 @@ export const content = {
 export const offer = {
   eyebrow: "What we do",
   title: "An AI feature tested on your real data.",
-  lead: "Start from zero, add AI to a product customers already use, or take a prototype into production. Each starts with a test set built from your real data.",
+  lead: "Start from zero, add AI to a product, or take a prototype into production. Each starts with a test set from your real data.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

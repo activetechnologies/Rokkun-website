@@ -460,7 +460,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
     items: [
       {
         key: 'career',
@@ -608,7 +608,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A job changes someone’s life. AI can ask, collect and suggest, and it never rejects anyone. A recruiter makes each decision and can explain it.',
+    intro: 'AI can ask, collect and suggest, and it never rejects anyone. A recruiter makes each decision and can explain it.',
     rows: [
       { work: 'Who is invited', ai: 'Lists what each person shows for each point', team: 'A recruiter decides. AI rejects nobody' },
       { work: 'Who gets the job', ai: 'Collects the interview notes', team: 'The hiring manager decides and says why' },

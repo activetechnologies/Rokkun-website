@@ -42,7 +42,7 @@ export const content = {
     value: {
       whyItMatters: "Why it matters",
       theHardPartIsnt: "The hard part isn’t the AI. It’s getting a yes.",
-      theAIWorthBuilding: "The AI worth building usually touches sensitive data. Designed for safety from the start, it gets approved, and it pays back in eight ways.",
+      theAIWorthBuilding: "The AI worth building usually touches sensitive data. Designed for safety, it gets approved and pays back in eight ways.",
       fasterApprovals: "Faster approvals",
       legalSecurityAndRisk: "Legal, security and risk get a clear answer to “where does our data go?”, so projects stop stalling at review.",
       forYourCTO: "For your CTO",
@@ -96,7 +96,7 @@ export const content = {
     },
     levels: {
       threeWaysToRun: "Three ways to run AI",
-      notEveryUseCase: "Not every use case needs sovereign AI. Some do.",
+      notEveryUseCase: "Only some use cases need sovereign AI.",
       theRightSetupDepends: "Private AI runs in your own cloud. Sovereign AI runs on your own premises. Most companies use a mix.",
       pickAUseCase: "Pick a use case to see the setup it usually needs",
       salesFollowUpsIn: "Sales follow-ups in your CRM",
@@ -173,7 +173,7 @@ export const content = {
     journey: {
       partOfYourAI: "Part of your AI journey",
       securityPlannedFromDay: "Security planned from day one.",
-      privateAndSovereignAI: "Private and sovereign AI is not a separate project. It is built into each of the four stages we take you through, so nothing has to be redone later.",
+      privateAndSovereignAI: "Private and sovereign AI is built into each of the four stages we take you through, so nothing has to be redone later.",
       decideWhatEachUse: "Decide what each use case needs",
       whenWeChooseWhere: "When we choose where AI pays back first, we also check what data each use case touches and which rules apply. The right setup and its running cost go into the business case.",
       youOwn: "You own",
@@ -196,8 +196,8 @@ export const content = {
     },
     offer: {
       whatWeDo: "What we do",
-      threeServicesFromFirst: "Three services, from first review to proven safe.",
-      weStartWithOne: "We start with one AI use case. We work out what it needs, build it in the right setup, and prove it is safe before your people rely on it.",
+      threeServicesFromFirst: "Three services, from review to proven safe.",
+      weStartWithOne: "We start with one AI use case, build it in the right setup, and prove it is safe before your people rely on it.",
       dataRiskReview: "Data risk review",
       isItSafeTo: "Is it safe to use AI with this data?",
       illustrationADataFlow: "Illustration: a data-flow map that marks which parts stay in your control and which need a check",

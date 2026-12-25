@@ -39,7 +39,7 @@ export const legal: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how legal work gets done.',
+    heading: 'Where AI can change how legal work is done.',
     teams: [
       {
         team: 'Clients',
@@ -489,7 +489,7 @@ export const legal: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
     items: [
       {
         key: 'portal',
@@ -645,7 +645,7 @@ export const legal: IndustryContent = {
     ],
   },
   control: {
-    intro: 'You sign the advice, so you must be able to check it. AI shows where each answer comes from, and a lawyer approves everything that leaves the building.',
+    intro: 'You sign the advice. So AI shows where each answer comes from, and a lawyer approves everything that leaves the building.',
     rows: [
       { work: 'Legal advice', ai: 'Finds sources and prepares a draft', team: 'A lawyer checks the sources, writes the opinion and signs' },
       { work: 'Contract changes', ai: 'Marks differences, suggests wording', team: 'The lawyer accepts, changes or rejects it' },

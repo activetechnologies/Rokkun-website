@@ -549,7 +549,7 @@ export const healthcare: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
     items: [
       {
         key: 'portal',
@@ -844,7 +844,7 @@ export const healthcare: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who knows how hospitals and clinics work.',
+    heading: 'A partner who knows hospitals and clinics.',
     points: [
       {
         title: 'Healthcare is familiar work',

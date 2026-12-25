@@ -55,7 +55,7 @@ export const content = {
     },
     catch: {
       whereBugsGetCaught: "Where bugs get caught",
-      everyBugGetsCaught: "Every bug gets caught. The question is by whom.",
+      everyBugGetsCaught: "Every bug gets caught. But by whom?",
       pickABugSee: "Pick a bug. See who finds it today, where we would catch it, and the test that does it.",
       bugs: "Bugs",
       aDiscountCodeIs: "A discount code is ignored at checkout",
@@ -113,7 +113,7 @@ export const content = {
     covlant: {
       endToEndTesting: "End-to-end testing with Covlant",
       testWhatChangedOn: "Test what changed, on every pull request.",
-      wePartnerWithCovlant: "Our partner Covlant maps each change to the flows it affects, then picks and writes the right tests. Our engineers own the result.",
+      wePartnerWithCovlant: "Our partner Covlant maps each change to the flows it affects and writes the right tests. Our engineers own the result.",
       pullRequest482Sample: "Pull request #482 · Sample",
       changeHowDiscountsAre: "Change how discounts are applied",
       howAPullRequest: "How a pull request is tested",
@@ -198,7 +198,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Testing, built into the work.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
+      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -297,7 +297,7 @@ export const content = {
 export const offer = {
   eyebrow: "What we do",
   title: "Tests your team trusts before every release.",
-  lead: "Automate the testing that holds up releases, bring in engineers who own release quality, or test the AI features nobody knows how to test.",
+  lead: "Automate the testing that holds up releases, bring in engineers who own quality, or test your AI features.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

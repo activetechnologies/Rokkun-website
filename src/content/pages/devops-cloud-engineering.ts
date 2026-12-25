@@ -57,8 +57,8 @@ export const content = {
     },
     bill: {
       cloudCost: "Cloud cost",
-      yourCloudBillIs: "Your cloud bill is runway. Most of the waste hides in six places.",
-      companiesEstimate29Of: "Companies estimate 29% of their cloud spend is wasted. For a startup, that is months of runway. We look in these six places first.",
+      yourCloudBillIs: "Cloud waste hides in six places.",
+      companiesEstimate29Of: "Companies estimate 29% of their cloud spend is wasted. For a startup, that is runway. We look in these places first.",
       monthlyCloudBill: "Monthly cloud bill",
       securityQuestions: "Security questions",
       testEnvironmentsRunningAll: "Test environments running all night",
@@ -202,11 +202,11 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups on clouds we set up.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
+      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      cloudEngineersWhoBuild: "Cloud engineers who build for the product you are growing into.",
+      cloudEngineersWhoBuild: "Cloud engineers who build for your growth.",
       seniorByDefault: "Senior by default",
       engineersWhoHaveRun: "Engineers who have run production platforms for growing products lead your work. 19 years of software engineering.",
       aISpeedsUsUp: "AI speeds us up. Engineers sign off.",
@@ -298,7 +298,7 @@ export const content = {
 export const offer = {
   eyebrow: "What we do",
   title: "Releases any engineer on your team can run.",
-  lead: "Set up a platform you can grow on, run the AI features on your roadmap in production, or fix one that has become slow, fragile or expensive.",
+  lead: "Set up a platform you can grow on, run AI features in production, or fix one that is slow, fragile or expensive.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

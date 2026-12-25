@@ -23,7 +23,7 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      aIMadeAttacksCheap: "AI made attacks cheap. Security reviews got harder.",
+      aIMadeAttacksCheap: "Attacks got cheap. Reviews got harder.",
       mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
       theBigDealWaits: "The big deal waits on security",
       aLargeCustomerAsks: "A large customer asks for SOC 2, a recent pen test and how your AI uses their data. Nobody has the answers ready.",
@@ -189,7 +189,7 @@ export const content = {
     },
     trust: {
       aIGovernanceAndAssurance: "AI governance and assurance",
-      proofYourAIIs: "Proof your AI is safe, from someone other than us.",
+      proofYourAIIs: "Independent proof that your AI is safe.",
       wePartnerWithTrustModel: "We secure your AI. Our partner TrustModel.ai, an independent platform, tests and scores it for your buyers and auditors.",
       trustModelAiOpensIn: "TrustModel.ai (opens in a new tab)",
       weBuildAndSecure: "We build and secure",
@@ -337,7 +337,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups with security built in.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
+      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -435,8 +435,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Close the gaps before an attacker or a buyer finds them.",
-  lead: "Secure the product you ship, secure the AI features and agents inside it, or get ready for the review your next customer will send.",
+  title: "Close the gaps before others find them.",
+  lead: "Secure the product you ship, secure the AI inside it, or get ready for the review your next customer will send.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

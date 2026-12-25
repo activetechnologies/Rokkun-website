@@ -21,7 +21,7 @@ export const content = {
     data: {
       followYourData: "Follow your data",
       whereYourDataGoes: "Where your data goes when we work on it.",
-      oneCustomerRecordFrom: "One customer record, from your systems and back again. Pick a stop to see what protects it there, and what you can check yourself.",
+      oneCustomerRecordFrom: "One customer record, from your systems and back. Pick a stop to see what protects it and what you can check yourself.",
       theJourneyOfOne: "The journey of one record",
       stopsOnTheJourney: "Stops on the journey",
       yourSystems: "Your systems",

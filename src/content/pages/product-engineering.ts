@@ -23,7 +23,7 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theRoadmapIsGrowing: "The roadmap is growing faster than the team and the code.",
+      theRoadmapIsGrowing: "The roadmap is outgrowing the team.",
       mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
       aProductToLaunch: "A product to launch on a runway",
       investorsWantADate: "Investors want a date. You need a first release real users will pay for, not a demo you rebuild later.",
@@ -264,7 +264,7 @@ export const content = {
     },
     reeng: {
       reEngineering: "Re-engineering",
-      rebuildWhatSlowsYou: "Rebuild what slows you down, without stopping the roadmap.",
+      rebuildWhatSlowsYou: "Rebuild without stopping the roadmap.",
       bigBangRewritesStall: "Big-bang rewrites stall for months and rarely finish. We replace the parts that hurt one at a time, while you keep shipping.",
       stagesOfReEngineering: "Stages of re-engineering",
       map: "Map",
@@ -436,7 +436,7 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromFirst: "How we take a release from scope to live users.",
+      fourStepsFromFirst: "How a release goes from scope to users.",
       aIToolsSpeedUp: "You see working software every two weeks.",
       startHere: "Start here",
       shapeTheRelease: "Shape the release",
@@ -465,11 +465,11 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups building and scaling with us.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
+      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      seniorEngineersWhoShip: "Senior engineers who ship, and stay accountable.",
+      seniorEngineersWhoShip: "Senior engineers who stay accountable.",
       seniorByDefault: "Senior by default",
       engineersWhoHaveScaled: "Engineers who have scaled products before lead your work. 100+ engineers across web, mobile, cloud, data and AI.",
       aISpeedsUsUp: "AI speeds us up. Engineers sign off.",
@@ -569,7 +569,7 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Senior engineers for a new, growing or ageing product.",
+  title: "Senior engineers at every product stage.",
   lead: "Launch a new product, grow one that customers already use, or re-engineer one that has started to fight back.",
   pointsLabel: "We deliver",
   youGet: "You get",

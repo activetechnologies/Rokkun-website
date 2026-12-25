@@ -75,7 +75,7 @@ export const content = {
     },
     gap: {
       whyPilotsStall: "Why pilots stall",
-      mostAIThatWorks: "Most AI that works in a demo stalls on live work.",
+      mostAIThatWorks: "Most AI demos stall on live work.",
       inDayToDay: "In day-to-day work, AI meets messy inputs, unusual cases, real volumes and real costs. That is where most projects stop.",
       inTheDemo: "In the demo",
       s12SampleInvoices: "12 sample invoices",
@@ -120,7 +120,7 @@ export const content = {
     flow: {
       design: "Design",
       notEverythingNeedsAn: "Not everything needs an agent.",
-      weSplitTheWork: "We split the work into steps and pick the simplest technique that does each one well. That keeps it accurate, cheaper to run and easier to check.",
+      weSplitTheWork: "We split the work into steps and pick the simplest technique for each. That keeps it accurate, cheaper and easier to check.",
       exampleWorkflows: "Example workflows",
       fintech: "Fintech",
       manufacturing: "Manufacturing",
@@ -150,7 +150,7 @@ export const content = {
     stack: {
       rokkunONICX: "Rokkun ONICX™",
       theWorkBuiltOn: "The work, built on your foundation.",
-      theDecisionLayerAgents: "The decision layer, agents and the apps people use sit on the data layers from Get AI-ready. Tracing and testing start here, in the pilot.",
+      theDecisionLayerAgents: "Decisions, agents and apps sit on the data layers from Get AI-ready. Tracing and testing start here, in the pilot.",
       builtInThePilot: "Built in the pilot",
       theDecisionLayerAgents2: "The decision layer, agents and workflows, and the apps people use.",
       alreadyInPlace: "Already in place",
@@ -235,7 +235,7 @@ export const content = {
     },
     score: {
       prove: "Prove",
-      judgedOnCostPer: "The pilot is judged on cost per correct outcome.",
+      judgedOnCostPer: "Judged on cost per correct outcome.",
       illustrationAPilotScorecard: "Illustration: a pilot scorecard comparing five measures with the baseline",
       pilotScorecard: "Pilot scorecard",
       exampleUseCase: "· Example use case",
@@ -287,8 +287,8 @@ export const content = {
     },
     build: {
       whatWeDo: "What we do",
-      everyKindOfAI: "Every kind of AI your work needs, built for live use.",
-      threeOfferingsOneFor: "Three offerings, one for each thing a live system needs: models that are accurate, agents that act safely, and a platform that runs reliably.",
+      everyKindOfAI: "Every kind of AI, built for live use.",
+      threeOfferingsOneFor: "A live system needs three things: models that are accurate, agents that act safely, and a platform that runs reliably.",
       appliedAIAndML: "Applied AI and ML",
       isItAccurateEnough: "Is it accurate on our real cases?",
       canItActSafely: "Can it act safely inside our workflow?",
@@ -441,7 +441,7 @@ export const content = {
     },
     prove: {
       proveAndDecide: "Prove and decide",
-      targetsAreSetBefore: "Targets are set before the pilot starts and results are shared weekly. Cost per correct outcome is the full cost to run, divided by the cases it gets right.",
+      targetsAreSetBefore: "Targets are set before the pilot. Cost per correct outcome is the full cost to run, divided by the cases it gets right.",
       example: "· Example",
       atTheEndOf: "At the end of the pilot, two outcomes",
       rolloutToMoreTeams: "Rollout to more teams, training for every team and formal assurance are part of Run and scale.",

@@ -13,7 +13,7 @@ export const realEstate: IndustryContent = {
     lead: 'We build AI and software for brokers, developers and property managers that cut calls and paperwork.',
   },
   problem: {
-    heading: 'Buyers, tenants and sites all wait for an answer.',
+    heading: 'Buyers, tenants and sites wait for answers.',
     intro: 'This is what slows each team down today, and the part AI can take over.',
     cards: [
       {
@@ -563,7 +563,7 @@ export const realEstate: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
     items: [
       {
         key: 'site',
@@ -712,7 +712,7 @@ export const realEstate: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A home is personal, and a contract lasts for years. So your people make any decision about who gets a home, what is signed and what is paid.',
+    intro: 'A home is personal. So your people decide who gets a home, what is signed and what is paid.',
     rows: [
       {
         work: 'Who gets the home',
@@ -843,7 +843,7 @@ export const realEstate: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who builds for the broker, the site and the tenant.',
+    heading: 'Built for the broker, site and tenant.',
     points: [
       {
         title: 'We start where the work happens',

@@ -56,7 +56,7 @@ export const content = {
     build: {
       whatWeBuild: "What we build",
       theWorkOurTeams: "The work our teams take on.",
-      fromAIFeaturesAnd: "From AI features and mobile apps to the data and cloud underneath. Open any piece to see what the team builds and where AI helps.",
+      fromAIFeaturesAnd: "From AI features and mobile apps to the data and cloud underneath. Open a piece to see what the team builds.",
     },
     team: {
       shapeYourTeam: "Shape your team",
@@ -170,7 +170,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups that grew their engineering with us.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
+      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",

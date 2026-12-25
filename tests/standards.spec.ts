@@ -152,12 +152,13 @@ for (const w of widths) {
         // the lead stands directly under its headline, on the same left edge (in the next step card it stands above the button)
         for (const t of leads) {
           if (!phone && t.closest('.st-side')) continue; // homepage: beside the headline, on the edge of the last column
-          // desktop, a headline above a full-width block: the lead stands on the right, over the last third, level with the headline's last line
+          // desktop, a headline above a full-width block: both use the whole width, and the lead line fits on one line under the headline
           if (!phone && t.parentElement!.matches('.st-head:not(.ks *)')) {
             const box = t.parentElement!.getBoundingClientRect(), a = t.parentElement!.querySelector('h1, h2')!.getBoundingClientRect(), b = t.getBoundingClientRect();
-            if (b.left < box.left + box.width * 0.62) add('lead-right', t, `starts ${Math.round(b.left - box.left)}px from the left, should stand in the last third`);
-            if (Math.abs(a.bottom - b.bottom) > 12) add('lead-level', t, `ends ${Math.round(Math.abs(a.bottom - b.bottom))}px from the headline's last line`);
-            if (b.height > a.height + 60) add('lead-long', t, `${Math.round(b.height)}px high beside a ${Math.round(a.height)}px headline: shorten it`);
+            if (Math.abs(a.left - b.left) > 1.5) add('lead-edge', t, `starts at ${Math.round(b.left)}px, the headline at ${Math.round(a.left)}px`);
+            if (Math.round(b.top - a.bottom) !== 20) add('lead-gap', t, `${Math.round(b.top - a.bottom)}px below the headline, should be 20px`);
+            if (b.width < box.width - 2) add('lead-width', t, `${Math.round(b.width)}px wide, should use the full ${Math.round(box.width)}px`);
+            if (b.height > 40) add('lead-long', t, 'more than one line: shorten it');
             continue;
           }
           const h = t.closest('section')!.querySelector('h1, h2:not(.phz-h)') ?? t.closest('.phz')?.querySelector('.phz-n button');

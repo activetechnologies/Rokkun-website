@@ -510,7 +510,7 @@ export const fintech: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
     items: [
       {
         key: 'app',
@@ -683,7 +683,7 @@ export const fintech: IndustryContent = {
     ],
   },
   control: {
-    intro: 'Regulators ask you to explain money decisions. So a trained person decides whenever a customer could be refused, blocked or reported.',
+    intro: 'Regulators ask for reasons. So a trained person decides whenever a customer could be refused, blocked or reported.',
     rows: [
       {
         work: 'Loans',
@@ -803,7 +803,7 @@ export const fintech: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who builds for customers and auditors.',
+    heading: 'Built for customers and auditors.',
     points: [
       {
         title: 'We start with the people who check',

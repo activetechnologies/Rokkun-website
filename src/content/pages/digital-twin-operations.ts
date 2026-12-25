@@ -59,7 +59,7 @@ export const content = {
     },
     signs: {
       whyYouNeedOne: "Why you need one",
-      decisionsGetMadeWithout: "Decisions get made without the whole picture.",
+      decisionsGetMadeWithout: "Decisions are made without the full view.",
       eachTeamSeesIts: "Each team sees its own part of the work. Nobody sees how it fits together, so problems are found late and fixes are guesses.",
       delaysHideBetweenTeams: "Delays hide between teams",
       eachTeamsReportLooks: "Each team’s report looks fine, while work waits in the handoffs between them.",
@@ -507,7 +507,7 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      engineersWhoReadYour: "Engineers who read your systems as they are.",
+      engineersWhoReadYour: "Engineers who read systems as they are.",
       dataAndAIUnder: "Data and AI under one roof",
       dataEngineersAnd40: "Data engineers and 40+ AI and ML engineers, so the process model and your system data fit.",
       yoursToKeep: "Yours to keep",

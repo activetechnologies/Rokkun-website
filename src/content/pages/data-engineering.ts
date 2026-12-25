@@ -23,7 +23,7 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theProductCreatesMore: "Your product creates data faster than you can use it.",
+      theProductCreatesMore: "Your data grows faster than you can use it.",
       mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
       numbersNobodyAgreesOn: "Numbers nobody agrees on",
       productSalesAndFinance: "Product, sales and finance each count active users differently. The board deck takes a week to put together.",
@@ -56,8 +56,8 @@ export const content = {
     },
     stage: {
       stageByStage: "Stage by stage",
-      theDataStackYour: "The data stack your startup needs now, and what can wait.",
-      mostStartupsEitherBuild: "Most startups either build too little and lose trust in their numbers, or too much and pay for a platform nobody uses. Pick your stage.",
+      theDataStackYour: "The data you need now, and what can wait.",
+      mostStartupsEitherBuild: "Startups build too little and lose trust in their numbers, or too much and pay for a platform nobody uses.",
       startupStages: "Startup stages",
       preSeedAndSeed: "Pre-seed and seed",
       firstUsers: "First users",
@@ -178,7 +178,7 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromScattered: "How we build your data platform, sprint by sprint.",
+      fourStepsFromScattered: "Your data platform, sprint by sprint.",
       aIToolsSpeedUp: "You see live data in a working dashboard or feature every two weeks.",
       startHere: "Start here",
       auditAndAgree: "Audit and agree",
@@ -209,11 +209,11 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups building on data with us.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and [hospitality](industry-hospitality#founders).",
+      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      dataEngineersWhoBuild: "Data engineers who build for today’s reports and tomorrow’s AI.",
+      dataEngineersWhoBuild: "Data engineers who build for reports and AI.",
       seniorByDefault: "Senior by default",
       engineersWhoHaveBuilt: "Engineers who have built data platforms for growing products lead your work. 19 years of software and data engineering.",
       aISpeedsUsUp: "AI speeds us up. Engineers sign off.",
@@ -303,8 +303,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "One set of numbers your team and your AI can use.",
-  lead: "Build the data layer from scratch, prepare it for the AI features you have planned, or fix one that has become slow, fragile or expensive.",
+  title: "One set of numbers for your team and AI.",
+  lead: "Build the data layer from scratch, prepare it for AI features, or fix one that has become slow, fragile or expensive.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

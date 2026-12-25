@@ -23,8 +23,8 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theDealIsSigned: "The deal is signed. Now someone has to make it work.",
-      sellingToLargerCustomers: "Selling to larger customers brings their cloud, their systems and their IT team into your product. Founders come to us at one of these four points.",
+      theDealIsSigned: "The deal is signed. Now make it work.",
+      sellingToLargerCustomers: "Larger customers bring their cloud, systems and IT team into your product. Founders come to us at one of these four points.",
       signedButNotLive: "Signed, but not live",
       goLiveWaitsFor: "Go-live waits for weeks on a security review, their sign-in and their cloud. Revenue and the renewal wait with it.",
       whereWeStart: "Where we start",
@@ -54,7 +54,7 @@ export const content = {
     build: {
       whatWeBuild: "What we build",
       theDeploymentWorkStartups: "The deployment work startups hand us.",
-      fromTheirCloudAnd: "From their cloud and sign-in to their own workflows and your AI on their data. Open any piece to see what we build and where AI helps.",
+      fromTheirCloudAnd: "From their cloud and sign-in to their workflows and your AI on their data. Open a piece to see what we build.",
     },
     fit: {
       everyCustomerIsDifferent: "Every customer is different",
@@ -130,7 +130,7 @@ export const content = {
     },
     loop: {
       fromCustomersToRoadmap: "From customers to roadmap",
-      whatCustomersAskFor: "What customers ask for comes back to you, sorted.",
+      whatCustomersAskFor: "Customer requests come back sorted.",
       customerRequestsAreWhere: "Our engineers sort every request: settings, customisations built as extensions, and the rest to your roadmap with the evidence.",
       illustrationSixSampleCustomer: "Illustration: six sample customer requests sorted into settings, reusable pieces, your roadmap and answers without code",
       thisWeeksRequestsSample: "This week’s requests · Sample",
@@ -182,7 +182,7 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromYour: "How we take one customer live, then the next.",
+      fourStepsFromYour: "One customer live, then the next.",
       weLearnYourProduct: "We learn your product once, then take it to each customer. A senior engineer owns every go-live.",
       startHere: "Start here",
       learnYourProduct: "Learn your product",

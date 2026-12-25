@@ -274,8 +274,8 @@ export const content = {
     },
     value: {
       whatYouGetBack: "What you get back",
-      saveFirstThenMake: "A twin saves money first, then adds output and income.",
-      mostPlantsStartWith: "Most plants start with fewer breakdowns and lower power bills. The same twin then finds capacity you already own and, later, new ways to earn.",
+      saveFirstThenMake: "A twin saves money, then adds income.",
+      mostPlantsStartWith: "Most plants start with fewer breakdowns and lower power bills. The same twin then finds capacity and new ways to earn.",
       selectAStageTo: "Select a stage to open it",
       run: "Run",
       fewerBreakdownsLowerPower: "Fewer breakdowns, lower power bills.",
@@ -319,7 +319,7 @@ export const content = {
     offer: {
       whatWeDo: "What we do",
       whatWeBuildFor: "What we build for you.",
-      threePiecesSizedTo: "Three pieces, sized to one machine to start: the link to it, the models that understand it, and the screens and alerts your team uses.",
+      threePiecesSizedTo: "Three pieces, sized to one machine to start: the link to it, the models that understand it, and the screens your team uses.",
       connectYourMachines: "Connect your machines",
       canWeSeeEvery: "Can we see every machine as it runs?",
       illustrationDataFeedsInto: "Illustration: data feeds into the twin, each checked for freshness",
@@ -420,7 +420,7 @@ export const content = {
     },
     hood: {
       underTheHood: "Under the hood",
-      safeForYourMachines: "Safe for your machines, your data and your team.",
+      safeForYourMachines: "Safe for your machines, data and team.",
       whatYourPlantHead: "What your plant head and IT head will ask before anything gets connected, with straight answers.",
       willItInterfereWith: "“Will it interfere with our machines?”",
       itOnlyReads: "It only reads",
@@ -506,7 +506,7 @@ export const content = {
     },
     uses: {
       whereItPaysBack: "Where it pays back",
-      startWhereYourPlant: "Start where your plant loses the most money.",
+      startWhereYourPlant: "Start where your plant loses most money.",
       pickWhatYouWant: "Pick what you want to fix first, then an example machine. The same works for any machine with a PLC, meter or sensor.",
       whatDoYouWant: "What do you want to fix first?",
       toCutScrapAnd: "To cut scrap and rework",
@@ -667,7 +667,7 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      engineersWhoBuildThe: "Engineers who build the twin and the AI inside it.",
+      engineersWhoBuildThe: "Engineers who build the twin and its AI.",
       weBuildTheAI: "We build the AI too",
       s40AIAndML: "40+ AI and ML engineers alongside our data engineers, so the models and the machine data are built to fit.",
       weKnowTheShop: "We know the floor",

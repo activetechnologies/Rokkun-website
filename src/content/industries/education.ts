@@ -466,7 +466,7 @@ export const education: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
     items: [
       {
         key: 'lms',
@@ -757,7 +757,7 @@ export const education: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who starts with how your school runs.',
+    heading: 'A partner who knows how schools run.',
     points: [
       {
         title: 'We start with staff',

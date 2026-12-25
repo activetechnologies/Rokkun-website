@@ -38,4 +38,3 @@ html body section:not(#_):not(#_):not(#_) .la-care .leave:hover p{transform:none
 @media (hover:hover) and (prefers-reduced-motion:no-preference){html body .la-care li:hover h3{transform:translateX(6px)}}
 
 /* desktop: the lead line already says this */
-@media (min-width:981px){html body #studio #laSay{display:none}}

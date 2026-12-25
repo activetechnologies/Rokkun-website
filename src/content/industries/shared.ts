@@ -4,7 +4,7 @@ export const shared = {
   problem: { eyebrow: 'The problem', help: 'How we help' },
   useCases: {
     eyebrow: 'What we can build for you',
-    intro: 'Choose a team, then a problem you recognise. You’ll see what happens today, what AI takes over and what your people still decide.',
+    intro: 'Choose a team, then a problem. You’ll see what happens today, what AI takes over and what your people still decide.',
     tabs: 'Your team',
     build: 'We would build',
     sample: 'Sample',
@@ -19,7 +19,7 @@ export const shared = {
   },
   control: {
     eyebrow: 'Who stays in control',
-    heading: 'AI prepares the work. Your staff make the decisions.',
+    heading: 'AI prepares the work. Your staff decide.',
     ai: 'AI prepares',
     team: 'Your team decides',
     unsure: { title: 'When AI isn’t sure', text: 'It is designed to say so and hand the case to a person, instead of guessing.' },

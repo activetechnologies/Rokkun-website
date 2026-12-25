@@ -40,7 +40,7 @@ export const content = {
     },
     move: {
       rokkunMOVE: "Rokkun MOVE™",
-      oneMethodFromThe: "One method, from the first question to a growing return.",
+      oneMethodFromThe: "One method, from question to return.",
       ourMethodForEnterprises: "Our method for enterprises. Each of the four steps ends at a gate you sign off, so a weak case stops before the full build.",
       theFourStepsOf: "The four steps of Rokkun MOVE™",
       m: "M",
@@ -325,7 +325,7 @@ export const content = {
     own: {
       yourCodeYourIP: "Your code, your IP",
       handoverStartsInWeek: "Handover starts in week one.",
-      codeAndIPAre: "Code and IP are yours by contract from the first commit. What your team knows about the work grows every sprint, so leaving is never hard.",
+      codeAndIPAre: "Code and IP are yours by contract from the first commit. Your team learns more every sprint, so leaving is never hard.",
       yourTeamsShareOf: "Your team’s share of the knowledge",
       repositoriesInYourAccounts: "Repositories in your accounts",
       everySprint: "Every sprint",

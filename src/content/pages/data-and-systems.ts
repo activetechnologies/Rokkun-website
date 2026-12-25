@@ -118,7 +118,7 @@ export const content = {
       weDeliver: "We deliver",
       newAppsOrPortals: "New apps or portals?",
       replacingASystem: "Replacing a system?",
-      threeOfferingsTogetherData: "Three offerings that get data and systems ready.",
+      threeOfferingsTogetherData: "Three ways to get data and systems ready.",
       s21: "2.1",
       dataEngineering: "Data engineering",
       canAIReachAnd: "Can AI reach and trust your data?",
@@ -315,7 +315,7 @@ export const content = {
     rokkun: {
       whyRokkun: "Why Rokkun",
       wePrepareDataFor: "We prepare data for the AI we also build.",
-      dataWorkAndAI: "Data work and AI are often handled by different vendors. At Rokkun the same engineers prepare your data and build the AI that runs on it, so pipelines, access rules and definitions are shaped for how AI reads and writes.",
+      dataWorkAndAI: "At Rokkun the same engineers prepare your data and build the AI that runs on it, so the two fit from the start.",
       preparedForLiveAI: "Prepared for live AI",
       weBuildTheAgents: "We build the agents and retrieval that run on this data, so we shape it for how they read it.",
       governedFromDayOne: "Governed from day one",
