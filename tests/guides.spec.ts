@@ -195,7 +195,10 @@ test('the Guides page filters its guides, shows six at a time and keeps the choi
   await page.waitForTimeout(1500);
   await expect(pages).toHaveText([...Array(Math.ceil(total / 6)).keys()].map((n) => String(n + 1)));
   const seen = await shown.locator('h3').allTextContents();
+  await expect(page.locator('.gl-range')).toHaveText(`Guides 1 to 6 of ${total}`);
+  await expect(page.getByRole('button', { name: 'Previous' })).toBeDisabled();
   await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.locator('.gl-range')).toHaveText(`Guides 7 to ${Math.min(12, total)} of ${total}`);
   await expect(page).toHaveURL(/\?page=2$/);
   expect((await shown.locator('h3').allTextContents()).filter((t) => seen.includes(t))).toEqual([]);
   expect(await page.locator('.gl-now').evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThan(60);

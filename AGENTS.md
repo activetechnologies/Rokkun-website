@@ -52,6 +52,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `assets/ds/st-dark-map.js`, `st-dark.css`, `st-dark.js`, `tools/build/dark.ts` | The dark theme: colour map, hand-written rest, header switch, and the build step that makes each page's dark stylesheet (docs/THEME-FILES.md) |
 | `assets/ds/st-theme.css`, `st-nav.js`, `st-menu.js` | The studio theme's shared pieces: corners, buttons, footer, header and menu (docs/THEME-FILES.md) |
 | `src/components/pages/homepage/` | The homepage since 24 Dec 2026. |
+| `src/content/site/visits.ts`, `src/components/site/Visits.tsx`, `assets/js/site/visits.js` | Google Analytics and the cookie question (docs/ANALYTICS.md) |
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
 | `public/images/pages/<id>/` | Page images |
 | `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt, a markdown copy of every guide (`guides-md.ts`) |
