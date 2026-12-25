@@ -24,15 +24,9 @@ html .B :is(.say .fc,.why .fx) b{display:block;min-width:0;font-size:26px;line-h
 html .B :is(.say .fc,.why .fx) em{margin-top:6px;font-size:13px;line-height:1.4}
 html .B .why .fx b small{font-size:13px;line-height:1;letter-spacing:0;font-family:Inter,Arial,sans-serif;margin-right:4px}
 
-/* a tapped figure answers as it does under a mouse: sky tint and the gradient line drawn along the top */
-html .B :is(.say .gr>ul,.why .fx)>li{-webkit-tap-highlight-color:transparent;cursor:pointer}
-html .B :is(.say .gr>ul,.why .fx)>li.tap{background:rgba(226,236,255,.55)}
-html .B :is(.say .gr>ul,.why .fx)>li.tap::after{transform:none}
 
 /* the first cell reaches 12px further out, so its words stand clear of the tint; the words themselves stay on the page's edge */
 html .B :is(.say .gr>ul,.why .fx)>li:first-child{margin-left:-12px;padding-left:12px}
-/* a phone keeps the last touch as a hover: only the tapped cell is coloured */
-@media (hover:none){html .B :is(.say .gr>ul,.why .fx)>li:hover:not(.tap){background:none}}
 
 /* For enterprises: one card with the four letters on top, one step at a time */
 .ent.one .mh{margin-bottom:0}
@@ -95,9 +89,19 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 .stk .trt.on .tra{transform:rotate(90deg)}
 
 /* Why Rokkun: each reason has its own marker, so nothing changes size while the page scrolls */
-.wyl::after{display:none}
-.wyl li::before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#386AF8,#143DB2);opacity:0;transition:opacity .4s}
-.wyl li.now::before{opacity:1}
+/* the reasons: cards to swipe, the next one always shows at the edge (st-phone.css, .pk-cs) */
+html .B .why .wy{gap:0}
+html .B .why .wyl{display:flex;gap:8px;margin:32px -20px 0;padding:0 20px 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.wyl::-webkit-scrollbar{display:none}
+.wyl::before,.wyl::after,.wyl li+li::after{display:none}
+html .B .why .wyl li{flex:0 0 82%;scroll-snap-align:start;padding:24px;background:#fff;outline:1px solid var(--ln);outline-offset:-1px}
+html .B .why .wyl .now h3{color:var(--ink)}html .B .why .wyl .now p{color:#4A5872}
+.wyl:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
+.wyb{height:2px;margin:16px 0 0;background:var(--ln)}
+.wyb i{display:block;width:25%;height:100%;background:linear-gradient(90deg,#143DB2,#386AF8)}
+/* a finger moves these cards sideways (18-phone.js); up and down stays the page's */
+.mwc{touch-action:pan-y pinch-zoom}
+.ent.drag .mwn::before{transition:none}
 
 /* Case studies: the names first, then the picture, then the story */
 html .B .cs .pin .pg{margin:0 0 12px}

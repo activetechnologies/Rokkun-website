@@ -47,7 +47,7 @@ const under = (sel: string) => {
 };
 
 /** Like a browser: a closing brace too many makes the rule after it invalid, and both are left out. */
-function valid(css: string): string {
+export function valid(css: string): string {
   let depth = 0;
   for (let i = 0; i < css.length; i += 1) {
     if (css.startsWith('/*', i)) { i = css.indexOf('*/', i) + 1; continue; }

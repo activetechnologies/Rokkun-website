@@ -39,6 +39,8 @@ var CSS = String.raw`:host{display:block;font:400 16px/1.6 Inter,Arial,sans-seri
 .t:not(.open):hover .pm::before,.t:not(.open):hover .pm::after,.pm:focus-visible::before,.pm:focus-visible::after,.t.open .pm::before,.t.open .pm::after{background:#fff}
 .t.open .pm::after{transform:rotate(0)}
 .pm:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* it opens a drawer: an arrow up, as on every drawer (st-fold.css) */
+.pm[aria-haspopup]::before{left:13px!important;top:15px!important;width:9px!important;height:9px!important;margin:0!important;border:solid var(--blue);border-width:1.6px 0 0 1.6px;background:none!important;transform:rotate(45deg)!important}.pm[aria-haspopup]::after{content:none!important}
 
 /* closed boxes: the gradient line draws in along the top edge on hover */
 .t::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:0;background:var(--G);z-index:2;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
