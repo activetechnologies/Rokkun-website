@@ -35,7 +35,7 @@ export const content = {
   why: {
     heading: 'A partner who learns how your work is done.',
     points: [
-      { title: 'We start with your staff', text: 'We sit with the people who do the job today, so the system fits how your days really run.' },
+      { title: 'We start with staff', text: 'We sit with the people who do the job today, so the system fits how your days really run.' },
       { title: 'We build the AI and the software', text: 'One company for the data, the screens your teams use and the AI inside them.' },
       { title: 'Your people decide', text: 'Approvals, access rules and a record of every AI suggestion are part of the first version. We are ISO 27001 certified.' },
       { title: 'It belongs to you', text: 'You own the code and the documentation, and your own team can run it and change it.' },

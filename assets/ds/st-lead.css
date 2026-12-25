@@ -15,6 +15,16 @@ html body :is(h1,h2)+.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f),ht
 @media (min-width:981px) and (max-width:1180px){html.v-d body section:not(#contact):not(#a):not(#b):not(#c) h2.h2{font-size:40px!important}}
 /* desktop: lines of about the same length, so none ends in one or two words */
 @media (min-width:981px){html body .st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){text-wrap:balance}}
-/* desktop: a long headline takes two even lines, never one long line above two short ones; 14.6em is the lead line's 760px at 52px */
-@media (min-width:981px){html body section:not(#contact):not(#a):not(#b):not(#c):not(#d) :is(h2,h3).h2{max-width:14.6em!important}}
-@media (min-width:981px){html body section:is(#journey,#flow,#proof,#founders):not(#contact):not(#a):not(#b):not(#c):not(#d) h2.h2{max-width:14em!important}}
+/* desktop, a headline above a full-width block (.st-head): the lead line stands on the right, over the block's last third and level with the
+   headline's last line, as on the homepage, so the left is not heavy and the right not empty (Akshay, 25 Dec 2026). The headline takes two
+   even lines beside it. Without a lead line it runs across. In a column beside a graphic, and in a
+   case study (.ks), the lead line stays under the headline */
+@media (min-width:981px){html body .st-head:not(.ks *):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):has(>.st-lead){display:grid!important;grid-template-columns:minmax(0,1fr) calc((100% - 24px)/3)!important;column-gap:24px!important;align-items:end!important}
+html body .st-head:not(.ks *)>:not(.st-lead){grid-column:1}
+html body .st-head:not(.ks *):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>.st-lead:last-child{grid-column:2;margin:0 0 6px!important;max-width:none!important;text-wrap:pretty}}
+/* desktop: a long headline in a column takes even lines, never one long line above two short ones; 14.6em is the lead line's 760px at 52px */
+@media (min-width:981px){html body section:not(#contact):not(#a):not(#b):not(#c):not(#d) :is(h2,h3).h2:has(+.st-lead){max-width:14.6em!important}}
+@media (min-width:981px){html body section:not(#contact):not(#a):not(#b):not(#c):not(#d) .rkw-head:not(:has(.st-lead)) :is(h2,h3).h2{grid-column:1/-1;max-width:none!important;text-wrap:balance}}
+/* where small title, headline and lead line are three children, the lead line may reach up beside the small title */
+@media (min-width:981px){html.v-d body #rokkun .st-head>.eb{grid-column:1}
+html body .st-head:not(.ks *):not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>.eb~.st-lead:last-child{grid-row:1/span 2}}

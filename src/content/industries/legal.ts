@@ -27,12 +27,12 @@ export const legal: IndustryContent = {
         help: 'AI files the letter and suggests the date. A person confirms it.',
       },
       {
-        title: 'In-house legal teams',
+        title: 'In-house legal',
         text: 'They answer the same questions from sales and purchasing every week.',
         help: 'AI answers from your approved rules and passes on the unusual ones.',
       },
       {
-        title: 'Finance and partners',
+        title: 'Finance, partners',
         text: 'They send bills late because hours are written down late.',
         help: 'AI drafts the time sheet and checks each bill against the client’s rules.',
       },
@@ -46,7 +46,7 @@ export const legal: IndustryContent = {
         items: [
           {
             name: 'Client intake',
-            headline: 'Answer the person who needs a lawyer today',
+            headline: 'Answer people who need help today',
             today: 'Someone has been dismissed and calls three law firms at lunch. Two go to voicemail. The third one picks up, and that is the firm they hire.',
             build: 'an AI agent that answers, listens and books the first meeting.',
             steps: [
@@ -135,7 +135,7 @@ export const legal: IndustryContent = {
         items: [
           {
             name: 'Contract review',
-            headline: 'Find the risky clause on page 14 in a minute',
+            headline: 'Find the risky clause in a minute',
             today: 'A 40-page supplier contract arrives in the evening, on the other side’s paper. A lawyer reads it line by line and compares it, from memory, with what you normally accept.',
             build: 'AI that compares each contract with your own rules.',
             steps: [
@@ -176,7 +176,7 @@ export const legal: IndustryContent = {
             },
           },
           {
-            name: 'Renewals and obligations',
+            name: 'Renewals and duties',
             headline: 'Know what you promised before it is due',
             today: 'The contract is signed, saved in a folder and forgotten. Then it renews for three years because nobody gave notice, or the discount you agreed is never claimed.',
             build: 'AI that reads your signed contracts and keeps track of what they say.',
@@ -200,7 +200,7 @@ export const legal: IndustryContent = {
             },
           },
           {
-            name: 'NDAs and quick questions',
+            name: 'NDAs, quick questions',
             headline: 'Let sales get a safe answer without waiting for legal',
             today: '“Can I send this NDA?” “What do we say about liability?” The legal team answers the same twenty questions each week, and the hard one waits behind them.',
             build: 'an AI assistant that answers from rules your legal team has approved.',
@@ -292,7 +292,7 @@ export const legal: IndustryContent = {
           },
           {
             name: 'Court deadlines',
-            headline: 'Never find a deadline in an unread email',
+            headline: 'Never miss a deadline in an email',
             today: 'A court letter arrives as a scan. An assistant reads it, counts the days and types the date into two calendars. On a busy Friday it stays in the inbox.',
             build: 'AI that reads incoming letters and prepares the next step.',
             steps: [
@@ -316,7 +316,7 @@ export const legal: IndustryContent = {
         team: 'Know-how and risk',
         items: [
           {
-            name: 'Precedents and know-how',
+            name: 'Precedents, know-how',
             headline: 'Ask the whole firm’s memory one question',
             today: '“Didn’t someone do this for a hospital in 2021?” An email goes to everyone. Two people answer, one has left, and the file is called “final_v7_new”.',
             build: 'AI search across your own files that respects who may see what.',
@@ -378,7 +378,7 @@ export const legal: IndustryContent = {
         ],
       },
       {
-        team: 'Finance, HR and data',
+        team: 'Finance, HR, data',
         items: [
           {
             name: 'Time recording',
@@ -465,8 +465,8 @@ export const legal: IndustryContent = {
             },
           },
           {
-            name: 'Answers from your data',
-            headline: 'Ask which work makes money, and hear why',
+            name: 'Answers from data',
+            headline: 'Ask which work makes money',
             today: 'Finance knows the bills, partners know the clients and nobody knows why fixed-fee work loses money. The report arrives in the middle of the next month.',
             build: 'a data platform and an AI analyst that any partner can ask, in plain words.',
             steps: [
@@ -648,13 +648,13 @@ export const legal: IndustryContent = {
     intro: 'You sign the advice, so you must be able to check it. AI shows where each answer comes from, and a lawyer approves everything that leaves the building.',
     rows: [
       { work: 'Legal advice', ai: 'Finds sources and prepares a draft', team: 'A lawyer checks the sources, writes the opinion and signs' },
-      { work: 'Contract changes', ai: 'Marks differences and suggests your wording', team: 'The lawyer accepts, changes or rejects each one' },
+      { work: 'Contract changes', ai: 'Marks differences, suggests wording', team: 'The lawyer accepts, changes or rejects it' },
       { work: 'Documents for the other side', ai: 'Ranks them and flags what may be privileged', team: 'A lawyer decides what is handed over' },
-      { work: 'Deadlines', ai: 'Suggests a date and shows how it was counted', team: 'A person confirms every date' },
+      { work: 'Deadlines', ai: 'Suggests a date and shows the count', team: 'A person confirms every date' },
       {
         work: 'Filing and meeting requests',
         ai: 'Files letters and books first meetings',
-        team: 'No approval needed. Your team can step in at any time',
+        team: 'No approval needed. Your team can step in',
       },
     ],
   },
@@ -666,7 +666,7 @@ export const legal: IndustryContent = {
       { name: 'Word and Outlook', text: 'Puts drafts and tracked changes where your lawyers already work' },
       { name: 'Matters and calendar', text: 'Reads cases, tasks and dates' },
       { name: 'Legal databases', text: 'Searches the laws and cases you have a licence for, where the provider allows it' },
-      { name: 'Time and billing', text: 'Reads hours, estimates and client rules' },
+      { name: 'Time and billing', text: 'Reads hours and client rules' },
       { name: 'Client messages', text: 'Sends updates by portal or email after a lawyer approves them' },
     ],
   },
@@ -733,7 +733,7 @@ export const legal: IndustryContent = {
     needs: [
       {
         kind: 'idea',
-        need: 'We have an idea, but no product yet.',
+        need: 'We have an idea, but no product.',
         answer: 'We start with the riskiest part, usually whether the AI gets the law right, and test it with real documents and a lawyer. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
@@ -781,7 +781,7 @@ export const legal: IndustryContent = {
   faq: {
     fit: [
       'One kind of document or question takes hours every week',
-      'Someone can decide on budget and access to your systems',
+      'Someone can decide on budget and system access',
       'Or you are building a legal product',
     ],
     notFit: 'You want AI to give legal advice with no lawyer checking it',
@@ -814,7 +814,7 @@ export const legal: IndustryContent = {
         a: 'Clear scans and common languages work well. Handwriting and poor copies need a second look, and the system tells you when it isn’t sure. We test it on your own documents first, so you know the error rate before you decide.',
       },
       {
-        q: 'How do you keep one client’s matter away from another team?',
+        q: 'How do you keep one client’s matter from another team?',
         a: 'The AI uses the same access rights as your document system. If you can’t open a file, you can’t get an answer from it either. Ethical walls work the same way, and each question and answer is recorded.',
         link: { label: 'See how we protect client data', hash: 'data' },
       },
@@ -824,7 +824,7 @@ export const legal: IndustryContent = {
         link: { label: 'See how we would start', hash: 'start' },
       },
       {
-        q: 'What does the first project cost, and how long does it take?',
+        q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many kinds of documents you include, and where the AI has to run. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
         link: { label: 'See How we work', route: 'how-we-work' },
       },
@@ -833,7 +833,7 @@ export const legal: IndustryContent = {
         a: 'You keep the code, the documentation and the test cases, and the system runs in your accounts. Your own team or another supplier can take it over, and we help with the handover.',
       },
       {
-        q: 'We are a legal tech startup. Do you build the product, or join our team?',
+        q: 'We are a legal tech startup. Do you build it, or join us?',
         a: 'Either. We can take the first version from design to launch, or add engineers who work in your tools and report to you. The code and the IP are yours. When you sign larger customers, such as law firms or company legal teams, we can also set the product up at each one.',
         link: { label: 'See how we help founders', hash: 'founders' },
       },
@@ -851,6 +851,6 @@ export const legal: IndustryContent = {
   overview: {
     who: 'Law firms and in-house legal teams',
     top: ['Contract review', 'E-discovery', 'Billing guidelines'],
-    same: { calls: 'Client intake', docs: 'Contract review', early: 'Court deadlines', data: 'Answers from your data' },
+    same: { calls: 'Client intake', docs: 'Contract review', early: 'Court deadlines', data: 'Answers from data' },
   },
 };

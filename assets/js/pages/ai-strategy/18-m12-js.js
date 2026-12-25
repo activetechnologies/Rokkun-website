@@ -102,9 +102,9 @@ $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',fun
 /* ===== compare ===== */
 (function(){var vs=$('#vs');if(!vs)return;
  var L=['Who does the work','AI experience','What you receive','Models tested on your cases','Vendor-led?','Sized for','Who owns the result'];
- var C=[['Consultants who hand over to others','Advisory, often outside the build','A strategy deck','Rarely','Often tied to alliance partners','Multi-year programmes','Often tied to their next phase'],
-  ['Engineers who start from your brief','Varies by project','A quote to build what you asked for','After the contract is signed','Often tied to their own platform','One project at a time','Often a licence you rent'],
-  ['A senior AI engineer, with a business analyst','Building AI for Bay Area startups whose product is AI','An investment case, a costed roadmap and a tested design','Yes, during the strategy','No. Partnered with TrustModel and Lyzr where independence matters','Growing enterprises, step by step','You: every output, and the code and IP when we build']];
+ var C=[['Consultants who hand over to others','Advisory, outside the build','A strategy deck','Rarely','Often tied to partners','Multi-year programmes','Often tied to a next phase'],
+  ['Engineers who start from your brief','Varies by project','A quote to build what you asked for','After the contract','Often tied to a platform','One project at a time','Often a licence you rent'],
+  ['A senior AI engineer, with a business analyst','Building AI for Bay Area startups whose product is AI','An investment case, a roadmap and a tested design','Yes, during the strategy','No. Partnered with TrustModel and Lyzr where independence matters','Growing enterprises, step by step','You: every output, and the code and IP when we build']];
  var box=$('#vsr');box.innerHTML=L.map(function(l,j){return '<div class="vs-r"><span>'+l+'</span><p><span class="ck">'+TK+'</span><span class="v">'+C[2][j]+'</span></p></div>'}).join('');
  var ps=$$('.vs-r p',box);
  var cn=2;function set(n){if(n===cn)return;cn=n;vs.classList.toggle('rk',n===2);
@@ -118,8 +118,8 @@ $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',fun
 /* ===== FAQ chat ===== */
 (function(){var ch=$('#ch');if(!ch)return;var t=$('#cht'),q=$('#chq');
  var Q=[{q:'Are we the right fit?',fit:1,a:'<h5>The right fit when</h5><ul><li><span class="ck">'+TK+'</span>A senior sponsor owns the outcome</li><li><span class="ck">'+TK+'</span>There is a business metric AI is expected to move</li><li><span class="ck">'+TK+'</span>The teams who run the process can commit time</li></ul><h5>Not the right fit when</h5><ul><li><span class="x">'+X+'</span>You want a specific tool implemented without diagnosis</li><li><span class="x">'+X+'</span>AI is the goal, rather than a measurable return</li><li><span class="x">'+X+'</span>Leadership can\'t take part in prioritisation</li></ul>'},
-  {q:'How long does it take?',a:'Typically 4–6 weeks, depending on scope and the number of processes involved.',l:['See how it works','#method']},
-  {q:'How is it priced?',a:'A fixed fee, agreed upfront after the first conversation. No open-ended billing.',l:['See how it works','#method']},
+  {q:'How long does it take?',a:'Typically 4–6 weeks, depending on scope and number of processes.',l:['See how it works','#method']},
+  {q:'How is it priced?',a:'A fixed fee, agreed after the first conversation. No open-ended billing.',l:['See how it works','#method']},
   {q:'How is this different from a workshop?',a:'A workshop produces ideas. This produces a decision: a prioritised portfolio, a tested design and an investment case.',l:['See the four phases','#method']},
   {q:'What do you need from us?',a:'An executive sponsor, access to the people who run the processes in scope, and existing data and reports. Everything is covered by NDA and our ISO 27001 controls.',l:['See what you leave with','#outcomes']},
   {q:'We already have pilots. Can you help?',a:'Yes. We assess whether each pilot is tied to a measurable outcome, what is blocking scale, and which deserve further investment.',l:['Find your starting point','#start']},

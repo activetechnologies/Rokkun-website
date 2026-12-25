@@ -152,6 +152,14 @@ for (const w of widths) {
         // the lead stands directly under its headline, on the same left edge (in the next step card it stands above the button)
         for (const t of leads) {
           if (!phone && t.closest('.st-side')) continue; // homepage: beside the headline, on the edge of the last column
+          // desktop, a headline above a full-width block: the lead stands on the right, over the last third, level with the headline's last line
+          if (!phone && t.parentElement!.matches('.st-head:not(.ks *)')) {
+            const box = t.parentElement!.getBoundingClientRect(), a = t.parentElement!.querySelector('h1, h2')!.getBoundingClientRect(), b = t.getBoundingClientRect();
+            if (b.left < box.left + box.width * 0.62) add('lead-right', t, `starts ${Math.round(b.left - box.left)}px from the left, should stand in the last third`);
+            if (Math.abs(a.bottom - b.bottom) > 12) add('lead-level', t, `ends ${Math.round(Math.abs(a.bottom - b.bottom))}px from the headline's last line`);
+            if (b.height > a.height + 60) add('lead-long', t, `${Math.round(b.height)}px high beside a ${Math.round(a.height)}px headline: shorten it`);
+            continue;
+          }
           const h = t.closest('section')!.querySelector('h1, h2:not(.phz-h)') ?? t.closest('.phz')?.querySelector('.phz-n button');
           if (!h || (!phone && t.closest('#contact')) || !(h.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
           const a = h.getBoundingClientRect(), b = t.getBoundingClientRect();

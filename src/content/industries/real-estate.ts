@@ -32,7 +32,7 @@ export const realEstate: IndustryContent = {
         help: 'AI compares site photos with the plan and prepares each payment request.',
       },
       {
-        title: 'Owners and investors',
+        title: 'Owners, investors',
         text: 'They wait weeks for reports, and miss dates hidden in old leases.',
         help: 'AI reads every lease and warns the right person months ahead.',
       },
@@ -45,8 +45,8 @@ export const realEstate: IndustryContent = {
         team: 'Sales and leasing',
         items: [
           {
-            name: 'Every enquiry answered',
-            headline: 'Reply in a minute, even on Sunday evening',
+            name: 'Enquiries answered',
+            headline: 'Reply in a minute, even on Sundays',
             today: 'Someone sees your listing on Sunday at nine and sends a question. Your office reads it on Monday at eleven. By then they have booked viewings with two other brokers.',
             build: 'an AI agent that answers by phone, WhatsApp, email and web chat.',
             steps: [
@@ -213,7 +213,7 @@ export const realEstate: IndustryContent = {
           },
           {
             name: 'Site progress',
-            headline: 'See the delay while there is still time to act',
+            headline: 'See the delay in time to act',
             today: 'The site report says 80% done. It said 80% last week too. The project manager walks the floors with a paper plan and finds that two bathrooms haven’t been started.',
             build: 'AI that compares site photos with the plan and the schedule.',
             steps: [
@@ -304,7 +304,7 @@ export const realEstate: IndustryContent = {
             },
           },
           {
-            name: 'Rent and late payments',
+            name: 'Rent, late payments',
             headline: 'Notice the missed rent on day two, and ask kindly',
             today: 'Rent arrives with the wrong reference, from a parent’s account or in two parts. Accounts sort it out by hand. Rent that is truly late is noticed after weeks, when it is already hard to repay.',
             build: 'AI that matches each payment and suggests how to follow up.',
@@ -345,7 +345,7 @@ export const realEstate: IndustryContent = {
             },
           },
           {
-            name: 'Tenants who may leave',
+            name: 'Tenants who may go',
             headline: 'Talk to the tenant before the notice arrives',
             today: 'A good tenant gives notice. You hear for the first time that the lift, the noise and two slow repairs had bothered them for a year. The unit is empty for three months.',
             build: 'AI that sees which tenants may not renew, and why.',
@@ -367,7 +367,7 @@ export const realEstate: IndustryContent = {
         ],
       },
       {
-        team: 'Buildings and investment',
+        team: 'Buildings, investment',
         items: [
           {
             name: 'Digital twin of a building',
@@ -476,7 +476,7 @@ export const realEstate: IndustryContent = {
         ],
       },
       {
-        team: 'Finance, HR and data',
+        team: 'Finance, HR, data',
         items: [
           {
             name: 'Bills and shared costs',
@@ -519,7 +519,7 @@ export const realEstate: IndustryContent = {
             },
           },
           {
-            name: 'Client checks and contracts',
+            name: 'Checks and contracts',
             headline: 'Get the papers right before the signing day',
             today: 'Every sale needs identity papers, proof of where the money comes from, permits and signatures. The office chases them by email. On the day, one page is missing and everyone goes home.',
             build: 'an AI agent that collects and checks the papers for each deal.',
@@ -539,8 +539,8 @@ export const realEstate: IndustryContent = {
             },
           },
           {
-            name: 'Answers from your data',
-            headline: 'Ask which buildings lose money, and hear why',
+            name: 'Answers from data',
+            headline: 'Ask which buildings lose money',
             today: 'Each office and building sends its own spreadsheet. “Occupied” means something different in each one. The quarterly report is ready three weeks after the quarter.',
             build: 'a data platform and an AI analyst that any manager can ask, in plain words.',
             steps: [
@@ -722,11 +722,11 @@ export const realEstate: IndustryContent = {
       { work: 'Property value', ai: 'Suggests a range and shows similar sales', team: 'The valuer sets the value and signs' },
       {
         work: 'Contractors and costs',
-        ai: 'Compares bids and suggests who can do the job',
+        ai: 'Compares bids and suggests a supplier',
         team: 'Your manager chooses, and approves costs above your limit',
       },
-      { work: 'Leases and contracts', ai: 'Finds dates and unusual terms', team: 'Your lawyer or manager confirms what they mean' },
-      { work: 'Viewings and simple questions', ai: 'Answers and books them', team: 'No approval needed. Your team can step in at any time' },
+      { work: 'Leases and contracts', ai: 'Finds dates and unusual terms', team: 'Your lawyer or manager confirms them' },
+      { work: 'Viewings and simple questions', ai: 'Answers and books them', team: 'No approval needed. Your team can step in' },
     ],
   },
   systems: {
@@ -735,7 +735,7 @@ export const realEstate: IndustryContent = {
     items: [
       { name: 'CRM', text: 'Reads buyers, sellers, tenants and notes' },
       { name: 'Listing sites', text: 'Reads enquiries, and sends each approved listing to the sites you use' },
-      { name: 'Property management', text: 'Reads units, contracts, rent and repairs' },
+      { name: 'Property management', text: 'Reads units, contracts and rent' },
       { name: 'Accounts', text: 'Reads invoices and payments' },
       { name: 'Building systems', text: 'Reads meters, heating, lifts and doors where you have them' },
       { name: 'Plans and documents', text: 'Reads leases, drawings, permits and photos, also as scans' },
@@ -812,7 +812,7 @@ export const realEstate: IndustryContent = {
     needs: [
       {
         kind: 'idea',
-        need: 'We have an idea, but no product yet.',
+        need: 'We have an idea, but no product.',
         answer: 'We start with the riskiest part, usually the AI, and prove it on real listings, leases or building data. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
@@ -851,7 +851,7 @@ export const realEstate: IndustryContent = {
       },
       { title: 'We build the AI and the software', text: 'One company for the website, the tenant app, the building data and the AI inside them.' },
       {
-        title: 'Fair to every applicant',
+        title: 'Fair to applicants',
         text: 'Checks for equal treatment, staff approval and a record of every AI suggestion are part of the first version. We are ISO 27001 certified.',
       },
       { title: 'It belongs to you', text: 'You own the code and the documentation, and your own team can run it and change it.' },
@@ -860,7 +860,7 @@ export const realEstate: IndustryContent = {
   faq: {
     fit: [
       'One task costs your teams hours every week',
-      'Someone can decide on budget and access to your systems',
+      'Someone can decide on budget and system access',
       'Or you are building a property product',
     ],
     notFit: 'You want AI to choose tenants without a person',
@@ -893,11 +893,11 @@ export const realEstate: IndustryContent = {
         link: { label: 'See what AI does and what people decide', hash: 'decides' },
       },
       {
-        q: 'Our leases are old scans with handwritten changes. Can AI read them?',
+        q: 'Our leases are old scans. Can AI read them?',
         a: 'Mostly. Clear scans work well, and handwriting and poor copies need a person to look twice. The AI shows the page behind each fact and tells you when it isn’t sure. We test it on 50 of your own leases first, so you know the error rate before you decide.',
       },
       {
-        q: 'We use a large property system already. Can you work with it?',
+        q: 'We use a large property system. Can you work with it?',
         a: 'Usually. Some vendors offer a standard connection, sometimes for a fee, and others allow daily exports. We check this first. Where a vendor’s own AI does the job, we’ll tell you to use it.',
         link: { label: 'See what we connect to', hash: 'systems' },
       },
@@ -916,7 +916,7 @@ export const realEstate: IndustryContent = {
         link: { label: 'See how we would start', hash: 'start' },
       },
       {
-        q: 'What does the first project cost, and how long does it take?',
+        q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many offices, buildings or languages you need, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
         link: { label: 'See How we work', route: 'how-we-work' },
       },
@@ -925,7 +925,7 @@ export const realEstate: IndustryContent = {
         a: 'You keep the code, the documentation and the test cases, and the system runs in your accounts. Your own team or another supplier can take it over, and we help with the handover.',
       },
       {
-        q: 'We are a proptech startup. Do you build the product, or join our team?',
+        q: 'We are a proptech startup. Do you build it, or join us?',
         a: 'Either. We can take the first version from design to launch, or add engineers who work in your tools and report to you. The code and the IP are yours. When you sign larger customers, such as owners, developers or agent networks, we can also set the product up at each one.',
         link: { label: 'See how we help founders', hash: 'founders' },
       },
@@ -943,6 +943,6 @@ export const realEstate: IndustryContent = {
   overview: {
     who: 'Brokers, builders and managers',
     top: ['Lead follow-up', 'Site progress', 'Repair requests'],
-    same: { calls: 'Every enquiry answered', docs: 'Reading leases', early: 'Site progress', data: 'Answers from your data' },
+    same: { calls: 'Enquiries answered', docs: 'Reading leases', early: 'Site progress', data: 'Answers from data' },
   },
 };

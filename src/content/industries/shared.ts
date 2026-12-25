@@ -79,5 +79,5 @@ export const shared = {
       start: 'How we would start', founders: 'For founders', rokkun: 'Why Rokkun', faq: 'Questions',
     },
   },
-  closing: { eyebrow: 'Your next step', note: 'A 30-minute conversation with a senior engineer. No proposal, no commitment.' },
+  closing: { eyebrow: 'Your next step', note: 'A 30-minute call with a senior engineer. No commitment.' },
 };
