@@ -111,7 +111,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common factory questions', lead: 'Small plants, old machines, jobs, data and safety.',
+    eyebrow: 'Questions', title: 'Common factory questions',
     items: [
       { q: 'Is AI worth it for a small manufacturer?', a: 'It can be, for one clear task. Reading orders or checking one product by camera can pay back in a plant with 50 people. A plan to use AI everywhere rarely does. Ask what the problem costs you a year, and do not spend more than that on solving it.' },
       { q: 'Do we need new machines?', a: 'Rarely. Cameras and clamp-on sensors work beside old machines, and many controllers can be read without changing their program. What you may need is a network connection on the shop floor and one computer in the plant.' },

@@ -12,8 +12,6 @@ export default function Problem() {
           </span>
           <h2 className="h2 kt">{c.problem.theProductGrewThe}
           </h2>
-          <p className="ld rv st-lead">{c.problem.mostFoundersAndCTOs}
-          </p>
         </div>{" "}
         <div className="stk" id="stk">
           <article className="sc" style={{ "--i": "0" }}>

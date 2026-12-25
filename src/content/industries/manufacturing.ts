@@ -14,7 +14,6 @@ export const manufacturing: IndustryContent = {
   },
   problem: {
     heading: 'Your factory makes parts, but small delays eat up the day.',
-    intro: 'These are the everyday tasks that slow each of your teams down today. Under each one you can see the part that AI can take over, so your people have more time for everything else.',
     cards: [
       {
         title: 'Supervisors',

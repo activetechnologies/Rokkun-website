@@ -24,7 +24,6 @@ export const content = {
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
       theRoadmapIsReady: "Your roadmap is ready, but the team you need to build it is not.",
-      foundersAndEngineeringLeads: "Founders and engineering leads usually come to us at one of these four points. See which one sounds most like where your team is now, and where we would start with you.",
       everySeniorHireTakes: "Every senior hire takes a quarter",
       sourcingInterviewsNoticePeriods: "Sourcing, interviews, notice periods and onboarding. The roadmap you raised for waits months for each seat.",
       whereWeStart: "Where we start",
@@ -55,12 +54,12 @@ export const content = {
     build: {
       whatWeBuild: "What we build",
       theWorkOurTeams: "The kinds of work that our remote teams take on for startups.",
-      fromAIFeaturesAnd: "It runs from AI features and mobile apps to the data and cloud underneath them. Open any piece below to see what the team builds, what you get and where AI helps us do it.",
+      fromAIFeaturesAnd: "It runs from AI features and mobile apps to the data and cloud underneath them.",
     },
     team: {
       shapeYourTeam: "Shape your team",
       aTeamShapedAround: "A team that is shaped around the product you are building.",
-      pickWhatIsOn: "Pick what is on your roadmap to see a sample team for it. Each of these teams pairs senior engineers with AI agents, and you stay in charge and lead the work day to day.",
+      pickWhatIsOn: "Each of these teams pairs senior engineers with AI agents, and you stay in charge and lead the work day to day.",
       whatIsOnYour: "What is on your roadmap",
       addAIToYour: "Add AI to your product",
       shipTheMVP: "Ship the MVP",
@@ -95,7 +94,7 @@ export const content = {
     hours: {
       timeZones: "Time zones",
       yourHoursOverlapped: "Your hours, overlapped.",
-      ourEngineersInBengaluru: "Our engineers in Bengaluru shift their day to meet yours. Pick your city to see a sample day.",
+      ourEngineersInBengaluru: "Our engineers in Bengaluru shift their day to meet yours.",
       cities: "Cities",
       sanFrancisco: "San Francisco",
       uSWest: "US West",
@@ -169,7 +168,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups that have grown their engineering teams with us.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
+      intro: "We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -208,7 +207,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouAddEngineers: "Before you add engineers to your team.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       yourRoadmapNeedsMore: "Your roadmap needs more senior engineers than you can hire in time",
       youWantEngineersInside: "You want engineers inside your team, not a project handed over",
@@ -277,7 +275,7 @@ export const content = {
 export const offer = {
   eyebrow: "What we do",
   title: "Three ways to grow your engineering team together with us.",
-  lead: "Add engineers to your own squads, hand over a whole product area to a dedicated team, or build your own centre in India with us. Pick one to see how it works day to day.",
+  lead: "Add engineers to your own squads, hand over a whole product area to a dedicated team, or build your own centre in India with us.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

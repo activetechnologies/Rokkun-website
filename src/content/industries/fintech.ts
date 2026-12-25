@@ -14,7 +14,6 @@ export const fintech: IndustryContent = {
   },
   problem: {
     heading: 'Checks take time, and they keep your good customers waiting.',
-    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Onboarding teams',

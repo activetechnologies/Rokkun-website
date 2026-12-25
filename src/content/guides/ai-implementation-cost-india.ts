@@ -111,7 +111,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common cost questions', lead: 'Small budgets, chatbots, hiring, data law and what we charge.',
+    eyebrow: 'Questions', title: 'Common cost questions',
     items: [
       { q: 'What can we get for under ₹5 lakh?', a: 'One clear task with clean data and a person who checks the result. Good examples are sorting enquiries, reading one type of invoice, or searching your own documents. Leave out the connection to every other system until the first task works.' },
       { q: 'How much does an AI chatbot cost in India?', a: 'Published prices run from about ₹3 lakh to ₹8 lakh for a small business. The price rises when the chatbot has to look up orders, take payments or speak several languages, because each of those needs a connection and tests.' },

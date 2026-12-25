@@ -464,7 +464,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouScale: "Before you scale.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       atLeastOneUse: "At least one use case has proved its return",
       moreTeamsWantAI: "More teams want AI in their work",

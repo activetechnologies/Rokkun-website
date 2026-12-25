@@ -53,7 +53,7 @@ export const content = {
     certs: {
       certificationsAndCompliance: "Certifications and compliance",
       whatWeHoldWhat: "What we hold, what we meet and which frameworks we follow.",
-      threeDifferentPromisesKept: "These are three different promises, and we keep them apart on purpose. Pick where your users are to see which rules apply to you, and what we do to help you meet them.",
+      threeDifferentPromisesKept: "These are three different promises, and we keep them apart on purpose.",
       whereAreYourUsers: "Where are your users?",
       everywhere: "Everywhere",
       india: "India",
@@ -235,7 +235,6 @@ export const content = {
     faq: {
       questionsBuyersAsk: "Questions buyers ask",
       beforeYouShareYour: "Before you share your data with us.",
-      straightAnswersToWhat: "Straight answers to what security and procurement teams ask before they sign.",
       stillHaveAQuestion: "Still have a question? Ask our security lead",
     },
     contact: {

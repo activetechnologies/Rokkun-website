@@ -13,8 +13,6 @@ export default function Catch() {
           </span>
           <h2 className="h2 kt">{c.catch.everyBugGetsCaught}
           </h2>
-          <p className="ld rv st-lead">{c.catch.pickABugSee}
-          </p>
         </div>{" "}
         <OpenRows>
 <OpenRow group="catch-1" n="01" title={c.catch.aDiscountCodeIs} tag={c.catch.hospitality} open>

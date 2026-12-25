@@ -9,6 +9,5 @@ export const caseStudies: CaseStudiesProps = {
   id: 'proof',
   eyebrow: c.caseStudies,
   title: c.title,
-  intro: c.intro,
   cases: storiesFor('put-ai-to-work'),
 };

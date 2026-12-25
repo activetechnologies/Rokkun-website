@@ -24,7 +24,6 @@ export const content = {
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
       shippingGotFasterTesting: "Shipping got much faster with AI. Testing did not keep up.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       customersFindTheBugs: "Customers find the bugs first",
       everyReleaseIsFollowed: "Every release is followed by support tickets and a hotfix. Your team hears about bugs from the people paying you.",
       whereWeStart: "Where we start",
@@ -51,12 +50,11 @@ export const content = {
     build: {
       whatWeBuild: "What we build",
       theTestingWorkStartups: "The testing work that startups bring to us, piece by piece.",
-      fromTheFirstAutomated: "It runs from the first automated journey to evaluations for your AI features. Open any piece below to see what we build, what your team gets and where AI helps us do it.",
+      fromTheFirstAutomated: "It runs from the first automated journey to evaluations for your AI features.",
     },
     catch: {
       whereBugsGetCaught: "Where bugs get caught",
       everyBugGetsCaught: "Every bug gets caught in the end. The question is by whom.",
-      pickABugSee: "Pick a bug from the list below. You will see who finds it today, where we would catch it instead, and the exact test that does the work before your customers ever see it.",
       bugs: "Bugs",
       aDiscountCodeIs: "A discount code is ignored at checkout",
       hospitality: "Hospitality",
@@ -194,7 +192,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups that have testing built into the way that they ship.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
+      intro: "We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -233,7 +231,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBringIn: "Before you bring in a QA partner.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       customersFindBugsBefore: "Customers find bugs before your team does",
       releasesWaitOnA: "Releases wait on a manual check, or on one person",

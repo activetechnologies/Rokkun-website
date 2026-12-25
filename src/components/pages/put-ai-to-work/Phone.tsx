@@ -201,13 +201,15 @@ function Proof() {
   return (
     <Section id="proof">
       <i className="st-arr" aria-hidden="true" />
-      <Head eyebrow={p.caseStudies} title={p.title} lead={p.intro} />
+      <Head eyebrow={p.caseStudies} title={p.title} />
       <Deck look="names" className="ph-cd" label={p.caseStudies} items={storiesFor('put-ai-to-work').map((x) => ({
         name: x.name, tab: x.name,
         body: (
           <article className="ph-cs">
-            <div className="ph-shot in" aria-hidden="true"><Shot id={x.shot!} /></div>
-            <p className="ph-csr in"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
+            <div className="ph-top in">
+              <div className="ph-shot" aria-hidden="true"><Shot id={x.shot!} /></div>
+              <p className="ph-csr"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
+            </div>
             <h3 className="in">{x.title}</h3>
             <p className="in">{x.text}</p>
             {x.did!.rows.map((r) => <div className="ph-did in" key={r.name}><p className="pk-lb">{x.did!.label}</p><p><b>{r.name}.</b> {r.how}</p></div>)}
