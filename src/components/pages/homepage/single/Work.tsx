@@ -11,6 +11,16 @@ const zoneScores = [[c.work.zone1, c.work.score1], [c.work.zone2, c.work.score2]
 const caseNotes = [[c.work.sendThePlanSummary, c.work.done], [c.work.callAboutMarchPayment, c.work.today], [c.work.reviewAffordability, c.work.s12April]];
 const matches = [[c.work.candidate118Name, c.work.match118], [c.work.candidate073Name, c.work.match073], [c.work.candidate142Name, c.work.match142], [c.work.candidate009Name, c.work.match009], [c.work.candidate211Name, c.work.match211]];
 
+/** On phones the result stands in the picture, beside the drawing, so the section fits one screen; elsewhere it is hidden there. */
+const Result = ({ figure, words }: { figure: string; words: string }) => (
+  <p className="rs">
+    <b>{figure}
+    </b>
+    <em>{words}
+    </em>
+  </p>
+);
+
 export default function Work() {
   return (
     <section className="cs" id="work" aria-labelledby="csh">{" "}
@@ -70,6 +80,7 @@ export default function Work() {
               <div className="pc">
                 <div className="zm">
                   <div className="sc" aria-hidden="true">
+                    <Result figure={c.work.s15To11} words={c.work.defectivePartsWithinSix} />
                     <div className="ig">
                       <p>
                         <b>{c.work.press07}
@@ -134,6 +145,7 @@ export default function Work() {
               <div className="pc">
                 <div className="zm">
                   <div className="sc" aria-hidden="true">
+                    <Result figure={c.work.s40} words={c.work.lowerRunningCost} />
                     <div className="ig">
                       <p>
                         <b>{c.work.paymentPlan}
@@ -226,6 +238,7 @@ export default function Work() {
               <div className="pc">
                 <div className="zm">
                   <div className="sc" aria-hidden="true">
+                    <Result figure={c.work.s95} words={c.work.companiesFoundWithinAWeek} />
                     <div className="ig">
                         <p>
                           <b>{c.work.candidate118}
