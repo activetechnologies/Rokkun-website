@@ -116,7 +116,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where the figures on AI agents and prices here come from', lead: 'The share of cancelled projects is a forecast and not a count. Prices are what suppliers publish about themselves, and nobody has checked them independently. Use them as a guide.',
+    eyebrow: 'Sources', title: 'Where the figures on AI agents and prices here come from', lead: 'The share of cancelled projects is a forecast. Prices are what suppliers publish about themselves, and nobody has checked them independently. Use them as a guide.',
     items: [
       { by: 'Gartner, 25 June 2025', what: 'Press release: over 40% of agentic AI projects will be canceled by end of 2027.' },
       { by: 'Suppliers in India', what: 'Price lists for AI agents, April and November 2026: build prices, monthly costs and yearly upkeep.' },

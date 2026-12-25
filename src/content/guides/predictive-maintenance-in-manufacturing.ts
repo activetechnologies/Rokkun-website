@@ -121,6 +121,7 @@ export const guide: GuideContent = {
       { q: 'How much data do we need?', a: 'For alarms at fixed limits, a few weeks of normal running is a start. For a model that predicts one kind of failure, that failure should be in your records several times, with the readings before it. Without that, start with monitoring and let the history build up.' },
       { q: 'What if it gives false alarms?', a: 'It will give some. Agree before the project how many a month your team accepts, and count them. If people stop believing the warnings, the system is worth nothing, so we would rather miss a doubtful case at first than send one warning too many.' },
       { q: 'Does it work on a 20-year-old machine?', a: 'Usually, yes. Clamp-on vibration, temperature and current sensors do not need the controller. Older machines are often the better candidates, because they fail more often and leave more to learn from.' },
+      { q: 'Can the data stay in the plant?', a: 'Yes. The readings and the model can run on one computer on site. The cloud helps when several plants share a model or when your team wants to look at the machine from elsewhere.' },
       { q: 'Does it replace our maintenance team?', a: 'No. A model says that something is changing and how fast. Your team knows what to open, what to order, and whether last week’s repair explains the reading. Bring them in when you choose the machine.' },
     ],
   },

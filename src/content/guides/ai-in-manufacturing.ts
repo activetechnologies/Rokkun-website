@@ -69,7 +69,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'check', id: 'first', chapter: 'Check your idea', eyebrow: 'First project check', title: 'Is your idea a good first AI project? Tick what is true',
+      type: 'check', id: 'first', chapter: 'Check your idea', eyebrow: 'First project check', title: 'Is your idea a good first AI project? Tick what is true today',
       lead: 'Take one idea at a time and compare the scores. The best first project is seldom the most impressive one. It is small, somebody wants it, and its result can be counted.',
       items: [
         { text: 'It costs us money every week', help: 'In scrap, stops, hours or late orders.', gap: 'Put a rupee figure on the problem, even a rough one.' },
@@ -102,7 +102,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'See it in a real plant, and go deeper into two of the uses',
-      lead: 'The case study shows how camera AI cut defective parts for a manufacturer. The two guides help you with machine failures and with the budget for any other use of AI in your plant.',
+      lead: 'The case study shows how camera AI cut defective parts at a manufacturer. The two guides help you with machine failures and with the budget for any other use of AI.',
       items: [
         { name: 'Case study: camera AI on moulding presses', text: 'Defective parts fell from 15% to 11% within six months.', to: 'case-press-monitoring' },
         { name: 'Predictive maintenance in manufacturing', text: 'Which machines suit it, sensors, and a payback calculator.', to: 'guide-predictive-maintenance-in-manufacturing' },
@@ -117,6 +117,7 @@ export const guide: GuideContent = {
       { q: 'Do we need new machines?', a: 'Rarely. Cameras and clamp-on sensors work beside old machines, and many controllers can be read without changing their program. What you may need is a network connection on the shop floor and one computer in the plant.' },
       { q: 'Will AI replace our people?', a: 'In the uses above it takes over looking, typing and searching. People still decide what happens to a doubtful part and fix the machine. Tell your team early what will change, because they know the odd cases that the AI has to learn.' },
       { q: 'Does our production data leave the plant?', a: 'It does not have to. Camera inspection usually runs on a computer next to the line, since it has to answer in a fraction of a second. For other uses, agree in the contract where data is kept and that it is not used to train models for others.', link: { label: 'See private and sovereign AI', to: 'private-and-sovereign-ai' } },
+      { q: 'Who should lead the project?', a: 'Someone from production who owns the number, with support from IT and an engineer who knows the line. When IT leads alone, the result often works in a test and is then ignored on the shift.' },
       { q: 'What is agentic AI in manufacturing?', a: 'It means AI that carries out several steps by itself, for example noticing a late delivery, checking stock, and preparing a changed plan for approval. It is useful in planning and purchasing. We would not let it change machine settings without a person.', link: { label: 'Read the guide to AI agents', to: 'guide-ai-agents-for-business' } },
     ],
   },

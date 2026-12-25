@@ -39,7 +39,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'examples', chapter: 'Examples', eyebrow: 'Digital twin examples', title: 'Digital twin examples in manufacturing with published results',
+      type: 'table', id: 'examples', chapter: 'Examples', eyebrow: 'Digital twin examples', title: 'Digital twin examples in manufacturing, with their results',
       lead: 'We looked for plants that published figures and list what each one reported. The last column says how far you can trust the number, which most lists of examples leave out.',
       head: ['Plant', 'What the twin covers', 'What was reported', 'Keep in mind'], strong: 2,
       rows: [
@@ -52,7 +52,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'table', id: 'uses', chapter: 'Uses by industry', eyebrow: 'Applications', title: 'What a first twin could do in six kinds of Indian factories',
-      lead: 'These are our own suggestions to start a discussion in your plant. They are not client results. Each one is small enough for a single machine and ends in a decision someone makes.',
+      lead: 'These are our own suggestions to start a discussion, and not client results. Each one is small enough for a single machine and ends in a decision that someone makes.',
       head: ['Factory', 'First twin', 'The decision it helps with'], strong: 0,
       rows: [
         { cells: ['Auto components', 'A press or CNC machine', 'When to change the tool'] },
@@ -117,7 +117,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where the definitions and examples in this guide come from', lead: 'We left out examples that only a seller of digital twins has published. Even so, the results below are single cases, and none of them promises the same result in your plant.',
+    eyebrow: 'Sources', title: 'Where the definitions and examples in this guide come from', lead: 'We left out examples that only a seller of digital twins has published. Even so, these results are single cases, and none of them promises the same result in your plant.',
     items: [
       { by: 'ISO 23247-1:2021', what: 'Digital twin framework for manufacturing, overview and general principles. The definition in this guide is our plain wording.' },
       { by: 'IFAC-PapersOnLine, 2018', what: 'Digital Twin in manufacturing: A categorical literature review and classification, by Kritzinger and others.' },

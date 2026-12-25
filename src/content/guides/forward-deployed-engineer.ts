@@ -29,7 +29,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'table', id: 'roles', chapter: 'Compare the roles', eyebrow: 'FDE and other roles', title: 'Forward deployed engineer, solutions engineer or consultant?',
-      lead: 'The titles overlap, and companies use them loosely. Ask two questions about each candidate: do they write code that stays in use, and do they answer for the customer’s result?',
+      lead: 'The titles overlap, and companies use them loosely. Ask two questions about a role: does the person write code that stays in use, and do they answer for the result?',
       head: ['Role', 'Main job', 'Writes code that stays', 'Works until'], strong: 0,
       rows: [
         { cells: ['Forward deployed engineer', 'Makes the product work at one customer', 'Yes', 'The customer has a result'] },
@@ -120,6 +120,7 @@ export const guide: GuideContent = {
       { q: 'Can the work be done remotely?', a: 'A large part of it. Set-up, connectors and tests work well from a distance if the customer gives access. Plan visits for the start, for the first days of use and for difficult meetings. Some customers, such as banks, may insist on more.' },
       { q: 'When is the best time to hire the first one?', a: 'After you have taken a few customers live yourselves. The founders and first engineers learn what goes wrong, and that becomes the job description. If you hire earlier, the new person has nothing to repeat.' },
       { q: 'How do you measure their work?', a: 'By days from signing to first real use, by how many people at the customer use the product after three months, and by how much of the work could be used again. Hours at the customer say little.' },
+      { q: 'Who owns the code they write for a customer?', a: 'Settle it in the contract before the first line is written. The usual split: connectors and extensions that can be used again belong to you, and the customer owns their data and settings. When we do the work, you own all of it.' },
       { q: 'Is it the same as consulting?', a: 'It is close, and that is the risk. A consultant is paid for the work at one customer. A forward deployed engineer should make the next deployment shorter. If that does not happen, you are running a service business without having decided to.' },
     ],
   },
