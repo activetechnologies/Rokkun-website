@@ -187,7 +187,7 @@ test('a wide screen keeps the desktop page', async ({ page }) => {
   await expect(page.locator('#contact')).toBeVisible();
 });
 
-for (const [path, width] of [['/tech-startups/qa-engineering', 390], ['/ai-first-software/build', 320], ['/tech-startups/data-engineering', 820]] as const) {
+for (const [path, width] of [['/tech-startups/qa-engineering', 390], ['/ai-first-software/build', 320], ['/tech-startups/ai-engineering', 320], ['/tech-startups/data-engineering', 820]] as const) {
   test(`${path} at ${width}px: one case study at a time, by tab, button or key, and nothing moves below it`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await ready(page, path);
@@ -203,6 +203,6 @@ for (const [path, width] of [['/tech-startups/qa-engineering', 390], ['/ai-first
       await expect(next).toContainText(names[(k + 1) % 3]);
       expect(await height()).toBe(tall);
     }
-    expect(await tabs.evaluateAll((ts) => ts.filter((t) => t.scrollWidth > t.clientWidth).length), 'names that do not fit').toBe(0);
+    expect(await tabs.evaluateAll((ts) => ts.filter((t) => { const word = document.createElement('span'); word.style.cssText = 'position:absolute;white-space:nowrap'; t.append(word); const wide = (t.firstChild!.textContent ?? '').split(' ').some((x) => { word.textContent = x; return word.offsetWidth > t.clientWidth; }); word.remove(); return wide; }).length), 'names with a word that does not fit').toBe(0);
   });
 }

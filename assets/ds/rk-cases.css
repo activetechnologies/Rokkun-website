@@ -98,7 +98,7 @@ html body section .rkc-cv.rkc-sh::after{display:none}
 .rkc .rkc-a .rkc-cv{min-height:260px;padding:20px}
 html body section .rkc-a .rkc-cv.rkc-sh{flex:none;height:260px;min-height:0;border-bottom:1px solid rgba(23,44,80,.1)}
 @media (min-width:641px){html body section .rkc-a .rkc-cv.rkc-sh{height:360px}.rkc .rkc-ts button{font-size:18px}.rkc .rkc-nx{padding-inline:32px}.rkc .rkc-a .rkc-b.rkc-b{padding:24px 32px 32px}}
-@media (max-width:359px){.rkc .rkc-ts button{padding-inline:2px;font-size:13px}}
+@media (max-width:359px){.rkc .rkc-ts button{padding-inline:0;font-size:13px;letter-spacing:-.02em}}
 .rkc .rkc-a .rkc-art{transform:translateY(-104px)}
 .rkc .rkc-a .rkc-lg{width:150px;height:48px}
 .rkc .rkc-a .rkc-ms p{padding-top:14px}
