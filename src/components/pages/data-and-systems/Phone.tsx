@@ -1,6 +1,6 @@
 /* data-and-systems: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/data-and-systems.ts. */
 import { content, logLines, signCounts } from '@/content/pages/data-and-systems';
-import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Tick, Ticks, Why } from '@/components/phone/kit';
+import { Deck, Dock, Faq, Go, Head, Hero, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Tick, Why } from '@/components/phone/kit';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
@@ -86,8 +86,8 @@ function OfferSection() {
     <Section id="offer" tone="sky">
       <Head eyebrow={o.whatWeDo} title={o.threeOfferingsTogether} lead={o.weRecommendTheMix2} />
       <Sheets items={items.map((x) => ({
-        name: x.name, picture: x.picture,
-        body: <Offer title={x.title} text={x.text} chips={[[o.builtWith, x.tools]]} link={x.link}><p className="pk-lb">{o.youGet}</p><p className="ph-gt">{x.get}</p><Drawers items={[{ q: o.weDeliver, a: <Ticks items={x.points} /> }]} /></Offer>,
+        name: x.name,
+        body: <Offer picture={x.picture} title={x.title} text={x.text} chips={[[o.builtWith, x.tools]]} link={x.link} note={x.get} label={o.weDeliver} points={x.points} />,
       }))} />
       <div className="pk-tx ph-lk">
         <p><b>{o.vendorNeutral}</b> {o.weRecommendThePlatform}</p>

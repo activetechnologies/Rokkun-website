@@ -49,7 +49,7 @@ export const industryPlan = page(
     { kind: 'css', src: `css/${DIR}/industry-m.css`, media: PHONE },
   ],
   [{ kind: 'layout', variant: 'desktop' }, { kind: 'layout', variant: 'mobile' }, { kind: 'loader' }],
-  [`js/${DIR}/industry.js`, 'ds/rk-pop.js', 'ds/rk-about-m.js', `js/${DIR}/industry-m.js`, `js/${DIR}/bento.js`],
+  [`js/${DIR}/industry.js`, 'ds/rk-pop.js', 'ds/rk-about-m.js', `js/${DIR}/industry-m.js`, `js/${DIR}/bento.js`, 'ds/st-bento.js'],
 );
 
 export const overviewPlan = page(
