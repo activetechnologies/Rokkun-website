@@ -155,3 +155,20 @@ test('every project has its written story: a title, an opening, three passages a
     await expect(page.locator('#project h3')).toHaveCount(3);
   }
 });
+
+test('the project in short: three closed rows, one open at a time; the next story in its own light blue band', async ({ page }) => {
+  await page.goto('/insights/case-studies/background-checks');
+  const rows = page.locator('.ks-rows button');
+  await expect(rows).toHaveCount(3);
+  await expect(page.locator('.ks-rows [aria-expanded=true]')).toHaveCount(0);
+  await expect(page.locator('#ks-p1')).toBeHidden();
+  await rows.nth(1).click();
+  await expect(page.locator('#ks-p1')).toBeVisible();
+  await rows.nth(2).click();
+  await expect(page.locator('#ks-p2')).toBeVisible();
+  await expect(page.locator('#ks-p1')).toBeHidden();
+  await rows.nth(2).click();
+  await expect(page.locator('.ks-rows [aria-expanded=true]')).toHaveCount(0);
+  await expect(page.locator('#next')).toHaveCSS('background-color', 'rgb(228, 237, 255)');
+  await expect(page.locator('#next .btn')).toHaveAttribute('href', /^\/insights\/case-studies\/.+/);
+});

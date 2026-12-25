@@ -3,6 +3,14 @@
   'use strict';
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
+  /* the project in short: rows that open, one at a time */
+  all('.ks-rows button').forEach(function (b, i, rows) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      rows.forEach(function (x) { var on = open && x === b; x.setAttribute('aria-expanded', String(on)); x.closest('li').classList.toggle('on', on); });
+    });
+  });
+
   /* the filters: client, industry and offering. An option shows how many projects it would leave; without any it is left out.
      The address keeps the choice (?client=startup&industry=healthcare&offering=ai-engineering), so a view can be shared */
   var grid = document.querySelector('.ks-g');
