@@ -47,7 +47,7 @@
 .pm-tg>div{display:flex;align-items:flex-end;gap:4px;height:56px;border-bottom:1px solid var(--t4)}
 .pm-tg>div>i{position:relative;flex:1;height:100%}
 .pm-tg>div>i>i{position:absolute;inset:0;background:var(--t4);transform:scaleY(var(--h));transform-origin:50% 100%;transition:transform .7s var(--E) calc(var(--i)*30ms),opacity .4s calc(var(--i)*30ms)}
-.pm-tg>.time>i>i{inset:24px 0}
+.pm-tg>.time>i>i{transform:scaleY(.5)}
 [data-step="1"] .time>i>i{opacity:.25}
 [data-step="1"] .time>i:first-child>i{opacity:1;background:#2456DE}
 /* fits: the outline is what the team needs, the block is what it gets */
@@ -64,6 +64,7 @@
 .pm-ly .pk-t small{flex:none;width:22px;font-size:13px;color:var(--mut)}
 .pm-ly .pm-ui{margin-top:20px;min-height:236px}
 .pm-ly .pk-p>.pk-ul{margin-top:8px}
+.pm-ly .pk-ul .pk-tk{background:var(--card)}
 .pm-ly .pk-ul li:last-child{border:0;padding-bottom:0}
 
 /* the foundations: blocks laid under the software, one with every step */
@@ -74,7 +75,7 @@
 .pm-wall li>span{position:relative;transition:color .3s}
 :is([data-step="0"] .pm-wall li:nth-child(1),[data-step="1"] .pm-wall li:nth-child(-n+2),[data-step="2"] .pm-wall li:nth-child(-n+3),[data-step="3"] .pm-wall li:nth-child(-n+4),[data-step="4"] .pm-wall li:nth-child(-n+5),[data-step="5"] .pm-wall li)::before{opacity:1;transform:none}
 :is([data-step="0"] .pm-wall li:nth-child(1),[data-step="1"] .pm-wall li:nth-child(-n+2),[data-step="2"] .pm-wall li:nth-child(-n+3),[data-step="3"] .pm-wall li:nth-child(-n+4),[data-step="4"] .pm-wall li:nth-child(-n+5),[data-step="5"] .pm-wall li)>span{color:#fff}
-.pm-wall .app{display:grid;grid-template-columns:2fr 3fr;grid-template-rows:10px 1fr;gap:4px;width:56%;height:84px;margin:4px auto;padding:6px;border:1px dashed var(--t4);transition:background-color .5s}
+.pm-wall .app{display:grid;grid-template-columns:2fr 3fr;grid-template-rows:10px 1fr;gap:4px;width:56%;height:84px;margin:16px auto 4px;padding:6px;border:1px dashed var(--t4);transition:background-color .5s}
 .pm-wall .app i{background:var(--t2);opacity:.5;transition:opacity .5s,background-color .5s}
 .pm-wall .app i:first-child{grid-column:1/-1}
 [data-step="5"] .pm-wall .app{border-style:solid;border-color:#2456DE}
@@ -83,7 +84,7 @@
 .pm-fd .pk-p{min-height:148px}
 
 /* Rokkun beside the alternatives */
-.pm-cl{margin-bottom:8px}
+.pk-m .pm-cl+.pk-dk.cmp{margin-top:12px}
 .pm-vt{background:linear-gradient(var(--t1),var(--t1)) 100% 0/54% 100% no-repeat}
 .pm-vt>div{display:grid;grid-template-columns:46% 54%;padding-bottom:18px;border-top:1px solid var(--ln)}
 .pm-vt h3{grid-column:1/-1;padding:16px 0 10px 16px;font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:var(--mut)}
@@ -95,14 +96,8 @@
 .pm-vt .hd>p{font:500 16px/1.3 var(--sg);color:var(--ink)}
 .pm-vt .hd>p:last-child{color:var(--acc)}
 
-/* how we work */
-.pm-how .pk-t small{display:block;margin-bottom:4px;font-size:13px;color:var(--acc)}
-.pm-how .pk-p>p+*{margin-top:12px}
-.pk-m .pm-tag{width:fit-content;padding:4px 8px;background:var(--yel2);font-size:13px;font-weight:500;color:#172C50}
-.pm-kv{padding-top:12px;border-top:1px solid var(--ln);font-size:14px;color:var(--ink)}
-.pm-how .pk-p>.pm-own{margin:auto -18px -20px;padding:14px 18px 16px;background:var(--t1);font-size:14px;color:var(--ink)}
-.pm-how .pk-p>:nth-last-child(2){margin-bottom:20px}
-:is(.pm-kv,.pm-own) .pk-lb+p{margin-top:2px}
+/* how we work with one line over the steps */
+.pk-m .ps-ln>li:only-child{grid-column:1/-1;padding-inline:24px}
 
 /* case studies: the product on top, like a cover */
 .pm-cs{display:flex;flex-direction:column;height:100%}
@@ -115,10 +110,6 @@
 .pm-did b{color:var(--ink)}
 .pm-cs>a{margin-top:auto;padding-top:16px;align-self:flex-start}
 
-/* the rest of the questions */
-.pk-w>.pk-rs+.pm-more{margin-top:0;border-top:0}
-.pm-more .pk-rs{border-top:0}
-
 @media (min-width:641px){
 .pm-tr>div{padding:32px}
 .pm-tg{grid-template-columns:minmax(0,1fr) 240px}
@@ -128,7 +119,6 @@
 .pm-wall .app{height:120px;width:40%}
 .pm-vt>div>p,.pm-vt h3{padding-left:32px}
 .pm-vt>div>p{font-size:16px;padding-right:24px}
-.pm-how .pk-p>.pm-own{margin:auto -32px -32px;padding:20px 32px 24px}
 .pk-sv .pm-ui{width:min(480px,100%);margin-inline:auto}
 }
 @media (max-width:359px){.pm-tg{grid-template-columns:minmax(0,1fr) 96px}.pm-vt>div>p{padding-inline:12px 8px}.pm-vt h3{padding-left:12px}.pm-wall li{font-size:12px;padding:6px}}

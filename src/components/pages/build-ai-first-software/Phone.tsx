@@ -1,8 +1,9 @@
 /* build-ai-first-software: the layout for phones and upright tablets (980px and below). Section order is the page order. Words live in src/content/pages/build-ai-first-software.ts. */
 import type { CSSProperties, ReactNode } from 'react';
 import { content } from '@/content/pages/build-ai-first-software';
-import { Deck, Dock, Drawers, Go, Head, Hero, Offer, Paragraph, Section, Sheets, Swap, Tick, Ticks, Why } from '@/components/phone/kit';
-import { Cases, Questions, Steps, Versus } from '@/components/phone/more';
+import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Offer, Paragraph, Section, Sheets, Swap, Tick, Ticks, Why } from '@/components/phone/kit';
+import { Cases, Versus } from '@/components/phone/more';
+import { How } from '@/components/phone/startup';
 import LinkedText from '@/components/shared/LinkedText';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
@@ -169,7 +170,7 @@ function Asked() {
     [f.isAIWrittenCode, f.aSeniorEngineerReviews, f.seeTheFoundations, '#scope'], [f.canYouMoveOur, f.yesWeMapIt, f.seeHowWeWork, '#run'], [f.whoOwnsTheCode, f.youOwnAllThe, f.talkToASpecialist, href('contact')],
   ];
   return (
-    <Questions eyebrow={f.questionsLeadersAsk} title={f.beforeYouBuild} lead={f.straightAnswersToWhat} ask={f.stillHaveAQuestion}
+    <Faq c={f} title={f.beforeYouBuild}
       items={rows.map(([q, a, label, to]) => ({ q, a: <Paragraph text={a} link={[label, to]} /> }))}
       fit={[[f.theRightFitWhen, [f.aTeamWorksAround, f.youPayForSaaS, f.youWantAIInside]],
         [f.notTheRightFit, [f.aProductOnThe, <>{f.youNeedAnOlder} <a className="rk-il" href={href('modernise-existing-systems')}>{c.offer.moderniseExistingSystems}</a>)</>]]]} />
@@ -191,10 +192,10 @@ export function PhonePage() {
       <OfferSection />
       <Scope />
       <Risk />
-      <Steps {...howWeWork} />
+      <How of={howWeWork} />
       <Cases page="build-ai-first-software" eyebrow={c.proof.caseStudies} title={c.proof.title} lead={c.proof.intro} />
       <Section id="paper"><PaperFeature page="build-ai-first-software" /></Section>
-      <Why c={r} title={r.aPartnerYouCan} lead={r.complexSystemsBuiltAnd} end={[r.yoursToKeep, r.allCodeIPAnd2]}
+      <Why c={r} title={r.aPartnerYouCan} end={[r.yoursToKeep, r.allCodeIPAnd2]}
         reasons={[[r.s19YearsOfBusiness, r.complexSystemsBuiltAnd], [r.builtToTheBay, r.theSameSpeedAnd], [r.aIEngineersOnThe, r.s40AIAndML], [r.yoursToKeep, r.allCodeIPAnd]]} />
       <Asked />
       <Dock chapters={chapters} />
