@@ -1,4 +1,4 @@
-/* The payback calculator. The page arrives with the example worked out; assets/js/pages/guides/01-payback.js follows what the reader types. */
+/* The payback calculator. The page arrives with the example worked out; assets/js/pages/guides/01-guide.js follows what the reader types. */
 import { Head } from './parts';
 
 interface Field { id: string; label: string; help: string; value: number; step: number; money: boolean; max?: number }

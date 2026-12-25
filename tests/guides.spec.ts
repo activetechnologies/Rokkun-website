@@ -33,3 +33,13 @@ test('every source number leads to its source', async ({ page }) => {
   expect(new Set(ids).size).toBe(content.sources.items.length);
   for (const id of new Set(ids)) await expect(page.locator(id)).toHaveCount(1);
 });
+
+test('a question opens and closes', async ({ page }) => {
+  await page.goto(PAGE);
+  const first = page.locator('.fq-b').first();
+  await first.click();
+  await expect(first).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.fq-a p').first()).toBeInViewport();
+  await first.click();
+  await expect(first).toHaveAttribute('aria-expanded', 'false');
+});

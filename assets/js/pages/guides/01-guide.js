@@ -1,4 +1,5 @@
-/* Payback calculator of the digital twin cost guide. Everything is worked out in the page; nothing is sent or stored. */
+/* Guides: the questions open and close, and the payback calculator works. Nothing the reader types is sent or stored. */
+RK.faq(document.getElementById('faqList'));
 (() => {
   'use strict';
   const box = document.getElementById('gdCalc');
