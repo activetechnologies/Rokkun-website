@@ -12,15 +12,21 @@
   });
 
   /* the filters: client, industry and offering. An option shows how many projects it would leave; without any it is left out.
-     The address keeps the choice (?client=startup&industry=healthcare&offering=ai-engineering), so a view can be shared */
+     The address keeps the choice (?client=startup&industry=healthcare&offering=ai-engineering&page=2), so a view can be shared */
   var grid = document.querySelector('.ks-g');
   if (grid) (function () {
-    var cards = all('.ks-c', grid), picks = all('.ks-pick'), count = document.getElementById('ks-count'), clear = document.getElementById('ks-clear'), more = document.getElementById('ks-more'), none = { client: '', industry: '', offering: '' }, on = Object.assign({}, none), open = false;
+    var cards = all('.ks-c', grid), picks = all('.ks-pick'), count = document.getElementById('ks-count'), clear = document.getElementById('ks-clear'), now = document.querySelector('.ks-now'), none = { client: '', industry: '', offering: '' }, on = Object.assign({}, none), page = 1;
+    var pages = RK.pages(document.querySelector('.st-pages'), function (to) { page = to; apply(false); keep(); pages.top(now, cards.find(function (c) { return !c.hidden; }).querySelector('h3 a')); });
+    function keep() {
+      var q = Object.keys(on).filter(function (k) { return on[k]; }).map(function (k) { return k + '=' + on[k]; }).concat(page > 1 ? 'page=' + page : []).join('&');
+      try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* a preview without an address */ }
+    }
     function fits(c, w) { return Object.keys(w).every(function (k) { return !w[k] || c.dataset[k].split(' ').includes(w[k]); }); }
     function apply(move) {
       var old = new Map(), any = on.client || on.industry || on.offering;
       if (move && !calm) cards.forEach(function (c) { if (!c.hidden) old.set(c, c.getBoundingClientRect()); });
-      var hits = cards.filter(function (c) { return fits(c, on); }), show = hits.filter(function (c) { return any || open || !('late' in c.dataset); });
+      var hits = cards.filter(function (c) { return fits(c, on); }), at = pages.draw(hits.length, page), show = hits.slice(at.from, at.to);
+      page = at.page;
       cards.forEach(function (c) { c.hidden = !show.includes(c); });
       show.forEach(function (c, i) { c.classList.toggle('flip', i % 2 === 1); });
       picks.forEach(function (p) {
@@ -34,10 +40,9 @@
         p.classList.toggle('on', !!on[k]);
       });
       count.textContent = hits.length === 1 ? count.dataset.one : count.dataset.many.replace('{n}', hits.length);
-      clear.hidden = !any; more.hidden = !!any || open;
+      clear.hidden = !any;
       if (!move) return;
-      var q = Object.keys(on).filter(function (k) { return on[k]; }).map(function (k) { return k + '=' + on[k]; }).join('&');
-      try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* a preview without an address */ }
+      keep();
       if (calm) return;
       show.forEach(function (c, i) {
         var a = old.get(c), b = c.getBoundingClientRect();
@@ -51,7 +56,7 @@
     picks.forEach(function (p) {
       var b = p.querySelector('.ks-pick-b'), panel = p.querySelector('.ks-pick-p');
       b.addEventListener('click', function () { shut(p); toggle(p, panel.hidden); });
-      all('[data-v]', p).forEach(function (o) { o.addEventListener('click', function () { on[p.dataset.pick] = o.dataset.v; toggle(p, false); b.focus({ preventScroll: true }); apply(true); }); });
+      all('[data-v]', p).forEach(function (o) { o.addEventListener('click', function () { on[p.dataset.pick] = o.dataset.v; page = 1; toggle(p, false); b.focus({ preventScroll: true }); apply(true); }); });
       p.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !panel.hidden) { toggle(p, false); b.focus(); return; }
         var d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return;
@@ -61,11 +66,11 @@
       p.addEventListener('focusout', function (e) { if (e.relatedTarget && !p.contains(e.relatedTarget)) toggle(p, false); });
     });
     document.addEventListener('click', function (e) { if (!e.target.closest('.ks-pick')) shut(); });
-    clear.addEventListener('click', function () { on = Object.assign({}, none); apply(true); picks[0].querySelector('.ks-pick-b').focus({ preventScroll: true }); });
-    more.addEventListener('click', function () { var n = cards.findIndex(function (c) { return c.hidden; }); open = true; apply(true); var a = cards[n].querySelector('h3 a,button'); if (a) a.focus({ preventScroll: true }); });
+    clear.addEventListener('click', function () { on = Object.assign({}, none); page = 1; apply(true); picks[0].querySelector('.ks-pick-b').focus({ preventScroll: true }); });
     var from = new URLSearchParams(location.search);
     picks.forEach(function (p) { var k = p.dataset.pick, v = from.get(k); if (v && all('[data-v]', p).some(function (b) { return b.dataset.v === v; })) on[k] = v; });
     if (!cards.some(function (c) { return fits(c, on); })) on = Object.assign({}, none);
+    page = parseInt(from.get('page'), 10) || 1;
     apply(false);
   })();
 

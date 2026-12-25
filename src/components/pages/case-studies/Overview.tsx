@@ -1,7 +1,8 @@
-/* Case studies, the overview: banner, then the filters (client, industry, offering), then the projects. Filters and layout: assets/js/pages/case-studies/studio.js. */
-import { cases, content, first, sectors } from '@/content/pages/case-studies';
+/* Case studies, the overview: banner, then the filters (client, industry, offering), then the projects, one page of them at a time. Filters and layout: assets/js/pages/case-studies/studio.js. */
+import { cases, content, sectors } from '@/content/pages/case-studies';
 import { offerGroups } from '@/content/pages/case-offers';
 import { href } from '@/lib/href';
+import Pages from '@/components/shared/Pages';
 import Arrow from '@/components/pages/contact/single/Arrow';
 import { Contact, Head, Project, offerName } from './parts';
 
@@ -46,8 +47,8 @@ export default function Overview() {
           </div>
           <div className="ks-now"><p role="status" id="ks-count" data-many={l.shown} data-one={l.one}>{l.shown.replace('{n}', String(cases.length))}</p><button type="button" className="ks-l" id="ks-clear" hidden><span>{l.clear}</span></button></div>
         </div>
-        <div className="ks-w ks-g">{cases.map((x, i) => <Project key={x.id} x={x} odd={i % 2 === 1} late={i >= first} />)}</div>
-        <div className="ks-w ks-more"><button type="button" id="ks-more" hidden><span>{l.more.replace('{n}', String(cases.length - first))}</span></button></div>
+        <div className="ks-w ks-g">{cases.map((x, i) => <Project key={x.id} x={x} odd={i % 2 === 1} />)}</div>
+        <div className="ks-w ks-pages"><Pages label={l.pages} range={l.range} rangeOne={l.rangeOne} /></div>
       </section>
       <Contact t={c.contact} />
     </main>
