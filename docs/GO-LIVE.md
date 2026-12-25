@@ -15,11 +15,13 @@ Nothing below happens before Akshay has reviewed staging and said go.
 ## Going live
 
 1. Create the branch `live` from the reviewed commit of `main`.
-2. In Cloudflare, connect the Worker `rokkun-website-live` to this repository. Branch `live`, build `SITE_ENV=production npm run build`,
-   deploy `SITE_ENV=production npm run check:seo && npx wrangler deploy --env production`. It has no public address until step 4.
-3. Add the secret `DESKMATE_KEY` to that Worker, the same value as in Deskmate (`docs/CONTACT-FORM.md`).
-4. Remove the old website records of `rokkun.io` and add `rokkun.io` to the Worker under Settings, Domains & Routes, Custom domain.
-   Leave the two redirect rules `/edf` and `/forex` in place: Rokkun uses those addresses, and they run before the site.
+2. In Cloudflare: Workers & Pages, Create application, GitHub, this repository. Name `rokkun-website-live`, branch `live`, build
+   `SITE_ENV=production npm run build`, deploy `npx wrangler deploy --env production`. It has no public address until step 4.
+3. The forms work without a key: this Worker hands them to the staging Worker, which holds `DESKMATE_KEY` (`FORMS` in `wrangler.jsonc`).
+   Later, add the same secret `DESKMATE_KEY` to this Worker (`docs/CONTACT-FORM.md`), so that the live forms no longer depend on staging.
+4. The switch: in `wrangler.jsonc`, `env.production`, add `"routes": [{ "pattern": "rokkun.io/*", "zone_name": "rokkun.io" }]` and bring it to
+   `live`. The Worker then answers for rokkun.io in front of the old website. The DNS records stay as they are.
+   The two redirect rules `/edf` and `/forex` stay too: Rokkun uses those addresses, and they run before the site.
 5. Send `www.rokkun.io` to `https://rokkun.io` with a permanent redirect rule that keeps the path.
 6. Let AI crawlers in (GPTBot, ClaudeBot, Google-Extended): in Cloudflare, rokkun.io, AI Crawl Control, switch off
    **Bot Preference Sync** (it puts a list of blocked AI crawlers before our robots.txt), then read https://rokkun.io/robots.txt again.
@@ -29,6 +31,6 @@ Nothing below happens before Akshay has reviewed staging and said go.
 ## The way back
 
 - A bad change on the new site: Cloudflare, `rokkun-website-live`, Deployments, roll back to the version before.
-- Back to the old site: remove the custom domain from the Worker and put the old records of step 3 back. Keep the old site
-  published and paid for at least a month.
+- Back to the old site: in Cloudflare, `rokkun-website-live`, Settings, Domains & Routes, remove the route `rokkun.io/*`, and take it out of
+  `wrangler.jsonc` on `live`. The old website shows again at once, because its records never changed. Keep the old site published and paid for at least a month.
 - Permanent redirects stay in visitors' browsers, so some old addresses keep leading to new ones after going back.

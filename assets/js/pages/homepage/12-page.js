@@ -83,9 +83,12 @@
       if (small.matches) return flat(); if (cfp.lastElementChild !== tray) cfp.append(tray);
       const w = cf.clientWidth, vh = innerHeight, tall = innerWidth <= 980;
       cf.classList.add('pin'); cf.classList.toggle('tall', tall); put('--fh', 'auto');
-      const words = Math.max(...se.map(s => s.a.offsetHeight + s.b.offsetHeight + (parseFloat(getComputedStyle(s.b).marginTop) || 0)));
-      if (tall) { const p = Math.round(Math.max(240, Math.min(w * (w > 500 ? .74 : 1.02), vh - 160 - words))); put('--ry', p + 'px'); put('--fh', Math.ceil(p + words) + 'px'); }
-      else put('--fh', Math.ceil(Math.max(words, 460, Math.min(540, vh - 440))) + 'px');
+      const words = Math.max(...se.map(s => s.a.offsetHeight + s.b.offsetHeight + (parseFloat(getComputedStyle(s.b).marginTop) || 0) + (tall ? 0 : parseFloat(getComputedStyle(s.a.parentNode).rowGap) || 0)));
+      /* the section fits one screen: the picture takes the height that the headline, the words, the choices and the space around them
+         leave. It never gets too small to read, so on a very short window the section runs on */
+      put('--fh', '0px'); const rest = cf.closest('section').offsetHeight;
+      if (tall) { const p = Math.round(Math.max(240, Math.min(w * .74, vh - rest - words))); put('--ry', p + 'px'); put('--fh', Math.ceil(p + words) + 'px'); }
+      else put('--fh', Math.ceil(Math.max(words, 288, Math.min(540, vh - rest))) + 'px');
       W = se[open].pc.offsetWidth; draw(at(performance.now()));
     };
     const step = now => { const p = at(now); draw(p); raf = p < 1 ? requestAnimationFrame(step) : 0; };
