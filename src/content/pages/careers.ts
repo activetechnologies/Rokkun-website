@@ -43,6 +43,10 @@ export const content = {
       mid: "Mid",
       senior: "Senior",
       lead: "Lead",
+      gone: "That role is no longer open. Here are the roles we have now.",
+      noneTitle: "No open roles right now",
+      noneText: "Send us your CV. An engineer reads every one, and we write to you when a role fits.",
+      noneButton: "Send your CV",
     },
     join: {
       benefits: "Benefits",
@@ -102,9 +106,9 @@ export const questions: Question[] = [
   { q: 'Do I need AI experience to join?', a: 'Not for most roles. Product, data, cloud, QA and design engineers learn to build with AI through our AI builders programme. The AI engineering roles ask for hands-on work with LLMs or machine learning.', link: { label: 'See how you grow', to: '#grow' } },
   { q: 'Is there a coding test?', a: 'No puzzles or trick questions. The technical conversation is a real problem from our work, and the build session is pair work with a senior engineer, with AI coding tools welcome.', link: { label: 'See the five steps', to: '#hire' } },
   { q: 'How does the matcher use my CV?', a: 'Matching runs in your browser: your text is not sent or saved. The AI second opinion sends your text to an AI model only when you choose it. When you apply, we use your details only for hiring at Rokkun, and keep them for future roles only if you tick the box.' },
-  { q: 'Where will I work?', a: 'The roles listed are based at our engineering office in Bengaluru, and some include travel to client sites. Ask about working arrangements in your intro call.' },
+  { q: 'Where will I work?', a: 'Each role says where it is based. Most are at our engineering office in Bengaluru, and some include travel to client sites. Ask about working arrangements in your intro call.' },
   { q: 'Will I work with clients in other time zones?', a: 'Often. Many teams work with startups and companies in the US, UK, Europe and Asia Pacific, with a daily overlap agreed for each team.' },
   { q: 'Can I apply for more than one role?', a: 'Yes. Apply for the closest fit and mention the others in your note. We’ll consider you for every role that fits.', link: { label: 'See open roles', to: '#roles' } },
-  { q: 'Do you hire graduates?', a: 'Yes. The graduate engineer role has a structured first year: a client team, a senior engineer to pair with, and the AI builders programme.', link: { label: 'See open roles', to: '#roles' } },
+  { q: 'Do you hire graduates?', a: 'Yes, when a graduate role is open. Graduates get a structured first year: a client team, a senior engineer to pair with, and the AI builders programme.', link: { label: 'See open roles', to: '#roles' } },
   { q: 'What if no role fits me today?', a: 'Send a general application. An engineer reads it, and we’ll reach out when a role opens that fits.' },
 ];

@@ -1,11 +1,12 @@
 /* careers · single · section "roles". Words live in src/content/pages/careers.ts. */
 import { content } from '@/content/pages/careers';
+import NoRoles from './NoRoles';
 
 const c = content.sections;
 
 export default function Roles() {
   return (
-    <section className="ab-band" id="roles">{" "}
+    <section className="ab-band cr-wait" id="roles">{" "}
       <div className="ab-w">{" "}
         <div className="cr-rh">{" "}
           <div data-rv="">
@@ -60,6 +61,8 @@ export default function Roles() {
             </p>{" "}
           </div>{" "}
         </div>{" "}
+        <p className="cr-gone" id="crGone" role="status" hidden>{c.roles.gone}</p>
+        <NoRoles />
         <div className="cr-tools">{" "}
           <div className="cr-pills rk-sw" id="crPills" role="group" aria-label={c.roles.team} />{" "}
           <div className="cr-fs">{" "}
@@ -104,7 +107,7 @@ export default function Roles() {
             <p className="cr-cnt" id="crCnt" aria-live="polite" />{" "}
           </div>{" "}
         </div>{" "}
-        <ul className="cr-grid" id="crGrid" />{" "}
+        <ul className="cr-grid" id="crGrid" aria-busy="true" />{" "}
       </div>{" "}
     </section>
   );

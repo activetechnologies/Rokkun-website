@@ -25,3 +25,12 @@ for (const path of ['/privacy', '/terms']) {
     expect(await page.locator('main').innerText()).not.toMatch(/\S@\S/);
   });
 }
+
+test('/privacy: says how long applications are kept and where CVs are stored', async ({ page }) => {
+  await page.goto('/privacy');
+  const main = page.locator('main');
+  await expect(main).toContainText('If we have not decided, up to 12 months after you applied.');
+  await expect(main).toContainText('stores CVs and our encrypted backups');
+  await expect(main).toContainText('our internal customer and hiring systems');
+  await expect(main).toContainText('your application includes the fit it showed for that role');
+});
