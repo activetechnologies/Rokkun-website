@@ -251,6 +251,8 @@ for (const w of widths) {
         const leads = [...document.querySelectorAll('.st-lead')].filter(shown);
         for (const t of leads.length ? document.querySelectorAll('.lead, .rk-lead, .fq-intro, .ld, .nxc-t, .head > p') : []) if (shown(t) && !t.matches('.st-lead')) add('lead-class', t, 'a lead line without st-lead');
         for (const t of leads) {
+          // a lead line that only fills space (docs/STYLE.md, "Only where it says something")
+          if (/straight answers|\b(pick|choose|open)\b[^.]*\bbelow\b|without (the )?client/i.test(t.textContent!)) add('lead-filler', t, 'says nothing the headline does not: remove it');
           for (const e of [t, ...t.querySelectorAll('*')]) {
             if (e.closest('.gd-src')) continue; // the small number of a source, in the guides
             const c = getComputedStyle(e);
@@ -258,13 +260,13 @@ for (const w of widths) {
             if (saw !== 'Inter 500 18px rgb(61, 76, 104)') add('lead-style', e, saw);
           }
         }
-        // desktop, above a full-width block (not in a case study or on a legal page): headline and lead line take two lines each, the longer
+        // desktop, above a full-width block (not in a case study or on a legal page): the headline takes two lines, the longer
         // one 60% to 80% of the content width, so the right side is not empty (docs/STYLE.md, "Line breaks"); [data-short] marks a head that Akshay asked to be shorter
         if (!phone) {
           for (const head of document.querySelectorAll('main section:not(#contact) :is(.st-head, .rkw-head):not(.ks *, [data-short])')) {
             const width = head.getBoundingClientRect().width;
             if (width < 1000) continue;
-            for (const e of head.querySelectorAll(':scope h2.h2, :scope > .st-lead')) {
+            for (const e of head.querySelectorAll(':scope h2.h2')) {
               if (!shown(e) || e.closest('[role="tabpanel"]')) continue;
               const range = document.createRange();
               range.selectNodeContents(e);
@@ -282,7 +284,7 @@ for (const w of widths) {
         // the lead stands directly under its headline, on the same left edge (in the next step card it stands above the button)
         for (const t of leads) {
           if (!phone && t.closest('.st-side')) continue; // homepage: beside the headline, on the edge of the last column
-          // desktop, a headline above a full-width block: both take two even lines that fill about 70% of the width
+          // desktop, a headline above a full-width block: 20px apart, on one left edge
           if (!phone && t.parentElement!.matches('.st-head:not(.ks *)')) {
             const a = t.parentElement!.querySelector('h1, h2')!.getBoundingClientRect(), b = t.getBoundingClientRect();
             if (Math.abs(a.left - b.left) > 1.5) add('lead-edge', t, `starts at ${Math.round(b.left)}px, the headline at ${Math.round(a.left)}px`);

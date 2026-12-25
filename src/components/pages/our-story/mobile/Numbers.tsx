@@ -21,7 +21,6 @@ export default function Numbers() {
             <span className="ab-k eb">{n.inNumbers}</span>
             <h2 className="ab-h2 h2">{n.aRecordBuiltOne}</h2>
           </div>
-          <p className="ab-intro st-lead">{n.steadyGrowthLongRelationships}</p>
         </div>
         <div className="sm-num">
           <div className="rc-y" data-rv="">

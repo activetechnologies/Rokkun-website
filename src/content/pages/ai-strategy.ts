@@ -38,7 +38,7 @@ export const content = {
     gap: {
       theExecutionGap: "The execution gap",
       aIAdoptionIsUp: "AI adoption keeps on going up, but the returns from AI do not.",
-      pilotsAreLiveCopilots: "AI pilots are live in every function of the business, and yet little of it shows up in the P&L. These are the gaps that we find most often between a pilot and a return.",
+      pilotsAreLiveCopilots: "AI pilots are live in every function of the business, and yet little of it shows up in the P&L.",
       pilotsWithNoPath: "Pilots with no path to scale",
       theExperimentProvesThe: "The experiment proves the technology works. It never proves the business case does.",
       howWeFixIt: "How we fix it",
@@ -59,7 +59,7 @@ export const content = {
       sources: "Sources:",
       bCG2026: "BCG 2026 ↗",
       grantThornton2026: "Grant Thornton 2026 ↗",
-      pilotsAreLiveAnd: "AI pilots are live in every function of the business, and yet little of it shows up in the P&L. These are the gaps that we find most often between a pilot and a return.",
+      pilotsAreLiveAnd: "AI pilots are live in every function of the business, and yet little of it shows up in the P&L.",
       fixedIn: "Fixed in",
       test: "Test",
       find: "Find",
@@ -75,7 +75,7 @@ export const content = {
       whereLeadersStart: "Where leaders start",
       mostEngagementsBeginIn: "Most of our engagements begin in one of three situations.",
       eachStartsTheSame: "Each of these starts with the same first step,",
-      scopedToWhereYou: ", scoped to where your company is today. See which of the three sounds most like the position you are in now.",
+      scopedToWhereYou: ", scoped to where your company is today.",
       seeTheThreeWays: "See the three ways to start",
     },
     engagement: {
@@ -218,7 +218,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouStart: "Before you start.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       aSeniorSponsorOwns: "A senior sponsor owns the outcome",
       thereIsABusiness: "There is a business metric AI is expected to move",
@@ -318,7 +317,7 @@ export const movePath = {
   chapter: "Rokkun MOVE™",
   eyebrow: "Where this fits",
   title: "AI strategy is the first of four steps in Rokkun MOVE™.",
-  lead: "There are four steps that take you from a first use case to an AI‑first enterprise. Each one is earned by the last, so you only move on once the step before it has worked.",
+  lead: "Each step is earned by the last, so you only move on once the step before it has worked.",
   steps: [
     { name: "Measure", when: "You are here", text: "Find where AI pays back, and agree the number it has to move.", link: "See how it runs" },
     { name: "Organise", when: "Once the investment is approved", text: "Get the data and systems behind that use case ready.", link: "Prepare your data" },

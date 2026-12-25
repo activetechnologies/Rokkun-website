@@ -217,11 +217,11 @@ export function Why({ c, title, lead, reasons, end, children }: { c: WhyWords; t
   );
 }
 
-type FaqWords = Readonly<Record<'questionsLeadersAsk' | 'straightAnswersToWhat' | 'stillHaveAQuestion', string>>;
+type FaqWords = Readonly<Record<'questionsLeadersAsk' | 'stillHaveAQuestion', string>>;
 export function Faq({ c, title, fit, items }: { c: FaqWords; title: string; fit: readonly (readonly [string, readonly ReactNode[], ReactNode?])[]; items: readonly { q: string; a: ReactNode }[] }) {
   return (
     <Section id="faq">
-      <Head eyebrow={c.questionsLeadersAsk} title={title} lead={c.straightAnswersToWhat} />
+      <Head eyebrow={c.questionsLeadersAsk} title={title} />
       <Deck className="fit" look="seg" label={fit[0][0]} next={false} items={fit.map(([name, list, more], i) => ({ tab: name, name, body: <><ul className="pk-ul">{list.map((x, k) => <li className="in" key={k}>{i ? <Cross /> : <Tick />}<span>{x}</span></li>)}</ul>{more}</> }))} />
       <Rows numbers items={items} />
       <Go to={href('contact')} className="up">{c.stillHaveAQuestion}</Go>

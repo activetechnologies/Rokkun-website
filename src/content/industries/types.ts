@@ -58,7 +58,7 @@ export interface IndustryContent {
   meta: PageMeta;
   name: string;
   hero: { line1: string; line2: string; lead: string };
-  problem: { heading: string; intro: string; cards: { title: string; text: string; help: string }[] };
+  problem: { heading: string; cards: { title: string; text: string; help: string }[] };
   /** `intro` replaces the shared lead line, for a page whose tabs are not all teams. */
   useCases: { heading: string; intro?: string; teams: { team: string; items: UseCase[] }[] };
   /** `heading` replaces the shared headline, here and in `control`. */
