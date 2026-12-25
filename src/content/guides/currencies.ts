@@ -1,4 +1,4 @@
-/** The currencies of the payback calculators. Rates are fixed here, because what a visitor types never leaves the page; when you change one, change all of them and the date. */
+/** The currencies of the payback calculators. Rates are fixed here, because what a visitor types never leaves the page; when you change one, change all of them. Last set on 25 Dec 2026 (Wise, mid-market); the page shows no date (Akshay). */
 export const currencies = {
   INR: { sign: '₹', name: 'Indian rupee', rupees: 1 },
   USD: { sign: 'US$', name: 'US dollar', rupees: 92.88 },
@@ -11,4 +11,4 @@ export type Currency = keyof typeof currencies;
 /** Every calculator offers these four. A guide in another currency, such as the one for the UK, offers its own first. */
 export const offered: Currency[] = ['INR', 'USD', 'AUD', 'EUR'];
 
-export const currencyWords = { label: 'Currency', help: 'Converted at the rates of 25 December 2026.' };
+export const currencyWords = { label: 'Currency', help: 'Converted at approximate rates.' };
