@@ -33,7 +33,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 8. **The trademarks are the full names: write Rokkun MOVE™ and Rokkun ONICX™**, always with "Rokkun" and the ™ sign, wherever
    visitors read them. Never put ™ on MOVE or ONICX alone, and avoid the short names in page words. The applications are
    pending, so never use ®. No possessive: write "the Rokkun ONICX™ integrations layer", not "Rokkun ONICX's".
-   Rokkun BEACON, the digital twin stack, is written in full too, without ™ until Akshay decides about a trademark.
+   Rokkun SEMPTA, the digital twin stack, is written in full too, without ™ until Akshay decides about a trademark.
 9. Never commit secrets. The site has none: it needs no API keys.
 
 ## Where things are

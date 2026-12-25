@@ -359,13 +359,13 @@ export const content = {
       alertsAndAgents: "Alerts and agents",
       multiPlantView: "Multi-plant view",
     },
-    beacon: {
-      rokkunBEACON: "Rokkun BEACON",
+    sempta: {
+      rokkunSEMPTA: "Rokkun SEMPTA",
       theStack: "The stack",
-      oneStackFromThe: "One stack, from the machine to the decision.",
-      weBuildYourTwin: "We build your twin on Rokkun BEACON, our stack for manufacturers with $10 million to $100 million in annual revenue. It starts with the readings your machines and IoT sensors already give, and ends with a suggestion your team can approve.",
-      agentsRunOnONICX: "The agents that suggest the next step run on Rokkun ONICX™, our AI engineering stack. Rokkun BEACON gives them the machine: its readings, its limits and its history.",
-      illustrationTheSix: "The six layers of Rokkun BEACON, from the machine to the decision",
+      theFullStack: "The full stack for a digital twin, from sensor to decision.",
+      runsTheWholeTwin: "Rokkun SEMPTA runs the whole twin: IoT, data, asset model, analytics, machine learning and simulation. It is sized for manufacturers with $10 to $100 million in revenue.",
+      illustrationTheSix: "The six layers of Rokkun SEMPTA, and what runs across all of them",
+      acrossEveryLayer: "Across every layer",
     },
     hood: {
       underTheHood: "Under the hood",
@@ -622,7 +622,7 @@ export const content = {
       weBringTheProcess: "We bring the process know-how; your plant team brings the rules only they know.",
       checkedOnYourOwn: "Checked on your own records",
       everyTwinIsChecked: "Every twin is checked against your own production, power and service records before anyone relies on it.",
-      builtOnOurOwn: "Built on Rokkun BEACON",
+      builtOnOurOwn: "Built on Rokkun SEMPTA",
       eachTwinIsSet: "Each twin is set up for your plant on our own stack, so it starts from working parts, not a blank page.",
       s19: "19",
       yrs: "yrs",
@@ -693,7 +693,7 @@ export const content = {
       yesJobsTheTwin: "Yes. Jobs the twin suggests become work orders in the maintenance system you already use, and spares data can come from your ERP.",
       seeWhatWeDo: "See what we do",
       whoseDataIsIt: "Whose data is it, and who runs the twin?",
-      yourDataIsAlways: "Your data is always yours. The twin runs on Rokkun BEACON, our own stack, licensed to you and set up for your plant. Your maintenance team runs it day to day, with our support if you want it.",
+      yourDataIsAlways: "Your data is always yours. The twin runs on Rokkun SEMPTA, our own stack, licensed to you and set up for your plant. Your maintenance team runs it day to day, with our support if you want it.",
       seeWhyRokkun: "See why Rokkun",
       howIsItPriced: "How is it priced?",
       aFixedFeeFor: "A fixed fee for an agreed scope, or time and materials. Ranges are confirmed per project after scoping.",
@@ -712,18 +712,43 @@ export const content = {
   },
 } as const satisfies PageContent;
 
-/** The layers of Rokkun BEACON in three groups. Each layer: letter, name, what it does, built with. */
-export const beaconGroups = [
-  { name: "IoT", text: "brings in the readings", layers: [
-    ["B", "Bridge", "Reads PLCs, meters and IoT sensors, read-only", "OPC UA · Modbus · MQTT"],
-    ["E", "Edge", "Checks readings, and keeps them if the internet drops", "Edge gateway · Sparkplug · Python"],
-  ] },
-  { name: "The twin", text: "works out what they mean", layers: [
-    ["A", "Asset model", "One live record per machine: parts, readings, limits", "TimescaleDB · REST APIs"],
-    ["C", "Condition", "A health score and the time left for each part", "scikit-learn · PyTorch · MLflow"],
-    ["O", "Options", "Tries a setting or a new product before the line does", "SimPy · Python"],
-  ] },
-  { name: "Your team", text: "decides", layers: [
-    ["N", "Next step", "An agent suggests the job, and a person approves it", "LangGraph · React · Node.js · Grafana"],
-  ] },
+/** The layers of Rokkun SEMPTA, one letter each: letter, name, built with, and its three parts (name, what it does). */
+export const semptaLayers = [
+  ["S", "Sense", "OPC UA · Modbus · MQTT", [
+    ["IoT sensors", "Vibration, heat, power, flow"],
+    ["Machine data", "PLCs, SCADA, meters, read-only"],
+    ["Business systems", "ERP, maintenance and quality"],
+  ]],
+  ["E", "Edge and data", "Sparkplug · TimescaleDB", [
+    ["Edge gateway", "Stores readings when offline"],
+    ["Data checks", "Flags missing and stale readings"],
+    ["History", "Every reading, ready to replay"],
+  ]],
+  ["M", "Model", "PostgreSQL · React · Three.js", [
+    ["Asset model", "Parts, readings, limits, repairs"],
+    ["Plant map", "How machines and lines connect"],
+    ["Live view", "Each machine in 2D or 3D"],
+  ]],
+  ["P", "Predict", "Grafana · scikit-learn · PyTorch", [
+    ["Analytics", "Output, stops, energy and scrap"],
+    ["Machine learning", "Health, faults and time left"],
+    ["Expert rules", "What your engineers know"],
+  ]],
+  ["T", "Test", "SimPy · SciPy · Python", [
+    ["Simulation", "New products and changeovers"],
+    ["Process models", "How settings change the output"],
+    ["Best settings", "The search for a better set-up"],
+  ]],
+  ["A", "Act", "LangGraph · Node.js · REST APIs", [
+    ["Screens and alerts", "For the shop floor and the office"],
+    ["AI agents", "On Rokkun ONICX™, you approve"],
+    ["Work orders", "Sent to your maintenance system"],
+  ]],
 ] as const;
+
+/** What runs across all six layers: built with, and its three parts. */
+export const semptaRail = ["MLflow · Docker", [
+  ["Security", "Access by role, actions logged"],
+  ["Model care", "Accuracy checks and retraining"],
+  ["Hosting", "Your plant server or your cloud"],
+]] as const;

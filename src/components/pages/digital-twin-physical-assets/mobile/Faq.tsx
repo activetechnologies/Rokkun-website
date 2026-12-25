@@ -140,7 +140,7 @@ export default function Faq() {
                 <div className="fa-in">
                   <p>{c.faq.yesIoTIsThe}
                   </p>
-                  <a className="tl" href="#beacon">
+                  <a className="tl" href="#sempta">
                     <span>{c.faq.seeTheStack}
                     </span>
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

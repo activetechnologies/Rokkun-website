@@ -103,17 +103,22 @@ html.v-d body #value .xp3-b,html.v-d body #value .xp3-tz{padding-inline:24px}}
 /* hover: the tint keeps 16px of room beside the words, which stay on the same left edge */
 html.v-d body #twin .t3-ddb{margin-left:-16px;padding-left:16px}
 
-/* Rokkun BEACON: six layers in three groups, read from the machine down to the decision */
-.bcn,.bcn ol{display:grid;margin:0;padding:0;list-style:none}
-.bcn{gap:16px}
-.bcn>li{padding:16px 16px 4px;background:var(--ds-w)}
-.bcn p,.bcn small{margin:0;font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-.bcn .bcn-g{padding-bottom:4px}
-.bcn-g b{font-weight:500;color:#143DB2}
-.bcn ol li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0}
-.bcn ol li+li{border-top:1px solid var(--ln)}
-.bcn i{display:grid;place-items:center;width:40px;height:40px;background:#EAF0FF;font:500 24px/1 var(--ds-s);color:#143DB2}
-.bcn div b{display:block;font:500 16px/1.4 Inter,Arial,sans-serif;color:#172C50}
-.bcn small{display:block;font-weight:500;color:#3D4C68}
-.bcn-c{padding:16px;background:#fff;box-shadow:var(--ds-c)}
-html.v-m body #beacon .bcn-n{margin:32px 0 0;padding:24px 0;border:solid var(--ln);border-width:1px 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+/* Rokkun SEMPTA: six layers and what runs across them. Desktop: one row each, letter, name with its tools, three parts. Phone: rows that open */
+.spt i{display:grid;place-items:center;width:40px;height:40px;background:#EAF0FF;font:500 24px/1 var(--ds-s);color:#143DB2}
+.spt b{display:block;font:500 16px/1.4 Inter,Arial,sans-serif;color:#172C50}
+.spt :is(span,small){display:block;font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html.v-d body #sempta .spt{display:grid;gap:8px;margin:48px 0 0;padding:32px;background:#fff;box-shadow:var(--ds-c);list-style:none}
+.spt>li{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,3.4fr);gap:16px;align-items:center;padding:12px 16px;background:var(--ds-w)}
+.spt ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.spt ul li{padding-left:16px;border-left:1px solid var(--ln)}
+.spt>.spt-r{background:#EAF0FF}
+.spt-r>div{grid-column:1/3}
+.spt-r ul li{border-color:var(--ds-b)}
+@media (min-width:981px) and (max-width:1180px){html.v-d body #sempta .spt{padding:16px}
+.spt>li{grid-template-columns:40px minmax(0,1fr) minmax(0,2.8fr)}}
+html.v-m body #sempta .rk-rows{margin-top:0;padding:0 20px;border:0;background:#fff;box-shadow:var(--ds-c)}
+html.v-m body #sempta summary>small{font-size:20px}
+html.v-m body #sempta .rk-row:last-child{border-bottom:0}
+.spt-m ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.spt-m li b{display:block;font:500 16px/1.4 Inter,Arial,sans-serif;color:#172C50}
+.spt-m li span{font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}

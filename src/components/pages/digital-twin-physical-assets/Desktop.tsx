@@ -5,7 +5,7 @@ import Signs from './desktop/Signs';
 import Twin from './desktop/Twin';
 import Value from './desktop/Value';
 import Offer from './sections/Offer';
-import Beacon from './sections/Beacon';
+import Sempta from './sections/Sempta';
 import Hood from './desktop/Hood';
 import Size from './desktop/Size';
 import Uses from './desktop/Uses';
@@ -24,7 +24,7 @@ export function DesktopPart0() {
         <Twin />
         <Value />
         <Offer v="d" />
-        <Beacon v="d" />
+        <Sempta v="d" />
         <Hood />
         <Size />
         <Uses />
