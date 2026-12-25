@@ -89,7 +89,7 @@
 /* one flat Rokkun blue, white text */
 .say .sb{background:#2F62F0}
 /* the gradient that page.js moves through the headline */
-.say :is(.s1 i:not(.rl),.rl span){color:transparent;background:linear-gradient(90deg,#172C50 0 39%,#143DB2 45%,#386AF8 51% 54%,#143DB2 60%,#172C50 66% 100%) no-repeat #172C50;-webkit-background-clip:text;background-clip:text;padding-bottom:.14em;margin-bottom:-.14em}
+.say :is(.s1 i:not(.rl),.rl span){color:transparent;background:linear-gradient(90deg,#172C50 0 30%,#143DB2 37%,#2456DE 42%,#386AF8 47%,#5C8DFF 52%,#386AF8 57%,#2456DE 62%,#143DB2 67%,#172C50 74% 100%) no-repeat #172C50;-webkit-background-clip:text;background-clip:text;padding-bottom:.14em;margin-bottom:-.14em}
 .say :is(.s1 i:not(.rl),.rl span)::selection{color:#172C50}
 /* lite: a light pattern, navy text */
 .say.lite{--tx:var(--ink);--ln:rgba(23,44,80,.14)}
