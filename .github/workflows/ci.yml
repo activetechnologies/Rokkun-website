@@ -59,7 +59,8 @@ jobs:
           - { name: 'Behaviour on every page, 3 of 3', run: 'npm run test:site -- --shard=3/3' }
           - { name: 'Site standards', run: 'npm run test:standards' } # sizes, switches, swipes, cut text and section spacing, measured on every page
           - { name: 'Accessibility and pictures', run: 'npx playwright test tests/a11y.spec.ts tests/visual.spec.ts' } # WCAG 2.2 AA, visual regression
-          - { name: 'Lighthouse', run: 'npm run test:lighthouse' }
+          # The first page on a machine that has just started measures slower than it is, so one page warms it up before the scores count.
+          - { name: 'Lighthouse', run: 'npx lhci collect --staticDistDir=./out --url=http://localhost/terms.html --numberOfRuns=1 && npm run test:lighthouse' }
     env:
       SITE_ENV: staging
       CHROME_PATH: /usr/bin/google-chrome
