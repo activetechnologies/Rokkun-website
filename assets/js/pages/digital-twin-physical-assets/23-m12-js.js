@@ -76,10 +76,9 @@ function deck(el,onActive){if(!el)return;var cs=$$(':scope>article',el),N=cs.len
 $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',function(){var on=!x.classList.contains('on');x.classList.toggle('on',on);b.setAttribute('aria-expanded',on)})});
 
 /* FAQ accordion: one open at a time, all closed at first (as page 1) */
-(function(){var fa=$$('.fa');if(!fa.length)return;function open(a,scroll){fa.forEach(function(x){var on=x===a&&!x.classList.contains('on');x.classList.toggle('on',on);$('button',x).setAttribute('aria-expanded',on)});
-  if(scroll&&a.classList.contains('on'))setTimeout(function(){var b=a.getBoundingClientRect();if(b.top<80||b.top>VH*.6)scrollBy({top:b.top-96,behavior:RM?'auto':'smooth'})},360)}
- fa.forEach(function(a){$('button',a).addEventListener('click',function(){open(a,true);if(a.classList.contains('on'))history.replaceState(null,'','#'+a.id)})});
- var h=location.hash.match(/^#faq-(\d)$/),a=h&&$('#faq-'+h[1]);if(a)setTimeout(function(){open(a,false);a.scrollIntoView()},300)})();
+(function(){var fa=$$('.fa');if(!fa.length)return;function open(a){fa.forEach(function(x){var on=x===a&&!x.classList.contains('on');x.classList.toggle('on',on);$('button',x).setAttribute('aria-expanded',on)});}
+ fa.forEach(function(a){$('button',a).addEventListener('click',function(){open(a);if(a.classList.contains('on'))history.replaceState(null,'','#'+a.id)})});
+ var h=location.hash.match(/^#faq-(\d)$/),a=h&&$('#faq-'+h[1]);if(a)setTimeout(function(){open(a);a.scrollIntoView()},300)})();
 
 /* receipt prints as you scroll (Why Rokkun) */
 (function(){var r=$('#rcp');if(!r)return;var cl=$('.rcp-clip',r),it=$$('.rcp-i li,.trk-g>div',r),cur=RM?1:0,tg=0,run=false;
@@ -211,8 +210,7 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
 
 /* run, grow, transform: expanding panels */
 (function(){var w=$('#xp3s');if(!w)return;var cs=$$('.xp3',w);
- function open(i,user){var col=getComputedStyle(w).flexDirection!=='row',was=cs[i].classList.contains('on');if(col&&was&&user){cs[i].classList.remove('on');$('.xp3-b',cs[i]).setAttribute('aria-expanded',false);return}cs.forEach(function(c,j){c.classList.toggle('on',j===i);$('.xp3-b',c).setAttribute('aria-expanded',j===i)});
-  if(col&&user)setTimeout(function(){var r=cs[i].getBoundingClientRect();if(r.top<80||r.top>innerHeight*.6)scrollTo({top:r.top+scrollY-90,behavior:RM?'auto':'smooth'})},480)}
+ function open(i,user){var col=getComputedStyle(w).flexDirection!=='row',was=cs[i].classList.contains('on');if(col&&was&&user){cs[i].classList.remove('on');$('.xp3-b',cs[i]).setAttribute('aria-expanded',false);return}cs.forEach(function(c,j){c.classList.toggle('on',j===i);$('.xp3-b',c).setAttribute('aria-expanded',j===i)});}
  cs.forEach(function(c,i){var b=$('.xp3-b',c);b.addEventListener('click',function(){open(i,true)});
   b.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();var n=(i+d+cs.length)%cs.length;open(n);$('.xp3-b',cs[n]).focus()})});
  function fit(){if(getComputedStyle(w).flexDirection!=='row'){w.style.minHeight='';return}var m=0;cs.forEach(function(c){var on=c.classList.contains('on');var h=$('.xp3-b',c).offsetHeight+$('.xp3-in',c).scrollHeight;if(on||1)m=Math.max(m,h)});w.style.minHeight=Math.max(m,420)+'px'}
@@ -338,7 +336,7 @@ function seen(el,on,off,th){if(!el)return;new IntersectionObserver(function(es){
  sb.forEach(function(b,j){b.querySelector('b').addEventListener('animationend',function(){if(j===k&&play)set((k+1)%N)});b.addEventListener('click',function(){stop();set(j);bz(5)})});
  pz.addEventListener('click',function(){if(play)stop();else{play=true;pz.innerHTML=PZ;pz.setAttribute('aria-label','Pause');r.classList.remove('uh-st0');rs(sb[k]);sync()}bz(5)});
  Q('.uh-ctl .cb[data-d]').forEach(function(b){b.addEventListener('click',function(){stop();set((k+(+b.dataset.d)+N)%N);bz(5)})});
- var sx=0,wf=document.getElementById('uhwf');wf.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});wf.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){stop();set((k+(dx<0?1:N-1))%N)}},{passive:true});
+ var wf=document.getElementById('uhwf'); /* a swipe comes from ds/st-fold.js; a second one here would move two steps at once */
  if(RMq)stop();set(0);
  new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync()},{threshold:.4}).observe(wf)})();
 /* v22 Why a twin: page 1 stacking cards (earlier cards shrink and dim as later ones stack; icons draw in) */
