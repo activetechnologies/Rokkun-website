@@ -24,7 +24,7 @@ export const content = {
       steadyGrowthLongRelationships: "Steady growth, long relationships and a team that keeps learning. These are the figures we hold ourselves to.",
       since2008: "Since 2008",
       bengaluruIndia: "Bengaluru, India",
-      s19: "19",
+      s19: "18",
       yearsOf: "years of",
       engineering: "engineering",
       softwareProductAndData: "Software, product and data engineering for clients worldwide, and applied AI in production today.",

@@ -1,5 +1,4 @@
 /* Careers page data (21 Dec 2026).
-   ROLES ARE PLACEHOLDERS: replace with real openings before launch (or feed from the ATS).
    Each role: id, title, team (filter key), teamName, level, years [min,max], location, type,
    line (one-line summary), about, do[], bring[], nice[], req[] and opt[] (skill keys used by the matcher), tags[] (interest words). */
 window.CR_ROLES=[
