@@ -27,7 +27,7 @@
 .gl-now{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:26px;margin-top:40px}
 html body main .gl-all .gl-now p{font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:#172C50}
 .gl-all .gl-now button{font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;white-space:nowrap}
-.gl-now span,.gl-step span{padding-bottom:2px;background:var(--st-line) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
+.gl-now span{padding-bottom:2px;background:var(--st-line) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
 
 /* one guide per row */
 .gl-list{margin-top:40px!important}
@@ -60,34 +60,41 @@ html body main .gl-all .gp-o span{color:#fff}
 .gp-check .on::before{border-color:#143DB2;background:#143DB2}
 .gp-check .on::after{content:"";position:absolute;left:6px;top:18px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 
-/* the pages */
-.gl-pages{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:72px;border-top:1px solid rgba(23,44,80,.12);font:500 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-.gl-pages ol{display:flex}
-.gl-pages li{display:grid;place-items:center;min-width:48px;height:56px}
-.gl-pages li button{position:relative;width:48px;height:56px;text-align:center;transition:color .3s,background-color .3s}
-.gl-pages li button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
-.gl-pages [aria-current]{color:#172C50;cursor:default}
-.gl-pages [aria-current]::before{transform:none!important}
-.gl-all .gl-step{min-width:88px;height:56px;color:#143DB2}
-.gl-all .gl-step.on{text-align:right}
-.gl-step:disabled{visibility:hidden}
+/* the pages: which guides these are, and one joined bar in the look of the filters */
+.gl-pages{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:64px}
+html body main .gl-all .gl-pages p{font:500 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.gl-bar{display:flex;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.16);font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
+.gl-bar ol{display:flex}
+.gl-bar li{display:grid;place-items:center;width:56px;height:56px;border-left:1px solid rgba(23,44,80,.12)}
+.gl-bar button{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;height:56px;transition:color .3s,background-color .3s}
+.gl-bar li button{width:100%}
+.gl-bar button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+.gl-all .gl-bar .gl-step{padding:0 20px;color:#143DB2}
+.gl-bar .on{border-left:1px solid rgba(23,44,80,.12)}
+.gl-step svg{width:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.gl-step.back svg{transform:scaleX(-1)}
+.gl-all .gl-bar .gl-step:disabled{color:#8590A4;cursor:default}
+.gl-all .gl-bar [aria-current]{background:linear-gradient(112deg,#1D4CD0,#3565F2);color:#fff;cursor:default}
+.gl-at{display:none}
 
 @media (hover:hover){
 .gl-all .gl-pick-b:hover{background-color:#F1F6FF}
 .gl-pick-b:hover::before{transform:none}
 .gl-all .gl-pick li button:hover{background-color:#EAF0FF}
-.gl-now button:hover span,.gl-step:hover span{background-size:100% 1.5px}
+.gl-now button:hover span{background-size:100% 1.5px}
 .gl-i h3 a{transition:color .3s}
 .gl-i h3 a:hover{color:#143DB2}
 .gl-pic:hover .gp{transform:translateY(-8px)}
-.gl-pages li button:not([aria-current]):hover{background-color:#F1F6FF;color:#143DB2}
-.gl-pages li button:hover::before{transform:none}
+.gl-bar button:not([aria-current],:disabled):hover{background-color:#F1F6FF;color:#143DB2}
+.gl-bar button:not([aria-current],:disabled):hover::before{transform:none}
 }
 @media (max-width:980px){
 .gl-i{gap:32px;margin-top:56px}
 .gl-pic{height:340px;padding:24px 24px 0}
 html body main .gl-all .gl-i h3{font-size:32px}
 .gl-pages{margin-top:56px}
+.gl-all .gl-bar .gl-step{width:56px;padding:0}
+.gl-step span{display:none}
 }
 @media (max-width:767px){
 .gl-fil{grid-template-columns:minmax(0,1fr)}
@@ -102,9 +109,8 @@ html body main .gl-all .gl-i h3{font-size:32px}
 html body main .gl-all .gl-i h3{margin-top:8px;font-size:28px}
 html body main .gl-all .gl-t{margin-top:12px}
 html body .gl-i .btn{display:flex!important;justify-content:space-between!important;margin-top:24px}
-.gl-pages{flex-wrap:wrap;gap:0;margin-top:48px}
-.gl-pages ol{order:-1;flex:1 0 100%;justify-content:center;border-bottom:1px solid rgba(23,44,80,.12)}
-.gl-pages li{min-width:40px}
-.gl-pages li button{width:40px}
+.gl-pages{flex-direction:column;align-items:stretch;gap:16px;margin-top:48px}
+.gl-bar ol{display:none}
+html body main .gl-all .gl-at{display:grid;flex:1;place-items:center;border-left:1px solid rgba(23,44,80,.12);color:#172C50}
 }
 @media (prefers-reduced-motion:reduce){.gl-all *,.gl-all *::before{transition:none!important}}
