@@ -182,7 +182,7 @@ export const content = {
       hiringPayrollLaptopsReplacements: "Hiring, payroll, laptops, replacements and security under ISO 27001 sit with us. Priorities sit with you.",
       readyNextWeekFlexible: "Ready next week, flexible after",
       signedContractToFirst: "Signed contract to first standup in five business days. Scale up or down with two weeks’ notice.",
-      s19: "18",
+      s19: "19",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",
