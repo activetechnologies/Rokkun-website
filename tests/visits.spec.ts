@@ -4,6 +4,10 @@ import AxeBuilder from '@axe-core/playwright';
 import worker, { type Env } from '../worker/index';
 import { visits } from '../src/content/site/visits';
 
+type Note = { visits: number; found: string; first: string; pages: string[]; since: string };
+const note = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('rk-visit') ?? 'null') as Note | null);
+const give = (page: Page) => page.evaluate(() => (window as unknown as { rkVisit(): Note | null }).rkVisit());
+
 const GOOGLE = /googletagmanager\.com|google-analytics\.com/;
 
 /** Opens a page as the live site would send it: with the number of the property. `ask` is the Worker's answer, null when it gives none. */
@@ -93,13 +97,88 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.goto('/?cookies=ask');
       await expect(card(page)).toBeInViewport({ ratio: 1 });
-      const [a, b] = await card(page).getByRole('button').evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e); return [e.getBoundingClientRect().width, e.getBoundingClientRect().height, s.color, s.backgroundColor, s.font].join(); }));
+      const [a, b] = await card(page).locator('.ck-b button').evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e); return [e.getBoundingClientRect().width, e.getBoundingClientRect().height, s.color, s.backgroundColor, s.font].join(); }));
       expect(a).toBe(b); // neither answer is favoured
       expect((await new AxeBuilder({ page }).include('.ckq').analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      await card(page).getByRole('button', { name: visits.choose }).click();
+      await expect(card(page)).toBeInViewport({ ratio: 1 });
+      expect((await new AxeBuilder({ page }).include('.ckq').analyze()).violations).toEqual([]);
     });
   }
 }
+
+test('the visit note: nothing before a yes, then pages, source and visits, given to a form on Send', async ({ page }) => {
+  await live(page, true, '/privacy');
+  await expect(card(page)).toBeVisible();
+  expect([await note(page), await give(page)]).toEqual([null, null]);
+  await card(page).getByRole('button', { name: visits.yes }).click();
+  expect((await note(page))?.pages).toEqual([]); // opened, not yet read
+  await expect.poll(async () => (await note(page))?.pages, { timeout: 9000 }).toEqual(['/privacy']);
+  await page.evaluate(() => { const n = JSON.parse(localStorage.getItem('rk-visit')!); n.last -= 31 * 60e3; localStorage.setItem('rk-visit', JSON.stringify(n)); });
+  await live(page, true, '/terms');
+  await expect.poll(async () => (await note(page))?.visits).toBe(2);
+  expect(await give(page)).toMatchObject({ visits: 2, first: '/privacy', pages: ['/privacy', '/terms'] });
+});
+
+test('Choose: each purpose alone, both boxes empty first, and the note without Google', async ({ page }) => {
+  const google = await live(page, true);
+  await card(page).getByRole('button', { name: visits.choose }).click();
+  const boxes = card(page).getByRole('checkbox');
+  await expect(boxes).toHaveCount(2);
+  for (const b of await boxes.all()) await expect(b).not.toBeChecked();
+  await card(page).getByLabel(visits.choices.note).check();
+  await card(page).getByRole('button', { name: visits.save }).click();
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(3000);
+  expect(google).toEqual([]);
+  expect(await note(page)).toMatchObject({ first: '/privacy', visits: 1 });
+});
+
+test('a yes to Google alone, also one given before there was a note, starts no note', async ({ page }) => {
+  await page.addInitScript(() => { if (!localStorage.getItem('rk-visits')) localStorage.setItem('rk-visits', JSON.stringify({ ok: true, at: Date.now() })); });
+  const google = await live(page, true);
+  await expect.poll(() => google.length, { timeout: 8000 }).toBe(1);
+  expect(await note(page)).toBeNull();
+});
+
+test('the note names the campaign, tells nobody by itself, and Decline deletes it', async ({ page }) => {
+  const posts: string[] = [];
+  page.on('request', (r) => { if (r.method() === 'POST') posts.push(r.url()); });
+  await live(page, false, '/privacy');
+  // The first page makes its own note after a few seconds: wait for it, so it cannot come after the removal.
+  await expect.poll(async () => (await note(page))?.pages.length, { timeout: 9000 }).toBe(1);
+  await page.evaluate(() => localStorage.removeItem('rk-visit'));
+  await page.goto('/privacy?utm_source=news&utm_campaign=twins&secret=1');
+  await expect.poll(async () => (await note(page))?.pages.length, { timeout: 9000 }).toBe(1);
+  expect(await give(page)).toMatchObject({ found: 'news, twins', pages: ['/privacy'] });
+  await page.locator('footer').getByRole('button', { name: visits.settings }).click();
+  await card(page).getByRole('button', { name: visits.no }).click();
+  expect(await note(page)).toBeNull();
+  expect(await give(page)).toBeNull();
+  expect(posts).toEqual([]);
+});
+
+test('the Worker passes on a checked visit note, and nothing when there is none', async () => {
+  const calls: { path: string; body: Record<string, unknown> }[] = [], old = globalThis.fetch;
+  globalThis.fetch = (async (u: string | URL | Request, i?: RequestInit) => {
+    if (String(u).includes('dns-query')) return Response.json({ Status: 0, Answer: [{ type: 15, data: '10 mx.example.com' }] });
+    calls.push({ path: new URL(String(u)).pathname, body: JSON.parse(String(i?.body)) });
+    return Response.json({ sent: true, known: true });
+  }) as typeof fetch;
+  try {
+    const post = async (path: string, body: unknown) => {
+      const text = JSON.stringify(body);
+      return worker.fetch(new Request(`https://rokkun.io${path}`, { method: 'POST', headers: { Origin: 'https://rokkun.io', 'Content-Type': 'application/json', 'Content-Length': String(text.length) }, body: text }), { DESKMATE_URL: 'https://d.test', DESKMATE_KEY: 'k' } as Env);
+    };
+    const at = '2026-12-25T10:00:00.000Z', who = { name: 'Priya', email: 'priya@example.com', message: 'We need help with data' };
+    await post('/api/enquiry', { ...who, visit: { since: at, visits: 'many', found: 'a\nb', first: '/', pages: ['/contact/', '/made-up', '<b>', 7] } });
+    expect(calls[0].body.visit).toEqual({ since: at, visits: 1, found: 'a b', first: { path: '/', title: 'Home' }, pages: [{ path: '/contact', title: 'Contact us' }] });
+    await post('/api/enquiry', { ...who, visit: 'x' });
+    expect(calls[1].body.visit).toBeUndefined();
+    expect(calls.length).toBe(2);
+  } finally { globalThis.fetch = old; }
+});
 
 test('the Worker asks in the EU, the UK and Switzerland and where the country is unknown', async () => {
   const ask = async (country?: string) => {

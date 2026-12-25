@@ -8,8 +8,15 @@
 .ckq a:is(:hover,:focus-visible){background-size:100% 1.5px}
 /* two answers of the same weight: one row, one look */
 .ck-b{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(23,44,80,.12)}
+.ckq .ck-more{min-height:0;margin:12px 0 0 24px;padding:4px 0;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/0 1.5px;line-height:1.5}
+.ckq .ck-more:is(:hover,:focus-visible){background-color:transparent;background-size:100% 1.5px}
+.ckq .ck-more[aria-expanded=true]{display:none}
+.ck-c{margin-top:12px}
+.ck-c label{display:flex;align-items:flex-start;gap:12px;padding:8px 0;color:#172C50;cursor:pointer}
+.ck-c input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#143DB2}
+.ck-c input:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
 .ckq button{min-height:56px;margin:0;padding:0 24px;border:0;border-radius:0;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 0/0 2px;font:500 16px/1.2 Inter,Arial,sans-serif;color:#143DB2;cursor:pointer;transition:background-size .5s cubic-bezier(.22,1,.36,1),background-color .3s}
-.ckq button+button{border-left:1px solid rgba(23,44,80,.12)}
+.ck-b button+button{border-left:1px solid rgba(23,44,80,.12)}
 .ckq button:hover{background-color:#F1F6FF;background-size:100% 2px}
 .ckq :is(a,button):focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
 /* the bars at the foot of a phone wait until the question is answered */
