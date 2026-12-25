@@ -479,7 +479,7 @@ export const content = {
       iSO27001CertifiedWith: "ISO 27001 certified, with private and sovereign deployment when data can't leave.",
       inItForThe: "In it for the long run",
       a37MonthAverage: "A 37-month average engagement. We stay long enough to see the return grow.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

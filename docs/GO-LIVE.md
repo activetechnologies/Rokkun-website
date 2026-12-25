@@ -19,8 +19,10 @@ Nothing below happens before Akshay has reviewed staging and said go.
    deploy `SITE_ENV=production npm run check:seo && npx wrangler deploy --env production`. It has no public address until step 4.
 3. Add the secret `DESKMATE_KEY` to that Worker, the same value as in Deskmate (`docs/CONTACT-FORM.md`).
 4. Remove the old website records of `rokkun.io` and add `rokkun.io` to the Worker under Settings, Domains & Routes, Custom domain.
+   Leave the two redirect rules `/edf` and `/forex` in place: Rokkun uses those addresses, and they run before the site.
 5. Send `www.rokkun.io` to `https://rokkun.io` with a permanent redirect rule that keeps the path.
-6. Let AI crawlers in (GPTBot, ClaudeBot, Google-Extended): switch off Cloudflare's managed robots.txt and AI bot block for the zone.
+6. Let AI crawlers in (GPTBot, ClaudeBot, Google-Extended): in Cloudflare, rokkun.io, AI Crawl Control, switch off
+   **Bot Preference Sync** (it puts a list of blocked AI crawlers before our robots.txt), then read https://rokkun.io/robots.txt again.
 7. Check: the pages open, no `noindex`, robots.txt and the sitemap, the redirects, a real enquiry, a white paper, email still arriving.
 8. Google Search Console and Bing Webmaster Tools: submit the sitemap.
 

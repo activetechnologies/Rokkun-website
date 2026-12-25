@@ -349,7 +349,7 @@ export const content = {
       vendorNeutralWeRecommend: "Vendor-neutral: we recommend what fits your data and budget, with Lyzr or without.",
       testedBeforeLaunch: "Tested before live",
       everySystemIsTested: "Every system is tested with TrustModel before launch, and again after each change.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",
