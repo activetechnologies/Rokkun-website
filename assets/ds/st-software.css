@@ -123,7 +123,6 @@ html body section.rkc [id$="-cg"] stop{stop-color:#143DB2}
 html body section.rkc [id$="-cg"] stop:first-child{stop-color:#386AF8}
 html body section .rkc-cv::after{background:linear-gradient(180deg,rgba(20,61,178,0),rgba(20,61,178,.4))}
 html body section :is(.rkc-st,.rkc-i){border:0;box-shadow:var(--ds-c)}
-html.v-d body section .rkc-ms b{font-size:40px;letter-spacing:-.04em}
 html.v-d body section .rkc-b h3{font-size:24px;letter-spacing:-.03em}
 html body section.rkc :is(.rkc-t,.rkc-ch li){font-size:16px;line-height:1.5;color:#4A5872}
 /* any old warm hover line left in these pages: the theme's blue one */
@@ -164,7 +163,6 @@ html.v-m body .rkh .rkh-own{background:var(--ds-w)}
 html.v-m body .rkh .rkh-ft button{background:#EAF0FF}
 html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
 html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}
-html.v-m body section .rkc-ms b{font-size:32px}
 html.v-m body section .rkc-b h3{font-size:24px}
 html.v-m body #faq :is(p,li):not(.st-lead),html.v-m body #signs .w>:not(.hd) p:not([class]),html.v-m body #ready .op8-n{font-size:16px;line-height:1.5}
 /* the phone's sheet: square, its line straight, a pale close button */

@@ -93,7 +93,6 @@ export const content = {
       postgreSQL: "PostgreSQL",
       dbt: "dbt",
       metabase: "Metabase",
-      askWhichStageYour: "Ask which stage your data is at",
     },
     tech: {
       technologies: "Technologies",

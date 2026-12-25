@@ -13,6 +13,4 @@
 .qproof-s b{white-space:nowrap}
 @media (max-width:980px){.mg4.mg3{grid-template-columns:1fr}.mg4.mg3 .qc{padding:24px 0!important;border-left:0!important;border-bottom:1px solid rgba(23,44,80,.1)}.mg4.mg3 .qc:last-child{border-bottom:0}}
 
-.mtag{font:500 11px/1 Inter,Arial,sans-serif;font-style:normal;color:#fff;background:var(--ink);border-radius:4px;padding:4px 8px;margin:0;align-self:center}
-
 }

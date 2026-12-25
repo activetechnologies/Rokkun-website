@@ -37,8 +37,6 @@
 .qt-r>span{padding:18px 20px;font-size:14.5px;line-height:1.45;color:#3D4C68;border-top:1px solid rgba(23,44,80,.07)}
 .qt-r [role=rowheader]{font:500 15px/1.4 Inter,Arial,sans-serif;color:var(--ink)}
 .qt-hd>span{border-top:0;font:500 13px Inter,Arial,sans-serif;color:#3D4C68;padding-top:20px;padding-bottom:16px}
-.qpull{margin:56px 0 0;font:500 clamp(28px,3.4vw,40px)/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-1px;color:var(--ink)}
-.qpull span{background:linear-gradient(90deg,#143DB2,#386AF8) 0 100%/100% 3px no-repeat;padding-bottom:4px}
 @media (max-width:860px){
 .qt-hd{display:none!important}
 .qt-r{display:block;background:#fff;border-radius:16px;border:1px solid rgba(23,44,80,.1);margin-bottom:12px;overflow:hidden}
@@ -59,8 +57,6 @@
 /* lower-risk table */
 .qt-r:not(.qt-hd)>span{transition:background .25s}
 .qt-r:not(.qt-hd):hover>span{background:#F7F8FB}
-.qpull span{background-size:0% 3px;transition:background-size 1s var(--E) .3s}
-.qpull.in span{background-size:100% 3px}
 /* AI-first list rows */
 .ql-list button{transition:background .25s}
 .ql-list button:hover{background:#F7F8FB}
@@ -71,11 +67,6 @@
 @keyframes qfl{to{opacity:1;transform:none}}
 /* hero */
 @media (prefers-reduced-motion:reduce){.ql-flow li{animation:none;opacity:1;transform:none}}
-
-/* What we build, decluttered (v10) */
-#offer .hb{padding:18px 26px 20px;gap:6px}
-#offer .hb .ac-t{font-size:22px}
-@media (max-width:760px){#offer .hb{padding:14px 16px}#offer .hb .ac-t{font-size:17px}}
 
 /* CTA hover (v12): the blue arrow square expands to fill the button */
 .btn,.rk-gt{position:relative;isolation:isolate;overflow:hidden}
@@ -148,7 +139,6 @@
 .navy .qt-r [role=rowheader]{color:#fff}
 .navy .qt-hd>span{color:#7FA6FB}
 .navy .qt-r:not(.qt-hd):hover>span{background:rgba(255,255,255,.05)}
-.navy .qpull{color:#fff}
 @media (max-width:860px){.navy .qt-r{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}.navy .qt-r>span::before{color:#7FA6FB}}
 /* in practice */
 @media (max-width:640px){.mx-seg button{padding:5px 9px}}

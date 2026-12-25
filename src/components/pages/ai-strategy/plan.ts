@@ -28,10 +28,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/ai-strategy/03-head.css"
-    },
-    {
-      "kind": "css",
       "src": "css/pages/ai-strategy/04-head.css"
     },
     {
@@ -105,10 +101,6 @@ export const plan: PagePlan = {
     {
       "kind": "layout",
       "variant": "desktop"
-    },
-    {
-      "kind": "layout",
-      "variant": "mobile"
     },
     {
       "kind": "loader"
@@ -216,15 +208,6 @@ export const plan: PagePlan = {
       "src": "ds/rk-hero.js",
       "gate": "d",
       "id": "rk-hero-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/ai-strategy/18-m12-js.js",
-      "gate": "m",
-      "id": "m12-js"
     },
     {
       "kind": "run"

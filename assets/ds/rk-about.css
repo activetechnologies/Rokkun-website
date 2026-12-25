@@ -20,9 +20,6 @@ button{font:inherit}
  --ab-r-card:24px;--ab-r-in:16px;--ab-shadow:0 1px 2px rgba(23,44,80,.04),0 12px 32px rgba(23,44,80,.06)}
 .ab-w{max-width:1160px;margin:0 auto;padding:0 40px}
 .ab-band{position:relative;padding:112px 0;scroll-margin-top:72px}
-.ab-paper{background:var(--grey)}
-.ab-dark{background:var(--navy);color:#C9D3E6}
-.ab-dark h2,.ab-dark h3{color:#fff}
 .ab-k{display:block;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
 .ab-h2{margin-top:16px;font:500 48px/1.08 "Space Grotesk",Arial,sans-serif;letter-spacing:-1.3px;text-wrap:balance}
 .ab-intro{margin-top:20px;max-width:560px;font-size:18px;line-height:1.55}
@@ -84,12 +81,7 @@ button{font:inherit}
  .ab-close .btn{width:100%;justify-content:space-between}
 }
 /* ---- shared small pieces ---- */
-@keyframes crpulse{50%{box-shadow:0 0 0 6px rgba(56,106,248,0)}}
-.ab-card{border-radius:var(--ab-r-card);background:#fff;box-shadow:var(--ab-shadow)}
-.ab-paper .ab-card.flat,.ab-card.flat{box-shadow:none}
-.ab-soft{border-radius:var(--ab-r-card);background:var(--tint)}
 .ab-rb{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F7;cursor:pointer;transition:background .25s var(--E)}
-.ab-paper .ab-rb{background:#fff}
 .ab-rb svg{width:16px;height:16px;stroke:#172C50;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ab-rb:hover:not(:disabled){background:#172C50}
 .ab-rb:hover:not(:disabled) svg{stroke:#fff}
@@ -107,6 +99,3 @@ button{font:inherit}
 .rk-faq.ab-faq:not(.grey) .fq-b:hover .fq-c,.rk-faq.ab-faq:not(.grey) .fq-i.open .fq-c{background:#172C50}
 .rk-faq.ab-faq .fq-a .lk{color:#143DB2}
 @media (max-width:640px){.rk-faq.ab-faq .fq-intro{font-size:16px}}
-
-/* company pages (Our story, How we work, Trust and security): alternate bands use the lighter warm tone */
-.ab-paper.soft{background:var(--grey)}

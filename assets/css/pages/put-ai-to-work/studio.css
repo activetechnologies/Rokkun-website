@@ -51,7 +51,7 @@ html body section .rkc-cv [id$="-cg"] stop{stop-color:#143DB2}
 html body section .rkc-cv [id$="-cg"] stop:first-child{stop-color:#386AF8}
 html body section .rkc-cv::after{background:linear-gradient(180deg,rgba(20,61,178,0),rgba(20,61,178,.4))}
 html body section .rkc blockquote::before,html body section.rkc blockquote::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
-html body section .rkc-st,html body section .rkc-i{border:0;box-shadow:var(--ds-c)}
+html body section .rkc-st{border:0;box-shadow:var(--ds-c)}
 @media (min-width:981px){
 /* why pilots stall: the demo beside the first week, then two figures */
 html.v-d body #gap .dv{grid-template-columns:minmax(0,5fr) 64px minmax(0,7fr);align-items:stretch;margin-top:40px}
@@ -222,7 +222,6 @@ html.v-d body #decide .dn-side{border-left:1px solid var(--pw-h)}
 html.v-d body #decide .dn-side>div{padding:32px 0 32px 32px}
 html.v-d body #decide .dn-side>div+div{border-top:1px solid var(--pw-h)}
 html.v-d body #decide .dn-side p{font:400 16px/1.5 var(--pw-i)}
-html.v-d body section .rkc-ms b{font-size:40px;letter-spacing:-.04em}
 html.v-d body section .rkc-b h3{font-size:24px;letter-spacing:-.03em}
 html.v-d body section .rkc-t{font-size:16px;line-height:1.5}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body #gap .dv{grid-template-columns:minmax(0,4fr) 40px minmax(0,7fr)}
@@ -251,75 +250,22 @@ html.v-d body #gap .gstats .stat:hover{background:var(--ds-w)}}
 html.v-m body #offer>.w .stb{margin-inline:0}
 html.v-m body :is(.dl2,.bm-s,.ro,.sc2){background:#fff;box-shadow:var(--ds-c)}
 html.v-m body :is(#gap .d,.dl2-m,.dl2-f,.lab,.bm-h,.bm-h b,.bm-h em,.bm-a,.bm-s .ctl .of,.ctl .of){font-family:var(--pw-i);font-size:13px;line-height:1.4;color:#3D4C68}
-html.v-m body #gap .sg2{background:#EAF0FF;box-shadow:none}
-html.v-m body #gap .dl2 li>*{font-size:16px;line-height:1.4}
-html.v-m body #gap .dl2 .dmv,html.v-m body #gap .dl2 .lk2{font-size:13px;color:#143DB2}
-html.v-m body #gap .dl2 .rk-tick.ok{background:#EAF0FF;color:#143DB2}
-html.v-m body #offer .viz .rl-s.ok{background:#fff;color:#143DB2}
-html.v-m body #gap .dl2-r li{grid-template-columns:104px minmax(0,1fr)}
 html.v-m body #gap .st b{font-size:32px;letter-spacing:-.04em;color:#1D4CD0}
 html.v-m body #gap .st span{font-size:13px;line-height:1.5;color:#4A5872}
 html.v-m body #gap .src{font-size:13px;color:#3D4C68}
 html.v-m body .rk-pk .pk-b{font:500 16px/1.5 var(--pw-i);color:#143DB2}
 html.v-m body .rk-pk .pk-b::after{background:var(--ds-a)}
 html.v-m body #flow .rk-pk{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--pw-h);font:400 16px/1.5 var(--pw-i)}
-html.v-m body .bm-i{box-shadow:inset 0 0 0 1px #B7CCFF;color:#143DB2}
-html.v-m body .bm-d>.bm-lb{background:#fff;font-size:12px;color:#3D4C68}
-html.v-m body .bm-d.dn .bm-i{background:#EAF0FF;color:#143DB2}
-html.v-m body .bm-d.on .bm-i,html.v-m body .bm-d.bm-x.on .bm-i{background:var(--ds-d);color:#fff;box-shadow:0 8px 16px -4px rgba(20,61,178,.48)}
-html.v-m body .bm-l .bm-bs{stroke:#C9D9FF}
-html.v-m body .bm-l .bm-bd{stroke:#7FA6FB}
-html.v-m body .bm-p{background:var(--ds-w);box-shadow:none}
-html.v-m body .bm-c h3{letter-spacing:-.02em}
-html.v-m body #flow .bm-a{background:#FFDC94;font-weight:500;color:#172C50}
-html.v-m body :is(.bm-o,#flow .bm-f,#flow .wf-n,.wf-k li,.gl-k li,.gl-no,.ro-r p,.ro-sb,.own3 li,.sc2-g li,.fo3-o p,.fo3-n,.xp p,.xp>button){font-family:var(--pw-i);font-size:16px;line-height:1.5}
-html.v-m body :is(.bm-o,#flow .bm-f,#flow .wf-n,.wf-k li,.gl-no,.fo3-o p){color:#4A5872}
-html.v-m body .bm-f b{font-weight:500}
 html.v-m body :is(.cb,#offer .cb){background:#EAF0FF;box-shadow:none;color:#143DB2}
 html.v-m body .cb:active{background:#1D4CD0;color:#fff}
-html.v-m body #offer .viz{min-height:0;margin:0;padding:24px;border:0;border-bottom:1px solid var(--ln);background:var(--ds-w)}
-html.v-m body #offer .viz .vz-t{position:static;display:block;margin-bottom:16px;font:500 13px/1.4 var(--pw-i);color:#3D4C68}
-html.v-m body #offer .viz :is(li,li span,li em,.vz-n,.rl-c,.rl-s,.rl-o,.rl-o span,.rl-l){font-family:var(--pw-i);font-size:13px;line-height:1.4;color:#3D4C68}
-html.v-m body #offer .viz :is(.dc-x b,.rl-v,.rl-c b){font:500 16px/1.4 var(--pw-i);color:#172C50}
-html.v-m body #offer .viz :is(.dc-x em,.ag li.ok em){color:#143DB2}
-html.v-m body #offer .viz .ag li.wt em{padding:2px 8px;background:#FFDC94;color:#172C50}
-html.v-m body #offer .viz .ag li{color:#172C50}
-html.v-m body #offer .viz .ag li>i{background:#fff}
-html.v-m body #offer .viz .ag li.wt>i{background:#FFDC94}
-html.v-m body #offer .viz .ag-s i{background:#386AF8}
-html.v-m body #offer .viz .ag{min-height:196px}
 .stb .tq{height:auto;padding:24px}
-html.v-m body .ro-wf i.c-p{background:#fff;box-shadow:inset 0 0 0 1px #7FA6FB}
-html.v-m body .ro-wf i.c-sd{background:#C9D9FF}
-html.v-m body .ro-wf i.c-x{background:#FFC44D}
-html.v-m body .ro-wf i::after{background:#FFC44D}
-html.v-m body #loop .ro-ps svg,html.v-m body #loop .ro-r p svg{color:#143DB2}
-html.v-m body :is(.sc2-l b){font:500 16px/1.4 var(--pw-i)}
-html.v-m body :is(.sc2-h,.sc2-h b,.sc2-h em,.sc2-k,.sc2-l small){font-size:13px;line-height:1.5}
-html.v-m body .sc2 .bb0,html.v-m body .sc2 .k0{background:#C9D9FF}
-html.v-m body .sc2 li .sc2-s,html.v-m body .fo3-t{padding:6px 8px;background:#EAF0FF;font:500 13px/1.2 var(--pw-i);color:#143DB2}
-html.v-m body .fo3-o.no .fo3-t{background:#FFF1CF;color:#172C50}
-html.v-m body .sc2-g{background:var(--ds-w)}
-html.v-m body .sc2-g b{font-size:16px}
-html.v-m body .sc2-ok{font:500 16px/1.25 var(--pw-i)}
-html.v-m body .sc2-ok.on,html.v-m body .sc2.pass .sc2-ok{background:var(--ds-d);color:#fff}
 /* the two outcomes: one white card with a line between */
-html.v-m body #prove .fo3{padding:20px 20px 0;background:#fff;box-shadow:var(--ds-c)}
-html.v-m body #prove .fo3-o{padding:20px 0;border-color:var(--pw-h)}
-html.v-m body #prove .fo3-o:last-of-type{border-bottom:0}
-html.v-m body #prove .fo3-o::before{display:none}
-html.v-m body #prove .fo3-n{margin-top:24px}
 html.v-m body section .rkc-t{font-size:16px;line-height:1.5}
-html.v-m body section .rkc-ms b{font-size:32px}
 html.v-m body section .rkc-b h3{font-size:24px}
-html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
-html.v-m body #rokkun .rcp-t b{background-image:var(--ds-a)}
-html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}
-html.v-m #faq .fc{box-shadow:none;border:1px solid var(--pw-h)}}
+html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}}
 @media (max-width:599px){.stb .tq{padding:20px 0 0}
 .tq .tq-h{padding-inline:20px}
-.tq-b>div{padding-left:20px}
-html.v-m body #offer .viz{padding:20px}}
+.tq-b>div{padding-left:20px}}
 @media (prefers-reduced-motion:reduce){.tq *,.tq li::before{transition:none!important}}
 /* phones: the name in the sentence that opens the list is easy to tap; the line of text keeps its height */
 html.v-m body #flow .rk-pk .pk-b::before{content:"";position:absolute;inset:-8px 0}

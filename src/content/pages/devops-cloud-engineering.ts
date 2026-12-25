@@ -46,7 +46,6 @@ export const content = {
       sample: "Sample",
       infrastructureAsCode: "Infrastructure code",
       close: "Close",
-      runAIInProduction: "Run AI in production",
       aIDraftsInfrastructureCode: "AI drafts infrastructure code, pipelines and runbooks. A senior engineer reviews every change before it reaches production.",
       aIEngineering: "AI engineering",
     },
@@ -68,7 +67,6 @@ export const content = {
       logsAndBackupsKept: "Logs and backups kept forever",
       fullPriceForSteady: "Full price for steady usage",
       aCostReviewIn: "A cost review in the first sprint: your bill split by team, feature and customer, every leak ranked by monthly saving.",
-      askAboutACloud: "Ask about a cloud cost review",
       whatIsHappening: "What is happening",
       stagingAndPreviewEnvironments: "Staging and preview environments sized like production and left on nights and weekends, when nobody uses them.",
       whyItMatters: "Why it matters",
@@ -196,7 +194,6 @@ export const content = {
       infrastructureInYourRepository: "Infrastructure in your repository",
       testedBackupsAndRollbacks: "Tested backups and rollbacks",
       runbooksDashboardsAndDocs: "Runbooks, dashboards and docs",
-      askAboutAnInfrastructure: "Ask about an infrastructure review",
       fixedFeeForA: "Fixed fee for a scoped build, or a monthly team for a growing platform. You own everything we build.",
     },
     cases: {

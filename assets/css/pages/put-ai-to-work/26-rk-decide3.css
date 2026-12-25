@@ -3,7 +3,6 @@
 /* Decide v3: live fork. Results card checks four targets, a packet travels to the outcome, the outcome row flashes */
 #decide .dfork{grid-template-columns:300px 96px minmax(0,1fr)!important}
 #decide .df-n{padding-left:0!important}
-#decide .df-dot{display:none}
 #decide .df-card{background:#fff;border:1px solid rgba(23,44,80,.1);border-radius:12px;padding:18px 18px 14px;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
 #decide .df-card b{font-size:17px!important;margin-bottom:12px}
 #decide .df-t{list-style:none;margin:0;padding:0}

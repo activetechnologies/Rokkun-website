@@ -25,74 +25,31 @@
 @media (min-width:981px){html body footer.fz.ga{overflow: hidden; isolation: isolate; background: rgb(245, 245, 245) !important; color: rgb(10, 10, 10) !important; padding: 0px !important; border-top: 1px solid rgb(229, 229, 229) !important;}}
 @media (min-width:981px){html body footer.fz.ga .fz-pat{background: radial-gradient(45% 80% at 96% 100%, rgba(127, 166, 251, 0.2) 0%, rgba(127, 166, 251, 0) 70%), radial-gradient(35% 70% at 62% 110%, rgba(205, 239, 243, 0.5) 0%, rgba(205, 239, 243, 0) 70%) !important;}}
 @media (min-width:981px){html body footer.fz .vh{position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path:inset(50%);}}
-@media (min-width:981px){html body footer.fz .ga-top{display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr;}}
-@media (min-width:981px){html body footer.fz .ga-top > *{padding: 40px 24px;}}
-@media (min-width:981px){html body footer.fz .ga-top > * + *{border-left: 1px solid rgb(229, 229, 229);}}
-@media (min-width:981px){html body footer.fz .ga-brand{padding-left: 0px !important;}}
 @media (min-width:981px){html body footer.fz .ga-logo{position: relative; display: inline-block; line-height: 0; padding-right: 12px;}}
 @media (min-width:981px){html body footer.fz .ga-logo svg{width: 190px; height: auto; display: block;}}
-@media (min-width:981px){html body footer.fz .ga-r{position: absolute; left: 192px; top: 8px; font: 500 11px / 1 Inter, Arial, sans-serif; color: rgb(10, 10, 10);}}
 @media (min-width:981px){html body footer.fz .ga-tag{margin: 14px 0px 0px; font: 400 13px / 1.5 Inter, Arial, sans-serif; color: rgb(10, 10, 10);}}
 @media (min-width:981px){html body footer.fz .ga-social{display: flex; gap: 8px; margin-top: 20px;}}
 @media (min-width:981px){html body footer.fz .ga-social a{width: 28px; height: 28px; border-radius: 4px; background: rgb(229, 229, 229); color: rgb(10, 10, 10); display: grid; place-items: center; transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1);}}
 @media (min-width:981px){html body footer.fz .ga-social a:hover{background: rgb(10, 10, 10); color: rgb(255, 255, 255);}}
 @media (min-width:981px){html body footer.fz .ga-social svg{width: 14px; height: 14px;}}
-@media (min-width:981px){html body footer.fz .ga-sub{display: flex; align-items: center; gap: 8px; margin-top: 20px; max-width: 240px; height: 44px; padding: 4px 4px 4px 16px; box-sizing: border-box; border: 1px solid rgb(229, 229, 229); border-radius: 8px; background: rgb(255, 255, 255);}}
-@media (min-width:981px){html body footer.fz .ga-sub input{flex: 1 1 0%; min-width: 0px; border: 0px; outline: 0px; background: none; font: 400 14px Inter, Arial, sans-serif; color: rgb(10, 10, 10);}}
-@media (min-width:981px){html body footer.fz .ga-sub input::placeholder{color: rgb(10, 10, 10);}}
-@media (min-width:981px){html body footer.fz .ga-sub button{width: 36px; height: 36px; border: 0px; border-radius: 6px; background: rgb(10, 10, 10); color: rgb(255, 255, 255); display: grid; place-items: center; cursor: pointer; transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1);}}
-@media (min-width:981px){html body footer.fz .ga-sub button:hover{background: rgb(20, 61, 178);}}
-@media (min-width:981px){html body footer.fz .ga-sub button svg{width: 18px; height: 18px;}}
-@media (min-width:981px){html body footer.fz .ga-sub:focus-within{border-color: rgb(10, 10, 10);}}
 @media (min-width:981px){html body footer.fz .ga-col{display: flex; flex-direction: column; gap: 20px;}}
 @media (min-width:981px){html body footer.fz .ga-col h4{margin: 0px 0px 4px; font: 600 16px / 1.2 Inter, Arial, sans-serif; letter-spacing: 0px; text-transform: none; color: rgb(10, 10, 10);}}
 @media (min-width:981px){html body footer.fz .ga-col a{font: 400 14px / 1.3 Inter, Arial, sans-serif; color: rgb(10, 10, 10); text-decoration: none; align-self: flex-start; background-image: var(--line-h); background-repeat: no-repeat; background-position: 0px 100%; background-size: 0px 1.5px; padding-bottom: 2px; transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);}}
 @media (min-width:981px){html body footer.fz .ga-col a:hover{background-size: 100% 1.5px;}}
-@media (min-width:981px){html body footer.fz .ga-bottom{display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 24px; border-top: 1px solid rgb(229, 229, 229); padding: 28px 0px 32px;}}
-@media (min-width:981px){html body footer.fz .ga-bottom > div{display: flex; flex-direction: column; gap: 10px; font: 400 13px / 1.4 Inter, Arial, sans-serif; color: rgb(10, 10, 10);}}
-@media (min-width:981px){html body footer.fz .ga-k{font-size: 12px; color: rgb(82, 82, 82);}}
-@media (min-width:981px){html body footer.fz .ga-legal{display: flex; gap: 14px; flex-wrap: wrap;}}
-@media (min-width:981px){html body footer.fz .ga-legal a{color: rgb(10, 10, 10); text-decoration: none; font-size: 12px;}}
-@media (min-width:981px){html body footer.fz .ga-legal a:hover{text-decoration: underline; text-underline-offset: 3px;}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-top{grid-template-columns: 1fr 1fr;}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-brand{grid-column: 1 / -1; border-bottom: 1px solid rgb(229, 229, 229);}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-top > *{padding: 32px 0px;}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-top > * + *{border-left: 0px;}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-top > .ga-col:nth-child(3){border-left: 1px solid rgb(229, 229, 229); padding-left: 24px;}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-top > .ga-col:nth-child(4){grid-column: 1 / -1; border-top: 1px solid rgb(229, 229, 229);}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-bottom{grid-template-columns: 1fr; gap: 20px;}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-sub{max-width: 100%;}}}
 @media (min-width:981px){html body footer.fz.ga .fz-logo{width: 190px !important; height: auto !important; filter: none !important;}}
 @media (min-width:981px){html body footer.fz.ga .fz-logo path[fill="#172c50"]{fill: rgb(23, 44, 80) !important;}}
 @media (min-width:981px){html body footer.fz.ga .fz-logo path[fill="#386af8"]{fill: rgb(56, 106, 248) !important;}}
 @media (min-width:981px){html body footer.fz.ga .fz-logo path[fill="#ffffff"]{fill: rgb(255, 255, 255) !important;}}
-@media (min-width:981px){html body footer.fz .ga-bottom{grid-template-columns: 1.15fr 1fr 1fr 1fr !important; gap: 0px !important;}}
-@media (min-width:981px){html body footer.fz .ga-bottom > div + div{padding-left: 24px;}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-bottom{grid-template-columns: 1fr !important; gap: 20px !important;}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-bottom > div + div{padding-left: 0px;}}}
-@media (min-width:981px){html body footer.fz html body .ga-sub{border-radius: 4px !important;}}
-@media (min-width:981px){html body footer.fz html body .ga-sub button{border-radius: 2px !important;}}
-@media (min-width:981px){html body footer.fz.ga,html body footer.fz.ga .ga-tag,html body footer.fz.ga .ga-col h4,html body footer.fz.ga .ga-col a,html body footer.fz.ga .ga-bottom > div,html body footer.fz.ga .ga-legal a,html body footer.fz.ga .ga-r,html body footer.fz.ga .ga-sub input,html body footer.fz.ga .ga-sub input::placeholder{color: rgb(23, 44, 80) !important;}}
-@media (min-width:981px){html body footer.fz.ga .ga-k{color: rgb(107, 119, 144) !important;}}
+@media (min-width:981px){html body footer.fz.ga,html body footer.fz.ga .ga-tag,html body footer.fz.ga .ga-col h4,html body footer.fz.ga .ga-col a{color: rgb(23, 44, 80) !important;}}
 @media (min-width:981px){html body footer.fz.ga .ga-social a{color: rgb(23, 44, 80) !important;}}
 @media (min-width:981px){html body footer.fz.ga .ga-social a:hover{background: rgb(23, 44, 80) !important; color: rgb(255, 255, 255) !important;}}
-@media (min-width:981px){html body footer.fz.ga .ga-sub button{background: rgb(23, 44, 80) !important;}}
-@media (min-width:981px){html body footer.fz.ga .ga-sub button:hover{background: rgb(38, 64, 107) !important;}}
-@media (min-width:981px){html body footer.fz.ga .ga-sub:focus-within{border-color: rgb(23, 44, 80) !important;}}
-@media (min-width:981px){html body footer.fz html body .ga-social a,html body footer.fz html body .ga-sub button{transition-duration: 0.25s !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;}}
+@media (min-width:981px){html body footer.fz html body .ga-social a{transition-duration: 0.25s !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;}}
 @media (min-width:981px){@media (max-width: 980px){html body footer.fz.ga .ga-col{gap: 4px;}}}
 @media (min-width:981px){@media (max-width: 980px){html body footer.fz.ga .ga-col h4{margin-bottom: 8px;}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz.ga .ga-col a,html body footer.fz.ga .ga-legal a{min-height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 8px 0px !important;}}}
-@media (min-width:981px){html body footer.fz.ga .ga-k{color: rgb(86, 98, 122) !important;}}
-@media (min-width:981px){html body footer.fz .ga-bottom .ga-copy{grid-column: span 2; justify-content: flex-end; white-space: nowrap;}}
-@media (min-width:981px){html body footer.fz .ga-bottom .ga-copy + div{padding-left: 24px;}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-bottom .ga-copy{grid-column: auto; white-space: normal; order: 9;}}}
-@media (min-width:981px){@media (max-width: 980px){html body footer.fz .ga-bottom .ga-copy + div{padding-left: 0px !important;}}}
+@media (min-width:981px){@media (max-width: 980px){html body footer.fz.ga .ga-col a{min-height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 8px 0px !important;}}}
 @media (min-width:981px){@media (max-width: 599px){html body footer.fz.ga .ga-col h4{display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 4px 0px; margin: 0px !important;}}}
 @media (min-width:981px){@media (max-width: 599px){html body footer.fz.ga .ga-col h4::after{content: ""; width: 10px; height: 10px; border-right: 1.5px solid rgb(23, 44, 80); border-bottom: 1.5px solid rgb(23, 44, 80); transform: rotate(45deg) translate(-3px, -3px); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}}}
 @media (min-width:981px){@media (max-width: 599px){html body footer.fz.ga .ga-col a{display: none !important;}}}
-@media (min-width:981px){@media (max-width: 599px){html body footer.fz.ga .ga-top{grid-template-columns: 1fr !important;}}}
-@media (min-width:981px){@media (max-width: 599px){html body footer.fz.ga .ga-top > .ga-col{grid-column: auto !important; border-left: 0px !important; border-top: 1px solid rgb(229, 229, 229) !important; padding: 16px 0px !important;}}}
 @media (min-width:981px){@media (max-width: 640px){html body footer.fz .wrap{padding-left: 20px !important; padding-right: 20px !important;}}}
 @media (min-width:981px){@media (max-width:599px){html body footer.fz.ga .ga-col.open h4::after{transform:rotate(-135deg)}}}
 @media (min-width:981px){@media (max-width:599px){html body footer.fz.ga .ga-col.open a{display:inline-flex!important}}}
@@ -128,74 +85,31 @@ html body footer.fz .fz-pat{background: radial-gradient(45% 80% at 96% 100%, rgb
 html body footer.fz.ga{overflow: hidden; isolation: isolate; background: rgb(245, 245, 245) !important; color: rgb(10, 10, 10) !important; padding: 0px !important; border-top: 1px solid rgb(229, 229, 229) !important;}
 html body footer.fz.ga .fz-pat{background: radial-gradient(45% 80% at 96% 100%, rgba(127, 166, 251, 0.2) 0%, rgba(127, 166, 251, 0) 70%), radial-gradient(35% 70% at 62% 110%, rgba(205, 239, 243, 0.5) 0%, rgba(205, 239, 243, 0) 70%) !important;}
 html body footer.fz .vh{position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path:inset(50%);}
-html body footer.fz .ga-top{display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr;}
-html body footer.fz .ga-top > *{padding: 40px 24px;}
-html body footer.fz .ga-top > * + *{border-left: 1px solid rgb(229, 229, 229);}
-html body footer.fz .ga-brand{padding-left: 0px !important;}
 html body footer.fz .ga-logo{position: relative; display: inline-block; line-height: 0; padding-right: 12px;}
 html body footer.fz .ga-logo svg{width: 190px; height: auto; display: block;}
-html body footer.fz .ga-r{position: absolute; left: 192px; top: 8px; font: 500 11px / 1 Inter, Arial, sans-serif; color: rgb(10, 10, 10);}
 html body footer.fz .ga-tag{margin: 14px 0px 0px; font: 400 13px / 1.5 Inter, Arial, sans-serif; color: rgb(10, 10, 10);}
 html body footer.fz .ga-social{display: flex; gap: 8px; margin-top: 20px;}
 html body footer.fz .ga-social a{width: 28px; height: 28px; border-radius: 4px; background: rgb(229, 229, 229); color: rgb(10, 10, 10); display: grid; place-items: center; transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1);}
 html body footer.fz .ga-social a:hover{background: rgb(10, 10, 10); color: rgb(255, 255, 255);}
 html body footer.fz .ga-social svg{width: 14px; height: 14px;}
-html body footer.fz .ga-sub{display: flex; align-items: center; gap: 8px; margin-top: 20px; max-width: 240px; height: 44px; padding: 4px 4px 4px 16px; box-sizing: border-box; border: 1px solid rgb(229, 229, 229); border-radius: 8px; background: rgb(255, 255, 255);}
-html body footer.fz .ga-sub input{flex: 1 1 0%; min-width: 0px; border: 0px; outline: 0px; background: none; font: 400 14px Inter, Arial, sans-serif; color: rgb(10, 10, 10);}
-html body footer.fz .ga-sub input::placeholder{color: rgb(10, 10, 10);}
-html body footer.fz .ga-sub button{width: 36px; height: 36px; border: 0px; border-radius: 6px; background: rgb(10, 10, 10); color: rgb(255, 255, 255); display: grid; place-items: center; cursor: pointer; transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1);}
-html body footer.fz .ga-sub button:hover{background: rgb(20, 61, 178);}
-html body footer.fz .ga-sub button svg{width: 18px; height: 18px;}
-html body footer.fz .ga-sub:focus-within{border-color: rgb(10, 10, 10);}
 html body footer.fz .ga-col{display: flex; flex-direction: column; gap: 20px;}
 html body footer.fz .ga-col h4{margin: 0px 0px 4px; font: 600 16px / 1.2 Inter, Arial, sans-serif; letter-spacing: 0px; text-transform: none; color: rgb(10, 10, 10);}
 html body footer.fz .ga-col a{font: 400 14px / 1.3 Inter, Arial, sans-serif; color: rgb(10, 10, 10); text-decoration: none; align-self: flex-start; background-image: var(--line-h); background-repeat: no-repeat; background-position: 0px 100%; background-size: 0px 1.5px; padding-bottom: 2px; transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);}
 html body footer.fz .ga-col a:hover{background-size: 100% 1.5px;}
-html body footer.fz .ga-bottom{display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 24px; border-top: 1px solid rgb(229, 229, 229); padding: 28px 0px 32px;}
-html body footer.fz .ga-bottom > div{display: flex; flex-direction: column; gap: 10px; font: 400 13px / 1.4 Inter, Arial, sans-serif; color: rgb(10, 10, 10);}
-html body footer.fz .ga-k{font-size: 12px; color: rgb(82, 82, 82);}
-html body footer.fz .ga-legal{display: flex; gap: 14px; flex-wrap: wrap;}
-html body footer.fz .ga-legal a{color: rgb(10, 10, 10); text-decoration: none; font-size: 12px;}
-html body footer.fz .ga-legal a:hover{text-decoration: underline; text-underline-offset: 3px;}
-@media (max-width: 980px){html body footer.fz .ga-top{grid-template-columns: 1fr 1fr;}}
-@media (max-width: 980px){html body footer.fz .ga-brand{grid-column: 1 / -1; border-bottom: 1px solid rgb(229, 229, 229);}}
-@media (max-width: 980px){html body footer.fz .ga-top > *{padding: 32px 0px;}}
-@media (max-width: 980px){html body footer.fz .ga-top > * + *{border-left: 0px;}}
-@media (max-width: 980px){html body footer.fz .ga-top > .ga-col:nth-child(3){border-left: 1px solid rgb(229, 229, 229); padding-left: 24px;}}
-@media (max-width: 980px){html body footer.fz .ga-top > .ga-col:nth-child(4){grid-column: 1 / -1; border-top: 1px solid rgb(229, 229, 229);}}
-@media (max-width: 980px){html body footer.fz .ga-bottom{grid-template-columns: 1fr; gap: 20px;}}
-@media (max-width: 980px){html body footer.fz .ga-sub{max-width: 100%;}}
 html body footer.fz.ga .fz-logo{width: 190px !important; height: auto !important; filter: none !important;}
 html body footer.fz.ga .fz-logo path[fill="#172c50"]{fill: rgb(23, 44, 80) !important;}
 html body footer.fz.ga .fz-logo path[fill="#386af8"]{fill: rgb(56, 106, 248) !important;}
 html body footer.fz.ga .fz-logo path[fill="#ffffff"]{fill: rgb(255, 255, 255) !important;}
-html body footer.fz .ga-bottom{grid-template-columns: 1.15fr 1fr 1fr 1fr !important; gap: 0px !important;}
-html body footer.fz .ga-bottom > div + div{padding-left: 24px;}
-@media (max-width: 980px){html body footer.fz .ga-bottom{grid-template-columns: 1fr !important; gap: 20px !important;}}
-@media (max-width: 980px){html body footer.fz .ga-bottom > div + div{padding-left: 0px;}}
-html body footer.fz html body .ga-sub{border-radius: 4px !important;}
-html body footer.fz html body .ga-sub button{border-radius: 2px !important;}
-html body footer.fz.ga,html body footer.fz.ga .ga-tag,html body footer.fz.ga .ga-col h4,html body footer.fz.ga .ga-col a,html body footer.fz.ga .ga-bottom > div,html body footer.fz.ga .ga-legal a,html body footer.fz.ga .ga-r,html body footer.fz.ga .ga-sub input,html body footer.fz.ga .ga-sub input::placeholder{color: rgb(23, 44, 80) !important;}
-html body footer.fz.ga .ga-k{color: rgb(107, 119, 144) !important;}
+html body footer.fz.ga,html body footer.fz.ga .ga-tag,html body footer.fz.ga .ga-col h4,html body footer.fz.ga .ga-col a{color: rgb(23, 44, 80) !important;}
 html body footer.fz.ga .ga-social a{color: rgb(23, 44, 80) !important;}
 html body footer.fz.ga .ga-social a:hover{background: rgb(23, 44, 80) !important; color: rgb(255, 255, 255) !important;}
-html body footer.fz.ga .ga-sub button{background: rgb(23, 44, 80) !important;}
-html body footer.fz.ga .ga-sub button:hover{background: rgb(38, 64, 107) !important;}
-html body footer.fz.ga .ga-sub:focus-within{border-color: rgb(23, 44, 80) !important;}
-html body footer.fz html body .ga-social a,html body footer.fz html body .ga-sub button{transition-duration: 0.25s !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;}
+html body footer.fz html body .ga-social a{transition-duration: 0.25s !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;}
 @media (max-width: 980px){html body footer.fz.ga .ga-col{gap: 4px;}}
 @media (max-width: 980px){html body footer.fz.ga .ga-col h4{margin-bottom: 8px;}}
-@media (max-width: 980px){html body footer.fz.ga .ga-col a,html body footer.fz.ga .ga-legal a{min-height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 8px 0px !important;}}
-html body footer.fz.ga .ga-k{color: rgb(86, 98, 122) !important;}
-html body footer.fz .ga-bottom .ga-copy{grid-column: span 2; justify-content: flex-end; white-space: nowrap;}
-html body footer.fz .ga-bottom .ga-copy + div{padding-left: 24px;}
-@media (max-width: 980px){html body footer.fz .ga-bottom .ga-copy{grid-column: auto; white-space: normal; order: 9;}}
-@media (max-width: 980px){html body footer.fz .ga-bottom .ga-copy + div{padding-left: 0px !important;}}
+@media (max-width: 980px){html body footer.fz.ga .ga-col a{min-height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 8px 0px !important;}}
 @media (max-width: 599px){html body footer.fz.ga .ga-col h4{display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 4px 0px; margin: 0px !important;}}
 @media (max-width: 599px){html body footer.fz.ga .ga-col h4::after{content: ""; width: 10px; height: 10px; border-right: 1.5px solid rgb(23, 44, 80); border-bottom: 1.5px solid rgb(23, 44, 80); transform: rotate(45deg) translate(-3px, -3px); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);}}
 @media (max-width: 599px){html body footer.fz.ga .ga-col a{display: none !important;}}
-@media (max-width: 599px){html body footer.fz.ga .ga-top{grid-template-columns: 1fr !important;}}
-@media (max-width: 599px){html body footer.fz.ga .ga-top > .ga-col{grid-column: auto !important; border-left: 0px !important; border-top: 1px solid rgb(229, 229, 229) !important; padding: 16px 0px !important;}}
 @media (max-width: 640px){html body footer.fz .wrap{padding-left: 20px !important; padding-right: 20px !important;}}
 @media (max-width:599px){html body footer.fz.ga .ga-col.open h4::after{transform:rotate(-135deg)}}
 @media (max-width:599px){html body footer.fz.ga .ga-col.open a{display:inline-flex!important}}

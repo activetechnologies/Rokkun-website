@@ -300,8 +300,8 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .hf-s.b{background:linear-gradient(90deg,#143DB2,#386AF8);cursor:default}
 .hf-s.b span{color:#fff;font-weight:600;text-shadow:0 1px 2px rgba(23,44,80,.25);opacity:0;transition:opacity .4s .6s}
 .hf.on .hf-s.b span{opacity:1}
-.hf-s.s0{background:#F3CF92}.hf-s.s1{background:#F7DDB0}.hf-s.s2{background:#FAE8CB}.hf-s.s3{background:#FFF1CF}
-.hf-s.s0 span,.hf-s.s1 span,.hf-s.s2 span,.hf-s.s3 span{color:#172C50}
+.hf-s.s0{background:#F3CF92}.hf-s.s3{background:#FFF1CF}
+.hf-s.s0 span,.hf-s.s3 span{color:#172C50}
 .hf-s:hover{filter:brightness(.97)}
 .hf-s[aria-pressed=true]{box-shadow:inset 0 0 0 2px #143DB2}
 .hf-s:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
