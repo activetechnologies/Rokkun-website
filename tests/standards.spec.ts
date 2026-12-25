@@ -404,3 +404,17 @@ for (const w of widths) {
     });
   }
 }
+
+/* the list of chapters looks the same on every page, whichever script opens it (25 Dec 2026) */
+for (const [path, bar] of [['/', '#abDc'], ['/industries/healthcare', '#abDc'], ['/ai-transformation/ai-strategy', '.pk-dc'], ['/tech-startups/ai-engineering', '#dkc'], ['/digital-twins/operations', '#dkc']] as const) {
+  test(`${path}: the list of chapters has the one look`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(path);
+    await page.evaluate(() => scrollTo({ top: 2500, behavior: 'instant' })); await page.waitForTimeout(900);
+    await page.locator(bar).click();
+    const list = page.locator('[role=dialog]:visible').filter({ hasText: 'On this page' });
+    await expect(list).toBeVisible();
+    await expect(list.locator('em:visible')).toHaveText([/^You.re here$/]);
+    const end = await list.locator('em:visible').evaluate((e) => [e.getBoundingClientRect().right, e.closest('li')!.getBoundingClientRect().right].map(Math.round));
+    expect(Math.abs(end[0] - end[1])).toBeLessThanOrEqual(1);
+  });
+}
