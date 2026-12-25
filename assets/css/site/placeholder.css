@@ -1,7 +1,2 @@
 /* Holding pages (src/components/site/PlaceholderShell.tsx). Colours come from rokkun-ds.css tokens. */
-.rk-ph-list { padding: 0 0 96px; }
-.rk-ph-list .ab-w { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.rk-ph-item { padding: 24px; border: 1px solid var(--hair); background: #fff; scroll-margin-top: 96px; }
-.rk-ph-item h2 { margin: 0 0 8px; color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 500; }
-.rk-ph-item p { margin: 0; color: var(--body); font-size: 15px; line-height: 1.5; }
 .rk-ph .ab-w { max-width: 1160px; } /* lines up with the logo and the header button */

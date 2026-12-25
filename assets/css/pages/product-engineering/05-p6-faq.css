@@ -13,8 +13,6 @@
 #faq .fq-ul li{position:relative;padding:4px 0 4px 24px;font-size:15px;line-height:1.5;color:#4A5872}
 #faq .fq-ul li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:2px;background:#EAF0FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.8' fill='none' stroke='%23143DB2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 #faq .fq-ul.n li::before{background:#F7F8FB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7h6' fill='none' stroke='%236B7790' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
-#faq .fq-il{color:#143DB2;text-decoration:none;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
-#faq .fq-il:hover{background-size:100% 1.5px}
 #faq .fq-ask{margin-top:24px}
 #faq .fq-list{border-top:1px solid rgba(23,44,80,.12)}
 #faq .fq-i{position:relative;border-bottom:1px solid rgba(23,44,80,.12)}

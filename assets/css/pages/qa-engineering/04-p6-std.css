@@ -3,8 +3,6 @@
 /* ===== page 6 standardisation pass, 9 Dec 2026 ===== */
 /* buttons: 4px corners, as on the homepage */
 html body a.btn,html body .btn,html body .nx-btn{border-radius:4px!important}
-/* Four options rows: grey row hover kept; title nudge 4px like every other list */
-.ql-list button:hover b,.ql-list button[aria-selected="true"] b{transform:translateX(4px)}
 /* hero glass columns sit behind the content */
 .hx .glass{z-index:0;pointer-events:none}.hx>.wrap{z-index:1}
 @media (max-width:980px){.hx .glass{width:100%;opacity:.7}}
@@ -12,7 +10,6 @@ html body a.btn,html body .btn,html body .nx-btn{border-radius:4px!important}
 .rkw{background:#fff}
 .rkw-head{max-width:760px}
 .rkw-head .h2{margin:0}
-.rkw-head>p.rkw-l{margin:20px 0 0;font-size:17px;line-height:1.65;color:var(--body)}
 .rkw-cols{position:relative;list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .rkw-cols::before,.rkw-cols::after{content:"";position:absolute;left:0;right:0;top:0;height:2px}
 .rkw-cols::before{background:rgba(23,44,80,.08)}
@@ -53,13 +50,5 @@ html body a.btn,html body .btn,html body .nx-btn{border-radius:4px!important}
  .rkw-c:last-child span{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){.rkw-cols::after,.rkw-cols li::before{transition:none}}
-/* ===== /rk-why ===== */
-/* closing band, page 6 only: an isometric lattice of old (grey) blocks replaced slice by slice with new (brand) blocks */
-.mos .cubes{position:absolute;inset:0;width:100%;height:100%;z-index:0;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.7) 60%);mask-image:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.7) 60%)}
-.cubes polygon{stroke:#fff;stroke-width:1;stroke-linejoin:round;transition:fill .7s cubic-bezier(.22,1,.36,1)}
-.cubes .t{fill:#EEF0F3}.cubes .l{fill:#E2E6EC}.cubes .r{fill:#D6DBE3}
-.cubes g.n .t{fill:var(--t)}.cubes g.n .l{fill:var(--l)}.cubes g.n .r{fill:var(--r)}
-.cubes g.f polygon{stroke:#C9D7FB}
-@media (prefers-reduced-motion:reduce){.cubes polygon{transition:none}}
 
 }

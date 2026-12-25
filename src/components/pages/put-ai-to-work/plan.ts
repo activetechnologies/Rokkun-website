@@ -110,10 +110,6 @@ export const plan: PagePlan = {
       "variant": "desktop"
     },
     {
-      "kind": "layout",
-      "variant": "mobile"
-    },
-    {
       "kind": "loader"
     },
     {
@@ -235,15 +231,6 @@ export const plan: PagePlan = {
       "kind": "js",
       "src": "js/pages/put-ai-to-work/28-body-script.js",
       "gate": "d"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/put-ai-to-work/29-m12-js.js",
-      "gate": "m",
-      "id": "m12-js"
     },
     {
       "kind": "run"

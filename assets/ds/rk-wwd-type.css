@@ -1,15 +1,6 @@
-
 /* What we do type scale: 20 title, 16 row title, 15 body, 14 small, 13 label */
-html body section.sky.ts .hb-p .hp,html body section.sky.ts .hb-p .hb-g,html body #offer.ts .hb-p .hp,html body #build.ts .hb-p .hb-g{margin:0 32px!important;padding:28px 0 32px!important;column-gap:48px!important;align-items:start!important}
-@media(max-width:980px){html body section.sky.ts .hb-p .hp,html body section.sky.ts .hb-p .hb-g,html body #offer.ts .hb-p .hp,html body #build.ts .hb-p .hb-g{margin:0 20px!important;padding:20px 0 24px!important}}
-html body section.sky.ts .hb .cxt,html body section.sky.ts .lp h3{font:500 20px/1.25 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.3px!important}
-html body section.sky.ts .lp h3{margin-bottom:8px}
+html body section.sky.ts .hb .cxt{font:500 20px/1.25 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.3px!important}
 html body section.sky.ts .hb .cxq{font:400 14px/1.4 Inter,Arial,sans-serif!important}
 html body section.sky.ts .hb .cxn{font:500 13px/1 'Space Grotesk',Arial,sans-serif!important}
-html body section.sky.ts .lp .lp-d,html body section.sky.ts .lp li,html body section.sky.ts .lp .lp-v,html body section.sky.ts .lp-2 .lp-g .lp-v{font-size:15px!important;line-height:1.55!important}
-html body section.sky.ts .lp .lp-k,html body section.sky.ts .ac-lab,html body section.sky.ts .ac-offs .ac-lab,html body section#build.ts .ac-lab,html body section.sky.ts .ac-o b{font:500 13px/1.3 Inter,Arial,sans-serif!important;color:#6B7790!important}
-html body section.sky.ts .ac-o .t{font:500 16px/1.3 'Space Grotesk',Arial,sans-serif!important}
-html body section.sky.ts .ac-o .i{font:500 13px/1 'Space Grotesk',Arial,sans-serif!important}
-html body section.sky.ts .ac-o .w,html body section.sky.ts .ac-o .y{font-size:15px!important;line-height:1.55!important}
 @media(max-width:980px){html body section.sky.ts .hb .cxt{font-size:17px!important}}
-@media(max-width:640px){html body section.sky.ts .hb .cxt{font:600 14px/1.25 Inter,Arial,sans-serif!important;letter-spacing:0!important}html body section.sky.ts .lp h3{font-size:20px!important}}
+@media(max-width:640px){html body section.sky.ts .hb .cxt{font:600 14px/1.25 Inter,Arial,sans-serif!important;letter-spacing:0!important}}

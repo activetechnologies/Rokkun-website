@@ -49,7 +49,6 @@ export const content = {
       day1: "Day 1",
       aIEngineer: "AI engineer",
       close: "Close",
-      needCustomersDeployedNot: "Need customers deployed, not features built?",
       forwardDeploymentEngineering: "Forward deployment engineering",
       productAndSoftwareEngineering: "Product and software engineering",
     },

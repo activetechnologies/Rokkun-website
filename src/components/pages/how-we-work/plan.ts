@@ -63,12 +63,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-pend.css",
-      "media": "(min-width:981px)",
-      "id": "rk-pend"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-hero.css",
       "media": "(min-width:981px)",
       "id": "rk-hero"
@@ -76,14 +70,6 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "css/pages/how-we-work/06-rk-std-1210.css"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/how-we-work/07-rk-yc4.css"
-    },
-    {
-      "kind": "css",
-      "src": "css/pages/how-we-work/08-rk-wwd-clean.css"
     },
     {
       "kind": "css",
@@ -214,12 +200,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/lp-std.css",
-      "media": "(min-width:981px)",
-      "id": "lp-std"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-wwd-type.css",
       "media": "(min-width:981px)",
       "id": "rk-wwd-type"
@@ -232,27 +212,9 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-wwd-space-2.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-space"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-wwd-ux.css",
       "media": "(min-width:981px)",
       "id": "rk-wwd-ux"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-foot.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-foot"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-wwd-example.v-341a0bf5.css",
-      "media": "(min-width:981px)",
-      "id": "rk-wwd-example"
     },
     {
       "kind": "css",
@@ -301,12 +263,6 @@ export const plan: PagePlan = {
       "src": "ds/rk-pb-hover.css",
       "media": "(min-width:981px)",
       "id": "rk-pb-hover"
-    },
-    {
-      "kind": "css",
-      "src": "ds/rk-pb-cells56.css",
-      "media": "(min-width:981px)",
-      "id": "rk-pb-cells56"
     },
     {
       "kind": "run"

@@ -59,12 +59,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-pend.css",
-      "media": "(min-width:981px)",
-      "id": "rk-pend"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-hero.css",
       "media": "(min-width:981px)",
       "id": "rk-hero"

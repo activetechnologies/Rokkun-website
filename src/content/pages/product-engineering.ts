@@ -49,7 +49,6 @@ export const content = {
       next: "Next",
       close: "Close",
       s12: "12",
-      addingAIToThe: "Adding AI to the product?",
       designAndUX: "Design and UX",
     },
     build: {
@@ -317,13 +316,9 @@ export const content = {
       theCodeIsFine: "The code is fine and the platform is not. We move the framework, cloud or database.",
       rebuildAModule: "Rebuild a module",
       onePartBlocksEverything: "One part blocks everything. We replace it piece by piece, never the whole product at once.",
-      askForACode: "Ask for a code and architecture review",
-      s04: "/ 04",
       riskyPartsCoveredBy: "Risky parts covered by tests",
       trafficMovingToThe: "Traffic moving to the new modules",
       oldCodeRetiredFeatures: "Old code retired, features shipped throughout",
-      previous: "Previous",
-      s1Of4: "1 of 4",
     },
     tech: {
       technologies: "Technologies",

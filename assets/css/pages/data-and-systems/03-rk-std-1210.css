@@ -1,9 +1,4 @@
 @media (min-width:981px){
-
-/* deep review fixes 11 Dec */
-html body #signs .stat>b{flex:none;white-space:nowrap}
-.plat li{white-space:nowrap}
-@media (min-width:981px) and (max-width:1240px){html body #offer .ui-pipe{grid-template-columns:96px minmax(28px,1fr) auto}}
 /* case study v2 (11 Dec 2026): case file with story rail and before/after readiness panel */
 .chk button>span:last-child{transition:transform .25s var(--E)}.chk button:hover>span:last-child{transform:translateX(4px)}
 /* site standards from the homepage (10 Dec 2026) */
