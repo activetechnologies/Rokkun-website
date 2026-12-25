@@ -200,9 +200,9 @@ for (const w of widths) {
           }
         }
         // desktop, above a full-width block (not in a case study or on a legal page): headline and lead line take two lines each, the longer
-        // one 60% to 80% of the content width, so the right side is not empty (docs/STYLE.md, "Line breaks")
+        // one 60% to 80% of the content width, so the right side is not empty (docs/STYLE.md, "Line breaks"); [data-short] marks a head that Akshay asked to be shorter
         if (!phone) {
-          for (const head of document.querySelectorAll('main section:not(#contact) :is(.st-head, .rkw-head):not(.ks *)')) {
+          for (const head of document.querySelectorAll('main section:not(#contact) :is(.st-head, .rkw-head):not(.ks *, [data-short])')) {
             const width = head.getBoundingClientRect().width;
             if (width < 1000) continue;
             for (const e of head.querySelectorAll(':scope h2.h2, :scope > .st-lead')) {

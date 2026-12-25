@@ -99,9 +99,9 @@ export const content = {
     },
     offer: {
       whatWeDo: "What we do",
-      threeOfferingsTogetherA: "Our AI consulting services: three parts, one complete strategy.",
-      mostClientsTakeAll: "Most of our clients take all three of these parts. If you are already further along with your AI strategy, you may find that you need only one or two of them.",
-      mostClientsTakeAll2: "Most clients take all three. We recommend the scope after the first conversation.",
+      threeOfferingsTogetherA: "Our AI consulting services, in three parts.",
+      mostClientsTakeAll: "Most clients take all three. You may need only one or two.",
+      mostClientsTakeAll2: "Most clients take all three. You may need only one or two.",
       whereAIPaysBack: "Where AI pays back · Illustrative",
       fundFirst: "Fund first",
       howTheWorkRuns: "How the work runs · Illustrative",
