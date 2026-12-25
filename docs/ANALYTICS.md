@@ -19,4 +19,15 @@ could be found, so its numbers start with this one. Staging and previews never c
 - **Advertising** features are off in the script. They are sent with `gtag('set', …)`, because our property ignores them in `gtag('config', …)`. Leave Google signals off in Google Analytics too, and data retention at 2 months for events and 14 months for users: the Privacy page says so.
 - **See the question on staging:** add `?cookies=ask` to any address.
 
+## The visit note
+
+Our own note of a visitor's visits, so that an enquiry says how they found us and what they read (Akshay, 25 Dec 2026). It has its own yes in the cookie question,
+because consent is given for each purpose. Outside the countries that must be asked it starts by itself, unless the browser sends Global Privacy Control.
+
+- **In the browser:** `rk-visit` in local storage: first page and date, source (campaign or the other website's name), visits, pages. A page counts after five
+  seconds in view, a new visit starts after half an hour. Nothing is sent before an enquiry.
+- **With an enquiry:** a form adds `visit: window.rkVisit ? window.rkVisit() : null`. The Worker keeps only pages from `src/config/routes.ts` and adds their names.
+- **Taken back:** Decline deletes the note.
+- **On staging** it is kept only after a yes: open any address with `?cookies=ask`. Safari may delete it after seven days without a visit.
+
 Change the Privacy page (`src/content/legal/privacy.ts`) in the same pull request as anything here.

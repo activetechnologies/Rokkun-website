@@ -11,6 +11,7 @@
  */
 import { form } from '../src/content/pages/contact';
 import { papers } from '../src/content/pages/white-papers';
+import { routes } from '../src/config/routes';
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -114,6 +115,16 @@ async function check(body: Record<string, unknown>, _env: Env, request: Request)
   return reply({ country, mail: ADDRESS.test(email) ? await takesMail(email) : null });
 }
 
+const PAGES = new Map(routes.filter((r) => r.status !== 'system').map((r) => [r.path, r.title]));
+/** Pages of our own by name; anything else a browser sends is dropped. */
+const pagesOf = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, 40).map((p) => (typeof p === 'string' && p.length > 1 ? p.replace(/\/$/, '') : p)).filter((p): p is string => PAGES.has(p)).slice(0, 20).map((path) => ({ path, title: PAGES.get(path)! }));
+const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(v) ? v : '');
+/** The visit note of someone who allows it (assets/js/site/visits.js), checked. undefined when there is none. */
+function visitNote(v: unknown) {
+  if (!v || typeof v !== 'object') return undefined;
+  const o = v as Record<string, unknown>;
+  return { since: day(o.since), visits: Math.max(1, Math.min(999, Math.trunc(Number(o.visits)) || 1)), found: line(o.found, 120), first: pagesOf([o.first])[0], pages: pagesOf(o.pages) };
+}
 async function send(body: Record<string, unknown>, env: Env, request: Request) {
   if (line(body.website, 10)) return reply({ sent: true }); // hidden field: only bots fill it in
   const name = line(body.name, 100), email = line(body.email, 200), message = block(body.message, 4000);
@@ -140,6 +151,7 @@ async function send(body: Record<string, unknown>, env: Env, request: Request) {
     name, email, message, file, email_type: personal(email) ? 'Personal' : 'Work',
     company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need, ...near,
     industry: line(body.industry, 60), timing: line(body.timing, 60), question: line(body.question, 160), answer: line(body.answer, 400),
+    visit: need === 'Job application' ? undefined : visitNote(body.visit),
   }, 20000);
   return r?.ok && r.body.sent === true ? reply({ sent: true }) : reply({ error: 'unavailable' }, 502);
 }

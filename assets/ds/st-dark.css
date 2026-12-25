@@ -24,6 +24,9 @@ html[data-theme=dark] .fmk path{fill:#8FB0FF;fill-opacity:.16}
 html[data-theme=dark] body .ckq{background:#131C30;box-shadow:0 0 0 1px rgba(205,219,247,.15),0 20px 50px rgba(0,0,0,.35);color:#B9C4D8}
 html[data-theme=dark] body .ckq .ck-h{color:#F1F4FA}
 html[data-theme=dark] body .ckq :is(a,button){color:#8FB0FF}
+html[data-theme=dark] body .ckq .ck-c label{color:#F1F4FA}
+html[data-theme=dark] body .ckq .ck-c input{accent-color:#8FB0FF;color-scheme:dark}
+html[data-theme=dark] body .ckq .ck-more:hover{background-color:transparent}
 html[data-theme=dark] body .ckq :is(.ck-b,button){border-color:rgba(205,219,247,.15)}
 html[data-theme=dark] body .ckq button:hover{background-color:#172750}
 

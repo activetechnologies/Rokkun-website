@@ -90,7 +90,7 @@ s2.addEventListener('submit',function(e){e.preventDefault();if(st.busy)return;va
  if(bad){err2.textContent=bad[1];$(bad[0]).focus();return}err2.textContent='';
  var b=brief(),done=busy(send,F.sending),me={name:v('#ctName'),email:v('#ctEmail')},w=D.values();
  (st.file?b64(st.file):Promise.resolve(null)).then(function(d){return post('/api/enquiry',{message:msg.value.trim(),name:me.name,email:me.email,company:v('#ctCo'),phone:w.phone,country:w.country,
-  need:st.off.need?'':b.need,industry:st.off.industry?'':b.industry,timing:st.off.timing?'':b.timing,question:$('.ct-q').hidden?'':$('#ctQ').textContent,answer:v('#ctA'),website:s2.elements.website.value,
+  need:st.off.need?'':b.need,industry:st.off.industry?'':b.industry,timing:st.off.timing?'':b.timing,question:$('.ct-q').hidden?'':$('#ctQ').textContent,answer:v('#ctA'),website:s2.elements.website.value,visit:window.rkVisit?window.rkVisit():null,
   file:d?{name:st.file.name,data:d}:null},30000)})
  .then(function(r){ok(me,r.preview)}).catch(function(x){if(x&&x.error==='email_domain'){D.deadDomain();err2.textContent=$('#ctEmailN').textContent;return}err2.textContent=fill(x&&x.status===429?F.slow:F.failed,{phone:F.phone})}).finally(done)});
 function ok(me,pre){me.name=me.name.split(/\s+/)[0];s3.textContent='';s3.appendChild(el('h2',null,fill(pre?F.preview:F.sent,me)));s3.appendChild(el('p',null,fill(pre?F.previewText:F.sentText,me)));
