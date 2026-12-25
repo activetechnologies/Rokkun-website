@@ -15,7 +15,7 @@ export const content = {
   },
   price: {
     eyebrow: 'Digital twin price range',
-    title: 'Digital twin prices in India, by the size of the project',
+    title: 'Digital twin prices in India, by the size of the first project',
     lead: 'These are planning prices in India in 2026, and Rokkun works in the same range for a first machine. Use them to set a budget, or to test a quote that you already have.',
     unit: '₹ lakh',
     /** Bars are drawn to scale from `from` and `to`, in lakh. */

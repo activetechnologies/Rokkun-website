@@ -55,7 +55,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'Will a twin pay for itself? Work it out for your own machine', currency: 'GBP',
-      lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example of one machine that stops for eight hours a month.',
+      lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example of one machine that stops for eight hours in a normal month.',
       fields: [
         { id: 'hours', label: 'Unplanned stops, hours a month', help: 'From the log of this one machine.', value: 8 },
         { id: 'rate', label: 'Cost of one stopped hour, £', help: 'Lost margin, idle wages and scrap. Use margin, not sales.', value: 1200 },

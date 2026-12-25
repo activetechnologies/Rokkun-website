@@ -107,7 +107,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan your first step with AI: where to go from here', lead: 'The first page shows how we choose a use of AI and what you have at the end. The others explain why trials get stuck, and how engineers in India join a team in Australia.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan your first step with AI: three pages that help you begin', lead: 'The first page shows how we choose a use of AI and what you have at the end. The others explain why trials get stuck, and how engineers in India join a team in Australia.',
       items: [
         { name: 'AI strategy', text: 'Our 4 to 6 week engagement that ends in an investment decision.', to: 'ai-strategy' },
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a check to run before you go live.', to: 'guide-ai-pilots-to-production' },
@@ -126,7 +126,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where the prices, survey figures and rules come from', lead: 'Consultancies’ prices are their own and are not independently checked. All prices are in Australian dollars. Ask whether a quote includes GST, because that changes the total by a tenth.',
+    eyebrow: 'Sources', title: 'Where the prices, survey figures and rules come from', lead: 'Consultancies’ prices are not independently checked. All prices are in Australian dollars. Ask whether a quote includes GST, because that changes the total by a tenth.',
     items: [
       { by: 'Consultancies in Australia', what: 'Three price guides published or updated in 2026. Ranges are our summary.' },
       { by: 'Reserve Bank of Australia', what: 'Technology Investment and AI: What Are Firms Telling Us? Bulletin, November 2025. 105 firms, most with 200 staff or more.' },
