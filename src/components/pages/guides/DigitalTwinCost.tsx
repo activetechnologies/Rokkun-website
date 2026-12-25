@@ -1,50 +1,9 @@
 /* The guide "How much does a digital twin cost?". Section order is the page order. Words: src/content/pages/guide-digital-twin-cost.ts. */
 import { content as c, questions } from '@/content/pages/guide-digital-twin-cost';
-import FaqList from '@/components/shared/FaqList';
-import Arrow from '@/components/pages/contact/single/Arrow';
 import Enquiry from './Enquiry';
+import { Ask, Bars, Faq, Hero, Sources } from './Guide';
 import Payback from './Payback';
 import { Head, Src } from './parts';
-
-const at = (n: number) => `${(n / c.price.max) * 100}%`;
-
-function Hero() {
-  return (
-    <section className="gd-hero" id="top">
-      <div className="st-drift" />
-      <div className="ab-w">
-        <p className="eb">{c.hero.eyebrow}</p>
-        <h1>{c.hero.title}</h1>
-        <p className="rk-lead st-lead">{c.hero.lead}<Src n={1} /></p>
-        <a href="#enquiry" className="btn"><span className="btn-lb">{c.hero.button}</span><Arrow /></a>
-        <ul>{c.hero.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-      </div>
-    </section>
-  );
-}
-
-function Price() {
-  return (
-    <section className="sec" id="price">
-      <div className="ab-w">
-        <Head c={c.price} />
-        <ul className="gd-sizes">
-          {c.price.rows.map((r) => (
-            <li key={r.name} className="st-cell">
-              <div><h3>{r.name}</h3><p>{r.text}</p></div>
-              <div className="gd-rng">
-                <p><b>{r.price}</b><Src n={r.source} /><span>{r.time}</span></p>
-                <div className="gd-bar" aria-hidden="true"><i style={{ left: at(r.from), width: at(r.to - r.from) }} /></div>
-              </div>
-            </li>
-          ))}
-          <li className="gd-axis" aria-hidden="true"><div>{c.price.ticks.map((t) => <span key={t} style={{ left: at(t) }}>{t}</span>)}<small>{c.price.unit}</small></div></li>
-        </ul>
-        <div className="gd-two">{c.price.notes.map((n) => <div key={n.title}><h3>{n.title}</h3><p>{n.text}{n.source && <Src n={n.source} />}</p></div>)}</div>
-      </div>
-    </section>
-  );
-}
 
 function Parts() {
   const p = c.parts, f = p.five;
@@ -105,42 +64,17 @@ function Need() {
   );
 }
 
-function Quote() {
-  return (
-    <section className="sec" id="quote">
-      <div className="ab-w">
-        <Head c={c.quote} />
-        <ol className="gd-ask">{c.quote.items.map((x) => <li key={x.q} className="st-cell"><h3>{x.q}</h3><p>{x.why}</p></li>)}</ol>
-      </div>
-    </section>
-  );
-}
-
-function Faq() {
-  return (
-    <section className="sec rk-faq" id="faq">
-      <div className="sep" />
-      <div className="ab-w fq-grid">
-        <div className="fq-left"><p className="eb">{c.faq.eyebrow}</p><h2 className="h2">{c.faq.title}</h2><p className="fq-intro st-lead">{c.faq.lead}</p></div>
-        <FaqList items={questions} />
-      </div>
-    </section>
-  );
-}
-
-function Sources() {
-  const s = c.sources;
-  return (
-    <section className="sec gd-sources" id="sources">
-      <div className="sep" />
-      <div className="ab-w">
-        <Head c={s} />
-        <ol>{s.items.map((x, i) => <li key={x.by} id={`source-${i + 1}`}><b>{x.by}</b><p>{x.what}</p></li>)}</ol>
-      </div>
-    </section>
-  );
-}
-
 export default function DigitalTwinCost() {
-  return <main id="main"><Hero /><Price /><Parts /><Drivers /><Need /><Payback c={c.payback} /><Quote /><Faq /><Sources /><Enquiry c={c.enquiry} guide={c.hero.title} need="Digital twin" /></main>;
+  return (
+    <main id="main">
+      <Hero c={{ ...c.hero, leadSource: 1 }} />
+      <Bars c={{ ...c.price, id: 'price' }} />
+      <Parts /><Drivers /><Need />
+      <Payback c={c.payback} />
+      <Ask c={{ ...c.quote, id: 'quote' }} />
+      <Faq c={c.faq} items={questions} />
+      <Sources c={c.sources} />
+      <Enquiry c={c.enquiry} guide={c.hero.title} need="Digital twin" />
+    </main>
+  );
 }

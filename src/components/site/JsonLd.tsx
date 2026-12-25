@@ -5,7 +5,7 @@ import { company, facts } from '@/content/site/company';
 import { SITE_URL } from '@/lib/env';
 
 /** Pages that schema.org has a more exact type for. */
-const PAGE_TYPE: Record<string, string> = { 'our-story': 'AboutPage', contact: 'ContactPage', 'case-studies': 'CollectionPage', 'white-papers': 'CollectionPage', industries: 'CollectionPage' };
+const PAGE_TYPE: Record<string, string> = { 'our-story': 'AboutPage', contact: 'ContactPage', 'case-studies': 'CollectionPage', 'white-papers': 'CollectionPage', industries: 'CollectionPage', guides: 'CollectionPage' };
 /** Route groups whose pages each describe one service. */
 const SERVICES = new Set(['enterprise', 'twins', 'software', 'startups']);
 

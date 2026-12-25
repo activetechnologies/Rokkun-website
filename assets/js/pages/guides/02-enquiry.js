@@ -30,10 +30,10 @@
   const flag = (i, bad) => { if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); };
   const whole = () => [msg.value.trim(), numbers].filter(Boolean).join('\n\n');
 
-  /* the calculator's button brings its numbers along; the visitor can take them out again */
-  const carry = t => { numbers = t; chip.hidden = !t; chip.firstElementChild.title = t; };
+  /* the button of the calculator or the check brings its result along; the visitor can take them out again */
+  const carry = (t, name = '') => { numbers = t; chip.hidden = !t; chip.firstElementChild.textContent = name; chip.firstElementChild.title = t; };
   chip.querySelector('button').addEventListener('click', () => { carry(''); msg.focus(); });
-  document.querySelectorAll('a[data-send-numbers]').forEach(a => a.addEventListener('click', () => { carry(window.gdNumbers ? window.gdNumbers() : ''); err1.textContent = ''; show(s1); }));
+  document.querySelectorAll('a[data-send-numbers]').forEach(a => a.addEventListener('click', () => { carry(window.gdNumbers ? window.gdNumbers() : '', a.dataset.sendNumbers); err1.textContent = ''; show(s1); }));
 
   s1.addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return;

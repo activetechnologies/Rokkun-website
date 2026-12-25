@@ -5,11 +5,11 @@ import { enquiry as w } from '@/content/pages/guides';
 import Arrow from '@/components/pages/contact/single/Arrow';
 import { href } from '@/lib/href';
 
-export default function Enquiry({ c, guide, need }: { c: { title: string; text: string; question: string; example: string }; guide: string; /** The topic, as the enquiry email calls it, when the AI finds none. */ need: string }) {
+export default function Enquiry({ c, guide, need, service }: { c: { title: string; text: string; question: string; example: string }; guide: string; /** The topic, as the enquiry email calls it, when the AI finds none. */ need: string; service?: boolean }) {
   return (
     <section className="close" id="enquiry" data-nodock="">
       <canvas className="nx-sq" data-mosaic="" aria-hidden="true" />
-      <div className="card nxc gd-enq" id="gdEnq" data-need={need} data-words={JSON.stringify({ ...w.script, from: w.script.from.replace('{title}', guide), careers: href('careers') })}>
+      <div className="card nxc gd-enq" id="gdEnq" data-need={need} data-words={JSON.stringify({ ...w.script, from: (service ? w.fromPage : w.script.from).replace('{title}', guide), careers: href('careers') })}>
         <div className="gd-enq-h">
           <p className="eb">{w.eyebrow}</p>
           <h2 id="gdEnqT">{c.title}</h2>
@@ -19,7 +19,7 @@ export default function Enquiry({ c, guide, need }: { c: { title: string; text: 
           <form data-step="1" noValidate aria-labelledby="gdEnqT">
             <label htmlFor="gdMsg">{c.question}</label>
             <textarea id="gdMsg" name="message" rows={4} maxLength={3000} placeholder={c.example} aria-describedby="gdErr1" />
-            <p className="gd-chip" data-numbers="" hidden><span>{w.numbers}</span><button type="button" aria-label={w.removeNumbers} /></p>
+            <p className="gd-chip" data-numbers="" hidden><span /><button type="button" aria-label={w.removeNumbers} /></p>
             <p className="gd-err" id="gdErr1" role="alert" />
             <button type="submit" className="btn"><span className="btn-lb">{w.next}</span><Arrow /></button>
           </form>

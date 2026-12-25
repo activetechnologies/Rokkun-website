@@ -1,5 +1,9 @@
-/** Guides (/insights/guides): the calculator, sources, questions and enquiry form of the digital twin cost guide. */
+/** Guides (/insights/guides): the calculator, sources, questions and enquiry form of the digital twin cost guide, then the other guides and the Guides page. */
 import { expect, test, type Page } from '@playwright/test';
+import { guides } from '../src/content/guides';
+import { guide as aiCompany } from '../src/content/guides/ai-transformation-company-india';
+import { guide as twinCompany } from '../src/content/guides/digital-twin-company-india';
+import type { GuideContent } from '../src/content/guides/types';
 import { content } from '../src/content/pages/guide-digital-twin-cost';
 
 const PAGE = '/insights/guides/digital-twin-cost';
@@ -106,4 +110,44 @@ test('on phones the bar at the bottom leads to the form, and steps aside there',
   await page.locator('#abD a').click();
   await expect(page.locator('#gdMsg')).toBeInViewport();
   await expect(page.locator('#abD')).not.toHaveClass(/\bon\b/);
+});
+
+/* The guides built from blocks (src/content/guides) and the two overview service pages. */
+const ALL: [string, GuideContent][] = [
+  ...Object.entries(guides).map(([slug, c]): [string, GuideContent] => [`/insights/guides/${slug}`, c]),
+  ['/digital-twins/company-in-india', twinCompany], ['/ai-transformation/company-in-india', aiCompany],
+];
+for (const [path, c] of ALL) {
+  test(`${path}: sources exist, no outside links, its calculator or check works`, async ({ page }) => {
+    await page.goto(path);
+    for (const id of new Set(await page.locator('.gd-src a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!)))) await expect(page.locator(id)).toHaveCount(1);
+    expect(await page.locator('main a').evaluateAll((all) => all.filter((a) => (a as HTMLAnchorElement).host !== location.host).length)).toBe(0);
+    const calc = c.blocks.find((b) => b.type === 'calc'), check = c.blocks.find((b) => b.type === 'check');
+    if (calc) {
+      const { id, value } = calc.fields[0]!;
+      await page.fill(`#gd-${id}`, String(value * 2));
+      await expect(page.locator('[data-o=big]')).not.toHaveText(calc.example.big);
+      await page.fill(`#gd-${id}`, String(value));
+      for (const k of ['big', 'saved', 'net', 'need'] as const) await expect(page.locator(`[data-o=${k}]`)).toHaveText(calc.example[k]);
+    }
+    if (check) {
+      const boxes = page.locator('#gdCheck input'), n = check.items.length;
+      await expect(page.locator('[data-o=count]')).toHaveText(`0 of ${n}`);
+      await boxes.first().check();
+      await expect(page.locator('[data-o=gaps] li').first()).toHaveText(check.items[1]!.gap);
+      await page.click('a[data-send-numbers]');
+      await expect(page.locator('.gd-chip span')).toHaveText(check.chip);
+      await expect(page.locator('.gd-chip span')).toHaveAttribute('title', new RegExp(`1 of ${n}`));
+      for (let i = 1; i < n; i++) await boxes.nth(i).check();
+      await expect(page.locator('[data-o=title]')).toHaveText(check.levels.at(-1)!.title);
+      await expect(page.locator('[data-o=gaps] li')).toHaveText([check.none]);
+    }
+  });
+}
+
+test('the Guides page leads to every guide, and stands under Insights in the menu', async ({ page }) => {
+  await page.goto('/insights/guides');
+  const paths = await page.locator('.gd-cards a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+  expect(paths.sort()).toEqual([PAGE, ...Object.keys(guides).map((s) => `/insights/guides/${s}`)].sort());
+  expect(await page.locator('header a[href="/insights/guides"]').count()).toBeGreaterThan(0);
 });

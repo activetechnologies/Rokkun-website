@@ -3,6 +3,7 @@
  * check-rules.ts reads the stylesheets; this file reads the result, so a page style that wins over a shared one is caught too.
  * An exception needs a written reason in EXCEPTIONS and Akshay's approval.
  */
+import { guides } from '../src/content/guides';
 import { routes } from '../src/config/routes';
 import { expect, test, type Page } from '@playwright/test';
 import { pages, widths } from './pages';
@@ -90,9 +91,11 @@ const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
 };
-/** The pages of the Insights menu: White papers, the Industries overview and the eight industries. */
-const INSIGHTS = ['/insights/white-papers', '/insights/guides/digital-twin-cost', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
-for (const path of INSIGHTS) { STUDIO.add(path); INTER_LEAD.add(path); }
+/** The pages of the Insights menu: White papers, the guides, the Industries overview and the eight industries. */
+const INSIGHTS = ['/insights/white-papers', '/insights/guides', '/insights/guides/digital-twin-cost', ...Object.keys(guides).map((slug) => `/insights/guides/${slug}`), '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
+/** The overview service pages are built from the same parts as the guides. */
+const COMPANY = ['/digital-twins/company-in-india', '/ai-transformation/company-in-india'];
+for (const path of [...INSIGHTS, ...COMPANY]) { STUDIO.add(path); INTER_LEAD.add(path); }
 
 for (const w of widths) {
   for (const p of pages) {

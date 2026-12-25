@@ -6,7 +6,7 @@ export const enquiry = {
   note: 'We use your details only to reply to this enquiry.',
   privacy: 'Privacy policy',
   numbers: 'Your calculator numbers',
-  removeNumbers: 'Remove your calculator numbers',
+  removeNumbers: 'Take this out of my message',
   next: 'Continue',
   back: 'Change my message',
   yours: 'Your message',
@@ -17,6 +17,8 @@ export const enquiry = {
   phone: 'Phone',
   optional: form.optional,
   send: 'Send enquiry',
+  /** Last line of the email when the form stands on a service page. */
+  fromPage: 'Sent from the page: {title}',
   /** The rest is for the script. `from` is the last line of the email to Rokkun, so that we see which guide brings enquiries. */
   script: {
     from: 'Sent from the guide: {title}',

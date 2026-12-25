@@ -15,11 +15,13 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 - [Put AI to work](https://rokkun.io/ai-transformation/put-ai-to-work): Put AI into real work: assistants, agents and automation that people use every day.
 - [Run and scale](https://rokkun.io/ai-transformation/run-and-scale): Keep AI working and keep the return growing once it is live.
 - [Private and sovereign AI](https://rokkun.io/ai-transformation/private-and-sovereign-ai): AI that keeps company data inside your own cloud or your own walls.
+- [AI transformation company in India](https://rokkun.io/ai-transformation/company-in-india): What Rokkun does, from the first use of AI to daily use, and how a project runs.
 
 ## For enterprises: digital twins
 
 - [Digital twins for physical assets](https://rokkun.io/digital-twins/physical-assets): A live model of a critical machine that predicts wear and suggests maintenance.
 - [Digital twins for operations](https://rokkun.io/digital-twins/operations): A live model of a production line to test scheduling and capacity decisions first.
+- [Digital twin company in India](https://rokkun.io/digital-twins/company-in-india): Digital twins and predictive maintenance for manufacturers in India, the UAE and Saudi Arabia.
 
 ## For enterprises: AI-first software
 
@@ -93,7 +95,13 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 - [Case study: custom-fit tool for online clothing shops](https://rokkun.io/insights/case-studies/custom-fit-clothing): A clothing founder wanted every online shop to offer a custom fit. We built the engine, and other brands licensed it.
 - [Case study: customer ordering app and Salesforce automation](https://rokkun.io/insights/case-studies/repeat-orders): A manufacturer’s staff typed in the same orders again and again. We built an app for its customers, and the repeats now create themselves.
 - [White papers](https://rokkun.io/insights/white-papers): What to know before you start.
+- [Guides](https://rokkun.io/insights/guides): Prices, checklists and calculators for people who have to decide about AI or a digital twin.
 - [How much does a digital twin cost?](https://rokkun.io/insights/guides/digital-twin-cost): Prices of digital twins in India, what each line of a quote pays for, and a payback calculator.
+- [Digital twin using existing PLC and machine data](https://rokkun.io/insights/guides/digital-twin-existing-plc-data): Which machine signals help, how to read them safely, when a sensor is still needed, and a readiness check.
+- [Digital twin for UK manufacturers](https://rokkun.io/insights/guides/digital-twin-uk-manufacturers): Prices in pounds, grants and tax relief, security advice, and a payback calculator.
+- [AI implementation cost in India](https://rokkun.io/insights/guides/ai-implementation-cost-india): Price ranges by size of project, monthly running costs, why quotes differ, and a payback calculator.
+- [AI consulting for mid-sized companies in Australia](https://rokkun.io/insights/guides/ai-consulting-australia): Prices in Australian dollars, the privacy rules that apply, and how to choose a consultant.
+- [Why AI pilots fail to reach production](https://rokkun.io/insights/guides/ai-pilots-to-production): What the studies really say, five causes, a go-live check, and when to fix, stop or scale.
 
 ## About Rokkun
 

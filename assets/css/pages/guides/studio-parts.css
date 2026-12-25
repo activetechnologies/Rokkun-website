@@ -174,3 +174,93 @@ html body main #enquiry .gd-enq h2{margin-top:16px;font:500 52px/1.1 "Space Grot
 .gd-enq [data-step="3"] p{margin-top:12px}
 @media (max-width:1160px){#enquiry{padding:64px 0}html body #enquiry .gd-enq{grid-template-columns:minmax(0,1fr);gap:32px;padding:40px 32px}html body main #enquiry .gd-enq .eb{margin-bottom:0!important}html body main #enquiry .gd-enq h2{margin-top:12px;font-size:44px}}
 @media (max-width:640px){html body #enquiry .gd-enq{width:calc(100% - 40px);padding:32px 20px}html body main #enquiry .gd-enq h2{font-size:32px}.gd-fs{grid-template-columns:minmax(0,1fr)}.gd-enq textarea:not(.gd-hp){min-height:172px}}
+
+/* what the other guides add: tables of two to four columns, steps, figures, links, the list to tick */
+.gd-c2 th:first-child{width:28%}
+.gd-c3 th:first-child{width:28%}
+.gd-c3 th:nth-child(2){width:36%}
+.gd-c4 th:first-child{width:22%}
+.gd-c4 th:nth-child(4){width:22%}
+.gd-even th:first-child{width:50%}
+.gd-t.gd-even tbody th{font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#172C50}
+
+.gd-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;counter-reset:n}
+.gd-flow[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gd-flow[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.gd-flow[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}
+.gd-flow li{position:relative;padding:40px 24px 0 0;counter-increment:n}
+.gd-flow li::before{content:counter(n);position:absolute;z-index:1;top:0;left:0;width:24px;height:24px;background:#143DB2;font:500 13px/24px Inter,Arial,sans-serif;text-align:center;color:#fff}
+.gd-flow li::after{content:"";position:absolute;top:11px;left:0;right:0;height:2px;background:#A9C4FF}
+.gd-flow li:last-child::after{right:24px}
+.gd-flow p{margin-top:8px}
+
+.gd-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:0}
+.gd-stats>div{padding:20px 0;border-top:2px solid #143DB2}
+.gd-stats dt{font:500 36px/1.1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.03em;color:#172C50}
+.gd-stats dd{margin:12px 0 0}
+
+.gd-links{margin:0;padding:0;border-bottom:1px solid var(--ln);list-style:none}
+.gd-links a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) 24px;gap:24px;align-items:baseline;padding:24px 16px;border-top:1px solid var(--ln);color:inherit;text-decoration:none}
+.gd-links b{font-weight:500;color:#143DB2;transition:transform .3s}
+@media (hover:hover){.gd-links a:hover{background-color:#F1F6FF}.gd-links a:hover b{transform:translateX(4px)}}
+
+.gd-ticks{padding:16px 40px}
+.gd-ticks label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--ln);cursor:pointer}
+.gd-ticks label:first-child{border-top:0}
+.gd-ticks input{appearance:none;position:relative;width:24px;height:24px;margin:0;border:1px solid #8590A4;border-radius:0;background:#fff;cursor:pointer}
+.gd-ticks input:checked{border-color:#143DB2;background:#143DB2}
+.gd-ticks input:checked::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gd-ticks b{display:block;font-weight:500;color:#172C50}
+.gd-ticks small{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:#4A5872}
+.gd-check .gd-send{display:inline-block}
+.gd-check .gd-big{font-size:36px;line-height:1.1}
+.gd-meter{display:flex;gap:4px;margin-top:32px}
+.gd-meter i{flex:1;height:12px;background:rgba(255,255,255,.25);transition:background-color .3s}
+.gd-meter i.on{background:currentColor}
+.gd-out .gd-gl{margin-top:32px}
+.gd-gaps{margin:4px 0 0;padding:0;list-style:none}
+.gd-gaps li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:16px;line-height:1.5;color:#fff}
+@media (min-width:981px){.gd-check .gd-out>div{position:sticky;top:136px}}
+
+/* the Guides page */
+.gd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0;padding:0;list-style:none}
+.gd-cards a{display:flex;flex-direction:column;height:100%;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1);color:inherit;text-decoration:none}
+.gd-cards a>:not(div){margin-inline:24px}
+.gd-cards h3{margin-top:24px}
+.gd-cards a>p{margin-top:12px}
+.gd-cards a>.gd-has{margin-block:auto 0;padding:24px 0;font-weight:500;color:#143DB2}
+.gd-has b{display:inline-block;transition:transform .3s}
+.gd-x{display:flex;flex-direction:column;justify-content:center;gap:16px;height:208px;padding:24px;overflow:hidden;background:#EAF0FF}
+.gd-x p{font-size:13px;line-height:1.4;color:#172C50}
+.gd-x-bars i{display:block;height:12px;margin-top:4px;background:linear-gradient(90deg,#1D4CD0,#3565F2)}
+.gd-x-calc{gap:8px;background:linear-gradient(160deg,#1D4CD0,#143DB2);color:#fff}
+.gd-x-calc b{font:500 44px/1.08 "Space Grotesk",Arial,sans-serif;letter-spacing:-.03em}
+.gd-x-check p{position:relative;padding-left:28px}
+.gd-x-check p::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border:1px solid #8590A4;background:#fff}
+.gd-x-check .on::before{border-color:#143DB2;background:#143DB2}
+.gd-x-check .on::after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (hover:hover){.gd-cards a:hover h3{color:#143DB2}.gd-cards a:hover .gd-has b{transform:translateX(4px)}}
+
+@media (max-width:980px){
+.gd-flow[data-n]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+.gd-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gd-links a{padding-inline:0}
+}
+@media (max-width:640px){
+/* steps run down the page */
+.gd-flow[data-n]{grid-template-columns:minmax(0,1fr);row-gap:0}
+.gd-flow li{padding:0 0 32px 40px}
+.gd-flow li:last-child{padding-bottom:0}
+.gd-flow li::after{top:0;bottom:0;left:11px;right:auto;width:2px;height:auto}
+.gd-flow li:last-child::after{display:none}
+.gd-stats{gap:16px 20px}
+.gd-stats dt{font-size:28px}
+.gd-links a{grid-template-columns:minmax(0,1fr) 24px;gap:8px 16px;padding:20px 0}
+.gd-links p{grid-row:2}
+.gd-ticks{padding:8px 20px}
+.gd-t.gd-even th[data-h]::before{content:attr(data-h);display:block;font-size:13px;line-height:1.5;color:#4A5872}
+.gd-check .gd-big{font-size:32px}
+.gd-cards{grid-template-columns:minmax(0,1fr);gap:20px}
+.gd-cards a>:not(div){margin-inline:20px}
+}
