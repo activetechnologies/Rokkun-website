@@ -18,7 +18,7 @@ async function live(page: Page, ask: boolean | null, path = '/privacy') {
   await page.goto(path);
   return google;
 }
-const card = (page: Page) => page.locator('.ck');
+const card = (page: Page) => page.locator('.ckq');
 
 test('asked first: nothing from Google before Accept, then it counts, also on the next page', async ({ page }) => {
   const google = await live(page, true);
@@ -95,7 +95,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(card(page)).toBeInViewport({ ratio: 1 });
       const [a, b] = await card(page).getByRole('button').evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e); return [e.getBoundingClientRect().width, e.getBoundingClientRect().height, s.color, s.backgroundColor, s.font].join(); }));
       expect(a).toBe(b); // neither answer is favoured
-      expect((await new AxeBuilder({ page }).include('.ck').analyze()).violations).toEqual([]);
+      expect((await new AxeBuilder({ page }).include('.ckq').analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     });
   }
@@ -109,4 +109,13 @@ test('the Worker asks in the EU, the UK and Switzerland and where the country is
   };
   for (const c of ['DE', 'FR', 'IE', 'NO', 'GB', 'CH', 'XX', 'T1', undefined]) expect(await ask(c), String(c)).toBe(true);
   for (const c of ['IN', 'US', 'AE', 'SG', 'AU']) expect(await ask(c), c).toBe(false);
+});
+
+test('the question and the page leave each other alone: pages have small ticks of their own', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await live(page, true, '/tech-startups/ai-engineering');
+  await expect(card(page).getByRole('button', { name: visits.no })).toBeInViewport({ ratio: 1 });
+  expect(await page.locator('main .ck').evaluateAll((all) => all.filter((e) => getComputedStyle(e).position === 'fixed').length)).toBe(0);
+  await card(page).getByRole('button', { name: visits.no }).click();
+  await expect(card(page)).toHaveCount(0);
 });
