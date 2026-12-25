@@ -1,6 +1,5 @@
 import PageShell from '@/components/site/PageShell';
 import { content } from '@/content/pages/homepage';
-import { homeChapters } from '@/content/site/fold';
 import { plan } from '@/components/pages/homepage/plan';
 import { parts as single } from '@/components/pages/homepage/Single';
 
@@ -8,5 +7,5 @@ import { parts as single } from '@/components/pages/homepage/Single';
 export const config = { unstable_runtimeJS: false };
 
 export default function Page() {
-  return <PageShell routeId="home" meta={content.meta} plan={plan} single={single} chapters={homeChapters} />;
+  return <PageShell routeId="home" meta={content.meta} plan={plan} single={single} quiet />;
 }

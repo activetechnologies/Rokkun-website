@@ -20,14 +20,6 @@ export const fold = {
 } as const;
 
 /** Chapters of the pages with one layout, for their bar on phones: the section's id and its name. */
-export const homeChapters = [
-  { id: 'who', label: 'Who we are' },
-  { id: 'enterprise', label: 'For enterprises' },
-  { id: 'startups', label: 'For tech startups' },
-  { id: 'why', label: 'Why Rokkun' },
-  { id: 'work', label: 'Case studies' },
-  { id: 'insights', label: 'Insights' },
-];
 export const industriesChapters = [
   { id: 'industries', label: 'All industries' },
   { id: 'problems', label: 'Shared problems' },

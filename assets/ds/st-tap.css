@@ -7,6 +7,10 @@ html{-webkit-tap-highlight-color:transparent}
 html body :is(a[href],button,summary,[role=button],[role=tab],label:has(input)):not(:disabled):active{opacity:.6!important;transition:opacity 0s!important}
 }
 
+/* the one exception: Get in touch on the homepage is quiet until it is tapped, then it is the blue button */
+html body .qt:not(#_):is(:active,.go){opacity:1!important;background:linear-gradient(112deg,#1D4CD0,#3565F2);box-shadow:none;color:#fff}
+html body .qt:not(#_):is(:active,.go) svg{stroke:#fff}
+
 /* Room inside a hover (Akshay, 25 Dec 2026): a tint never touches the words or the picture in it. On a finger's screen these rows stand flush with the
    page's edge, because nothing is tinted there; a mouse on a narrow window tints them, so there they get the room they have on a desktop. */
 @media (hover:hover) and (max-width:980px){
