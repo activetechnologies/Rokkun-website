@@ -141,7 +141,6 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       sovereignAIInPractice: "What sovereign AI looks like in practice, with one of our clients.",
-      resultsAreShared: "We share the results of a sovereign AI project only once the system is live, and only when the client has approved it. Until that point, we can only tell you what we build.",
       sovereignAI: "Sovereign AI",
       cloudProviderAsia: "Cloud provider, Asia",
       inProgress: "In progress, not yet live",
@@ -326,7 +325,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouDecideWhere: "Before you decide where your AI runs.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       youHaveAnAI: "You have an AI use case in mind, or AI already in use",
       itInvolvesConfidentialPersonal: "It involves confidential, personal or regulated data",

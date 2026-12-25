@@ -201,7 +201,7 @@ function Proof() {
   return (
     <Section id="proof">
       <i className="st-arr" aria-hidden="true" />
-      <Head eyebrow={p.caseStudies} title={p.title} lead={p.intro} />
+      <Head eyebrow={p.caseStudies} title={p.title} />
       <Deck look="names" className="ph-cd" label={p.caseStudies} items={storiesFor('put-ai-to-work').map((x) => ({
         name: x.name, tab: x.name,
         body: (

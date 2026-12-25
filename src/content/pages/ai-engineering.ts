@@ -24,7 +24,7 @@ export const content = {
     problem: {
       theGapAfterThe: "The gap after the demo",
       theDemoWorkedReal: "Real customer data breaks the AI feature that worked in a demo.",
-      aIFeaturesRarelyFail: "AI features rarely fail in the demo. They fail when real documents, real permissions and real volume arrive. These are the four situations that we hear about most often.",
+      aIFeaturesRarelyFail: "AI features rarely fail in the demo. They fail when real documents, real permissions and real volume arrive.",
       aNewAINative: "A new AI product",
       aIIsTheProduct: "AI is the product. Investors and first customers expect it to work on day one, at a cost per user you can sell.",
       whereWeStart: "Where we start",
@@ -51,7 +51,7 @@ export const content = {
     capabilities: {
       aIAndMLCapabilities: "AI and ML capabilities",
       everyKindOfAI: "Every kind of AI and ML, used only in the places where it pays.",
-      lLMsAndAgentsClassic: "We start with the simplest option that passes your tests, and add more only when the numbers say so. Open any piece below to look inside and see what it is used for.",
+      lLMsAndAgentsClassic: "We start with the simplest option that passes your tests, and add more only when the numbers say so.",
     },
     tech: {
       technologies: "Technologies",
@@ -199,7 +199,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups that are already shipping AI features built with us.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
+      intro: "We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -238,7 +238,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBringIn: "Before you bring in an AI partner.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       youHaveAnAI: "You have an AI feature to build, add or fix",
       youCanShareReal: "You can share real data or real examples",

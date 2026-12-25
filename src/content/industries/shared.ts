@@ -4,7 +4,6 @@ export const shared = {
   problem: { eyebrow: 'The problem', help: 'How we help' },
   useCases: {
     eyebrow: 'What we can build for you',
-    intro: 'Choose a team, then a problem you recognise. You’ll see what happens today, what AI takes over, and which decisions your own people still make once the system is running.',
     tabs: 'Your team',
     build: 'We would build',
     sample: 'Sample',
@@ -53,7 +52,6 @@ export const shared = {
   faq: {
     eyebrow: 'Questions leaders ask',
     heading: 'Before you start.',
-    intro: 'Straight answers to what leaders ask before they commit.',
     fit: 'The right fit when',
     notFit: 'Not the right fit when',
     noTask: 'No task has been chosen yet (see ',

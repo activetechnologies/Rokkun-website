@@ -106,7 +106,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common agent questions', lead: 'Agentic AI, no-code tools, WhatsApp, safety and first steps.',
+    eyebrow: 'Questions', title: 'Common agent questions',
     items: [
       { q: 'What is the difference between AI agents and agentic AI?', a: 'An AI agent is one piece of software with a job. Agentic AI is the general name for AI that plans and acts in several steps, often with more than one agent. Suppliers use both words loosely, so ask what the system does without a person.' },
       { q: 'Can we build one with a no-code tool?', a: 'For a small internal task, yes, and it is a good way to learn. It becomes hard when the agent needs safe access to your ERP, tests before each change, and a record of what it did. That is the point where engineering starts.' },

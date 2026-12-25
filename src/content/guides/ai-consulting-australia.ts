@@ -127,7 +127,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Questions mid-sized companies ask', lead: 'Size, time, data, staff and what we charge.',
+    eyebrow: 'Questions', title: 'Questions mid-sized companies ask',
     items: [
       { q: 'Are we big enough for AI consulting?', a: 'You are if one task costs you far more than the project. In a company of 80 people, a team of three who type orders all day can be reason enough. If you cannot name such a task, start with an assistant on subscription.' },
       { q: 'How long until something is in use?', a: 'With one clear task, three to six months from the first talk to daily use is realistic. Most of that goes into data, connections and testing. Approval by your own IT and legal teams can add weeks, so involve them at the start.' },

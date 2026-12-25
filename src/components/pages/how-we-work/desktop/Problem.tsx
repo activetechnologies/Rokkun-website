@@ -15,8 +15,6 @@ export default function Problem() {
             <h2 className="h2" data-rv="">{c.problem.fourHabitsBehindEvery}
             </h2>
           </div>{" "}
-          <p className="st-lead" data-rv="">{c.problem.whetherYouAreTransforming}
-          </p>
         </div>{" "}
         <div className="hwh" id="hwh" data-stagger="">
           <article className="hwh-c">

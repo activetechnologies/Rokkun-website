@@ -115,7 +115,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common maintenance questions', lead: 'False alarms, history, old machines and the people involved.',
+    eyebrow: 'Questions', title: 'Common maintenance questions',
     items: [
       { q: 'What is the difference between preventive and predictive maintenance?', a: 'Preventive maintenance follows the calendar or a counter: change the bearing every 8,000 hours. Predictive maintenance follows the machine: change it when its vibration shows that it will not last until the next planned stop. The first is simpler, and it replaces some parts that were still good.' },
       { q: 'How much data do we need?', a: 'For alarms at fixed limits, a few weeks of normal running is a start. For a model that predicts one kind of failure, that failure should be in your records several times, with the readings before it. Without that, start with monitoring and let the history build up.' },

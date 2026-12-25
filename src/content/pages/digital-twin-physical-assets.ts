@@ -103,7 +103,7 @@ export const content = {
     twin: {
       whatATwinDoes: "What a twin does",
       fourJobsEveryMinute: "Four jobs that the twin does in every minute of every shift.",
-      itWatchesLikeYour: "It watches like your best engineer, remembers every past run and never goes off shift. Pick a machine below to see how the twin does each of its four jobs on that machine.",
+      itWatchesLikeYour: "It watches like your best engineer, remembers every past run and never goes off shift.",
       pickAMachine: "Pick a machine",
       airCompressor3: "Air compressor 3",
       airCompressor: "Air compressor",
@@ -366,7 +366,6 @@ export const content = {
     hood: {
       underTheHood: "Under the hood",
       safeForYourMachines: "Safe for your machines, safe for your data and for your team.",
-      whatYourPlantHead: "These are the questions your plant head and your IT head will ask before anything gets connected to a machine, each with a straight answer that you can share with them.",
       willItInterfereWith: "“Will it interfere with our machines?”",
       itOnlyReads: "It only reads",
       safety: "Safety",
@@ -451,7 +450,7 @@ export const content = {
     uses: {
       whereItPaysBack: "Where it pays back",
       startWhereYourPlant: "Start in the part of your plant that loses the most money.",
-      pickWhatYouWant: "Pick what you want to fix first, then choose an example machine to see how it works. The same approach works for any machine that has a PLC, a meter or a sensor on it.",
+      pickWhatYouWant: "The same approach works for any machine that has a PLC, a meter or a sensor on it.",
       whatDoYouWant: "What do you want to fix first?",
       toCutScrapAnd: "To cut scrap and rework",
       catchDriftWhileThe: "Catch drift while the unit is still on the line, not at the final test.",
@@ -646,7 +645,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBuildA: "Before you build a twin.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       oneMachineOrLine: "One machine or line costs real money when it stops, wastes power or makes scrap",
       itAlreadyHasA: "It has a PLC, meters or sensors, even if unread",

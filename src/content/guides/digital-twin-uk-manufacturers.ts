@@ -104,7 +104,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common UK questions', lead: 'Size, grants outside England, older machines and results.',
+    eyebrow: 'Questions', title: 'Common UK questions',
     items: [
       { q: 'Are we too small for a digital twin?', a: 'Size matters less than the cost of a stopped hour. If one machine holds up the whole factory and stops often, a twin can pay back in a company of 40 people. If a stop costs little, monitoring is the better first purchase.' },
       { q: 'Can we get a grant in Scotland, Wales or Northern Ireland?', a: 'The Made Smarter grants described here are for England. Scotland, Wales and Northern Ireland run their own business support, so ask your national enterprise agency what is open for digital projects.' },

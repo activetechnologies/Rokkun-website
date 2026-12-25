@@ -121,7 +121,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common data questions', lead: 'Production risk, old machines, history, the cloud and data ownership.',
+    eyebrow: 'Questions', title: 'Common data questions',
     items: [
       { q: 'Will reading the PLC slow down or stop the machine?', a: 'It should not, if few signals are read at a sensible pace. Read only what you need, start with one reading a second or slower, and compare the controller’s scan time before and after. Do the first connection in a planned stop.' },
       { q: 'Can a 20-year-old machine have a digital twin?', a: 'Often, yes. If the controller cannot be read, clamp-on current and vibration sensors show when the machine runs, how hard it works and how it shakes. The twin then knows less about settings and products, so it answers fewer questions.' },

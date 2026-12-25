@@ -14,8 +14,6 @@ export default function Story() {
             <h2 className="ab-h2 h2">{c.story.everyChapterAddedA}
             </h2>
           </div>
-          <p className="ab-intro st-lead">{c.story.eachStageOfOur}
-          </p>
         </div>{" "}
         <div className="as-g">{" "}
           <aside className="as-sk" aria-hidden="true">

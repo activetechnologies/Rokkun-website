@@ -12,7 +12,7 @@ import Enquiry from './Enquiry';
 import Payback from './Payback';
 import { Head, Src } from './parts';
 
-interface Heading { eyebrow: string; title: string; lead: string; leadSource?: number }
+interface Heading { eyebrow: string; title: string; lead?: string; leadSource?: number }
 
 function Sec({ c, sep, children }: { c: Heading & { id: string }; sep?: boolean; children: ReactNode }) {
   return <section className="sec" id={c.id}>{sep && <div className="sep" />}<div className="ab-w"><Head c={c} />{children}</div></section>;
@@ -109,7 +109,7 @@ export function Faq({ c, items }: { c: Heading; items: readonly Question[] }) {
     <section className="sec rk-faq" id="faq">
       <div className="sep" />
       <div className="ab-w fq-grid">
-        <div className="fq-left"><p className="eb">{c.eyebrow}</p><h2 className="h2">{c.title}</h2><p className="fq-intro st-lead">{c.lead}</p></div>
+        <div className="fq-left"><p className="eb">{c.eyebrow}</p><h2 className="h2">{c.title}</h2></div>
         <FaqList items={items} />
       </div>
     </section>

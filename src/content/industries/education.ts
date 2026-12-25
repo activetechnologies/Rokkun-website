@@ -14,7 +14,6 @@ export const education: IndustryContent = {
   },
   problem: {
     heading: 'Your staff came to teach, but admin takes up their time.',
-    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Teachers',
