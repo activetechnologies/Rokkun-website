@@ -123,8 +123,8 @@ Browser tests use Google Chrome at `/usr/bin/google-chrome` (set `CHROME_PATH` e
 ## Hosting
 
 Cloudflare builds every push (Workers with static assets, `wrangler.jsonc`: build `npm run build`, deploy `npx wrangler deploy`; or Pages with output `out`). `main` is staging (`SITE_ENV=staging`); every
-branch gets a preview address. Go-live is a separate production project or environment with
-`SITE_ENV=production`, after the open facts are confirmed and the privacy and terms pages have real text.
+branch gets a preview address. The live site is a Worker of its own (`env.production` in `wrangler.jsonc`, branch `live`, `SITE_ENV=production`),
+after the open facts are confirmed and the privacy and terms pages have real text. Steps and the way back: [docs/GO-LIVE.md](docs/GO-LIVE.md).
 
 The contact form is the only server code: `worker/index.ts`, run for `/api/*` only. It passes enquiries to Deskmate with one secret set in Cloudflare; see `docs/CONTACT-FORM.md`.
 
