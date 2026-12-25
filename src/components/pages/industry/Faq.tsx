@@ -1,8 +1,9 @@
-/* The site FAQ (assets/ds): the questions are drawn by RK.faq from the page's data. */
+/* The site FAQ (assets/ds): the questions stand in the page, RK.faq opens and closes them. */
 import { shared } from '@/content/industries/shared';
 import type { IndustryContent } from '@/content/industries/types';
 import { href } from '@/lib/href';
-import { MoreLink, Sep } from './parts';
+import FaqList from '@/components/shared/FaqList';
+import { linkHref, MoreLink, Sep } from './parts';
 
 export default function Faq({ c }: { c: IndustryContent['faq'] }) {
   const s = shared.faq;
@@ -14,7 +15,7 @@ export default function Faq({ c }: { c: IndustryContent['faq'] }) {
           <p className="eb">{s.eyebrow}</p><h2 className="h2">{s.heading}</h2><p className="fq-intro st-lead">{s.intro}</p>
           <MoreLink to={href('contact')} className="lk fq-ask">{s.ask}</MoreLink>
         </div>
-        <div className="fq-list" id="faqList" />
+        <FaqList items={c.questions.map(({ link, ...f }) => (link ? { ...f, link: { label: link.label, to: linkHref(link) } } : f))} />
       </div>
       <div className="wrap">
         <div className="fq-card">

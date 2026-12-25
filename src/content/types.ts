@@ -41,3 +41,6 @@ export type StartupOfferContent = {
   /** `to` is a route id, or a section of the same page ("#design"). */
   links: readonly { lead: string; name: string; to: string }[];
 };
+
+/** A question of a page's FAQ. `to` is a route id, or a section of the same page ("#grow"). */
+export interface Question { q: string; a: string; link?: { label: string; to: string } }

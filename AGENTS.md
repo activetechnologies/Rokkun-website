@@ -55,6 +55,8 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
 | `public/images/pages/<id>/` | Page images |
 | `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt |
+| `src/config/redirects.ts` | Addresses of the previous rokkun.io and the page each leads to; becomes `public/_redirects` |
+| `src/components/shared/FaqList.tsx` | The questions of a page, in the page itself; `RK.faq` only opens and closes them |
 | `tools/checks/` | Link, SEO, design-rules and Stylelint checks with their baselines |
 | `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
 | `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |
@@ -62,11 +64,11 @@ scripts, kept exactly as approved. Read this file before changing anything.
 
 ## How a page works
 
-Pages with separate desktop and phone builds keep both layouts in `<template id="rk-vd">` (desktop, 981px and up) and
-`<template id="rk-vm">` (phone and tablet). A small loader in `PageShell` puts the right one in place for the screen
+Pages with separate desktop and phone builds keep the desktop layout (981px and up) in `<template id="rk-vd">` and the phone and tablet
+layout in the page itself, in `<div id="rk-vm">`, so that readers that run no scripts (most AI crawlers) get the full text. A small loader in `PageShell` puts the right one in place for the screen
 width and runs only that layout's scripts (`type="text/rk-d"` / `text/rk-m` in the plan). Crossing 981px reloads the
 page. This is the approved merge method; keep it.
-The four MOVE pages have a third one, `<template id="rk-vp">`, for phones and upright tablets (980px and below): `Phone.tsx` beside `desktop/`. It replaces the `mobile/` layout, which these pages no longer load. Parts: `src/components/phone/kit.tsx`; rules: docs/STYLE.md, "The MOVE pages on phones". Every other page is shortened at 980px and below by `assets/ds/st-fold.*` (docs/STYLE.md, "Every other page on phones").
+The four MOVE pages have a third one, `<div id="rk-vp">`, for phones and upright tablets (980px and below): `Phone.tsx` beside `desktop/`. It replaces the `mobile/` layout, which these pages no longer load. Parts: `src/components/phone/kit.tsx`; rules: docs/STYLE.md, "The MOVE pages on phones". Every other page is shortened at 980px and below by `assets/ds/st-fold.*` (docs/STYLE.md, "Every other page on phones").
 
 Every page file sets `export const config = { unstable_runtimeJS: false }` so no React is shipped. Components must
 therefore be pure markup: no state, no effects, no event handlers. Behaviour goes in the page's scripts.
@@ -131,6 +133,9 @@ The contact form is the only server code: `worker/index.ts`, run for `/api/*` on
 - [ ] Open facts confirmed in `company.ts` (production build fails until they are)
 - [ ] Privacy policy and terms approved by a lawyer (drafts in `src/content/legal/`), then `legalText` set to `open: false`
 - [ ] Case studies and white papers pages designed, or their links removed
+- [ ] Old addresses lead to new pages (`src/config/redirects.ts`): compare again with the old site's sitemap on the day
+- [ ] Cloudflare for rokkun.io: AI crawler rules as Akshay chose; www sent to the main address
+- [ ] Google Search Console and Bing Webmaster Tools: site added, sitemap submitted
 - [ ] Production project with `SITE_ENV=production` and the rokkun.io domain
 - [ ] Contact form connected and tested with a real message (`docs/CONTACT-FORM.md`)
 - [ ] `npm run check:seo` with `SITE_ENV=production` passes

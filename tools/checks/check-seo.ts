@@ -5,6 +5,7 @@
  *   lang="en", a canonical URL on the production domain, valid JSON-LD, Open Graph title and URL.
  *   Staging (SITE_ENV not production): every page noindex, robots.txt disallows everything, X-Robots-Tag header set.
  *   Production: no noindex, robots.txt allows crawling and names the sitemap.
+ *   _redirects: old addresses lead to live pages and never cover one.
  *   sitemap.xml lists every live route and nothing else; llms.txt exists.
  */
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ import { routes } from '../../src/config/routes';
 
 const OUT = path.resolve(import.meta.dirname, '../../out');
 const PROD = process.env.SITE_ENV === 'production';
-const SITE = (process.env.SITE_URL ?? 'https://www.rokkun.io').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL ?? 'https://rokkun.io').replace(/\/$/, '');
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
 const warnings: string[] = [];
@@ -33,14 +34,16 @@ for (const r of routes.filter((x) => x.status !== 'system')) {
   const canon = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   if (canon !== SITE + r.path && !(r.path === '/' && canon === SITE + '/')) err(`${r.path}: canonical is ${canon}`);
   if (!/property="og:title"/.test(html) || !/property="og:url"/.test(html)) err(`${r.path}: Open Graph tags missing`);
+  const share = html.match(/property="og:image" content="([^"]*)"/)?.[1];
+  if (!share?.startsWith(SITE) || !fs.existsSync(path.join(OUT, share.slice(SITE.length)))) err(`${r.path}: share picture missing (og:image is ${share})`);
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   if (!PROD && !noindex) err(`${r.path}: staging page is indexable (no noindex)`);
   if (PROD && noindex) err(`${r.path}: production page has noindex`);
-  // one h1 per layout: count outside templates, and inside each template
-  const tpl = [...html.matchAll(/<template id="rk-v[dm]">([\s\S]*?)<\/template>/g)].map((m) => m[1]);
-  const outside = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  // one h1 per layout. The phone layout stands in the page (readers without scripts get its text), the desktop one in a template
+  const inPage = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  const tpl = html.match(/<template id="rk-vd">([\s\S]*?)<\/template>/)?.[1];
   const h1 = (s: string) => (s.match(/<h1[\s>]/g) ?? []).length;
-  const counts = tpl.length ? tpl.map((t) => h1(t) + h1(outside)) : [h1(outside)];
+  const counts = tpl === undefined ? [h1(inPage)] : [h1(tpl) + h1(inPage.replace(/<div id="rk-v[mp]">[\s\S]*?<script id="rk-view">/, '')), h1(inPage)];
   if (counts.some((c) => c !== 1)) err(`${r.path}: expected one <h1> per layout, found ${counts.join(' / ')}`);
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch { err(`${r.path}: JSON-LD does not parse`); }
@@ -59,6 +62,13 @@ for (const r of routes) {
   const u = SITE + (r.path === '/' ? '/' : r.path);
   if (r.status === 'live' && !locs.has(u)) err(`sitemap.xml: missing ${u}`);
   if (r.status !== 'live' && locs.has(u)) err(`sitemap.xml: lists ${r.status} route ${u}`);
+}
+// redirects from the previous site: each leads to a live page, none covers one
+for (const line of (read('_redirects') ?? '').split('\n').filter(Boolean)) {
+  const [from, to] = line.split(' ');
+  if (!routes.some((r) => r.status === 'live' && r.path === to)) err(`_redirects: ${from} leads to ${to}, which is not a live page`);
+  const hit = routes.find((r) => (from.endsWith('*') ? r.path.startsWith(from.slice(0, -1)) : r.path === from));
+  if (hit) err(`_redirects: ${from} would hide the page ${hit.path}`);
 }
 if (!read('llms.txt')) err('llms.txt missing');
 

@@ -4,4 +4,4 @@
  */
 export const SITE_ENV = (process.env.SITE_ENV ?? 'staging') as 'staging' | 'production';
 export const IS_PRODUCTION = SITE_ENV === 'production';
-export const SITE_URL = (process.env.SITE_URL ?? 'https://www.rokkun.io').replace(/\/$/, '');
+export const SITE_URL = (process.env.SITE_URL ?? 'https://rokkun.io').replace(/\/$/, '');
