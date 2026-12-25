@@ -67,7 +67,7 @@ export const guide: GuideContent = {
       type: 'stats', id: 'why', chapter: 'Why Rokkun', eyebrow: 'Why Rokkun', title: 'The engineering company that stands behind your digital twin',
       lead: 'One company builds the data connections, the model and the software around it. That is useful when a twin has to reach your maintenance system and not only a screen on a wall.',
       items: [
-        { value: '19 years', text: 'of software and data engineering' },
+        { value: '19 years', text: 'of client success' },
         { value: '100+', text: 'engineers, more than 40 of them in AI' },
         { value: '37 months', text: 'average length of an engagement' },
         { value: '9.2 / 10', text: 'rating by our clients' },

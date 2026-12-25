@@ -622,7 +622,7 @@ export const content = {
       eachTwinIsSet: "Each twin is set up for your plant on our proven twin framework, so it starts from working parts, not a blank page.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",
