@@ -13,8 +13,8 @@ export const healthcare: IndustryContent = {
     lead: 'We build AI and software for hospitals and clinics that cut the typing, the calls and the chasing.',
   },
   problem: {
-    heading: 'Paperwork takes time away from patients.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Paperwork takes your care teams’ time away from patients.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Doctors',
@@ -39,7 +39,7 @@ export const healthcare: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how healthcare works.',
+    heading: 'Where AI can change the way that your healthcare teams work.',
     teams: [
       {
         team: 'Front desk and billing',
@@ -549,7 +549,7 @@ export const healthcare: IndustryContent = {
     ],
   },
   software: {
-    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'portal',
@@ -721,7 +721,7 @@ export const healthcare: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A wrong answer can harm someone. So a qualified person approves anything that affects a patient’s treatment.',
+    intro: 'A wrong answer can harm someone. So a qualified person on your team checks and approves anything that affects a patient’s treatment, before it is used or sent to anyone.',
     rows: [
       {
         work: 'Prescriptions',
@@ -740,7 +740,7 @@ export const healthcare: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your staff see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your staff see the results on the screens they already know and have nothing new to learn.',
     items: [
       { name: 'Patient records (EHR)', text: 'Reads history, results and notes' },
       { name: 'Booking and beds', text: 'Reads appointments, beds and staff rotas' },
@@ -807,8 +807,8 @@ export const healthcare: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your digital health product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your digital health product from an idea to real use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Our healthcare work includes insurance checks for a US dental AI company and AI designed and tested for a hospital group in the Middle East.',
     needs: [
       {
@@ -844,7 +844,7 @@ export const healthcare: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who knows hospitals and clinics.',
+    heading: 'A partner who knows how hospitals and clinics really work.',
     points: [
       {
         title: 'Healthcare is familiar work',

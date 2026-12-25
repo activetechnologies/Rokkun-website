@@ -58,8 +58,8 @@ export const content = {
     },
     problem: {
       theGapAfterThe: "The gap after the demo",
-      theDemoWorkedReal: "Real customer data breaks the demo.",
-      aIFeaturesRarelyFail: "AI features fail when real documents, permissions and volume arrive. These are the four situations we hear most.",
+      theDemoWorkedReal: "Real customer data breaks the AI feature that worked in a demo.",
+      aIFeaturesRarelyFail: "AI features rarely fail in the demo. They fail when real documents, real permissions and real volume arrive. These are the four situations that we hear about most often.",
       aNewAINative: "A new AI product",
       aIIsTheProduct: "AI is the product. Investors and first customers expect it to work on day one, at a cost per user you can sell.",
       whereWeStart: "Where we start",
@@ -85,8 +85,8 @@ export const content = {
     },
     capabilities: {
       aIAndMLCapabilities: "AI and ML capabilities",
-      everyKindOfAI: "Every kind of AI, used only where it pays.",
-      lLMsAndAgentsClassic: "We start with the simplest option that passes your tests, and add more only when the numbers say so.",
+      everyKindOfAI: "Every kind of AI and ML, used only in the places where it pays.",
+      lLMsAndAgentsClassic: "We start with the simplest option that passes your tests, and add more only when the numbers say so. Open any piece below to look inside and see what it is used for.",
       whatWeBuild: "What we build",
     },
     tech: {
@@ -204,8 +204,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromFirst: "From test set to customers, step by step.",
-      aIToolsSpeedUp: "Nothing moves on until you have seen the result.",
+      fourStepsFromFirst: "From the first test set to a feature your customers rely on.",
+      aIToolsSpeedUp: "AI tools speed up every step, and a senior engineer signs off each one. Nothing moves on to the next step until you have seen the result and are happy with what it shows.",
       startHere: "Start here",
       setTheBar: "Set the bar",
       weAgreeWhatGood: "We agree what good looks like on 20–50 real cases, then test the simplest build against it.",
@@ -234,12 +234,12 @@ export const content = {
     },
     cases: {
       caseStudies: "Case studies",
-      title: "Startups shipping AI with us.",
-      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
+      title: "Startups that are already shipping AI features built with us.",
+      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      seniorAIEngineersWho: "Senior AI engineers who own the result.",
+      seniorAIEngineersWho: "Senior AI engineers who answer to you for the final result.",
       engineeringUnderTheHood: "Engineering under the hood",
       weFineTuneRoute: "We fine-tune, route and combine models, and use plain code where AI isn’t needed. 40+ of our 100+ engineers work in AI and ML.",
       measuredNotDemoed: "Measured results",
@@ -329,8 +329,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "An AI feature tested on your real data.",
-  lead: "Start from zero, add AI to a product, or take a prototype into production. Each starts with a test set from your real data.",
+  title: "An AI feature that is tested on your own data before launch.",
+  lead: "Start from zero, add AI to a product customers already use, or take a prototype into production. Each of the three starts with a test set that we build from your real data.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

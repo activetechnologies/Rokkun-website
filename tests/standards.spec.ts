@@ -12,7 +12,7 @@ import { pages, widths } from './pages';
  * stylesheet draws them. Read from the drawn page, so a new section or page type without them fails. Returns the sections without.
  */
 async function sectionsWithoutGuides(page: Page): Promise<string[]> {
-  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand';
+  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand, .ks-top';
   const count = await page.evaluate((hero) => {
     const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
       && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact');
@@ -52,6 +52,52 @@ async function sectionsWithoutGuides(page: Page): Promise<string[]> {
     }
   }
   return missing;
+}
+
+/**
+ * Desktop: one hairline, 1080px wide, between two white sections; none where the colour changes and none right under the
+ * chapter bar, which has its own. The closing section starts with its pattern instead. Read from the drawn page.
+ */
+async function wrongSeparators(page: Page): Promise<string[]> {
+  const pairs = await page.evaluate(() => {
+    const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
+      && s.checkVisibility() && s.getBoundingClientRect().height > 60);
+    all.forEach((s, i) => s.setAttribute('data-line', String(i)));
+    return all.map((s, i) => ({ i, name: s.id || s.className, closing: s.id === 'contact',
+      touches: i > 0 && Math.abs(s.getBoundingClientRect().top - all[i - 1].getBoundingClientRect().bottom) < 2,
+      doubled: !!s.previousElementSibling?.matches('.pnav') && !!s.querySelector('.sep')?.checkVisibility() }));
+  });
+  const wrong = pairs.filter((s) => s.doubled).map((s) => `separator: #${s.name} (a second line under the chapter bar)`);
+  // homepage #enterprise: the statement above it fades to pale blue on the right only, so its line cannot be read by colour
+  for (const { i, name } of pairs.filter((s) => s.touches && !s.closing && s.name !== 'enterprise')) {
+    const y = await page.evaluate((k) => {
+      const e = document.querySelector<HTMLElement>(`[data-line="${k}"]`)!;
+      window.scrollTo({ top: Math.round(e.getBoundingClientRect().top + scrollY) - 450, behavior: 'instant' });
+      return Math.round(e.getBoundingClientRect().top);
+    }, i);
+    if (y < 160) continue;
+    await page.waitForTimeout(80);
+    const shot = (await page.screenshot({ clip: { x: 150, y: y - 14, width: 1140, height: 28 } })).toString('base64');
+    const seen = await page.evaluate(async (b64) => {
+      const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+      const canvas = new OffscreenCanvas(img.width, img.height);
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(img, 0, 0);
+      const { data, width } = ctx.getImageData(0, 0, img.width, img.height);
+      const light = (x: number, row: number) => data[(row * width + x) * 4] + data[(row * width + x) * 4 + 1] + data[(row * width + x) * 4 + 2];
+      const middle = (row: number) => [...Array(width).keys()].map((x) => light(x, row)).sort((a, b) => a - b)[width >> 1];
+      let line: number[] = [];
+      for (let row = 11; row <= 17; row++) {
+        const on = [...Array(width).keys()].filter((x) => Math.min(light(x, row - 2), light(x, row + 2)) - light(x, row) >= 9);
+        if (on.length > line.length) line = on;
+      }
+      return { sameColour: Math.abs(middle(2) - middle(25)) <= 15, share: line.length / 1080, from: line[0] + 150, to: line[line.length - 1] + 150 };
+    }, shot);
+    if (seen.sameColour && seen.share < 0.95) wrong.push(`separator: #${name} (no line above it)`);
+    else if (seen.sameColour && (Math.abs(seen.from - 180) > 1 || Math.abs(seen.to - 1259) > 1)) wrong.push(`separator: #${name} (line runs from ${seen.from} to ${seen.to})`);
+    else if (!seen.sameColour && seen.share > 0.5) wrong.push(`separator: #${name} (a line where the colour changes)`);
+  }
+  return wrong;
 }
 
 /** "page path | check | selector the message names": reason */
@@ -149,16 +195,35 @@ for (const w of widths) {
             if (saw !== 'Inter 500 18px rgb(61, 76, 104)') add('lead-style', e, saw);
           }
         }
+        // desktop, above a full-width block (not in a case study or on a legal page): headline and lead line take two lines each, the longer
+        // one 60% to 80% of the content width, so the right side is not empty (docs/STYLE.md, "Line breaks")
+        if (!phone) {
+          for (const head of document.querySelectorAll('main section:not(#contact) :is(.st-head, .rkw-head):not(.ks *)')) {
+            const width = head.getBoundingClientRect().width;
+            if (width < 1000) continue;
+            for (const e of head.querySelectorAll(':scope h2.h2, :scope > .st-lead')) {
+              if (!shown(e) || e.closest('[role="tabpanel"]')) continue;
+              const range = document.createRange();
+              range.selectNodeContents(e);
+              const rows = new Map<number, [number, number]>();
+              for (const q of [...range.getClientRects()].filter((c) => c.width > 1)) {
+                const key = [...rows.keys()].find((k) => Math.abs(k - q.bottom) < 14) ?? q.bottom;
+                const row = rows.get(key) ?? [q.left, q.right];
+                rows.set(key, [Math.min(row[0], q.left), Math.max(row[1], q.right)]);
+              }
+              const share = Math.max(...[...rows.values()].map(([l, right]) => right - l)) / width;
+              if (rows.size !== 2 || share < 0.6 || share > 0.8) add('two-lines', e, `${rows.size} lines, ${Math.round(share * 100)}% of the width: write it for two lines of about 70%`);
+            }
+          }
+        }
         // the lead stands directly under its headline, on the same left edge (in the next step card it stands above the button)
         for (const t of leads) {
           if (!phone && t.closest('.st-side')) continue; // homepage: beside the headline, on the edge of the last column
-          // desktop, a headline above a full-width block: both use the whole width, and the lead line fits on one line under the headline
+          // desktop, a headline above a full-width block: both take two even lines that fill about 70% of the width
           if (!phone && t.parentElement!.matches('.st-head:not(.ks *)')) {
-            const box = t.parentElement!.getBoundingClientRect(), a = t.parentElement!.querySelector('h1, h2')!.getBoundingClientRect(), b = t.getBoundingClientRect();
+            const a = t.parentElement!.querySelector('h1, h2')!.getBoundingClientRect(), b = t.getBoundingClientRect();
             if (Math.abs(a.left - b.left) > 1.5) add('lead-edge', t, `starts at ${Math.round(b.left)}px, the headline at ${Math.round(a.left)}px`);
             if (Math.round(b.top - a.bottom) !== 20) add('lead-gap', t, `${Math.round(b.top - a.bottom)}px below the headline, should be 20px`);
-            if (b.width < box.width - 2) add('lead-width', t, `${Math.round(b.width)}px wide, should use the full ${Math.round(box.width)}px`);
-            if (b.height > 40) add('lead-long', t, 'more than one line: shorten it');
             continue;
           }
           const h = t.closest('section')!.querySelector('h1, h2:not(.phz-h)') ?? t.closest('.phz')?.querySelector('.phz-n button');
@@ -296,7 +361,7 @@ for (const w of widths) {
       }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path) });
 
       const found = await measure();
-      const guides = w.name === 'desktop' ? await sectionsWithoutGuides(page) : [];
+      const guides = w.name === 'desktop' ? [...await sectionsWithoutGuides(page), ...await wrongSeparators(page)] : [];
       // open every tab, switch and row that opens, and measure again each time
       const n = await page.evaluate(() => {
         const all = [...document.querySelectorAll<HTMLElement>('section :is([role="tab"], button[aria-pressed], [role="radio"], summary, button[aria-expanded="false"])')]

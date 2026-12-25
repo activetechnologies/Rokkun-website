@@ -42,8 +42,8 @@ export const content = {
     },
     offices: {
       eyebrow: 'Our offices',
-      title: 'Bengaluru, London and Fremont.',
-      lead: 'Our headquarters are in Bengaluru, India. We work with clients in more than eight countries.',
+      title: 'You can meet our team in Bengaluru, London and Fremont.',
+      lead: 'Our headquarters are in Bengaluru, India, and we also have offices in London and in Fremont. From these three we work with clients in more than eight countries worldwide.',
       hq: 'Headquarters',
       day: 'Day',
       night: 'Night',

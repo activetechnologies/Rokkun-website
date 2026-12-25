@@ -12,3 +12,5 @@ html body #numbers .rc-l li:hover{background-color:#F1F6FF}
 @media (min-width:641px) and (max-width:980px){html body #believe .os-st.h2{font-size:40px}}
 /* small laptops: the chart is drawn smaller, so its words are set larger */
 @media (min-width:981px) and (max-width:1180px){html body #why .aw-svg :is(.aw-la,.aw-lb,.aw-r,.aw-x){font-size:18px}}
+/* What we believe: headline and lead line on two even lines, as above every other full-width block */
+@media (min-width:981px){html body #believe .os-sti.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){max-width:780px!important;text-wrap:balance}}

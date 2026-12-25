@@ -23,8 +23,8 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theDealIsSigned: "The deal is signed. Now make it work.",
-      sellingToLargerCustomers: "Larger customers bring their cloud, systems and IT team into your product. Founders come to us at one of these four points.",
+      theDealIsSigned: "The deal is signed. Now somebody has to make it all work.",
+      sellingToLargerCustomers: "Selling to larger customers brings their cloud, their systems and their IT team into your product. Founders come to us for help at one of these four points along the way.",
       signedButNotLive: "Signed, but not live",
       goLiveWaitsFor: "Go-live waits for weeks on a security review, their sign-in and their cloud. Revenue and the renewal wait with it.",
       whereWeStart: "Where we start",
@@ -53,8 +53,8 @@ export const content = {
     },
     build: {
       whatWeBuild: "What we build",
-      theDeploymentWorkStartups: "The deployment work startups hand us.",
-      fromTheirCloudAnd: "From their cloud and sign-in to their workflows and your AI on their data. Open a piece to see what we build.",
+      theDeploymentWorkStartups: "The deployment work that startups hand to our engineers.",
+      fromTheirCloudAnd: "It runs from their cloud and sign-in to their own workflows and your AI on their data. Open any piece below to see what we build, what you get and where AI helps us do it.",
     },
     fit: {
       everyCustomerIsDifferent: "Every customer is different",
@@ -130,8 +130,8 @@ export const content = {
     },
     loop: {
       fromCustomersToRoadmap: "From customers to roadmap",
-      whatCustomersAskFor: "Customer requests come back sorted.",
-      customerRequestsAreWhere: "Our engineers sort every request: settings, customisations built as extensions, and the rest to your roadmap with the evidence.",
+      whatCustomersAskFor: "What your customers ask for comes back to you already sorted.",
+      customerRequestsAreWhere: "Our engineers sort every customer request into three: settings, customisations built as extensions, and the rest, which goes to your roadmap with the evidence behind it.",
       illustrationSixSampleCustomer: "Illustration: six sample customer requests sorted into settings, reusable pieces, your roadmap and answers without code",
       thisWeeksRequestsSample: "This week’s requests · Sample",
       hospitalNetwork: "Hospital network",
@@ -182,8 +182,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromYour: "One customer live, then the next.",
-      weLearnYourProduct: "We learn your product once, then take it to each customer. A senior engineer owns every go-live.",
+      fourStepsFromYour: "From your product to your customer’s go-live, then the next.",
+      weLearnYourProduct: "We learn your product once, then take it to each of your customers in turn. AI speeds up every step along the way, and a senior engineer owns each go-live from start to end.",
       startHere: "Start here",
       learnYourProduct: "Learn your product",
       ourEngineersWorkInside: "Our engineers work inside your team first: your code, your install steps, your best customer calls. Then we write the deployment playbook.",
@@ -213,7 +213,7 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      yourDeploymentTeamWithout: "Your deployment team, without hiring one.",
+      yourDeploymentTeamWithout: "Your own deployment team, without having to hire one first.",
       yourCustomerYourName: "Your customer, your name",
       youKeepTheCustomer: "You keep the customer relationship, the product and all IP. We work to your playbook as part of your team.",
       aIDraftsEngineersOwn: "AI drafts. Engineers own the go-live.",
@@ -308,8 +308,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Three ways in, from signature to renewal.",
-  lead: "Get a signed customer live, shape your product to how each customer works, or let us run your customers after go-live.",
+  title: "Three ways in, from the signature to the customer’s renewal.",
+  lead: "Get a signed customer live, shape your product to the way each customer works, or let us look after your customers once they are live. Pick one to see what we deliver.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

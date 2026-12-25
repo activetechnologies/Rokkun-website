@@ -59,8 +59,8 @@ export const content = {
     },
     signs: {
       whyYouNeedOne: "Why you need one",
-      decisionsGetMadeWithout: "Decisions are made without the full view.",
-      eachTeamSeesIts: "Each team sees its own part of the work. Nobody sees how it fits together, so problems are found late and fixes are guesses.",
+      decisionsGetMadeWithout: "Decisions often get made without seeing the whole picture.",
+      eachTeamSeesIts: "Each team sees its own part of the work, but nobody can see how all of it fits together. So problems are found late, and the fixes are often little more than guesses.",
       delaysHideBetweenTeams: "Delays hide between teams",
       eachTeamsReportLooks: "Each team’s report looks fine, while work waits in the handoffs between them.",
       changesAreTriedOn: "Changes are tried on live work",
@@ -106,8 +106,8 @@ export const content = {
       noSensorsOrNew: "No sensors or new systems needed. An operations twin works from the records your business systems already keep.",
     },
     see: {
-      pickAWorkflowSee: "Follow one workflow through its twin.",
-      watchWorkMoveBetween: "Watch work move between your teams, see where it waits, and test a fix before anyone changes how they work.",
+      pickAWorkflowSee: "Pick one of your workflows and follow it through its twin.",
+      watchWorkMoveBetween: "Watch the work move between your teams and see where it waits. Then test a fix inside the twin, and see its effect before you ask anyone to change the way that they work.",
       chooseAWorkflow: "Choose a workflow",
       orderToCash: "Order to cash",
       customerService: "Customer service",
@@ -334,8 +334,8 @@ export const content = {
     },
     offer: {
       whatWeDo: "What we do",
-      threePartsOfEvery: "Three parts of every operations twin.",
-      weMapTheReal: "We map the real workflow from your records, build a model that replays it, and put it to work on the decisions your leaders face.",
+      threePartsOfEvery: "The three parts that make up every digital twin of operations.",
+      weMapTheReal: "We map the real workflow from your own records and build a model that replays it. Then we put that model to work on the decisions that your leaders face week after week.",
       workflowMapping: "Workflow mapping",
       whereDoesTheWork: "Where does the work really go?",
       illustrationFourSystemsRead: "Illustration: four systems read into one event log",
@@ -477,8 +477,8 @@ export const content = {
     },
     run: {
       howWeWork: "How we work",
-      fromFirstRecordsTo: "From first records to a tested decision.",
-      oneWorkflowOneDecision: "One workflow, one decision, one measure. AI speeds up each step, and your process owner signs off each one.",
+      fromFirstRecordsTo: "From your first records to a decision that has been tested.",
+      oneWorkflowOneDecision: "We start small, with one workflow, one decision and one measure. AI speeds up each of the steps, and your own process owner signs off each one before we go on to the next.",
       startHere: "Start here",
       scope: "Scope",
       weAgreeTheWorkflow: "We agree the workflow, the decision to test and the measure of success, and record today’s baseline.",
@@ -507,7 +507,7 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      engineersWhoReadYour: "Engineers who read systems as they are.",
+      engineersWhoReadYour: "Engineers who read your systems exactly as they are today.",
       dataAndAIUnder: "Data and AI under one roof",
       dataEngineersAnd40: "Data engineers and 40+ AI and ML engineers, so the process model and your system data fit.",
       yoursToKeep: "Yours to keep",

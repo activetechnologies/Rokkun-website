@@ -38,8 +38,8 @@ export const content = {
     },
     gap: {
       theExecutionGap: "The execution gap",
-      aIAdoptionIsUp: "AI adoption is up. AI returns are not.",
-      pilotsAreLiveCopilots: "Pilots are live in every function. Little of it shows up in the P&L.",
+      aIAdoptionIsUp: "AI adoption keeps on going up, but the returns from AI do not.",
+      pilotsAreLiveCopilots: "AI pilots are live in every function of the business, and yet little of it shows up in the P&L. These are the gaps that we find most often between a pilot and a return.",
       pilotsWithNoPath: "Pilots with no path to scale",
       theExperimentProvesThe: "The experiment proves the technology works. It never proves the business case does.",
       howWeFixIt: "How we fix it",
@@ -60,7 +60,7 @@ export const content = {
       sources: "Sources:",
       bCG2026: "BCG 2026 ↗",
       grantThornton2026: "Grant Thornton 2026 ↗",
-      pilotsAreLiveAnd: "Pilots are live in every function. Little of it shows up in the P&L.",
+      pilotsAreLiveAnd: "AI pilots are live in every function of the business, and yet little of it shows up in the P&L. These are the gaps that we find most often between a pilot and a return.",
       s0103: "01",
       fixedIn: "Fixed in",
       test: "Test",
@@ -77,9 +77,9 @@ export const content = {
     },
     situations: {
       whereLeadersStart: "Where leaders start",
-      mostEngagementsBeginIn: "Most engagements begin in one of three situations.",
-      eachStartsTheSame: "Each starts with the same first step:",
-      scopedToWhereYou: ", scoped to where you are.",
+      mostEngagementsBeginIn: "Most of our engagements begin in one of three situations.",
+      eachStartsTheSame: "Each of these starts with the same first step,",
+      scopedToWhereYou: ", scoped to where your company is today. See which of the three sounds most like the position you are in now.",
       seeTheThreeWays: "See the three ways to start",
     },
     engagement: {
@@ -94,13 +94,13 @@ export const content = {
     },
     method: {
       ourMethod: "Inside Measure",
-      headline: "Four phases. One funding decision.",
-      mostAIStrategiesStop: "We test the top use cases on your real data before you fund them.",
+      headline: "Four phases that lead you to one clear funding decision.",
+      mostAIStrategiesStop: "We test your top use cases on your own real data before you put any funding behind them. By the end you know which ones are worth building, and which ones can wait.",
     },
     offer: {
       whatWeDo: "What we do",
-      threeOfferingsTogetherA: "Three offerings that make up an AI strategy.",
-      mostClientsTakeAll: "Most clients take all three. Further along, you may need one or two.",
+      threeOfferingsTogetherA: "Three offerings that together make a complete AI strategy.",
+      mostClientsTakeAll: "Most of our clients take all three of these offerings. If you are already further along with your AI strategy, you may find that you need only one or two of them.",
       mostClientsTakeAll2: "Most clients take all three. We recommend the scope after the first conversation.",
       whereAIPaysBack: "Where AI pays back · Illustrative",
       fundFirst: "Fund first",
@@ -116,7 +116,7 @@ export const content = {
     },
     ways: {
       whereToStart: "Where to start",
-      threeWaysToStart: "Three ways to start.",
+      threeWaysToStart: "Three ways to start, depending on how far along you are.",
       notSureWhichApplies: "Not sure which applies?",
       takeThe2Minute: "Take the 2-minute self-check",
     },
@@ -149,8 +149,8 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      strategyFromThePeople: "Strategy from the people who build AI.",
-      strategyFirmsAdviseAnd: "The team that shapes your strategy also builds production AI every day, and stays accountable for whether it works.",
+      strategyFromThePeople: "A strategy from the same people who build and run your AI.",
+      strategyFirmsAdviseAnd: "The team that shapes your strategy also builds production AI every day. The same people stay with you and remain accountable for whether it works once it is in real use.",
       seniorEngineersFromDay: "Senior engineers from day one",
       ledByASenior: "Led by a senior AI engineer with a business analyst, not handed down from a sales team. You meet them before you sign.",
       provenWhereTheBar: "Proven where the bar is highest",
@@ -332,8 +332,8 @@ export const offerTabs = {
 export const movePath = {
   chapter: "Rokkun MOVE™",
   eyebrow: "Where this fits",
-  title: "AI strategy is the first step of Rokkun MOVE™.",
-  lead: "Four steps from first use case to an AI‑first enterprise. Each one is earned by the last.",
+  title: "AI strategy is the first of four steps in Rokkun MOVE™.",
+  lead: "There are four steps that take you from a first use case to an AI‑first enterprise. Each one is earned by the last, so you only move on once the step before it has worked.",
   steps: [
     { name: "Measure", when: "You are here", text: "Find where AI pays back, and agree the number it has to move.", link: "See how it runs" },
     { name: "Organise", when: "Once the investment is approved", text: "Get the data and systems behind that use case ready.", link: "Prepare your data" },

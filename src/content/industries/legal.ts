@@ -13,8 +13,8 @@ export const legal: IndustryContent = {
     lead: 'We build private AI and software for law firms and legal teams, with a source for every answer.',
   },
   problem: {
-    heading: 'Searching takes time away from advice.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Clients pay for your judgement, but searching takes the day.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Lawyers',
@@ -39,7 +39,7 @@ export const legal: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how legal work is done.',
+    heading: 'Where AI can change the way that legal teams get work done.',
     teams: [
       {
         team: 'Clients',
@@ -489,7 +489,7 @@ export const legal: IndustryContent = {
     ],
   },
   software: {
-    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'portal',
@@ -645,7 +645,7 @@ export const legal: IndustryContent = {
     ],
   },
   control: {
-    intro: 'You sign the advice. So AI shows where each answer comes from, and a lawyer approves everything that leaves the building.',
+    intro: 'You sign the advice, so you must be able to check it. AI shows you where each answer comes from, and a lawyer approves everything before it is allowed to leave the building.',
     rows: [
       { work: 'Legal advice', ai: 'Finds sources and prepares a draft', team: 'A lawyer checks the sources, writes the opinion and signs' },
       { work: 'Contract changes', ai: 'Marks differences, suggests wording', team: 'The lawyer accepts, changes or rejects it' },
@@ -660,7 +660,7 @@ export const legal: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your lawyers stay in Word, Outlook and the document system they know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your lawyers stay in Word, in Outlook and in the document system that they already know.',
     items: [
       { name: 'Document system (DMS)', text: 'Reads contracts, memos and letters, with the access rights you have set' },
       { name: 'Word and Outlook', text: 'Puts drafts and tracked changes where your lawyers already work' },
@@ -727,8 +727,8 @@ export const legal: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your legal product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your legal product from an idea to real daily use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'We have worked on client management software (CRM) in the legal sector, and Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
@@ -764,7 +764,7 @@ export const legal: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who can show you the source.',
+    heading: 'A partner who can show you the source behind each answer.',
     points: [
       {
         title: 'We start with your lawyers',

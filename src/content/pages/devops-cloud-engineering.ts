@@ -23,8 +23,8 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theProductGrewThe: "Your product has outgrown its infrastructure.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
+      theProductGrewThe: "Your product grew, and the infrastructure did not keep up.",
+      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       releasesOnlyOnePerson: "Releases only one person can do",
       deploysAreManualAnd: "Deploys are manual and slow, so changes pile up and every release is a bigger risk than the last.",
       whereWeStart: "Where we start",
@@ -52,13 +52,13 @@ export const content = {
     },
     build: {
       whatWeBuild: "What we build",
-      theInfrastructureWorkStartups: "The infrastructure work startups bring us.",
-      fromTheFirstDeploy: "From the first deploy to the platform your AI features run on. Open any piece to see what we build and where AI helps.",
+      theInfrastructureWorkStartups: "The infrastructure work that startups bring to our engineers.",
+      fromTheFirstDeploy: "It runs from your first deploy to the platform that your AI features run on. Open any piece below to see what we build, what your team gets and where AI helps us do it.",
     },
     bill: {
       cloudCost: "Cloud cost",
-      yourCloudBillIs: "Cloud waste hides in six places.",
-      companiesEstimate29Of: "Companies estimate 29% of their cloud spend is wasted. For a startup, that is runway. We look in these places first.",
+      yourCloudBillIs: "Most of the waste in your cloud bill hides in the same six places.",
+      companiesEstimate29Of: "Companies estimate that 29% of their cloud spend is wasted. For a startup, that money is runway. These are the six places that we look at first when we review a cloud bill.",
       monthlyCloudBill: "Monthly cloud bill",
       securityQuestions: "Security questions",
       testEnvironmentsRunningAll: "Test environments running all night",
@@ -170,8 +170,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromA: "How we move you over without downtime.",
-      aIToolsSpeedUp: "You see a working change in production every two weeks.",
+      fourStepsFromA: "From a setup that you worry about to one you can grow on.",
+      aIToolsSpeedUp: "AI tools speed up every step, and a senior cloud engineer signs off each one. You see a working change in production every two weeks, without a long wait for the big move.",
       startHere: "Start here",
       reviewAndPlan: "Review and plan",
       weMapWhatRuns: "We map what runs today, how releases happen and where the money goes, then agree what to fix first.",
@@ -201,12 +201,12 @@ export const content = {
     },
     cases: {
       caseStudies: "Case studies",
-      title: "Startups on clouds we set up.",
-      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
+      title: "Startups that run their products on clouds that we set up.",
+      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      cloudEngineersWhoBuild: "Cloud engineers who build for your growth.",
+      cloudEngineersWhoBuild: "Cloud engineers who build for the product you are growing into.",
       seniorByDefault: "Senior by default",
       engineersWhoHaveRun: "Engineers who have run production platforms for growing products lead your work. 19 years of software engineering.",
       aISpeedsUsUp: "AI speeds us up. Engineers sign off.",
@@ -297,8 +297,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Releases any engineer on your team can run.",
-  lead: "Set up a platform you can grow on, run AI features in production, or fix one that is slow, fragile or expensive.",
+  title: "Releases that any engineer on your own team can safely run.",
+  lead: "Set up a platform you can grow on, run the AI features on your roadmap in production, or fix a setup that has become slow, fragile or expensive as your product has grown.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

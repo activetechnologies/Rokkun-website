@@ -46,13 +46,13 @@ export const content = {
     },
     join: {
       benefits: "Benefits",
-      whatYouGetWhen: "What you get when you join Rokkun.",
-      careForYouAnd: "Care for you and your family, time and money to learn, and work that people around the world use.",
+      whatYouGetWhen: "What you and your family get when you join our team at Rokkun.",
+      careForYouAnd: "You get care for you and your family, time and money to keep learning, and work that people around the world use. Here is what that means in practice, benefit by benefit.",
     },
     hire: {
       howWeHire: "How we hire",
-      fiveStepsRealProblems: "Five steps, real problems, no puzzles.",
-      youMeetTheEngineers: "You meet the engineers you would work with at every step, and you know what each step is for and how to prepare.",
+      fiveStepsRealProblems: "Five steps with real problems to solve, and no puzzles.",
+      youMeetTheEngineers: "You meet the engineers you would work with at every step. You also know in advance what each step is for and how to prepare for it, so you can show us your best work.",
       hiringSteps: "Hiring steps",
       you: "You",
       ourPromise: "Our promise",
@@ -61,8 +61,8 @@ export const content = {
     },
     grow: {
       yourFirstYear: "Your first year",
-      learnByBuildingNext: "Learn by building, next to experts.",
-      youLearnFastestOn: "You learn fastest on real work, beside senior engineers, with time set aside to explore.",
+      learnByBuildingNext: "Learn by building, next to people who have done it before.",
+      youLearnFastestOn: "You learn fastest on real work, sitting beside senior engineers who have done it before. We also set time aside for you, so that you can explore new tools and ideas.",
       week1: "Week 1",
       settleIn: "Settle in",
       youMeetYourTeam: "You meet your team, get set up and ship something small.",

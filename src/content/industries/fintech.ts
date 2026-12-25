@@ -13,8 +13,8 @@ export const fintech: IndustryContent = {
     lead: 'We build AI and software for lenders, banks and payment firms, from KYC and AML to credit and support.',
   },
   problem: {
-    heading: 'Checks keep good customers waiting.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Checks take time, and they keep your good customers waiting.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Onboarding teams',
@@ -39,7 +39,7 @@ export const fintech: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how finance works.',
+    heading: 'Where AI can change the way that your finance teams work.',
     teams: [
       {
         team: 'KYC and onboarding',
@@ -510,7 +510,7 @@ export const fintech: IndustryContent = {
     ],
   },
   software: {
-    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'app',
@@ -683,7 +683,7 @@ export const fintech: IndustryContent = {
     ],
   },
   control: {
-    intro: 'Regulators ask for reasons. So a trained person decides whenever a customer could be refused, blocked or reported.',
+    intro: 'Money decisions change people’s lives, and regulators ask for reasons. So a trained person decides whenever a customer could be refused, blocked or reported to anyone.',
     rows: [
       {
         work: 'Loans',
@@ -702,7 +702,7 @@ export const fintech: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your teams see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your teams see the results on the screens they already know and have nothing new to learn.',
     items: [
       { name: 'Core banking or ledger', text: 'Reads accounts, balances and movements' },
       { name: 'Cards and payments', text: 'Reads payments, refunds and disputes from your providers' },
@@ -766,8 +766,8 @@ export const fintech: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your fintech product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your fintech product from an idea to real daily use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
@@ -803,7 +803,7 @@ export const fintech: IndustryContent = {
     ],
   },
   why: {
-    heading: 'Built for customers and auditors.',
+    heading: 'A partner who builds for your customers and your auditors.',
     points: [
       {
         title: 'We start with the people who check',

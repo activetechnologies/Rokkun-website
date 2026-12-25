@@ -20,8 +20,8 @@ export const content = {
     },
     data: {
       followYourData: "Follow your data",
-      whereYourDataGoes: "Where your data goes when we work on it.",
-      oneCustomerRecordFrom: "One customer record, from your systems and back. Pick a stop to see what protects it and what you can check yourself.",
+      whereYourDataGoes: "Where your data goes, one stop at a time, while we work on it.",
+      oneCustomerRecordFrom: "Follow one customer record as it leaves your systems and comes back again. Pick a stop to see what protects the record there, and what you can check for yourself at any time.",
       theJourneyOfOne: "The journey of one record",
       stopsOnTheJourney: "Stops on the journey",
       yourSystems: "Your systems",
@@ -52,8 +52,8 @@ export const content = {
     },
     certs: {
       certificationsAndCompliance: "Certifications and compliance",
-      whatWeHoldWhat: "What we hold, what we meet, what we follow.",
-      threeDifferentPromisesKept: "Three different promises, kept apart on purpose. Pick where your users are to see what applies to you.",
+      whatWeHoldWhat: "What we hold, what we meet and which frameworks we follow.",
+      threeDifferentPromisesKept: "These are three different promises, and we keep them apart on purpose. Pick where your users are to see which rules apply to you, and what we do to help you meet them.",
       whereAreYourUsers: "Where are your users?",
       everywhere: "Everywhere",
       india: "India",
@@ -209,8 +209,8 @@ export const content = {
     },
     review: {
       securityPack: "Security pack",
-      getTheDocumentsYour: "Get the documents your review needs.",
-      tickWhatYourTeam: "Tick what your team needs. We send it under NDA, and our security lead can join a call with your team.",
+      getTheDocumentsYour: "Get all the documents that your security review will need.",
+      tickWhatYourTeam: "Tick the documents your team needs and we will send them to you under NDA. If it helps, our security lead can also join a call with your team and answer their questions.",
       iSOIEC270012022: "ISO/IEC 27001:2022 certificate",
       withTheScopeOf: "With the scope of certification",
       iSO90012015Certificate: "ISO 9001:2015 certificate",

@@ -13,8 +13,8 @@ export const realEstate: IndustryContent = {
     lead: 'We build AI and software for brokers, developers and property managers that cut calls and paperwork.',
   },
   problem: {
-    heading: 'Buyers, tenants and sites wait for answers.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Buyers, tenants and site teams all have to wait for an answer.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Brokers and agents',
@@ -39,7 +39,7 @@ export const realEstate: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how property works.',
+    heading: 'Where AI can change the way that your property teams work.',
     teams: [
       {
         team: 'Sales and leasing',
@@ -563,7 +563,7 @@ export const realEstate: IndustryContent = {
     ],
   },
   software: {
-    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'site',
@@ -712,7 +712,7 @@ export const realEstate: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A home is personal. So your people decide who gets a home, what is signed and what is paid.',
+    intro: 'A home is personal, and a contract can last for years. So your own people make every decision about who gets a home, what is signed, what is paid and when that happens.',
     rows: [
       {
         work: 'Who gets the home',
@@ -731,7 +731,7 @@ export const realEstate: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your teams see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your teams see the results on the screens they already know and have nothing new to learn.',
     items: [
       { name: 'CRM', text: 'Reads buyers, sellers, tenants and notes' },
       { name: 'Listing sites', text: 'Reads enquiries, and sends each approved listing to the sites you use' },
@@ -806,8 +806,8 @@ export const realEstate: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your property product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your property product from an idea to real daily use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
@@ -843,7 +843,7 @@ export const realEstate: IndustryContent = {
     ],
   },
   why: {
-    heading: 'Built for the broker, site and tenant.',
+    heading: 'A partner who builds for the broker, the site and the tenant.',
     points: [
       {
         title: 'We start where the work happens',

@@ -23,8 +23,8 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theRoadmapIsReady: "The roadmap is ready. The team isn’t.",
-      foundersAndEngineeringLeads: "Founders and engineering leads usually come to us at one of these four points.",
+      theRoadmapIsReady: "Your roadmap is ready, but the team you need to build it is not.",
+      foundersAndEngineeringLeads: "Founders and engineering leads usually come to us at one of these four points. See which one sounds most like where your team is now, and where we would start with you.",
       everySeniorHireTakes: "Every senior hire takes a quarter",
       sourcingInterviewsNoticePeriods: "Sourcing, interviews, notice periods and onboarding. The roadmap you raised for waits months for each seat.",
       whereWeStart: "Where we start",
@@ -55,13 +55,13 @@ export const content = {
     },
     build: {
       whatWeBuild: "What we build",
-      theWorkOurTeams: "The work our teams take on.",
-      fromAIFeaturesAnd: "From AI features and mobile apps to the data and cloud underneath. Open a piece to see what the team builds.",
+      theWorkOurTeams: "The kinds of work that our remote teams take on for startups.",
+      fromAIFeaturesAnd: "It runs from AI features and mobile apps to the data and cloud underneath them. Open any piece below to see what the team builds, what you get and where AI helps us do it.",
     },
     team: {
       shapeYourTeam: "Shape your team",
-      aTeamShapedAround: "A team shaped around what you’re building.",
-      pickWhatIsOn: "Pick what is on your roadmap. Each sample team pairs senior engineers with AI agents, and you lead the work.",
+      aTeamShapedAround: "A team that is shaped around the product you are building.",
+      pickWhatIsOn: "Pick what is on your roadmap to see a sample team for it. Each of these teams pairs senior engineers with AI agents, and you stay in charge and lead the work day to day.",
       whatIsOnYour: "What is on your roadmap",
       addAIToYour: "Add AI to your product",
       shipTheMVP: "Ship the MVP",
@@ -136,8 +136,8 @@ export const content = {
       readAboutVisitsTo: "Read about visits to your office",
     },
     feature: {
-      fromFirstCallTo: "From first call to first standup in a week.",
-      youChooseThePeople: "You choose the people and lead the work. We run everything around them, and AI speeds up every step.",
+      fromFirstCallTo: "From our first call to your first team standup in one week.",
+      youChooseThePeople: "You choose the people on your team and you lead the work from the first day. We look after everything that goes on around them, and AI speeds up every step along the way.",
       shapeTheTeam: "Shape the team",
       weLearnYourProduct: "We learn your product, your stack and how your team works, then agree the roles, seniority and hours.",
       days2To4: "Days 2 to 4",
@@ -169,12 +169,12 @@ export const content = {
     },
     cases: {
       caseStudies: "Case studies",
-      title: "Startups that grew their engineering with us.",
-      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
+      title: "Startups that have grown their engineering teams with us.",
+      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      engineersWhoWorkLike: "Engineers who work like your own.",
+      engineersWhoWorkLike: "Engineers who work with you just as your own team would.",
       vettedThenChosenBy: "Vetted, then chosen by you",
       top5OfApplicants: "Top 5% of applicants pass our multi-round screening. You interview the shortlist and decide who joins.",
       aIFirstByHabit: "AI-first by habit",
@@ -277,8 +277,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Three ways to grow your team with us.",
-  lead: "Add engineers to your squads, hand a whole product area to a dedicated team, or build your own centre in India with us.",
+  title: "Three ways to grow your engineering team together with us.",
+  lead: "Add engineers to your own squads, hand over a whole product area to a dedicated team, or build your own centre in India with us. Pick one to see how it works day to day.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

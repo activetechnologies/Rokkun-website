@@ -23,8 +23,8 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      shippingGotFasterTesting: "Shipping got faster. Testing didn’t keep up.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
+      shippingGotFasterTesting: "Shipping got much faster with AI. Testing did not keep up.",
+      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       customersFindTheBugs: "Customers find the bugs first",
       everyReleaseIsFollowed: "Every release is followed by support tickets and a hotfix. Your team hears about bugs from the people paying you.",
       whereWeStart: "Where we start",
@@ -50,13 +50,13 @@ export const content = {
     },
     build: {
       whatWeBuild: "What we build",
-      theTestingWorkStartups: "The testing work startups bring us.",
-      fromTheFirstAutomated: "From the first automated journey to evaluations for your AI features. Open any piece to see what we build and where AI helps.",
+      theTestingWorkStartups: "The testing work that startups bring to us, piece by piece.",
+      fromTheFirstAutomated: "It runs from the first automated journey to evaluations for your AI features. Open any piece below to see what we build, what your team gets and where AI helps us do it.",
     },
     catch: {
       whereBugsGetCaught: "Where bugs get caught",
-      everyBugGetsCaught: "Every bug gets caught. But by whom?",
-      pickABugSee: "Pick a bug. See who finds it today, where we would catch it, and the test that does it.",
+      everyBugGetsCaught: "Every bug gets caught in the end. The question is by whom.",
+      pickABugSee: "Pick a bug from the list below. You will see who finds it today, where we would catch it instead, and the exact test that does the work before your customers ever see it.",
       bugs: "Bugs",
       aDiscountCodeIs: "A discount code is ignored at checkout",
       hospitality: "Hospitality",
@@ -112,8 +112,8 @@ export const content = {
     },
     covlant: {
       endToEndTesting: "End-to-end testing with Covlant",
-      testWhatChangedOn: "Test what changed, on every pull request.",
-      wePartnerWithCovlant: "Our partner Covlant maps each change to the flows it affects and writes the right tests. Our engineers own the result.",
+      testWhatChangedOn: "Test exactly what has changed, on every single pull request.",
+      wePartnerWithCovlant: "We partner with Covlant, an AI impact testing platform. It maps each change to the flows it affects, then picks and writes the right tests. Our engineers own the result.",
       pullRequest482Sample: "Pull request #482 · Sample",
       changeHowDiscountsAre: "Change how discounts are applied",
       howAPullRequest: "How a pull request is tested",
@@ -167,8 +167,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromFragile: "How we get your key journeys under test.",
-      aIToolsSpeedUp: "More of your product is under test every two weeks.",
+      fourStepsFromFragile: "From fragile releases to a product that is tested by default.",
+      aIToolsSpeedUp: "AI tools speed up every step, and a senior QA engineer signs off each one. More of your product is under test every two weeks, starting with your most important journeys.",
       startHere: "Start here",
       mapTheRisk: "Map the risk",
       weLookAtYour: "We look at your product, your releases and your bug history, and agree which journeys must never break.",
@@ -197,12 +197,12 @@ export const content = {
     },
     cases: {
       caseStudies: "Case studies",
-      title: "Testing, built into the work.",
-      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
+      title: "Startups that have testing built into the way that they ship.",
+      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      qAEngineersWhoShip: "QA engineers who work in your sprints.",
+      qAEngineersWhoShip: "QA engineers who work inside your sprints and ship with you.",
       qualityBuiltInNot: "Quality built in, not added at the end",
       weJoinSprintPlanning: "We join sprint planning and write tests with each story, so quality is part of how you ship, not a phase before release.",
       aIWritesTestsEngineers: "AI writes tests. Engineers decide.",
@@ -296,8 +296,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Tests your team trusts before every release.",
-  lead: "Automate the testing that holds up releases, bring in engineers who own quality, or test your AI features.",
+  title: "Tests that your team trusts before each and every release.",
+  lead: "Automate the testing that holds up releases, bring in engineers who own release quality, or test the AI features in your product that nobody yet knows how to test well.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

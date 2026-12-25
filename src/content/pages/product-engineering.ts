@@ -23,8 +23,8 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theRoadmapIsGrowing: "The roadmap is outgrowing the team.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
+      theRoadmapIsGrowing: "Your roadmap is growing faster than the team and the code.",
+      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       aProductToLaunch: "A product to launch on a runway",
       investorsWantADate: "Investors want a date. You need a first release real users will pay for, not a demo you rebuild later.",
       whereWeStart: "Where we start",
@@ -264,8 +264,8 @@ export const content = {
     },
     reeng: {
       reEngineering: "Re-engineering",
-      rebuildWhatSlowsYou: "Rebuild without stopping the roadmap.",
-      bigBangRewritesStall: "Big-bang rewrites stall for months and rarely finish. We replace the parts that hurt one at a time, while you keep shipping.",
+      rebuildWhatSlowsYou: "Rebuild what slows you down, without stopping the roadmap.",
+      bigBangRewritesStall: "Big-bang rewrites stall for months and rarely finish. We replace the parts that hurt you most, one at a time, while your team keeps on shipping new features to customers.",
       stagesOfReEngineering: "Stages of re-engineering",
       map: "Map",
       weReadTheCode: "We find the parts that break most.",
@@ -436,8 +436,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromFirst: "How a release goes from scope to users.",
-      aIToolsSpeedUp: "You see working software every two weeks.",
+      fourStepsFromFirst: "From the first sprint to a product that scales with you.",
+      aIToolsSpeedUp: "AI tools speed up every step, and a senior engineer signs off each one. You see working software every two weeks, so you can change direction early when you need to.",
       startHere: "Start here",
       shapeTheRelease: "Shape the release",
       weAgreeTheUsers: "We agree the users, the outcome and the smallest release that proves it, then cost it.",
@@ -464,12 +464,12 @@ export const content = {
     },
     cases: {
       caseStudies: "Case studies",
-      title: "Startups building and scaling with us.",
-      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
+      title: "Startups that are building and scaling their products with us.",
+      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      seniorEngineersWhoShip: "Senior engineers who stay accountable.",
+      seniorEngineersWhoShip: "Senior engineers who ship, and who stay accountable to you.",
       seniorByDefault: "Senior by default",
       engineersWhoHaveScaled: "Engineers who have scaled products before lead your work. 100+ engineers across web, mobile, cloud, data and AI.",
       aISpeedsUsUp: "AI speeds us up. Engineers sign off.",
@@ -569,8 +569,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Senior engineers at every product stage.",
-  lead: "Launch a new product, grow one that customers already use, or re-engineer one that has started to fight back.",
+  title: "Senior engineers for your product, at every stage it is in.",
+  lead: "Launch a new product, grow one that customers already use, or re-engineer one that has started to fight back. Pick the one closest to you to see what our engineers do.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

@@ -23,8 +23,8 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      aIMadeAttacksCheap: "Attacks got cheap. Reviews got harder.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
+      aIMadeAttacksCheap: "AI has made attacks cheap, and security reviews have got harder.",
+      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       theBigDealWaits: "The big deal waits on security",
       aLargeCustomerAsks: "A large customer asks for SOC 2, a recent pen test and how your AI uses their data. Nobody has the answers ready.",
       whereWeStart: "Where we start",
@@ -50,8 +50,8 @@ export const content = {
     },
     attack: {
       howAttacksWorkNow: "How attacks work now",
-      aIMadeEveryStep: "AI made every step of an attack cheaper.",
-      attackersNoLongerNeed: "Attackers no longer need to pick you. Pick a step to see what changed, and what we put in the way.",
+      aIMadeEveryStep: "AI has made every single step of an attack much cheaper.",
+      attackersNoLongerNeed: "Attackers no longer need a reason to pick you, because trying costs them so little. Pick a step below to see what changed with AI, and what we would put in the way of it.",
       anAttackStepBy: "An attack, step by step",
       findAWayIn: "Find a way in",
       trickAPerson: "Trick a person",
@@ -189,8 +189,8 @@ export const content = {
     },
     trust: {
       aIGovernanceAndAssurance: "AI governance and assurance",
-      proofYourAIIs: "Independent proof that your AI is safe.",
-      wePartnerWithTrustModel: "We secure your AI. Our partner TrustModel.ai, an independent platform, tests and scores it for your buyers and auditors.",
+      proofYourAIIs: "Proof that your AI is safe, from someone other than us.",
+      wePartnerWithTrustModel: "We secure your AI. Our partner TrustModel.ai, an independent platform, then tests it, scores it and monitors it, so your buyers and auditors can see the proof for themselves.",
       trustModelAiOpensIn: "TrustModel.ai (opens in a new tab)",
       weBuildAndSecure: "We build and secure",
       guardrailsPermissionsAndRed: "Guardrails, permissions and red teaming, by Rokkun engineers.",
@@ -306,8 +306,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromUnknown: "How we close your biggest risks first.",
-      aIToolsSpeedUp: "You see risks closed every two weeks.",
+      fourStepsFromUnknown: "From risks nobody has listed to security that you can show.",
+      aIToolsSpeedUp: "AI tools speed up every step, and a senior security engineer signs off each one. You see risks closed every two weeks, and we begin with the ones that could hurt you most.",
       startHere: "Start here",
       mapTheRisk: "Map the risk",
       weLookAtThe: "We look at the product the way an attacker and a buyer would, and agree what to fix first.",
@@ -336,12 +336,12 @@ export const content = {
     },
     cases: {
       caseStudies: "Case studies",
-      title: "Startups with security built in.",
-      intro: "Three projects, without the client’s name. We work with startups in [health](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and [hospitality](industry-hospitality#founders).",
+      title: "Startups that have security built into the products they sell.",
+      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      securityEngineersWhoFix: "Security engineers who fix what they find.",
+      securityEngineersWhoFix: "Security engineers who also fix the problems that they find.",
       fixesNotJustA: "Fixes, not just a report",
       mostSecurityWorkEnds: "Most security work ends in a report. Ours ends with the fix merged, tested and running in your product.",
       aISpeedsUsUp: "AI speeds us up. Engineers sign off.",
@@ -435,8 +435,8 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Close the gaps before others find them.",
-  lead: "Secure the product you ship, secure the AI inside it, or get ready for the review your next customer will send.",
+  title: "Close the gaps in your security before others find them.",
+  lead: "Secure the product you ship, secure the AI features and agents inside it, or get ready for the security review that your next customer will send you before they sign.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

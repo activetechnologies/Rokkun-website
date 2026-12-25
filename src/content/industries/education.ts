@@ -13,8 +13,8 @@ export const education: IndustryContent = {
     lead: 'We build AI and software for schools and universities that cut the marking, emails and chasing.',
   },
   problem: {
-    heading: 'Admin takes time away from teaching.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Your staff came to teach, but admin takes up their time.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Teachers',
@@ -39,7 +39,7 @@ export const education: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how education works.',
+    heading: 'Where AI can change the way that your education teams work.',
     teams: [
       {
         team: 'Admissions',
@@ -466,7 +466,7 @@ export const education: IndustryContent = {
     ],
   },
   software: {
-    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'lms',
@@ -638,7 +638,7 @@ export const education: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A mark or an admission can change a young person’s future. So a member of staff makes any decision that affects a student.',
+    intro: 'A mark or an admission can change a young person’s whole future. So a member of your own staff makes every decision that affects a student, and AI only prepares the work.',
     rows: [
       { work: 'Marks and grades', ai: 'Suggests a mark and shows why', team: 'The teacher sets the final mark' },
       { work: 'Admissions', ai: 'Checks that documents are complete', team: 'Your admissions team decides on places' },
@@ -657,7 +657,7 @@ export const education: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your staff see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your staff see the results on the screens they already know and have nothing new to learn.',
     items: [
       { name: 'Student records (SIS)', text: 'Reads names, classes, history' },
       { name: 'Learning platform (LMS)', text: 'Reads courses, tasks and submitted work' },
@@ -720,8 +720,8 @@ export const education: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your learning product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your learning product from an idea to real daily use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Our team has worked on education projects, and Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
@@ -757,7 +757,7 @@ export const education: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who knows how schools run.',
+    heading: 'A partner who starts by learning how your school runs.',
     points: [
       {
         title: 'We start with staff',

@@ -13,8 +13,8 @@ export const recruitment: IndustryContent = {
     lead: 'We build AI and software for agencies and hiring teams, so candidates hear back and recruiters can talk.',
   },
   problem: {
-    heading: 'Many good applicants never hear back.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Good people apply for your jobs, and many never hear back.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Recruiters',
@@ -39,7 +39,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how hiring works.',
+    heading: 'Where AI can change the way that your hiring teams work.',
     teams: [
       {
         team: 'Clients and jobs',
@@ -460,7 +460,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   software: {
-    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'career',
@@ -608,7 +608,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   control: {
-    intro: 'AI can ask, collect and suggest, and it never rejects anyone. A recruiter makes each decision and can explain it.',
+    intro: 'A job can change someone’s life. AI can ask, collect and suggest, and it never rejects anyone. A recruiter makes each decision, and can explain it to the person who applied.',
     rows: [
       { work: 'Who is invited', ai: 'Lists what each person shows for each point', team: 'A recruiter decides. AI rejects nobody' },
       { work: 'Who gets the job', ai: 'Collects the interview notes', team: 'The hiring manager decides and says why' },
@@ -623,7 +623,7 @@ export const recruitment: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your recruiters see the results in the hiring system they already use.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your recruiters see the results inside the hiring system they already use every working day.',
     items: [
       { name: 'ATS', text: 'Reads jobs, candidates and notes from your applicant tracking system' },
       { name: 'Job boards', text: 'Sends approved adverts out and brings applications in' },
@@ -698,8 +698,8 @@ export const recruitment: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your hiring product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your hiring product from an idea to real daily use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Our recruitment work includes applicant tracking systems and AI-based hiring tools.',
     needs: [
       {
@@ -735,7 +735,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who keeps people in hiring.',
+    heading: 'A partner who makes sure people still decide who gets hired.',
     points: [
       {
         title: 'We know hiring software',

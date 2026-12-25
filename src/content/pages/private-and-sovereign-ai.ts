@@ -41,8 +41,8 @@ export const content = {
     },
     value: {
       whyItMatters: "Why it matters",
-      theHardPartIsnt: "The hard part isn’t the AI. It’s getting a yes.",
-      theAIWorthBuilding: "The AI worth building usually touches sensitive data. Designed for safety, it gets approved and pays back in eight ways.",
+      theHardPartIsnt: "The AI itself is rarely the hard part. Getting it approved is.",
+      theAIWorthBuilding: "The AI worth building usually touches sensitive data. When it is designed for safety from the start, it gets approved, and it pays your business back in these eight ways.",
       fasterApprovals: "Faster approvals",
       legalSecurityAndRisk: "Legal, security and risk get a clear answer to “where does our data go?”, so projects stop stalling at review.",
       forYourCTO: "For your CTO",
@@ -96,8 +96,8 @@ export const content = {
     },
     levels: {
       threeWaysToRun: "Three ways to run AI",
-      notEveryUseCase: "Only some use cases need sovereign AI.",
-      theRightSetupDepends: "Private AI runs in your own cloud. Sovereign AI runs on your own premises. Most companies use a mix.",
+      notEveryUseCase: "Only some of your use cases will ever need sovereign AI.",
+      theRightSetupDepends: "The right setup depends on how sensitive the data is. Private AI runs in your own cloud. Sovereign AI runs on your own premises. Most companies use a mix of the two.",
       pickAUseCase: "Pick a use case to see the setup it usually needs",
       salesFollowUpsIn: "Sales follow-ups in your CRM",
       marketingContent: "Marketing content",
@@ -162,8 +162,8 @@ export const content = {
     },
     cases: {
       caseStudies: "Case studies",
-      sovereignAIInPractice: "Sovereign AI, in practice.",
-      resultsAreShared: "Results are shared once the system is live, with the client's approval.",
+      sovereignAIInPractice: "What sovereign AI looks like in practice, with one of our clients.",
+      resultsAreShared: "We share the results of a sovereign AI project only once the system is live, and only when the client has approved it. Until that point, we can only tell you what we build.",
       sovereignAI: "Sovereign AI",
       cloudProviderAsia: "Cloud provider, Asia",
       inProgress: "In progress, not yet live",
@@ -172,8 +172,8 @@ export const content = {
     },
     journey: {
       partOfYourAI: "Part of your AI journey",
-      securityPlannedFromDay: "Security planned from day one.",
-      privateAndSovereignAI: "Private and sovereign AI is built into each of the four stages we take you through, so nothing has to be redone later.",
+      securityPlannedFromDay: "Security is planned from day one and built into every stage.",
+      privateAndSovereignAI: "Private and sovereign AI is part of the way we work, built into each of the four stages that we take you through. That way nothing has to be redone just before you launch.",
       decideWhatEachUse: "Decide what each use case needs",
       whenWeChooseWhere: "When we choose where AI pays back first, we also check what data each use case touches and which rules apply. The right setup and its running cost go into the business case.",
       youOwn: "You own",
@@ -196,8 +196,8 @@ export const content = {
     },
     offer: {
       whatWeDo: "What we do",
-      threeServicesFromFirst: "Three services, from review to proven safe.",
-      weStartWithOne: "We start with one AI use case, build it in the right setup, and prove it is safe before your people rely on it.",
+      threeServicesFromFirst: "Three services that take you from first review to proven safe.",
+      weStartWithOne: "We start with one AI use case and work out what it needs. Then we build it in the right setup, and prove to you that it is safe before your people begin to rely on it.",
       dataRiskReview: "Data risk review",
       isItSafeTo: "Is it safe to use AI with this data?",
       illustrationADataFlow: "Illustration: a data-flow map that marks which parts stay in your control and which need a check",
@@ -340,7 +340,7 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      weBuildTheAI: "We build the AI and its safeguards together.",
+      weBuildTheAI: "We build the AI and the safeguards around it together.",
       safeguardsBuiltIn: "Safeguards built in",
       accessChecksHiddenPersonal: "Access checks, hidden personal data and audit logs are part of what we build, not added at the end.",
       certifiedForSecurity: "Security certified",

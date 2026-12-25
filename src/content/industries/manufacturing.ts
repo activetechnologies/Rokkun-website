@@ -13,8 +13,8 @@ export const manufacturing: IndustryContent = {
     lead: 'We build AI and software for manufacturers that cut defects, stoppages and paperwork.',
   },
   problem: {
-    heading: 'Small delays eat into the factory day.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Your factory makes parts, but small delays eat up the day.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Supervisors',
@@ -39,7 +39,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how a factory works.',
+    heading: 'Where AI can change the way that your factory teams work.',
     teams: [
       {
         team: 'Sales, design',
@@ -526,7 +526,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   software: {
-    intro: 'No system yet, or one that is too old? We design and build it for you. If yours is good, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'mes',
@@ -684,7 +684,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A wrong decision can hurt someone. So your engineers and supervisors approve anything that affects safety or quality.',
+    intro: 'A wrong decision can hurt someone or stop a customer’s line. So your own engineers and supervisors approve anything that affects safety, quality or delivery to a customer.',
     rows: [
       { work: 'Scrap or good part', ai: 'Marks parts that look unusual', team: 'The inspector decides on scrap or rework' },
       {
@@ -703,7 +703,7 @@ export const manufacturing: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your teams see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your teams see the results on the screens they already know and have nothing new to learn.',
     items: [
       { name: 'ERP', text: 'Reads orders, parts and stock' },
       { name: 'Machines and sensors', text: 'Reads speed, temperature and stops from PLC and SCADA, also on older machines' },
@@ -774,8 +774,8 @@ export const manufacturing: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your industrial product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your industrial product from an idea to real use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'We built and deployed camera AI that watches moulding presses for a components maker in Asia.',
     needs: [
       {
@@ -811,7 +811,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who knows the line can’t stop.',
+    heading: 'A partner who knows that the line can’t stop for software.',
     points: [
       {
         title: 'We start on the shop floor',
