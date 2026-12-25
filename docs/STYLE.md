@@ -156,8 +156,8 @@ The space around a section never depends on the height of the window. A large co
 windows too. `npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
 **One screen per section.** On inner pages a section's main part, such as a panel, a table or a set of boxes, is seen at once: at most 771px on a computer (a window of 900 less the header and the chapter bar), and about 660px on a phone. The space around the section stays.
 When a section is too tall, take these steps in this order: put equal parts side by side; tighten the inside of cards and rows; on a phone, let equal cards move sideways or stand behind a row that opens a drawer. Words keep their size and are never cut.
-Notes and links under the main part may stand below the screen. Long reading runs on: guides, case stories, Privacy, Terms, the questions, and lists people search, such as open jobs. Sizes for all pages: `ds/st-fit.css` (sizes only, never a colour, because the dark theme does not read it). `tests/one-screen.spec.ts` measures it.
-On a phone a lead line keeps its first sentence, or steps aside where the headline already says it, so the first sentence carries what matters.
+Notes and links under the main part may stand below the screen. Long reading runs on: guides, case stories, Privacy, Terms, the questions, and lists people search, such as the technologies and open jobs. Sizes for all pages: `ds/st-fit.css` (sizes only, never a colour, because the dark theme does not read it). `tests/one-screen.spec.ts` measures it.
+No word is hidden to save height: what does not stand open is always one tap away.
 **The homepage's case studies fit one screen** on computers, tablets and phones: from the headline to the choices everything is seen at once under the header.
 On phones that is the height Safari leaves with its bars showing, about 660px on an iPhone.
 The picture takes the height that is left; the words keep their size and are never cut, so on a very short window the section runs on. `tests/case-studies.spec.ts` measures it.

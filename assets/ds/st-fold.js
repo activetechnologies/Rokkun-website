@@ -111,11 +111,7 @@
   $$('#faq .fq-b').forEach(b => { if (!b.querySelector('small')) b.prepend(el('small', 'n', String([...b.parentElement.parentElement.children].indexOf(b.parentElement) + 1).padStart(2, '0'))); });
   $$('#faq .fq2, #faqList, #hmF').forEach(l => { l.classList.add('sf-q'); if (l.children.length > 7) keep(l, 5, W.moreQuestions); });
   const small = matchMedia('(max-width:640px)').matches;
-  if (small) { /* one screen per section: a lead line keeps its first sentence, the rest is for wider screens */
-    $$(':is(#software,#start,#build,#capabilities,#problem,#feature) .st-lead').forEach(p => {
-      const t = p.childNodes.length === 1 && p.firstChild.nodeType === 3 ? p.textContent.trim() : '', cut = t.search(/[.?!] (?=[A-Z])/) + 1;
-      if (cut > 24) p.replaceChildren(t.slice(0, cut), el('span', 'sf-mo', t.slice(cut)));
-    });
+  if (small) { /* one screen per section (docs/STYLE.md) */
     $$('#decides .dn').forEach(d => drawer([...d.children], W.unsure));
     rows($$('#mvp li'), 'h3', { open: 0, even: true });
   }

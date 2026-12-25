@@ -73,7 +73,6 @@ html body #tech .tch-l:not(#_){display:grid;grid-template-columns:repeat(2,minma
 html body #tech .tch-r:not(#_){display:block;padding-block:8px}
 html body #tech .tch-r:not(#_) .tch-a{display:flex;align-items:baseline;gap:10px}
 html body #tech .tch-r:not(#_) .tch-a>*{margin:0}
-html body #tech .tch-r:not(#_) .tch-w{display:none}
 html body #tech .tch-t:not(#_){gap:4px;margin-top:8px}
 html body #tech .tch-t:not(#_) li:not(#_){padding:4px 8px}
 }
@@ -83,11 +82,10 @@ html body #tech .tch-t:not(#_) li:not(#_){padding:4px 8px}
 /* Why Rokkun: the reasons are cards to swipe (st-fold.js), the facts stand under them */
 html body #rokkun .rcp:not(#_){margin-top:24px}
 html body #rokkun .rcp:not(#_) .rcp-p{padding:0;background:none;box-shadow:none}
-html body #rokkun .rcp:not(#_) :is(.rcp-h,.trk-h,.rcp-t){display:none}
 html body #rokkun .rcp:not(#_),html body #rokkun .rcp:not(#_) .rcp-clip{overflow:visible;background:none;box-shadow:none}
 html body #rokkun .rcp-i:not(#_)>li{flex-direction:row;padding:20px;border:0}
 html body #rokkun .rcp-i:not(#_)>li>:first-child{margin-top:4px}
-html body #rokkun .trk:not(#_){margin:16px 0 0;padding:4px 20px 12px}
+html body #rokkun .trk:not(#_){margin:16px 0 0;padding:16px 20px 12px}
 html body #rokkun .trk:not(#_)::before{left:0;right:0}
 html body #rokkun .trk-g:not(#_){margin-top:0;border-top:0}
 html body #rokkun .trk-g:not(#_)>div{padding-block:12px 10px}
@@ -97,15 +95,12 @@ html body #rokkun .trk-iso:not(#_) span{display:block;margin-top:4px}
 html body #rokkun .rcp:not(#_) .sf-nav{display:none}
 html body #rokkun .rcp-i:not(#_){padding-bottom:4px!important}
 
-/* the lead line: its first sentence, or none where the headline says it and the section needs the room */
-.sf-mo,html body :is(#use-cases,#decides,#systems,#founders,#offer) .st-lead:not(#_):not(.la .st-lead){display:none}
 
 /* industries: use cases. The names of a team stand in one row under the open one */
 html body #use-cases .pl-t:not(#_){margin-bottom:12px}
 html body #use-cases .pl-s:not(#_){padding:12px 12px 0}
 html body #use-cases .pl-v:not(#_){min-height:calc(min(var(--vh,196),196)*1px);max-height:196px;align-items:start;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
 html body #use-cases .pl-x:not(#_){padding-block:16px 0}
-html body #use-cases .pl-x:not(#_) p{display:none}
 html body #use-cases .pl-q.on:not(#_){padding:0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 html body #use-cases .pl-q:not(#_)::-webkit-scrollbar{display:none}
 html body #use-cases .pl-q:not(#_) ol{display:flex;gap:20px}
@@ -129,7 +124,6 @@ html body #systems .or-m:not(#_) button svg{width:40px;height:40px;padding:10px}
 html body #systems .or-c:not(#_){width:104px;height:104px}
 html body #systems .or-c:not(#_) span{padding:8px}
 html body #systems .or-x:not(#_){padding-block:16px}
-html body #systems .or-x:not(#_) ol{display:none}
 html body #systems #data:not(#_){margin-top:16px}
 
 /* how we would start: four names, one open */
@@ -140,22 +134,18 @@ html body #start .mv:not(#_) li::before,html body #start .mv:not(#_) li::after{l
 html body #start .mv:not(#_) h3{padding:0;font-size:22px}
 html body #start .mv:not(#_) .sf-b{min-height:44px;padding-block:0}
 html body #start .mv-f:not(#_){margin-top:16px;padding-top:12px}
-html body #start .mv-f:not(#_)>p{display:none}
 
-/* startups on industry pages: the card without its drawing */
-html body #founders .fk:not(#_) li>svg{display:none}
+/* startups on industry pages */
 html body #founders .fk-f:not(#_){margin-top:16px;padding-top:16px}
 
 /* software and what we build */
 html body #software .sw-f:not(#_){padding-top:16px}
-html body #software .sw-f:not(#_)>p{display:none}
 
 /* startups: situations, what we do, how we work */
 html body #problem .dcl:not(#_){margin-top:16px}
 html body #offer .stb:not(#_) .stb-t button{min-height:64px;padding-block:12px}
 html body #offer .stb:not(#_) .stb-c{padding-block:20px}
 html body #offer .stb-n:not(#_){gap:4px;margin-top:16px}
-html body #offer .stb-n:not(#_)>span:first-child:not(.of-q){display:none}
 html body .rkh .rkh-c:not(#_){margin-top:24px;padding-block:16px}
 html body .rkh .rkh-c:not(#_) .rkh-pg{margin-bottom:12px}
 html body .rkh .rkh-c:not(#_) .rkh-two{margin-top:12px}
@@ -164,7 +154,6 @@ html body .rkh .rkh-c:not(#_) .rkh-ft{margin-top:12px;padding-top:12px}
 html body .rkh .rkh-f:not(#_){margin-top:16px}
 
 /* the MOVE pages (ds/st-phone.css) */
-html body #rokkun .pk-hd:not(#_) .st-lead{display:none}
 html body #rokkun .pk-cs:not(#_) li{padding:20px}
 html body #rokkun .pk-fx:not(#_) li{padding-block:12px 10px}
 html body #rokkun .pk-fx:not(#_) em{margin-top:4px}
