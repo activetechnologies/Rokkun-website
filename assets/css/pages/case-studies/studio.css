@@ -55,10 +55,7 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 @media (prefers-reduced-motion:no-preference){.ks-pick-p{animation:ks-drop-in .3s var(--E)}@keyframes ks-drop-in{from{opacity:0;transform:translateY(-8px)}}}
 .ks-now{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:40px}
 .ks-now p{font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:#172C50}.ks-now button{white-space:nowrap}.ks-now [hidden]{display:none}
-.ks-more{z-index:1;margin-top:104px}
-.ks .ks-more button{display:block;width:100%;height:72px;background:#F1F6FF;text-align:center;font:500 20px/1 var(--sg);letter-spacing:-.02em;color:#143DB2;transition:background .3s}.ks .ks-more [hidden]{display:none}
-.ks-more span{padding-bottom:4px;background:var(--G) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
-.ks-more button:is(:hover,:focus-visible){background:#DAE5FF}.ks-more button:is(:hover,:focus-visible) span{background-size:100% 1.5px}
+.ks-pages{z-index:1}.ks-pages .st-pages{margin-top:104px}
 
 /* projects, one at a time (Akshay, 25 Dec 2026): the product on a flat colour, its side changing from row to row, and beside it what it is, one result and what we engineered */
 .ks-list{background:#fff;padding-block:96px}
@@ -116,7 +113,7 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 .ks-pop.sent form>:not(.ks-s){display:none}
 
 @media (max-width:980px){
-.ks-list{padding-block:64px}.ks-g{margin-top:32px;gap:72px}.ks-more{margin-top:72px}
+.ks-list{padding-block:64px}.ks-g{margin-top:32px;gap:72px}.ks-pages .st-pages{margin-top:72px}
 .ks-pic{height:400px}.ks-g .ks-c,.ks-g .ks-c.flip{display:block}.ks-g .ks-pic{height:460px}.ks-g .shot{zoom:1.2}.ks-g .ks-b{padding-top:24px}.ks-g h3{font-size:26px}.ks-r{margin-top:24px}.ks-e{margin-bottom:20px}
 .ks-3{grid-template-columns:1fr;border:0;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.08),0 24px 48px -16px rgba(23,44,80,.16)}
 .ks-3>*{padding:24px}.ks-3>*+*{border-left:0;border-top:1px solid var(--ln)}
@@ -126,7 +123,7 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 .ks{--px:20px}
 .ks-top h1{font-size:min(10.6vw,42px);line-height:1.06;text-wrap:balance}.ks-top h1 span{display:inline}
 .ks-top-w{padding-block:32px}
-.ks-g{gap:56px}.ks-more{margin-top:56px}.ks-pic{height:360px}.ks-g .ks-pic{height:380px}.ks-g .shot{zoom:1}.ks-g :is(.shot-w,.shot-phone){margin-top:40px}.ks-r b{font-size:32px}
+.ks-g{gap:56px}.ks-pages .st-pages{margin-top:56px}.ks-pic{height:360px}.ks-g .ks-pic{height:380px}.ks-g .shot{zoom:1}.ks-g :is(.shot-w,.shot-phone){margin-top:40px}.ks-r b{font-size:32px}
 .ks-fil{grid-template-columns:minmax(0,1fr)}.ks-pick+.ks-pick{border-left:0;border-top:1px solid var(--ln)}.ks .ks-pick-b{height:72px;padding:0 16px}.ks-pick-b b{font-size:20px}.ks-pick-p{padding:8px 4px}.ks-now{margin-top:32px}
 .ks-pop h2{font-size:28px}.ks-pop form{grid-template-columns:1fr}.ks-send{flex-direction:column;align-items:stretch;gap:12px}.ks-send .btn{justify-content:space-between}
 }
