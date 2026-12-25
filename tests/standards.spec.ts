@@ -91,7 +91,7 @@ const STUDIO_SIZES = {
   phone: { headline: 32, intro: 18, closing: 28 },
 };
 /** The pages of the Insights menu: White papers, the Industries overview and the eight industries. */
-const INSIGHTS = ['/insights/white-papers', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
+const INSIGHTS = ['/insights/white-papers', '/insights/guides/digital-twin-cost', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
 for (const path of INSIGHTS) { STUDIO.add(path); INTER_LEAD.add(path); }
 
 for (const w of widths) {
@@ -144,6 +144,7 @@ for (const w of widths) {
         for (const t of leads.length ? document.querySelectorAll('.lead, .rk-lead, .fq-intro, .ld, .nxc-t, .head > p') : []) if (shown(t) && !t.matches('.st-lead')) add('lead-class', t, 'a lead line without st-lead');
         for (const t of leads) {
           for (const e of [t, ...t.querySelectorAll('*')]) {
+            if (e.closest('.gd-src')) continue; // the small number of a source, in the guides
             const c = getComputedStyle(e);
             const saw = `${c.fontFamily.split(',')[0]} ${c.fontWeight} ${c.fontSize} ${c.color}`;
             if (saw !== 'Inter 500 18px rgb(61, 76, 104)') add('lead-style', e, saw);

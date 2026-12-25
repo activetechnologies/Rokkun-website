@@ -1,0 +1,7 @@
+/* Guides in the studio theme (docs/STYLE.md): what must win over the shared st- files. */
+html body main #faq .fq-q{font-size:20px;letter-spacing:-.02em}
+html body main #faq .fq-a p{font-size:16px}
+html body main .gd-out :is(p,dt,dd){color:#fff}
+/* the number of a source keeps its size inside a lead line */
+html body main .st-lead .gd-src:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){font:500 12px/1 Inter,Arial,sans-serif!important}
+html body main .st-lead .gd-src a:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){color:#143DB2!important}

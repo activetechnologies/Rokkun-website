@@ -29,7 +29,7 @@ export function organization() {
 export default function JsonLd({ route, title, description }: { route: RouteDef; title: string; description: string }) {
   const url = SITE_URL + route.path;
   const org = { '@id': `${SITE_URL}/#organization` };
-  const service = SERVICES.has(route.group), story = route.parent === 'case-studies';
+  const service = SERVICES.has(route.group), story = route.parent === 'case-studies' || route.id.startsWith('guide-');
   const graph: object[] = [
     organization(),
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: company.name, publisher: org },
