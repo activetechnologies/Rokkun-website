@@ -66,6 +66,16 @@ main h3{font:500 20px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em
 .gd-form input{grid-row:span 2;align-self:center;width:100%;height:48px;padding:0 16px;border:1px solid #8590A4;border-radius:0;background:#fff;font:500 16px/1.5 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;text-align:right;color:#172C50}
 .gd-form input[aria-invalid]{border-color:#8A5A12}
 .gd-form p{font-size:13px;line-height:1.5}
+/* the currency: joined names, the chosen one navy over the blue line */
+.gd-form>.gd-cur{grid-template-columns:minmax(0,1fr) auto}
+.gd-cur>span{align-self:center;font-weight:500;color:#172C50}
+.gd-cur>div{display:flex;grid-row:span 2;align-self:center;box-shadow:inset 0 -1px rgba(23,44,80,.12)}
+.gd-cur label{position:relative;cursor:pointer}
+.gd-cur input{position:absolute;inset:0;height:100%;padding:0;border:0;opacity:0;cursor:pointer}
+.gd-cur label span{display:block;padding:0 12px;border-bottom:2px solid transparent;font:500 16px/46px Inter,Arial,sans-serif;color:#4A5872;transition:color .3s,border-color .3s}
+.gd-cur input:checked+span{border-bottom-color:#143DB2;color:#172C50}
+.gd-cur input:focus-visible+span{outline:2px solid #143DB2;outline-offset:2px}
+@media (hover:hover) and (min-width:981px){.gd-cur label:hover span{color:#143DB2}}
 .gd-out{display:flex;flex-direction:column;padding:40px;background:linear-gradient(160deg,#1D4CD0,#143DB2);color:#fff}
 .gd-out .gd-big{margin-top:8px;font:500 52px/1.08 "Space Grotesk",Arial,sans-serif;letter-spacing:-.03em}
 .gd-out .gd-why{margin-top:16px}
@@ -117,7 +127,10 @@ main h3{font:500 20px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em
 .gd-years{gap:8px;padding:20px}
 .gd-years em{padding:8px 4px;font-size:12px}
 .gd-form,.gd-out{padding:24px 20px}
-.gd-form>div{grid-template-columns:minmax(0,1fr)}
+.gd-form>div,.gd-form>.gd-cur{grid-template-columns:minmax(0,1fr)}
+.gd-cur>div{grid-row:auto}
+.gd-cur label{flex:1;text-align:center}
+.gd-cur label span{padding:0}
 .gd-form input{grid-row:auto}
 .gd-form>div p{order:2}
 .gd-out .gd-big{font-size:40px}

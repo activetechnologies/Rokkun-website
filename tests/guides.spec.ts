@@ -31,6 +31,38 @@ test('the calculator says when a twin does not pay back, and when a field is emp
   await expect(page.locator('#gd-hours')).not.toHaveAttribute('aria-invalid', /.*/);
 });
 
+test('the calculator works in rupees, US dollars, Australian dollars and euros', async ({ page }) => {
+  await page.goto(PAGE);
+  const big = page.locator('[data-o=big]'), saved = page.locator('[data-o=saved]');
+  await expect(page.locator('.gd-cur label')).toHaveText(['INR', 'USD', 'AUD', 'EUR']);
+  for (const [code, sign, build] of [['USD', 'US$', '26,900'], ['AUD', 'A$', '41,300'], ['EUR', '€', '25,100']] as const) {
+    await page.locator('.gd-cur label', { hasText: code }).click();
+    await expect(page.locator('#gd-build')).toHaveValue(build);
+    await expect(page.locator('label[for=gd-build]')).toHaveText(`Project cost, ${sign}`);
+    await expect(saved).toContainText(sign);
+    await expect(big).toHaveText(example.big);
+  }
+  await expect(page.locator('#gd-hours')).toHaveValue('10');
+  /* back to rupees: exactly the numbers of before */
+  await page.locator('.gd-cur label', { hasText: 'INR' }).click();
+  await expect(page.locator('#gd-build')).toHaveValue('25,00,000');
+  await expect(saved).toHaveText(example.saved);
+  /* an amount typed in dollars stays that amount, and the enquiry names the currency */
+  await page.locator('.gd-cur label', { hasText: 'USD' }).click();
+  await page.fill('#gd-build', 'US$ 30,000');
+  await page.locator('.gd-cur label', { hasText: 'EUR' }).click();
+  await page.locator('.gd-cur label', { hasText: 'USD' }).click();
+  await expect(page.locator('#gd-build')).toHaveValue('30,000');
+  await page.click('a[data-send-numbers]');
+  await expect(page.locator('.gd-chip span')).toHaveAttribute('title', /project US\$30,000/);
+});
+
+test('the UK guide starts in pounds and offers the four other currencies', async ({ page }) => {
+  await page.goto('/insights/guides/digital-twin-uk-manufacturers');
+  await expect(page.locator('.gd-cur label')).toHaveText(['GBP', 'INR', 'USD', 'AUD', 'EUR']);
+  await expect(page.locator('.gd-cur input:checked')).toHaveValue('GBP');
+});
+
 test('every source number leads to its source', async ({ page }) => {
   await page.goto(PAGE);
   const ids = await page.locator('.gd-src a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
