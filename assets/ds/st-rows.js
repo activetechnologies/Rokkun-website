@@ -66,7 +66,8 @@
     if (open && at < least) { const by = at - least; if (box) box.scrollTop += by; else scrollBy({ top: by, behavior: 'instant' }); }
     if (calm.matches || !after.height) return free();
     const way = Math.max(0, ...[...items.values()].map(x => Math.abs(x.offsetHeight - (was.get(x) || { height: x.offsetHeight }).height)));
-    const time = { duration: pace(way), easing: EASE }, runs = [], tidy = [];
+    /* `backwards`: a busy browser can start a movement a frame late, and without it the row would stand at its new place for that one frame */
+    const time = { duration: pace(way), easing: EASE, fill: 'backwards' }, runs = [], tidy = [];
     const run = (x, frames, more) => { const a = x.animate(frames, { ...time, ...more }); runs.push(a); return a; };
     /* how far each part has to glide, without what the part around it already does */
     /* `translate`, added to what is there: a block that still rises with the scroll keeps its own transform, else it would snap back to it at the end */
@@ -89,7 +90,7 @@
       const g = copy.getBoundingClientRect(), n = x.getBoundingClientRect(), d = by.get(x) || 0;
       copy.style.top = n.top - g.top + 'px'; copy.style.left = n.left - g.left + 'px'; tidy.push(copy);
       let p = x.parentElement; while (p && !by.has(p)) p = p.parentElement; const step = d - (p ? by.get(p) : 0);
-      run(copy, [{ transform: `translate3d(0,${step}px,0)`, clipPath: cut(head, -air(x)) }, { transform: 'translate3d(0,0,0)', clipPath: cut(head, z.height - head) }], { fill: 'forwards' });
+      run(copy, [{ transform: `translate3d(0,${step}px,0)`, clipPath: cut(head, -air(x)) }, { transform: 'translate3d(0,0,0)', clipPath: cut(head, z.height - head) }], { fill: 'both' });
     });
     /* the card and the section around the list grow and shrink with it */
     parts.forEach(([p, h]) => {
@@ -107,7 +108,7 @@
   (window.RK = window.RK || {}).glide = (by, ms = 680, easing = EASE) => {
     const from = scrollY; root.style.overflowAnchor = 'none'; scrollBy({ top: by, behavior: 'instant' }); const d = scrollY - from; root.style.overflowAnchor = '';
     if (calm.matches || Math.abs(d) < 1) return;
-    document.querySelectorAll('main>*,footer').forEach(x => { const z = x.getBoundingClientRect(); if (z.height && !/fixed|sticky/.test(getComputedStyle(x).position) && z.top + Math.min(0, d) < innerHeight && z.bottom + Math.max(0, d) > 0) x.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: ms, easing }); });
+    document.querySelectorAll('main>*,footer').forEach(x => { const z = x.getBoundingClientRect(); if (z.height && !/fixed|sticky/.test(getComputedStyle(x).position) && z.top + Math.min(0, d) < innerHeight && z.bottom + Math.max(0, d) > 0) x.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: ms, easing, fill: 'backwards' }); });
   };
 
   /* a finger leaves no hover behind: the page's styles are split when the site is built (tools/build/touch.ts); parts with styles of their own follow here */

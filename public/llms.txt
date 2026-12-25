@@ -51,6 +51,21 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 - [Education](https://rokkun.io/industries/education): AI and software for schools and universities: marking, admissions, student support and reports.
 - [Hospitality](https://rokkun.io/industries/hospitality): AI and software for hotels, resorts and restaurants: bookings, guest messages, pricing, housekeeping and events.
 
+## Guides, as markdown
+
+- [How much does a digital twin cost?](https://rokkun.io/insights/guides/digital-twin-cost.md): Prices of digital twins in India, what each line of a quote pays for, and a payback calculator.
+- [Digital twin using existing PLC and machine data](https://rokkun.io/insights/guides/digital-twin-existing-plc-data.md): Which machine signals help, how to read them safely, when a sensor is still needed, and a readiness check.
+- [Digital twin for UK manufacturers](https://rokkun.io/insights/guides/digital-twin-uk-manufacturers.md): Prices in pounds, grants and tax relief, security advice, and a payback calculator.
+- [AI implementation cost in India](https://rokkun.io/insights/guides/ai-implementation-cost-india.md): Price ranges by size of project, monthly running costs, why quotes differ, and a payback calculator.
+- [AI consulting for mid-sized companies in Australia](https://rokkun.io/insights/guides/ai-consulting-australia.md): Prices in Australian dollars, the privacy rules that apply, and how to choose a consultant.
+- [Why AI pilots fail to reach production](https://rokkun.io/insights/guides/ai-pilots-to-production.md): What the studies really say, five causes, a go-live check, and when to fix, stop or scale.
+- [Digital twin in manufacturing: types and examples](https://rokkun.io/insights/guides/digital-twin-in-manufacturing.md): Model, shadow or twin, four types, published results from real plants, and a check whether you need one.
+- [Predictive maintenance in manufacturing](https://rokkun.io/insights/guides/predictive-maintenance-in-manufacturing.md): Which machines suit it, which sensor sees which fault, prices in India, and a payback calculator.
+- [AI in manufacturing](https://rokkun.io/insights/guides/ai-in-manufacturing.md): Eight uses, the data each one needs, prices in India, and a check for a first project.
+- [AI agents for business](https://rokkun.io/insights/guides/ai-agents-for-business.md): Agent or chatbot, six uses, why agents fail, prices in India, and a payback calculator.
+- [RAG or fine-tuning](https://rokkun.io/insights/guides/rag-vs-fine-tuning.md): Which problem each one solves, prices in India, and a check whether your documents are ready.
+- [What does a forward deployed engineer do?](https://rokkun.io/insights/guides/forward-deployed-engineer.md): The role compared with others, salaries in India, and a check for founders.
+
 ## Case studies and white papers
 
 - [Case studies](https://rokkun.io/insights/case-studies): What changed after we shipped: AI and software projects for enterprises and startups.
@@ -96,18 +111,6 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 - [Case study: customer ordering app and Salesforce automation](https://rokkun.io/insights/case-studies/repeat-orders): A manufacturer’s staff typed in the same orders again and again. We built an app for its customers, and the repeats now create themselves.
 - [White papers](https://rokkun.io/insights/white-papers): What to know before you start.
 - [Guides](https://rokkun.io/insights/guides): Prices, checklists and calculators for people who have to decide about AI or a digital twin.
-- [How much does a digital twin cost?](https://rokkun.io/insights/guides/digital-twin-cost): Prices of digital twins in India, what each line of a quote pays for, and a payback calculator.
-- [Digital twin using existing PLC and machine data](https://rokkun.io/insights/guides/digital-twin-existing-plc-data): Which machine signals help, how to read them safely, when a sensor is still needed, and a readiness check.
-- [Digital twin for UK manufacturers](https://rokkun.io/insights/guides/digital-twin-uk-manufacturers): Prices in pounds, grants and tax relief, security advice, and a payback calculator.
-- [AI implementation cost in India](https://rokkun.io/insights/guides/ai-implementation-cost-india): Price ranges by size of project, monthly running costs, why quotes differ, and a payback calculator.
-- [AI consulting for mid-sized companies in Australia](https://rokkun.io/insights/guides/ai-consulting-australia): Prices in Australian dollars, the privacy rules that apply, and how to choose a consultant.
-- [Why AI pilots fail to reach production](https://rokkun.io/insights/guides/ai-pilots-to-production): What the studies really say, five causes, a go-live check, and when to fix, stop or scale.
-- [Digital twin in manufacturing: types and examples](https://rokkun.io/insights/guides/digital-twin-in-manufacturing): Model, shadow or twin, four types, published results from real plants, and a check whether you need one.
-- [Predictive maintenance in manufacturing](https://rokkun.io/insights/guides/predictive-maintenance-in-manufacturing): Which machines suit it, which sensor sees which fault, prices in India, and a payback calculator.
-- [AI in manufacturing](https://rokkun.io/insights/guides/ai-in-manufacturing): Eight uses, the data each one needs, prices in India, and a check for a first project.
-- [AI agents for business](https://rokkun.io/insights/guides/ai-agents-for-business): Agent or chatbot, six uses, why agents fail, prices in India, and a payback calculator.
-- [RAG or fine-tuning](https://rokkun.io/insights/guides/rag-vs-fine-tuning): Which problem each one solves, prices in India, and a check whether your documents are ready.
-- [What does a forward deployed engineer do?](https://rokkun.io/insights/guides/forward-deployed-engineer): The role compared with others, salaries in India, and a check for founders.
 
 ## About Rokkun
 
