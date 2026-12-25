@@ -13,8 +13,8 @@ export const healthcare: IndustryContent = {
     lead: 'We build AI and software for hospitals and clinics that cut the typing, the calls and the chasing.',
   },
   problem: {
-    heading: 'Your teams trained to care. Paperwork takes the time.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Paperwork takes your care teams’ time away from patients.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Doctors',
@@ -39,7 +39,7 @@ export const healthcare: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how healthcare works.',
+    heading: 'Where AI can change the way that your healthcare teams work.',
     teams: [
       {
         team: 'Front desk and billing',
@@ -178,12 +178,12 @@ export const healthcare: IndustryContent = {
         team: 'Doctors and diagnosis',
         items: [
           {
-            name: 'Visit notes and summaries',
+            name: 'Notes and summaries',
             headline: 'Let doctors look at the patient, not the screen',
             today: 'Doctors type while the patient talks, then finish their notes after clinic or at home. Discharge summaries wait until someone has a free moment, so patients go home later than they could.',
             build: 'AI that listens to the visit and writes the first draft of the note.',
             steps: [
-              'Listens to the visit, with the patient’s consent',
+              'Listens to the visit, with consent',
               'Drafts the note or discharge summary in your format: history, findings and plan',
               'Waits for the doctor to correct and sign it before anything is saved',
             ],
@@ -289,7 +289,7 @@ export const healthcare: IndustryContent = {
         team: 'Patient care',
         items: [
           {
-            name: 'Finding the right doctor',
+            name: 'Finding a doctor',
             headline: 'Send patients to the right doctor the first time',
             today: 'A patient with knee pain doesn’t know whether to see a GP, an orthopaedic surgeon or a rheumatologist. They guess, wait two weeks for the visit, and are then told to see someone else.',
             build: 'an AI guide that asks about symptoms and books the right doctor.',
@@ -309,8 +309,8 @@ export const healthcare: IndustryContent = {
             },
           },
           {
-            name: 'Early warning on the ward',
-            headline: 'Notice sooner when a patient is getting worse',
+            name: 'Early ward warnings',
+            headline: 'Notice sooner when a patient worsens',
             today: 'Nurses check pulse, blood pressure and oxygen every few hours. Each reading can look acceptable on its own, while together they show a patient slowly becoming very ill, often at night when fewer staff are on duty.',
             build: 'AI that watches every patient’s readings, day and night.',
             steps: [
@@ -466,7 +466,7 @@ export const healthcare: IndustryContent = {
         team: 'Reports and data',
         items: [
           {
-            name: 'Answers from your data',
+            name: 'Answers from data',
             headline: 'Ask why waiting times rose, and get the answer in a minute',
             today: 'Someone exports data from several systems into a spreadsheet at the end of every month. The report shows that waiting times went up, but not why. Finding out takes another week and another spreadsheet.',
             build: 'an AI analyst that any manager can ask, in plain words.',
@@ -528,7 +528,7 @@ export const healthcare: IndustryContent = {
           },
           {
             name: 'Planning for busy days',
-            headline: 'Know which days will be busy before they arrive',
+            headline: 'Know the busy days in advance',
             today: 'Staff rotas are often planned weeks ahead from habit. Then a Saturday fills the emergency department, a ward runs short of beds, and managers spend the day finding extra people.',
             build: 'AI that predicts patients, beds and staff for the weeks ahead.',
             steps: [
@@ -549,7 +549,7 @@ export const healthcare: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'portal',
@@ -721,26 +721,26 @@ export const healthcare: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A wrong answer can harm someone. So a qualified person approves anything that affects a patient’s treatment.',
+    intro: 'A wrong answer can harm someone. So a qualified person on your team checks and approves anything that affects a patient’s treatment, before it is used or sent to anyone.',
     rows: [
       {
         work: 'Prescriptions',
         ai: 'Checks for allergies and harmful combinations, and warns',
-        team: 'The doctor changes or confirms the prescription',
+        team: 'The doctor changes or confirms it',
       },
-      { work: 'Scans and X-rays', ai: 'Marks the areas that look unusual', team: 'The radiologist or dentist makes the diagnosis' },
+      { work: 'Scans and X-rays', ai: 'Marks the areas that look unusual', team: 'The radiologist or dentist diagnoses' },
       { work: 'Patient notes', ai: 'Writes the first draft', team: 'The doctor corrects and signs it' },
       { work: 'Insurance claims', ai: 'Suggests codes and finds missing papers', team: 'Your billing team approves and sends it' },
       {
         work: 'Reminders and bookings',
-        ai: 'Sends them and moves the visit when a patient asks',
-        team: 'No approval needed. Your staff can step in at any time',
+        ai: 'Sends them and moves visits on request',
+        team: 'No approval needed. Your staff can step in',
       },
     ],
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your staff see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your staff see the results on the screens they already know and have nothing new to learn.',
     items: [
       { name: 'Patient records (EHR)', text: 'Reads history, results and notes' },
       { name: 'Booking and beds', text: 'Reads appointments, beds and staff rotas' },
@@ -807,13 +807,13 @@ export const healthcare: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your digital health product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your digital health product from an idea to real use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Our healthcare work includes insurance checks for a US dental AI company and AI designed and tested for a hospital group in the Middle East.',
     needs: [
       {
         kind: 'idea',
-        need: 'We have an idea, but no product yet.',
+        need: 'We have an idea, but no product.',
         answer: 'We start with the riskiest part, usually the AI, and prove it on real, anonymised cases. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
@@ -844,14 +844,14 @@ export const healthcare: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who knows how hospitals and clinics work.',
+    heading: 'A partner who knows how hospitals and clinics really work.',
     points: [
       {
         title: 'Healthcare is familiar work',
         text: 'We have worked on insurance checks for a US dental AI company, and on prescriptions and pharmacy delivery for a hospital group in the Middle East.',
       },
       {
-        title: 'We start with your staff',
+        title: 'We start with staff',
         text: 'We sit with the people who do the job today, so the system fits how your wards, clinics and front desk really work.',
       },
       {
@@ -864,7 +864,7 @@ export const healthcare: IndustryContent = {
   faq: {
     fit: [
       'One task costs your teams hours every week',
-      'Someone can decide on budget and access to your systems',
+      'Someone can decide on budget and system access',
       'Or you are building a digital health product',
     ],
     notFit: 'You want AI to treat patients without a clinician',
@@ -902,7 +902,7 @@ export const healthcare: IndustryContent = {
         },
       },
       {
-        q: 'We tried an AI pilot and it went nowhere. What would be different?',
+        q: 'Our AI pilot went nowhere. What would be different?',
         a: 'We agree one number before we start, such as minutes per discharge summary, and measure where it stands today. Then we work on your real cases, with the staff who will use it. If the number doesn’t move, you find out early, before you pay for a full rollout.',
         link: { label: 'See how we would start', hash: 'start' },
       },
@@ -911,7 +911,7 @@ export const healthcare: IndustryContent = {
         a: 'Some, and we plan it around their shifts. We need one clinician who can explain the work and check samples, one person from IT for access, and one person who can decide. We watch how the work is done today instead of holding long workshops, and agree the hours with you before we start.',
       },
       {
-        q: 'What does the first project cost, and how long does it take?',
+        q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how tidy the data is and whether medical device rules apply. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
         link: { label: 'See usual AI project costs in India', route: 'guide-ai-implementation-cost-india' },
       },
@@ -920,12 +920,12 @@ export const healthcare: IndustryContent = {
         a: 'You keep the code, the documentation and the test cases, and the system runs in your accounts. Your own team or another supplier can take it over, and we help with the handover.',
       },
       {
-        q: 'We are a digital health startup. Do you build the product, or join our team?',
+        q: 'We are a digital health startup. Do you build it, or join us?',
         a: 'Either. We can take the first version from design to launch, or add engineers who work in your tools and report to you. The code and the IP are yours. When you sign larger customers, such as hospitals or insurers, we can also set the product up at each one.',
         link: { label: 'See how we help founders', hash: 'founders' },
       },
       {
-        q: 'Do we need to be HIPAA ready before our first US customer?',
+        q: 'Must we be HIPAA ready before our first US customer?',
         a: 'Yes, if you will handle their patient records. You sign a business associate agreement with the hospital, clinic or insurer, and the safeguards must be in place before the first real patient. Until then you can build and demo with invented data. Many customers also ask for a SOC 2 report, so we build with that in mind.',
         link: { label: 'See how we help founders', hash: 'founders' },
       },
@@ -937,13 +937,13 @@ export const healthcare: IndustryContent = {
   },
   overview: {
     who: 'Hospitals, clinics, labs and pharmacies',
-    top: ['Patient phone calls', 'Visit notes and summaries', 'Coding and claims'],
+    top: ['Patient phone calls', 'Notes and summaries', 'Coding and claims'],
     same: {
       calls: 'Patient phone calls',
       docs: 'Prior authorisation',
-      early: 'Early warning on the ward',
+      early: 'Early ward warnings',
       plan: 'Planning for busy days',
-      data: 'Answers from your data',
+      data: 'Answers from data',
     },
   },
 };

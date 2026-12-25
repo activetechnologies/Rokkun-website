@@ -14,7 +14,7 @@ export default function Signs() {
           <div className="ds-w">
             <p className="eb" data-rv="">{s.theReadinessGap}</p>
             <h2 className="h2" data-rv="">{s.aIRarelyFailsBecause}</h2>
-            <p className="rk-lead" data-rv="">{s.itFailsWhenIt}</p>
+            <p className="rk-lead st-lead" data-rv="">{s.itFailsWhenIt}</p>
             <div className="ds-f" data-rv="" data-in="">
               <b><span data-count="60">{s.s60}</span>%</b>
               <p>{s.ofAIProjectsUnsupported} <a className="st-in" href="https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk">{s.gartner2025}</a></p>

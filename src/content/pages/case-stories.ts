@@ -269,7 +269,7 @@ export const stories: Story[] = [
     by: ['ai', 'auto', 'person', 'auto'],
     how: { title: 'A better stay, behind the scenes.', steps: [['Notice', 'Room data shows early signs of a fault.'], ['Plan', 'The right person is assigned, by skill and hours.'], ['Fix', 'Staff see the task on their phone.'], ['Remember', 'The guest’s preferences are ready for the next stay.']] },
     made: { title: 'One platform for the whole hotel.', parts: [['For staff', 'Tasks, rosters and messages on a phone.'], ['For guests', 'Voice control in the room and a stay that suits them.'], ['For managers', 'Live performance and feedback for each hotel.']] },
-    tech: [['Plan', 'Balances people and work', ['OptaPlanner']], ['Predict', 'Sees faults coming', ['Machine learning', 'Predictive maintenance']], ['Speak', 'Answers from the room', ['Amazon Alexa']]],
+    tech: [['Plan', 'Balances people and work', ['OptaPlanner']], ['Predict', 'Sees faults coming', ['Machine learning', 'Predictive repairs']], ['Speak', 'Answers from the room', ['Amazon Alexa']]],
     ask: 'What do you only find out from a complaint?', askText: 'Tell us what goes wrong and what data exists. We will tell you if it can be seen earlier.',
   },
   {

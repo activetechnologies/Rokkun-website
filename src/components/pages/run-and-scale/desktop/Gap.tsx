@@ -38,13 +38,13 @@ export default function Gap() {
               <li>
                 <span className="mx-k">{c.gap.access}
                 </span>
-                <p data-a="The team that built it knows what it can reach" data-b="Nobody has the full list of what each system can reach">{c.gap.theTeamThatBuilt}
+                <p data-a="The team that built it knows what it can reach" data-b="Nobody has the full list of system access">{c.gap.theTeamThatBuilt}
                 </p>
               </li>
               <li>
                 <span className="mx-k">{c.gap.cost}
                 </span>
-                <p data-a="One bill, one owner" data-b="Costs rise with every agent, with no owner per team">{c.gap.oneBillOneOwner}
+                <p data-a="One bill, one owner" data-b="Costs rise with every agent, with no owner">{c.gap.oneBillOneOwner}
                 </p>
               </li>
               <li>

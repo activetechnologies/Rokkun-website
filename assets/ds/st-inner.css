@@ -89,6 +89,8 @@ html body section .rk-row::before{background:linear-gradient(90deg,#143DB2,#386A
 html body section .pill-gl::before{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
 /* no hairline where the colour changes */
 html body section:is(#rokkun,.st-core) .sep,html body section:is(#rokkun,.st-core)+section .sep{display:none}
+/* the chapter bar has its own hairline: no second one right under it */
+html.v-d body .pnav+section .sep{display:none}
 html.v-d body .st-core .head{margin-bottom:48px}
 /* the homepage's type, exactly: headlines 1.12 and -.03em, lead lines two or three short lines in a 304px column, sentences in st-t */
 html.v-d body section:not(#contact):not(#x):not(#y) .h2{line-height:1.12!important;letter-spacing:-.03em!important}
