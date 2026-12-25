@@ -187,8 +187,9 @@ test('case studies stand on the blue band with the arrows on every page; on the 
 });
 
 /* From the headline to the choices, the homepage's case studies fit the screen under the header, and no words are cut (Akshay, 25 Dec 2026) */
+/* phones: the height that Safari leaves with its bars showing */
 test('homepage: the case studies fit one screen', async ({ browser }) => {
-  for (const [width, height] of [[390, 745], [412, 785], [820, 1180], [1366, 768], [1440, 900], [1920, 950]]) {
+  for (const [width, height] of [[390, 664], [393, 659], [390, 745], [430, 739], [820, 1180], [1366, 768], [1440, 900], [1920, 950]]) {
     const page = await browser.newPage({ viewport: { width, height } });
     await page.goto('/', { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
