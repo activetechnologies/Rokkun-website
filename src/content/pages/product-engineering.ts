@@ -8,7 +8,7 @@ import type { PageContent, StartupOfferContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Product and software engineering for tech startups · Rokkun",
-    description: "Rokkun builds, scales and re-engineers startup products: web, mobile and backend, with AI built in where it pays, and senior engineers accountable for every release.",
+    description: "Rokkun builds, scales and re-engineers startup products: web, mobile and backend, with AI where it pays. Senior engineers are accountable for every release.",
   },
   sections: {
     top: {

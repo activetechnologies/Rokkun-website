@@ -7,8 +7,8 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "Digital twin for operations · Rokkun",
-    description: "A live model of how work moves across your teams and systems, built from records you already keep. See how work runs, and test a change first.",
+    title: "Digital twin for business operations · Rokkun",
+    description: "A live model of how work moves across your teams and systems, built from records you already keep. Find where work waits, and test a change before you make it.",
   },
   sections: {
     top: {

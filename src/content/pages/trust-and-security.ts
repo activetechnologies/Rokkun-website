@@ -8,7 +8,7 @@ import type { PageContent, Question } from '@/content/types';
 export const content = {
   meta: {
     title: "Trust and security · Rokkun",
-    description: "How Rokkun protects client data, code and AI: ISO/IEC 27001:2022 and ISO 9001:2015 certified, GDPR, HIPAA, DPDP Act, UAE Health Data Law, PCI DSS and AML compliant.",
+    description: "How Rokkun protects client data, code and AI: ISO/IEC 27001:2022 certified, and compliant with GDPR, HIPAA, the DPDP Act, UAE Health Data Law and PCI DSS.",
   },
   sections: {
     top: {

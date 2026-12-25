@@ -4,7 +4,7 @@ import type { PageContent } from '../types';
 
 export const content = {
   meta: {
-    title: 'White papers · Rokkun',
+    title: 'White papers on putting AI to work · Rokkun',
     description: 'White papers on putting AI to work: agents, cost, pilots, governance and data. Read the short version here, get the full paper by email.',
   },
   sections: {
