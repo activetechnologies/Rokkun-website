@@ -124,4 +124,4 @@
 .pm-vt>div>p{font-size:16px;padding-right:24px}
 .pk-sv .pm-ui{width:min(480px,100%);margin-inline:auto}
 }
-@media (max-width:359px){.pm-tg{grid-template-columns:minmax(0,1fr) 96px}.pm-vt>div>p{padding-inline:12px 8px}.pm-vt h3{padding-left:12px}.pm-wall li{font-size:12px;padding:6px}}
+@media (max-width:359px){.pm-cd>.pk-ts .pk-t{padding-inline:0;font-size:13px}.pm-tg{grid-template-columns:minmax(0,1fr) 96px}.pm-vt>div>p{padding-inline:12px 8px}.pm-vt h3{padding-left:12px}.pm-wall li{font-size:12px;padding:6px}}
