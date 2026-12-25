@@ -13,7 +13,7 @@ export const privacy: LegalDoc = {
   },
   title: 'Privacy policy',
   lead: 'What we collect when you use this website, what we do with it, and the choices you have.',
-  updated: '2026-12-24',
+  updated: '2026-12-25',
   short: [
     'We collect what you choose to send us, such as an enquiry, a white paper request or a job application.',
     'We use it to reply to you, to discuss your project or to consider you for a role.',
@@ -43,6 +43,7 @@ export const privacy: LegalDoc = {
     },
     {
       id: 'contact-form', title: 'How the contact form works', blocks: [
+        'The enquiry forms in our guides work the same way. If you use a calculator in a guide, its numbers stay in your browser unless you choose to send them with your enquiry.',
         { list: [
           '**When you press Continue,** your message is read by an AI model, Claude from Anthropic, which suggests a short summary and one follow-up question. This happens before you send the enquiry. Anthropic’s business terms do not allow it to train its models on this text without permission.',
           '**While you fill in your details,** we check that your email address can receive mail. Only the part after the @ is looked up.',
@@ -71,7 +72,7 @@ export const privacy: LegalDoc = {
         { list: [
           '**Cloudflare** hosts this website, protects it and stores our encrypted backups.',
           '**DigitalOcean** hosts our internal customer system, which also sends the white papers.',
-          '**Anthropic** provides the AI model that reads contact form messages.',
+          '**Anthropic** provides the AI model that reads messages from our enquiry forms.',
           '**Resend** and our company email provider deliver our emails.',
           '**jsDelivr** delivers the tool that opens a PDF in your browser. It receives your IP address, but not your file.',
         ] },

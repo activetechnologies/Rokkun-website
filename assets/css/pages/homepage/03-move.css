@@ -24,7 +24,7 @@
 @media (hover:hover){.mwc a:hover .mwg span{background-size:100% 1.5px}
 .mwc a:hover .mwg b{transform:translateX(4px)}
 .mwc>li:hover svg{transform:translateX(-10px)}}
-.mwn{display:none}
+.mwn,.mwn i{display:none} /* i: the large letter of the phone design, shown by 13-phone.css only */
 /* desktop: exactly one window high */
 @media (min-width:981px){.B .ent{--s:clamp(28px,calc((100svh - 560px)*.16),80px);padding-bottom:var(--s)!important}
 .mst{display:grid;grid-template-columns:minmax(0,1fr) 592px;gap:24px 40px;padding-top:var(--s)}

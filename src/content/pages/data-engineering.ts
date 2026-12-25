@@ -215,7 +215,7 @@ export const content = {
       whyRokkun: "Why Rokkun",
       dataEngineersWhoBuild: "Data engineers who build for reports today and for AI tomorrow.",
       seniorByDefault: "Senior by default",
-      engineersWhoHaveBuilt: "Engineers who have built data platforms for growing products lead your work. 19 years of software and data engineering.",
+      engineersWhoHaveBuilt: "Engineers who have built data platforms for growing products lead your work. 18 years of software and data engineering.",
       aISpeedsUsUp: "AI speeds us up. Engineers sign off.",
       readyForWhatComes: "Ready for what comes next",
       dataIsModelledSo: "Data is modelled so new reports, customer analytics and AI features slot in later without a rebuild.",

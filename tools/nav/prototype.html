@@ -359,7 +359,7 @@ const D={
 const S=[
  {id:'ent',t:'For enterprises',b:'Make AI pay back across the business',w:1040,g:[{h:'AI transformation',num:1,it:D.stages,solo:[D.sov]},{h:'Digital twins',it:D.twins},{h:'AI-first software',it:D.soft}]},
  {id:'stu',t:'For tech startups',b:'Senior engineers who build with your team',w:1040,g:[{h:'Engineering',it:D.eng},{h:'Teams and deployment',it:D.ways}]},
- {id:'ins',t:'Insights',b:'Case studies, industries and white papers',w:1040,g:[{h:'Industries',it:D.ind,two:1},{h:'Our work and research',it:D.ins,feat:1}]},
+ {id:'ins',t:'Insights',b:'Industries, case studies and guides',w:1040,g:[{h:'Industries',it:D.ind,two:1},{h:'Our work and research',it:D.ins,feat:1}]},
  {id:'abt',t:'About',b:'Applied AI engineering for growing enterprises, since 2008',w:940,g:[{h:'Company',it:D.co},{h:'People',it:D.ppl}]}];
 
 const $=i=>document.getElementById(i),Q=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -382,7 +382,7 @@ ent:`<div class="zA up" style="--u:0"><div class="jr-h"><h3>AI transformation</h
 stu:`<div class="zA up" style="--u:0">${gh('Engineering')}<div class="c3">${D.eng.map(r=>`<div>${it(r)}</div>`).join('')}</div></div>
  <div class="zB up" style="--u:1">${gh('Teams and deployment')}<div class="c3">${D.ways.map(r=>`<div>${it(r)}</div>`).join('')}</div></div>`,
 ins:`<div class="zA up" style="--u:0">${gh('Industries')}<div class="c4">${D.ind.map(r=>it(r)).join('')}</div></div>
- <div class="zB up" style="--u:1">${gh('Our work and research')}<div class="c4 wk">${cf(D.ins[0])}${it(D.ins[1])}</div></div>`,
+ <div class="zB up" style="--u:1">${gh('Our work and research')}<div class="c4 wk">${cf(D.ins[0])}${D.ins.slice(1).map(r=>it(r)).join('')}</div></div>`,
 abt:`<div class="zA c3 up" style="--u:0">
   <div>${gh('Company')}${D.co.map(r=>it(r)).join('')}</div>
   <div>${gh('People')}${D.ppl.map(r=>it(r)).join('')}</div>

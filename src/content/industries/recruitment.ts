@@ -800,7 +800,7 @@ export const recruitment: IndustryContent = {
       {
         q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many countries and languages you hire in, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
-        link: { label: 'See How we work', route: 'how-we-work' },
+        link: { label: 'See usual AI project costs in India', route: 'guide-ai-implementation-cost-india' },
       },
       {
         q: 'What if we stop working with you?',

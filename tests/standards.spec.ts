@@ -3,6 +3,7 @@
  * check-rules.ts reads the stylesheets; this file reads the result, so a page style that wins over a shared one is caught too.
  * An exception needs a written reason in EXCEPTIONS and Akshay's approval.
  */
+import { guides } from '../src/content/guides';
 import { routes } from '../src/config/routes';
 import { expect, test, type Page } from '@playwright/test';
 import { pages, widths } from './pages';
@@ -12,10 +13,10 @@ import { pages, widths } from './pages';
  * stylesheet draws them. Read from the drawn page, so a new section or page type without them fails. Returns the sections without.
  */
 async function sectionsWithoutGuides(page: Page): Promise<string[]> {
-  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand, .ks-top';
+  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand, .ks-top, .gd-hero';
   const count = await page.evaluate((hero) => {
     const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
-      && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact');
+      && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact' && s.id !== 'enquiry');
     all.forEach((s, i) => s.setAttribute('data-guide', String(i)));
     return all.length;
   }, HERO);
@@ -70,7 +71,7 @@ async function wrongSeparators(page: Page): Promise<string[]> {
     const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
       && s.checkVisibility() && s.getBoundingClientRect().height > 60);
     all.forEach((s, i) => s.setAttribute('data-line', String(i)));
-    return all.map((s, i) => ({ i, name: s.id || s.className, closing: s.id === 'contact',
+    return all.map((s, i) => ({ i, name: s.id || s.className, closing: s.id === 'contact' || s.id === 'enquiry',
       touches: i > 0 && Math.abs(s.getBoundingClientRect().top - all[i - 1].getBoundingClientRect().bottom) < 2,
       doubled: !!s.previousElementSibling?.matches('.pnav') && !!s.querySelector('.sep')?.checkVisibility() }));
   });
@@ -142,9 +143,11 @@ const STUDIO_SIZES = {
   desktop: { headline: 52, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
 };
-/** The pages of the Insights menu: White papers, the Industries overview and the eight industries. */
-const INSIGHTS = ['/insights/white-papers', '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
-for (const path of INSIGHTS) { STUDIO.add(path); INTER_LEAD.add(path); }
+/** The pages of the Insights menu: White papers, the guides, the Industries overview and the eight industries. */
+const INSIGHTS = ['/insights/white-papers', '/insights/guides', '/insights/guides/digital-twin-cost', ...Object.keys(guides).map((slug) => `/insights/guides/${slug}`), '/industries', ...['manufacturing', 'healthcare', 'fintech', 'real-estate', 'legal', 'recruitment', 'education', 'hospitality'].map((id) => `/industries/${id}`)];
+/** The overview service pages are built from the same parts as the guides. */
+const COMPANY = ['/digital-twins/company-in-india', '/ai-transformation/company-in-india'];
+for (const path of [...INSIGHTS, ...COMPANY]) { STUDIO.add(path); INTER_LEAD.add(path); }
 
 for (const w of widths) {
   for (const p of pages) {
@@ -196,15 +199,16 @@ for (const w of widths) {
         for (const t of leads.length ? document.querySelectorAll('.lead, .rk-lead, .fq-intro, .ld, .nxc-t, .head > p') : []) if (shown(t) && !t.matches('.st-lead')) add('lead-class', t, 'a lead line without st-lead');
         for (const t of leads) {
           for (const e of [t, ...t.querySelectorAll('*')]) {
+            if (e.closest('.gd-src')) continue; // the small number of a source, in the guides
             const c = getComputedStyle(e);
             const saw = `${c.fontFamily.split(',')[0]} ${c.fontWeight} ${c.fontSize} ${c.color}`;
             if (saw !== 'Inter 500 18px rgb(61, 76, 104)') add('lead-style', e, saw);
           }
         }
         // desktop, above a full-width block (not in a case study or on a legal page): headline and lead line take two lines each, the longer
-        // one 60% to 80% of the content width, so the right side is not empty (docs/STYLE.md, "Line breaks")
+        // one 60% to 80% of the content width, so the right side is not empty (docs/STYLE.md, "Line breaks"); [data-short] marks a head that Akshay asked to be shorter
         if (!phone) {
-          for (const head of document.querySelectorAll('main section:not(#contact) :is(.st-head, .rkw-head):not(.ks *)')) {
+          for (const head of document.querySelectorAll('main section:not(#contact) :is(.st-head, .rkw-head):not(.ks *, [data-short])')) {
             const width = head.getBoundingClientRect().width;
             if (width < 1000) continue;
             for (const e of head.querySelectorAll(':scope h2.h2, :scope > .st-lead')) {
@@ -405,4 +409,18 @@ for (const w of widths) {
       expect([...new Set([...broken, ...guides])], 'see the rules at the top of tests/standards.spec.ts').toEqual([]);
     });
   }
+}
+
+/* the list of chapters looks the same on every page, whichever script opens it (25 Dec 2026) */
+for (const [path, bar] of [['/', '#abDc'], ['/industries/healthcare', '#abDc'], ['/ai-transformation/ai-strategy', '.pk-dc'], ['/tech-startups/ai-engineering', '#dkc'], ['/digital-twins/operations', '#dkc']] as const) {
+  test(`${path}: the list of chapters has the one look`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 }); await page.goto(path);
+    await page.evaluate(() => scrollTo({ top: 2500, behavior: 'instant' })); await page.waitForTimeout(900);
+    await page.locator(bar).click();
+    const list = page.locator('[role=dialog]:visible').filter({ hasText: 'On this page' });
+    await expect(list).toBeVisible();
+    await expect(list.locator('em:visible')).toHaveText([/^You.re here$/]);
+    const end = await list.locator('em:visible').evaluate((e) => [e.getBoundingClientRect().right, e.closest('li')!.getBoundingClientRect().right].map(Math.round));
+    expect(Math.abs(end[0] - end[1])).toBeLessThanOrEqual(1);
+  });
 }
