@@ -23,7 +23,7 @@ beside it, and write no history: Git keeps that. An idea Akshay turns down gets 
 ## The ten rules
 
 1. **The banner of an inner page is one flat pale cream with words and at most one button.** No gradient, band, pattern, ribs, picture, graphic, figures or second link.
-2. **White is the page.** One section on the sky gradient, one on flat pale blue, and the case studies band, which the homepage does not have. No grey bands and no sections that take turns in colour.
+2. **White is the page.** One section on the sky gradient, one on flat pale blue, and the case studies band, which the homepage has on phones and tablets only. No grey bands and no sections that take turns in colour.
 3. **Blue is the only strong colour.** Navy is for words, never a fill. Yellow is a small accent inside a picture.
 4. **Corners are square**, everywhere.
 5. **Two typefaces.** Space Grotesk 500 for headlines and names, Inter for everything read as a sentence. Only the sizes in the table under "Type".
@@ -77,7 +77,7 @@ White is the default.
 |---|---|---|---|
 | Core section, one at most | sky gradient: `#E6F1FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right (`.st-core`) | For tech startups | What we do; Use cases on the industry pages |
 | Quiet section, one at most | flat pale blue `#F1F6FF` | Insights | Why Rokkun with the facts; the self-check or calculator of a guide |
-| Case studies | flat blue `#E4EDFF` from edge to edge, white cards, and the slowly moving arrows (`ds/st-arrows.css`) | white, without the band and the arrows | the band with the arrows, on every page that has them |
+| Case studies | flat blue `#E4EDFF` from edge to edge, white cards, and the slowly moving arrows (`ds/st-arrows.css`) | on a computer white, without the band and the arrows; on phones and tablets the band with the arrows | the band with the arrows, on every page that has them |
 | Everything else | white | | |
 
 - At least one white section lies between the core section and the quiet one. The case studies band may stand right beside the quiet section, because it is one step stronger.
@@ -188,7 +188,7 @@ The picture takes the height that is left; the words keep their size and are nev
 Use the shared part. Change a part in its own file, for every page at once, never in one page.
 
 - **Button:** one label, one arrow square. Blue; white on the deep blue hero.
-- **Tabs of every kind:** names in Space Grotesk 500, 20px, `#4A5872` until chosen, then navy. The first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do; in Phases the names are the section's headline. In the homepage's case studies one pale tray (`#EAF0FF`, 8px padding) stands 16px under the story, and a white slab with a 2px blue line on top slides to the open case: always two lines, never three: the figure, then the caption, with no words such as "View case" or "Now showing" (a small arrow marks the closed ones); the industry stands above the story's headline. Below 981px: the name only, and the result stands in the story. The tray is never joined to the story, because visitors then read the tabs as facts. The picture starts on the left edge of the second tab. All three results are the same size (28px), each starts on the same line as the words in the story above it, and the story's shadow stops before the tray.
+- **Tabs of every kind:** names in Space Grotesk 500, 20px, `#4A5872` until chosen, then navy. The first is open; the others open on a click, never by scrolling. A tab row on top of a panel is only for What we do; in Phases the names are the section's headline. In the homepage's case studies one pale tray (`#EAF0FF`, on the blue band of phones and tablets `#DAE5FF`, 8px padding) stands 16px under the story, and a white slab with a 2px blue line on top slides to the open case: always two lines, never three: the figure, then the caption, with no words such as "View case" or "Now showing" (a small arrow marks the closed ones); the industry stands above the story's headline. Below 981px: the name only, and the result stands in the story. The tray is never joined to the story, because visitors then read the tabs as facts. The picture starts on the left edge of the second tab. All three results are the same size (28px), each starts on the same line as the words in the story above it, and the story's shadow stops before the tray.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
 - **What we do (`StudioTabs.tsx`; on the startup pages `StartupOffer.tsx`):** a row of joined tabs over one white panel on the sky gradient. Square, the open
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
@@ -228,7 +228,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
   hairlines, names 18px. On hover the name turns blue and a 1.5px blue line draws under it from the left, like every text link. The Industries label is itself the link to all industries, with an arrow; there is no separate "All industries"
   item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
 - **What we build (`ds/st-bento.js`):** one bento for every engineering page. A page gives only its boxes and their samples. On phones the names stand in one row, with one box and a button that names the next.
-- **Case studies (`CaseStudies.tsx`):** one shared section for one to three stories, on the `#E4EDFF` band; on the homepage on white. No client is named.
+- **Case studies (`CaseStudies.tsx`):** one shared section for one to three stories, on the `#E4EDFF` band; on the homepage on white on a computer. No client is named.
 - **Rokkun ONICX™ graphic (`ds/st-graphic.css`):** flat, on the white card. Layers of an earlier step are light blue, layers this step starts are white with a blue edge.
 - **You get:** what the client receives stands directly under the text it belongs to, not at the bottom of the column. Figures such as "60%" stand under the lead line.
 - **Pop-ups:** one frame, `RK.pop`: a pop-up on a computer, a drawer from the bottom at 980px and below.
@@ -278,7 +278,7 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure.
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
-- **Case studies:** the names stand above the picture, and the section fits one screen, as on a computer (see "Spacing").
+- **Case studies:** the names stand above the picture, and the section fits one screen, as on a computer (see "Spacing"). "See all case studies" stands beside the small title, and the words of the result beside its figure.
 - **Why Rokkun:** the reasons are swipe cards with the next one showing at the edge and a line that follows, as on the inner pages.
 - **Get in touch, no Chapters:** the homepage has no chapter bar. A small, quiet Get in touch stands in the lower right corner, 12px from the edges and 44px high: white, a thin line, navy words. It comes up after the banner,
   steps aside for the footer and turns into the blue button when it is tapped. The same on upright tablets (`QuietTouch.tsx`). It takes the place of the closing next step section, as the chapter bar does elsewhere.
