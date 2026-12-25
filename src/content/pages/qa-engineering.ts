@@ -8,7 +8,7 @@ import type { PageContent, StartupOfferContent } from '@/content/types';
 export const content = {
   meta: {
     title: "QA engineering for tech startups · Rokkun",
-    description: "Rokkun builds test automation, owns release quality and tests AI features for startups, with AI-driven end-to-end testing on every pull request through our partner Covlant.",
+    description: "Test automation, release quality and AI feature testing for startups, with AI-driven end-to-end tests on every pull request through our partner Covlant.",
   },
   sections: {
     top: {

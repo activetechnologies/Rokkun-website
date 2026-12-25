@@ -7,8 +7,8 @@ import type { PageContent, StartupOfferContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "Remote engineering teams for tech startups · Rokkun",
-    description: "Senior, AI-first engineers who join your standups, work in your repos and answer to you. First standup five business days after signing; scale with two weeks’ notice; you own all IP.",
+    title: "Hire AI engineers in India for your remote team · Rokkun",
+    description: "Senior AI engineers in India who join your standups in five business days and overlap with UK and Australian working hours. You lead the work and own all IP.",
   },
   sections: {
     top: {

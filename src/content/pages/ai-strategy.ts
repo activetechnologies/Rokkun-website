@@ -7,8 +7,8 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "AI Strategy · Rokkun",
-    description: "",
+    title: "AI strategy consulting and readiness assessment · Rokkun",
+    description: "An AI consulting company in Bengaluru, India. In about 4 to 6 weeks, find where AI pays back, check you are ready and leave with a board-ready investment case.",
   },
   sections: {
     hdr: {

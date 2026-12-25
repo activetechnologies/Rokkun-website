@@ -8,7 +8,7 @@ import type { PageContent, StartupOfferContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Data engineering for tech startups · Rokkun",
-    description: "Rokkun builds the data layer startups need for analytics and AI: pipelines, warehouses, trusted metrics and AI-ready data, with senior engineers accountable for every change.",
+    description: "The data layer startups need for analytics and AI: pipelines, warehouses, trusted metrics and AI-ready data, with senior engineers accountable for every change.",
   },
   sections: {
     top: {

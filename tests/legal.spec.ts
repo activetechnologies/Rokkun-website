@@ -1,4 +1,4 @@
-/** Legal pages: both use the same layout, the contents list works, and staging says that the text is a draft. */
+/** Legal pages: both use the same layout, the contents list works, and no draft label shows. */
 import { test, expect } from '@playwright/test';
 
 for (const path of ['/privacy', '/terms']) {
@@ -10,7 +10,7 @@ for (const path of ['/privacy', '/terms']) {
     await links.nth(3).click();
     await expect(links.nth(3)).toHaveAttribute('aria-current', 'location');
     await expect(page.locator('.lg-nav [aria-current]')).toHaveCount(1);
-    await expect(page.locator('.lg-draft')).toBeVisible();
+    await expect(page.locator('.lg-meta')).not.toContainText(/draft|review/i);
   });
 
   test(`${path}: contents fold on a phone, and no email address is shown in the text`, async ({ page }) => {

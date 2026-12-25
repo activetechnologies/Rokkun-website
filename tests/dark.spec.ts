@@ -78,3 +78,18 @@ test('the drawer behind a What we build box is dark too, also after the switch',
   await page.evaluate(() => (document.querySelector('#rk-hd')!.shadowRoot!.querySelector('.tg') as HTMLElement).click());
   await expect.poll(light).toBeGreaterThan(240);
 });
+
+test('a page the browser had kept takes the theme chosen since then, and so does another open tab', async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('/privacy', { waitUntil: 'networkidle' });
+  // Safari and Chrome bring a kept page back as it was and only say so (pageshow)
+  const back = () => page.evaluate(() => { dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+  await page.evaluate(() => { localStorage.setItem('rk-theme', 'dark'); });
+  await back();
+  await expect.poll(() => isDark(page)).toBe(true);
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(11, 17, 32)');
+  const other = await context.newPage();
+  await other.goto('/terms', { waitUntil: 'networkidle' });
+  await toggle(other).click();
+  await expect.poll(() => isDark(page)).toBe(false);
+});

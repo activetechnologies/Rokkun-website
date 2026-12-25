@@ -49,3 +49,8 @@ html[data-theme=dark] body .shot-sky circle[fill="#143DB2"]{fill:#8FB0FF}
 html[data-theme=dark] body .shot-med .shot-photo .shot-code{fill:#8FB0FF}
 /* these last lines have no yellow ground, so their words are light again */
 html[data-theme=dark] body .shot :is(.shot-prop,.shot-checks,.shot-inv,.shot-desk,.shot-pay) .shot-run.shot-run li:last-child b{color:#F1F4FA}
+/* case study pages: the band of the next story stands out from the page, and the + of a row is light enough to see */
+html[data-theme=dark] body main section.ks-door.ks-door{background:#1C3166!important}
+html[data-theme=dark] body .ks-rows .ks-rows-x::before,html[data-theme=dark] body .ks-rows .ks-rows-x::after{background:#8FB0FF}
+html[data-theme=dark] body .ks-door .ks-door-p{background:linear-gradient(90deg,rgba(143,176,255,0) 42%,rgba(143,176,255,.13))}
+@media (max-width:980px){html[data-theme=dark] body .ks-door .ks-door-p{background:linear-gradient(180deg,rgba(143,176,255,0) 40%,rgba(143,176,255,.13) 75%)}}

@@ -8,7 +8,7 @@ import type { PageContent, Question } from '@/content/types';
 export const content = {
   meta: {
     title: "Life at Rokkun",
-    description: "What it is like to work at Rokkun: an open-plan engineering studio in Bengaluru, four habits every team shares, a sample week, research time and mentors, festival days and cricket nights, and the basics we look after.",
+    description: "What it is like to work at Rokkun: an engineering studio in Bengaluru, the habits every team shares, a sample week, research time, mentors and cricket nights.",
   },
   sections: {
     top: {

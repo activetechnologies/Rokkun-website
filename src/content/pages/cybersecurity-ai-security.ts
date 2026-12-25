@@ -8,7 +8,7 @@ import type { PageContent, StartupOfferContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Cybersecurity and AI security for tech startups · Rokkun",
-    description: "Rokkun secures startup products and the AI inside them: secure engineering, AI red teaming and guardrails, and readiness for SOC 2, ISO 27001 and buyer security reviews.",
+    description: "We secure startup products and the AI inside them: secure engineering, AI red teaming, guardrails, and readiness for SOC 2, ISO 27001 and buyer reviews.",
   },
   sections: {
     top: {

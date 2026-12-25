@@ -8,7 +8,7 @@ import type { PageContent } from '@/content/types';
 export const content = {
   meta: {
     title: "How we work · Rokkun",
-    description: "How Rokkun runs an engagement: Rokkun MOVE™ from metric to measured return, the ways to work with us, a weekly rhythm with working software, the people on both sides, the checks every change passes, and a handover planned from week one.",
+    description: "How a Rokkun project runs: from the metric you want to move to a measured return, with working software every week and a handover planned from week one.",
   },
   sections: {
     top: {
