@@ -10,7 +10,7 @@ export const guide: GuideContent = {
   hero: {
     eyebrow: 'Guide',
     title: 'AI implementation cost in India',
-    lead: 'AI for one task costs about ₹3 lakh to ₹8 lakh in India. A system that works across several steps and connects to your software costs ₹8 lakh to ₹25 lakh. This guide shows what is behind those prices, what you pay every month, and when it pays back.',
+    lead: 'AI for one task costs about ₹3 lakh to ₹8 lakh in India. A system that works across several steps and connects to your software costs ₹8 lakh to ₹25 lakh. Our own prices are in the same range. This guide shows what is behind those prices, what you pay every month, and when it pays back.',
     leadSource: 1,
     button: 'Ask about your project',
     facts: ['For founders, finance and operations heads', 'Prices checked on 25 December 2026'],
@@ -18,7 +18,7 @@ export const guide: GuideContent = {
   blocks: [
     {
       type: 'bars', id: 'price', chapter: 'Prices by size', eyebrow: 'AI project price range', title: 'Prices by size of project',
-      lead: 'We compared price lists that Indian suppliers published in 2026. They differ a lot, so these ranges leave out the lowest and highest offers. GST is usually extra.',
+      lead: 'We compared price lists that Indian suppliers published in 2026. They differ a lot, so these ranges leave out the lowest and highest offers. Rokkun works in the same range. GST is usually extra.',
       unit: '₹ lakh', max: 100, ticks: [0, 25, 50, 75, 100],
       rows: [
         { name: 'One task', text: 'For example, reading invoices or answering common customer questions. Uses a ready-made model and clean data.', price: '₹3 lakh to ₹8 lakh', time: '3 to 10 weeks', from: 3, to: 8, source: 1 },
@@ -117,7 +117,7 @@ export const guide: GuideContent = {
       { q: 'How much does an AI chatbot cost in India?', a: 'Published prices run from about ₹3 lakh to ₹8 lakh for a small business. The price rises when the chatbot has to look up orders, take payments or speak several languages, because each of those needs a connection and tests.' },
       { q: 'Is it cheaper to hire our own AI engineers?', a: 'It can be, if you have work for them for years. For a first project you also need someone for data, connections and testing, and one person rarely covers all of it. Many companies build the first system with a partner and hire while it runs.' },
       { q: 'Does the data protection law add cost?', a: 'Yes, if the AI uses personal data. The Digital Personal Data Protection Rules were notified in November 2025 with 18 months to comply, which ends in May 2027. Plan for clear notices, access control, records and deletion from the start. Adding them later costs more.' },
-      { q: 'What does Rokkun charge?', a: 'We agree the scope first, then work for a fixed fee or on time and materials. Before a full build we test the idea on your own cases, so you see early whether it is worth the money.', link: { label: 'See how we build and prove AI', to: 'put-ai-to-work' } },
+      { q: 'What does Rokkun charge?', a: 'Our prices are in the ranges shown in this guide, for example ₹3 lakh to ₹8 lakh for one task. We agree the scope first, then work for a fixed fee or on time and materials. Before a full build we test the idea on your own cases, so you see early whether it is worth the money.', link: { label: 'See how we build and prove AI', to: 'put-ai-to-work' } },
     ],
   },
   sources: {
