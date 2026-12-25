@@ -56,55 +56,32 @@ async function sectionsWithoutGuides(page: Page): Promise<string[]> {
 }
 
 /**
- * Desktop: one hairline, 1080px wide, between two white sections; none where the colour changes and none right under the
- * chapter bar, which has its own. The closing section starts with its pattern instead. Read from the drawn page.
- * The homepage has a dashed line above every section after the client logos, also where the colour changes (Akshay, 25 Dec 2026).
+ * Desktop: one dashed line, 1080px wide, above every section, also where the background changes colour (Akshay, 25 Dec 2026).
+ * None above the first section after the banner, where the banner or the chapter bar marks the start, and none above the closing one.
  */
 async function wrongSeparators(page: Page): Promise<string[]> {
-  const home = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.B > section:not(.hero, .wall, #contact)')].map((s) => {
-    const line = getComputedStyle(s, '::after');
-    const drawn = line.content !== 'none' && line.display !== 'none' && line.borderTopStyle === 'dashed' && parseFloat(line.borderTopWidth) >= 1;
-    return { name: s.id, drawn, width: Math.round(parseFloat(line.width)) };
-  }));
-  if (home.length) return home.filter((s) => !s.drawn || s.width !== 1080).map((s) => `separator: #${s.name} (${s.drawn ? `dashed line ${s.width}px wide` : 'no dashed line above it'})`);
-  const pairs = await page.evaluate(() => {
-    const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
-      && s.checkVisibility() && s.getBoundingClientRect().height > 60);
-    all.forEach((s, i) => s.setAttribute('data-line', String(i)));
-    return all.map((s, i) => ({ i, name: s.id || s.className, closing: s.id === 'contact' || s.id === 'enquiry',
-      touches: i > 0 && Math.abs(s.getBoundingClientRect().top - all[i - 1].getBoundingClientRect().bottom) < 2,
-      doubled: !!s.previousElementSibling?.matches('.pnav') && !!s.querySelector('.sep')?.checkVisibility() }));
+  return page.evaluate(() => {
+    const home = document.querySelector('main.B, main .B') !== null;
+    const all = [...document.querySelectorAll<HTMLElement>(home ? '.B > section' : 'main > section')].filter((s) => s.checkVisibility() && s.getBoundingClientRect().height > 60);
+    const wrong: string[] = [];
+    all.forEach((s, i) => {
+      if (i === 0) return;
+      const own = [...s.querySelectorAll<HTMLElement>(':scope > .sep')].filter((e) => e.checkVisibility());
+      const lines = (['::before', '::after'] as const).map((at) => getComputedStyle(s, at)).filter((c) => c.content !== 'none' && c.display !== 'none' && c.width !== 'auto'
+        && parseFloat(c.height) <= 2 && parseFloat(c.width) > 200);
+      const none = i === 1 || ['contact', 'enquiry'].includes(s.id);
+      const name = `separator: #${s.id || s.className}`;
+      if (own.length) wrong.push(`${name} (a second line)`);
+      if (none && lines.length) wrong.push(`${name} (a line under the banner or above the closing section)`);
+      if (none) return;
+      if (lines.length !== 1) { wrong.push(`${name} (${lines.length} lines above it, not one)`); return; }
+      const line = lines[0]!;
+      const faint = /, 0\)$/.test(line.borderTopColor) || line.opacity === '0';
+      if (line.borderTopStyle !== 'dashed' || parseFloat(line.borderTopWidth) < 1 || faint) wrong.push(`${name} (the line is not dashed)`);
+      if (Math.round(parseFloat(line.width)) !== 1080 || Math.abs(parseFloat(line.top)) > 1) wrong.push(`${name} (line ${line.width} wide, ${line.top} from the top)`);
+    });
+    return wrong;
   });
-  const wrong = pairs.filter((s) => s.doubled).map((s) => `separator: #${s.name} (a second line under the chapter bar)`);
-  for (const { i, name } of pairs.filter((s) => s.touches && !s.closing)) {
-    const y = await page.evaluate((k) => {
-      const e = document.querySelector<HTMLElement>(`[data-line="${k}"]`)!;
-      window.scrollTo({ top: Math.round(e.getBoundingClientRect().top + scrollY) - 450, behavior: 'instant' });
-      return Math.round(e.getBoundingClientRect().top);
-    }, i);
-    if (y < 160) continue;
-    await page.waitForTimeout(80);
-    const shot = (await page.screenshot({ clip: { x: 150, y: y - 14, width: 1140, height: 28 } })).toString('base64');
-    const seen = await page.evaluate(async (b64) => {
-      const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
-      const canvas = new OffscreenCanvas(img.width, img.height);
-      const ctx = canvas.getContext('2d')!;
-      ctx.drawImage(img, 0, 0);
-      const { data, width } = ctx.getImageData(0, 0, img.width, img.height);
-      const light = (x: number, row: number) => data[(row * width + x) * 4] + data[(row * width + x) * 4 + 1] + data[(row * width + x) * 4 + 2];
-      const middle = (row: number) => [...Array(width).keys()].map((x) => light(x, row)).sort((a, b) => a - b)[width >> 1];
-      let line: number[] = [];
-      for (let row = 11; row <= 17; row++) {
-        const on = [...Array(width).keys()].filter((x) => Math.min(light(x, row - 2), light(x, row + 2)) - light(x, row) >= 9);
-        if (on.length > line.length) line = on;
-      }
-      return { sameColour: Math.abs(middle(2) - middle(25)) <= 15, share: line.length / 1080, from: line[0] + 150, to: line[line.length - 1] + 150 };
-    }, shot);
-    if (seen.sameColour && seen.share < 0.95) wrong.push(`separator: #${name} (no line above it)`);
-    else if (seen.sameColour && (Math.abs(seen.from - 180) > 1 || Math.abs(seen.to - 1259) > 1)) wrong.push(`separator: #${name} (line runs from ${seen.from} to ${seen.to})`);
-    else if (!seen.sameColour && seen.share > 0.5) wrong.push(`separator: #${name} (a line where the colour changes)`);
-  }
-  return wrong;
 }
 
 /** "page path | check | selector the message names": reason */
