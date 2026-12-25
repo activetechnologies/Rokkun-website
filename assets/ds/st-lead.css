@@ -10,8 +10,11 @@ html body :is(h1,h2)+.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f),ht
 @media (min-width:981px){html body :is(h1,h2)+.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f),html body .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)>:last-child{margin-top:24px!important}}
 /* next step: above the button, level with the top of the headline */
 @media (min-width:981px){html.v-d body #contact.close .nxc .nxc-t.st-lead{margin:30px 0 24px}}
-/* section headlines: 52px on desktop (each page's base), 40px on small laptops, always free to use the full width of their column */
+/* section headlines: 52px on desktop (each page's base), 40px on small laptops, never wider than the lead line (last rule below) */
 @media (min-width:981px){html.v-d body section:not(#contact):not(#a):not(#b):not(#c) h2.h2{max-width:none!important}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body section:not(#contact):not(#a):not(#b):not(#c) h2.h2{font-size:40px!important}}
 /* desktop: lines of about the same length, so none ends in one or two words */
 @media (min-width:981px){html body .st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){text-wrap:balance}}
+/* desktop: a long headline takes two even lines, never one long line above two short ones; 14.6em is the lead line's 760px at 52px */
+@media (min-width:981px){html body section:not(#contact):not(#a):not(#b):not(#c):not(#d) :is(h2,h3).h2{max-width:14.6em!important}}
+@media (min-width:981px){html body section:is(#journey,#flow,#proof,#founders):not(#contact):not(#a):not(#b):not(#c):not(#d) h2.h2{max-width:14em!important}}

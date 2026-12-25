@@ -19,7 +19,7 @@ export default function Top() {
               </span>
             </i>
           </h1>{" "}
-          <p className="lead" data-rv="">{c.top.weMakeSureAI}
+          <p className="lead st-lead" data-rv="">{c.top.weMakeSureAI}
           </p>{" "}
           <div className="hbtns" data-rv="">
             <a href="/contact" className="btn">

@@ -483,7 +483,7 @@ export const content = {
     },
     size: {
       builtForYourSize: "Built for your size",
-      sizedForHowMid: "Sized for how mid-sized plants work.",
+      sizedForHowMid: "Sized for how mid‑sized plants work.",
       bigTwinSoftwareAssumes: "Big twin software assumes a data team, a plant-wide rollout and a licence for every asset. You need one machine working first, on an agreed scope, run by the team you already have.",
       veryLargePlantsWith: "Very large plants with their own data team often do well with big twin software. We are built for plants that want results without building that team first.",
       compare: "Compare",
