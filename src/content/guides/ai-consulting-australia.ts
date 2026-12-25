@@ -17,8 +17,8 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'bars', id: 'price', chapter: 'Prices in A$', eyebrow: 'AI consulting cost in Australia', title: 'What each step costs',
-      lead: 'Prices that Australian consultancies published in 2026. You can stop after any step.',
+      type: 'bars', id: 'price', chapter: 'Prices in A$', eyebrow: 'AI consulting cost in Australia', title: 'What AI consulting costs in Australia, one step at a time',
+      lead: 'These are prices that Australian consultancies published in 2026. The steps build on each other, and you can stop after any of them and keep what was made up to that point.',
       unit: 'A$ thousand', max: 300, ticks: [0, 75, 150, 225, 300],
       rows: [
         { name: 'A plan', text: 'Which uses of AI are worth it, in which order, with cost, risk and expected return.', price: 'A$8,000 to A$60,000', time: '1 to 6 weeks', from: 8, to: 60, source: 1 },
@@ -31,8 +31,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'stats', id: 'where', chapter: 'Where others are', eyebrow: 'AI in Australian companies', title: 'Where companies like yours are',
-      lead: 'The Reserve Bank interviewed 105 medium and large firms from June to August 2025. Few reported large productivity gains so far.', leadSource: 2,
+      type: 'stats', id: 'where', chapter: 'Where others are', eyebrow: 'AI in Australian companies', title: 'Where other medium and large companies in Australia are',
+      lead: 'The Reserve Bank surveyed 105 mostly medium and large firms from June to August 2025. Most had started with AI, but few of them reported large gains in productivity so far.', leadSource: 2,
       items: [
         { value: 'About two-thirds', text: 'have adopted AI in some form' },
         { value: 'Nearly 40%', text: 'use it very little, mostly assistants for emails and summaries' },
@@ -41,8 +41,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'need', chapter: 'Do you need a consultant?', eyebrow: 'Before you hire anyone', title: 'When you need a consultant',
-      lead: 'Firms told the Reserve Bank that unclear uses and returns, finding skilled people, and old systems hold them back. Each needs a different kind of help.', leadSource: 2,
+      type: 'table', id: 'need', chapter: 'Do you need a consultant?', eyebrow: 'Before you hire anyone', title: 'When you need an AI consultant, and when you do not',
+      lead: 'Firms told the Reserve Bank that unclear uses and returns, finding skilled people and old systems hold them back. Each of these needs a different kind of help, or none at all.', leadSource: 2,
       head: ['Your situation', 'What to do first', 'What to avoid'], strong: 1,
       rows: [
         { cells: ['Staff want help with emails, notes and documents', 'Buy an assistant, write a one-page policy, train people', 'A consulting project. You do not need one yet'] },
@@ -53,8 +53,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'rules', chapter: 'Rules to know', eyebrow: 'Privacy and AI rules', title: 'What the rules ask of you',
-      lead: 'Australia has no single AI law. The Privacy Act already covers most of what matters, and one new duty started in December 2026.',
+      type: 'table', id: 'rules', chapter: 'Rules to know', eyebrow: 'Privacy and AI rules', title: 'What Australian privacy and AI rules ask of your company',
+      lead: 'Australia has no single AI law. The Privacy Act already covers most of what matters to a mid-sized company, and one new duty on automated decisions started in December 2026.',
       head: ['Rule', 'What it means', 'What to do'], strong: 0,
       rows: [
         { cells: ['Automated decisions, since 10 December 2026', 'If a computer program uses personal information to make, or substantially support, decisions that significantly affect people, your privacy policy must say so', 'List such programs, bought ones too. Hiring filters, credit checks and personal pricing are typical cases'], sources: [3] },
@@ -64,8 +64,8 @@ export const guide: GuideContent = {
       note: 'This is general information and not legal advice. Ask your lawyer how the Privacy Act applies to your company.',
     },
     {
-      type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'When does it pay back?', currency: 'AUD',
-      lead: 'Take one task that your team does every week. The numbers shown are an example.',
+      type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'When does it pay back? Work it out for one of your tasks', currency: 'AUD',
+      lead: 'Take one task that your team does every week and put in your own numbers. The ones shown are an example of a task that takes 160 hours a month, about one full-time job.',
       fields: [
         { id: 'hours', label: 'Hours spent on the task, a month', help: 'All people together.', value: 160 },
         { id: 'rate', label: 'Cost of one hour, A$', help: 'Pay with super and overheads.', value: 60 },
@@ -82,8 +82,8 @@ export const guide: GuideContent = {
       },
     },
     {
-      type: 'table', id: 'team', chapter: 'Local or offshore?', eyebrow: 'Who does the work', title: 'Local, offshore or both',
-      lead: 'Rokkun’s engineers are in Bengaluru, so read this as the view of an offshore team. For some work a local firm is the better choice.',
+      type: 'table', id: 'team', chapter: 'Local or offshore?', eyebrow: 'Who does the work', title: 'Local, offshore or both: who should do which part of it?',
+      lead: 'Rokkun’s engineers are in Bengaluru, so read this as the view of an offshore team. For some of the work a local firm is the better choice, and the two can work together.',
       head: ['Work', 'Better done locally', 'Works well from India'], strong: 0,
       rows: [
         { cells: ['Finding the right use', 'Workshops with many people in one room, or on the shop floor', 'Interviews and process reviews by video, with one planned visit'] },
@@ -93,8 +93,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Choosing a consultant', title: 'Eight questions to ask an AI consultant',
-      lead: 'Ask everyone the same questions, us included.',
+      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Choosing a consultant', title: 'Eight questions to ask an AI consultant before you sign',
+      lead: 'Ask everyone on your list the same questions, us included. The answers show who will do the work, what you will own at the end and whether you can stop after the first test.',
       items: [
         { q: 'Who will do the work, by name?', why: 'Meet them before you sign. The person who sells is often someone else.' },
         { q: 'What did your last project change, in numbers?', why: 'Ask for the value before and after, and how it was measured.' },
@@ -107,7 +107,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan the first step', lead: 'Where to go from here.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan your first step with AI: where to go from here', lead: 'The first page shows how we choose a use of AI and what you have at the end. The others explain why trials get stuck, and how engineers in India join a team in Australia.',
       items: [
         { name: 'AI strategy', text: 'Our 4 to 6 week engagement that ends in an investment decision.', to: 'ai-strategy' },
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a check to run before you go live.', to: 'guide-ai-pilots-to-production' },
@@ -126,7 +126,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where the figures come from', lead: 'Consultancies’ prices are their own and are not independently checked. All prices are in Australian dollars. Check whether a quote includes GST.',
+    eyebrow: 'Sources', title: 'Where the prices, survey figures and rules come from', lead: 'Consultancies’ prices are their own and are not independently checked. All prices are in Australian dollars. Ask whether a quote includes GST, because that changes the total by a tenth.',
     items: [
       { by: 'Consultancies in Australia', what: 'Three price guides published or updated in 2026. Ranges are our summary.' },
       { by: 'Reserve Bank of Australia', what: 'Technology Investment and AI: What Are Firms Telling Us? Bulletin, November 2025. 105 firms, most with 200 staff or more.' },

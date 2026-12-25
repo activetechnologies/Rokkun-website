@@ -16,8 +16,8 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'table', id: 'services', chapter: 'What we do', eyebrow: 'What we do', title: 'Four kinds of work, one team',
-      lead: 'Start where you are. Few companies need all of it at once.',
+      type: 'table', id: 'services', chapter: 'What we do', eyebrow: 'What we do', title: 'Four kinds of AI work, for wherever your company is today',
+      lead: 'Find your situation in the first column and start there. Few companies need all of it at once, and each kind of work gives you a result that is useful without the next one.',
       head: ['Where you are', 'What we do', 'What you have at the end'], strong: 1,
       rows: [
         { cells: ['Many ideas, no plan', 'AI strategy and readiness assessment', 'A ranked list of uses, a costed plan and a clear “not now” list'] },
@@ -27,8 +27,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'flow', id: 'move', chapter: 'Rokkun MOVE', eyebrow: 'Rokkun MOVE', title: 'How a project runs',
-      lead: 'Our method has four steps and one rule: without a number to improve, we do not build.',
+      type: 'flow', id: 'move', chapter: 'Rokkun MOVE', eyebrow: 'Rokkun MOVE', title: 'How an AI project runs, from first number to daily use',
+      lead: 'Our method has four steps and one rule: without a number to improve, we do not build. Each step ends with something you can check, so you decide whether to go on or stop.',
       items: [
         { name: 'Measure the outcome', text: 'Pick the use, record today’s value on 20 to 50 real cases and set a target.' },
         { name: 'Organise data and systems', text: 'Connect what this use needs, with access rights.' },
@@ -37,8 +37,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'examples', chapter: 'Good first uses', eyebrow: 'Where companies start', title: 'Good first uses of AI',
-      lead: 'They happen often, follow rules most of the time, and a person can check the result.',
+      type: 'table', id: 'examples', chapter: 'Good first uses', eyebrow: 'Where companies start', title: 'Good first uses of AI in five areas of a growing company',
+      lead: 'These tasks happen often, follow rules most of the time and end in a result that a person can check. That makes them safe to begin with and easy to measure against today.',
       head: ['Area', 'What AI does', 'What a person still does', 'What to measure'], strong: 0,
       rows: [
         { cells: ['Finance', 'Reads invoices and matches them to orders', 'Approves payments and unclear cases', 'Minutes per invoice'] },
@@ -49,8 +49,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'stats', id: 'why', chapter: 'Why Rokkun', eyebrow: 'Why Rokkun', title: 'Who you work with',
-      lead: 'The company that advises you also builds AI products for technology companies.',
+      type: 'stats', id: 'why', chapter: 'Why Rokkun', eyebrow: 'Why Rokkun', title: 'The engineering company behind your AI transformation',
+      lead: 'The company that advises you also builds AI products for technology companies. So the plan you get is one that our own engineers would be willing to build and to look after.',
       items: [
         { value: '19 years', text: 'of software and data engineering' },
         { value: '100+', text: 'engineers, more than 40 of them in AI' },
@@ -59,8 +59,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'fit', chapter: 'Are we a fit?', eyebrow: 'The right fit', title: 'When we are the right company, and when not',
-      lead: 'If the right column sounds like you, we will say so in the first call too.',
+      type: 'table', id: 'fit', chapter: 'Are we a fit?', eyebrow: 'The right fit', title: 'When we are the right AI company for you, and when we are not',
+      lead: 'If the right column sounds like you, we will say so in the first call too. It is better for both of us to know that early than to find out in the middle of a long project.',
       head: ['We fit well when', 'Look elsewhere when'], even: true,
       rows: [
         { cells: ['One person in the business owns the result', 'AI is the goal, whatever it is used for'] },
@@ -70,7 +70,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'More detail', eyebrow: 'More detail', title: 'Look closer', lead: 'The pages behind this overview.',
+      type: 'links', id: 'next', chapter: 'More detail', eyebrow: 'More detail', title: 'Look closer: the services, prices and results behind this', lead: 'These pages go into the detail behind this overview. If you want a budget first, begin with the cost guide. If you want to see what changed for others, read the case studies.',
       items: [
         { name: 'AI strategy', text: 'Strategy consulting and a readiness assessment, in about 4 to 6 weeks.', to: 'ai-strategy' },
         { name: 'Put AI to work', text: 'Building AI and proving it on your own cases.', to: 'put-ai-to-work' },

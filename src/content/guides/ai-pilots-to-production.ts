@@ -17,8 +17,8 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'bars', id: 'numbers', chapter: 'What the studies say', eyebrow: 'AI pilot failure rate', title: 'What the studies really say',
-      lead: 'Three figures are quoted everywhere, often wrongly. This is what each one measured.',
+      type: 'bars', id: 'numbers', chapter: 'What the studies say', eyebrow: 'AI pilot failure rate', title: 'What the studies on failed AI pilots really measured',
+      lead: 'Three figures are quoted everywhere, and often wrongly. This is what each of them measured, who was asked and when. They count different things, so they cannot be compared.',
       unit: '% of companies or projects', max: 100, ticks: [0, 25, 50, 75, 100],
       rows: [
         { name: 'Trials dropped before production', text: 'The average company’s share of proofs of concept that it scrapped. About 1,000 companies in North America and Europe.', price: '46%', time: 'Survey, late 2024', from: 0, to: 46, source: 1 },
@@ -31,8 +31,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'causes', chapter: 'Five causes', eyebrow: 'Root causes', title: 'Five causes, and how to spot them',
-      lead: 'The research institute RAND interviewed 65 data scientists and engineers about failed AI projects. These are the causes they named. The signs and first steps are ours.', leadSource: 3,
+      type: 'table', id: 'causes', chapter: 'Five causes', eyebrow: 'Root causes', title: 'Five causes of failed AI projects, and how to spot yours',
+      lead: 'The research institute RAND interviewed 65 data scientists and engineers about AI projects that failed. These are the causes they named. The signs and first steps are ours.', leadSource: 3,
       head: ['Cause', 'You see it when', 'What to do first'], strong: 0,
       rows: [
         { cells: ['The problem was never clear', 'People describe the pilot by its technology. Nobody can say which number should change', 'Write one sentence: which number, what it is today, what it should be, by when'] },
@@ -44,8 +44,8 @@ export const guide: GuideContent = {
       note: 'Most of the people RAND asked were not managers, so the study may put more weight on mistakes by leadership.',
     },
     {
-      type: 'table', id: 'gap', chapter: 'Prototype to production', eyebrow: 'AI prototype to production', title: 'What a pilot leaves out',
-      lead: 'A pilot answers “can it work?”. Production has to answer everything else. This is our own list from building such systems.',
+      type: 'table', id: 'gap', chapter: 'Prototype to production', eyebrow: 'AI prototype to production', title: 'From AI prototype to production: what a pilot leaves out',
+      lead: 'A pilot answers one question: can it work? Production has to answer everything else in this table, and that is where most of the effort goes. This is our own list from building AI.',
       head: ['Topic', 'In the pilot', 'In production'], strong: 2,
       rows: [
         { cells: ['Input', 'Clean examples', 'Scans, typing mistakes, missing fields, questions nobody expected'] },
@@ -58,8 +58,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'check', id: 'ready', chapter: 'Go-live check', eyebrow: 'Go-live check', title: 'Is your pilot ready to go live?',
-      lead: 'Tick what is true today. Be strict: “we are working on it” is a no.',
+      type: 'check', id: 'ready', chapter: 'Go-live check', eyebrow: 'Go-live check', title: 'Is your AI pilot ready to go live? Ten points to tick',
+      lead: 'Tick what is true today, and see what to do next. Be strict with yourself: “we are working on it” counts as a no. It works best if the owner and an engineer do it together.',
       items: [
         { text: 'One number should change, and we know its value today', help: 'Such as minutes per case, or cost per order.', gap: 'Measure the number today, before the AI changes it.' },
         { text: 'One person in the business owns the result', help: 'Not in IT, and not the supplier.', gap: 'Name an owner in the team that does the work.' },
@@ -82,8 +82,8 @@ export const guide: GuideContent = {
       send: 'Send us these answers', chip: 'Your answers', sentence: 'From the go-live check: {n} of {total}. Not in place yet: {gaps}.', caveat: 'Nothing is sent unless you send it to us.',
     },
     {
-      type: 'table', id: 'decide', chapter: 'Fix, stop or scale', eyebrow: 'The decision', title: 'Fix it, stop it or scale it',
-      lead: 'Put a date in the calendar and choose one. A pilot without a decision costs money every month.',
+      type: 'table', id: 'decide', chapter: 'Fix, stop or scale', eyebrow: 'The decision', title: 'Fix it, stop it or scale it: five situations to compare',
+      lead: 'Put a date in the calendar, find your situation in the first column and choose one. A pilot that never gets a decision costs money every month and blocks the next idea.',
       head: ['What you see', 'Decision', 'Next step'], strong: 1,
       rows: [
         { cells: ['The number moved, and people use it without being asked', 'Scale', 'Close the gaps from the check, then add one team at a time'] },
@@ -94,8 +94,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'ask', id: 'next-pilot', chapter: 'Your next pilot', eyebrow: 'The next one', title: 'Six rules for the next pilot',
-      lead: 'The first is a rule at Rokkun: no metric, no build.',
+      type: 'ask', id: 'next-pilot', chapter: 'Your next pilot', eyebrow: 'The next one', title: 'Six rules that give your next AI pilot a better chance',
+      lead: 'The first one is a rule at Rokkun: no metric, no build. The others come from what goes wrong most often. None of them needs a new tool, and you can start with all six today.',
       items: [
         { q: 'Start with a number', why: 'Agree what should change, its value today and the target before any work starts.' },
         { q: 'Set the end date first', why: 'A few weeks to a few months, then a decision.' },
@@ -106,7 +106,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Getting it into daily use', lead: 'How we help at this stage.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'How we help you to get a pilot into daily use and keep it', lead: 'The first two pages show how we prove AI on real cases, connect it to your systems and look after it. The guide helps you to put a price on the full version before you begin.',
       items: [
         { name: 'Put AI to work', text: 'We build AI, prove it on your cases and connect it.', to: 'put-ai-to-work' },
         { name: 'Run and scale', text: 'Checks, cost control and support after launch.', to: 'run-and-scale' },
@@ -125,7 +125,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where the figures come from', lead: 'We read the studies themselves. Each measures something different, so do not add them up or compare them.',
+    eyebrow: 'Sources', title: 'Where the figures on failed AI pilots in this guide come from', lead: 'This guide cites the studies and not the headlines about them, which often leave out what was counted. Each measures something different in a different group, so do not add them up.',
     items: [
       { by: 'S&P Global Market Intelligence', what: 'Voice of the Enterprise: AI & Machine Learning, Use Cases 2025. 1,006 respondents, October to November 2024.' },
       { by: 'MIT NANDA', what: 'The GenAI Divide: State of AI in Business 2025, July 2025. 52 interviews, 153 survey answers and a review of over 300 public AI projects.' },

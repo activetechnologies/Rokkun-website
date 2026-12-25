@@ -17,8 +17,8 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'bars', id: 'price', chapter: 'Prices by size', eyebrow: 'AI project price range', title: 'Prices by size of project',
-      lead: 'We compared price lists that Indian suppliers published in 2026. They differ a lot, so these ranges leave out the lowest and highest offers. Rokkun works in the same range. GST is usually extra.',
+      type: 'bars', id: 'price', chapter: 'Prices by size', eyebrow: 'AI project price range', title: 'AI project prices in India, from one task to your own model',
+      lead: 'We compared price lists that Indian suppliers published in 2026 and left out the lowest and highest offers. Rokkun works in the same range. GST is usually charged on top.',
       unit: '₹ lakh', max: 100, ticks: [0, 25, 50, 75, 100],
       rows: [
         { name: 'One task', text: 'For example, reading invoices or answering common customer questions. Uses a ready-made model and clean data.', price: '₹3 lakh to ₹8 lakh', time: '3 to 10 weeks', from: 3, to: 8, source: 1 },
@@ -32,8 +32,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'parts', chapter: 'What you pay for', eyebrow: 'What a quote covers', title: 'What the money pays for',
-      lead: 'The model is only about a third of the work. The shares are one supplier’s published estimate, and the example applies them to a ₹15 lakh project.', leadSource: 3,
+      type: 'table', id: 'parts', chapter: 'What you pay for', eyebrow: 'What a quote covers', title: 'What the money in an AI quote pays for, part by part',
+      lead: 'The model is only about a third of the work. The shares are one supplier’s published estimate, and the last column applies them to a project with a price of ₹15 lakh.', leadSource: 3,
       head: ['Part of the work', 'What it covers', 'Share of the cost', 'In a ₹15 lakh project'], strong: 3,
       rows: [
         { cells: ['Understanding the job', 'How the work is done today, what good looks like, and the number to improve', '10% to 15%', '₹1.5 lakh to ₹2.3 lakh'] },
@@ -46,8 +46,8 @@ export const guide: GuideContent = {
       note: 'If a quote has no line for data, connections or testing, ask where that work is. It has either been left out or left to you.',
     },
     {
-      type: 'table', id: 'running', chapter: 'Monthly costs', eyebrow: 'Running costs', title: 'What you pay after launch',
-      lead: 'Suppliers quote ₹20,000 to ₹2 lakh a month for a connected system, and less for a single small task. Ask for each line separately.', leadSource: 1,
+      type: 'table', id: 'running', chapter: 'Monthly costs', eyebrow: 'Running costs', title: 'What you pay every month after the launch, and how to save',
+      lead: 'Suppliers quote ₹20,000 to ₹2 lakh a month for a system connected to your software, and less for a single small task. Ask for each of these five lines separately in a quote.', leadSource: 1,
       head: ['Line', 'What drives it', 'How to keep it low'], strong: 0,
       rows: [
         { cells: ['Model use', 'You pay for the text sent in and out, often in US dollars', 'Use a small model for easy cases and a large one for hard ones. Keep 10% to 20% spare for exchange rates and growth'], sources: [2] },
@@ -58,8 +58,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'When does it pay back?', currency: 'INR',
-      lead: 'Use one task that your team does every day. The numbers shown are an example.',
+      type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'When does it pay back? Work it out for one of your tasks', currency: 'INR',
+      lead: 'Use one task that your team does every day and put in your own numbers. The ones shown are an example: 400 hours a month, of which the AI takes over half of the work.',
       fields: [
         { id: 'hours', label: 'Hours spent on the task, a month', help: 'All people together.', value: 400 },
         { id: 'rate', label: 'Cost of one hour, ₹', help: 'Salary with overheads, divided by hours worked.', value: 400 },
@@ -76,8 +76,8 @@ export const guide: GuideContent = {
       },
     },
     {
-      type: 'table', id: 'drivers', chapter: 'Why quotes differ', eyebrow: 'What changes the cost', title: 'Why one quote is five times another',
-      lead: 'Two suppliers can quote ₹3 lakh and ₹15 lakh for the same sentence in an email. These points usually explain it. This part is our own view.',
+      type: 'table', id: 'drivers', chapter: 'Why quotes differ', eyebrow: 'What changes the cost', title: 'Why one AI quote is five times as high as another one',
+      lead: 'Two suppliers can quote ₹3 lakh and ₹15 lakh for the same sentence in an email. These five points usually explain the difference. This part is our own view, without a source.',
       head: ['Point', 'Costs less when', 'Costs more when'], strong: 0,
       rows: [
         { cells: ['The data', 'It is in one system, in digital form', 'It is in scans, chats and personal spreadsheets'] },
@@ -88,8 +88,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Comparing suppliers', title: 'Eight questions before you sign',
-      lead: 'Send them to every supplier, us included.',
+      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Comparing suppliers', title: 'Eight questions to ask every AI supplier before you sign',
+      lead: 'Send them to every supplier on your list, us included, and compare the answers side by side. A clear answer to the third question tells you more than any demonstration.',
       items: [
         { q: 'Which number will improve, and what is it today?', why: 'Without a starting value, nobody can tell whether it worked.' },
         { q: 'Will you test it on our own cases before the full build?', why: '20 to 50 real cases show more than any demo.' },
@@ -102,7 +102,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'From cost to a decision', lead: 'Where to go from here.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'From the cost of AI to a decision: where to go from here', lead: 'The first page helps you to avoid a trial that never reaches daily use. The other two show how we find the right task, build it and keep it running for companies in India.',
       items: [
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a check to run before you go live.', to: 'guide-ai-pilots-to-production' },
         { name: 'AI strategy', text: 'Find where AI pays back first, in about 4 to 6 weeks.', to: 'ai-strategy' },
@@ -121,7 +121,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where the prices come from', lead: 'Suppliers’ prices are their own estimates and are not independently checked. We found no independent survey of AI project prices in India.',
+    eyebrow: 'Sources', title: 'Where the AI prices and the rules in this guide come from', lead: 'Suppliers’ prices are their own estimates and are not independently checked. We found no independent survey of AI project prices in India, so treat the ranges as a guide.',
     items: [
       { by: 'Suppliers in India', what: 'Four price lists published between April and September 2026. Ranges are our summary.' },
       { by: 'A cloud services supplier in India', what: 'AI cost guide for businesses, June 2026: subscription prices and the buffer for exchange rates.' },

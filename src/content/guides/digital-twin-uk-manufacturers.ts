@@ -17,8 +17,8 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'bars', id: 'price', chapter: 'Prices in pounds', eyebrow: 'Digital twin cost in the UK', title: 'What a first machine costs',
-      lead: 'Prices that suppliers in the UK and Europe published in 2026. Use them to set a budget or test a quote.',
+      type: 'bars', id: 'price', chapter: 'Prices in pounds', eyebrow: 'Digital twin cost in the UK', title: 'What a digital twin of a first machine costs in the UK',
+      lead: 'These are prices that suppliers in the UK and Europe published in 2026. Use them to set a budget or to test a quote, and compare only quotes that answer the same question.',
       unit: '£ thousand', max: 120, ticks: [0, 30, 60, 90, 120],
       rows: [
         { name: 'Connect one machine for monitoring', text: 'Running, idle and fault times, and process readings where the controller can be read.', price: '£400 to £5,000', time: 'Days to a few weeks', from: 0.4, to: 5, source: 1 },
@@ -31,8 +31,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'fit', chapter: 'Do you need one?', eyebrow: 'Before you buy', title: 'Which one do you need?',
-      lead: 'Start from the question you want answered. Many plants get what they need from the first two rows.',
+      type: 'table', id: 'fit', chapter: 'Do you need one?', eyebrow: 'Before you buy', title: 'Digital twin, prediction or monitoring: which do you need?',
+      lead: 'Start from the question you want answered. Many plants get what they need from the first two rows, which cost the least and give you the data for a digital twin later on.',
       head: ['Your question', 'What answers it', 'Why'], strong: 1,
       rows: [
         { cells: ['How much do we really run, and why do we stop?', 'Monitoring', 'Honest running hours often surprise a team, and cost the least to get.'] },
@@ -43,8 +43,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'funding', chapter: 'Grants and tax relief', eyebrow: 'Funding in the UK', title: 'What can pay part of it',
-      lead: 'Check these before you sign an order. Rules differ by region and change every year.',
+      type: 'table', id: 'funding', chapter: 'Grants and tax relief', eyebrow: 'Funding in the UK', title: 'Grants and tax relief that can pay part of a digital twin',
+      lead: 'Check these before you sign an order, and ask whether a grant must be approved before the work begins. The rules differ by region and change every year, so ask for current terms.',
       head: ['Support', 'What it gives', 'What to check'], strong: 1,
       rows: [
         { cells: ['Made Smarter grant', 'Half of the project cost, up to £20,000', 'For small and medium-sized manufacturers. The South West and Yorkshire and the Humber both offer it. In Yorkshire you spend first and claim back after, and need fewer than 250 staff'], sources: [2] },
@@ -54,8 +54,8 @@ export const guide: GuideContent = {
       note: 'A grant lowers the bill but does not make the case. The official evaluation of the Made Smarter programme found no statistically significant effect on turnover, jobs or productivity up to December 2024, although firms reported better planning and lower costs. Choose a project that would pay back without the grant.', noteSource: 4,
     },
     {
-      type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'Will it pay for itself?', currency: 'GBP',
-      lead: 'Put in your own numbers. The ones shown are an example.',
+      type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'Will it pay for itself? Work it out for your own machine', currency: 'GBP',
+      lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example of one machine that stops for eight hours a month, with a price from the range above.',
       fields: [
         { id: 'hours', label: 'Unplanned stops, hours a month', help: 'From the log of this one machine.', value: 8 },
         { id: 'rate', label: 'Cost of one stopped hour, £', help: 'Lost margin, idle wages and scrap. Use margin, not sales.', value: 1200 },
@@ -72,8 +72,8 @@ export const guide: GuideContent = {
       },
     },
     {
-      type: 'ask', id: 'security', chapter: 'Connect safely', eyebrow: 'Cyber security', title: 'Connecting machines the way NCSC advises',
-      lead: 'The National Cyber Security Centre published principles for connecting factory systems in January 2026. These are the points to put to a supplier.', leadSource: 5,
+      type: 'ask', id: 'security', chapter: 'Connect safely', eyebrow: 'Cyber security', title: 'How to connect your machines the way the NCSC advises',
+      lead: 'The National Cyber Security Centre published principles for connecting factory systems in January 2026. These six points turn them into questions that you can put to a supplier.', leadSource: 5,
       items: [
         { q: 'Does every connection start inside our plant?', why: 'Nothing on the shop floor should wait for calls from the internet.' },
         { q: 'Is there a copy of the data outside the machine network?', why: 'Office users and suppliers read the copy. They never query the controller.' },
@@ -84,8 +84,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'abroad', chapter: 'Working from India', eyebrow: 'Working with a team abroad', title: 'If your engineers are in India',
-      lead: 'Rokkun’s engineering team is in Bengaluru. This is what changes for a UK plant, and what should not.',
+      type: 'table', id: 'abroad', chapter: 'Working from India', eyebrow: 'Working with a team abroad', title: 'What changes for a UK plant if your engineers are in India',
+      lead: 'Rokkun’s engineering team is in Bengaluru. This is what changes for a plant in the UK, what should stay the same, and what to agree in writing before anyone starts to work.',
       head: ['Topic', 'What to agree'], 
       rows: [
         { cells: ['Site work', 'Your electrician or a local contractor fits sensors and the gateway, with drawings and a video call from us. Visits are planned and priced separately.'] },
@@ -96,7 +96,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Data and cost in more detail', lead: 'Two guides that go deeper.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Two more guides: the data you have, and the cost in detail', lead: 'The first shows what your existing machine data can do and has a readiness check. The second explains each line of a quote, with prices in India and a payback calculator.',
       items: [
         { name: 'Digital twin using existing PLC and machine data', text: 'Which signals help, how to connect, and a readiness check.', to: 'guide-digital-twin-existing-plc-data' },
         { name: 'How much does a digital twin cost?', text: 'What each line of a quote pays for, with prices in India.', to: 'guide-digital-twin-cost' },
@@ -114,7 +114,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where the figures come from', lead: 'Suppliers’ prices are their own estimates. We found no independent survey of digital twin prices in the UK. This is general information, so check tax and grants with your accountant.',
+    eyebrow: 'Sources', title: 'Where the prices, grants and rules in this guide come from', lead: 'Suppliers’ prices are their own estimates, and we found no independent survey for the UK. This is general information, so check tax and grants with your accountant first.',
     items: [
       { by: 'Suppliers in the UK and Europe', what: 'Prices and timelines published in 2026. The twin was priced at €25,000 to €120,000, which we converted at €1.15 to the pound and rounded.' },
       { by: 'Made Smarter', what: 'Programme pages for the South West and for Yorkshire and the Humber, seen in December 2026.' },

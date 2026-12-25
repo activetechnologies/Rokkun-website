@@ -15,8 +15,8 @@ export const content = {
   },
   price: {
     eyebrow: 'Digital twin price range',
-    title: 'Prices by size of project',
-    lead: 'These are planning prices in India in 2026. Rokkun works in the same range for a first machine. Use them to set a budget or test a quote.',
+    title: 'Digital twin prices in India, by the size of the project',
+    lead: 'These are planning prices in India in 2026, and Rokkun works in the same range for a first machine. Use them to set a budget, or to test a quote that you already have.',
     unit: '₹ lakh',
     /** Bars are drawn to scale from `from` and `to`, in lakh. */
     max: 120,
@@ -33,8 +33,8 @@ export const content = {
   },
   parts: {
     eyebrow: 'Digital twin implementation cost',
-    title: 'What the money pays for',
-    lead: 'The hardware is the small part. About 70% of the cost is the model, feeding it live data and proving it right, by one supplier’s published estimate.',
+    title: 'What the money in a digital twin quote pays for, line by line',
+    lead: 'The hardware is the small part. About 70% of the cost is the model, feeding it live data and proving it right, according to the estimate that one supplier has published.',
     leadSource: 1,
     head: ['Line in the quote', 'What it covers', 'Typical price'],
     rows: [
@@ -57,8 +57,8 @@ export const content = {
   },
   drivers: {
     eyebrow: 'What changes the cost',
-    title: 'Why two quotes differ',
-    lead: 'Ask your maintenance and electrical teams to check these five things before you ask for a price. This part is our own view.',
+    title: 'Why two quotes for the same digital twin differ so much',
+    lead: 'Ask your maintenance and electrical teams to check these five things before you ask for a price. The answers make quotes easier to compare. This part is our own view.',
     head: ['Check', 'Costs less when', 'Costs more when'],
     rows: [
       { name: 'The controller', less: 'It has a network port, and you have its password and signal list.', more: 'It is locked by the machine builder, or too old to connect. You then need extra sensors or the builder’s help.' },
@@ -70,8 +70,8 @@ export const content = {
   },
   need: {
     eyebrow: 'Before you buy',
-    title: 'When you do not need a digital twin',
-    lead: 'The US standards institute NIST says simpler methods, such as tracking the data, may cost less and bring the same or similar benefits. Your question decides which one you need.',
+    title: 'When you do not need a digital twin, and what to buy instead',
+    lead: 'The US standards institute NIST says simpler methods, such as tracking the data, may cost less and bring the same or similar benefits. Your question decides what you need.',
     leadSource: 2,
     head: ['Your question', 'What answers it'],
     rows: [
@@ -84,8 +84,8 @@ export const content = {
   },
   payback: {
     eyebrow: 'Payback calculator',
-    title: 'Will it pay for itself?',
-    lead: 'Put in your own numbers. The ones shown are an example, with a price from the middle of the range above.',
+    title: 'Will it pay for itself? Work it out for your own machine',
+    lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example of one machine, with a project price from the middle of the range shown above.',
     fields: [
       { id: 'hours', label: 'Unplanned stops, hours a month', help: 'From the maintenance log of this one machine.', value: 10, step: 1, money: false },
       { id: 'rate', label: 'Cost of one stopped hour, ₹', help: 'Lost margin, idle wages and scrap. Use margin, not sales, and leave it out if you make up the output later.', value: 40000, step: 1000, money: true },
@@ -114,8 +114,8 @@ export const content = {
   },
   quote: {
     eyebrow: 'Comparing suppliers',
-    title: 'Eight questions to ask before you sign',
-    lead: 'Send them to every supplier, us included, and compare the answers side by side.',
+    title: 'Eight questions to ask a digital twin supplier before you sign',
+    lead: 'Send them to every supplier on your list, us included, and compare the answers side by side. They bring out costs that are often missing from the first quote you receive.',
     items: [
       { q: 'Is this price for one machine and one question?', why: 'If the scope is wider, ask what the smallest useful first step costs.' },
       { q: 'Which readings does our controller already give you?', why: 'Every signal you already have is a sensor you do not buy.' },
@@ -134,8 +134,8 @@ export const content = {
   },
   sources: {
     eyebrow: 'Sources',
-    title: 'Where the prices come from',
-    lead: 'Suppliers’ prices are their own estimates and are not independently checked. We found no independent survey of digital twin prices in India.',
+    title: 'Where the digital twin prices in this guide come from',
+    lead: 'Suppliers’ prices are their own estimates and are not independently checked. We found no independent survey of digital twin prices in India, so treat the ranges as a guide.',
     /* Guides never link to other websites (Akshay, 25 Dec 2026). To check the figures again: https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-61.pdf, https://m.indiamart.com/impcat/wireless-vibration-sensor.html, https://aws.amazon.com/iot-twinmaker/pricing */
     items: [
       { by: 'Suppliers in India', what: 'Prices, timelines and cost shares that suppliers of digital twins and machine monitoring published in 2026. The monitoring total is our sum of one-time costs; a software licence of up to ₹1.5 lakh a year is extra.' },

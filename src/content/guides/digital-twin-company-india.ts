@@ -16,8 +16,8 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'table', id: 'build', chapter: 'What we build', eyebrow: 'What we build', title: 'Four kinds of twin',
-      lead: 'Start with the one whose question costs you most today.',
+      type: 'table', id: 'build', chapter: 'What we build', eyebrow: 'What we build', title: 'Four kinds of digital twin that we build for companies',
+      lead: 'Start with the one whose question costs you most today. They can use the same data connections, so a second twin in the same plant does not have to begin again from nothing.',
       head: ['What we build', 'The question it answers', 'What it runs on'], strong: 0,
       rows: [
         { cells: ['Predictive maintenance', 'Which machine will stop next, and when should we service it?', 'PLC data, vibration, current and your maintenance log'] },
@@ -27,8 +27,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'flow', id: 'work', chapter: 'How we work', eyebrow: 'How the work runs', title: 'From one machine to a working twin',
-      lead: 'You can stop after each step and keep what was made.',
+      type: 'flow', id: 'work', chapter: 'How we work', eyebrow: 'How the work runs', title: 'From one machine to a working twin, in six clear steps',
+      lead: 'We agree one number first and measure everything against it. You can stop after each step and keep what was made, and nothing in your control system is changed on the way.',
       items: [
         { name: 'Agree the number', text: 'Stops, power, scrap or output, with today’s value.' },
         { name: 'Read the data', text: 'From the PLC, meters and records you already have. Read-only.' },
@@ -39,8 +39,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'Prices in India', title: 'What it costs',
-      lead: 'We work in the usual range for India. The price is confirmed after we have seen the machine and its data.',
+      type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'Prices in India', title: 'What a digital twin costs for a first machine and for more',
+      lead: 'We work in the usual range for India. The price is confirmed after we have seen the machine and its data, and later machines cost less because they reuse the first model.',
       unit: '₹ lakh', max: 120, ticks: [0, 30, 60, 90, 120],
       rows: [
         { name: 'A first machine', text: 'Sensors where needed, a model, and one decision it helps with.', price: '₹15 lakh to ₹35 lakh', time: '4 to 6 months', from: 15, to: 35 },
@@ -52,8 +52,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'table', id: 'gulf', chapter: 'UAE and Saudi Arabia', eyebrow: 'Digital twin consulting in the Gulf', title: 'Working with the UAE and Saudi Arabia',
-      lead: 'The engineering is done in Bengaluru. This is how a project in the Gulf is set up.',
+      type: 'table', id: 'gulf', chapter: 'UAE and Saudi Arabia', eyebrow: 'Digital twin consulting in the Gulf', title: 'Digital twin projects in the UAE and Saudi Arabia',
+      lead: 'The engineering is done in Bengaluru, with planned visits to your site. This is how we would set up a project in the Gulf, from working hours to the place where data is kept.',
       head: ['Topic', 'How we handle it'],
       rows: [
         { cells: ['Working hours', 'The UAE is one and a half hours behind India and Saudi Arabia two and a half. We share almost the whole working day.'] },
@@ -64,8 +64,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'stats', id: 'why', chapter: 'Why Rokkun', eyebrow: 'Why Rokkun', title: 'Who you work with',
-      lead: 'The same company builds the data connections, the model and the software around it.',
+      type: 'stats', id: 'why', chapter: 'Why Rokkun', eyebrow: 'Why Rokkun', title: 'The engineering company behind your digital twin',
+      lead: 'One company builds the data connections, the model and the software around it. That is useful when a twin has to reach your maintenance system and not only a screen on a wall.',
       items: [
         { value: '19 years', text: 'of software and data engineering' },
         { value: '100+', text: 'engineers, more than 40 of them in AI' },
@@ -74,8 +74,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'ask', id: 'choose', chapter: 'Choosing a company', eyebrow: 'Choosing a digital twin company', title: 'What to ask any digital twin company',
-      lead: 'Use these with us and with everyone else on your list.',
+      type: 'ask', id: 'choose', chapter: 'Choosing a company', eyebrow: 'Choosing a digital twin company', title: 'Four questions to ask any digital twin company you compare',
+      lead: 'Use these with us and with everyone else on your list. They show early whether a supplier has thought about the years after the first machine, or only about how to win the first order.',
       items: [
         { q: 'Can you prove the model on our past data?', why: 'It should find failures you already had before you rely on it.' },
         { q: 'Which part do we own?', why: 'With us, your data is yours and the twin is licensed to you. Know the answer from every supplier.' },
@@ -84,7 +84,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'More detail', eyebrow: 'More detail', title: 'Look closer', lead: 'The pages behind this overview.',
+      type: 'links', id: 'next', chapter: 'More detail', eyebrow: 'More detail', title: 'Look closer: our digital twin services, guides and industries', lead: 'These pages go into the detail behind this overview. If you want a budget first, begin with the cost guide. If you want to know what your data can do, take the readiness check.',
       items: [
         { name: 'Digital twins for physical assets', text: 'Machines, lines and utilities.', to: 'digital-twin-physical-assets' },
         { name: 'Digital twins for operations', text: 'Production, stock, deliveries and planning.', to: 'digital-twin-operations' },

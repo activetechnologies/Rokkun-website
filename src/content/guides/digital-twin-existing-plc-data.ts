@@ -16,8 +16,8 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'table', id: 'have', chapter: 'What you already have', eyebrow: 'Existing machine data', title: 'Data you probably already have',
-      lead: 'Walk through this list with your maintenance and electrical teams. Each row is a source that many plants own and few use fully.',
+      type: 'table', id: 'have', chapter: 'What you already have', eyebrow: 'Existing machine data', title: 'Six sources of machine data that you probably already have',
+      lead: 'Walk through this list with your maintenance and electrical teams. Each row is a source that many plants own and few use fully, and each tells a digital twin something different.',
       head: ['Source', 'What it records', 'What a twin can learn from it'], strong: 0,
       rows: [
         { cells: ['PLC', 'Run, idle and fault states, counts, cycle times, temperatures, pressures, set points', 'How the machine behaves for each product and setting, and what changed before a stop'] },
@@ -30,8 +30,8 @@ export const guide: GuideContent = {
       note: 'The two sources to look for first are stored history and the maintenance log. Live signals can be connected in weeks. History that was never saved cannot be bought.',
     },
     {
-      type: 'table', id: 'speed', chapter: 'Is PLC data enough?', eyebrow: 'Signals and speed', title: 'When PLC data is enough',
-      lead: 'It depends on how fast the thing you want to see happens. Most questions about output, power and slow drift can be answered from the PLC.',
+      type: 'table', id: 'speed', chapter: 'Is PLC data enough?', eyebrow: 'Signals and speed', title: 'When PLC data is enough, and when you still need a sensor',
+      lead: 'It depends on how fast the thing you want to see happens. Most questions about output, power and slow drift can be answered from the PLC, but early bearing damage cannot.',
       head: ['Your question', 'How often you need a reading', 'Is the PLC enough?'], strong: 2,
       rows: [
         { cells: ['How long did it stop, and why?', 'At every change of state', 'Yes'] },
@@ -43,8 +43,8 @@ export const guide: GuideContent = {
       note: 'Why bearings are different: a motor at 1,500 revolutions a minute turns 25 times a second. One reading a second misses all of it. One published test system for bearings recorded 45,000 readings a second.',
     },
     {
-      type: 'table', id: 'connect', chapter: 'How to connect', eyebrow: 'PLC connection', title: 'How to get the data out',
-      lead: 'Find the make, model and firmware version of the controller first. They decide which row you are in.',
+      type: 'table', id: 'connect', chapter: 'How to connect', eyebrow: 'PLC connection', title: 'How to get the data out of a new, an old or a locked PLC',
+      lead: 'Find the make, model and firmware version of the controller first. They decide which row you are in, what you need to buy and whether you have to ask the machine builder.',
       head: ['Your controller', 'How it is read', 'What to watch for'], strong: 1,
       rows: [
         { cells: ['Recent, with a network port', 'OPC UA, a standard that also passes on names and units', 'It may need a firmware update or a paid licence to switch on. One widely used compact controller needs both'], sources: [3] },
@@ -55,8 +55,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'flow', id: 'path', chapter: 'From PLC to twin', eyebrow: 'Data path', title: 'From the PLC to a decision',
-      lead: 'Collect each signal once, near the machine, and let every use share that copy. Researchers who worked on existing factories recommend the same.', leadSource: 1,
+      type: 'flow', id: 'path', chapter: 'From PLC to twin', eyebrow: 'Data path', title: 'From the PLC to a decision: the path your machine data takes',
+      lead: 'Collect each signal once, near the machine, and let every use share that copy. Researchers who worked on digital twins for existing factories recommend the same approach.', leadSource: 1,
       items: [
         { name: 'Machine', text: 'The PLC runs as before. Its program is not changed.' },
         { name: 'Gateway', text: 'Reads chosen signals and adds time, name and unit.' },
@@ -68,8 +68,8 @@ export const guide: GuideContent = {
       note: 'It is less data than people fear. 50 signals read once a second make 4.3 million readings a day, which one small industrial computer can store.',
     },
     {
-      type: 'check', id: 'ready', chapter: 'Check your data', eyebrow: 'Readiness check', title: 'Is your data ready for a twin?',
-      lead: 'Think of one machine and tick what is true today.',
+      type: 'check', id: 'ready', chapter: 'Check your data', eyebrow: 'Readiness check', title: 'Is your machine data ready for a digital twin? Tick and see',
+      lead: 'Think of one machine and tick what is true today. You see at once how close you are and what to do next. An engineer from the plant can answer all eight points in minutes.',
       items: [
         { text: 'The machine has a PLC, and we know its make and model', help: 'It is on the label inside the electrical panel.', gap: 'Note the make, model and firmware version from the panel label.' },
         { text: 'The PLC has a network port we may use', help: 'Ask your automation engineer or the machine builder.', gap: 'Ask whether the PLC can be networked. If not, plan for a gateway or clamp-on sensors.' },
@@ -90,8 +90,8 @@ export const guide: GuideContent = {
       send: 'Send us these answers', chip: 'Your answers', sentence: 'From the readiness check: {n} of {total}. Not in place yet: {gaps}.', caveat: 'Nothing is sent unless you send it to us.',
     },
     {
-      type: 'ask', id: 'safe', chapter: 'Connect safely', eyebrow: 'Safety and security', title: 'Six rules that protect production',
-      lead: 'Put these in the contract with whoever connects your machine. The first four follow guidance from national cyber security agencies.', leadSource: 4,
+      type: 'ask', id: 'safe', chapter: 'Connect safely', eyebrow: 'Safety and security', title: 'Six rules that protect production when you connect a PLC',
+      lead: 'Put these in the contract with whoever connects your machine. The first four follow guidance from national cyber security agencies, and the last two come from our own work.', leadSource: 4,
       items: [
         { q: 'Connections start from the plant', why: 'The gateway sends data out. No port is opened for someone outside to come in.' },
         { q: 'Office systems never talk to the PLC', why: 'They read a copy of the history in a separate network zone.' },
@@ -102,8 +102,8 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'flow', id: 'plan', chapter: 'The first ten weeks', eyebrow: 'A realistic plan', title: 'The first ten weeks',
-      lead: 'This is our own view for one machine whose controller can be connected. A full first twin usually takes four to six months.',
+      type: 'flow', id: 'plan', chapter: 'The first ten weeks', eyebrow: 'A realistic plan', title: 'The first ten weeks, from one failure to a clear decision',
+      lead: 'This is our own view for one machine whose controller can be connected. It ends with a decision to go on or stop. A full first twin usually takes four to six months.',
       items: [
         { time: 'Week 1', name: 'Pick one failure', text: 'One machine, one failure, one cost.' },
         { time: 'Weeks 2 to 3', name: 'List the signals', text: '20 to 50 are usually enough. Match names and units.' },
@@ -113,7 +113,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Cost, and how we build it', lead: 'Two pages that follow from this one.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'What a digital twin costs, and how we build one for a machine', lead: 'Two pages follow from this one. The first helps you to set a budget and test a quote, and the second shows what we build for machines and lines and how the work runs.',
       items: [
         { name: 'How much does a digital twin cost?', text: 'Price ranges in India and a payback calculator.', to: 'guide-digital-twin-cost' },
         { name: 'Digital twins for physical assets', text: 'What we build for machines and lines, and how the work runs.', to: 'digital-twin-physical-assets' },
@@ -132,7 +132,7 @@ export const guide: GuideContent = {
     ],
   },
   sources: {
-    eyebrow: 'Sources', title: 'Where this comes from', lead: 'Rows without a number are our own engineering view.',
+    eyebrow: 'Sources', title: 'Where the figures and the advice in this guide come from', lead: 'Numbers in the text lead to this list. Rows without a number are our own engineering view, so ask your automation engineer whether they hold for your machine and your plant.',
     items: [
       { by: 'Sensors, journal, February 2024', what: 'From Sensors to Digital Twins toward an Iterative Approach for Existing Manufacturing Systems, by Renard and others, University of Reims.' },
       { by: 'Sensors, journal, June 2020', what: 'Low-Cost, High-Frequency, Data Acquisition System for Condition Monitoring of Rotating Machinery. The test data was recorded at 45,000 readings a second and analysed at 40,000.' },

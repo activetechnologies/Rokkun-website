@@ -30,7 +30,7 @@ export default function Overview() {
         <section className="sec" id={g.id} key={g.id}>
           {i > 0 && <div className="sep" />}
           <div className="ab-w">
-            <div className="gd-h"><p className="eb">{g.eyebrow}</p><h2 className="h2">{g.title}</h2></div>
+            <div className="gd-h st-head"><p className="eb">{g.eyebrow}</p><h2 className="h2">{g.title}</h2></div>
             <ul className="gd-cards">
               {g.items.map((x) => (
                 <li key={x.slug}><a href={href(`guide-${x.slug}`)}>
