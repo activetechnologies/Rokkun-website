@@ -59,7 +59,7 @@ RK.m = (function () {
     var mid = innerHeight * .4, k = 0;
     secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < mid) k = i; });
     var r = secs[k].getBoundingClientRect();
-    var on = hero.getBoundingClientRect().bottom < innerHeight * .5 && (!end || !end.getClientRects().length /* phones: the bar stands in for the closing section */ || end.getBoundingClientRect().top > innerHeight * .75) && !document.documentElement.classList.contains('ab-pin')
+    var on = scrollY > 40 /* never on the first screen, however short the banner */ && hero.getBoundingClientRect().bottom < innerHeight * .5 && (!end || !end.getClientRects().length /* phones: the bar stands in for the closing section */ || end.getBoundingClientRect().top > innerHeight * .75) && !document.documentElement.classList.contains('ab-pin')
       && !quiet.some(function (q) { var b = q.getBoundingClientRect(); return b.top < innerHeight - 60 && b.bottom > innerHeight - 140; });
     if (on !== dock.classList.contains('on')) {
       dock.classList.toggle('on', on); dock.setAttribute('aria-hidden', !on);

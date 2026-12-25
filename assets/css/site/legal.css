@@ -6,7 +6,6 @@
 /* a document: the banner is as tall as its words, so the text starts on the first screen */
 .ab-hero.lg-hero { min-height: 0; padding: 168px 0 72px; }
 .lg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; color: var(--mut2); font-size: 14px; }
-.lg-draft { padding: 4px 10px; background: var(--st-warm); color: #8A5A12; font-weight: 500; }
 
 /* contents beside the text on desktop */
 .lg-grid { display: grid; grid-template-columns: 260px minmax(0, 720px); justify-content: space-between; align-items: start; gap: 64px; padding-top: 80px; padding-bottom: 96px; }
