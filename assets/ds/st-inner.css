@@ -151,3 +151,5 @@ html body section .rk-pick:not(#_):not(#_):not(#_)>li:has(>[aria-selected=true])
    (Akshay, 25 Dec 2026: on white it read as part of the section before it). On the MOVE pages on phones: st-phone.css */
 html body section.rkc:not(#_):not(#_){background:#E4EDFF!important}
 html body section.rkc:not(#_):not(#_)>.sep{display:none}
+/* the small label above a headline is 12px on every page; the startup and twin pages still had 13 on phones */
+html.v-m body main section .eb:not(#_){font-size:12px!important}

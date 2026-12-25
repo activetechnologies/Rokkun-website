@@ -177,6 +177,11 @@ for (const w of widths) {
             if (gap !== null && gap !== (phone ? 12 : 16)) add('headline-gap', h, `${gap}px under the small title, should be ${phone ? 12 : 16}px`);
           }
         }
+        // the small label above a headline: 12px, weight 600, on every page (Akshay, 25 Dec 2026)
+        for (const e of studio ? document.querySelectorAll('section .eb') : []) {
+          const c = getComputedStyle(e);
+          if (shown(e) && c.textTransform === 'uppercase' && (c.fontWeight !== '600' || c.fontSize !== '12px')) add('eyebrow', e, `${c.fontWeight} ${c.fontSize}, should be 600 12px`);
+        }
         for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .fq-intro, .ld')) {
           if (!shown(t) || t.closest('#contact, #top') || t.matches('.st-lead')) continue;
           if (px(t) !== size.intro) add('intro-size', t, `${px(t)}px, should be ${size.intro}px`);
