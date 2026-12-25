@@ -4,7 +4,7 @@ import type { IndustryContent } from './types';
 export const manufacturing: IndustryContent = {
   meta: {
     title: 'AI consulting for manufacturing companies · Rokkun',
-    description: 'AI consulting and software for manufacturing companies: visual inspection, predictive maintenance, quotes and scheduling. See what we can build for each team.',
+    description: 'AI consulting and software for manufacturing companies: camera checks on the line and at the dock, predictive maintenance, quotes and scheduling.',
   },
   name: 'Manufacturing',
   hero: {
@@ -40,97 +40,15 @@ export const manufacturing: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your factory teams work.',
+    intro: 'Choose an area, then a problem you recognise. You’ll see what happens today, what AI takes over, and which decisions your own people still make once the system is running.',
     teams: [
       {
-        team: 'Sales, design',
-        items: [
-          {
-            name: 'Quotes and RFQs',
-            headline: 'Send the quote while the customer is still comparing',
-            today: 'A customer sends a drawing and asks for a price. Estimating looks for a similar old job, asks purchasing for material prices and types it all into a spreadsheet. The answer goes out a week later, and another supplier already has the order.',
-            build: 'an AI assistant that reads the request and prepares the quote.',
-            steps: [
-              'Reads the drawing, quantities and terms from the customer’s email',
-              'Finds similar past jobs, with what they cost and how long they took',
-              'Drafts the price from your rules. Your estimator checks and sends it',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Request, 2,000 brackets',
-              rows: [
-                { label: 'Similar past jobs', value: '3 found', state: 'ok' },
-                { label: 'Steel price', value: 'Updated today', state: 'ok' },
-                { label: 'Tolerance on hole 4', value: 'Ask the customer', state: 'check' },
-              ],
-            },
-            fact: {
-              label: 'Why it matters',
-              text: 'In a 2025 survey of 200 US manufacturers, wholesalers and distributors, 88% said they had lost deals because quotes were slow or inefficient ([Digital Commerce 360](https://www.digitalcommerce360.com/2025/10/21/survey-manufacturers-lose-revenue-to-manual-quoting/amp/)).',
-            },
-          },
-          {
-            name: 'Design from past parts',
-            headline: 'Stop designing the same part twice',
-            today: 'An engineer draws a new bracket from scratch because nobody remembers that a nearly identical one was made four years ago. The old drawing, the test report and the lesson learned sit in three folders.',
-            build: 'AI that searches past designs by shape, material and use.',
-            steps: [
-              'Finds similar parts from a drawing, a 3D model or a plain description',
-              'Shows what went wrong last time, from test reports and complaints',
-              'Drafts a first version or a bill of materials (BOM) for your engineer to work on',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'New bracket, 4 mm steel',
-              rows: [
-                { label: 'Closest past part', value: '92% similar', state: 'ok' },
-                { label: 'Past complaint', value: 'Cracked near bend', state: 'check' },
-                { label: 'Suggested change', value: 'Wider bend radius' },
-              ],
-            },
-          },
-          {
-            name: '“Where is my order?”',
-            headline: 'Answer customers from your desk',
-            today: 'A customer calls to ask if Thursday’s delivery is safe. Customer service calls planning, planning asks the supervisor, and the supervisor goes to look. The customer hears back in the afternoon, sometimes with a guess.',
-            build: 'an AI assistant that knows where every order stands.',
-            steps: [
-              'Reads orders, production and shipping data to see where each order is',
-              'Answers customers by email or in your portal, in their language',
-              'Warns your team first when an order is likely to be late',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'Customer portal',
-              messages: ['How can I help with your order?', 'Will order 7731 ship on Thursday?', 'Yes. It passed final check this morning and is being packed.'],
-            },
-          },
-          {
-            name: 'Complaints, 8D reports',
-            headline: 'See that twelve complaints are one problem',
-            today: 'Complaints arrive by email, phone and photos, in different words. Each one is answered on its own. Months later someone notices that they all came from the same week and the same supplier batch.',
-            build: 'AI that reads every complaint and finds what they share.',
-            steps: [
-              'Reads emails, photos and service reports, and sorts them by part and fault',
-              'Links them to the batch, machine and shift that made the part',
-              'Drafts the reply and the 8D report for your quality engineer',
-            ],
-            sample: {
-              kind: 'bars',
-              title: 'Complaints by production week',
-              values: [['W31', 2], ['W32', 1], ['W33', 12], ['W34', 3], ['W35', 2]],
-              alt: 'Complaints by production week, highest in week 33 at 12',
-              rows: [{ label: 'Week 33', value: 'Same seal supplier', state: 'check' }],
-            },
-          },
-        ],
-      },
-      {
-        team: 'Production, quality',
+        team: 'Cameras',
         items: [
           {
             name: 'Visual inspection',
             headline: 'Catch the crack before it reaches your customer',
-            today: 'An inspector looks at hundreds of parts in a shift. Small scratches, cracks and gaps are easy to miss in the seventh hour. The bad part is found at the end of the line, or by your customer.',
+            today: 'An inspector looks at hundreds of parts in a shift, and small cracks are easy to miss in the seventh hour. Your customer finds the bad part.',
             build: 'a camera and AI that check every part, not a sample.',
             steps: [
               'Looks at each part as it passes and marks anything unusual',
@@ -148,31 +66,131 @@ export const manufacturing: IndustryContent = {
               label: 'A published result',
               text: 'Beko, the appliance maker, cut one type of sheet-metal joining defect by 66% with AI that adjusts the process ([World Economic Forum, 2024](https://www.weforum.org/stories/2024/10/ai-transforming-factory-floor-artificial-intelligence/)).',
             },
+            more: { label: 'See our camera AI on moulding presses', route: 'case-press-monitoring' },
           },
           {
-            name: 'Scrap and root cause',
-            headline: 'Find the cause in the data, not in a meeting',
-            today: 'Scrap doubles on Tuesday night. Was it the material, the temperature, the tool or the new operator? Engineers compare spreadsheets for days, change several things at once and hope.',
-            build: 'AI that compares good and bad batches and points to what changed.',
+            name: 'Assembly step check',
+            headline: 'Notice the missing screw while the part is still here',
+            today: 'A part needs fourteen steps by hand. One is skipped on a busy day, and the fault shows up at the final test or at the customer.',
+            build: 'a camera at the station that follows the steps and speaks up at once.',
             steps: [
-              'Brings together machine settings, material batches, tools and test results',
-              'Shows which differences go together with the bad parts',
-              'Suggests what to test first. Your engineer confirms the cause',
+              'Learns the right order of steps from your work instructions and your best operators',
+              'Tells the operator straight away when a step or a part is missing',
+              'Keeps a record for each part, not a score for each person',
             ],
             sample: {
-              kind: 'rows',
-              title: 'Scrap, Tuesday night',
+              kind: 'route',
+              title: 'Station 4, pump housing',
+              step: 2,
               rows: [
-                { label: 'Oven temperature', value: 'Normal', state: 'ok' },
-                { label: 'Material batch', value: 'New since 22:00', state: 'check' },
-                { label: 'Suggested test', value: 'Moisture of batch 88' },
+                { label: 'Seal fitted', value: 'Seen', state: 'ok' },
+                { label: 'Screws', value: '3 of 4', state: 'check' },
               ],
+            },
+            fact: {
+              label: 'Reported by the supplier',
+              text: 'Pegatron, an electronics maker, saw 67% fewer defects after adding an AI agent that checks assembly steps ([NVIDIA, 2026](https://www.nvidia.com/en-us/case-studies/pegatron-scales-factory-operations-with-visual-ai-digital-twins/)).',
             },
           },
           {
+            name: 'Lost time on the line',
+            headline: 'See where the minutes go, without a stopwatch',
+            today: 'The line makes less than planned and everyone has a different reason. Someone times a few cycles by hand, on one shift.',
+            build: 'AI that measures the work at each station from your cameras.',
+            steps: [
+              'Measures cycle times, waiting and stops by station, never by person',
+              'Shows which station holds up the others, and when',
+              'Finds the video when you ask, such as “show me each stop on line 2 today”',
+            ],
+            sample: {
+              kind: 'bars',
+              title: 'Minutes waiting, by station',
+              values: [['St 1', 6], ['St 2', 9], ['St 3', 31], ['St 4', 12], ['St 5', 4]],
+              alt: 'Minutes waiting by station, highest at station 3 with 31',
+              rows: [{ label: 'Station 3', value: 'Waits for parts', state: 'check' }],
+            },
+            fact: {
+              label: 'Reported by the supplier',
+              text: 'Grundfos, a pump maker, raised the output of a manual assembly line by 11% in three months with camera AI ([Almetra, 2025](https://www.almetra.ai/customer-stories/grundfos-case-study)).',
+            },
+          },
+          {
+            name: 'Loading check',
+            headline: 'See the wrong pallet before the truck leaves',
+            today: 'The dock is busy and the count is done by hand. The customer finds the missing pallet, and nobody can show what was loaded.',
+            build: 'cameras at the dock that check every load against the order.',
+            steps: [
+              'Counts pallets and boxes as they go in, and reads their labels',
+              'Flags a wrong, missing or damaged one while the truck is still there',
+              'Keeps a picture of each load, in case a customer asks. Your dock team releases the truck',
+            ],
+            sample: {
+              kind: 'drawing',
+              title: 'Dock 2, order 7731',
+              rows: [
+                { label: 'Pallets loaded', value: '5 of 6', state: 'ok' },
+                { label: 'Pallet 6', value: 'Other order', state: 'check' },
+              ],
+              drawing: 'loading-check',
+              from: 3,
+            },
+            fact: {
+              label: 'Reported by the supplier',
+              text: 'Shaw Industries, a flooring maker, checks each pallet in six to eight seconds with cameras at one distribution centre ([Accella AI, 2026](https://www.accella.ai/ai-pallet-verification-shaw-industries/)).',
+            },
+          },
+          {
+            name: 'Stock count',
+            headline: 'Count the shelves overnight, not once a year',
+            today: 'The ERP says 400 seals, the shelf says 40. You find out when the line stops, because a full count means closing for a weekend.',
+            build: 'cameras or drones that read your shelves and compare them with your ERP.',
+            steps: [
+              'Reads labels and empty places while the warehouse is quiet',
+              'Lists what is missing, misplaced or in the wrong quantity',
+              'Your team checks only the differences and corrects the stock',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Count of last night, aisle B',
+              rows: [
+                { label: 'Places that match', value: '412 of 418', state: 'ok' },
+                { label: 'Seal 18 mm', value: 'Shelf empty', state: 'check' },
+                { label: 'Bearing 6204', value: 'Found in aisle C', state: 'check' },
+              ],
+            },
+            fact: {
+              label: 'A published result',
+              text: 'LAPP went from two full stock counts a year to 26 with a drone that flies at night ([The Conveyor, 2025](https://www.theconveyor.co/p/how-lapp-increased-warehouse-inventory-counting-by-13x)).',
+            },
+          },
+          {
+            name: 'Safety on the floor',
+            headline: 'See a near miss before it becomes an accident',
+            today: 'A forklift passes close to people at the same corner every afternoon. You learn about the risk from the accident report.',
+            build: 'AI that uses your cameras to spot unsafe moments, without naming people.',
+            steps: [
+              'Notices people in danger zones, missing helmets and close calls with forklifts',
+              'Counts where and when they happen, with faces blurred',
+              'Alerts the shift lead when someone is at risk, and shows where to change the floor',
+            ],
+            sample: {
+              kind: 'grid',
+              title: 'Close calls this week, by area',
+              count: 40,
+              marked: [6, 7, 14, 29],
+              alt: 'Forty floor areas, four with close calls',
+              rows: [{ label: 'Corner by dock 2', value: '5 close calls', state: 'check' }, { label: 'Helmets worn', value: 'Two areas to improve' }],
+            },
+          },
+        ],
+      },
+      {
+        team: 'Production, repairs',
+        items: [
+          {
             name: 'Production schedule',
             headline: 'Replan in minutes when a machine stops',
-            today: 'The plan is ready on Monday. By Tuesday a machine is down, a rush order arrives and material is late. The planner moves boxes in a spreadsheet for hours, and nobody is sure which customer will now wait.',
+            today: 'The plan is ready on Monday. By Tuesday a machine is down, a rush order arrives, and the planner moves boxes in a spreadsheet for hours.',
             build: 'AI that rebuilds the schedule and shows what each choice means.',
             steps: [
               'Knows your machines, tools, changeover times and delivery dates',
@@ -190,14 +208,56 @@ export const manufacturing: IndustryContent = {
             },
           },
           {
-            name: 'Digital twin of a line',
-            headline: 'Test the change before you move the machine',
-            today: 'You think a second welding robot will fix the bottleneck. You buy it, move the line for a week, and find that the queue has moved to painting. In a real factory, every trial costs production.',
-            build: 'a digital twin: a live computer model of your line that you can experiment on.',
+            name: 'Scrap and root cause',
+            headline: 'Find the cause in the data, not in a meeting',
+            today: 'Scrap doubles on Tuesday night. Was it the material, the temperature or the tool? Engineers compare spreadsheets for days.',
+            build: 'AI that compares good and bad batches and points to what changed.',
             steps: [
-              'Copies your line from real cycle times, stoppages and changeovers',
-              'Tries new layouts, machines, shifts or order mixes, and shows what each would produce',
-              'Stays up to date with the real line, so you can use it again for the next question',
+              'Brings together machine settings, material batches, test results and customer complaints',
+              'Shows which differences go together with the bad parts',
+              'Suggests what to test first and drafts the 8D report. Your engineer confirms the cause',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Scrap, Tuesday night',
+              rows: [
+                { label: 'Oven temperature', value: 'Normal', state: 'ok' },
+                { label: 'Material batch', value: 'New since 22:00', state: 'check' },
+                { label: 'Suggested test', value: 'Moisture of batch 88' },
+              ],
+            },
+          },
+          {
+            name: 'Predictive repairs',
+            headline: 'Repair the machine before it stops',
+            today: 'A bearing gets warmer for two weeks and nobody sees it. On Friday the machine stops, and the spare part is not in stock.',
+            build: 'AI that watches your machines and warns you days before a failure.',
+            steps: [
+              'Follows temperature, vibration and power readings, where machines provide them',
+              'Tells maintenance what to check, how urgent it is and which spare part to have ready',
+              'Answers technicians’ questions from your manuals and past repairs, on their phone',
+            ],
+            sample: {
+              kind: 'trend',
+              title: 'Main drive, press 3',
+              line: 'M0 126C70 124 120 120 170 113S260 90 300 71 360 50 400 42',
+              dot: [252, 95],
+              row: { label: 'Vibration rising for 9 days', value: 'Check bearing', state: 'check' },
+            },
+            fact: {
+              label: 'A published result',
+              text: 'BMW’s Regensburg plant avoids about 500 minutes of assembly stoppages a year with a system like this, using data its conveyors already produced ([BMW Group, 2023](https://newsroom.bmwgroup.com/global/smart-maintenance-using-artificial-intelligence)).',
+            },
+          },
+          {
+            name: 'Digital twin',
+            headline: 'Test the change before you move the machine',
+            today: 'You think a second welding robot will fix the bottleneck. You buy it, and find that the queue has moved to painting.',
+            build: 'a digital twin: a live computer model of your line or machine that you can experiment on.',
+            steps: [
+              'Copies your line from real cycle times, stops and changeovers',
+              'Tries new layouts, shifts or machine settings, and shows what each would produce',
+              'Stays up to date with the real line, so you can ask it the next question',
             ],
             sample: {
               kind: 'drawing',
@@ -219,117 +279,48 @@ export const manufacturing: IndustryContent = {
         ],
       },
       {
-        team: 'Maintenance, safety',
+        team: 'Sales, supply',
         items: [
           {
-            name: 'Predictive repairs',
-            headline: 'Repair the machine before it stops',
-            today: 'A bearing gets warmer for two weeks and nobody sees it. On Friday the machine stops, the spare part is not in stock and thirty people wait.',
-            build: 'AI that watches your machines and warns you days before a failure.',
+            name: 'Quotes and RFQs',
+            headline: 'Send the quote while the customer is still comparing',
+            today: 'A customer sends a drawing and asks for a price. The answer goes out a week later, and another supplier already has the order.',
+            build: 'an AI assistant that reads the request and prepares the quote.',
             steps: [
-              'Follows temperature, vibration and power readings, where machines provide them',
-              'Compares them with past failures and repair notes',
-              'Tells maintenance what to check, how urgent it is and which spare part to have ready',
+              'Reads the drawing, quantities and terms from the customer’s email',
+              'Finds similar past parts and jobs, with what they cost and what went wrong',
+              'Drafts the price from your rules. Your estimator checks and sends it',
             ],
             sample: {
-              kind: 'trend',
-              title: 'Main drive, press 3',
-              line: 'M0 126C70 124 120 120 170 113S260 90 300 71 360 50 400 42',
-              dot: [252, 95],
-              row: { label: 'Vibration rising for 9 days', value: 'Check bearing', state: 'check' },
-            },
-            fact: {
-              label: 'A published result',
-              text: 'BMW’s Regensburg plant avoids about 500 minutes of assembly stoppages a year with a system like this, using data its conveyors already produced ([BMW Group, 2023](https://newsroom.bmwgroup.com/global/smart-maintenance-using-artificial-intelligence)).',
-            },
-          },
-          {
-            name: 'Digital twin of a machine',
-            headline: 'Find the best settings without risking a batch',
-            today: 'Only two people know how to set the oven for a new alloy. They try, measure and try again, and the first parts go to scrap. When one of them is on holiday, nobody dares to touch it.',
-            build: 'a digital twin of the machine that predicts the result of each setting.',
-            steps: [
-              'Learns how the machine behaves from its past runs and sensor data',
-              'Predicts quality, energy use and wear for a new setting before you try it',
-              'Suggests a safe starting point. Your operator decides and starts the run',
-            ],
-            sample: {
-              kind: 'dash',
-              title: 'Oven 2, three settings tried on the twin',
-              figures: [
-                { label: 'Good parts', value: '97%', line: 0 },
-                { label: 'Energy per batch', value: '−8%', line: 1 },
-                { label: 'Cycle time', value: '41 min', line: 2 },
-              ],
-            },
-            more: { label: 'How a digital twin of a machine works', route: 'digital-twin-physical-assets' },
-          },
-          {
-            name: 'Repair help on the spot',
-            headline: 'Put your best technician’s knowledge in every pocket',
-            today: 'A machine shows error E-214 at 2 am. The manual has 600 pages, and the person who fixed it last time has retired. The night shift waits for the morning.',
-            build: 'an AI assistant that answers from your manuals and past repairs.',
-            steps: [
-              'Takes a question by voice, by text or with a photo of the machine',
-              'Answers with the steps, the tool and the page they came from',
-              'Saves what worked, so the next shift finds it. It tells people when to stop and call an expert',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'Technician’s phone, 02:10',
-              messages: [
-                'What do you see?',
-                'Error E-214, press won’t start',
-                'Usually the guard sensor. Lock out the press first, then check plug X4. Manual, page 312.',
+              kind: 'rows',
+              title: 'Request, 2,000 brackets',
+              rows: [
+                { label: 'Similar past jobs', value: '3 found', state: 'ok' },
+                { label: 'Steel price', value: 'Updated today', state: 'ok' },
+                { label: 'Tolerance on hole 4', value: 'Ask the customer', state: 'check' },
               ],
             },
             fact: {
               label: 'Why it matters',
-              text: 'US manufacturers could have 1.9 million jobs unfilled by 2033 if skills gaps are not closed ([The Manufacturing Institute and Deloitte](https://www.themanufacturinginstitute.org/manufacturers-need-as-many-as-3-8-million-new-employees-by-2033/)).',
+              text: 'In a 2025 survey of 200 US manufacturers, wholesalers and distributors, 88% said they had lost deals because quotes were slow or inefficient ([Digital Commerce 360](https://www.digitalcommerce360.com/2025/10/21/survey-manufacturers-lose-revenue-to-manual-quoting/amp/)).',
             },
           },
           {
-            name: 'Safety on the floor',
-            headline: 'See a near miss before it becomes an accident',
-            today: 'A forklift passes close to people at the same corner every afternoon. Nobody reports it because nothing happened. You learn about the risk from the accident report.',
-            build: 'AI that uses your cameras to spot unsafe moments, without naming people.',
+            name: '“Where is my order?”',
+            headline: 'Answer customers from your desk',
+            today: 'A customer calls to ask if Thursday’s delivery is safe. Three people go looking, and the answer comes in the afternoon.',
+            build: 'an AI assistant that knows where every order stands.',
             steps: [
-              'Notices people in danger zones, missing helmets and close calls with forklifts',
-              'Counts where and when they happen, with faces blurred',
-              'Alerts the shift lead when someone is at risk, and shows where to change the floor',
+              'Reads orders, production and shipping data to see where each order is',
+              'Answers customers by email or in your portal, in their language',
+              'Warns your team first when an order is likely to be late',
             ],
             sample: {
-              kind: 'grid',
-              title: 'Close calls this week, by area',
-              count: 40,
-              marked: [6, 7, 14, 29],
-              alt: 'Forty floor areas, four with close calls',
-              rows: [{ label: 'Corner by dock 2', value: '5 close calls', state: 'check' }, { label: 'Helmets worn', value: 'Two areas to improve' }],
+              kind: 'chat',
+              title: 'Customer portal',
+              messages: ['How can I help with your order?', 'Will order 7731 ship on Thursday?', 'Yes. It passed final check this morning and is being packed.'],
             },
           },
-          {
-            name: 'Energy use',
-            headline: 'Know which machine is wasting power tonight',
-            today: 'The electricity bill is one number for the whole plant. Compressors run all weekend, ovens heat up two hours early, and nobody can say what a single product costs in energy.',
-            build: 'AI that explains your energy use and suggests a cheaper way to run.',
-            steps: [
-              'Splits energy use by machine, shift and product',
-              'Finds waste, such as air leaks or machines running empty',
-              'Suggests when to start ovens and heavy jobs, if your power price changes by the hour',
-            ],
-            sample: {
-              kind: 'bars',
-              title: 'Power used at night, kW',
-              values: [['Air', 84], ['Ovens', 41], ['Paint', 22], ['Light', 12]],
-              alt: 'Night power by use, highest for compressed air at 84',
-              rows: [{ label: 'Compressed air', value: 'Likely leak, hall B', state: 'check' }],
-            },
-          },
-        ],
-      },
-      {
-        team: 'Supply, stock',
-        items: [
           {
             name: 'Demand forecast',
             headline: 'Plan for the orders that are coming, not last year’s',
@@ -338,7 +329,7 @@ export const manufacturing: IndustryContent = {
             steps: [
               'Learns from past orders, seasons, customer forecasts and open quotes',
               'Gives a range, not one number, so you can see the risk',
-              'Shows where sales and the forecast disagree. Your planners decide',
+              'Works out the parts you will need and drafts the orders for your buyer to approve',
             ],
             sample: {
               kind: 'bars',
@@ -349,29 +340,9 @@ export const manufacturing: IndustryContent = {
             },
           },
           {
-            name: 'Parts and materials',
-            headline: 'Order the bolt before the line runs out of it',
-            today: 'The ERP says 400 seals, the shelf says 40. A buyer finds out when the line stops, then pays for express delivery. Next to it lie three years’ supply of something else.',
-            build: 'AI that predicts what you will need and suggests each order.',
-            steps: [
-              'Works out what each production plan needs, and by when',
-              'Spots stock numbers that are probably wrong and asks for a count',
-              'Drafts orders for your buyer to approve',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'To order this week',
-              rows: [
-                { label: 'Seal 18 mm', value: 'Out in 6 days', state: 'check' },
-                { label: 'Steel sheet 2 mm', value: 'Order drafted', state: 'ok' },
-                { label: 'Bearing 6204', value: '3 years in stock', state: 'check' },
-              ],
-            },
-          },
-          {
             name: 'Late suppliers',
             headline: 'Hear about the late delivery while you can still act',
-            today: 'Buyers send the same email every week: “Is our order on time?” Some suppliers answer, some don’t. The one that matters is late, and you find out on the day.',
+            today: 'Buyers send the same email every week: “Is our order on time?” The one that matters is late, and you find out on the day.',
             build: 'an AI agent that follows every open order with every supplier.',
             steps: [
               'Asks suppliers for updates and reads their replies, in any language',
@@ -388,10 +359,15 @@ export const manufacturing: IndustryContent = {
               ],
             },
           },
+        ],
+      },
+      {
+        team: 'Office, data',
+        items: [
           {
             name: 'Certificates and shipping papers',
             headline: 'Clear the goods without checking paper by paper',
-            today: 'Every delivery comes with material certificates, packing lists and customs forms. Someone compares the numbers by hand. One wrong code holds the truck at the border.',
+            today: 'Every delivery comes with certificates, packing lists and customs forms, compared by hand. One wrong code holds the truck at the border.',
             build: 'AI that reads each document and compares it with the order.',
             steps: [
               'Reads certificates, packing lists and customs papers, also as scans',
@@ -408,15 +384,10 @@ export const manufacturing: IndustryContent = {
               ],
             },
           },
-        ],
-      },
-      {
-        team: 'Finance, HR, data',
-        items: [
           {
             name: 'Supplier invoices',
             headline: 'Pay the right amount without checking every line',
-            today: 'An invoice says 500 pieces, the delivery note says 480 and the order has another price. Finance emails purchasing, purchasing asks the warehouse, and the discount for early payment is gone.',
+            today: 'An invoice says 500 pieces and the delivery note says 480. Three teams email each other, and the discount for early payment is gone.',
             build: 'AI that compares every invoice with the order and the delivery.',
             steps: [
               'Reads each invoice and matches it',
@@ -438,49 +409,9 @@ export const manufacturing: IndustryContent = {
             },
           },
           {
-            name: 'Shift cover and skills',
-            headline: 'Know who can run the machine when someone is ill',
-            today: 'Two people call in sick at 5:30. The supervisor needs someone trained on the bending machine and works down a phone list. The skills sheet on the wall is from last year.',
-            build: 'AI that matches people, skills and shifts.',
-            steps: [
-              'Keeps skills, training and certificates up to date for each person',
-              'Suggests who can cover a gap, within working hours rules',
-              'Shows which skills only one person has, so you can train the next. The supervisor decides',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Early shift, two people missing',
-              rows: [
-                { label: 'Trained on bending', value: '3 people' },
-                { label: 'Rested and available', value: '2, one said yes', state: 'ok' },
-                { label: 'Oven setting', value: 'Only one person knows it', state: 'check' },
-              ],
-            },
-          },
-          {
-            name: 'Training new people',
-            headline: 'Get a new colleague working safely in days',
-            today: 'A new operator follows someone around for weeks. Instructions are long, out of date or in a language they don’t read well. Mistakes teach the rest.',
-            build: 'AI that turns your instructions and videos into short, clear lessons.',
-            steps: [
-              'Turns a video of your expert at work into steps with pictures',
-              'Translates them for each person and asks a few questions at the end',
-              'Your expert checks every step before it is used on the floor',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Packing station, day 2',
-              rows: [
-                { label: 'Steps learned', value: '9 of 12', state: 'ok' },
-                { label: 'Language', value: 'Polish' },
-                { label: 'Lifting check', value: 'Repeat with trainer', state: 'check' },
-              ],
-            },
-          },
-          {
             name: 'Audits and PPAP files',
             headline: 'Be ready for the audit on any day of the year',
-            today: 'A customer audit is announced and the quality team disappears for two weeks. They collect test records, calibration dates and signatures from folders, and find a gap the evening before.',
+            today: 'A customer audit is announced and the quality team disappears for two weeks to collect records, then finds a gap the evening before.',
             build: 'AI that keeps the evidence together all year.',
             steps: [
               'Finds the record behind each audit question, with a link to it',
@@ -500,7 +431,7 @@ export const manufacturing: IndustryContent = {
           {
             name: 'Answers from data',
             headline: 'Ask why output fell, and get the answer in a minute',
-            today: 'Machine data, orders and costs sit in different systems, and supervisors type numbers into a spreadsheet at the end of the shift. The report says OEE fell by 6%. It doesn’t say why.',
+            today: 'Machine data, orders and costs sit in different systems. The report says OEE fell by 6%. It doesn’t say why.',
             build: 'a data platform and an AI analyst that any manager can ask, in plain words.',
             steps: [
               'Brings machine, order, quality and cost data together, and fixes names that don’t match',
@@ -710,7 +641,7 @@ export const manufacturing: IndustryContent = {
       { name: 'MES and quality', text: 'Reads progress, test results and scrap for each order' },
       { name: 'Drawings and design', text: 'Reads drawings, 3D models and parts lists, with every version' },
       { name: 'Warehouse', text: 'Reads stock, deliveries and storage places' },
-      { name: 'Cameras', text: 'Reads pictures from the line' },
+      { name: 'Cameras', text: 'Reads pictures from the line, the dock and the shelves' },
     ],
   },
   data: {
@@ -720,7 +651,7 @@ export const manufacturing: IndustryContent = {
       {
         region: 'Europe',
         law: 'AI Act',
-        text: 'We check early whether your AI counts as high risk, for example when it is part of a machine’s safety function.',
+        text: 'We check early whether your AI counts as high risk, for example in a machine’s safety function or in measuring people’s work.',
       },
       {
         region: 'Europe',
@@ -785,22 +716,10 @@ export const manufacturing: IndustryContent = {
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
       {
-        kind: 'device',
-        need: 'Our hardware works. The software is behind.',
-        answer: 'We build the app, the cloud and the AI around your sensor, robot or machine, so customers buy the answers and not only the device.',
-        link: { label: 'Build the product around it', route: 'product-engineering' },
-      },
-      {
         kind: 'demo',
         need: 'Our AI works in the demo, but not in a real plant.',
         answer: 'Dust, bad light, old machines and missing data break most demos. We train on real conditions, build the data pipelines, and make the AI run on site when the internet is down.',
         link: { label: 'Improve your AI', route: 'ai-engineering' },
-      },
-      {
-        kind: 'team',
-        need: 'We need engineers who understand factories.',
-        answer: 'AI, product and data engineers join your team and work in your tools. The first standup is within five business days, and you can scale up or down as you grow.',
-        link: { label: 'Add engineers', route: 'remote-teams' },
       },
       {
         kind: 'live',
@@ -855,7 +774,7 @@ export const manufacturing: IndustryContent = {
       {
         q: 'What is a digital twin, and do we need one?',
         a: 'It is a computer model of a machine or a line that is kept up to date with real data, so you can try a change there first. It pays off when a wrong decision is expensive, such as a new layout or an extra shift. If you don’t yet know your real cycle times and stops, start by recording those.',
-        link: { label: 'See the digital twin use cases', hash: 'use-cases' },
+        link: { label: 'See the digital twin use case', hash: 'use-digital-twin' },
       },
       {
         q: 'We make many products in small batches. Can AI work?',
@@ -868,29 +787,12 @@ export const manufacturing: IndustryContent = {
       },
       {
         q: 'How do we get operators and the works council on board?',
-        a: 'Early, and in person. We show what the system records, what it doesn’t and who can see it. Cameras look at parts, not at people, unless the use case is safety, and then faces are blurred. A tool that saves operators from typing usually gets support faster than one that watches them.',
+        a: 'Early, and in person. We show what the system records, what it doesn’t and who can see it. Cameras look at the part, the station and the step. We blur faces, and we never score individual people. A tool that saves operators from typing usually gets support faster than one that watches them.',
       },
       {
         q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many machines or systems we connect, whether cameras or sensors are needed, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. Hardware is bought by you or your supplier.',
         link: { label: 'See usual AI project costs in India', route: 'guide-ai-implementation-cost-india' },
-      },
-      {
-        q: 'What if we stop working with you?',
-        a: 'You keep the code, the documentation and the test cases, and the system runs in your accounts or in your plant. Your own team or another supplier can take it over, and we help with the handover.',
-      },
-      {
-        q: 'We are an industrial tech startup. Do you build the product, or join our team?',
-        a: 'Either. We can take the first version from design to launch, or add engineers who work in your tools and report to you. The code and the IP are yours. When you sign larger customers, we can also set the product up at each plant.',
-        link: { label: 'See how we help founders', hash: 'founders' },
-      },
-      {
-        q: 'Our device is sold in Europe. What changed in 2026?',
-        a: 'Since 11 September 2026 you must report actively exploited security holes and serious incidents, with a first alert within 24 hours. Since 12 September, new connected products must also let users get at the data they produce. Most other security duties follow in December 2027. We build logging, updates and data access into the product, and your lawyer confirms the details.',
-        link: {
-          label: 'Read a legal summary',
-          href: 'https://www.faegredrinker.com/en/insights/publications/2026/9/september-2026-eu-compliance-deadlines-for-connected-product-manufacturers',
-        },
       },
     ],
   },
