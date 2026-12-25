@@ -141,8 +141,6 @@
     c.querySelector('button').addEventListener('click', function () {
       var open = !c.classList.contains('on');
       cards.forEach(function (x) { x.classList.toggle('on', x === c && open); x.querySelector('button').setAttribute('aria-expanded', x === c && open); });
-      /* a longer card closing above can carry this one off the top of the screen */
-      if (open) setTimeout(function () { var t = c.getBoundingClientRect().top; if (t < 84) scrollBy({ top: t - 92, behavior: m.still ? 'auto' : 'smooth' }); }, m.still ? 0 : 580);
     });
   });
   var pricing = RK.pop($('obp')), plan = $('hmO'), sides = $$('.rk-sw button', plan);

@@ -3,12 +3,12 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact bb979b53-7c49-4949-a6f5-a9eee4d80b06.
  */
-import type { PageContent } from '@/content/types';
+import type { PageContent, Question } from '@/content/types';
 
 export const content = {
   meta: {
     title: "Life at Rokkun",
-    description: "What it is like to work at Rokkun: an open-plan engineering studio in Bengaluru, four habits every team shares, a sample week, research time and mentors, festival days and cricket nights, and the basics we look after.",
+    description: "What it is like to work at Rokkun: an engineering studio in Bengaluru, the habits every team shares, a sample week, research time, mentors and cricket nights.",
   },
   sections: {
     top: {
@@ -176,3 +176,15 @@ export const content = {
     },
   },
 } as const satisfies PageContent;
+
+/** The questions and answers, drawn by src/components/shared/FaqList.tsx. */
+export const questions: Question[] = [
+  { q: 'Where will I work?', a: 'Most roles work from our engineering office in Bengaluru, alongside the rest of the studio. Some roles allow days from home; each job post says which.', link: { label: 'See open roles', to: 'careers' } },
+  { q: 'What hours do teams keep?', a: 'Hours are flexible. Many teams overlap a few hours a day with clients in the US, UK, Europe or Australia, so each team agrees a working window that covers it.', link: { label: 'See a sample week', to: '#week' } },
+  { q: 'Will I work directly with clients?', a: 'Yes. Engineers join client standups and demos, and talk to the people who use what they build.', link: { label: 'How we work with clients', to: 'how-we-work' } },
+  { q: 'Do I need AI experience to join?', a: 'No. Many of our engineers learned AI here, through the research lab, mentoring and the AI literacy programmes, working beside engineers already in AI and ML.', link: { label: 'How people learn here', to: '#grow' } },
+  { q: 'How does mentoring work?', a: 'Each new joiner is paired with a senior engineer, who reviews your work with you, helps you plan your growth and points you to the right projects.', link: { label: 'Read about mentors', to: '#grow' } },
+  { q: 'How do you keep code quality high?', a: 'Peer review, SOLID principles and automated tests on every engagement. AI coding agents draft code and tests; an engineer owns every review.', link: { label: 'The four habits', to: '#habits' } },
+  { q: 'What does the hiring process look like?', a: 'Each job post lists its steps. You meet the engineers you would work with before you decide.', link: { label: 'See open roles', to: 'careers' } },
+  { q: 'What happens on festival days?', a: 'We celebrate at the office: marigolds, lights, traditional clothes and a team photo.', link: { label: 'See the photos', to: '#moments' } },
+];

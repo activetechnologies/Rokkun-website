@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact 36029ea4-c628-47ec-bf39-0da4e2950b80.
  */
-import type { PageContent, StartupOfferContent, ToolArea } from '@/content/types';
+import type { PageContent, StartupOfferContent } from '@/content/types';
 
 export const content = {
   meta: {
@@ -59,7 +59,6 @@ export const content = {
       cloudCost: "Cloud cost",
       yourCloudBillIs: "Your cloud bill is runway. Most of the waste hides in six places.",
       companiesEstimate29Of: "Companies estimate 29% of their cloud spend is wasted, and in 2026 that share rose for the first time in five years as AI spend grew. For a startup, that is months of runway. These are the six places we look first.",
-      ofCloudSpendIs: "of cloud spend is wasted, by companies’ own estimate",
       monthlyCloudBill: "Monthly cloud bill",
       securityQuestions: "Security questions",
       testEnvironmentsRunningAll: "Test environments running all night",
@@ -388,95 +387,3 @@ export const offer = {
     { lead: "Need the product built as well?", name: "Product and software engineering", to: "product-engineering" },
   ],
 } as const satisfies StartupOfferContent;
-
-/** Technologies on phones: each area with its open source and its commercial tools. */
-export const stack = [
-  { name: "Cloud platforms", text: "Where your product runs", open: [], paid: ["AWS", "Google Cloud", "Azure", "Cloudflare", "Vercel", "Render", "Fly.io"] },
-  { name: "Infrastructure as code", text: "Every resource defined, reviewed and repeatable", open: ["OpenTofu", "Pulumi", "AWS CDK", "Ansible", "Terragrunt"], paid: ["Terraform"] },
-  { name: "CI/CD and releases", text: "Build, test, deploy and roll back", open: ["Argo CD", "Flux", "Argo Rollouts", "Unleash"], paid: ["GitHub Actions", "GitLab CI", "LaunchDarkly"] },
-  { name: "Containers and orchestration", text: "Packaging and running services", open: ["Docker", "Kubernetes", "Helm", "Karpenter", "KEDA"], paid: ["Amazon ECS", "Amazon EKS", "Google GKE", "Cloud Run"] },
-  { name: "Monitoring and on-call", text: "Logs, metrics, traces and alerts", open: ["OpenTelemetry", "Prometheus", "Grafana", "Loki"], paid: ["Sentry", "Datadog", "PagerDuty", "incident.io"] },
-  { name: "Security and compliance", text: "Access, secrets, scanning and audit", open: ["Trivy", "Checkov", "Open Policy Agent"], paid: ["HashiCorp Vault", "AWS Security Hub", "Vanta", "Drata"] },
-  { name: "AI infrastructure", text: "Serving models and LLM calls in production", open: ["vLLM", "Ray Serve", "LiteLLM", "Langfuse", "NVIDIA Triton"], paid: ["Amazon Bedrock", "Vertex AI", "Azure OpenAI"] },
-  { name: "Cost control", text: "Seeing and cutting the cloud bill", open: ["Kubecost", "Infracost", "OpenCost"], paid: ["AWS Cost Explorer", "Vantage"] },
-] as const satisfies ToolArea[];
-
-/** Six places in a cloud bill: q name, c what is happening, b how we fix it, p how it stays fixed, t tools, f why it matters, s source, u its address. */
-export const leaks = [
-  {
-    q: "Test environments running all night",
-    c: "Staging and preview environments sized like production and left on nights and weekends, when nobody uses them.",
-    b: [
-      "Environments that shut down outside working hours",
-      "Preview environments removed when the pull request closes",
-      "Staging sized for testing, not for production traffic",
-    ],
-    p: ["Schedules kept in code", "An owner tag on every environment"],
-    t: "Terraform · GitHub Actions · Karpenter",
-    f: "Used only in a 50-hour working week, a test environment sits idle for 118 of the week’s 168 hours.",
-    s: "",
-    u: "",
-  },
-  {
-    q: "Oversized servers and databases",
-    c: "Machines and databases picked on day one and never revisited, running at a fraction of their capacity.",
-    b: ["Rightsizing from real usage", "Autoscaling for traffic that rises and falls", "ARM machines where the code runs on them"],
-    p: ["A monthly rightsizing report", "Usage alerts per service"],
-    t: "AWS Compute Optimizer · Karpenter · KEDA",
-    f: "AWS Graviton (ARM) machines cost up to 20% less than comparable x86 machines.",
-    s: "AWS",
-    u: "https://aws.amazon.com/ec2/graviton/",
-  },
-  {
-    q: "GPUs and LLM calls nobody is watching",
-    c: "An AI experiment ends but the GPU machine keeps running, and every LLM call goes to the largest model whether it needs to or not.",
-    b: [
-      "Model serving that scales to zero when idle",
-      "Spot capacity for training and batch jobs",
-      "LLM calls routed to the cheapest model that passes your tests",
-    ],
-    p: ["Budget alerts per project", "Cost per request on every AI feature"],
-    t: "vLLM · LiteLLM · Kubecost",
-    f: "An idle GPU bills the same per hour as a busy one. AI spend is what pushed cloud waste up again in 2026.",
-    s: "Flexera 2026",
-    u: "https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows",
-  },
-  {
-    q: "Data transfer nobody planned for",
-    c: "Traffic between zones, regions and the internet, billed per gigabyte and hidden under network charges.",
-    b: [
-      "Services that talk often kept in the same zone",
-      "A CDN in front of images, video and downloads",
-      "Private endpoints in place of paid gateways",
-    ],
-    p: ["Network cost shown per service", "A review before any new region"],
-    t: "Cloudflare · Amazon CloudFront · VPC endpoints",
-    f: "A NAT gateway charges for every gigabyte it processes, on top of data transfer, so a busy service can quietly cost more in traffic than in servers.",
-    s: "AWS",
-    u: "https://aws.amazon.com/vpc/pricing/",
-  },
-  {
-    q: "Logs and backups kept forever",
-    c: "Every log line, snapshot and old backup stored at full price, long after anyone needs it.",
-    b: ["Retention set per type of log", "Older data moved to cheaper storage", "Orphaned snapshots and disks deleted"],
-    p: ["Lifecycle rules kept in code", "A monthly clean-up check"],
-    t: "Amazon S3 lifecycle · Grafana Loki · AWS Backup",
-    f: "CloudWatch keeps logs forever unless someone sets a retention period, so the bill grows every month even when traffic does not.",
-    s: "AWS",
-    u: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html",
-  },
-  {
-    q: "Full price for steady usage",
-    c: "Usage that runs every hour of every month, billed at on-demand rates, with startup credits left unclaimed.",
-    b: [
-      "Savings plans or committed use for the steady part",
-      "Spot capacity for work that can be interrupted",
-      "Startup credit programmes applied for and tracked",
-    ],
-    p: ["Commitments reviewed every quarter", "Credits tracked against their expiry"],
-    t: "AWS Savings Plans · Google Cloud committed use · Vantage",
-    f: "Savings Plans cost up to 72% less than on-demand and Spot up to 90% less. Credits run up to $200,000 on AWS Activate and up to $350,000 on Google Cloud for AI startups.",
-    s: "AWS, Google Cloud",
-    u: "https://aws.amazon.com/savingsplans",
-  },
-];

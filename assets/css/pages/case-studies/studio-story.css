@@ -107,7 +107,6 @@ html body section.st-quiet+section .sep{display:none}
 html body main section.ks-who{padding:72px 0}.ks-who .ks-w{z-index:1;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .ks-who h2{margin:0;font:500 36px/1.15 var(--sg);letter-spacing:-.035em;color:#172C50}.ks .ks-who p{margin-top:8px;font:400 16px/1.5 Inter,Arial,sans-serif}
 .ks .ks-who .ks-ask{flex:none;height:56px;padding:0 20px;gap:16px}.ks-who .ks-bar i{width:72px;height:16px}.ks-who .ks-bar i+i{width:44px}.ks-who .ks-ask-t{font-size:16px}
-.ks-next-h{white-space:nowrap;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}html body main .ks-next-h .eb{margin:0!important}
 
 /* the phone */
 .ks-app{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -191,7 +190,7 @@ html body main section.ks-who{padding:56px 0}.ks-who .ks-w{flex-direction:column
 .ks-calls li{grid-template-columns:1fr;gap:12px;padding:20px 0}.ks-calls p{margin-top:4px}
 .ks-lay li{grid-template-columns:88px minmax(0,1fr);column-gap:16px;padding-right:16px}
 }
-@media (max-width:374px){.ks-app #ks-view{padding:24px 12px}.ks-next-h{flex-wrap:wrap;gap:8px}}
+@media (max-width:374px){.ks-app #ks-view{padding:24px 12px}}
 
 .ks-id dd li+li{margin-top:8px}
 /* the offerings: each row is the way to its page */
@@ -236,13 +235,42 @@ html body main .ks-nums-e{margin:0 0 16px!important}
 .ks-ch-l{position:static;display:block;width:auto;height:auto;clip-path:none;margin-bottom:4px;font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#56627A}.ks-ch p+p .ks-ch-l{color:#143DB2}}
 @media (max-width:640px){.ks .ks-nums[data-n="2"]{grid-template-columns:1fr}.ks-how .ks-pic{height:380px}.ks-ch li p{padding:16px 20px}}
 
-/* the written story: the idea behind the project stays beside the text while it is read */
-.ks-txt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
-.ks-txt>div{grid-area:1/2}
-.ks .ks-txt-i{grid-area:1/1;position:sticky;top:120px;padding:4px 0 8px 24px;border-left:2px solid #386AF8;font:500 24px/1.35 var(--sg);letter-spacing:-.025em;color:#143DB2;text-wrap:pretty}
-.ks-txt-i small{display:block;margin-bottom:8px;font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#56627A}
+/* the project in short: the start and the idea on the left, the rest in rows that open, one at a time */
+.ks-txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:32px 72px;align-items:start}
 .ks .ks-txt-o{font:500 24px/1.4 var(--sg);letter-spacing:-.025em;color:#172C50;text-wrap:pretty}
-.ks .ks-txt h3{margin:40px 0 8px;font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:#172C50}
-.ks .ks-txt h3+p{max-width:640px;font:400 16px/1.65 Inter,Arial,sans-serif;color:#4A5872;text-wrap:pretty}
-@media (max-width:980px){.ks-txt{grid-template-columns:minmax(0,1fr);gap:40px}.ks-txt>div,.ks .ks-txt-i{grid-area:auto}.ks .ks-txt-i{position:static}}
-@media (max-width:640px){.ks .ks-txt-o,.ks .ks-txt-i{font-size:20px}.ks .ks-txt h3{margin-top:32px}}
+.ks .ks-txt-i{grid-area:2/1;padding:4px 0 4px 20px;border-left:2px solid #386AF8;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-wrap:pretty}
+.ks-txt-i small{display:block;margin-bottom:4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
+.ks-rows{grid-area:1/2/3/3;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--ln)}
+.ks-rows li{border-top:1px solid var(--ln)}
+.ks .ks-rows h3{margin:0;font:inherit}
+.ks-rows button{display:flex;align-items:center;gap:16px;width:100%;min-height:80px;padding:16px;border:0;background:none;text-align:left;font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:#172C50;cursor:pointer;transition:background .3s,color .3s}
+.ks-rows button span{flex:1;text-wrap:balance}
+.ks-rows i{position:relative;flex:none;width:36px;height:36px;background:#EAF0FF}
+.ks-rows i::before,.ks-rows i::after{content:"";position:absolute;left:12px;top:17px;width:12px;height:2px;background:#143DB2;transition:transform .4s var(--E)}
+.ks-rows i::after{transform:rotate(90deg)}.ks-rows [aria-expanded=true] i::after{transform:none}
+.ks-rows button:is(:focus-visible,[aria-expanded=true]){color:#143DB2}
+@media (hover:hover){.ks-rows button:hover{background:#F1F6FF;color:#143DB2}}
+.ks-rows li>div{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--E),visibility 0s .4s}
+.ks-rows li.on>div{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.ks .ks-rows li>div p{overflow:hidden;min-height:0;padding:0 68px 0 16px;font:400 16px/1.6 Inter,Arial,sans-serif;color:#4A5872;text-wrap:pretty}
+.ks-rows li>div p::after{content:"";display:block;height:24px}
+/* phones: the shared script for rows (ds/st-rows.js) moves them, so the height changes at once */
+@media (max-width:980px){.ks-rows li>div{transition:none}.ks-txt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:24px}.ks .ks-txt-i,.ks-rows{grid-area:auto}.ks-rows button{min-height:64px;padding:12px 0}.ks .ks-rows li>div p{padding:0 16px 0 0}}
+@media (max-width:640px){.ks .ks-txt-o{font-size:20px}.ks-rows button{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.ks-rows *,.ks-rows *::before,.ks-rows *::after{transition:none!important}}
+
+/* the next story is another page: a light blue band from edge to edge with arrows that point on, its picture cut by the lower edge */
+html body main section.ks-door{padding:72px 0 0;overflow:hidden;background:#E4EDFF!important}
+.ks-door-p{position:absolute;inset:0 0 0 -96px;background:linear-gradient(90deg,rgba(143,176,255,0) 42%,rgba(143,176,255,.34));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='144'%3E%3Cpath d='M0 0h28l48 72-48 72H0l48-72z'/%3E%3C/svg%3E") 0 0/96px 144px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='144'%3E%3Cpath d='M0 0h28l48 72-48 72H0l48-72z'/%3E%3C/svg%3E") 0 0/96px 144px}
+@media (prefers-reduced-motion:no-preference){.ks-door-p{animation:ks-on 24s linear infinite}@keyframes ks-on{to{transform:translateX(96px)}}}
+.ks-door .ks-w{z-index:1;display:grid;grid-template-columns:minmax(0,14fr) minmax(0,11fr);column-gap:40px}
+.ks-next-h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:48px;white-space:nowrap}
+html body main .ks-door .ks-next-h .eb{margin:0!important}
+.ks .ks-door :is(.ks-door-t,.ks-m span){color:#3D4C68}
+.ks-door-b{padding-bottom:72px}
+html body main .ks-door h3{margin:12px 0 0!important;font:500 40px/1.12 var(--sg)!important;letter-spacing:-.035em!important;text-wrap:balance}
+.ks .ks-door-t{max-width:28em;margin:20px 0 32px;font:400 16px/1.55 Inter,Arial,sans-serif;text-wrap:pretty}
+.ks-door .ks-pic{align-self:end;height:420px;background:none}.ks-door .ks-pic::after{display:none}
+@media (hover:hover){.ks-door:has(.btn:hover) .shot>*{transform:translateY(-8px)}}
+@media (max-width:980px){.ks-door-p{background:linear-gradient(180deg,rgba(143,176,255,0) 40%,rgba(143,176,255,.4) 75%)}html body main section.ks-door{padding-top:48px}.ks-door .ks-w{grid-template-columns:minmax(0,1fr)}.ks-next-h{flex-wrap:wrap;margin-bottom:32px}.ks-door-b{padding-bottom:0}html body main .ks-door h3{font-size:36px!important}.ks .ks-door-t{margin:16px 0 24px}.ks-door .ks-pic{height:300px}}
+@media (max-width:640px){html body main .ks-door h3{font-size:32px!important}}

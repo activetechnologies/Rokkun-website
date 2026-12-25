@@ -76,7 +76,7 @@ export function Head({ eyebrow, title, lead, id }: { eyebrow: string; title: str
   );
 }
 
-/** The written story of the project, in words only: how it began, what we engineered and why. The idea behind it stays beside the text while it is read. */
+/** The project in short: what it was about and the idea behind it. The rest of the story waits in three rows that open. */
 export function About({ id }: { id: ArtId }) {
   const t = texts[id];
   return (
@@ -84,10 +84,15 @@ export function About({ id }: { id: ArtId }) {
       <div className="ks-w">
         <Head eyebrow={textLabels.eyebrow} title={t.title} />
         <div className="ks-txt">
-          <div>
-            <p className="ks-txt-o">{t.open}</p>
-            {t.parts.map(([n, x]) => <div key={n}><h3>{n}</h3><p>{x}</p></div>)}
-          </div>
+          <p className="ks-txt-o">{t.open}</p>
+          <ul className="ks-rows">
+            {t.parts.map(([n, x], i) => (
+              <li key={n}>
+                <h3><button type="button" aria-expanded="false" aria-controls={`ks-p${i}`}><span>{n}</span><i className="ks-rows-x" aria-hidden="true" /></button></h3>
+                <div id={`ks-p${i}`}><p>{x}</p></div>
+              </li>
+            ))}
+          </ul>
           <p className="ks-txt-i"><small>{textLabels.idea}</small>{t.idea}</p>
         </div>
       </div>
@@ -129,7 +134,7 @@ export function Offers({ item, plain }: { item: CaseItem; plain?: boolean }) {
   );
 }
 
-/** After the story: the name request in one line, then the next story. */
+/** After the story: the name request in one line, then a light blue band with a pattern that is the door to the next story, so it never reads as part of this one. */
 export function End({ t, item, next }: { t: Record<string, string>; item: CaseItem; next: ArtId }) {
   const n = caseById(next);
   return (
@@ -141,11 +146,17 @@ export function End({ t, item, next }: { t: Record<string, string>; item: CaseIt
           <AskWho item={item} />
         </div>
       </section>
-      <section className="sec ks-next" id="next">
-        <span className="sep" aria-hidden="true" />
+      <section className="sec ks-door" id="next">
+        <i className="ks-door-p" aria-hidden="true" />
         <div className="ks-w">
           <div className="ks-next-h"><p className="eb">{t.next}</p><Go to={href('case-studies')}>{t.all}</Go></div>
-          <Card x={n} full />
+          <div className="ks-door-b">
+            <p className="ks-m">{n.industry}<span>{n.client === 'enterprise' ? c.list.forEnterprise : c.list.forStartup}</span></p>
+            <h3>{n.title}</h3>
+            <p className="ks-door-t">{n.text}</p>
+            <a href={href(n.route!)} className="btn"><span className="btn-lb">{c.list.read}</span><Arrow /></a>
+          </div>
+          <div className="ks-pic" aria-hidden="true"><Shot id={n.id} /></div>
         </div>
       </section>
     </>

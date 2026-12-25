@@ -15,7 +15,7 @@ export const facts = {
 export const company = {
   name: 'Rokkun',
   legalName: 'Rokkun Systems Private Limited',
-  url: 'https://www.rokkun.io',
+  url: 'https://rokkun.io',
   phone: '+919886873001',
   phoneDisplay: '+91 98868 73001',
   /** The site's phone number everywhere (Akshay, 23 Dec 2026). WhatsApp uses the same number. */

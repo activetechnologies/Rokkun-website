@@ -11,15 +11,6 @@ export const phoneWords = {
   onicx: 'Rokkun ONICX™',
   seeLayers: 'See all the layers',
   onicxNote: 'One request runs bottom to top through the layers that are built',
-  /** What we build, on the For tech startups pages. */
-  whatWeBuild: 'What we build',
-  oftenBuiltWith: 'Often built with',
-  seeInside: 'See what is inside',
-  openSource: 'Open source',
-  commercial: 'Commercial',
-  stageDetails: 'What to build now, and what can wait',
-  trustModel: 'How we work with TrustModel',
-  moreQuestions: '{n} more questions',
   stages: [
     { letter: 'M', name: 'Measure', route: 'ai-strategy' },
     { letter: 'O', name: 'Organise', route: 'data-and-systems' },

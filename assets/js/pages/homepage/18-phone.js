@@ -49,7 +49,7 @@
       if (!phone.matches || k === open) return; open = k;
       part.forEach((p, i) => { p.s.classList.toggle('on', i === k); p.btn.setAttribute('aria-expanded', i === k); }); place();
       /* the chosen sheet may end up behind the header: the page follows it */
-      const y = tr.getBoundingClientRect().top + top(k), min = 80; if (y < min) scrollBy({ top: y - min, behavior: calm ? 'instant' : 'smooth' });
+      const y = tr.getBoundingClientRect().top + top(k), min = 80; if (y < min) RK.glide(y - min);
     }));
     measure(); document.fonts.ready.then(measure); phone.addEventListener('change', measure);
     /* only a new width matters: the browser's address bar changes the height while people scroll */
@@ -57,9 +57,38 @@
     requestAnimationFrame(() => requestAnimationFrame(() => tr.classList.add('ready')));
   }
 
-  /* The figures in Who we are and Why Rokkun: a phone has no hover, so a tap draws the line; it stays until another tap */
-  const facts = [...document.querySelectorAll('.say .gr>ul>li,.why .fx>li')];
-  document.addEventListener('click', e => { if (phone.matches) { const hit = e.target.closest('.say .gr>ul>li,.why .fx>li'); facts.forEach(x => x.classList.toggle('tap', x === hit)); } });
+  /* A finger on a card goes to the next or the previous choice, as on the MOVE pages (st-phone.js): the card's words follow it, and at the
+     first and the last one they give way a little and come back */
+  const finger = (box, tabs, now, held, line = () => {}) => RK.swipe(box, {
+    move: dx => {
+      const k = now(), stuck = dx > 0 ? !k : k === tabs.length - 1, by = stuck ? dx * .2 : dx;
+      held().forEach(x => { x.style.translate = by + 'px 0'; }); if (!calm) line(k - (stuck ? 0 : Math.max(-1, Math.min(1, dx / box.offsetWidth))), true);
+    },
+    end: step => {
+      const k = now(), to = tabs[k + step], go = step && to; line(k, false);
+      held().forEach(x => { const by = parseFloat(x.style.translate) || 0; x.style.translate = ''; if (!calm) x.animate([{ translate: by + 'px 0' }, { translate: go ? `${-step * 60 + by}px 0` : '0 0' }], { duration: go ? 140 : 320, easing: ease }); });
+      if (go) to.click();
+    },
+  });
+  if (list && phone.matches) {
+    const letters = [...ent.querySelectorAll('.mwn button')];
+    finger(list, letters, () => letters.findIndex(b => b.getAttribute('aria-current') === 'true'), () => [...list.querySelectorAll('.vis .mwi>*')], (k, on) => { ent.classList.toggle('drag', on); ent.style.setProperty('--k', k); });
+  }
+  const cases = document.querySelector('.cfm');
+  if (cases && matchMedia('(max-width:980px)').matches) {
+    const names = [...cases.querySelectorAll('.pg button')];
+    finger(cases.querySelector('.fr'), names, () => names.findIndex(b => b.classList.contains('on')), () => [...cases.querySelectorAll('.se.vis .zm,.se.vis .tx')]);
+  }
+
+  /* Why Rokkun: the four reasons are cards to swipe, as on the MOVE pages; a line under them shows where you are */
+  const why = document.querySelector('.wyl');
+  if (why) {
+    const bar = document.createElement('p'), run = document.createElement('i'); bar.className = 'wyb'; bar.setAttribute('aria-hidden', 'true'); bar.append(run); why.after(bar);
+    let due = 0;
+    const draw = () => { due = 0; const p = why.scrollLeft / Math.max(1, why.scrollWidth - why.clientWidth); run.style.transform = `translate3d(${Math.min(1, Math.max(0, p)) * (why.children.length - 1) * 100}%,0,0)`; };
+    why.addEventListener('scroll', () => { due ||= requestAnimationFrame(draw); }, { passive: true });
+    const reach = () => { why.tabIndex = phone.matches ? 0 : -1; }; reach(); phone.addEventListener('change', reach);
+  }
 
   /* Entrances. Every headline comes up word by word, then its lead line and link; rows and cards follow as they are reached.
      Each plays once. What follows the scroll itself is in the CSS (animation-timeline), so the browser can run it on its own */
@@ -79,7 +108,7 @@
     const add = (x, parts, play) => { if (x.getBoundingClientRect().top < innerHeight) return; parts.forEach(hide); jobs.set(x, n => { parts.forEach(show); play(n); }); io.observe(x); };
     all('section h2').forEach(h => { const s = h.closest('section'), before = s.querySelector('.k'), after = [...s.querySelectorAll('.st-lead,.csh a.lk,.wyh a.lk,.top a.lk,.nxr .btn')], w = words(h);
       add(h, [h, before, ...after], () => { up(before, 0, 16, 600); w.forEach((x, i) => word(x, 60 + i * 55)); after.forEach((x, i) => up(x, 260 + w.length * 30 + i * 100)); }); });
-    all('.wall .sg-l,.ent .obl,.wyl li>*,.fx li>*,.cs .pg').forEach(x => add(x, [x], n => up(x, n * 80)));
+    all('.wall .sg-l,.ent .obl,.wyl,.fx li>*,.cs .pg').forEach(x => add(x, [x], n => up(x, n * 80)));
     /* MOVE: the open step's words arrive one after another with the card */
     all('.mwc').forEach(c => { const p = [...c.querySelectorAll('.vis :is(h3,.mwt,.mwd li,.mwg)')]; add(c, [], () => p.forEach((x, i) => up(x, 80 + i * 70, 32))); });
     all('.inp a').forEach(a => { const p = [a.querySelector('.ina'), a.querySelector('.int')]; add(a, p, n => { p.forEach((x, i) => x.animate([{ opacity: 0, transform: `translate3d(${i ? 40 : -24}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 850, delay: n * 90 + i * 70, easing: ease, fill: 'backwards' })); }); });

@@ -3,12 +3,12 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact dd17652e-1402-4a22-9f91-f010092e75ce.
  */
-import type { PageContent, StartupOfferContent, ToolArea } from '@/content/types';
+import type { PageContent, StartupOfferContent } from '@/content/types';
 
 export const content = {
   meta: {
     title: "Product and software engineering for tech startups · Rokkun",
-    description: "Rokkun builds, scales and re-engineers startup products: web, mobile and backend, with AI built in where it pays, and senior engineers accountable for every release.",
+    description: "Rokkun builds, scales and re-engineers startup products: web, mobile and backend, with AI where it pays. Senior engineers are accountable for every release.",
   },
   sections: {
     top: {
@@ -659,129 +659,3 @@ export const offer = {
     { lead: "Need the design too?", name: "Design and UX", to: "#design" },
   ],
 } as const satisfies StartupOfferContent;
-
-/** Technologies on phones: each area with its open source and its commercial tools. */
-export const stack = [
-  { name: "Web front end", text: "Fast, accessible web apps and portals", open: ["React", "Next.js", "TypeScript", "Vue", "Angular", "Tailwind CSS", "Storybook", "Workbox for PWAs"], paid: ["Vercel"] },
-  { name: "Mobile", text: "iOS and Android, native or cross-platform", open: ["Swift", "Kotlin", "React Native", "Flutter", "Expo"], paid: ["Firebase", "App Store Connect", "Google Play Console"] },
-  { name: "Backend and APIs", text: "Services, APIs and business logic", open: ["Node.js", "NestJS", "Python", "FastAPI", "Django", "Go", "Java and Spring Boot", ".NET", "GraphQL"], paid: [] },
-  { name: "Data and storage", text: "Databases, caching and search", open: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "Prisma"], paid: ["Supabase", "DynamoDB"] },
-  { name: "Real-time and messaging", text: "Live updates, events and background jobs", open: ["WebSockets", "Kafka", "RabbitMQ", "Temporal"], paid: ["Amazon SQS", "Pusher"] },
-  { name: "Payments and integrations", text: "Money, messages, maps and partners", open: [], paid: ["Stripe", "Razorpay", "Adyen", "Plaid", "Twilio", "SendGrid", "Google Maps Platform", "Auth0"] },
-  { name: "AI in the product", text: "Models and tooling for AI features", open: ["Llama", "LangGraph", "pgvector", "MCP"], paid: ["OpenAI", "Anthropic Claude", "Google Gemini"] },
-  { name: "Cloud and DevOps", text: "Where it runs and how it ships", open: ["Docker", "Kubernetes", "Terraform"], paid: ["AWS", "Google Cloud", "Azure", "AWS Lambda", "Cloudflare Workers", "GitHub Actions"] },
-  { name: "Testing", text: "Checks on every change", open: ["Jest", "Vitest", "Playwright", "Cypress", "Pytest", "k6", "SonarQube"], paid: ["covlant.ai", "BrowserStack"] },
-  { name: "Monitoring and security", text: "Errors, speed, uptime and safety", open: ["OpenTelemetry", "Grafana", "PostHog", "OWASP ZAP", "Vault"], paid: ["Sentry", "Datadog", "Snyk"] },
-] as const satisfies ToolArea[];
-
-/** What we build, part by part: l layer, li its number, n name, b what we build, a where AI helps, h and t the way on. */
-export const layers = [
-  {
-    l: "What users touch",
-    li: 0,
-    n: "Web app",
-    b: "Responsive web apps and portals in React and Next.js that work on every screen size, and progressive web apps that install and work offline. Built from a design system, so new screens take days.",
-    a: "AI drafts components and tests from the designs; an engineer reviews each one.",
-    h: "#design",
-    t: "Design and UX",
-  },
-  {
-    l: "What users touch",
-    li: 0,
-    n: "Mobile app",
-    b: "iOS and Android apps, native or cross-platform with React Native or Flutter, with offline use, push notifications and store releases. If your users don’t need to find you in an app store, a web app they can install on their phone often does the job at lower cost.",
-    a: "AI writes device test scripts and release notes, so each release goes out sooner.",
-    h: "",
-    t: "",
-  },
-  {
-    l: "What users touch",
-    li: 0,
-    n: "Back office",
-    b: "The tools your own team runs the business on: approvals, support, refunds, content and reporting.",
-    a: "Internal screens generated from your data model, then tightened by an engineer.",
-    h: "",
-    t: "",
-  },
-  {
-    l: "Product logic",
-    li: 1,
-    n: "APIs and backend",
-    b: "Documented APIs and services in Node.js, Python, Go or Java. Most startups should begin with a modular monolith; we split out microservices or serverless functions only when scale or team size calls for it.",
-    a: "AI drafts endpoints, contracts and tests from the spec; an engineer owns the design.",
-    h: "",
-    t: "",
-  },
-  {
-    l: "Product logic",
-    li: 1,
-    n: "SaaS foundations",
-    b: "Sign-in, teams, roles, multi-tenancy, subscriptions and usage billing: the parts every product needs and no customer pays extra for.",
-    a: "Proven building blocks, adapted by AI to your model and checked by an engineer.",
-    h: "",
-    t: "",
-  },
-  {
-    l: "Product logic",
-    li: 1,
-    n: "AI features",
-    b: "Assistants, agents, search and recommendations built into your product, with the permissions and pricing you already have.",
-    a: "This is the AI itself, so it is tested on your real data before release.",
-    h: "ai-engineering.html",
-    t: "AI engineering",
-  },
-  {
-    l: "Data and connections",
-    li: 2,
-    n: "Data and storage",
-    b: "Schemas, databases and caching that stay fast as you grow, plus the events and analytics your team decides on.",
-    a: "AI suggests indexes and spots slow queries; an engineer decides what changes.",
-    h: "data-engineering.html",
-    t: "Data engineering",
-  },
-  {
-    l: "Data and connections",
-    li: 2,
-    n: "Integrations",
-    b: "Stripe and other payment providers, maps, messaging, CRMs and partner APIs, with retries and clear errors when a third party fails.",
-    a: "AI reads the partner’s API docs and drafts the client and its tests.",
-    h: "",
-    t: "",
-  },
-  {
-    l: "Data and connections",
-    li: 2,
-    n: "Real-time",
-    b: "Live tracking, chat, notifications and sync that keep working on a weak signal.",
-    a: "AI generates the edge cases: dropped connections, duplicates and late messages.",
-    h: "",
-    t: "",
-  },
-  {
-    l: "Ship and run",
-    li: 3,
-    n: "Cloud and CI/CD",
-    b: "Infrastructure as code, preview environments and one-click releases, so shipping is routine, not an event.",
-    a: "AI drafts pipeline and infrastructure changes; an engineer reviews and applies them.",
-    h: "devops-cloud-engineering.html",
-    t: "DevOps and cloud engineering",
-  },
-  {
-    l: "Ship and run",
-    li: 3,
-    n: "Testing",
-    b: "Unit, API and end-to-end tests that run on every change, so speed never costs reliability.",
-    a: "AI writes most test cases; engineers decide what must never break.",
-    h: "qa-engineering.html",
-    t: "QA engineering",
-  },
-  {
-    l: "Ship and run",
-    li: 3,
-    n: "Security",
-    b: "Secure defaults, secrets, encryption and audit trails, with the groundwork for SOC 2, HIPAA or PCI when your buyers ask.",
-    a: "AI scans every change for known weaknesses; an engineer clears each finding.",
-    h: "",
-    t: "",
-  },
-];

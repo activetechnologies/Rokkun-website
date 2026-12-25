@@ -51,7 +51,8 @@ function glide(i,jump){var p=pins[i],w=world.offsetWidth,h=world.offsetHeight,fw
 function pickOffice(i){at=i;tabs.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});of.forEach(function(e,k){e.classList.toggle('on',k===i)});if(small.matches)pins.forEach(function(p,k){p.classList.toggle('on',k===i)});glide(i);
  if(!RM&&small.matches)of[i].animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'})}
 tabs.forEach(function(b,i){b.addEventListener('click',function(){pickOffice(i)})});
-[frame,$('#ctOfs')].forEach(function(e){var x0=0,y0=0;e.addEventListener('touchstart',function(v){x0=v.touches[0].clientX;y0=v.touches[0].clientY},{passive:true});
+/* the office cards take the shared swipe (ds/st-fold.js); a second one here would move two offices at once */
+[frame].forEach(function(e){var x0=0,y0=0;e.addEventListener('touchstart',function(v){x0=v.touches[0].clientX;y0=v.touches[0].clientY},{passive:true});
  e.addEventListener('touchend',function(v){var dx=v.changedTouches[0].clientX-x0,dy=v.changedTouches[0].clientY-y0,n=at+(dx<0?1:-1);if(small.matches&&Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(dy)&&pins[n])pickOffice(n)},{passive:true})});
 /* the first time it is seen, the map travels from the United States to Bengaluru */
 var seen=RM;glide(RM?0:2,true);

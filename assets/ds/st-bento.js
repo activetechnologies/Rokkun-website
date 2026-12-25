@@ -39,6 +39,8 @@ var CSS = String.raw`:host{display:block;font:400 16px/1.6 Inter,Arial,sans-seri
 .t:not(.open):hover .pm::before,.t:not(.open):hover .pm::after,.pm:focus-visible::before,.pm:focus-visible::after,.t.open .pm::before,.t.open .pm::after{background:#fff}
 .t.open .pm::after{transform:rotate(0)}
 .pm:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* it opens a drawer: an arrow up, as on every drawer (st-fold.css) */
+.pm[aria-haspopup]::before{left:13px!important;top:15px!important;width:9px!important;height:9px!important;margin:0!important;border:solid var(--blue);border-width:1.6px 0 0 1.6px;background:none!important;transform:rotate(45deg)!important}.pm[aria-haspopup]::after{content:none!important}
 
 /* closed boxes: the gradient line draws in along the top edge on hover */
 .t::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:0;background:var(--G);z-index:2;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
@@ -133,9 +135,7 @@ var CSS = String.raw`:host{display:block;font:400 16px/1.6 Inter,Arial,sans-seri
 .bg.focus>.t.open .x-c{margin-bottom:10px}
 .bg.focus>.t.open .x-nv{display:flex}
 @media (max-width:980px){.bg.focus{grid-template-columns:208px minmax(0,1fr);gap:0 16px}.bg.focus>.t.open{grid-template-columns:1fr;grid-template-rows:260px 1fr}.bg.focus>.t.open .t-x{display:flex}.bg.focus>.t.open .x-li .x-ul{margin-bottom:24px}.bg.focus>.t:not(.open) .t-o{display:none}.bg.focus>.t:not(.open) .t-tx{padding:0 12px}.bg.focus>.t:not(.open) .t-n{font-size:16px}.bg.focus>.t:not(.open)::after{left:12px;right:12px}.bg.focus>.t.open .t-x{padding:16px 24px 24px}}
-`;
-/* the sample screens alone: phone pages with their own card load only these (components/phone/startup.tsx) */
-var UI = String.raw`/* ---------- sample UI (site idiom: white cards, icon tiles, status tags, one navy element) ---------- */
+/* ---------- sample UI (site idiom: white cards, icon tiles, status tags, one navy element) ---------- */
 .sm{font-family:Inter,Arial,sans-serif;color:var(--ink)}
 .cd{background:#fff;border-radius:0;box-shadow:0 1px 2px rgba(23,44,80,.05),0 8px 24px rgba(23,44,80,.08)}
 .ic{flex:none;width:24px;height:24px;border-radius:0;background:#E9EFFE;display:grid;place-items:center}
@@ -166,8 +166,6 @@ svg.wire path{fill:none;stroke:#C9D2E1;stroke-width:1.2}
 svg.wire path.fl{stroke:#7FA6FB;stroke-dasharray:4 10;animation:fl 1.6s linear infinite}
 @keyframes fl{to{stroke-dashoffset:-28}}
 
-`;
-CSS += UI + String.raw`
 @media (max-width:980px){
 
  .bg{grid-template-columns:repeat(2,minmax(0,1fr))}.t.w{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
@@ -262,20 +260,6 @@ function cb(){return '<span class="cb"><svg viewBox="0 0 12 12">'+I.tick+'</svg>
 var X={};
 function loopT(run,every){var T=[];run(T);T.push(setInterval(function(){run(T)},every));return function(){T.forEach(function(t){clearInterval(t);clearTimeout(t)})}}
 var X = P.samples({ I: I, RM: RM, ic: ic, tg: tg, cb: cb, loopT: loopT });
-
-/* phone pages: the card stands in the page, with a place for each sample. Only the one in view plays */
-var places=[].slice.call(document.querySelectorAll('[data-sample]'));
-if(places.length){
- var FIRST=CSS.slice(0,CSS.indexOf('/* bento */'));
- places.forEach(function(box){var x=X[box.dataset.sample],r=box.attachShadow({mode:'open'}),panel=box.closest('.pk-p'),stop=null,near=false;
-  r.innerHTML='<style>'+FIRST+UI+(P.css||'')+'.at{position:absolute;left:50%;top:50%}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style><div class="at">'+x[0]+'</div>';
-  var at=r.querySelector('.at'),el=at.firstChild;
-  function fit(){var w=el.offsetWidth,h=Math.max(el.offsetHeight,getComputedStyle(el).overflow==='visible'?el.scrollHeight:0);if(w)at.style.transform='translate(-50%,-50%) scale('+Math.min(1.3,(box.clientWidth-32)/w,(box.clientHeight-32)/h).toFixed(3)+')'}
-  function play(){var on=near&&(!panel||panel.classList.contains('on'));if(on&&!stop&&x[3])stop=x[3](el)||function(){};else if(!on&&stop){stop();stop=null}}
-  new ResizeObserver(fit).observe(box);new ResizeObserver(fit).observe(el);fit();
-  new IntersectionObserver(function(es){near=es[es.length-1].isIntersecting;play()},{threshold:.3}).observe(box);
-  if(panel)new MutationObserver(play).observe(panel,{attributes:true,attributeFilter:['class']})});
- return}
 
 /* mount a sample; closed boxes share one scale so text is the same size in every box */
 var boxes=[];

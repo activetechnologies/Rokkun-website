@@ -42,5 +42,5 @@ export type StartupOfferContent = {
   links: readonly { lead: string; name: string; to: string }[];
 };
 
-/** One area of a page's technologies, for the phone layout. */
-export type ToolArea = { name: string; text: string; open: readonly string[]; paid: readonly string[] };
+/** A question of a page's FAQ. `to` is a route id, or a section of the same page ("#grow"). */
+export interface Question { q: string; a: string; link?: { label: string; to: string } }

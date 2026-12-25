@@ -66,7 +66,7 @@
     const choose = (k, follow = true) => {
       if (k === open) return; open = k;
       list.forEach((s, i) => { s.classList.toggle('on', i === k); btn[i].setAttribute('aria-expanded', i === k); }); place();
-      const y = box.getBoundingClientRect().top + top(k); if (follow && y < 80) scrollBy({ top: y - 80, behavior: calm ? 'instant' : 'smooth' });
+      const y = box.getBoundingClientRect().top + top(k); if (follow && y < 80) RK.glide(y - 80);
     };
     list.forEach((s, k) => s.addEventListener('click', () => choose(k)));
     box.classList.add('set'); measure(); document.fonts.ready.then(measure); addEventListener('load', measure);
@@ -75,29 +75,10 @@
     return { btn, choose };
   });
 
-  /* rows that open: one at a time in a list. The tapped row stays under the finger: the new places are set at once, and everything around it glides there from where it stood */
-  const around = x => { const out = []; for (let e = x; e && e !== document.body; e = e.parentElement) for (const s of e.parentElement.children) if (s !== e && s.getClientRects().length && !/fixed|sticky/.test(getComputedStyle(s).position)) out.push(s); return out; }; /* never the header or the chapter bar: they stand still on the screen */
-  all('[data-rows]').forEach(list => {
-    const rows = [...list.children].map(row => ({ row, b: row.querySelector('h3>button'), box: row.querySelector('.pk-ra') }));
-    let settle = () => {};
-    rows.forEach(me => me.b.addEventListener('click', () => {
-      settle();
-      const open = me.b.getAttribute('aria-expanded') !== 'true', shut = rows.filter(r => r.b.getAttribute('aria-expanded') === 'true');
-      const things = [...rows.map(r => r.row), ...around(list)], was = things.map(x => x.getBoundingClientRect().top);
-      const set = (r, on) => { r.b.setAttribute('aria-expanded', on); r.row.classList.toggle('open', on); };
-      shut.forEach(r => { set(r, false); if (calm) r.box.hidden = true; else r.box.classList.add('bye'); });
-      if (open) { set(me, true); me.box.hidden = false; }
-      const at = was[rows.indexOf(me)], by = me.row.getBoundingClientRect().top - Math.max(at, open ? 80 : at); if (Math.abs(by) > .5) scrollBy({ top: by, behavior: 'instant' });
-      if (calm) return;
-      const o = { duration: open ? 520 : 380, easing: ease }, runs = [];
-      things.forEach((x, k) => { const z = x.getBoundingClientRect(), by = was[k] - z.top; if (Math.abs(by) > .5 && Math.min(z.top, was[k]) < innerHeight && Math.max(z.top, was[k]) + z.height > 0) runs.push(x.animate([{ transform: `translate3d(0,${by}px,0)` }, { transform: 'translate3d(0,0,0)' }], o)); });
-      const veil = [{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }];
-      if (open) runs.push(me.box.animate(veil, o));
-      shut.forEach(r => runs.push(r.box.animate([...veil].reverse(), { ...o, fill: 'forwards' })));
-      const done = settle = () => { if (settle !== done) return; settle = () => {}; shut.forEach(r => { r.box.hidden = true; r.box.classList.remove('bye'); }); runs.forEach(a => a.cancel()); };
-      runs[runs.length - 1].onfinish = done;
-    }));
-  });
+  /* rows that open: only open or closed is said here. How every row of the site moves, and that one is open at a time: st-rows.js */
+  all('[data-rows] .pk-r').forEach(row => { const b = row.querySelector('h3>button'); b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); row.classList.toggle('open', on); row.querySelector('.pk-ra').hidden = !on;
+  }); });
 
   /* links that open the right sheet or step on their way */
   const sheetOf = hash => sheets.forEach(s => s.btn.forEach((b, k) => { if ('#' + b.id === hash) s.choose(k, false); }));
@@ -150,11 +131,6 @@
     });
   });
 
-  /* two pictures of one screen: the line between them follows the finger or the arrow keys */
-  all('[data-compare]').forEach(f => { const r = f.querySelector('input'), set = () => f.style.setProperty('--w', r.value); r.addEventListener('input', set); set(); });
-
-  /* figures and the letters answer a tap: a phone has no hover */
-  document.addEventListener('click', e => { const hit = e.target.closest('.pk-fx>li'); all('.pk-fx>li').forEach(x => x.classList.toggle('tap', x === hit)); });
 
   if (calm || !('IntersectionObserver' in window)) return;
 
@@ -163,7 +139,7 @@
   all('.pk-dk,.pk-ox,.pk-sh,.pk-card').forEach(x => { if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('wait'); seen.observe(x); } });
   /* endless movement rests while it is out of view */
   const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)));
-  all('.pk-hero,.pk-ox,.pk:has(.pm-cs)').forEach(x => rest.observe(x));
+  all('.pk-hero,.pk-ox').forEach(x => rest.observe(x));
 
   /* headlines come up word by word, then the lead line; cards and rows rise as they are reached. Each plays once */
   const words = h => { const out = [], walk = n => [...n.childNodes].forEach(c => {

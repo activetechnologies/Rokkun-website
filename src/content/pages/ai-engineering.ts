@@ -3,12 +3,12 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact ddf42b63-5947-4e3c-a29b-41206f5b0dc4.
  */
-import type { PageContent, StartupOfferContent, ToolArea } from '@/content/types';
+import type { PageContent, StartupOfferContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "AI engineering for tech startups · Rokkun",
-    description: "Rokkun builds, tests and runs the AI in your product: evaluation on real data, retrieval, agents, fine-tuning and rollout, with senior engineers accountable for every release.",
+    title: "AI engineering company: prototype to production · Rokkun",
+    description: "We build, test and run the AI in your product, and take prototypes to production. LLM evaluation on your real data, retrieval, agents and rollout for startups.",
   },
   sections: {
     top: {
@@ -419,17 +419,3 @@ export const offer = {
     { lead: "Need the product around it?", name: "Product engineering", to: "product-engineering" },
   ],
 } as const satisfies StartupOfferContent;
-
-/** Technologies on phones: each area with its open source and its commercial tools. */
-export const stack = [
-  { name: "LLMs and foundation models", text: "Frontier and open-weight models, picked per task", open: ["Mistral", "Llama", "Qwen", "DeepSeek", "Gemma", "Phi"], paid: ["OpenAI GPT", "Anthropic Claude", "Google Gemini"] },
-  { name: "Agents and orchestration", text: "Planning, tool use and hand-offs to people", open: ["LangGraph", "LangChain", "LlamaIndex", "CrewAI", "AutoGen", "OpenAI Agents SDK", "MCP", "Temporal"], paid: [] },
-  { name: "RAG and vector search", text: "Search over your content, with permissions", open: ["pgvector", "Weaviate", "Qdrant", "OpenSearch", "Unstructured"], paid: ["Pinecone", "Cohere Rerank"] },
-  { name: "Document AI", text: "Reading scans, forms, tables and handwriting", open: ["Tesseract", "PaddleOCR", "Docling", "LayoutLM"], paid: ["AWS Textract", "Azure Document Intelligence", "Google Document AI"] },
-  { name: "Computer vision", text: "Detection, segmentation and inspection", open: ["OpenCV", "Ultralytics YOLO", "Detectron2", "Segment Anything", "PyTorch"], paid: ["Roboflow"] },
-  { name: "Speech and voice", text: "Listening, speaking and live calls", open: ["Whisper", "LiveKit", "Pipecat"], paid: ["Deepgram", "AssemblyAI", "ElevenLabs", "OpenAI Realtime API", "Twilio"] },
-  { name: "Machine learning", text: "Forecasting, scoring, ranking and recommendations", open: ["scikit-learn", "XGBoost", "LightGBM", "PyTorch", "TensorFlow", "Prophet", "Spark MLlib", "Feast"], paid: [] },
-  { name: "Fine-tuning and serving", text: "Smaller, faster models you own", open: ["Hugging Face", "LoRA and PEFT", "Unsloth", "vLLM", "Ollama", "BentoML", "NVIDIA Triton"], paid: ["OpenAI fine-tuning", "Together AI"] },
-  { name: "MLOps and LLMOps", text: "Tests, tracing, monitoring and cost", open: ["Langfuse", "MLflow", "Helicone", "OpenTelemetry", "Prometheus", "Grafana"], paid: ["LangSmith", "Weights & Biases", "Arize AI"] },
-  { name: "Cloud and data platforms", text: "Where your models and data run", open: ["Kubernetes", "Ray"], paid: ["AWS Bedrock", "Amazon SageMaker", "Azure OpenAI", "Azure ML", "Google Vertex AI", "Databricks", "Snowflake", "BigQuery"] },
-] as const satisfies ToolArea[];

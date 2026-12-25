@@ -1,5 +1,6 @@
 /* trust-and-security · single · section "faq". Words live in src/content/pages/trust-and-security.ts. */
-import { content } from '@/content/pages/trust-and-security';
+import { content, questions } from '@/content/pages/trust-and-security';
+import FaqList from '@/components/shared/FaqList';
 
 const c = content.sections;
 
@@ -21,7 +22,7 @@ export default function Faq() {
             </b>
           </a>{" "}
         </div>{" "}
-        <div className="fq-list" id="faqList" />{" "}
+        <FaqList items={questions} />{" "}
       </div>{" "}
     </section>
   );

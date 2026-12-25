@@ -248,7 +248,7 @@ const G=[['01','Care for you','p1','<circle cx="130" cy="130" r="110" fill="#C9D
 const pn=document.getElementById('crPn');
 pn.innerHTML=G.map((g,k)=>`<button type="button" class="${g[2]}" aria-expanded="${k===0}"><span class="cr-pn-n">${g[0]}</span><span class="cr-pn-t">${g[1]}</span><span class="cr-pn-s">${S[k]}</span><svg class="cr-pn-art" viewBox="0 0 260 260" aria-hidden="true">${g[3]}</svg><span class="cr-pn-b">${B.filter(b=>b.g===k).map(b=>`<span class="cr-pn-c"><b>${b.s}</b><span>${b.d}</span></span>`).join('')}</span><span class="cr-pn-more">${B.filter(b=>b.g===k).length} benefits</span></button>`).join('');
 const pbs=[...pn.children],open=b=>pbs.forEach(x=>x.setAttribute('aria-expanded',x===b));
-pbs.forEach(b=>{b.addEventListener('click',()=>open(b));b.addEventListener('focus',()=>open(b));
+pbs.forEach(b=>{b.addEventListener('click',()=>open(b));b.addEventListener('focus',()=>{if(matchMedia('(min-width:981px)').matches)open(b)}); /* on a phone a tap also brings the focus, and the card would open before its click */
  if(matchMedia('(hover:hover) and (min-width:981px)').matches)b.addEventListener('pointerenter',()=>open(b))});
 
 })();
@@ -314,16 +314,7 @@ var ST=[
 })();
 
 /* ---------------- FAQ (design-system RK.faq) ---------------- */
-if(window.RK&&RK.faq)RK.faq($('#faqList'),[
- ['Do I need AI experience to join?','Not for most roles. Product, data, cloud, QA and design engineers learn to build with AI through our AI builders programme. The AI engineering roles ask for hands-on work with LLMs or machine learning.'],
- ['Is there a coding test?','No puzzles or trick questions. The technical conversation is a real problem from our work, and the build session is pair work with a senior engineer, with AI coding tools welcome.'],
- ['How does the matcher use my CV?','Matching runs in your browser: your text is not sent or saved. The AI second opinion sends your text to an AI model only when you choose it. When you apply, we use your details only for hiring at Rokkun, and keep them for future roles only if you tick the box.'],
- ['Where will I work?','The roles listed are based at our engineering office in Bengaluru, and some include travel to client sites. Ask about working arrangements in your intro call.'],
- ['Will I work with clients in other time zones?','Often. Many teams work with startups and companies in the US, UK, Europe and Asia Pacific, with a daily overlap agreed for each team.'],
- ['Can I apply for more than one role?','Yes. Apply for the closest fit and mention the others in your note. We\u2019ll consider you for every role that fits.'],
- ['Do you hire graduates?','Yes. The graduate engineer role has a structured first year: a client team, a senior engineer to pair with, and the AI builders programme.'],
- ['What if no role fits me today?','Send a general application. An engineer reads it, and we\u2019ll reach out when a role opens that fits.']
-],[['See how you grow','#grow'],['See the five steps','#hire'],null,null,null,['See open roles','#roles'],['See open roles','#roles'],null]);
+if(window.RK&&RK.faq)RK.faq(document.getElementById('faqList'));
 
 
 /* ---------------- closing band: many paths, one team (unique to this page) ---------------- */

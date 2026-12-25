@@ -47,7 +47,7 @@ const under = (sel: string) => {
 };
 
 /** Like a browser: a closing brace too many makes the rule after it invalid, and both are left out. */
-function valid(css: string): string {
+export function valid(css: string): string {
   let depth = 0;
   for (let i = 0; i < css.length; i += 1) {
     if (css.startsWith('/*', i)) { i = css.indexOf('*/', i) + 1; continue; }
@@ -155,7 +155,7 @@ export async function darkSheets(): Promise<Record<string, string>> {
     ].filter(Boolean).join('\n');
     sheets[`css/dark/${plan.dark}.css`] = !phone ? page : [
       `@media (min-width:981px){${page}}`,
-      `@media (max-width:980px){${[write([...css.filter(({ src }) => PHONE_KEEPS.test(src) || /rk-foot-map|st-theme/.test(src)), { src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/st-phone.css', media: undefined }, { src: 'ds/st-phone-more.css', media: undefined }]), read('ds/st-dark.css'), read('ds/st-phone-dark.css')].join('\n')}}`,
+      `@media (max-width:980px){${[write([...css.filter(({ src }) => PHONE_KEEPS.test(src) || /rk-foot-map|st-theme/.test(src)), { src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/st-phone.css', media: undefined }]), read('ds/st-dark.css'), read('ds/st-phone-dark.css')].join('\n')}}`,
     ].join('\n');
   }
   return sheets;

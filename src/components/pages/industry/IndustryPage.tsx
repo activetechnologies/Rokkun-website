@@ -22,15 +22,12 @@ import MobileStart from './mobile/Start';
 import MobileFounders from './mobile/Founders';
 import MobileFaq from './mobile/Faq';
 import ChapterBar from '@/components/shared/AboutDock';
-import { linkHref } from './parts';
 
-/** Words that the page's scripts draw: the bento boxes and the questions. */
+/** Words that the page's scripts draw: the bento boxes. */
 function pageData(id: IndustryId) {
-  const { software, faq } = industryContent[id];
+  const { software } = industryContent[id];
   return {
     bento: { items: software.items, ask: { href: '#contact', label: shared.software.ask } },
-    faq: faq.questions.map((f) => [f.q, f.a]),
-    faqLinks: faq.questions.map((f) => (f.link ? [f.link.label, linkHref(f.link)] : null)),
   };
 }
 
