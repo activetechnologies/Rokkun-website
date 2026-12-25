@@ -13,7 +13,7 @@ export const recruitment: IndustryContent = {
     lead: 'We build AI and software for agencies and hiring teams, so candidates hear back and recruiters can talk.',
   },
   problem: {
-    heading: 'Good people apply. Many never hear back.',
+    heading: 'Many good applicants never hear back.',
     intro: 'This is what slows each team down today, and the part AI can take over.',
     cards: [
       {

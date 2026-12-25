@@ -100,7 +100,7 @@ export const content = {
     signs: {
       mostStillWorkBut: "Most still work. But changes take months, screens slow teams down, experts are leaving and AI can't reach the data.",
       whyModerniseNow: "Why modernise now",
-      oldSystemsDontJust: "Old systems don't just cost more to run. They block AI.",
+      oldSystemsDontJust: "Old systems cost more to run and block AI.",
       mostOlderSystemsStill: "Most older systems still do their job. The trouble is everything around them: changes take months, clumsy screens slow your teams down, the people who understand them are leaving, and AI can't reach the data inside.",
       everyChangeIsSlow: "Every change is slow",
       smallChangesTakeMonths: "Small changes take months, the screens are hard to use, and few people still understand the code.",
@@ -453,7 +453,7 @@ export const content = {
     },
     ai: {
       lowerRisk: "Lower risk",
-      bigEnoughToCarry: "Big enough to carry the risk. Small enough to care.",
+      bigEnoughToCarry: "How we compare with a freelancer or a consultancy.",
       aFailedCutoverOn: "Consultancies are priced for the Fortune 500. Freelancers rarely have the team. We've done this for 19 years.",
       whosThereWhenIt: "Who's there when it fails",
       whosThereWhenIt2: "Who's there when it fails?",

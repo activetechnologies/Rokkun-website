@@ -13,7 +13,7 @@ export const manufacturing: IndustryContent = {
     lead: 'We build AI and software for manufacturers that cut defects, stoppages and paperwork.',
   },
   problem: {
-    heading: 'Your factory makes parts. Small delays eat the day.',
+    heading: 'Small delays eat into the factory day.',
     intro: 'This is what slows each team down today, and the part AI can take over.',
     cards: [
       {

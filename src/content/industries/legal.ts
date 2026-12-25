@@ -13,7 +13,7 @@ export const legal: IndustryContent = {
     lead: 'We build private AI and software for law firms and legal teams, with a source for every answer.',
   },
   problem: {
-    heading: 'Clients pay for judgement. Searching takes the day.',
+    heading: 'Searching takes time away from advice.',
     intro: 'This is what slows each team down today, and the part AI can take over.',
     cards: [
       {

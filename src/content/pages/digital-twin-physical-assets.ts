@@ -274,7 +274,7 @@ export const content = {
     },
     value: {
       whatYouGetBack: "What you get back",
-      saveFirstThenMake: "Save first. Then make more. Then earn differently.",
+      saveFirstThenMake: "A twin saves money first, then adds output and income.",
       mostPlantsStartWith: "Most plants start with fewer breakdowns and lower power bills. The same twin then finds capacity you already own and, later, new ways to earn.",
       selectAStageTo: "Select a stage to open it",
       run: "Run",
@@ -643,7 +643,7 @@ export const content = {
     },
     run: {
       howWeWork: "How we work",
-      oneMachineOneNumber: "One machine. One number. Proof before trust.",
+      oneMachineOneNumber: "We prove it on one machine first.",
       weAgreeTheOne: "We agree the one number to move, then prove the twin on your own past data before your team relies on it.",
       choose: "Choose",
       wePickTheMachine: "We pick the machine or line where a twin will pay back first, agree the one number it must move, and record where that number stands today.",

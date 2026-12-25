@@ -13,7 +13,7 @@ export const healthcare: IndustryContent = {
     lead: 'We build AI and software for hospitals and clinics that cut the typing, the calls and the chasing.',
   },
   problem: {
-    heading: 'Your teams trained to care. Paperwork takes the time.',
+    heading: 'Paperwork takes time away from patients.',
     intro: 'This is what slows each team down today, and the part AI can take over.',
     cards: [
       {

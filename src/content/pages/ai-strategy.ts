@@ -56,7 +56,7 @@ export const content = {
       sayAIIsntAnchored: "say AI isn't anchored to business priorities.",
       s70: "70",
       ofMidMarketFirms: "of mid-market firms say half or more core apps aren't AI-ready.",
-      eachOfTheseIs: "Each of these is a decision problem, not a technology problem. It is solved before anything is built.",
+      eachOfTheseIs: "Each of these is a decision to make before anything is built.",
       sources: "Sources:",
       bCG2026: "BCG 2026 ↗",
       grantThornton2026: "Grant Thornton 2026 ↗",
@@ -99,7 +99,7 @@ export const content = {
     },
     offer: {
       whatWeDo: "What we do",
-      threeOfferingsTogetherA: "Three offerings. Together, a complete AI strategy.",
+      threeOfferingsTogetherA: "Three offerings that make up an AI strategy.",
       mostClientsTakeAll: "Most clients take all three. Further along, you may need one or two.",
       mostClientsTakeAll2: "Most clients take all three. We recommend the scope after the first conversation.",
       whereAIPaysBack: "Where AI pays back · Illustrative",
@@ -122,7 +122,7 @@ export const content = {
     },
     outcomes: {
       definedOutcomes: "Defined outcomes",
-      youLeaveWithA: "You leave with a decision, not a deck.",
+      youLeaveWithA: "You leave with a funding decision.",
       everyOutputIsYours: "Every output is yours. When we build, the code and IP are yours too.",
       sampleBoardInvestmentCase: "Sample board investment case",
       boardInvestmentCase: "Board investment case",

@@ -324,7 +324,7 @@ export const content = {
     },
     own: {
       yourCodeYourIP: "Your code, your IP",
-      handoverStartsInWeek: "Handover starts in week one, not the last week.",
+      handoverStartsInWeek: "Handover starts in week one.",
       codeAndIPAre: "Code and IP are yours by contract from the first commit. What your team knows about the work grows every sprint, so leaving is never hard.",
       yourTeamsShareOf: "Your team’s share of the knowledge",
       repositoriesInYourAccounts: "Repositories in your accounts",
@@ -349,7 +349,7 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      accountableForTheOutcome: "Accountable for the outcome, not the hours.",
+      accountableForTheOutcome: "We answer for the outcome.",
       fourThingsYouCan: "Four things you can hold us to, from the first call to long after launch.",
       rokkunInFigures: "Rokkun in figures",
       s19Yrs: "19 yrs",

@@ -182,7 +182,7 @@ export const content = {
     },
     trust: {
       certifiedAndCompliant: "Certified and compliant",
-      checkedByOthersNot: "Checked by others, not just by us.",
+      checkedByOthersNot: "Our certificates and the laws we follow.",
       independentCertificationForHow: "Independent certification for how we work, and compliance with the rules your data falls under.",
       seeTrustAndSecurity: "See trust and security",
       certified: "Certified",

@@ -167,8 +167,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromFragile: "Four steps, from fragile releases to tested by default.",
-      aIToolsSpeedUp: "AI tools speed up every step. A senior QA engineer signs off each one, and more of your product is under test every two weeks.",
+      fourStepsFromFragile: "How we get your key journeys under test.",
+      aIToolsSpeedUp: "More of your product is under test every two weeks.",
       startHere: "Start here",
       mapTheRisk: "Map the risk",
       weLookAtYour: "We look at your product, your releases and your bug history, and agree which journeys must never break.",
@@ -202,7 +202,7 @@ export const content = {
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
-      qAEngineersWhoShip: "QA engineers who ship with you, not after you.",
+      qAEngineersWhoShip: "QA engineers who work in your sprints.",
       qualityBuiltInNot: "Quality built in, not added at the end",
       weJoinSprintPlanning: "We join sprint planning and write tests with each story, so quality is part of how you ship, not a phase before release.",
       aIWritesTestsEngineers: "AI writes tests. Engineers decide.",
@@ -296,7 +296,7 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Three ways in, from where your testing is today.",
+  title: "Tests your team trusts before every release.",
   lead: "Automate the testing that holds up releases, bring in engineers who own release quality, or test the AI features nobody knows how to test.",
   pointsLabel: "We deliver",
   youGet: "You get",

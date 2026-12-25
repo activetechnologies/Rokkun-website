@@ -58,7 +58,7 @@ export const content = {
     },
     problem: {
       theGapAfterThe: "The gap after the demo",
-      theDemoWorkedReal: "The demo worked. Real customer data is less forgiving.",
+      theDemoWorkedReal: "Real customer data breaks what worked in the demo.",
       aIFeaturesRarelyFail: "AI features rarely fail in the demo. They fail when real documents, real permissions and real volume arrive. These are the four situations we hear most.",
       aNewAINative: "A new AI-native product",
       aIIsTheProduct: "AI is the product. Investors and first customers expect it to work on day one, at a cost per user you can sell.",
@@ -204,8 +204,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromFirst: "Four steps, from first test to a feature customers rely on.",
-      aIToolsSpeedUp: "AI tools speed up every step. A senior engineer signs off each one, and nothing moves on until you have seen the result.",
+      fourStepsFromFirst: "How an AI feature goes from test set to customers.",
+      aIToolsSpeedUp: "Nothing moves on until you have seen the result.",
       startHere: "Start here",
       setTheBar: "Set the bar",
       weAgreeWhatGood: "We agree what good looks like on 20–50 real cases, then test the simplest build against it.",
@@ -329,7 +329,7 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Three ways in, from where your AI feature is today.",
+  title: "An AI feature tested on your real data.",
   lead: "Start from zero, add AI to a product customers already use, or take a prototype into production. Each starts with a test set built from your real data.",
   pointsLabel: "We deliver",
   youGet: "You get",

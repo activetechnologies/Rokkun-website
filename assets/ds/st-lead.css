@@ -13,3 +13,5 @@ html body :is(h1,h2)+.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f),ht
 /* section headlines: 52px on desktop (each page's base), 40px on small laptops, always free to use the full width of their column */
 @media (min-width:981px){html.v-d body section:not(#contact):not(#a):not(#b):not(#c) h2.h2{max-width:none!important}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body section:not(#contact):not(#a):not(#b):not(#c) h2.h2{font-size:40px!important}}
+/* desktop: lines of about the same length, so none ends in one or two words */
+@media (min-width:981px){html body .st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){text-wrap:balance}}

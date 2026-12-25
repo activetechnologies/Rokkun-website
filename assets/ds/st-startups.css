@@ -40,7 +40,7 @@ html.v-d body .st-core .stb-n>span:first-child{flex:0 0 100%}}
 .sts li>b{flex:none;font-weight:500;transition:opacity .4s var(--ds-e),background-color .4s,color .4s}
 .sts-sorted li>b,.sts-change li>b{padding:4px 8px;background:var(--ds-w);color:#4A5872;font-variant-numeric:tabular-nums}
 .sts-sorted li>b.done,.sts-change li>b{background:#EAF0FF;color:#143DB2}
-.sts-sorted li>b.on{background:#143DB2;color:#fff}
+.sts-sorted li>b.on{background:#DAE5FF;color:#143DB2}
 .sts-sorted li.wait>b{opacity:0}
 .sts-change li.wait>b{background:#FFF1CF;color:#172C50}
 .sts-progress li>span{flex:0 1 176px}

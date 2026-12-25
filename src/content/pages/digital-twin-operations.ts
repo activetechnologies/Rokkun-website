@@ -106,7 +106,7 @@ export const content = {
       noSensorsOrNew: "No sensors or new systems needed. An operations twin works from the records your business systems already keep.",
     },
     see: {
-      pickAWorkflowSee: "Pick a workflow. See it through a twin.",
+      pickAWorkflowSee: "Follow one workflow through its twin.",
       watchWorkMoveBetween: "Watch work move between your teams, see where it waits, and test a fix before anyone changes how they work.",
       chooseAWorkflow: "Choose a workflow",
       orderToCash: "Order to cash",

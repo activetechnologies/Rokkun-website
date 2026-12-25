@@ -23,7 +23,7 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theProductCreatesMore: "The product creates more data every day. Very little of it is usable.",
+      theProductCreatesMore: "Your product creates data faster than you can use it.",
       mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
       numbersNobodyAgreesOn: "Numbers nobody agrees on",
       productSalesAndFinance: "Product, sales and finance each count active users differently. The board deck takes a week to put together.",
@@ -178,8 +178,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromScattered: "Four steps, from scattered sources to data you can build on.",
-      aIToolsSpeedUp: "AI tools speed up every step. A senior data engineer signs off each one, and you see live data in a working dashboard or feature every two weeks.",
+      fourStepsFromScattered: "How we build your data platform, sprint by sprint.",
+      aIToolsSpeedUp: "You see live data in a working dashboard or feature every two weeks.",
       startHere: "Start here",
       auditAndAgree: "Audit and agree",
       weMapYourSources: "We map your sources, the questions the business asks and the AI you plan, then agree each metric’s definition.",
@@ -303,7 +303,7 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Three ways in, from where your data is today.",
+  title: "One set of numbers your team and your AI can use.",
   lead: "Build the data layer from scratch, prepare it for the AI features you have planned, or fix one that has become slow, fragile or expensive.",
   pointsLabel: "We deliver",
   youGet: "You get",

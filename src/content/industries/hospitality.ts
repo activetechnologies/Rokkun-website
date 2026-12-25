@@ -13,7 +13,7 @@ export const hospitality: IndustryContent = {
     lead: 'We build AI and software for hotels, resorts and restaurants that cut the calls, typing and chasing.',
   },
   problem: {
-    heading: 'Guests need your team. Routine work takes the time.',
+    heading: 'Routine work keeps your team from guests.',
     intro: 'This is what slows each team down today, and the part AI can take over.',
     cards: [
       {

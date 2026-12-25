@@ -11,7 +11,7 @@ export const shared = {
   },
   software: {
     eyebrow: 'The software itself',
-    heading: 'Need the software too? We build that as well.',
+    heading: 'We also build the software around the AI.',
     note: 'The screens are samples. Not sure whether to keep, improve or replace what you have? We’ll tell you.',
     build: 'How we build new software',
     modernise: 'How we modernise old systems',
@@ -35,7 +35,7 @@ export const shared = {
   },
   start: {
     eyebrow: 'How we would start',
-    heading: 'Start with one problem in one place. Then grow.',
+    heading: 'Start with one problem in one place.',
     tabs: 'Your organisation',
     more: 'See How we work',
   },

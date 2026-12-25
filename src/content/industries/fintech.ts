@@ -13,7 +13,7 @@ export const fintech: IndustryContent = {
     lead: 'We build AI and software for lenders, banks and payment firms, from KYC and AML to credit and support.',
   },
   problem: {
-    heading: 'Good customers wait. Checks take the time.',
+    heading: 'Checks keep good customers waiting.',
     intro: 'This is what slows each team down today, and the part AI can take over.',
     cards: [
       {

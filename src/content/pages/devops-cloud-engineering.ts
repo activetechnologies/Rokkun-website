@@ -23,7 +23,7 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theProductGrewThe: "The product grew. The infrastructure under it did not.",
+      theProductGrewThe: "Your product has outgrown its infrastructure.",
       mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
       releasesOnlyOnePerson: "Releases only one person can do",
       deploysAreManualAnd: "Deploys are manual and slow, so changes pile up and every release is a bigger risk than the last.",
@@ -170,8 +170,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromA: "Four steps, from a setup you worry about to one you can grow on.",
-      aIToolsSpeedUp: "AI tools speed up every step. A senior cloud engineer signs off each one, and you see a working change in production every two weeks.",
+      fourStepsFromA: "How we move you over without downtime.",
+      aIToolsSpeedUp: "You see a working change in production every two weeks.",
       startHere: "Start here",
       reviewAndPlan: "Review and plan",
       weMapWhatRuns: "We map what runs today, how releases happen and where the money goes, then agree what to fix first.",
@@ -297,7 +297,7 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Three ways in, from where your infrastructure is today.",
+  title: "Releases any engineer on your team can run.",
   lead: "Set up a platform you can grow on, run the AI features on your roadmap in production, or fix one that has become slow, fragile or expensive.",
   pointsLabel: "We deliver",
   youGet: "You get",

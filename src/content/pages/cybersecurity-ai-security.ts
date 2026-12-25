@@ -306,8 +306,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromUnknown: "Four steps, from unknown risks to security you can show.",
-      aIToolsSpeedUp: "AI tools speed up every step. A senior security engineer signs off each one, and you see risks closed every two weeks.",
+      fourStepsFromUnknown: "How we close your biggest risks first.",
+      aIToolsSpeedUp: "You see risks closed every two weeks.",
       startHere: "Start here",
       mapTheRisk: "Map the risk",
       weLookAtThe: "We look at the product the way an attacker and a buyer would, and agree what to fix first.",
@@ -435,7 +435,7 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Three ways in, from where your security is today.",
+  title: "Close the gaps before an attacker or a buyer finds them.",
   lead: "Secure the product you ship, secure the AI features and agents inside it, or get ready for the review your next customer will send.",
   pointsLabel: "We deliver",
   youGet: "You get",

@@ -313,7 +313,7 @@ export const content = {
     },
     portfolio: {
       prove: "Prove",
-      isTheReturnGrowing: "Is the return growing? See it use case by use case.",
+      isTheReturnGrowing: "See the return on every use case.",
       everySystemOnThe: "Every system on the layer is measured against the baseline set in AI Strategy. At each review we look at cost per correct outcome, accuracy and how much each system is trusted to do on its own.",
       baselineSet: "Baseline set",
       aIStrategy: "AI strategy",
@@ -391,7 +391,7 @@ export const content = {
       theCaseJoinsThe: "The case joins the test set. Version 1.4 must pass it, and every past case.",
       released: "Released",
       aFinanceLeadSigns: "A finance lead signs off. The next laptop invoice goes straight through.",
-      everyRunRecordedEvery: "Every run recorded. Every correction feeds the next.",
+      everyRunRecordedEvery: "Each correction becomes a test for the next release.",
       tracingStartsInThe2: "Tracing starts in the pilot. At scale every system reports its traces in one place, so each problem is traced to its cause and fixed.",
       exampleTrace: "Example trace",
       invoiceProcessingWith1: "Invoice processing, with 1 correction",

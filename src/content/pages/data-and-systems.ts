@@ -66,7 +66,7 @@ export const content = {
     },
     ready: {
       whatReadyMeans: "What ready means",
-      readyIsSomethingYou: "Ready is something you can check, not something you assume.",
+      readyIsSomethingYou: "Ready is something you can check.",
       readyDoesntMeanPerfect: "Ready doesn't mean perfect. It means good enough, and checked, for the work AI will do. Before AI goes into live work, all five must be confirmed.",
       fiveConditions: "Five conditions,",
       eachWithEvidenceYou: "each with evidence you keep.",
@@ -118,7 +118,7 @@ export const content = {
       weDeliver: "We deliver",
       newAppsOrPortals: "New apps or portals?",
       replacingASystem: "Replacing a system?",
-      threeOfferingsTogetherData: "Three offerings. Data and systems AI can rely on.",
+      threeOfferingsTogetherData: "Three offerings that get data and systems ready.",
       s21: "2.1",
       dataEngineering: "Data engineering",
       canAIReachAnd: "Can AI reach and trust your data?",

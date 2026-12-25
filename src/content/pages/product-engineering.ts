@@ -23,7 +23,7 @@ export const content = {
     },
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
-      theRoadmapIsGrowing: "The roadmap is growing. The team and the code are not keeping up.",
+      theRoadmapIsGrowing: "The roadmap is growing faster than the team and the code.",
       mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations. Each needs a different kind of help.",
       aProductToLaunch: "A product to launch on a runway",
       investorsWantADate: "Investors want a date. You need a first release real users will pay for, not a demo you rebuild later.",
@@ -436,8 +436,8 @@ export const content = {
     },
     feature: {
       howWeWork: "How we work",
-      fourStepsFromFirst: "Four steps, from first sprint to a product that scales.",
-      aIToolsSpeedUp: "AI tools speed up every step. A senior engineer signs off each one, and you see working software every two weeks.",
+      fourStepsFromFirst: "How we take a release from scope to live users.",
+      aIToolsSpeedUp: "You see working software every two weeks.",
       startHere: "Start here",
       shapeTheRelease: "Shape the release",
       weAgreeTheUsers: "We agree the users, the outcome and the smallest release that proves it, then cost it.",
@@ -569,7 +569,7 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Three ways in, from where your product is today.",
+  title: "Senior engineers for a new, growing or ageing product.",
   lead: "Launch a new product, grow one that customers already use, or re-engineer one that has started to fight back.",
   pointsLabel: "We deliver",
   youGet: "You get",

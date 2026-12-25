@@ -13,7 +13,7 @@ export const education: IndustryContent = {
     lead: 'We build AI and software for schools and universities that cut the marking, emails and chasing.',
   },
   problem: {
-    heading: 'Your staff came to teach. Admin takes the time.',
+    heading: 'Admin takes time away from teaching.',
     intro: 'This is what slows each team down today, and the part AI can take over.',
     cards: [
       {

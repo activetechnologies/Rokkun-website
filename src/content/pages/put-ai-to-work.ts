@@ -235,7 +235,7 @@ export const content = {
     },
     score: {
       prove: "Prove",
-      judgedOnCostPer: "Judged on cost per correct outcome, not on the demo.",
+      judgedOnCostPer: "The pilot is judged on cost per correct outcome.",
       illustrationAPilotScorecard: "Illustration: a pilot scorecard comparing five measures with the baseline",
       pilotScorecard: "Pilot scorecard",
       exampleUseCase: "· Example use case",
