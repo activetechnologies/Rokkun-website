@@ -31,12 +31,12 @@ export const privacy: LegalDoc = {
     {
       id: 'what-we-collect', title: 'What we collect and why', blocks: [
         { rows: [
-          { title: 'Enquiries', what: 'Your message, any file you attach, your name and email address and, if you give them, your phone number, company and country. We also keep the topic, industry and timing taken from your message, and your answer to our follow-up question.', why: 'To understand what you need, reply to you and prepare a proposal.', keep: 'Up to 24 months after our last contact. If you become a client, for as long as our contract and the law require.' },
+          { title: 'Enquiries', what: 'Your message, any file you attach, your name and email address and, if you give them, your phone number, company and country. We also keep the topic, industry and timing taken from your message, and your answer to our follow-up question. With it we save your approximate location (city, region and country) and local time, which our hosting provider estimates from your internet connection.', why: 'To understand what you need, reply to you at a good time of day and prepare a proposal.', keep: 'Up to 24 months after our last contact. If you become a client, for as long as our contract and the law require.' },
           { title: 'White paper requests', what: 'Your work email address, the paper you asked for and whether you want to hear about new papers.', why: 'To email you the paper and, only if you ticked the box, to tell you when we publish a new one.', keep: 'Up to 12 months. If you asked to hear about new papers, until you tell us to stop.' },
           { title: 'Job applications', what: 'Your name, email address, phone number, profile link, CV and anything else you send us.', why: 'To consider you for a role and tell you the outcome.', keep: 'Up to 6 months after the decision, or up to 12 months if you ask us to keep your profile for future roles. If we have not decided, up to 12 months after you applied.' },
           { title: 'Calls and messages', what: 'Your contact details and what you tell us by phone, WhatsApp, LinkedIn or email.', why: 'To answer you and keep a record of what we agreed.', keep: 'The same as for enquiries.' },
           { title: 'Visits', what: 'The pages you open and how far you read them, the links and files you choose, the website you came from, your approximate location, and your browser, device and language. A cookie with a random number tells one visitor from another.', why: 'To see which pages are useful and improve them.', keep: 'The cookies up to 13 months. In Google Analytics, the details of a visit 2 months, and what is linked to your cookie’s number up to 14 months after your last visit. After that we keep totals only.' },
-          { title: 'Technical data', what: 'Your IP address, the country it suggests, browser type and the pages requested.', why: 'To deliver the website, suggest your country in the form, limit repeated requests and block abuse.', keep: 'For the short time our hosting provider keeps its security logs. We do not use this data to build a profile of you.' },
+          { title: 'Technical data', what: 'Your IP address, the country it suggests, browser type and the pages requested.', why: 'To deliver the website, suggest your country in the form, add an approximate location to an enquiry you send, limit repeated requests and block abuse.', keep: 'For the short time our hosting provider keeps its security logs. We do not use this data to build a profile of you.' },
         ] },
         'Please leave out sensitive information, such as health, financial account or identity document details, unless we have asked for it.',
         'You do not have to give us any personal data to read this website. We need a name and an email address to reply to an enquiry, and a work email address to send you a white paper.',
@@ -44,11 +44,11 @@ export const privacy: LegalDoc = {
     },
     {
       id: 'contact-form', title: 'How the contact form works', blocks: [
-        'The enquiry forms in our guides work the same way. If you use a calculator in a guide, its numbers stay in your browser unless you choose to send them with your enquiry.',
+        'The shorter enquiry forms on our service pages, in our guides and behind “Get in touch” on phones work the same way. If you use a calculator in a guide, its numbers stay in your browser unless you choose to send them with your enquiry.',
         { list: [
           '**When you press Continue,** your message is read by an AI model, Claude from Anthropic, which suggests a short summary and one follow-up question. This happens before you send the enquiry. Anthropic’s business terms do not allow it to train its models on this text without permission.',
           '**While you fill in your details,** we check that your email address can receive mail. Only the part after the @ is looked up.',
-          '**When you press Send,** your enquiry goes to our internal customer system and by email to our team. You get an automatic confirmation, and we check whether it was delivered.',
+          '**When you press Send,** your enquiry goes to our internal customer system and by email to our team, with your approximate location and local time. We do not ask your browser for your exact position. You get an automatic confirmation, and we check whether it was delivered.',
         ] },
         'The AI does not decide whether we work with you. A person reads every enquiry.',
       ],

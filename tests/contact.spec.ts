@@ -257,6 +257,28 @@ test.describe('server', () => {
     await post({ ...good, to: 'x@y.z' }, e);
     expect(calls.map((c) => c.body.to)).toEqual(['hr@site.test', undefined]);
   });
+  test('adds the approximate place and the local time to an enquiry, never to a job application', async () => {
+    const cf = { country: 'IN', region: 'Karnataka', city: 'Bengaluru', timezone: 'Asia/Kolkata' };
+    const from = async (body: object, e: Partial<Env>, at: object | null = cf) => {
+      const s = JSON.stringify(body), r = new Request('https://site.test/api/enquiry', { method: 'POST', body: s, headers: { Origin: 'https://site.test', 'Content-Length': String(s.length) } });
+      if (at) Object.defineProperty(r, 'cf', { value: at });
+      return (await worker.fetch(r, e as Env)).json();
+    };
+    await from({ ...good, location: 'Made up' }, env);
+    expect(calls[0].body).toMatchObject({ location: 'Bengaluru, Karnataka, India', country: '' });
+    expect(calls[0].body.local_time).toMatch(/^\w{3},? \d\d:\d\d \(Asia\/Kolkata\)$/);
+    await from({ ...good, country: 'Kenya' }, env);
+    expect(calls[1].body, 'the estimate never stands in for what the visitor chose').toMatchObject({ country: 'Kenya', location: 'Bengaluru, Karnataka, India' });
+    // the live site hands its forms over: the place still arrives, also with letters a header cannot hold
+    await from(good, { SITE_ENV: 'production', FORMS: { fetch: (r: Request) => worker.fetch(r, env as Env) } }, { country: 'BR', region: 'São Paulo', city: 'São Paulo', timezone: 'America/Sao_Paulo' });
+    expect(calls[2].body.location).toBe('São Paulo, Brazil');
+    await from({ ...good, need: 'Job application' }, env);
+    for (const k of ['location', 'local_time']) expect(calls[3].body[k]).toBeUndefined();
+    await from(good, env, { country: 'XX' });
+    expect(calls[4].body).toMatchObject({ location: '', country: '', local_time: '' });
+    await from(good, env, null);
+    expect(calls[5].body.location).toBe('');
+  });
   test('checks that the email domain takes mail, and lets the visitor through when DNS is silent', async () => {
     const mail = async (email: string) => (await (await post({ email }, {}, {}, '/api/enquiry/check')).json()).mail;
     expect(await Promise.all(['a@site.test', 'a@nowhere.test', 'a@nomail.test', 'a@slow.test', 'a'].map(mail))).toEqual([true, false, false, null, null]);

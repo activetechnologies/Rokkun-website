@@ -167,7 +167,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,184,201]
   },
   "/ai-first-software/build phone": {
     "top": [72,92,257,293],
@@ -207,7 +207,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,184,201]
   },
   "/ai-first-software/modernise phone": {
     "top": [72,92,227,263],
@@ -248,7 +248,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,-392],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,183,187]
   },
   "/ai-transformation/ai-strategy phone": {
     "top": [0,0,288,257],
@@ -320,7 +320,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,169,173]
   },
   "/ai-transformation/prepare-your-data-and-systems phone": {
     "top": [0,0,265,234],
@@ -356,7 +356,7 @@
     "cases": [96,96,94,229],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,184,201]
   },
   "/ai-transformation/private-and-sovereign-ai phone": {
     "top": [72,92,257,293],
@@ -393,7 +393,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,184,201]
   },
   "/ai-transformation/put-ai-to-work phone": {
     "top": [0,0,265,234],
@@ -432,7 +432,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,184,201]
   },
   "/ai-transformation/run-and-scale phone": {
     "top": [0,0,279,248],
@@ -545,7 +545,7 @@
     "run": [96,96,94,98],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,226,229]
+    "contact": [96,96,161,164]
   },
   "/digital-twins/operations phone": {
     "top": [72,92,257,293],
@@ -2880,7 +2880,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,169,173]
   },
   "/tech-startups/ai-engineering phone": {
     "top": [72,92,257,293],
@@ -2920,7 +2920,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,194,199]
+    "contact": [96,96,158,163]
   },
   "/tech-startups/cybersecurity-and-ai-security phone": {
     "top": [72,92,263,299],
@@ -2964,7 +2964,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,194,199]
+    "contact": [96,96,169,173]
   },
   "/tech-startups/data-engineering phone": {
     "top": [72,92,257,293],
@@ -3003,7 +3003,7 @@
     "cases": [96,96,94,121],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,194,199]
+    "contact": [96,96,169,173]
   },
   "/tech-startups/devops-and-cloud-engineering phone": {
     "top": [72,92,257,293],
@@ -3039,7 +3039,7 @@
     "feature": [96,96,94,98],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,194,199]
+    "contact": [96,96,176,181]
   },
   "/tech-startups/forward-deployment-engineering phone": {
     "top": [72,92,257,293],
@@ -3076,7 +3076,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,208,213]
+    "contact": [96,96,184,201]
   },
   "/tech-startups/product-and-software-engineering phone": {
     "top": [72,92,235,271],
@@ -3117,7 +3117,7 @@
     "cases": [96,96,94,121],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,194,199]
+    "contact": [96,96,176,181]
   },
   "/tech-startups/qa-engineering phone": {
     "top": [72,92,257,293],
@@ -3154,7 +3154,7 @@
     "cases": [96,96,94,121],
     "rokkun": [96,96,94,121],
     "faq": [96,96,94,131],
-    "contact": [96,96,194,199]
+    "contact": [96,96,184,201]
   },
   "/tech-startups/remote-engineering-teams phone": {
     "top": [72,92,257,293],
