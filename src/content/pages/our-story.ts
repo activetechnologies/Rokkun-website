@@ -121,7 +121,7 @@ export const content = {
       leadership: "Leadership",
       thePeopleBehindRokkun: "The people behind Rokkun, and the mentors who guide them.",
       seniorPeopleLeadEvery: "Senior people lead every engagement that we take on. Our partners stay close to our clients, and behind them stands a council of mentors they can call on for advice.",
-      akshayAgarwal: "Akshay Agarwal",
+      akshayAgarwal: "Akshay Agarwall",
       founderAndChiefExecutive: "Founder and Chief Executive Officer",
       satishChandra: "Satish Chandra",
       vPResearchAndSolutioning: "VP, Research and Solutioning",

@@ -62,7 +62,7 @@ A graphic is there only when it explains something better than words.
 | | Rule |
 |---|---|
 | Colour | flat `#FFFBF1`. The whole surface turns slowly to pale apricot (`#FDF1E2` at half strength) and back, 9 seconds each way (`ds/st-drift.css`) |
-| In it | the small title, the headline in two lines, the lead line, one button. Nothing else. A stage page of Rokkun MOVE™ after the first adds one line on a computer that says which step it is. A case study story also has its white card with the facts of the project; no other page gets a card |
+| In it | the small title, the headline in two lines, the lead line, one button. Nothing else. A stage page of Rokkun MOVE™ after the first adds one line on a computer that says which step it is. A case study story also has its white card with the facts of the project; no other page gets a card. A guide has one row of small lines (13px) under the button: its author first, then who it is for and when it was checked |
 | Words | headline Space Grotesk 500 in navy, up to 92px; on phones up to 44px. Guides 76, a case study story 60, Contact 62 |
 | Button | 32px under the lead line, on every screen. Lists (White papers, Guides) and legal pages have none |
 | Height | exactly one screen on service, industry and About pages, on phones too (`100svh`). Lists, guides, case studies and legal pages start with their content |
