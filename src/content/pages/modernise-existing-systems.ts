@@ -514,7 +514,7 @@ export const content = {
       s40AIAndML: "40+ AI and ML engineers, so nothing falls between two vendors.",
       yoursToKeep: "Yours to keep",
       allCodeIPAnd: "All code, IP and documentation handed over. We work with your engineers, not instead of them.",
-      s19: "19",
+      s19: "18",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

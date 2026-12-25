@@ -58,8 +58,15 @@ async function sectionsWithoutGuides(page: Page): Promise<string[]> {
 /**
  * Desktop: one hairline, 1080px wide, between two white sections; none where the colour changes and none right under the
  * chapter bar, which has its own. The closing section starts with its pattern instead. Read from the drawn page.
+ * The homepage has a dashed line above every section after the client logos, also where the colour changes (Akshay, 25 Dec 2026).
  */
 async function wrongSeparators(page: Page): Promise<string[]> {
+  const home = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.B > section:not(.hero, .wall, #contact)')].map((s) => {
+    const line = getComputedStyle(s, '::after');
+    const drawn = line.content !== 'none' && line.display !== 'none' && line.borderTopStyle === 'dashed' && parseFloat(line.borderTopWidth) >= 1;
+    return { name: s.id, drawn, width: Math.round(parseFloat(line.width)) };
+  }));
+  if (home.length) return home.filter((s) => !s.drawn || s.width !== 1080).map((s) => `separator: #${s.name} (${s.drawn ? `dashed line ${s.width}px wide` : 'no dashed line above it'})`);
   const pairs = await page.evaluate(() => {
     const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
       && s.checkVisibility() && s.getBoundingClientRect().height > 60);
@@ -69,8 +76,7 @@ async function wrongSeparators(page: Page): Promise<string[]> {
       doubled: !!s.previousElementSibling?.matches('.pnav') && !!s.querySelector('.sep')?.checkVisibility() }));
   });
   const wrong = pairs.filter((s) => s.doubled).map((s) => `separator: #${s.name} (a second line under the chapter bar)`);
-  // homepage #enterprise: the statement above it fades to pale blue on the right only, so its line cannot be read by colour
-  for (const { i, name } of pairs.filter((s) => s.touches && !s.closing && s.name !== 'enterprise')) {
+  for (const { i, name } of pairs.filter((s) => s.touches && !s.closing)) {
     const y = await page.evaluate((k) => {
       const e = document.querySelector<HTMLElement>(`[data-line="${k}"]`)!;
       window.scrollTo({ top: Math.round(e.getBoundingClientRect().top + scrollY) - 450, behavior: 'instant' });
