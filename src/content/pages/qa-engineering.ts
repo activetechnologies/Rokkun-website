@@ -209,7 +209,7 @@ export const content = {
       testsPipelinesReportsAnd: "Tests, pipelines, reports and runbooks live in your repositories. Signed contract to first standup in five business days.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",

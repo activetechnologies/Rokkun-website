@@ -10,6 +10,7 @@
   /* the matcher: opens from the card, and by itself when text arrives from the contact page */
   var box = $('cmMatch'), match = RK.pop(box);
   go.addEventListener('click', function () { match.open(go); });
+  RK_JOBS.then(function (jobs) { if (!jobs.length) match.close(); }); /* nothing to match with: the invitation to send a CV stands behind it */
   new MutationObserver(function () {
     if (!res.classList.contains('on')) return;
     if (!box.classList.contains('on')) match.open(go);

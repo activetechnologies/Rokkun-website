@@ -19,5 +19,5 @@ export default defineConfig({
     launchOptions: { executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] },
     reducedMotion: 'reduce',
   },
-  webServer: process.env.BASE_URL ? undefined : { command: 'npx serve out -l 4400 --no-port-switching', url: 'http://localhost:4400', reuseExistingServer: true, timeout: 60_000 },
+  webServer: process.env.BASE_URL ? undefined : { command: 'npx tsx tests/server.ts', url: 'http://localhost:4400', reuseExistingServer: true, timeout: 60_000 },
 });

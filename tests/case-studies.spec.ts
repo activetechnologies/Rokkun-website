@@ -4,7 +4,8 @@ import { routes } from '../src/config/routes';
 import { offerGroups, offers, offersOf } from '../src/content/pages/case-offers';
 import { picks } from '../src/content/pages/case-picks';
 import { texts } from '../src/content/pages/case-texts';
-import { caseById, cases, first, sectors } from '../src/content/pages/case-studies';
+import { perPage } from '../src/content/site/paging';
+import { caseById, cases, sectors } from '../src/content/pages/case-studies';
 
 const PAGE = '/insights/case-studies';
 const STORIES = [`${PAGE}/press-monitoring`, `${PAGE}/dental-screening`];
@@ -17,42 +18,56 @@ for (const [name, width, height] of [['desktop', 1440, 900], ['phone', 390, 844]
     const choose = async (k: string, v: string) => { await box(k).locator('.ks-pick-b').click(); await box(k).locator(`[data-v="${v}"]`).click(); };
     const fits = (c: (typeof cases)[number], industry: string, offering: string) => (!industry || (c.sectors as string[]).includes(industry)) && (!offering || offers[c.id].some(([r]) => r === offering));
     const said = (n: number) => (n === 1 ? '1 project' : `${n} projects`);
-    await expect(shown).toHaveCount(first);
+    await expect(shown).toHaveCount(perPage);
     await expect(count).toHaveText(said(cases.length));
     for (const { id } of sectors) {
       const n = cases.filter((c) => fits(c, id, '')).length;
       expect(n, id).toBeGreaterThan(0);
       await choose('industry', id);
-      await expect(shown).toHaveCount(n);
+      await expect(shown).toHaveCount(Math.min(n, perPage));
       await expect(count).toHaveText(said(n));
     }
     await choose('industry', '');
     for (const client of ['enterprise', 'startup']) {
       await choose('client', client);
-      await expect(shown).toHaveCount(cases.filter((c) => c.client === client).length);
+      await expect(shown).toHaveCount(Math.min(cases.filter((c) => c.client === client).length, perPage));
     }
     await expect(page).toHaveURL(/\?client=startup$/);
     await choose('industry', 'healthcare');
-    await expect(shown).toHaveCount(cases.filter((c) => c.client === 'startup' && fits(c, 'healthcare', '')).length);
+    await expect(shown).toHaveCount(Math.min(cases.filter((c) => c.client === 'startup' && fits(c, 'healthcare', '')).length, perPage));
     await choose('client', '');
     for (const id of [...offerGroups.engineering, ...offerGroups.enterprise, ...offerGroups.startups]) {
       expect(cases.some((c) => fits(c, '', id)), id).toBe(true);
       const n = cases.filter((c) => fits(c, 'healthcare', id)).length, option = box('offering').locator(`[data-v="${id}"]`);
       if (!n) { await box('offering').locator('.ks-pick-b').click(); await expect(option).toBeHidden(); await page.keyboard.press('Escape'); continue; }
       await choose('offering', id);
-      await expect(shown).toHaveCount(n);
+      await expect(shown).toHaveCount(Math.min(n, perPage));
     }
     await choose('offering', 'ai-engineering');
     await expect(page).toHaveURL(/\?industry=healthcare&offering=ai-engineering$/);
     await page.reload();
-    await expect(shown).toHaveCount(cases.filter((c) => fits(c, 'healthcare', 'ai-engineering')).length);
+    await expect(shown).toHaveCount(Math.min(cases.filter((c) => fits(c, 'healthcare', 'ai-engineering')).length, perPage));
     await expect(box('industry').locator('.ks-pick-b')).toContainText('Healthcare');
     await page.locator('#ks-clear').click();
-    await expect(shown).toHaveCount(first);
+    await expect(shown).toHaveCount(perPage);
     expect(new URL(page.url()).search).toBe('');
-    await page.locator('#ks-more').click();
-    await expect(shown).toHaveCount(cases.length);
-    await expect(page.locator('#ks-more')).toBeHidden();
+    // every project stands on one of the pages, once
+    const seen: string[] = [], last = Math.ceil(cases.length / perPage), bar = page.locator('.st-pages');
+    for (let n = 1; n <= last; n++) {
+      await expect(page.locator('.st-pages-r')).toHaveText(`Projects ${(n - 1) * perPage + 1} to ${Math.min(n * perPage, cases.length)} of ${cases.length}`);
+      seen.push(...await shown.locator('h3').allTextContents());
+      if (n < last) await bar.getByRole('button', { name: 'Next' }).click();
+    }
+    expect(seen).toEqual(cases.map((c) => c.title));
+    await expect(bar.getByRole('button', { name: 'Next' })).toBeDisabled();
+    await expect(page).toHaveURL(new RegExp(`\\?page=${last}$`));
+    await expect(shown.first().locator('h3 a')).toBeFocused();
+    expect(await page.locator('.ks-now').evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThan(60);
+    await page.reload();
+    await expect(shown.first().locator('h3')).toHaveText(cases[(last - 1) * perPage].title);
+    // a filter starts on the first page again
+    await choose('client', 'startup');
+    await expect(page).toHaveURL(/\?client=startup$/);
   });
 
   test(`the filter lists work with the keyboard, on ${name}`, async ({ page }) => {
@@ -207,3 +222,24 @@ test('homepage: the case studies fit one screen', async ({ browser }) => {
     await page.close();
   }
 });
+
+/* The same on every inner page (Akshay, 25 Dec 2026): from the small title to the end of the card, under the header (64 on phones) and, on a computer, the chapter bar (129) */
+const offerings = [...Object.keys(picks), 'private-and-sovereign-ai'].map((id) => routes.find((r) => r.id === id)!.path);
+for (const [width, height] of [[390, 664], [430, 739], [820, 1180], [1366, 650], [1366, 768], [1440, 900], [1920, 950]] as const) {
+  test(`inner pages: the case studies fit one screen at ${width}x${height}`, async ({ browser }) => {
+    for (const path of offerings) {
+      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+      await page.goto(path, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const size = await page.evaluate(() => {
+        const s = [...document.querySelectorAll<HTMLElement>('section:is(#cases, #proof)')].find((e) => e.offsetHeight)!;
+        const card = s.querySelector('.rkc-w, .rkc-i, .ph-cd')!.getBoundingClientRect(), stage = s.querySelector('.rkc-st, .rkc-ps, .pk-ps')!.getBoundingClientRect();
+        const last = [...s.querySelectorAll('.rkc-b, .ph-cs')].map((b) => b.lastElementChild!.getBoundingClientRect().bottom);
+        return { tall: card.bottom - s.querySelector('.eb')!.getBoundingClientRect().top, cut: last.filter((y) => y > stage.bottom + 1).length };
+      });
+      expect(size.tall, `${path}: height from the small title to the end of the card`).toBeLessThanOrEqual(height - (width > 980 ? 129 : 64) + 4);
+      expect(size.cut, `${path}: stories with cut words`).toBe(0);
+      await page.close();
+    }
+  });
+}

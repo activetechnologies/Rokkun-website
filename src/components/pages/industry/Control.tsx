@@ -8,7 +8,7 @@ export default function Control({ c }: { c: IndustryContent['control'] }) {
     <section className="sec" id="decides">
       <Sep />
       <div className="wrap">
-        <Head eyebrow={s.eyebrow} heading={s.heading} intro={c.intro} />
+        <Head eyebrow={s.eyebrow} heading={c.heading ?? s.heading} intro={c.intro} />
         <div className="dtw" data-rv="">
           <table className="dt">
             <thead><tr><td /><th scope="col">{s.ai}</th><th scope="col">{s.team}</th></tr></thead>

@@ -4,6 +4,7 @@ import { industryContent } from '@/content/industries';
 import { shared } from '@/content/industries/shared';
 import type { IndustryId } from '@/content/site/industries';
 import { industryGraphics } from '@/components/graphics/industries';
+import { href } from '@/lib/href';
 import { Closing, Hero } from './HeroAndClosing';
 import Problem from './Problem';
 import UseCases from './UseCases';
@@ -23,16 +24,16 @@ import MobileFounders from './mobile/Founders';
 import MobileFaq from './mobile/Faq';
 import ChapterBar from '@/components/shared/AboutDock';
 
-/** Words that the page's scripts draw: the bento boxes. */
-function pageData(id: IndustryId) {
+/** Words that the page's scripts draw: the bento boxes. `ask` is where their link leads: phones have no closing section to jump to. */
+function pageData(id: IndustryId, ask: string) {
   const { software } = industryContent[id];
   return {
-    bento: { items: software.items, ask: { href: '#contact', label: shared.software.ask } },
+    bento: { items: software.items, ask: { href: ask, label: shared.software.ask } },
   };
 }
 
-const Data = ({ id }: { id: IndustryId }) => (
-  <script type="application/json" id="hcData" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageData(id)).replace(/</g, '\\u003c') }} />
+const Data = ({ id, ask }: { id: IndustryId; ask: string }) => (
+  <script type="application/json" id="hcData" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageData(id, ask)).replace(/</g, '\\u003c') }} />
 );
 
 export function DesktopIndustry({ id }: { id: IndustryId }) {
@@ -48,12 +49,12 @@ export function DesktopIndustry({ id }: { id: IndustryId }) {
         <Control c={c.control} />
         <Systems c={c.systems} data={c.data} icons={g.systems} />
         <Start c={c.start} />
-        <Founders c={c.founders} />
+        {c.founders && <Founders c={c.founders} />}
         <Why {...c.why} />
         <Faq c={c.faq} />
         <Closing {...c.closing} />
       </main>
-      <Data id={id} />
+      <Data id={id} ask="#contact" />
     </>
   );
 }
@@ -73,14 +74,14 @@ export function MobileIndustry({ id }: { id: IndustryId }) {
         <MobileControl c={c.control} />
         <MobileSystems c={c.systems} data={c.data} icons={g.systems} />
         <MobileStart c={c.start} />
-        <MobileFounders c={c.founders} />
+        {c.founders && <MobileFounders c={c.founders} />}
         <Why {...c.why} />
         <MobileFaq c={c.faq} />
         <Closing {...c.closing} />
       </main>
       <CaseDrawer c={c.useCases} drawings={g.drawings} />
-      <ChapterBar chapters={chapters} />
-      <Data id={id} />
+      <ChapterBar chapters={chapters.filter((x) => x.id !== 'founders' || c.founders)} />
+      <Data id={id} ask={href('contact')} />
     </>
   );
 }

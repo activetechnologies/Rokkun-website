@@ -17,7 +17,7 @@ export default function UseCases({ c }: { c: IndustryContent['useCases'] }) {
     <section className="sec st-core" id="use-cases">
       <Sep />
       <div className="wrap">
-        <Head eyebrow={s.eyebrow} heading={c.heading} intro={s.intro} />
+        <Head eyebrow={s.eyebrow} heading={c.heading} intro={c.intro ?? s.intro} />
         <div className="pl" id="pl">
           <div className="pl-t" role="tablist" aria-label={s.tabs}>
             {c.teams.map((x, g) => <button key={x.team} type="button" role="tab" id={`plt${g}`} aria-controls={`plq${g}`} aria-selected={g === 0} tabIndex={g === 0 ? 0 : -1}>{x.team}</button>)}
