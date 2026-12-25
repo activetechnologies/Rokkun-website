@@ -3,6 +3,7 @@ import FooterPattern from '@/components/graphics/FooterPattern';
 import RokkunLogoMark from '@/components/graphics/RokkunLogoMark';
 import RokkunWordmark from '@/components/graphics/RokkunWordmark';
 import { footer, type FooterLink } from '@/content/site/footer';
+import { visits } from '@/content/site/visits';
 import { href } from '@/lib/href';
 
 const linkHref = (l: FooterLink) => l.href ?? href(l.route, l.hash);
@@ -54,6 +55,7 @@ export default function SiteFooter({ wordmark = false }: { wordmark?: boolean })
           <p className="rf-office"><span className="vh">{footer.office.label}: </span>{footer.office.value}</p>
           <ul className="rf-legal" aria-label={footer.legal.label}>
             {footer.legal.links.map((l) => <li key={l.label}><a href={href(l.route)}>{l.label}</a></li>)}
+            <li><button type="button" data-ck-open="">{visits.settings}</button></li>
           </ul>
         </div>
       </div>
