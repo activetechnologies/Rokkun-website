@@ -93,3 +93,16 @@ test('a page the browser had kept takes the theme chosen since then, and so does
   await toggle(other).click();
   await expect.poll(() => isDark(page)).toBe(false);
 });
+
+test('switching back to what the device says ends the choice: the site follows the device again', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('/privacy', { waitUntil: 'networkidle' });
+  await toggle(page).click();
+  await expect.poll(() => isDark(page)).toBe(true);
+  await toggle(page).click();
+  await expect.poll(() => isDark(page)).toBe(false);
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await expect.poll(() => isDark(page)).toBe(true);
+  await page.reload({ waitUntil: 'networkidle' });
+  expect(await isDark(page)).toBe(true);
+});

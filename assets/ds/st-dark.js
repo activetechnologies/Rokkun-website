@@ -145,7 +145,9 @@ ${over} .tg.tg{color:#fff}
   };
   button.addEventListener('click', () => {
     const dark = !isDark();
-    try { localStorage.setItem('rk-theme', dark ? 'dark' : 'light'); } catch { /* the choice then lasts for this page only */ }
+    /* a choice that matches the device is no choice of its own: forget it, so the site follows the device again */
+    const same = dark === matchMedia('(prefers-color-scheme:dark)').matches;
+    try { if (same) localStorage.removeItem('rk-theme'); else localStorage.setItem('rk-theme', dark ? 'dark' : 'light'); } catch { /* the choice then lasts for this page only */ }
     turn(dark);
   });
   /* the device changes while the page is open: follow it, unless the visitor chose for themselves */
