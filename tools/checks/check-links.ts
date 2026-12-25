@@ -1,6 +1,6 @@
 /**
  * Link check: fails the build when any internal link points at a page or anchor that does not exist.
- * Reads the exported site in out/, including both layouts inside <template> elements and link strings inside the
+ * Reads the exported site in out/, including both layouts inside <template> elements, old addresses in page data and link strings inside the
  * site's own scripts (the menu is built by rk-nav.js). External links are listed, not fetched.
  * Usage: npm run check:links            (after npm run build)
  */
@@ -64,6 +64,8 @@ for (const [route, src] of html) {
     if (m[1] === '#') { emptyHash++; continue; }
     check(route, m[1], 'html');
   }
+  // Links kept in a page's data (JSON in an attribute), which a script puts on the page later: addresses of the first design pages.
+  for (const m of src.matchAll(/(?:&quot;|")([\w/-]+\.html)(?:&quot;|")/g)) errors.push(`${route} (page data): legacy .html link ${m[1]}`);
   // Links built by the page's own scripts: route-like strings in each script the page loads.
   for (const m of src.matchAll(/<script[^>]*\ssrc="(\/_assets\/[^"]+\.js)"/g)) {
     const js = fs.readFileSync(path.join(OUT, m[1]), 'utf8');
