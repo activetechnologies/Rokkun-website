@@ -206,7 +206,7 @@
 .rk-faq.ab-faq:not(.grey) .fq-b:hover,.rk-faq.ab-faq:not(.grey) .fq-i.open .fq-b,.rk-faq.ab-faq:not(.grey) .fq-a>div{background:#F7F8FB}
 .rk-faq.ab-faq:not(.grey) .fq-c{background:#F7F8FB}
 .ts-it.big::before{content:none}
-/* Hero text standard (21 Dec 2026, /mnt/project-files/hero-sky/rk-hero-text.css): text only, background unchanged */
+/* Hero text standard (21 Dec 2026): text only, background unchanged */
 .ab-hero h1{font-weight:450;letter-spacing:-.05em;color:#172C50}
 .ab-hero h1 span{color:#172C50}
 .ab-hero h1 span::after{content:none;display:none}

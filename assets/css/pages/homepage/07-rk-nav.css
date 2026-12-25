@@ -1,4 +1,4 @@
-/* ===== Rokkun site navigation · locked 30 Nov 2026 (skill: rokkun-site-navigation) ===== */
+/* ===== Rokkun site navigation; the links are in src/content/site/navigation.ts ===== */
 .rk-hd,.rk-mega,.rk-sheet,.rk-cur{--rk-ink:#172C50;--rk-body:#4A5872;--rk-mut:#6B7790;--rk-acc:#143DB2;--rk-blue:#386AF8;--rk-hair:rgba(23,44,80,.08);--rk-E:cubic-bezier(.22,1,.36,1);--rk-G:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);--rk-Gv:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);--rk-glass:rgba(255,255,255,.72);--rk-blur:saturate(1.8) blur(24px);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .rk-hd *,.rk-mega *,.rk-sheet *{box-sizing:border-box}
 .rk-hd a,.rk-mega a,.rk-sheet a{text-decoration:none;color:inherit}

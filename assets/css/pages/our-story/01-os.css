@@ -273,7 +273,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .pr-src a{display:inline-flex;align-items:center;min-height:36px;color:#4A5872;text-decoration:none;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 calc(100% - 8px)/100% 1px}
 .pr-src a:hover{color:#172C50}
 
-/* hero text standard (Akshay, 21 Dec 2026; /mnt/project-files/hero-sky/rk-hero-text.css). Background stays warm paper. */
+/* hero text standard (Akshay, 21 Dec 2026). Background stays warm paper. */
 .os .ab-hero h1{font-weight:450;letter-spacing:-.05em;color:#172C50}
 .os .ab-hero h1 span{color:#172C50;background:none}
 .os .ab-hero h1 span::after,.os .ab-hero h1 span::before{display:none}

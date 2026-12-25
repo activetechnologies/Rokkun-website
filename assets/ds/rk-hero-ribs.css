@@ -1,9 +1,0 @@
-/* rk-hero-ribs: the Horizon sky of rk-hero-sky.css behind faint glass ribs (approved 23 Dec 2026).
-   rk-hero-ribs.js draws it over the sky; where the drawing is not supported the sky shows as before.
-   Load after rk-hero-sky.css, which keeps the layout and the navy text. */
-html body .hero.rk-ribbed::before,html body .hx.rk-ribbed::before{display:none!important}
-html body .hero>canvas.rk-ribs,html body .ab-hero>canvas.rk-ribs,html body .hx:not(.hero)>canvas.rk-ribs{position:absolute;inset:0;z-index:0;display:block!important;width:100%;height:100%;pointer-events:none}
-/* How we work uses the About hero on phone and tablet */
-html body .ab-hero>.ab-w{position:relative;z-index:1}
-/* the menu bar is 72px tall on tablets; pull the banner fully under it so no white strip shows */
-@media (min-width:768px) and (max-width:980px){html body .hx:not(.hero){margin-top:-72px!important}}

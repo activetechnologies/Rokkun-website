@@ -100,8 +100,8 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-hero-sky.css",
-      "id": "rk-hero-sky"
+      "src": "ds/rk-banner.css",
+      "id": "rk-banner"
     }
   ],
   "body": [

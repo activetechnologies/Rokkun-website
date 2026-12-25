@@ -1,5 +1,5 @@
 /**
- * Site standards: the 15 choices of 23 Dec 2026, measured on every page as the browser draws it.
+ * Site standards: the rules of the design rule book (docs/STYLE.md), measured on every page as the browser draws it.
  * check-rules.ts reads the stylesheets; this file reads the result, so a page style that wins over a shared one is caught too.
  * An exception needs a written reason in EXCEPTIONS and Akshay's approval.
  */
@@ -92,6 +92,66 @@ async function undashedLines(page: Page): Promise<string[]> {
     const own = [...s.querySelectorAll(':scope > .sep')].map((e) => getComputedStyle(e)).filter((c) => c.display !== 'none');
     const drawn = [...lines, ...own].filter((c) => parseFloat(c.height) + parseFloat(c.borderTopWidth) > 0);
     return drawn.filter((c) => c.borderTopStyle !== 'dashed' || parseFloat(c.borderTopWidth) < 1).map(() => `separator: #${s.id || s.className} (the line above it is not dashed)`);
+  }));
+}
+
+/**
+ * The banner of an inner page is one flat pale cream with words and at most one button (docs/STYLE.md, "The banner"). The words, the
+ * button, the form of Contact and the fact card of a case study are hidden and the banner is photographed: whatever is still drawn on the cream, by any means, is a fault.
+ */
+async function wrongBanner(page: Page): Promise<string[]> {
+  if (new URL(page.url()).pathname === '/') return []; // the homepage has its own banner
+  const wrong = await page.evaluate(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const shown = (e: Element) => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().height > 60;
+    const banner = [...document.querySelectorAll<HTMLElement>('main :is(#top, .hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand, .ks-top, .gd-hero)')].find(shown);
+    if (!banner) return ['banner: none found on this page'];
+    const out: string[] = [];
+    const buttons = [...banner.querySelectorAll('.btn')].filter((e) => e.checkVisibility() && !e.closest('form, .ct-card'));
+    if (buttons.length > 1) out.push(`banner: ${buttons.length} buttons, should be one at most`);
+    for (const e of document.querySelectorAll<HTMLElement>('body *')) if (/fixed|sticky/.test(getComputedStyle(e).position)) e.style.setProperty('visibility', 'hidden', 'important');
+    for (const e of banner.querySelectorAll<HTMLElement>('*')) {
+      const words = [...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue!.trim());
+      if (words || e.matches('.btn, .ct-card, .ks-id')) for (const x of [e, ...e.querySelectorAll<HTMLElement>('*')]) x.style.setProperty('visibility', 'hidden', 'important');
+    }
+    banner.setAttribute('data-banner', '');
+    return out;
+  });
+  if (wrong.some((w) => w.includes('none found'))) return wrong;
+  const clip = await page.evaluate(() => {
+    const r = document.querySelector('[data-banner]')!.getBoundingClientRect();
+    return { x: 0, y: Math.ceil(r.top), width: innerWidth, height: Math.floor(Math.min(innerHeight, r.bottom - 2) - Math.ceil(r.top)) };
+  });
+  const shot = (await page.screenshot({ clip })).toString('base64');
+  const seen = await page.evaluate(async (b64) => {
+    const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+    const canvas = new OffscreenCanvas(img.width, img.height);
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(img, 0, 0);
+    const { data } = ctx.getImageData(0, 0, img.width, img.height);
+    let n = 0, at = '';
+    for (let i = 0; i < data.length; i += 4) {
+      if (Math.max(Math.abs(data[i]! - 255), Math.abs(data[i + 1]! - 251), Math.abs(data[i + 2]! - 241)) <= 2) continue;
+      n++;
+      at ||= `rgb(${data[i]}, ${data[i + 1]}, ${data[i + 2]}) at ${(i / 4) % img.width}, ${Math.floor(i / 4 / img.width)}`;
+    }
+    return n > 20 ? `${n} pixels are not the flat cream #FFFBF1, the first is ${at}` : '';
+  }, shot);
+  return seen ? [...wrong, `banner: ${seen}`] : wrong;
+}
+
+/** Square corners and no navy fills (docs/STYLE.md, "The ten rules"). Round: small dots and pins, and the outline of a phone or a photo in a case study. */
+async function wrongShapes(page: Page): Promise<string[]> {
+  return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main *')].flatMap((e) => {
+    const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+    if (r.width < 4 || r.height < 4 || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return [];
+    const name = `#${e.closest('section[id]')?.id ?? ''} ${e.tagName.toLowerCase()}.${[...e.classList].join('.')}`;
+    const drawn = c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none' || c.overflow !== 'visible';
+    const dot = c.borderTopLeftRadius === '50%' && r.width <= 48 && Math.abs(r.width - r.height) < 1;
+    const out: string[] = [];
+    if (drawn && parseFloat(c.borderTopLeftRadius) > 0 && !dot && !e.matches('.shot-phone, .shot-photo, .ks-ph, .ks-ph-v')) out.push(`round-corner: ${name} (${c.borderTopLeftRadius})`);
+    if (c.backgroundColor === 'rgb(23, 44, 80)' && c.backgroundClip !== 'text' && r.width > 24 && r.height > 16) out.push(`navy-fill: ${name}`);
+    return out;
   }));
 }
 
@@ -361,6 +421,7 @@ for (const w of widths) {
 
       const found = await measure();
       const guides = w.name === 'desktop' ? [...await sectionsWithoutGuides(page), ...await wrongSeparators(page)] : await undashedLines(page);
+      guides.push(...await wrongShapes(page));
       // open every tab, switch and row that opens, and measure again each time
       const n = await page.evaluate(() => {
         const all = [...document.querySelectorAll<HTMLElement>('section :is([role="tab"], button[aria-pressed], [role="radio"], summary, button[aria-expanded="false"])')]
@@ -393,8 +454,9 @@ for (const w of widths) {
         await expect(page.locator('.rkh-v > li').last()).toBeVisible();
       }
 
+      guides.push(...await wrongBanner(page)); // last, because it hides the words
       const broken = found.filter((f) => !EXCEPTIONS[`${p.path} | ${f.check} | ${f.at}`]).map((f) => `${f.check}: ${f.at} (${f.saw})`);
-      expect([...new Set([...broken, ...guides])], 'see the rules at the top of tests/standards.spec.ts').toEqual([]);
+      expect([...new Set([...broken, ...guides])], 'see the design rule book, docs/STYLE.md').toEqual([]);
     });
   }
 }

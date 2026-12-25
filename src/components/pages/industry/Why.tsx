@@ -1,4 +1,4 @@
-/* The locked Why Rokkun block (skill rokkun-why-rokkun-block): only the heading and the four points belong to the page. */
+/* The shared Why Rokkun block: only the heading and the four points belong to the page. */
 import { shared } from '@/content/industries/shared';
 import { Sep, Tick } from './parts';
 
