@@ -94,8 +94,6 @@ export const content = {
       caughtAt: "Caught at",
       theTestThatCatches: "The test that catches it",
       aPricingAPITest: "A pricing API test with every discount rule, run on each pricing change.",
-      askForAReview: "Ask for a review of how you test today",
-      s05: "/ 05",
       theTestThatCatches2: "The test that catches it: a pricing API test with every discount rule, run on each pull request that touches pricing.",
       todayFoundBy: "Today · Found by",
       withUsCaughtAt: "With us · Caught at",
@@ -107,8 +105,6 @@ export const content = {
       aUserComplaintOr: "A user complaint, or a buyer’s accessibility review",
       theTestThatCatches6: "The test that catches it: an evaluation set of real questions with the right answers, scored whenever a prompt, model or document changes.",
       aScreenshotACustomer: "A screenshot a customer shares",
-      previous: "Previous",
-      s1Of5: "1 of 5",
     },
     covlant: {
       endToEndTesting: "End-to-end testing with Covlant",

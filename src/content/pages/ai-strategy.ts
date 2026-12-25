@@ -30,7 +30,6 @@ export const content = {
       movesYourPL: "moves your P&L.",
       findWhereAIPays: "Find where AI pays back, and leave with an investment case your board can approve.",
       discussYourAIInitiative: "Discuss your AI initiative",
-      takeThe2Minute: "Take the 2-minute readiness self-check",
       findYourStartingPoint: "Find your starting point",
     },
     pnav: {
@@ -61,12 +60,9 @@ export const content = {
       bCG2026: "BCG 2026 ↗",
       grantThornton2026: "Grant Thornton 2026 ↗",
       pilotsAreLiveAnd: "AI pilots are live in every function of the business, and yet little of it shows up in the P&L. These are the gaps that we find most often between a pilot and a return.",
-      s0103: "01",
       fixedIn: "Fixed in",
       test: "Test",
-      s0203: "02",
       find: "Find",
-      s0303: "03",
       frame: "Frame",
       s562: "56%",
       ofCEOsSayAI2: "of CEOs say AI lacks a clear link to financial results",
@@ -133,7 +129,6 @@ export const content = {
       stagedRoadmap: "Staged roadmap",
       whatEachLeaderGets: "What each leader gets",
       everyEngagementDelivers: "Every engagement delivers",
-      s0Of6: "0 of 6",
       aRankedUseCase: "A ranked use-case portfolio,",
       withTheValueCost: "with the value, cost, risk and data needs of each.",
       aClearViewOf: "A clear view of what not to build,",
@@ -258,7 +253,6 @@ export const content = {
       bringUsTheAI: "Bring us the AI initiative that stalled, or the one you haven't started.",
       wellShowYouWhere: "We'll show you where AI can move your P&L, what it will take, and how the return will be measured.",
       a30MinuteConversation: "A 30-minute call with an AI specialist. No commitment.",
-      a30MinuteConversation2: "A 30-minute call with an AI specialist. No commitment.",
     },
     start: {
       whichSoundsMostLike: "Which sounds most like you?",
@@ -271,11 +265,7 @@ export const content = {
       ambitionAheadOfReadiness: "Ambition ahead of readiness.",
       leadershipWantsToMove: "Leadership wants to move on AI, but no one has confirmed whether the data, systems and teams can support it.",
       yourStartingPoint: "Your starting point",
-      manyIdeasNoAgreed: "Many ideas, no agreed plan",
-      fullAIStrategy: "Full AI strategy",
-      allFourPhasesAll: "All four phases, all three offerings.",
       phasesIncluded: "Phases included",
-      fund: "Fund",
     },
     how: {
       whereWillAICreate: "Where will AI create the most measurable value, and when?",
@@ -288,14 +278,6 @@ export const content = {
       weRecommendWhatFits: "We recommend what fits the problem, and design most of it as IP you own.",
       aBuildInDisguise: "Not a build in disguise",
       engineeringStartsOnlyWhen: "Engineering starts only when the business case supports it.",
-    },
-    dk: {
-      openChapters: "Open chapters",
-      chapter: "Chapter",
-      executionGap: "Execution gap",
-    },
-    sh: {
-      close: "Close",
     },
   },
 } as const satisfies PageContent;

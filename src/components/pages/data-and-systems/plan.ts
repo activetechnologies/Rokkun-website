@@ -93,10 +93,6 @@ export const plan: PagePlan = {
       "variant": "desktop"
     },
     {
-      "kind": "layout",
-      "variant": "mobile"
-    },
-    {
       "kind": "loader"
     },
     {
@@ -188,15 +184,6 @@ export const plan: PagePlan = {
       "src": "ds/rk-hero.js",
       "gate": "d",
       "id": "rk-hero-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/data-and-systems/22-m12-js.js",
-      "gate": "m",
-      "id": "m12-js"
     },
     {
       "kind": "run"

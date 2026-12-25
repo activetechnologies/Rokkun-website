@@ -6,7 +6,9 @@ import postcss from 'postcss';
 const OUT = path.resolve(import.meta.dirname, '../../out');
 const html = fs.readdirSync(OUT, { recursive: true }).filter((f) => String(f).endsWith('.html')).map((f) => fs.readFileSync(path.join(OUT, String(f)), 'utf8')).join('\n');
 const usesNext = /\/_next\/static\/chunks\//.test(html);
-console.log(`postbuild: ${usesNext ? 'pages load Next chunks' : 'no page loads the Next runtime'}`);
+// left in, they would be public: they hold the site's source texts with the notes beside them
+if (!/\/_next\//.test(html)) fs.rmSync(path.join(OUT, '_next'), { recursive: true, force: true });
+console.log(`postbuild: ${usesNext ? 'pages load Next chunks' : 'no page loads the Next runtime, its files are removed'}`);
 
 /**
  * Homepage: joins stylesheets that sit next to each other in the page into one file, in the same order, so the browser

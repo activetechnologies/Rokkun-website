@@ -72,10 +72,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/run-and-scale/06-rk-p4-onx.css"
-    },
-    {
-      "kind": "css",
       "src": "css/pages/run-and-scale/08-rk-p4-story.css"
     },
     {
@@ -112,10 +108,6 @@ export const plan: PagePlan = {
     {
       "kind": "layout",
       "variant": "desktop"
-    },
-    {
-      "kind": "layout",
-      "variant": "mobile"
     },
     {
       "kind": "loader"
@@ -216,15 +208,6 @@ export const plan: PagePlan = {
       "src": "js/pages/run-and-scale/23-rk-p4-story-js.js",
       "gate": "d",
       "id": "rk-p4-story-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/run-and-scale/24-m12-js.js",
-      "gate": "m",
-      "id": "m12-js"
     },
     {
       "kind": "run"
