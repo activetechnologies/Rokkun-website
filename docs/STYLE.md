@@ -350,6 +350,7 @@ Each page has a `Phone.tsx` like the MOVE pages, on the same parts (Akshay, 25 D
 - **What we build (`Build`):** a row of names over one live sample screen. The samples and their words are the desktop's own (`js/pages/<page>/bento.js`); only the sample in view plays. Details stand in a drawer.
 - **Technologies (`Stack`):** an index in two columns; an area opens its tools, open source and commercial apart.
 - **How we work (`How`):** one step at a time; what AI speeds up and what our engineer decides change above the words.
+- **Case studies (`Cases` in `more.tsx`):** one at a time under tabs named by industry, never cards that scroll sideways; they stand on the light blue band with the arrows of the next story on the case study pages (Akshay, 25 Dec 2026).
 - **More than seven questions:** five stay on the page, the rest stand in a drawer.
 
 ## Every other page on phones (24 Dec 2026)

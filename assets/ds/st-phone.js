@@ -163,7 +163,7 @@
   all('.pk-dk,.pk-ox,.pk-sh,.pk-card').forEach(x => { if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('wait'); seen.observe(x); } });
   /* endless movement rests while it is out of view */
   const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)));
-  all('.pk-hero,.pk-ox').forEach(x => rest.observe(x));
+  all('.pk-hero,.pk-ox,.pk:has(.pm-cs)').forEach(x => rest.observe(x));
 
   /* headlines come up word by word, then the lead line; cards and rows rise as they are reached. Each plays once */
   const words = h => { const out = [], walk = n => [...n.childNodes].forEach(c => {

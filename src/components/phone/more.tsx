@@ -5,24 +5,29 @@
 import type { ReactNode } from 'react';
 import { storiesFor } from '@/components/shared/caseStories';
 import Shot from '@/components/pages/case-studies/Shot';
-import { Cross, Deck, Go, Head, Section, Swap, Swipe, Tick } from './kit';
+import { Cross, Deck, Go, Head, Section, Swap, Tick } from './kit';
 
-/** Case studies as cards to swipe: the product, the result, what we engineered. The projects come from case-picks.ts. */
+/**
+ * Case studies, one at a time: the industries on top, and one card that changes in place (Akshay, 25 Dec 2026: no cards that scroll sideways here).
+ * The projects come from case-picks.ts.
+ */
 export function Cases({ page, eyebrow, title, lead, id = 'proof' }: { page: string; eyebrow: string; title: string; lead: ReactNode; id?: string }) {
   return (
     <Section id={id}>
       <Head eyebrow={eyebrow} title={title} lead={lead} />
-      <Swipe label={eyebrow} items={storiesFor(page).map((x) => (
-        <article key={x.title} className="pm-cs">
-          <div className="pm-shot" aria-hidden="true"><Shot id={x.shot!} /></div>
-          <p className="pm-res"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
-          <p className="pk-lb">{x.name} · {x.status}</p>
-          <h3>{x.title}</h3>
-          <p>{x.text}</p>
-          {x.did!.rows.map((r) => <div className="pm-did" key={r.name}><p className="pk-lb">{x.did!.label}</p><p><b>{r.name}.</b> {r.how}</p></div>)}
-          <Go to={x.more!.href}>{x.more!.label}</Go>
-        </article>
-      ))} />
+      <Deck look="names" className="pm-cd" label={eyebrow} items={storiesFor(page).map((x) => ({
+        name: x.name, tab: x.name,
+        body: (
+          <article className="pm-cs">
+            <div className="pm-shot in" aria-hidden="true"><Shot id={x.shot!} /></div>
+            <p className="pm-res in"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
+            <h3 className="in">{x.title}</h3>
+            <p className="in">{x.text}</p>
+            {x.did!.rows.map((r) => <div className="pm-did in" key={r.name}><p className="pk-lb">{x.did!.label}</p><p><b>{r.name}.</b> {r.how}</p></div>)}
+            <Go to={x.more!.href}>{x.more!.label}</Go>
+          </article>
+        ),
+      }))} />
     </Section>
   );
 }

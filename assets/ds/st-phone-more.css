@@ -101,16 +101,19 @@
 
 /* case studies: the product on top, like a cover */
 .pm-cs{display:flex;flex-direction:column;height:100%}
-.pm-shot{position:relative;height:220px;margin:-24px -24px 0;overflow:hidden;background:var(--t1);border-bottom:1px solid var(--ln)}
-.pk-m .pm-res{min-height:92px;margin-bottom:12px;padding:20px 0 12px;border-bottom:1px solid var(--ln);font-size:14px}
+.pm-cd>.pk-ts .pk-t{padding:8px 4px;font:500 15px/1.25 Inter,Arial,sans-serif;letter-spacing:0}
+.pm-shot{position:relative;height:260px;margin:-24px -24px 0;overflow:hidden;background:var(--t1);border-bottom:1px solid var(--ln)}
+.pk-m .pm-res{min-height:92px;margin-bottom:16px;padding:20px 0 12px;border-bottom:1px solid var(--ln);font-size:14px}
 .pm-res b{display:block;font:500 32px/1.1 var(--sg);letter-spacing:-.03em;color:var(--ink)}
-.pm-cs h3{margin-top:8px}
+.pm-cs h3+p{margin-top:8px}
 .pm-did{margin-top:16px;font-size:14px}
 .pm-did p+p{margin-top:4px}
 .pm-did b{color:var(--ink)}
 .pm-cs>a{margin-top:auto;padding-top:16px;align-self:flex-start}
 
 @media (min-width:641px){
+.pm-shot{height:360px;margin:-24px -32px 0}
+.pm-cd>.pk-ts .pk-t{font-size:18px}
 .pm-tr>div{padding:32px}
 .pm-tg{grid-template-columns:minmax(0,1fr) 240px}
 .pm-tr h3{font-size:24px}

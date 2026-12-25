@@ -1052,6 +1052,11 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .ps-re[data-step="3"] .tr i{transform:none}
 .ps-re figcaption{margin-top:14px;font:500 14px/1.45 Inter,Arial,sans-serif;color:var(--ink)}
 /* case studies stand on their own ground, so nobody reads them as part of the section before (Akshay, 25 Dec 2026) */
-.pk:has(.pm-cs){background:var(--t2);--bg:var(--t2);--mut:var(--lead)}
+.pk:has(.pm-cs){overflow:hidden;background:#E4EDFF;--bg:#E4EDFF;--mut:var(--lead)}
+.pk:has(.pm-cs)>.pk-w{position:relative;z-index:1;padding-bottom:96px}
+/* the arrows of the next story band on the case study pages (.ks-door-p), so case studies look the same everywhere (Akshay, 25 Dec 2026) */
+.pk:has(.pm-cs)::after{content:"";position:absolute;inset:0 0 0 -96px;background:linear-gradient(180deg,rgba(143,176,255,.12),rgba(143,176,255,.16) 30%,rgba(143,176,255,.42));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='144'%3E%3Cpath d='M0 0h28l48 72-48 72H0l48-72z'/%3E%3C/svg%3E") 0 0/96px 144px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='144'%3E%3Cpath d='M0 0h28l48 72-48 72H0l48-72z'/%3E%3C/svg%3E") 0 0/96px 144px;animation:pk-on 24s linear infinite;pointer-events:none}
+.pk:has(.pm-cs).rest::after{animation-play-state:paused}
+@keyframes pk-on{to{transform:translate3d(96px,0,0)}}
 .pk:has(.pm-cs)::before,.pk:has(.pm-cs)+.pk::before{display:none}
 @media (min-width:641px){.ps-wy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.ps-v{height:400px;margin-inline:-32px}.ps-bd>.pk-ts,.ps-bd>.pk-ps>.pk-p{padding-inline:32px}.pk-m .ps-tx button[data-drawer]{font-size:20px}.ps-ln li{padding-left:32px}.pk-p>.ps-ct,.ps-pc{margin-inline:-32px;padding-inline:32px}.ps-bd .pk-p>.ps-wn.ps-end{margin-inline:-32px;padding-inline:32px}:is(.ps-ft,.ps-tm,.ps-hr)>.pk-ts,.ps-ly,.ps-cf,.ps-pr,.ps-mp,.ps-re>figure,.ps-bl,.ps-fu,.ps-sco{padding-inline:32px}.ps-tot{margin-inline:-32px;padding-inline:32px}.ps-cf>i{right:96px}.ps-cf>.us{right:44px}.ps-29{grid-template-columns:repeat(25,minmax(0,1fr))}.ps-re figure ul{grid-template-columns:repeat(4,minmax(0,1fr))}.ps-sn>div:not(.ph){width:min(480px,100%);margin:0 auto}}
