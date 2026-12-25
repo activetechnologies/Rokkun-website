@@ -1,6 +1,6 @@
 /* Pieces the overview and the stories share: the covered client name, the name request, the facts bar, the way to the next story and the next step. */
 import type { ReactNode } from 'react';
-import { caseById, content, type ArtId, type CaseItem } from '@/content/pages/case-studies';
+import { caseById, content, type ArtId, type CaseItem, type Sector } from '@/content/pages/case-studies';
 import { offers, offersOf } from '@/content/pages/case-offers';
 import { texts, textLabels } from '@/content/pages/case-texts';
 import { routes } from '@/config/routes';
@@ -25,20 +25,25 @@ export function AskWho({ item }: { item: CaseItem }) {
   );
 }
 
-/** One project: its product on screen, whose it is, what it is, the result, and the way to its story. `full` is the next case study at the end of a story: across the page, words on the left. */
-export function Card({ x, full, late }: { x: CaseItem; full?: boolean; late?: boolean }) {
+/** The colour a product stands on, one for each industry: the four of the White papers page (docs/CASE-STUDIES.md, "Projects"). */
+const GROUND: Record<Sector, 'blue' | 'green' | 'peach' | 'aqua'> = {
+  manufacturing: 'blue', recruitment: 'blue', education: 'blue', 'real-estate': 'green', retail: 'green', hospitality: 'green', other: 'green',
+  fintech: 'peach', media: 'peach', energy: 'peach', healthcare: 'aqua', transport: 'aqua', sport: 'aqua',
+};
+
+/** One project across the page: its product on one side, on the other what it is, the result, what we engineered and the way to its story. */
+export function Project({ x, odd, late }: { x: CaseItem; odd: boolean; late: boolean }) {
   const l = c.list;
   return (
-    <article className={full ? 'ks-c full' : 'ks-c'} data-client={x.client} data-industry={x.sectors.join(' ')} data-offering={offersOf(x.id).join(' ')} data-late={late ? '' : undefined}>
-      {x.route ? <a className="ks-pic" href={href(x.route)} tabIndex={-1} aria-hidden="true"><Shot id={x.id} /></a> : <div className="ks-pic"><Shot id={x.id} /></div>}
+    <article className={odd ? 'ks-c flip' : 'ks-c'} data-client={x.client} data-industry={x.sectors.join(' ')} data-offering={offersOf(x.id).join(' ')} data-late={late ? '' : undefined}>
+      <a className="ks-pic" data-ground={GROUND[x.sectors[0]]} href={href(x.route!)} tabIndex={-1} aria-hidden="true"><Shot id={x.id} /></a>
       <div className="ks-b">
         <p className="ks-m">{x.industry}<span>{x.client === 'enterprise' ? l.forEnterprise : l.forStartup}</span></p>
-        <h3>{x.route ? <a href={href(x.route)}>{x.title}</a> : x.title}</h3>
-        {full && <p className="ks-t">{x.text}</p>}
-        <div className="ks-f">
-          <p className="ks-r"><b>{x.result}</b><span>{x.resultText}</span></p>
-          <div className="ks-do">{x.route && <Go to={href(x.route)}>{l.read}</Go>}</div>
-        </div>
+        <h3><a href={href(x.route!)}>{x.title}</a></h3>
+        <p className="ks-t">{x.text}</p>
+        <div className="ks-r"><b>{x.result}</b><p>{x.resultText}</p></div>
+        <div className="ks-e"><small>{l.engineered}</small><ul>{offers[x.id].slice(0, 3).map(([, name]) => <li key={name}>{name}</li>)}</ul></div>
+        <Go to={href(x.route!)}>{l.read}</Go>
       </div>
     </article>
   );

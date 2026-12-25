@@ -55,35 +55,32 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 @media (prefers-reduced-motion:no-preference){.ks-pick-p{animation:ks-drop-in .3s var(--E)}@keyframes ks-drop-in{from{opacity:0;transform:translateY(-8px)}}}
 .ks-now{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:40px}
 .ks-now p{font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:#172C50}.ks-now button{white-space:nowrap}.ks-now [hidden]{display:none}
-.ks-more{z-index:1;margin-top:120px}
+.ks-more{z-index:1;margin-top:104px}
 .ks .ks-more button{display:block;width:100%;height:72px;background:#F1F6FF;text-align:center;font:500 20px/1 var(--sg);letter-spacing:-.02em;color:#143DB2;transition:background .3s}.ks .ks-more [hidden]{display:none}
 .ks-more span{padding-bottom:4px;background:var(--G) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
 .ks-more button:is(:hover,:focus-visible){background:#DAE5FF}.ks-more button:is(:hover,:focus-visible) span{background-size:100% 1.5px}
 
-/* projects, kept bare (Akshay, 24 Dec 2026): the product on screen, whose, what, and one result, with wide gaps. Two in a row; an odd one out leads across the page */
+/* projects, one at a time (Akshay, 25 Dec 2026): the product on a flat colour, its side changing from row to row, and beside it what it is, one result and what we engineered */
 .ks-list{background:#fff;padding-block:96px}
-.ks-g{z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:120px 72px;margin-top:40px}
-.ks-c{position:relative;display:flex;flex-direction:column}
-.ks-c[hidden]{display:none!important}
-.ks-pic{position:relative;display:block;height:420px;overflow:hidden;background:#F2F4F7;transition:background .4s}
+.ks-g{z-index:1;display:grid;gap:104px;margin-top:64px}
+.ks-c{position:relative}.ks-c[hidden]{display:none!important}
+.ks-pic{position:relative;display:block;height:420px;overflow:hidden;background:#F2F4F7}
 .ks-pic::after{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:2px;background:var(--G);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
-.ks-b{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding-top:24px}
+.ks-pic[data-ground=blue]{background:#D5E1FE}.ks-pic[data-ground=green]{background:#D9F0DC}.ks-pic[data-ground=peach]{background:#FBE1BD}.ks-pic[data-ground=aqua]{background:#CDEDF0}
 .ks-m{display:flex;flex-wrap:wrap;gap:4px 0;font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
 .ks-m span{color:#56627A}.ks-m span::before{content:"";display:inline-block;width:1px;height:10px;margin:0 10px;background:rgba(23,44,80,.24)}
-.ks-c h3{margin:8px 0 0;font:500 28px/1.2 var(--sg);letter-spacing:-.03em;color:#172C50;text-wrap:balance}
-.ks-c h3 a{color:inherit;text-decoration:none;transition:color .3s}
-.ks-c .ks-t{margin:8px 0 16px;font:400 16px/1.5 Inter,Arial,sans-serif;max-width:30em;text-wrap:pretty}
-.ks-f{align-self:stretch;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-top:24px}
-.ks-r{font:400 16px/1.45 Inter,Arial,sans-serif;color:#4A5872}
-.ks-r b{display:block;margin-bottom:4px;font:500 32px/1.15 var(--sg);letter-spacing:-.035em;color:#172C50}.ks-r span{display:block}
-.ks-do{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-@media (hover:hover){.ks-c:hover .ks-pic{background:#EAF0FF}.ks-c:hover .ks-pic::after{transform:none}.ks-c:hover .shot>*{transform:translateY(-8px)}.ks-c h3 a:hover{color:#143DB2}}
-@media (min-width:981px){
-.ks-c:not(.full) h3{min-height:2.4em}
-.ks-c.full{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:48px}
-.ks-c.full .ks-pic{grid-column:2;grid-row:1;height:520px}.ks-c.full .ks-b{grid-column:1;grid-row:1;padding:8px 0 0}
-.ks-c.full h3{font-size:36px;line-height:1.15;letter-spacing:-.035em}
-.ks-c.full .ks-f{margin-top:auto;flex-direction:column;align-items:flex-start;gap:20px}.ks-c.full .ks-do{flex-direction:row;align-items:center;gap:24px}}
+.ks-g .ks-c{display:grid;grid-template-columns:minmax(0,620fr) minmax(0,396fr);column-gap:64px;align-items:center}
+.ks-g .ks-c.flip{grid-template-columns:minmax(0,396fr) minmax(0,620fr)}.ks-g .flip .ks-pic{order:1}
+.ks-g .ks-pic{height:600px}
+.ks-g .shot{zoom:1.3}.ks-g .shot-w{margin-top:48px}.ks-g .shot-phone{margin-top:48px}
+.ks-b{display:flex;flex-direction:column;align-items:flex-start}
+.ks-g h3{margin:12px 0;font:500 28px/1.2 var(--sg);letter-spacing:-.03em;color:#172C50;text-wrap:balance;transition:transform .4s var(--E)}
+.ks-g h3 a{color:inherit;text-decoration:none;transition:color .3s}
+.ks-g .ks-b p:not(.ks-m){font:400 16px/1.5 Inter,Arial,sans-serif;text-wrap:pretty}
+.ks-r,.ks-e{align-self:stretch;padding:20px 0;border-top:1px solid var(--ln)}.ks-r{margin-top:32px}.ks-e{margin-bottom:28px;border-bottom:1px solid var(--ln)}
+.ks-r b{display:block;margin-bottom:4px;font:500 40px/1.1 var(--sg);letter-spacing:-.04em;color:#172C50}.ks-e small{display:block;margin-bottom:12px}
+.ks .ks-e ul{display:flex;flex-wrap:wrap;gap:8px}.ks-e li{padding:6px 10px;border:1px solid var(--ln);background:#F7F8FB;font:500 13px/1.4 Inter,Arial,sans-serif;color:#172C50}
+@media (hover:hover){.ks-g .ks-c:hover .ks-pic::after{transform:none}.ks-g .ks-c:hover .shot>*{transform:translateY(-8px)}.ks-g .ks-c:hover h3{transform:translateX(6px)}.ks-g .ks-c:hover h3 a{color:#143DB2}}
 
 /* what matters on a screen arrives when it is first seen. The screens: assets/ds/st-shots.css */
 @media (prefers-reduced-motion:no-preference){.ks-c.go :is(.shot-cam em,.shot-say,.shot-alert,.shot-toast){animation:ks-pop .7s var(--E) .35s backwards}.ks-c.go .shot-say.b{animation-delay:.9s}.ks-c.go .shot-run li{animation:ks-pop .5s var(--E) backwards}.ks-c.go .shot-run li:nth-child(2){animation-delay:.12s}.ks-c.go .shot-run li:nth-child(3){animation-delay:.24s}.ks-c.go .shot-run li:nth-child(4){animation-delay:.36s}.ks-c.go .shot-run li:nth-child(5){animation-delay:.48s}
@@ -119,8 +116,8 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 .ks-pop.sent form>:not(.ks-s){display:none}
 
 @media (max-width:980px){
-.ks-list{padding-block:64px}.ks-g{margin-top:32px;gap:88px 40px}.ks-more{margin-top:88px}
-.ks-c h3{font-size:24px}.ks-pic{height:400px}
+.ks-list{padding-block:64px}.ks-g{margin-top:32px;gap:72px}.ks-more{margin-top:72px}
+.ks-pic{height:400px}.ks-g .ks-c,.ks-g .ks-c.flip{display:block}.ks-g .ks-pic{height:460px}.ks-g .shot{zoom:1.2}.ks-g .ks-b{padding-top:24px}.ks-g h3{font-size:26px}.ks-r{margin-top:24px}.ks-e{margin-bottom:20px}
 .ks-3{grid-template-columns:1fr;border:0;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.08),0 24px 48px -16px rgba(23,44,80,.16)}
 .ks-3>*{padding:24px}.ks-3>*+*{border-left:0;border-top:1px solid var(--ln)}
 .ks .ks-3 h3{margin:8px 0 6px;font-size:22px}
@@ -129,11 +126,9 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 .ks{--px:20px}
 .ks-top h1{font-size:min(10.6vw,42px);line-height:1.06;text-wrap:balance}.ks-top h1 span{display:inline}
 .ks-top-w{padding-block:32px}
-.ks-g{grid-template-columns:minmax(0,1fr);gap:80px}.ks-more{margin-top:80px}.ks-pic{height:360px}
+.ks-g{gap:56px}.ks-more{margin-top:56px}.ks-pic{height:360px}.ks-g .ks-pic{height:380px}.ks-g .shot{zoom:1}.ks-g :is(.shot-w,.shot-phone){margin-top:40px}.ks-r b{font-size:32px}
 .ks-fil{grid-template-columns:minmax(0,1fr)}.ks-pick+.ks-pick{border-left:0;border-top:1px solid var(--ln)}.ks .ks-pick-b{height:72px;padding:0 16px}.ks-pick-b b{font-size:20px}.ks-pick-p{padding:8px 4px}.ks-now{margin-top:32px}
 .ks-pop h2{font-size:28px}.ks-pop form{grid-template-columns:1fr}.ks-send{flex-direction:column;align-items:stretch;gap:12px}.ks-send .btn{justify-content:space-between}
 }
 @media (max-width:374px){.ks-m span::before{margin:0 6px}}
 @media (prefers-reduced-motion:reduce){.ks *,.ks *::before,.ks *::after{transition:none!important;animation:none!important}}
-/* the smallest phones: the result has the whole width, the way on stands under it */
-@media (max-width:359px){.ks-f{flex-direction:column;gap:16px}.ks-do{align-items:flex-start}}
