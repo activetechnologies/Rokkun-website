@@ -20,6 +20,7 @@ import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import JsonLd from './JsonLd';
 import Visits from './Visits';
+import AskDrawer from '@/components/shared/AskDrawer';
 import { isGoogleFonts, webFonts } from './web-fonts';
 import { asset } from '@/lib/assets';
 import { IS_PRODUCTION, SITE_URL } from '@/lib/env';
@@ -27,6 +28,7 @@ import { routeById } from '@/config/routes';
 import { PHONE_KEEPS } from '@/components/phone/styles';
 import { themeSwitch } from '@/content/site/theme';
 import { fold } from '@/content/site/fold';
+import { askOn } from '@/content/site/ask';
 
 type Parts = (() => ReactNode)[];
 
@@ -93,6 +95,8 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
   // Every page without its own phone layout: drawers, rows and swipe cards on phones (ds/st-fold.*), on the shared pop-up frame.
   const hasPop = [...plan.head, ...plan.body].some((it) => it.kind === 'js' && it.src === 'ds/rk-pop.js');
   const layouts = plan.body.some((it) => it.kind === 'loader');
+  // The enquiry form with our AI: in the next step section, or in a drawer on phones. A guide has it in its own plan.
+  const ask = askOn(route);
   const url = SITE_URL + route.path;
   const description = meta.description || route.summary;
   // Studio pages: every stylesheet goes in the head, in the plan's order and the theme last. Left in the body, the page is first drawn
@@ -154,6 +158,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         {!phone && <link rel="stylesheet" href={asset('ds/st-fold.css')} />}
         {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
         {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
+        {ask && <link rel="stylesheet" href={asset('ds/st-ask.css')} />}
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
         <link rel="stylesheet" href={asset('ds/st-sep.css')} media="(min-width:981px)" />
         <link rel="stylesheet" href={asset('ds/st-fit.css')} />
@@ -176,6 +181,8 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {chapters && <script src={asset('ds/rk-about-m.js')} />}
       {quiet && <QuietTouch />}
       {!phone && <script src={asset('ds/st-fold.js')} />}
+      {ask && <AskDrawer route={route} ask={ask} phone={!!phone} />}
+      {ask && <script src={asset('ds/st-ask.js')} />}
       {studio && <script src={asset('ds/st-nav.js')} />}
       {studio && <script src={asset('ds/st-menu.js')} />}
       {plan.dark && <script src={asset('ds/st-dark-map.js')} />}
