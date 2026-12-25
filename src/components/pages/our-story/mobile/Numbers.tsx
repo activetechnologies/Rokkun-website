@@ -1,4 +1,4 @@
-/* our-story · mobile · section "numbers": the 19-year card, then five figures in one compact card. Words live in src/content/pages/our-story.ts. */
+/* our-story · mobile · section "numbers": the 18-year card, then five figures in one compact card. Words live in src/content/pages/our-story.ts. */
 import type { CSSProperties } from 'react';
 import { content } from '@/content/pages/our-story';
 
@@ -26,10 +26,10 @@ export default function Numbers() {
         <div className="sm-num">
           <div className="rc-y" data-rv="">
             <p className="rc-top"><span>{n.since2008}</span><span>{n.bengaluruIndia}</span></p>
-            <p className="rc-big"><span data-to="19">{n.s19}</span><em>{n.yearsOf}<br />{n.engineering}</em></p>
+            <p className="rc-big"><span data-to="18">{n.s19}</span><em>{n.yearsOf}<br />{n.engineering}</em></p>
             <div className="rc-ru" aria-hidden="true">
               <div className="rc-tk">
-                {Array.from({ length: 20 }, (_, i) => <i key={i} style={{ '--k': i } as CSSProperties} />)}
+                {Array.from({ length: 19 }, (_, i) => <i key={i} style={{ '--k': i } as CSSProperties} />)}
                 <b className="rc-dot" />
               </div>
               <div className="rc-ends">

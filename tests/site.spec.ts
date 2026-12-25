@@ -81,3 +81,10 @@ test('every page can be read without scripts', async ({ request }) => {
     expect(html.replace(/<footer[\s\S]*?<\/footer>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).length, `${p.path}: words`).toBeGreaterThan(150);
   }
 });
+
+test('the steps of MOVE on the homepage show each name once on desktop', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' }); // the row of steps only shows with motion on
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('.mwn button')).toHaveText(['Measure', 'Organise', 'Validate', 'Evolve'], { useInnerText: true });
+});

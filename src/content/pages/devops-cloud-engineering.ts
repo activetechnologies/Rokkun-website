@@ -208,7 +208,7 @@ export const content = {
       whyRokkun: "Why Rokkun",
       cloudEngineersWhoBuild: "Cloud engineers who build for the product you are growing into.",
       seniorByDefault: "Senior by default",
-      engineersWhoHaveRun: "Engineers who have run production platforms for growing products lead your work. 19 years of software engineering.",
+      engineersWhoHaveRun: "Engineers who have run production platforms for growing products lead your work. 18 years of software engineering.",
       aISpeedsUsUp: "AI speeds us up. Engineers sign off.",
       sizedForYourStage: "Sized for your stage",
       weBuildWhatYour: "We build what your stage needs and say what can wait, so you never pay for a platform meant for a company ten times your size.",

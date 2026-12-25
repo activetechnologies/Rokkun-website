@@ -212,6 +212,7 @@ function Questions() {
     <Faq c={f} title={f.beforeYouStart}
       fit={[[f.theRightFitWhen, [f.aSeniorSponsorOwns, f.thereIsABusiness, f.theTeamsWhoRun]], [f.notTheRightFit, [f.youWantASpecific, f.aIIsTheGoal, f.leadershipCantTakePart]]]}
       items={([
+        [f.whatDoServices, f.threePartsA, f.seeTheThreeParts, '#offer'],
         [f.howLongDoesIt, f.typically46Weeks, f.seeHowItWorks, '#method'],
         [f.howIsItPriced, f.aFixedFeeAgreed, f.seeHowItWorks, '#method'],
         [f.howIsThisDifferent, f.aWorkshopProducesIdeas, f.seeOurMethod, '#method'],

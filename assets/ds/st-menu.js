@@ -24,6 +24,8 @@
   const PICTURES = {
     /* papers that rise from the lower edge */
     pap: picture([[24, 74, 72, 120, 2], [104, 46, 72, 150, 3], [58, 22, 84, 170, 'w'], [72, 42, 40, 8, 5], [72, 62, 56, 4, 1], [72, 74, 56, 4, 1], [72, 86, 34, 4, 1], [72, 108, 56, 34, 'y']]),
+    /* a list, ticked line by line */
+    gui: picture([[54, 36, 24, 24, 5], [88, 42, 60, 12, 2], [54, 78, 24, 24, 5], [88, 84, 46, 12, 2], [54, 120, 24, 24, 'y'], [88, 126, 60, 12, 2]]),
     /* walls around the data */
     ent: picture([[10, 0, 180, 180, 1, 'o'], [34, 24, 132, 132, 2, 'o'], [58, 48, 84, 84, 4, 'o'], [82, 72, 36, 36, 'y', 'o']]),
     /* a product built block by block */
@@ -58,7 +60,7 @@
 /* Industries: the label is the link */
 .pn a.gh{width:max-content;justify-content:flex-start;margin-top:-10px;margin-bottom:8px;padding:10px 0}.pn a.gh>svg{display:block;width:14px;height:14px;opacity:1;color:#2456DE}
 .pn a.gh{background:linear-gradient(90deg,#143DB2,#386AF8) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .45s var(--E)}.pn a.gh:is(:hover,:focus-visible){background-size:100% 1.5px}
-.pn .bx2.zB{grid-template-columns:repeat(2,minmax(0,1fr))}.bx2>.gh{grid-column:1/-1}.pn .bx2.zB>.bx{margin-top:6px}
+.pn .bx2.zB{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4px}.pn .bx2 .bx .ar{width:96px}.bx2>.gh{grid-column:1/-1}.pn .bx2.zB>.bx{margin-top:6px}
 .pn .zB{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}.pn .zA.c3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
 .pn .it-t{letter-spacing:-.025em}
 /* the box with its picture */
@@ -110,7 +112,7 @@
       const id = panel.dataset.p;
       const pictures = [];
       panel.querySelectorAll('.bx').forEach((box, k) => {
-        const kind = id === 'ins' && k ? 'pap' : id;
+        const kind = id === 'ins' ? ['ins', 'pap', 'gui'][k] : id;
         const words = document.createElement('span');
         words.className = 'wd';
         words.append(...box.childNodes);
