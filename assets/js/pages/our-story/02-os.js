@@ -21,14 +21,7 @@ if (cs.length) { setCh(0);
   cs.forEach(c => io.observe(c)) }
 
 /* FAQ: the design-system list (white, no right-fit card) */
-if (window.RK && RK.faq) RK.faq($('#faqList'), [
- ['Where is Rokkun based?', 'Our engineering studio and headquarters are in Bengaluru, India. Partners in the United Kingdom, Australia and India work close to our clients there.'],
- ['Do you work with startups or with larger companies?', 'Both. Tech startups bring us in for AI and product engineering, remote teams and forward deployment. Growing companies and enterprises work with us on AI transformation, data, cloud and modernising older systems. The standards are the same; where we start is different.'],
- ['Who will work on our project?', 'Senior people lead every engagement. Before the work starts, we tell you who is on each part of it.'],
- ['Who owns the code and the IP?', 'You do. Code and IP are yours under contract, documented and handed over so your own team can run it.'],
- ['Are you certified?', 'Yes. We are ISO 27001:2022 certified for information security and ISO 9001:2015 certified for quality, and we work in line with GDPR, HIPAA, India’s DPDP Act, the UAE Health Data Law, PCI DSS and AML rules.'],
- ['How do we start?', 'With a conversation with one of our specialists about what you are building. We ask the hard questions and tell you honestly where we can help.']
-], [null, ['For tech startups', '/tech-startups/ai-engineering'], ['Meet the leadership', '#people'], null, ['See trust and security', '/about/trust-and-security'], ['Discuss your project', '/contact']]);
+if(window.RK&&RK.faq)RK.faq(document.getElementById('faqList'));
 
 /* closing band: rows of chain links drift slowly; one row is forged link by link in the brand gradient (every link, since 2008) */
 (function (c) { if (!c) return; const x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1); let W, H, on = false, raf = 0, R = [], last = 0, acc = 0, F = null;

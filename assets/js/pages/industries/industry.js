@@ -4,9 +4,8 @@
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* questions: from the page's data (IndustryPage.tsx) */
-var data=JSON.parse($('#hcData').textContent);
-RK.faq($('#faqList'),data.faq,data.faqLinks);
+/* questions: they stand in the page (FaqList.tsx) */
+RK.faq($('#faqList'));
 if(!$('.uc-t'))return; /* phones and tablets: industry-m.js */
 
 /* use cases */
