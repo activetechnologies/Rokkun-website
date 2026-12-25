@@ -160,47 +160,14 @@ html.v-d body #ready .doc-sg i{width:16px}}
 @media (max-width:980px){html.v-m body{--grad:var(--ds-a);--gradv:linear-gradient(180deg,#143DB2,#386AF8)}
 html.v-m body #top h1 i{display:inline!important}
 html.v-m body :is(.sg,.bfa,.rkh .rkh-c){border:0;background:#fff;box-shadow:var(--ds-c)}
-html.v-m body .sg-f{border-top:1px solid var(--ln);background:var(--ds-w)}
-html.v-m body .sg-f>b{font-size:32px;letter-spacing:-.03em}
-html.v-m body .fk{padding:16px 0;font-size:16px;line-height:1.5}
-html.v-m body .sg-h b{font-size:20px}
-html.v-m body .ev{background:var(--ds-w)}
 html.v-m body :is(.ev p,.gate-k,.gate-k b,.xp>button,.xp-p,.rkh .rkh-t,.rkh .rkh-own,.rkh .rkh-f,.rkh .rkh-ft button,.bfa-l p,.bfa-t button,.bfa-c b,.sg-f p){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
-html.v-m body :is(.bfa-l span,.bfa-c span,.uc-k){font-size:13px;line-height:1.4}
-html.v-m body .h3b{font-size:32px;line-height:1.1;letter-spacing:-.03em}
-html.v-m body #ready .rm .ld{margin-top:16px;font:500 18px/1.4 var(--ds-s);letter-spacing:-.02em;color:#172C50}
 html.v-m body #ready .rk-row-p>p{font-size:16px;line-height:1.5}
-html.v-m body .bfa-t{height:48px;background:#EAF0FF}
-html.v-m body .bfa-t button{height:40px;line-height:1.2}
-html.v-m body .bfa-c{background:var(--ds-w)}
-html.v-m body section:not(#_):not(#_) .bfa-ck,html.v-m body section:not(#_):not(#_) .bfa-ck::after{border-radius:50%!important}
-html.v-m body .bfa[data-m="1"] .bfa-l li{background:none}
-html.v-m body .uc{padding:16px;background:var(--ds-w);box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
-html.v-m body .ucc{border:0;box-shadow:none}
-html.v-m body .ucc-h b{font-size:20px;letter-spacing:-.02em}
-html.v-m body .ucc li{min-height:52px;font-size:16px;line-height:1.2;background:#fff;box-shadow:inset 0 0 0 1px #B7CCFF}
-html.v-m body .u2 li.re{background:#EAF0FF;box-shadow:none;color:#143DB2}
-html.v-m body .u2 li.nw2{border:0;background:var(--ds-d);color:#fff}
-html.v-m body .uc-j span{background:#fff}
-html.v-m body .uc-k .k1{background:#fff;box-shadow:inset 0 0 0 1px #B7CCFF}
-html.v-m body .uc-k .k2{background:#C9D9FF;box-shadow:inset 0 0 0 1px #B7CCFF}
-html.v-m body .uc-k .k3{border:0;background:#1D4CD0}
-html.v-m body .uc-s{padding:0;font-size:16px;line-height:1.5;font-family:Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
-html.v-m body .uc-s::before{display:none}
 html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
-html.v-m body .rkh .rkh-own{background:var(--ds-w)}
-html.v-m body .rkh .rkh-ft button{background:#EAF0FF}
-html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
-html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}
-.ds-p{margin-top:12px;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
-html.v-m body #rokkun .rcp-t b{background-image:var(--ds-a)}
-html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}
-html.v-m #faq .fc{box-shadow:none;border:1px solid var(--ln)}
 html body .of{min-height:0;padding:32px 24px 56px}
 .of figcaption{left:24px}
 .of-o>div>p b{font-size:32px}}
-@media (min-width:600px) and (max-width:980px){html.v-m body .h3b{font-size:40px}
+@media (min-width:600px) and (max-width:980px){
 .of-p{grid-template-columns:160px minmax(32px,1fr) minmax(0,320px)}}
 @media (max-width:599px){html body .of{padding:24px 16px 48px}
 .of figcaption{left:16px;bottom:16px}
@@ -222,5 +189,4 @@ html body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z
 @media (min-width:981px){html.v-d body #top .lead{--down:32px}}
 @media (max-width:980px){html.v-m body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .ld{max-width:760px;margin-top:16px!important}
 html.v-m body #top.hx .ld{margin-bottom:0!important}
-html.v-m body #top.hx .cta,html.v-m body #rokkun .rcp{margin-top:32px}}
-html.v-m body #ready .sg-m small{font-size:12px}
+html.v-m body #top.hx .cta{margin-top:32px}}

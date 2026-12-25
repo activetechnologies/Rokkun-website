@@ -14,6 +14,7 @@ import Head from 'next/head';
 import type { ReactNode } from 'react';
 import type { BodyItem, HeadItem, PagePlan } from './plan-types';
 import type { PageMeta } from '@/content/types';
+import QuietTouch from './QuietTouch';
 import AboutDock, { type Chapter } from '@/components/shared/AboutDock';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
@@ -79,9 +80,10 @@ function headItem(it: HeadItem, i: number) {
   }
 }
 
-export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters, dock }: {
+export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters, dock, quiet }: {
   routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; phone?: Parts; single?: Parts;
   /** A page with one layout and no chapter bar of its own gets one on phones, in place of its closing section. */ chapters?: Chapter[];
+  /** The homepage: no chapter bar on phones, only a quiet Get in touch. */ quiet?: boolean;
   /** Where the bar's button leads, when the page has its own enquiry form. */ dock?: { href: string; label: string };
 }) {
   const route = routeById(routeId);
@@ -168,6 +170,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}
       {chapters && <div className="sf-dock"><AboutDock chapters={chapters} action={dock} /></div>}
       {chapters && <script src={asset('ds/rk-about-m.js')} />}
+      {quiet && <QuietTouch />}
       {!phone && <script src={asset('ds/st-fold.js')} />}
       {studio && <script src={asset('ds/st-nav.js')} />}
       {studio && <script src={asset('ds/st-menu.js')} />}

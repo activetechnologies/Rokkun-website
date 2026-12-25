@@ -73,7 +73,7 @@ for (const path of paths) {
 
 test('the chapter bar shows after the banner, opens its chapters and replaces the closing section', async ({ browser }) => {
   const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
-  for (const [path, bar] of [['/', '.abd'], ['/industries', '.abd'], ['/about/our-story', '.abd'], ['/tech-startups/ai-engineering', '.dk'], ['/digital-twins/operations', '.dk'], ['/privacy', '.abd']]) {
+  for (const [path, bar] of [['/', '.qt'], ['/industries', '.abd'], ['/about/our-story', '.abd'], ['/tech-startups/ai-engineering', '.dk'], ['/digital-twins/operations', '.dk'], ['/privacy', '.abd']]) {
     const page = await context.newPage();
     await ready(page, path);
     await expect(page.locator('#contact')).toBeHidden();

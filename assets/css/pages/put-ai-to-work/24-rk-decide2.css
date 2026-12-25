@@ -1,12 +1,8 @@
 @media (min-width:981px){
 
 /* Decide v2 (9 Dec 2026): split head, a decision fork drawn with the brand line, outcome rows on hairlines, notes on a hairline grid */
-html body #decide .qhead.dch{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:end}
-html body #decide .qhead.dch>p{margin:0;font:400 18px/1.55 Inter,Arial,sans-serif;color:#4A5872}
-.dc-dr{background:none}
 #decide .dfork{position:relative;display:grid;grid-template-columns:260px 96px minmax(0,1fr);align-items:stretch;margin-top:56px}
 #decide .df-n{align-self:center;position:relative;padding-left:22px}
-#decide .df-dot{position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:#386AF8;box-shadow:0 0 0 4px rgba(56,106,248,.15)}
 #decide .df-n small{display:block;font:500 13px Inter,Arial,sans-serif;color:#143DB2;margin-bottom:6px}
 #decide .df-n b{display:block;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:#172C50}
 #decide .df-l{width:96px;height:100%;overflow:visible}
@@ -36,13 +32,12 @@ html body #decide .qhead.dch>p{margin:0;font:400 18px/1.55 Inter,Arial,sans-seri
 #decide .dn-side>div{padding:28px 0 28px 32px}
 #decide .dn-side>div+div{border-top:1.5px dashed #D3DAE6}
 #decide .dn-side p{margin:0;font:400 15px/1.55 Inter,Arial,sans-serif;color:#4A5872}
-#decide .tline{margin:20px 0 0;font:400 13px/1.5 Inter,Arial,sans-serif;color:#56627A}
 #decide .df-l path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1)}
 #decide .df-l path.p2{stroke-dasharray:4 5;stroke-dashoffset:0;opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1) .5s}
 #decide .dfork.on .df-l path.p1{stroke-dashoffset:0}
 #decide .dfork.on .df-l path.p2{opacity:1}
 @media (prefers-reduced-motion:reduce){#decide .df-l path{transition:none;stroke-dashoffset:0!important;opacity:1!important}}
-@media(max-width:980px){html body #decide .qhead.dch{grid-template-columns:1fr;gap:16px}#decide .dfork{grid-template-columns:1fr}#decide .df-l{display:none}#decide .df-n{margin-bottom:24px}#decide .dc-n{margin-left:0;flex-direction:column;align-items:flex-start}#decide .df-o li{grid-template-columns:1fr;gap:10px}#decide .dnotes{grid-template-columns:1fr}#decide .dn-own{padding-right:0}#decide .dn-side{border-left:0;border-top:1.5px dashed #D3DAE6}#decide .dn-side>div{padding-left:0}}
+@media(max-width:980px){#decide .dfork{grid-template-columns:1fr}#decide .df-l{display:none}#decide .df-n{margin-bottom:24px}#decide .dc-n{margin-left:0;flex-direction:column;align-items:flex-start}#decide .df-o li{grid-template-columns:1fr;gap:10px}#decide .dnotes{grid-template-columns:1fr}#decide .dn-own{padding-right:0}#decide .dn-side{border-left:0;border-top:1.5px dashed #D3DAE6}#decide .dn-side>div{padding-left:0}}
 @media(max-width:640px){#decide .dn-own ul{grid-template-columns:1fr}}
 
 }

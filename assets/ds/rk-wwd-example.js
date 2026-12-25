@@ -1,1 +1,0 @@
-(function(){function run(){var bs=document.querySelectorAll('section.sky .ac-o .y b');if(!bs.length)return setTimeout(run,150);[].forEach.call(bs,function(b){if(/for example/i.test(b.textContent))b.textContent='Example'})}setTimeout(run,200)})();

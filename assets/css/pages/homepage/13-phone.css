@@ -103,15 +103,35 @@ html .B .why .wyl .now h3{color:var(--ink)}html .B .why .wyl .now p{color:#4A587
 .mwc{touch-action:pan-y pinch-zoom}
 .ent.drag .mwn::before{transition:none}
 
-/* Case studies: the names first, then the picture, then the story */
-html .B .cs .pin .pg{margin:0 0 12px}
+/* Case studies: the names first, then the picture, then the story. The section fits one screen (Akshay, 25 Dec 2026): the link to all
+   case studies stands beside the small title, the result stands in the picture beside the drawing, and the picture takes the height that is left. Measured with
+   Safari's bars showing (svh), so the card ends inside the screen before anyone scrolls */
+.csh .st-side{position:static}
+html .B .csh .st-side a.lk{position:absolute;top:-4px;right:0;margin:0}
+.csh .st-side a.lk::before{content:"";position:absolute;inset:-10px -8px}
+html .B .cs .pin .pg{margin:0 0 8px}
 .cs .pin .fr{display:grid;height:auto;overflow:hidden}
 .cs .pin .se{position:relative;inset:auto;grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .cs .pin .se.old{visibility:visible;z-index:1}
 .cs .pin .se.vis{z-index:2}
-.cs .pin .pc{grid-area:1/1;height:288px;will-change:auto}
-.cs .pin .tx{grid-area:2/1;gap:16px}
+.cs .pin .pc{grid-area:1/1;height:128px;height:clamp(128px,100svh - 532px,240px);will-change:auto}
+.cs .pin .tx{grid-area:2/1;gap:12px}
 .cs .pin :is(.zm,.tx>div){will-change:auto}
+html .B .cs .se .tx>div:first-child{padding:20px 24px 0}
+html .B .cs .se .tx .cp{margin-top:8px}
+html .B .cs .se .tx .tl{display:block;padding:0 24px 20px}
+/* read aloud here, shown in the picture */
+html .B .cs .pin .tl .cr{position:absolute;top:-64px;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cs .sc{grid-template-columns:minmax(0,1fr) 148px;grid-template-rows:minmax(0,1fr);gap:20px;padding:16px 20px 16px 24px}
+.cs .ig{grid-area:1/1}
+.cs .rs{display:block;grid-area:1/2;align-self:center}
+.cs .rs b{display:block;font:500 26px/32px var(--sg);letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+.cs .rs em{display:block;margin-top:4px;font:400 13px/18px Inter,Arial,sans-serif;color:var(--ink);text-wrap:balance}
+.cs .ig :is(p,ol),.cs .ig>p:first-child,.cs .is.zo,.cs .se1 .bl,.cs .rd text{display:none}
+.cs .cam,.cs .pb{margin:0}
+.cs .pb{gap:2px}
+.cs .se1 .cmi{width:min(124cqw,124cqh)}
+.cs .rd svg{width:min(116cqw,122cqh);height:min(116cqw,122cqh)}
 
 /* Insights: one sheet, one paper per row */
 html .B .ins .inp{display:block;height:auto;margin-top:32px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)}
@@ -131,7 +151,15 @@ html .B .ins .inp>a:active{background:#F1F6FF}
 .ent.one[data-step="3"] .mwx i{transform:rotate(180deg)}
 html .B .sta .stk .tr2 li{border-color:rgba(255,255,255,.4)}
 }
+/* narrow phones: a little less room beside the words, so a headline keeps its two lines */
+@media (max-width:379px){
+html .B .cs .se .tx>div:first-child{padding-inline:16px}
+html .B .cs .se .tx .tl{padding-inline:16px}
+.cs .sc{padding-inline:16px}
+}
 @media (max-width:359px){
+.csh .st-side{position:relative}
+html .B .csh .st-side a.lk{position:relative;top:0;margin-top:12px}
 .one .mwn button{padding-left:8px;font-size:13px}
 html .B .why .fx b small{display:block;margin:0 0 4px}
 html .B .why .fx>li{display:flex;flex-direction:column}

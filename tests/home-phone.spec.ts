@@ -87,13 +87,13 @@ test('a figure is not a button: a tap leaves it as it is', async ({ browser }) =
   await page.close();
 });
 
-test('a sideways swipe turns the MOVE card, the case studies, the reasons and the chapter bar', async ({ browser }) => {
+test('a sideways swipe turns the MOVE card, the case studies and the reasons', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
   const page = await context.newPage(), cdp = await context.newCDPSession(page);
   await page.goto('/'); await page.waitForLoadState('load');
   const swipe = async (selector: string, dx: number, dy = 0) => {
     const box = page.locator(selector).first();
-    if (!/abD/.test(selector)) await box.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
+    await box.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
     await page.waitForTimeout(900);
     const b = (await box.boundingBox())!, x = 195 - dx / 2, y = b.y + Math.min(b.height / 2, 90);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
@@ -109,9 +109,24 @@ test('a sideways swipe turns the MOVE card, the case studies, the reasons and th
   await swipe('#work .fr', -140); await expect(cases.nth(1)).toHaveAttribute('aria-current', 'true');
   await swipe('#work .fr', 140); await expect(cases.nth(0)).toHaveAttribute('aria-current', 'true');
   await swipe('.wyl', -220); expect(await page.locator('.wyl').evaluate((e) => e.scrollLeft)).toBeGreaterThan(200);
-  await page.locator('#why').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
-  const before = await page.evaluate(() => scrollY);
-  await swipe('#abD', -120); await page.waitForTimeout(600);
-  expect(await page.evaluate(() => scrollY), 'the bar goes to the next chapter').toBeGreaterThan(before + 300);
   await context.close();
+});
+
+test('no chapter bar: only a quiet Get in touch that turns blue when it is tapped, and none on Contact', async ({ browser }) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', colorScheme });
+    const page = await context.newPage(); await page.goto('/'); await page.waitForLoadState('load');
+    const touch = page.locator('.qt'), fill = () => touch.evaluate((e) => getComputedStyle(e).backgroundImage);
+    await expect(page.locator('.abd, .dk, .pk-dock')).toHaveCount(0);
+    await expect(touch, 'not over the banner').toBeHidden();
+    await page.evaluate(() => scrollTo({ top: 2400, behavior: 'instant' }));
+    await expect(touch).toBeInViewport(); expect(await fill()).toBe('none');
+    const box = (await touch.boundingBox())!; expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeLessThan(180);
+    await touch.evaluate((e) => { e.addEventListener('click', (x) => x.preventDefault(), { once: true }); }); await touch.tap();
+    expect(await fill(), 'blue once tapped').toContain('gradient');
+    await touch.tap(); await expect(page).toHaveURL(/\/contact$/);
+    await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }));
+    await expect(page.locator('.qt, .abd, .dk, .pk-dock')).toHaveCount(0);
+    await context.close();
+  }
 });

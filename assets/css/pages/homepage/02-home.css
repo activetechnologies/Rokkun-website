@@ -44,8 +44,6 @@
 /* who we are */
 .s1,.s2{font:500 clamp(38px,min(4.4vw,8.6vh),56px)/1.12 var(--sg);letter-spacing:-.036em;color:var(--ink);text-wrap:balance}
 .s2{font-size:clamp(21px,min(1.95vw,3.4vh),27px);line-height:1.28;letter-spacing:-.018em;text-wrap:pretty}
-.s3{margin-top:.34em}
-.s3 .ln{display:block}
 .rl{display:inline-grid!important;overflow:clip;vertical-align:top;padding:.02em .06em .2em 0;margin-bottom:-.22em}
 .rl span{grid-area:1/1;transition:transform .7s var(--E),opacity .5s;transform:translateY(calc((var(--i) - var(--w,2))*115%))}
 .rl span:nth-child(1){--i:0}
@@ -383,7 +381,6 @@ details>div{padding:0 14px 20px}}
 .sc{height:100%;overflow:hidden;font:400 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
 .sc b{font-weight:600;color:var(--ink)}
 .sc .ok{color:#2F6B33}
-.sc .am{color:#8A5A12}
 .sc ul,.sc ol{list-style:none;margin:0;padding:0}
 .sc p{margin:0;font-size:13px}
 .rd{position:relative;flex:1;margin:0 auto;width:100%;min-height:0;container-type:size}

@@ -282,6 +282,15 @@ test.describe('server', () => {
     expect((await post(good, { SITE_ENV: 'production' })).status).toBe(503);
     expect(await (await post(good, { SITE_ENV: 'staging' })).json()).toEqual({ sent: false, preview: true });
   });
+  test('without a key of its own, the live site hands the form to the Worker that has it, after its own checks', async () => {
+    const FORMS = { fetch: (r: Request) => worker.fetch(r, { ...env, CAREERS_INBOX: 'hr@site.test' } as Env) };
+    const live = { SITE_ENV: 'production', FORMS };
+    expect(await (await post({ ...good, need: 'Job application' }, live)).json()).toEqual({ sent: true });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ key: 'shared-key', body: { to: 'hr@site.test', name: 'Priya Rao' } });
+    expect((await post(good, live, { Origin: 'https://other.test' })).status).toBe(403);
+    expect(calls).toHaveLength(1);
+  });
   test('refuses bad addresses, other sites, wrong files and too many requests', async () => {
     expect((await post({ ...good, email: 'a@b.co, c@d.co' })).status).toBe(400);
     expect((await post(good, env, { Origin: 'https://other.test' })).status).toBe(403);

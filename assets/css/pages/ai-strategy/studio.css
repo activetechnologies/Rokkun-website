@@ -21,9 +21,6 @@ html.v-d #outcomes :is(.leave p,.leave span,.leave b){font-size:16px}
 html.v-d #engagement .card>p:last-child,html.v-d #outcomes #leave+p{font-size:16px!important}
 html.v-d #outcomes .leave>span{font-size:13px}
 /* phone and tablet */
-html.v-m .stg-dif{background:#FFDC94;color:#172C50}
-html.v-m .smp:is(:hover,:active){background:#C9D9FF;color:#172C50}
-html.v-m .seat-l{background:#EAF0FF}
 html.v-m :is(#gap .sc,#gap .st,.pcs .pf,#start .tk){box-shadow:0 1px 2px rgba(23,44,80,.05),0 12px 32px rgba(23,44,80,.1)}
 html.v-m #gap .st{box-shadow:none}
 /* the engagement and the path: the headline runs across, then the words and the panel start on one line */
@@ -111,52 +108,27 @@ html.v-d #waysList .way h3{font-size:24px!important;line-height:1.25!important}
 @media (hover:hover){html.v-d #situations .sit:hover{background-size:0 0!important}
 }
 /* ---- phone and tablet, matched to the homepage: flat blue panels, plain rows, no side bars, no stacked edges ---- */
-html.v-m #gap .stk{display:grid;gap:0;border:1px solid rgba(23,44,80,.08);background:#fff;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
 html.v-m #gap .sc{position:static;min-height:0;margin:0;padding:24px;border:0;background:none;box-shadow:none;transform:none!important}
 html.v-m #gap .sc+.sc{border-top:1px solid rgba(23,44,80,.08)}
-html.v-m #gap .sc::after,html.v-m .pcs .pf::after{display:none}
+html.v-m #gap .sc::after{display:none}
 html.v-m #gap .sc h3{margin-top:12px;letter-spacing:-.03em}
 html.v-m #gap .sc p{color:#3D4C68}
-html.v-m #gap .sc-f{min-height:0;margin-top:20px;padding:0;background:none!important;font-size:16px;line-height:1.5;color:#3D4C68}
 html.v-m #gap .st{margin-top:32px;border:solid var(--ln);border-width:1px 0;background:none}
 html.v-m #gap .st>div{background:none}
 html.v-m #gap .st>div:nth-child(odd){padding-left:0}
 html.v-m #gap .st b{font-size:32px;letter-spacing:-.03em}
 html.v-m #gap .st>div>span{font-size:16px;line-height:1.5;color:#172C50}
-html.v-m #gap .scrub{padding-left:0}
-html.v-m #gap .scrub::before,html.v-m #start .fd-rail,html.v-m .pcs .ans::before,html.v-m #rokkun .va.rk::before{display:none}
-html.v-m #start .fd{padding-left:0}
-html.v-m #start .fo{border-color:var(--ln);padding:16px 0}
-html.v-m #start .fo .t{letter-spacing:-.03em;color:#4A5872}
-html.v-m #start .fo.on .t{color:#143DB2}
-html.v-m #start .fo:hover{background:none}
-html.v-m #start .fo:hover .t{color:#143DB2;transform:none}
-html.v-m #start .tk{border:1px solid rgba(23,44,80,.08);background:#fff;box-shadow:0 24px 48px -16px rgba(23,44,80,.16)!important}
-html.v-m #start .tk::before,html.v-m .ph4 i::after{display:none!important}
-html.v-m #start .tk em{background:#F7F8FB;color:#172C50}
-html.v-m .ph4 i{font-size:13px;color:#4A5872;border-color:rgba(20,61,178,.2)}
-html.v-m .ph4 i::before{background:#386AF8!important}
-html.v-m :is(.pcs,.stg-h,.stg-p,.reel){max-width:none}
-html.v-m .pcs .pf{background:#EAF0FF;box-shadow:none!important}
-html.v-m .pcs .ans{padding:16px;background:#fff}
-html.v-m .pcs .out{border-color:rgba(20,61,178,.4)}
-html.v-m .pcs .smp{background:none;padding:0;color:#143DB2;font-size:16px}
-html.v-m .pcs .smp:is(:hover,:active){background:none;color:#143DB2}
-html.v-m #how .pin.flat .pcs .pf{transition:opacity .4s!important}
 html.v-m #engagement .nt{padding:0;box-shadow:none;border:0;background:none}
 html.v-m .nt .nw{color:#172C50!important}
 html.v-m .nt .nw s{text-decoration:none}
 html.v-m .nt .nw s::after{display:none!important}
 html.v-m #outcomes .kit.al li{padding:14px 0;background:none;box-shadow:none;border-bottom:1px solid var(--ln);transform:none}
 html.v-m #outcomes .kit.al ul{display:block}
-html.v-m #rokkun .va.rk{padding:16px;background:#fff}
-@media (min-width:600px){html.v-m #gap .stk{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:600px){
 html.v-m #gap .sc{padding:24px 20px}
 html.v-m #gap .sc+.sc{border-top:0;border-left:1px solid rgba(23,44,80,.08)}
 html.v-m #gap .sc h3{font-size:22px}
-html.v-m #gap .st>div:nth-child(n+2){padding-left:20px}
-html.v-m #start .fd+.tk{align-self:start}}
-html.v-m .pcs .pf .ans{margin-top:20px}
+html.v-m #gap .st>div:nth-child(n+2){padding-left:20px}}
 /* the engagement: a wider, shorter panel, so that both columns end on one line */
 html.v-d #engagement .qrow p{font-size:18px;line-height:1.35}
 html.v-d #engagement .qrow{padding:12px 0}
@@ -174,20 +146,8 @@ html.v-d body #gap .rk-call{font-size:24px!important;line-height:1.35!important}
 html.v-d body :is(#engagement p b,#outcomes p b,.stb-n>span b){font-weight:500!important}
 html.v-d body #outcomes :is(.vhead small,.gantt>span:first-child){font-size:13px!important}
 html.v-d body #outcomes .gantt{grid-template-columns:104px minmax(0,1fr)}
-html.v-d body #rokkun .rkw-cmp td,html.v-d body #rokkun td{font-size:16px!important}
+html.v-d body #rokkun td{font-size:16px!important}
 @media (min-width:981px){html.v-d body #ways{padding-top:96px!important}}
-html.v-m body #start #tkt{font-size:24px!important;line-height:1.2!important}
-html.v-m body #outcomes .lab,html.v-m body #outcomes .lab *{font-size:13px!important}
-/* phone: the engagement, as on the desktop */
-html.v-m .en-t{margin-top:12px;font-size:16px;line-height:1.5;color:#4A5872}
-html.v-m .en-q{margin:32px 0;padding:24px;background:#F1F6FF;color:#3D4C68;font-size:16px;line-height:1.5}
-html.v-m .en-q>p:first-child{font-size:13px;font-weight:500}
-html.v-m .en-q ol{margin:8px 0 16px;padding:0;list-style:none}
-html.v-m .en-q li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln);color:#172C50}
-html.v-m .en-q small{font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
-html.v-m .en-q b{font-weight:500;color:#172C50}
-html.v-m body .kit li.on .cbx{background:#DAE5FF}
-html.v-m body .kit li.on .cbx svg{stroke:#143DB2}
 /* the engagement: a quiet panel; the questions are sentences, not headlines */
 html.v-d body #engagement .card{background:#F1F6FF}
 html.v-d body #engagement .qrow{border-color:var(--ln)}
@@ -200,4 +160,3 @@ html.v-m #outcomes .ldr{grid-column:1/-1;margin-top:32px}
 html.v-d #outcomes .leave>span{flex:none;width:20px}
 /* the engagement: who leads it stands apart from the lead line, between two thin lines (docs/STYLE.md, "Lead lines") */
 html.v-d body #engagement .st-t{padding:24px 0;border:solid var(--ln);border-width:1px 0}
-html.v-m body #engagement .hd .en-t{margin:32px 0 0;padding:24px 0;border:solid var(--ln);border-width:1px 0}

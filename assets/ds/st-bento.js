@@ -204,7 +204,7 @@ svg.wire path.fl{stroke:#7FA6FB;stroke-dasharray:4 10;animation:fl 1.6s linear i
  .bg>.t.open .x-ul,.bg>.t.open .x-ai,.bg>.t.open .x-tw{margin-bottom:20px}
  .x-o{font-size:16px;line-height:1.55;margin-bottom:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* open box: close control pinned to the top-right corner, over the sample (21 Dec 2026, Akshay: close sign on top) */
+/* open box: close control pinned to the top-right corner, over the sample (21 Dec 2026) */
 .bg>.t.open{position:relative}
 .bg>.t.open .x-hd{grid-template-columns:minmax(0,1fr)!important}
 .bg>.t.open .x-hd>.pm{position:absolute!important;top:16px!important;right:16px!important;left:auto!important;bottom:auto!important;margin:0!important;z-index:3}

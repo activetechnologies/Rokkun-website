@@ -9,8 +9,4 @@
 .hero>.wrap>:first-child{justify-self:stretch}
 .hero [data-hvis].hv-off{display:none!important}
 @media (max-width:1060px){.hero>.wrap{display:grid!important;grid-template-columns:1fr!important;gap:clamp(20px,3vh,40px)!important}}
-@media (max-width:640px){.hero h1{font-size:clamp(28px,min(8.6vw,5vh),40px)!important}.hero .lead{font-size:clamp(15px,2.4vh,17px)!important}
- .hero .hband-in{grid-template-columns:1fr 1fr!important;border-left:0!important;border-right:0!important}
- .hero .hb-c{padding:12px 12px 12px 0!important;border-top:1px solid rgba(23,44,80,.1)!important}
- .hero .hb-c:nth-child(-n+2){border-top:0!important}.hero .hb-c:nth-child(even){padding-left:12px!important;border-left:1px solid rgba(23,44,80,.1)!important}
- .hero .hb-c p{font-size:13px!important;line-height:1.35!important}.hero .hb-c b{font-size:15px!important}}
+@media (max-width:640px){.hero h1{font-size:clamp(28px,min(8.6vw,5vh),40px)!important}.hero .lead{font-size:clamp(15px,2.4vh,17px)!important}}

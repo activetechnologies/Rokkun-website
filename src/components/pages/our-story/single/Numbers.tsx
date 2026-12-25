@@ -26,7 +26,7 @@ export default function Numbers() {
               </span>
             </p>{" "}
             <p className="rc-big">
-              <span data-to="18">{c.numbers.s19}
+              <span data-to="19">{c.numbers.s19}
               </span>
               <em>{c.numbers.yearsOf}
                 <br />{c.numbers.engineering}

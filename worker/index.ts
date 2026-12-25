@@ -12,6 +12,8 @@ import { papers } from '../src/content/pages/white-papers';
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
+  /** The staging Worker, which holds the key. The live site hands its forms over while it has no key of its own. */
+  FORMS?: { fetch(request: Request): Promise<Response> };
   LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
   DESKMATE_URL?: string;
   DESKMATE_KEY?: string;
@@ -141,6 +143,7 @@ const worker = {
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);
     if (Number(request.headers.get('Content-Length') ?? MAX_BODY + 1) > MAX_BODY) return reply({ error: 'too_large' }, 413);
+    if (!env.DESKMATE_KEY && env.FORMS) return env.FORMS.fetch(request);
     const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
     if (env.LIMIT && !(await env.LIMIT.limit({ key: `${url.pathname}:${ip}` })).success) return reply({ error: 'slow_down' }, 429);
     let body: unknown;

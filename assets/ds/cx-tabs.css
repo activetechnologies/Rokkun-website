@@ -1,4 +1,3 @@
-
 html body section.sky[class*="cx-"] .hb-full{color:#172C50}
 html body section.sky[class*="cx-"] .hb{gap:0;padding:18px 24px 20px;justify-content:flex-start}
 html body section.sky[class*="cx-"] .hb .cxn{font:500 14px/1 'Space Grotesk',Arial,sans-serif;color:#6B7790;transition:color .25s cubic-bezier(.22,1,.36,1)}
@@ -18,7 +17,6 @@ html body section.sky.cx-B .hb .cxw>span{overflow:hidden}
 html body section.sky.cx-B .hb .cxq{padding-top:8px;opacity:0;transform:translateY(-4px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
 html body section.sky.cx-B .hb.on .cxw{grid-template-rows:1fr}
 html body section.sky.cx-B .hb.on .cxq{opacity:1;transform:none;color:#4A5872}
-html body section.sky.cx-B .hbs{align-items:start}
 html body section.sky.cx-B .hb{align-self:stretch}
 /* C: question first */
 html body section.sky.cx-C .hb .cxl{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#6B7790;transition:color .25s}
@@ -38,7 +36,6 @@ html body section.sky.cx-C .hb .cxl .cxn{font-size:14px}
 }
 @media(max-width:640px){html body section.sky[class*="cx-"] .hb .cxt,html body section.sky.cx-C .hb .cxl{font:600 14px/1.25 Inter,Arial,sans-serif;letter-spacing:0}}
 /* D: concept 1, compact */
-html body section.sky.cx-D .hbs{align-items:stretch}
 html body section.sky.cx-D .hb{padding:16px 22px 18px!important}
 html body section.sky.cx-D .hb .cxr{display:flex;align-items:baseline;gap:10px}
 html body section.sky.cx-D .hb .cxt{font-size:19px}

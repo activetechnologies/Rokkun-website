@@ -172,3 +172,38 @@ test('the project in short: three closed rows, one open at a time; the next stor
   await expect(page.locator('#next')).toHaveCSS('background-color', 'rgb(228, 237, 255)');
   await expect(page.locator('#next .btn')).toHaveAttribute('href', /^\/insights\/case-studies\/.+/);
 });
+
+test('case studies stand on the blue band with the arrows on every page; on the homepage only on phones', async ({ page }) => {
+  for (const [path, id, band] of [['/', 'work', 'phone'], ['/tech-startups/qa-engineering', 'cases', true], ['/ai-transformation/put-ai-to-work', 'proof', true]] as const) {
+    for (const width of [390, 1440]) {
+      await page.goto('about:blank'); // a page reloads itself when it changes layout
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const section = page.locator(`section#${id}:visible`), blue = band === true || width < 981;
+      await expect(section).toHaveCSS('background-color', blue ? 'rgb(228, 237, 255)' : 'rgb(255, 255, 255)');
+      await expect(section.locator('.st-arr')).toBeVisible({ visible: blue });
+    }
+  }
+});
+
+/* From the headline to the choices, the homepage's case studies fit the screen under the header, and no words are cut (Akshay, 25 Dec 2026) */
+/* phones: the height that Safari leaves with its bars showing */
+test('homepage: the case studies fit one screen', async ({ browser }) => {
+  for (const [width, height] of [[390, 664], [393, 659], [390, 745], [430, 739], [820, 1180], [1366, 768], [1440, 900], [1920, 950]]) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto('/', { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    const size = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const cut = [...document.querySelectorAll<HTMLElement>('#work .se')].filter(s => {
+        const [words, end] = [...s.querySelector('.tx')!.children].map(e => e as HTMLElement);
+        return words.offsetTop + words.offsetHeight > end.offsetTop + 1 || end.offsetTop + end.offsetHeight > s.querySelector<HTMLElement>('.tx')!.offsetHeight + 1;
+      }).length;
+      return { seen: box('#work .cfp').bottom - box('#work').top, cut };
+    });
+    expect(size.seen, `${width}x${height}: height down to the end of the choices`).toBeLessThanOrEqual(height + 1);
+    expect(size.cut, `${width}x${height}: stories with cut words`).toBe(0);
+    await page.close();
+  }
+});

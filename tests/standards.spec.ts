@@ -177,6 +177,11 @@ for (const w of widths) {
             if (gap !== null && gap !== (phone ? 12 : 16)) add('headline-gap', h, `${gap}px under the small title, should be ${phone ? 12 : 16}px`);
           }
         }
+        // the small label above a headline: 12px, weight 600, on every page (Akshay, 25 Dec 2026)
+        for (const e of studio ? document.querySelectorAll('section .eb') : []) {
+          const c = getComputedStyle(e);
+          if (shown(e) && c.textTransform === 'uppercase' && (c.fontWeight !== '600' || c.fontSize !== '12px')) add('eyebrow', e, `${c.fontWeight} ${c.fontSize}, should be 600 12px`);
+        }
         for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .fq-intro, .ld')) {
           if (!shown(t) || t.closest('#contact, #top') || t.matches('.st-lead')) continue;
           if (px(t) !== size.intro) add('intro-size', t, `${px(t)}px, should be ${size.intro}px`);
@@ -400,7 +405,7 @@ for (const w of widths) {
 }
 
 /* the list of chapters looks the same on every page, whichever script opens it (25 Dec 2026) */
-for (const [path, bar] of [['/', '#abDc'], ['/industries/healthcare', '#abDc'], ['/ai-transformation/ai-strategy', '.pk-dc'], ['/tech-startups/ai-engineering', '#dkc'], ['/digital-twins/operations', '#dkc']] as const) {
+for (const [path, bar] of [['/industries', '#abDc'], ['/industries/healthcare', '#abDc'], ['/ai-transformation/ai-strategy', '.pk-dc'], ['/tech-startups/ai-engineering', '#dkc'], ['/digital-twins/operations', '#dkc']] as const) {
   test(`${path}: the list of chapters has the one look`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 }); await page.goto(path);
     await page.evaluate(() => scrollTo({ top: 2500, behavior: 'instant' })); await page.waitForTimeout(900);

@@ -29,3 +29,5 @@ html[data-theme=dark] .rp rect{fill:#F1F4FA}
 html[data-theme=dark] .ia2{background:linear-gradient(150deg,#FFDC94,#F0B648)}
 /* phones: a letter of MOVE that is not reached yet stays behind the one that is */
 html[data-theme=dark] .one .mwn i{color:#4A6BB8}
+/* case studies: the band is for phones and tablets only (12-case-tabs.css), so on a computer the page's own colour wins over st-dark.css */
+@media (min-width:981px){html[data-theme=dark] body .B>section.cs:not(#_):not(#_):not(#_){--bg:#0B1120;background:#0B1120!important}}

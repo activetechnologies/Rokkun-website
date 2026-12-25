@@ -1,6 +1,0 @@
-
-.pcase-res{padding:22px 20px!important;border-radius:12px;transition:background .25s cubic-bezier(.22,1,.36,1)}
-.pcase-res:hover{background:#F7F8FB}
-.pcase-n{font:500 56px/1 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-2px!important;color:#4A5872!important;transition:color .25s;margin:10px 0 8px!important;padding:14px 0;border-top:1px solid rgba(23,44,80,.12);border-bottom:1px solid rgba(23,44,80,.12)}
-.pcase-t{color:#6B7790!important;transition:color .25s}
-.pcase-res:hover .pcase-n,.pcase-res:hover .pcase-t{color:#172C50!important}

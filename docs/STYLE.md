@@ -113,7 +113,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 |---|---|---|---|
 | Core section, exactly one | Sky gradient: `#D4E8FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right | For tech startups | What we do (What we build on the engineering pages) |
 | Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | Why Rokkun, with the facts |
-| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it, with the slowly moving arrows of the next story on the case study pages behind them (`ds/st-arrows.css`). On white it read as part of the section before it (Akshay, 25 Dec 2026) | the same band `#E4EDFF`, with its own tabs in a `#DAE5FF` tray | the shared section, on every page |
+| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it, with the slowly moving arrows of the next story on the case study pages behind them (`ds/st-arrows.css`). On white it read as part of the section before it (Akshay, 25 Dec 2026) | on phones and tablets the same band and arrows, with its tabs in a `#DAE5FF` tray; on a computer white, without the band and the arrows: the one exception (Akshay, 25 Dec 2026), with its tabs in the `#EAF0FF` tray | the shared section, on every page |
 | Everything else | White | | |
 
 - At least one white section lies between the two coloured ones. The case studies band may stand right before Why Rokkun: it is one step stronger.
@@ -167,7 +167,7 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 | Lead line | 18 | 18 | 18 |
 | Sentences, list points, links | 16 | 16 | 16 |
 | Labels, notes | 13 | 13 | 13 |
-| Eyebrow, capitals, 2px letter spacing | 12 | 12 | 12 |
+| Eyebrow, capitals, weight 600, 2px letter spacing | 12 | 12 | 12 |
 | Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 and 13 |
 
 **Same job, same size (Akshay, 24 Dec 2026).** Every headline with an eyebrow above it is a section headline (52 / 40 / 32), also the second one inside a section, such as Rokkun ONICX™. Names in a row of columns (steps, reasons, MOVE) are 24. Key figures are 40, also inside a graphic. Only the white paper and the next step card use 36.
@@ -194,6 +194,7 @@ Text is left aligned. In a side by side section the words are centred on the gra
 The space around a section never depends on the height of the window (Akshay, 25 Dec 2026). A large component may follow the window's height,
 but the 96 above and below it, and the 48 under its headline, stay on short laptop windows too. Only banners and the closing band may differ.
 `npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
+**The homepage's case studies fit one screen** (Akshay, 25 Dec 2026), on computers, tablets and phones: from the headline to the choices everything is seen at once under the header. On phones that is the height Safari leaves with its bars showing (about 660px on an iPhone), so there the result stands in the picture, beside the drawing. The picture takes the height that is left; the words keep their size and are never cut, so on a very short window the section runs on. `tests/case-studies.spec.ts` measures it.
 
 ## Shape and depth
 
