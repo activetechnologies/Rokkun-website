@@ -30,7 +30,7 @@ for (const { path } of pages) {
         const seen: [number, number, number][] = [[b.getBoundingClientRect().top, scrollY, performance.now()]]; b.focus({ preventScroll: true }); b.click();
         for (const end = performance.now() + ms; performance.now() < end;) { await new Promise((r) => { requestAnimationFrame(r); }); seen.push([b.getBoundingClientRect().top, scrollY, performance.now()]);
           const now = blocks.map((e) => (Number(getComputedStyle(e).opacity) > .6 ? e.getBoundingClientRect().top : NaN)), n = seen.length; // one that is only just coming in cannot be seen yet
-          if (seen[n - 1][2] - start > 330 && seen[n - 1][2] - seen[n - 2][2] < 34) now.forEach((t, i) => { const d = Math.abs(t - before[i]); if (t < innerHeight && d > snap) snap = d; });
+          if (seen[n - 1][2] - start > 620 && seen[n - 1][2] - seen[n - 2][2] < 34) now.forEach((t, i) => { const d = Math.abs(t - before[i]); if (t < innerHeight && d > snap) snap = d; });
           before = now;
         }
         return seen;
@@ -42,7 +42,7 @@ for (const { path } of pages) {
 
       for (const b of some([...document.querySelectorAll<HTMLElement>(`main :is(${ROW}),footer :is(${ROW})`)].filter(shown))) {
         if (!shown(b)) continue;
-        const seen = await tap(b, 620), tops = seen.map((x) => x[0]), first = tops[0], last = tops[tops.length - 1], low = Math.min(first, last) - 2, high = Math.max(first, last) + 2;
+        const seen = await tap(b, 900), tops = seen.map((x) => x[0]), first = tops[0], last = tops[tops.length - 1], low = Math.min(first, last) - 2, high = Math.max(first, last) + 2;
         const off = tops.find((t) => t < low || t > high); if (off !== undefined) out.push(`${name(b)}: from ${Math.round(first)} to ${Math.round(last)} by way of ${Math.round(off)}`);
         if (snap > 9) out.push(`${name(b)}: a block under it snapped ${Math.round(snap)}px at the end`);
         const turns = new Set(seen.slice(1).map((x) => x[1])).size; if (turns > 2) out.push(`${name(b)}: the page scrolled ${turns} times`);
@@ -92,11 +92,50 @@ test('/careers: the last benefit card opens in place while the first one closes'
   await last.evaluate((b) => { scrollBy({ top: b.getBoundingClientRect().top - innerHeight * .6, behavior: 'instant' }); }); await page.waitForTimeout(700);
   const tops = await last.evaluate(async (b: HTMLElement) => {
     const out = [b.getBoundingClientRect().top]; b.focus({ preventScroll: true }); b.click();
-    for (const end = performance.now() + 620; performance.now() < end;) { await new Promise((r) => { requestAnimationFrame(r); }); out.push(b.getBoundingClientRect().top); }
+    for (const end = performance.now() + 900; performance.now() < end;) { await new Promise((r) => { requestAnimationFrame(r); }); out.push(b.getBoundingClientRect().top); }
     return out;
   });
   await expect(last).toHaveAttribute('aria-expanded', 'true'); await expect(cards.first()).toHaveAttribute('aria-expanded', 'false');
   expect(Math.abs(tops[1] - tops[0])).toBeLessThan(Math.max(60, Math.abs(tops[tops.length - 1] - tops[0]) * .5));
   expect(tops[tops.length - 1]).toBeGreaterThanOrEqual(78);
+  await context.close();
+});
+
+/* Akshay, 25 Dec 2026: accordions opened too fast. A row takes its time, starts softly and never overlaps the next one, on a computer and on a phone */
+for (const [name, path, rows, size] of [
+  ['questions on a computer', '/ai-transformation/ai-strategy', '#faq .fq-b', { viewport: { width: 1440, height: 900 } }],
+  ['a case study on a computer', '/insights/case-studies/ai-workspace', '.ks-rows button', { viewport: { width: 1440, height: 900 } }],
+  ['questions on a phone', '/about/how-we-work', '#faq .fq-b', phone],
+  ['the footer on a phone', '/privacy-policy', 'footer .rf-b', phone],
+] as const) {
+  test(`${name}: a row opens softly`, async ({ browser }) => {
+    const context = await browser.newContext({ ...size, reducedMotion: 'no-preference' }), page = await context.newPage();
+    await ready(page, path);
+    const row = page.locator(rows).nth(1);
+    await row.evaluate((b) => b.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(1000);
+    const seen = await row.evaluate(async (b, sel) => {
+      const all = [...document.querySelectorAll<HTMLElement>(sel)], next = all[all.indexOf(b as HTMLElement) + 1], top = () => next.getBoundingClientRect().top;
+      const from = top(), start = performance.now(); (b as HTMLElement).click();
+      const clipped = document.getAnimations().some((a) => (a.effect as KeyframeEffect).getKeyframes().some((k) => k.clipPath) && (a.effect as KeyframeEffect).target!.contains(b) && !(a.effect as KeyframeEffect).target!.contains(next));
+      const times = document.getAnimations().filter((a) => (a.effect as KeyframeEffect).getKeyframes().some((k) => k.translate && k.translate !== 'none')).map((a) => Number(a.effect!.getComputedTiming().duration));
+      const out: [number, number][] = [];
+      while (performance.now() - start < 1000) { await new Promise((r) => { requestAnimationFrame(r); }); out.push([performance.now() - start, top() - from]); }
+      return { out, clipped, times };
+    }, rows);
+    const way = seen.out[seen.out.length - 1][1];
+    expect(way).toBeGreaterThan(40);
+    expect(seen.clipped, 'the text is uncovered, not laid over the next row').toBe(true);
+    expect(Math.min(...seen.times)).toBeGreaterThanOrEqual(520);
+    expect(seen.out.find((x) => x[1] >= way / 2)![0], 'half open').toBeGreaterThan(120);
+    await context.close();
+  });
+}
+
+test('the footer on a phone: one group is open at a time', async ({ browser }) => {
+  const context = await browser.newContext(phone), page = await context.newPage();
+  await ready(page, '/privacy-policy');
+  const rows = page.locator('footer .rf-b');
+  await rows.nth(1).click(); await page.waitForTimeout(900); await rows.nth(0).click();
+  await expect(rows.nth(0)).toHaveAttribute('aria-expanded', 'true'); await expect(rows.nth(1)).toHaveAttribute('aria-expanded', 'false');
   await context.close();
 });

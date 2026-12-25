@@ -1,22 +1,28 @@
-/* Every accordion of the site on phones and upright tablets (980px and below): this one file moves them all, whoever draws the rows.
+/* Every accordion of the site, on computers, tablets and phones: this one file moves them all, whoever draws the rows.
    docs/STYLE.md, "Accordions". A row is a button with aria-expanded or a <summary>; the page's own script only says open or closed.
      - One row is open at a time in a list.
      - The new places are set at once, in the same frame. Then everything glides there from where it stood, with transform and
        clip-path only, so the page is never laid out again on the way.
-     - The page itself does not scroll, unless the tapped row would end up under the header. */
+     - It starts softly, is half open after about a fifth of a second and lands softly; a longer text takes a little longer (`pace`).
+     - The page itself does not scroll, unless the tapped row would end up under the header.
+   On a computer some rows with aria-expanded are tabs or steps beside a picture; the real accordions there are named in WIDE. */
 (() => {
   'use strict';
-  const ROW = 'button[aria-expanded]:not([aria-haspopup]),[role=button][aria-expanded]:not([aria-haspopup]),summary', EASE = 'cubic-bezier(.32,.72,0,1)', AIR = 40;
+  const ROW = 'button[aria-expanded]:not([aria-haspopup]),[role=button][aria-expanded]:not([aria-haspopup]),summary', EASE = 'cubic-bezier(.36,0,.12,1)', AIR = 40;
+  const WIDE = '.fq-b,.ks-rows button,.bd-i>button,.tq li>button,.sx-b,.uhd-h,.lk[aria-controls=cmp]';
+  /* how long it takes to open or close by so many pixels */
+  const pace = way => Math.round(Math.min(760, 520 + way * .4));
   const phone = matchMedia('(max-width:980px)'), calm = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;
-  const rowOf = e => { const b = phone.matches && e.target.closest && e.target.closest(ROW); return b && b.closest('main,footer,.rk-pop') ? b : null; };
+  const moves = r => phone.matches || r.matches(WIDE);
+  const rowOf = e => { const b = e.target.closest && e.target.closest(ROW); return b && moves(b) && b.closest('main,footer,.rk-pop') ? b : null; };
   const isOpen = r => (r.matches('summary') ? r.parentElement.open : r.getAttribute('aria-expanded') === 'true');
   const flip = r => { if (r.matches('summary')) r.parentElement.open = !r.parentElement.open; else r.click(); };
   const own = r => document.getElementById(r.getAttribute('aria-controls') || '');
   /* the other rows of the same list, not those inside the row's own text */
   const others = b => {
     const mine = own(b);
-    for (let p = b.parentElement; p && !p.matches('section,main,footer,.rk-pop-b'); p = p.parentElement) {
-      const list = [...(p.matches('.rf-g') ? p.parentElement : p).querySelectorAll(ROW)].filter(x => x !== b && x.offsetWidth && !(mine && mine.contains(x)));
+    for (let p = b.parentElement; p && !p.matches('section:not(.rf-g),main,footer,.rk-pop-b'); p = p.parentElement) {
+      const list = [...(p.matches('.rf-g') ? p.parentElement : p).querySelectorAll(ROW)].filter(x => x !== b && moves(x) && x.offsetWidth && !(mine && mine.contains(x)));
       if (list.length) return list;
     }
     return [];
@@ -59,7 +65,8 @@
     const free = () => { root.style.overflowAnchor = ''; if (box) box.style.overflowAnchor = ''; };
     if (open && at < least) { const by = at - least; if (box) box.scrollTop += by; else scrollBy({ top: by, behavior: 'instant' }); }
     if (calm.matches || !after.height) return free();
-    const time = { duration: open ? 440 : 360, easing: EASE }, runs = [], tidy = [];
+    const way = Math.max(0, ...[...items.values()].map(x => Math.abs(x.offsetHeight - (was.get(x) || { height: x.offsetHeight }).height)));
+    const time = { duration: pace(way), easing: EASE }, runs = [], tidy = [];
     const run = (x, frames, more) => { const a = x.animate(frames, { ...time, ...more }); runs.push(a); return a; };
     /* how far each part has to glide, without what the part around it already does */
     /* `translate`, added to what is there: a block that still rises with the scroll keeps its own transform, else it would snap back to it at the end */
@@ -69,9 +76,11 @@
       const step = d - (p ? by.get(p) : 0), z = x.getBoundingClientRect();
       if (Math.abs(step) > .5 && Math.min(z.top, z.top + d) < innerHeight && Math.max(z.bottom, z.bottom + d) > 0) run(x, [{ translate: `0 ${step}px` }, { translate: '0 0' }], { composite: 'add' });
     });
+    /* room for a shadow under the row; without one the text ends exactly where the next row starts, on every frame */
+    const air = x => (getComputedStyle(x).boxShadow === 'none' ? 0 : AIR);
     const cut = (t, low) => `inset(${t}px -${AIR}px ${low}px -${AIR}px)`;
     /* the opened row uncovers its text at the same pace */
-    if (open) { const x = items.get(b), grow = x.offsetHeight - (was.get(x) || after).height; if (grow > 0) run(x, [{ clipPath: cut(-AIR, grow) }, { clipPath: cut(-AIR, -AIR) }], { composite: 'replace' }); }
+    if (open) { const x = items.get(b), grow = x.offsetHeight - (was.get(x) || after).height; if (grow > 0) { run(x, [{ clipPath: cut(-AIR, grow) }, { clipPath: cut(-AIR, -air(x)) }], { composite: 'replace' }); const text = own(b); if (text && x.contains(text) && !text.contains(b)) run(text, [{ opacity: 0 }, { opacity: 1 }]); } }
     /* a closed row: a copy of its text is covered at the same pace */
     ghosts.filter(g => !isOpen(g.r) && g.x.offsetHeight < g.z.height - 1).forEach(({ x, copy, z, head }) => {
       copy.querySelectorAll('[id]').forEach(i => i.removeAttribute('id')); copy.removeAttribute('id'); copy.inert = true; copy.setAttribute('aria-hidden', 'true'); copy.dataset.rowGhost = '';
@@ -80,7 +89,7 @@
       const g = copy.getBoundingClientRect(), n = x.getBoundingClientRect(), d = by.get(x) || 0;
       copy.style.top = n.top - g.top + 'px'; copy.style.left = n.left - g.left + 'px'; tidy.push(copy);
       let p = x.parentElement; while (p && !by.has(p)) p = p.parentElement; const step = d - (p ? by.get(p) : 0);
-      run(copy, [{ transform: `translate3d(0,${step}px,0)`, clipPath: cut(head, -AIR) }, { transform: 'translate3d(0,0,0)', clipPath: cut(head, z.height - head) }], { fill: 'forwards' });
+      run(copy, [{ transform: `translate3d(0,${step}px,0)`, clipPath: cut(head, -air(x)) }, { transform: 'translate3d(0,0,0)', clipPath: cut(head, z.height - head) }], { fill: 'forwards' });
     });
     /* the card and the section around the list grow and shrink with it */
     parts.forEach(([p, h]) => {
@@ -95,7 +104,7 @@
 
   /* The page has to follow something that glides (the three sheets on top of each other): it scrolls at once, and what is on the screen glides from
      where it stood, at the pace of the sheets. A smooth scroll beside a movement is two movements, and that is a jerk. */
-  (window.RK = window.RK || {}).glide = (by, ms = 600, easing = 'cubic-bezier(.22,1,.36,1)') => {
+  (window.RK = window.RK || {}).glide = (by, ms = 680, easing = EASE) => {
     const from = scrollY; root.style.overflowAnchor = 'none'; scrollBy({ top: by, behavior: 'instant' }); const d = scrollY - from; root.style.overflowAnchor = '';
     if (calm.matches || Math.abs(d) < 1) return;
     document.querySelectorAll('main>*,footer').forEach(x => { const z = x.getBoundingClientRect(); if (z.height && !/fixed|sticky/.test(getComputedStyle(x).position) && z.top + Math.min(0, d) < innerHeight && z.bottom + Math.max(0, d) > 0) x.animate([{ transform: `translate3d(0,${d}px,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: ms, easing }); });
