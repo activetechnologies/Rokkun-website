@@ -65,8 +65,6 @@ html.v-d body #gap .rk-call::before{display:none}
 .bd-a p{color:#4A5872}
 .bd-a ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px!important}
 .bd-a li{padding:6px 10px;border:1px solid var(--ln);background:#fff;font:500 13px/1.4 Inter,Arial,sans-serif}
-#build .stb-c{padding:32px}
-#build .stb-c dl{margin:24px 0}
 /* is the return growing: where this step stands, the scorecard, and how autonomy is earned */
 html.v-d body #portfolio .th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:48px 0 0;border:solid var(--ln);border-width:1px 0}
 html.v-d body #portfolio .th>i{display:none}

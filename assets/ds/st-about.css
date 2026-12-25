@@ -12,7 +12,7 @@ html body .ab-hb{margin-top:32px}
 /* sections: white, one hairline across the content between two white ones, never the old dashes or greys */
 html body section:is(.ab-band,.ab-faq,.rk-faq.sec){position:relative;padding:96px 0;background-color:#fff}
 html body section:is(.ab-band,.ab-faq)::before{content:"";position:absolute;top:0;left:50%;width:min(1080px,100% - 80px);height:1px;margin:0;border:0;background:var(--ln);transform:translateX(-50%)}
-html body .ab-hero+section:not(.sec)::before,html body section:is(.st-core,.st-quiet):not(.sec)::before,html body section:is(.st-core,.st-quiet)+section:not(.sec)::before{display:none}
+html.v-d body section:is(.st-core,.st-quiet)+.ab-faq::before,html body .ab-hero+section:not(.sec)::before,html body section:is(.st-core,.st-quiet):not(.sec)::before,html body section:is(.st-core,.st-quiet)+section:not(.sec)::before{display:none}
 html body section.ab-band.st-core{background:radial-gradient(60% 75% at 100% 0,#A9CBFF 0,rgba(169,203,255,0) 100%),radial-gradient(55% 70% at 0 100%,#A8E6F2 0,rgba(168,230,242,0) 100%),radial-gradient(55% 65% at 100% 100%,#FFE7AE 0,rgba(255,231,174,0) 100%),radial-gradient(60% 60% at 0 0,#DCE9FF 0,rgba(220,233,255,0) 100%),#E6F1FF!important}
 html body section.ab-band.st-quiet{background:#F1F6FF!important}
 /* headings: small title, headline, lead line, all on one left edge */

@@ -13,8 +13,8 @@ export const recruitment: IndustryContent = {
     lead: 'We build AI and software for agencies and hiring teams, so candidates hear back and recruiters can talk.',
   },
   problem: {
-    heading: 'Good people apply. Many never hear back.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Good people apply for your jobs, and many never hear back.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Recruiters',
@@ -27,7 +27,7 @@ export const recruitment: IndustryContent = {
         help: 'AI collects the evidence for each point. The manager decides.',
       },
       {
-        title: 'Staffing coordinators',
+        title: 'Staff coordinators',
         text: 'They phone down a list to fill tomorrow’s shift.',
         help: 'AI asks the people who fit, checks their papers and confirms.',
       },
@@ -39,7 +39,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how hiring works.',
+    heading: 'Where AI can change the way that your hiring teams work.',
     teams: [
       {
         team: 'Clients and jobs',
@@ -116,7 +116,7 @@ export const recruitment: IndustryContent = {
             build: 'AI search that understands experience, not only keywords.',
             steps: [
               'Finds people by what they have done, also when they call it something else',
-              'Shows why each person fits, and what to ask',
+              'Shows why each person fits',
               'Checks if old details are still right, with a short, polite message',
             ],
             sample: {
@@ -130,7 +130,7 @@ export const recruitment: IndustryContent = {
             },
           },
           {
-            name: 'CV and résumé screening',
+            name: 'CV screening',
             headline: 'Give every application a fair look on the first day',
             today: 'You get 400 applications by Monday. A recruiter reads the first eighty with care, then gets faster. The best person sent theirs at number 312.',
             build: 'AI that prepares every application in the same way.',
@@ -296,8 +296,8 @@ export const recruitment: IndustryContent = {
         team: 'Placement and staffing',
         items: [
           {
-            name: 'Temp and shift staffing',
-            headline: 'Fill the 6 a.m. shift before you go to bed',
+            name: 'Temp, shift staffing',
+            headline: 'Fill the 6 a.m. shift before bedtime',
             today: 'A warehouse calls at eight in the evening and needs six people tomorrow. A coordinator phones down the list. The twentieth person says yes, and lives an hour and a half away.',
             build: 'an AI agent that matches the shift with people who can and want to do it.',
             steps: [
@@ -313,8 +313,8 @@ export const recruitment: IndustryContent = {
             },
           },
           {
-            name: 'Onboarding and permits',
-            headline: 'Have the papers ready before the first day',
+            name: 'Onboarding, permits',
+            headline: 'Have papers ready before day one',
             today: 'A nurse can start on Monday. The registration is a photo taken sideways, the permit runs out in two months and one certificate is missing. On Friday someone notices.',
             build: 'AI that collects, reads and watches every document.',
             steps: [
@@ -354,7 +354,7 @@ export const recruitment: IndustryContent = {
           },
           {
             name: 'Early leavers',
-            headline: 'Hear about the problem before they quit',
+            headline: 'Hear about problems before they quit',
             today: 'The new person says that everything is fine. In week five they leave, because the shift was not what was promised. You start again, and the client asks what went wrong.',
             build: 'AI that asks how it is going, and tells you when to call.',
             steps: [
@@ -375,7 +375,7 @@ export const recruitment: IndustryContent = {
         ],
       },
       {
-        team: 'Finance, HR and data',
+        team: 'Finance, HR, data',
         items: [
           {
             name: 'Fees and invoices',
@@ -436,8 +436,8 @@ export const recruitment: IndustryContent = {
             },
           },
           {
-            name: 'Answers from your data',
-            headline: 'Ask why jobs stay open, and get a reason',
+            name: 'Answers from data',
+            headline: 'Ask why jobs stay open, get a reason',
             today: 'Each team counts in its own way. “Filled” means signed in one report and started in another. The meeting is about the numbers, not about the jobs.',
             build: 'a data platform and an AI analyst that any manager can ask, in plain words.',
             steps: [
@@ -460,7 +460,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'career',
@@ -608,22 +608,22 @@ export const recruitment: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A job changes someone’s life. AI can ask, collect and suggest, and it never rejects anyone. A recruiter makes each decision and can explain it.',
+    intro: 'A job can change someone’s life. AI can ask, collect and suggest, and it never rejects anyone. A recruiter makes each decision, and can explain it to the person who applied.',
     rows: [
-      { work: 'Who is invited', ai: 'Lists what each person shows for each point', team: 'A recruiter reads and decides. AI rejects nobody' },
-      { work: 'Who gets the job', ai: 'Collects the interview notes', team: 'The hiring manager decides and records the reason' },
+      { work: 'Who is invited', ai: 'Lists what each person shows for each point', team: 'A recruiter decides. AI rejects nobody' },
+      { work: 'Who gets the job', ai: 'Collects the interview notes', team: 'The hiring manager decides and says why' },
       { work: 'Signs of fraud', ai: 'Points out details that don’t match', team: 'A person checks and talks to the candidate' },
       { work: 'Pay and invoices', ai: 'Reads hours and finds differences', team: 'Payroll or finance approves' },
       {
         work: 'Interview dates and updates',
-        ai: 'Books, reminds and answers simple questions',
-        team: 'No approval needed. Your team can step in at any time',
+        ai: 'Books, reminds and answers questions',
+        team: 'No approval needed. Your team can step in',
       },
     ],
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your recruiters see the results in the hiring system they already use.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your recruiters see the results inside the hiring system they already use every working day.',
     items: [
       { name: 'ATS', text: 'Reads jobs, candidates and notes from your applicant tracking system' },
       { name: 'Job boards', text: 'Sends approved adverts out and brings applications in' },
@@ -698,13 +698,13 @@ export const recruitment: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your hiring product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your hiring product from an idea to real daily use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Our recruitment work includes applicant tracking systems and AI-based hiring tools.',
     needs: [
       {
         kind: 'idea',
-        need: 'We have an idea, but no product yet.',
+        need: 'We have an idea, but no product.',
         answer: 'We start with the riskiest part, usually whether the AI finds the right people and treats them fairly, and prove it on real data. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
@@ -735,7 +735,7 @@ export const recruitment: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who keeps people in hiring.',
+    heading: 'A partner who makes sure people still decide who gets hired.',
     points: [
       {
         title: 'We know hiring software',
@@ -755,7 +755,7 @@ export const recruitment: IndustryContent = {
   faq: {
     fit: [
       'One step in hiring costs your team hours every week',
-      'Someone can decide on budget and access to your systems',
+      'Someone can decide on budget and system access',
       'Or you are building a hiring product',
     ],
     notFit: 'You want AI to reject people without a recruiter',
@@ -776,7 +776,7 @@ export const recruitment: IndustryContent = {
         link: { label: 'Read the survey', href: 'https://www.greenhouse.com/blog/2026-candidate-ai-interview-report' },
       },
       {
-        q: 'Candidates write their CVs with AI now. Does reading them still help?',
+        q: 'Candidates use AI to write CVs. Does reading them help?',
         a: 'Less than before. A perfect CV says little, so we use it only to find questions. The system looks for concrete examples, asks the person about them and brings a short work sample or a call forward. That is fairer to people who write badly and work well.',
       },
       {
@@ -798,7 +798,7 @@ export const recruitment: IndustryContent = {
         a: 'Only as long as you need it and have told the candidate. The period depends on the country. The system records consent, asks again when it runs out, and deletes the data on time, also in the AI’s search index.',
       },
       {
-        q: 'What does the first project cost, and how long does it take?',
+        q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many countries and languages you hire in, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
         link: { label: 'See How we work', route: 'how-we-work' },
       },
@@ -807,7 +807,7 @@ export const recruitment: IndustryContent = {
         a: 'You keep the code, the documentation and the test cases, and the system runs in your accounts. Your own team or another supplier can take it over, and we help with the handover.',
       },
       {
-        q: 'We are an HR tech startup. Do you build the product, or join our team?',
+        q: 'We are an HR tech startup. Do you build it, or join us?',
         a: 'Either. We can take the first version from design to launch, or add engineers who work in your tools and report to you. The code and the IP are yours. When you sign larger customers, such as employers or staffing groups, we can also set the product up at each one.',
         link: { label: 'See how we help founders', hash: 'founders' },
       },
@@ -823,14 +823,14 @@ export const recruitment: IndustryContent = {
     text: 'Pick one job that takes too long, such as reading applications, booking interviews or checking timesheets. We’ll tell you whether AI can help and what we would build.',
   },
   overview: {
-    who: 'Agencies, staffing firms and hiring teams',
-    top: ['CV and résumé screening', 'Interview scheduling', 'Temp and shift staffing'],
+    who: 'Agencies, staffing and hiring teams',
+    top: ['CV screening', 'Interview scheduling', 'Temp, shift staffing'],
     same: {
       calls: 'Answers for every candidate',
-      docs: 'Onboarding and permits',
+      docs: 'Onboarding, permits',
       early: 'Early leavers',
-      plan: 'Temp and shift staffing',
-      data: 'Answers from your data',
+      plan: 'Temp, shift staffing',
+      data: 'Answers from data',
     },
   },
 };

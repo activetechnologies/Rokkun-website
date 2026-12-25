@@ -82,3 +82,6 @@ html body #faq .fq-card>.fq-n:hover{background-color:#E4EDFF!important}
 .sg-c:hover{box-shadow:0 24px 48px rgba(56,106,248,.26)}
 .dt tbody tr:hover th::after{transform:scaleX(1)}
 .hc-in.src:hover{color:#143DB2}}
+/* states in a sample: met or correct is blue, missed or waiting is yellow; no green, no orange */
+html body main .rk-pill.ok{background:#EAF0FF;color:#143DB2}
+html body main .rk-pill.miss{background:#FFF1CF;color:#172C50}

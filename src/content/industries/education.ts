@@ -13,8 +13,8 @@ export const education: IndustryContent = {
     lead: 'We build AI and software for schools and universities that cut the marking, emails and chasing.',
   },
   problem: {
-    heading: 'Your staff came to teach. Admin takes the time.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Your staff came to teach, but admin takes up their time.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Teachers',
@@ -39,7 +39,7 @@ export const education: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how education works.',
+    heading: 'Where AI can change the way that your education teams work.',
     teams: [
       {
         team: 'Admissions',
@@ -51,7 +51,7 @@ export const education: IndustryContent = {
             build: 'an AI agent that replies to every enquiry, at any hour.',
             steps: [
               'Answers questions on courses, fees, dates and entry rules, using only information you have approved',
-              'Books a campus visit or a call with your team',
+              'Books a campus visit or a call',
               'Passes personal or unusual questions to a member of staff, with the whole conversation',
             ],
             sample: {
@@ -65,7 +65,7 @@ export const education: IndustryContent = {
             },
           },
           {
-            name: 'Application documents',
+            name: 'Application papers',
             headline: 'Read applications without retyping every certificate',
             today: 'Applicants send transcripts, ID and certificates as photos and scans, from many countries and in many formats. Staff open each file, type the grades into your system and write back when a page is missing.',
             build: 'AI that reads every document and checks it against your entry rules.',
@@ -213,7 +213,7 @@ export const education: IndustryContent = {
         team: 'Student support',
         items: [
           {
-            name: 'Students falling behind',
+            name: 'Students at risk',
             headline: 'Notice a struggling student in week three, not at the exam',
             today: 'A student skips two classes, hands in one task late and stops opening the course page. Three different people each see one sign, and nobody sees all of them together.',
             build: 'AI that spots a change in a student early, and says why.',
@@ -259,7 +259,7 @@ export const education: IndustryContent = {
             },
           },
           {
-            name: 'Everyday student questions',
+            name: 'Everyday questions',
             headline: 'Answer the same questions without the queue',
             today: 'How do I change a module? When is the fee due? Where do I get a letter for my visa? The answers are spread over web pages and PDFs, so students email or queue, and staff type the same reply all day.',
             build: 'an AI agent that answers students and completes simple requests.',
@@ -320,7 +320,7 @@ export const education: IndustryContent = {
             },
           },
           {
-            name: 'Cover for absent teachers',
+            name: 'Covering absences',
             headline: 'Arrange cover before the first bell',
             today: 'Two teachers call in sick at seven in the morning. Someone checks who is free, asks them one by one, finds the lesson plans and updates the board while students are already arriving.',
             build: 'an AI agent that has a cover plan ready before the first bell.',
@@ -340,7 +340,7 @@ export const education: IndustryContent = {
             },
           },
           {
-            name: 'Invoices and purchases',
+            name: 'Invoices, purchases',
             headline: 'Pay the right invoice without typing it in',
             today: 'Invoices for books, meals, repairs and trips arrive by email and on paper. Someone types each one in, looks for the order it belongs to and asks a department to confirm. A wrong price or a double payment is easy to miss.',
             build: 'AI that reads every invoice and compares it with what you ordered.',
@@ -387,7 +387,7 @@ export const education: IndustryContent = {
         team: 'Reports and data',
         items: [
           {
-            name: 'Answers from your data',
+            name: 'Answers from data',
             headline: 'Ask why attendance fell, and get the answer in a minute',
             today: 'Attendance sits in one system, grades in another and fees in a third. Someone joins them in a spreadsheet before each board meeting. The report shows that attendance fell, but not why, and finding out takes another week.',
             build: 'an AI analyst that any leader can ask, in plain words.',
@@ -466,7 +466,7 @@ export const education: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'lms',
@@ -638,31 +638,31 @@ export const education: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A mark or an admission can change a young person’s future. So a member of staff makes any decision that affects a student.',
+    intro: 'A mark or an admission can change a young person’s whole future. So a member of your own staff makes every decision that affects a student, and AI only prepares the work.',
     rows: [
-      { work: 'Marks and grades', ai: 'Suggests a mark and shows the lines behind it', team: 'The teacher sets the final mark' },
-      { work: 'Admissions', ai: 'Reads documents and checks that they are complete', team: 'Your admissions team decides who gets a place' },
+      { work: 'Marks and grades', ai: 'Suggests a mark and shows why', team: 'The teacher sets the final mark' },
+      { work: 'Admissions', ai: 'Checks that documents are complete', team: 'Your admissions team decides on places' },
       {
         work: 'Students who may need help',
         ai: 'Points out a change in attendance or grades',
-        team: 'A tutor talks to the student and agrees what to do',
+        team: 'A tutor talks to the student and agrees a plan',
       },
       { work: 'Reports to parents', ai: 'Writes and translates the first draft', team: 'The teacher corrects and approves it' },
       {
         work: 'Reminders and bookings',
         ai: 'Sends them, and books visits or meetings',
-        team: 'No approval needed. Your staff can step in at any time',
+        team: 'No approval needed. Your staff can step in',
       },
     ],
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your staff see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your staff see the results on the screens they already know and have nothing new to learn.',
     items: [
-      { name: 'Student records (SIS)', text: 'Reads names, classes and history' },
+      { name: 'Student records (SIS)', text: 'Reads names, classes, history' },
       { name: 'Learning platform (LMS)', text: 'Reads courses, tasks and submitted work' },
-      { name: 'Admissions', text: 'Reads applications and documents' },
-      { name: 'Timetable and rooms', text: 'Reads lessons, rooms and staff hours' },
+      { name: 'Admissions', text: 'Reads applications and files' },
+      { name: 'Timetable and rooms', text: 'Reads lessons, rooms and hours' },
       { name: 'Fees and finance', text: 'Reads what is due and what has been paid' },
       { name: 'Messages', text: 'Sends reminders and answers questions in your app, on WhatsApp, by SMS or by email' },
     ],
@@ -720,19 +720,19 @@ export const education: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your learning product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your learning product from an idea to real daily use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Our team has worked on education projects, and Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
         kind: 'idea',
-        need: 'We have an idea, but no product yet.',
+        need: 'We have an idea, but no product.',
         answer: 'We start with the riskiest part, usually the AI, and try it with a small group of real learners. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
       {
         kind: 'ai',
-        need: 'Learners can already ask a free chatbot.',
+        need: 'Learners already ask free chatbots.',
         answer: 'We add what a chatbot doesn’t do to the product you already sell. It knows the course, remembers what each learner finds hard and makes them think before it gives the answer.',
         link: { label: 'Add AI to your product', route: 'ai-engineering' },
       },
@@ -757,10 +757,10 @@ export const education: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who starts with how your school runs.',
+    heading: 'A partner who starts by learning how your school runs.',
     points: [
       {
-        title: 'We start with your staff',
+        title: 'We start with staff',
         text: 'We sit with the teachers and office staff who do the job today, so the system fits how your days really run.',
       },
       {
@@ -777,7 +777,7 @@ export const education: IndustryContent = {
   faq: {
     fit: [
       'One task costs your staff hours every week',
-      'Someone can decide on budget and access to your systems',
+      'Someone can decide on budget and system access',
       'Or you are building a learning product',
     ],
     notFit: 'You want AI to grade or admit students without a person',
@@ -805,7 +805,7 @@ export const education: IndustryContent = {
         link: { label: 'See what AI does and what people decide', hash: 'decides' },
       },
       {
-        q: 'Where does student data go, and do parents have to agree?',
+        q: 'Where does student data go, and must parents agree?',
         a: 'The data can stay in your own cloud account or a named country, and the AI gets only what a task needs. AI services may not train on it. Whether parents must agree depends on the country, the student’s age and the task. We settle that with your data protection lead before we build, and help write the note to parents.',
         link: { label: 'See how we protect student data', hash: 'data' },
       },
@@ -815,7 +815,7 @@ export const education: IndustryContent = {
         link: { label: 'See what we connect to', hash: 'systems' },
       },
       {
-        q: 'Our teachers are tired of new tools. Why would they use this one?',
+        q: 'Our teachers are tired of new tools. Why use this one?',
         a: 'Because it removes a task and adds no new place to log in to. Drafts appear where teachers already mark or plan. We start with a few teachers who want to try it, change it with them, and let the others see the result before anyone is asked to switch.',
         link: { label: 'See how we would start', hash: 'start' },
       },
@@ -829,7 +829,7 @@ export const education: IndustryContent = {
         a: 'Start talking a term before you want to use it. Connecting and testing fit in quieter weeks, and the first classes can begin at the start of a term. We don’t switch anything new on during exams or the first days of term.',
       },
       {
-        q: 'What does the first project cost, and how long does it take?',
+        q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how tidy the data is and whether the AI touches marks or admissions. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
         link: { label: 'See How we work', route: 'how-we-work' },
       },
@@ -838,7 +838,7 @@ export const education: IndustryContent = {
         a: 'You keep the code, the documentation and the test cases, and the system runs in your accounts. Your own team or another supplier can take it over, and we help with the handover.',
       },
       {
-        q: 'We are an edtech startup. Do you build the product, or join our team?',
+        q: 'We are an edtech startup. Do you build it, or join our team?',
         a: 'Either. We can take the first version from design to launch, or add engineers who work in your tools and report to you. The code and the IP are yours. When you sign larger customers, such as schools, universities or training companies, we can also set the product up at each one.',
         link: { label: 'See how we help founders', hash: 'founders' },
       },
@@ -855,13 +855,13 @@ export const education: IndustryContent = {
   },
   overview: {
     who: 'Schools, universities and trainers',
-    top: ['Marking and feedback', 'Student enquiries', 'Students falling behind'],
+    top: ['Marking and feedback', 'Student enquiries', 'Students at risk'],
     same: {
       calls: 'Student enquiries',
-      docs: 'Application documents',
-      early: 'Students falling behind',
+      docs: 'Application papers',
+      early: 'Students at risk',
       plan: 'Planning next year',
-      data: 'Answers from your data',
+      data: 'Answers from data',
     },
   },
 };

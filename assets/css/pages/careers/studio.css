@@ -8,6 +8,7 @@ html body .cr-hp-card{background:#fff;box-shadow:var(--ab-c)}
 html body .cr-hp-q>div{background:#F7F8FB}
 html body .cr-hp-st{background:#EAF0FF;color:#143DB2}
 html body .cr-hp-ln .bg{stroke:var(--ln);stroke-dasharray:none}
+html body .cr-hp-map .cr-hp-s:nth-child(odd){margin-top:0} /* the five steps stand on one straight line */
 html body .cr-hp-you{background:#FFE7AE}html body .cr-hp-you::after{background:#FFE7AE}
 /* first year */
 html body .cr-fy-l{background:#DAE5FF!important}

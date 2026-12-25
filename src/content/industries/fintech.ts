@@ -13,8 +13,8 @@ export const fintech: IndustryContent = {
     lead: 'We build AI and software for lenders, banks and payment firms, from KYC and AML to credit and support.',
   },
   problem: {
-    heading: 'Good customers wait. Checks take the time.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Checks take time, and they keep your good customers waiting.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Onboarding teams',
@@ -27,7 +27,7 @@ export const fintech: IndustryContent = {
         help: 'AI reads the documents and fills in the file. The officer decides.',
       },
       {
-        title: 'Fraud and compliance',
+        title: 'Fraud, compliance',
         text: 'They open hundreds of AML and fraud alerts to find the few that matter.',
         help: 'AI ranks the alerts, collects the facts and drafts the notes.',
       },
@@ -39,7 +39,7 @@ export const fintech: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how finance works.',
+    heading: 'Where AI can change the way that your finance teams work.',
     teams: [
       {
         team: 'KYC and onboarding',
@@ -89,7 +89,7 @@ export const fintech: IndustryContent = {
             },
           },
           {
-            name: 'Unfinished applications',
+            name: 'Open applications',
             headline: 'Help the people who stop halfway',
             today: 'Hundreds of people start an application and leave at the same screen. Everyone gets the same reminder two days later. Nobody knows if they were confused, worried or missing a payslip.',
             build: 'AI that notices where people stop, and an agent that helps them finish.',
@@ -200,7 +200,7 @@ export const fintech: IndustryContent = {
         items: [
           {
             name: 'Payment fraud',
-            headline: 'Stop the thief without blocking the holiday',
+            headline: 'Stop the thief, not the holiday',
             today: 'A rule blocks every payment above a limit from abroad. It stops your best customer at a hotel desk, while a thief makes eight small payments that no rule notices.',
             build: 'AI that judges each payment by how this customer normally behaves.',
             steps: [
@@ -318,7 +318,7 @@ export const fintech: IndustryContent = {
         items: [
           {
             name: 'Customer questions',
-            headline: 'Solve it in the first message, at any hour',
+            headline: 'Solve it in the first message, any hour',
             today: '“Where is my transfer?” is half of your inbox. Each time, someone opens the payment system, checks a code and types the same answer. The customer with a stolen card waits in the same queue.',
             build: 'an AI agent that answers and finishes simple requests, safely.',
             steps: [
@@ -337,7 +337,7 @@ export const fintech: IndustryContent = {
             },
           },
           {
-            name: 'Disputes and chargebacks',
+            name: 'Card disputes',
             headline: 'Answer the dispute with proof, before the deadline',
             today: 'A customer says “I never bought this”. Someone collects the receipt, delivery proof and messages from four systems, and fills in the card network’s form. If it is late, the money is gone.',
             build: 'AI that collects the proof and prepares each dispute.',
@@ -361,7 +361,7 @@ export const fintech: IndustryContent = {
             },
           },
           {
-            name: 'Checking calls and chats',
+            name: 'Call and chat checks',
             headline: 'Listen to every call, not two in a hundred',
             today: 'A team leader listens to a few calls per person each month. An agent who forgets to mention a fee can do so for weeks before anyone hears it.',
             build: 'AI that reviews every conversation against your own checklist.',
@@ -403,7 +403,7 @@ export const fintech: IndustryContent = {
         ],
       },
       {
-        team: 'Finance, HR and data',
+        team: 'Finance, HR, data',
         items: [
           {
             name: 'Reconciliation',
@@ -486,7 +486,7 @@ export const fintech: IndustryContent = {
             },
           },
           {
-            name: 'Answers from your data',
+            name: 'Answers from data',
             headline: 'Ask why costs rose, and get the answer in a minute',
             today: 'Marketing, risk and finance bring three different numbers for “active customers” to the same meeting. The first half hour goes on whose number is right.',
             build: 'an AI analyst that any manager can ask, in plain words.',
@@ -510,7 +510,7 @@ export const fintech: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'app',
@@ -683,26 +683,26 @@ export const fintech: IndustryContent = {
     ],
   },
   control: {
-    intro: 'Money decisions change people’s lives, and regulators ask you to explain them. So a trained person decides whenever a customer could be refused, blocked or reported.',
+    intro: 'Money decisions change people’s lives, and regulators ask for reasons. So a trained person decides whenever a customer could be refused, blocked or reported to anyone.',
     rows: [
       {
         work: 'Loans',
-        ai: 'Reads the file and suggests a result with reasons',
+        ai: 'Reads the file and suggests a result',
         team: 'A credit officer reviews every refusal and every unusual case',
       },
-      { work: 'AML alerts', ai: 'Ranks alerts, prepares the case and drafts the SAR', team: 'An investigator decides whether to file it' },
+      { work: 'AML alerts', ai: 'Ranks alerts and drafts the SAR', team: 'An investigator decides whether to file it' },
       { work: 'Blocked accounts', ai: 'Holds a risky payment for a short time', team: 'A person talks to the customer and decides' },
-      { work: 'Payment plans', ai: 'Suggests a plan within your policy', team: 'A trained colleague agrees it with the customer' },
+      { work: 'Payment plans', ai: 'Suggests a plan within your policy', team: 'A trained colleague agrees it with them' },
       {
         work: 'Balance and payment questions',
         ai: 'Answers them after an identity check',
-        team: 'No approval needed. Your team can step in at any time',
+        team: 'No approval needed. Your team can step in',
       },
     ],
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your teams see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your teams see the results on the screens they already know and have nothing new to learn.',
     items: [
       { name: 'Core banking or ledger', text: 'Reads accounts, balances and movements' },
       { name: 'Cards and payments', text: 'Reads payments, refunds and disputes from your providers' },
@@ -766,13 +766,13 @@ export const fintech: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your fintech product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your fintech product from an idea to real daily use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
         kind: 'idea',
-        need: 'We have an idea, but no product yet.',
+        need: 'We have an idea, but no product.',
         answer: 'We start with the riskiest part, usually the AI or the link to a bank partner, and prove it on test data. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
@@ -796,14 +796,14 @@ export const fintech: IndustryContent = {
       },
       {
         kind: 'live',
-        need: 'We signed a bank. Now we have to go live.',
+        need: 'We signed a bank. Now we go live.',
         answer: 'We act as your forward-deployed engineers. We connect your product to the bank’s systems, answer its security questions and support its staff, while your team keeps building.',
         link: { label: 'Set up each customer', route: 'forward-deployment-engineering' },
       },
     ],
   },
   why: {
-    heading: 'A partner who builds for customers and auditors.',
+    heading: 'A partner who builds for your customers and your auditors.',
     points: [
       {
         title: 'We start with the people who check',
@@ -811,15 +811,15 @@ export const fintech: IndustryContent = {
       },
       { title: 'We build the AI and the software', text: 'One company for the app, the payment and data systems, and the AI inside them.' },
       {
-        title: 'Ready for the auditor',
+        title: 'Ready for auditors',
         text: 'Reasons, approvals and a record of every AI suggestion are part of the first version. We are ISO 27001 certified.',
       },
       { title: 'It belongs to you', text: 'You own the code and the documentation, and your own team can run it and change it.' },
     ],
   },
   faq: {
-    fit: ['One check or task keeps customers waiting', 'Someone can decide on budget and access to your systems', 'Or you are building a fintech product'],
-    notFit: 'You want AI to refuse customers without a person or a reason',
+    fit: ['One check or task keeps customers waiting', 'Someone can decide on budget and system access', 'Or you are building a fintech product'],
+    notFit: 'You want AI to refuse customers without a person',
     questions: [
       {
         q: 'Will a regulator accept AI in our AML programme?',
@@ -848,7 +848,7 @@ export const fintech: IndustryContent = {
         a: 'It will happen, so we plan for it. The customer gets a clear message, a quick way to confirm that it was them, and a person if they want one. You set how strict the system is for each kind of payment, and you see how many good customers were stopped next to how much fraud was caught.',
       },
       {
-        q: 'Criminals change their methods. How does the system keep up?',
+        q: 'Criminals change methods. How does the system keep up?',
         a: 'Your investigators mark each case as fraud or harmless, and the model learns from that. We watch for a drop in results and test every new version on past cases before it goes live. Your own rules stay in place, so you can block a new trick the same day.',
         link: { label: 'Read about running AI', route: 'run-and-scale' },
       },
@@ -858,7 +858,7 @@ export const fintech: IndustryContent = {
         link: { label: 'See what we connect to', hash: 'systems' },
       },
       {
-        q: 'Can customer data stay in our country, or on our own servers?',
+        q: 'Can customer data stay in our country or on our servers?',
         a: 'Yes. The AI can run in your own cloud account, in a named country or on your servers, and we choose the model to fit. AI services may not train on your data, and the AI sees only the fields a task needs.',
         link: { label: 'Read about private AI', route: 'private-and-sovereign-ai' },
       },
@@ -868,7 +868,7 @@ export const fintech: IndustryContent = {
         link: { label: 'See the problems we can solve', hash: 'use-cases' },
       },
       {
-        q: 'What does the first project cost, and how long does it take?',
+        q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how tidy the data is, and how much proof your risk and compliance teams need. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
         link: { label: 'See How we work', route: 'how-we-work' },
       },
@@ -882,7 +882,7 @@ export const fintech: IndustryContent = {
         a: 'You keep the code, the documentation and the test cases, and the system runs in your accounts. Your own team or another supplier can take it over, and we help with the handover.',
       },
       {
-        q: 'We are a fintech startup. Do you build the product, or join our team?',
+        q: 'We are a fintech startup. Do you build it, or join our team?',
         a: 'Either. We can take the first version from design to launch, or add engineers who work in your tools and report to you. The code and the IP are yours. When you sign larger customers, such as banks or insurers, we can also set the product up at each one.',
         link: { label: 'See how we help founders', hash: 'founders' },
       },
@@ -900,6 +900,6 @@ export const fintech: IndustryContent = {
   overview: {
     who: 'Lenders, banks and payment firms',
     top: ['KYC identity checks', 'AML alerts', 'Loan underwriting'],
-    same: { calls: 'Customer questions', docs: 'Loan underwriting', early: 'Payment fraud', data: 'Answers from your data' },
+    same: { calls: 'Customer questions', docs: 'Loan underwriting', early: 'Payment fraud', data: 'Answers from data' },
   },
 };

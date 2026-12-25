@@ -13,8 +13,8 @@ export const manufacturing: IndustryContent = {
     lead: 'We build AI and software for manufacturers that cut defects, stoppages and paperwork.',
   },
   problem: {
-    heading: 'Your factory makes parts. Small delays eat the day.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Your factory makes parts, but small delays eat up the day.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Supervisors',
@@ -32,17 +32,17 @@ export const manufacturing: IndustryContent = {
         help: 'AI warns them days earlier and says which part to have ready.',
       },
       {
-        title: 'Sales and purchasing',
+        title: 'Sales, purchasing',
         text: 'They wait for each other’s prices, dates and stock numbers.',
         help: 'AI finds the numbers, drafts the quote or the order and flags what is late.',
       },
     ],
   },
   useCases: {
-    heading: 'Where AI can change how a factory works.',
+    heading: 'Where AI can change the way that your factory teams work.',
     teams: [
       {
-        team: 'Sales and design',
+        team: 'Sales, design',
         items: [
           {
             name: 'Quotes and RFQs',
@@ -90,7 +90,7 @@ export const manufacturing: IndustryContent = {
           },
           {
             name: '“Where is my order?”',
-            headline: 'Answer the customer without walking to the line',
+            headline: 'Answer customers from your desk',
             today: 'A customer calls to ask if Thursday’s delivery is safe. Customer service calls planning, planning asks the supervisor, and the supervisor goes to look. The customer hears back in the afternoon, sometimes with a guess.',
             build: 'an AI assistant that knows where every order stands.',
             steps: [
@@ -105,7 +105,7 @@ export const manufacturing: IndustryContent = {
             },
           },
           {
-            name: 'Complaints and 8D reports',
+            name: 'Complaints, 8D reports',
             headline: 'See that twelve complaints are one problem',
             today: 'Complaints arrive by email, phone and photos, in different words. Each one is answered on its own. Months later someone notices that they all came from the same week and the same supplier batch.',
             build: 'AI that reads every complaint and finds what they share.',
@@ -125,7 +125,7 @@ export const manufacturing: IndustryContent = {
         ],
       },
       {
-        team: 'Production and quality',
+        team: 'Production, quality',
         items: [
           {
             name: 'Visual inspection',
@@ -219,11 +219,11 @@ export const manufacturing: IndustryContent = {
         ],
       },
       {
-        team: 'Maintenance and safety',
+        team: 'Maintenance, safety',
         items: [
           {
-            name: 'Predictive maintenance',
-            headline: 'Repair the machine before it stops the line',
+            name: 'Predictive repairs',
+            headline: 'Repair the machine before it stops',
             today: 'A bearing gets warmer for two weeks and nobody sees it. On Friday the machine stops, the spare part is not in stock and thirty people wait.',
             build: 'AI that watches your machines and warns you days before a failure.',
             steps: [
@@ -328,7 +328,7 @@ export const manufacturing: IndustryContent = {
         ],
       },
       {
-        team: 'Supply and stock',
+        team: 'Supply, stock',
         items: [
           {
             name: 'Demand forecast',
@@ -411,7 +411,7 @@ export const manufacturing: IndustryContent = {
         ],
       },
       {
-        team: 'Finance, HR and data',
+        team: 'Finance, HR, data',
         items: [
           {
             name: 'Supplier invoices',
@@ -419,7 +419,7 @@ export const manufacturing: IndustryContent = {
             today: 'An invoice says 500 pieces, the delivery note says 480 and the order has another price. Finance emails purchasing, purchasing asks the warehouse, and the discount for early payment is gone.',
             build: 'AI that compares every invoice with the order and the delivery.',
             steps: [
-              'Reads each invoice and matches it line by line',
+              'Reads each invoice and matches it',
               'Passes the ones that agree for payment, within limits you set',
               'Explains each difference and asks the right person',
             ],
@@ -498,7 +498,7 @@ export const manufacturing: IndustryContent = {
             },
           },
           {
-            name: 'Answers from your data',
+            name: 'Answers from data',
             headline: 'Ask why output fell, and get the answer in a minute',
             today: 'Machine data, orders and costs sit in different systems, and supervisors type numbers into a spreadsheet at the end of the shift. The report says OEE fell by 6%. It doesn’t say why.',
             build: 'a data platform and an AI analyst that any manager can ask, in plain words.',
@@ -526,7 +526,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'mes',
@@ -684,28 +684,28 @@ export const manufacturing: IndustryContent = {
     ],
   },
   control: {
-    intro: 'A wrong decision can hurt someone or stop a customer’s line. So your engineers and supervisors approve anything that affects safety, quality or delivery.',
+    intro: 'A wrong decision can hurt someone or stop a customer’s line. So your own engineers and supervisors approve anything that affects safety, quality or delivery to a customer.',
     rows: [
-      { work: 'Scrap or good part', ai: 'Marks parts that look unusual', team: 'The inspector decides what is scrapped or reworked' },
+      { work: 'Scrap or good part', ai: 'Marks parts that look unusual', team: 'The inspector decides on scrap or rework' },
       {
         work: 'Machine settings',
-        ai: 'Suggests a starting point and shows the likely result',
-        team: 'The operator sets the machine and starts the run',
+        ai: 'Suggests a start and shows the likely result',
+        team: 'The operator sets it and starts the run',
       },
-      { work: 'Repairs', ai: 'Warns of a likely failure and lists the parts', team: 'Maintenance decides when to stop the machine' },
-      { work: 'Production plan', ai: 'Prepares options and shows which orders are at risk', team: 'The planner chooses the plan' },
+      { work: 'Repairs', ai: 'Warns of a likely failure and lists the parts', team: 'Maintenance decides when to stop it' },
+      { work: 'Production plan', ai: 'Prepares options and shows orders at risk', team: 'The planner chooses the plan' },
       {
         work: 'Order updates and reminders',
         ai: 'Sends them to customers and suppliers',
-        team: 'No approval needed. Your team can step in at any time',
+        team: 'No approval needed. Your team can step in',
       },
     ],
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the machines and systems that work. We connect to them, so your teams see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your teams see the results on the screens they already know and have nothing new to learn.',
     items: [
-      { name: 'ERP', text: 'Reads orders, parts, prices and stock' },
+      { name: 'ERP', text: 'Reads orders, parts and stock' },
       { name: 'Machines and sensors', text: 'Reads speed, temperature and stops from PLC and SCADA, also on older machines' },
       { name: 'MES and quality', text: 'Reads progress, test results and scrap for each order' },
       { name: 'Drawings and design', text: 'Reads drawings, 3D models and parts lists, with every version' },
@@ -754,7 +754,7 @@ export const manufacturing: IndustryContent = {
         title: 'Organise',
         text: [
           'We set up the camera and light with your team, and agree what counts as a defect.',
-          'We connect past jobs, material prices and your costing rules.',
+          'We connect past jobs, prices and costing rules.',
         ],
       },
       {
@@ -774,13 +774,13 @@ export const manufacturing: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your industrial product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your industrial product from an idea to real use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'We built and deployed camera AI that watches moulding presses for a components maker in Asia.',
     needs: [
       {
         kind: 'idea',
-        need: 'We have an idea, but no product yet.',
+        need: 'We have an idea, but no product.',
         answer: 'We start with the riskiest part, usually the AI, and prove it on real factory data or pictures. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
@@ -811,7 +811,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who knows the line can’t stop for software.',
+    heading: 'A partner who knows that the line can’t stop for software.',
     points: [
       {
         title: 'We start on the shop floor',
@@ -828,7 +828,7 @@ export const manufacturing: IndustryContent = {
   faq: {
     fit: [
       'One problem costs your plant hours or scrap every week',
-      'Someone can decide on budget and access to your systems',
+      'Someone can decide on budget and system access',
       'Or you are building an industrial product',
     ],
     notFit: 'You want AI to run a safety function with no person or safety system behind it',
@@ -858,7 +858,7 @@ export const manufacturing: IndustryContent = {
         link: { label: 'See the digital twin use cases', hash: 'use-cases' },
       },
       {
-        q: 'We make many products in small batches. Does AI still work?',
+        q: 'We make many products in small batches. Can AI work?',
         a: 'Yes, but choose the problem with care. Quotes, scheduling, finding past designs and machine warnings work well with a wide mix. Camera checks take more effort because each part looks different, so we start with the product family you make most.',
       },
       {
@@ -871,7 +871,7 @@ export const manufacturing: IndustryContent = {
         a: 'Early, and in person. We show what the system records, what it doesn’t and who can see it. Cameras look at parts, not at people, unless the use case is safety, and then faces are blurred. A tool that saves operators from typing usually gets support faster than one that watches them.',
       },
       {
-        q: 'What does the first project cost, and how long does it take?',
+        q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many machines or systems we connect, whether cameras or sensors are needed, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. Hardware is bought by you or your supplier.',
         link: { label: 'See How we work', route: 'how-we-work' },
       },
@@ -885,7 +885,7 @@ export const manufacturing: IndustryContent = {
         link: { label: 'See how we help founders', hash: 'founders' },
       },
       {
-        q: 'Our product is a connected device sold in Europe. What changed in 2026?',
+        q: 'Our device is sold in Europe. What changed in 2026?',
         a: 'Since 11 September 2026 you must report actively exploited security holes and serious incidents, with a first alert within 24 hours. Since 12 September, new connected products must also let users get at the data they produce. Most other security duties follow in December 2027. We build logging, updates and data access into the product, and your lawyer confirms the details.',
         link: {
           label: 'Read a legal summary',
@@ -900,13 +900,13 @@ export const manufacturing: IndustryContent = {
   },
   overview: {
     who: 'Factories and component makers',
-    top: ['Quotes and RFQs', 'Visual inspection', 'Predictive maintenance'],
+    top: ['Quotes and RFQs', 'Visual inspection', 'Predictive repairs'],
     same: {
       calls: '“Where is my order?”',
       docs: 'Certificates and shipping papers',
-      early: 'Predictive maintenance',
+      early: 'Predictive repairs',
       plan: 'Demand forecast',
-      data: 'Answers from your data',
+      data: 'Answers from data',
     },
   },
 };
