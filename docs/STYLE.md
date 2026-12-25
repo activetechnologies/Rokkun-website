@@ -48,7 +48,7 @@ Never bring these back, not even as an option to choose from.
 | Movement | tabs that change by themselves or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
 | Next step | bars, 3D scenes or line drawings behind the card, extra links in it |
 | Menu | a tint, an arrow or a line on top on hover, icons, a preview panel, a separate "All industries" item |
-| Phones | a row of cards that runs off the screen, except the shared swipe cards; tablet or desktop parts made narrow; a closing next step section where the chapter bar has Get in touch |
+| Phones | a row of cards that runs off the screen, except the shared swipe cards; tablet or desktop parts made narrow; a closing next step section where the chapter bar or the homepage's button has Get in touch |
 
 ## Character
 
@@ -219,7 +219,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **Insights papers:** three white sheets rising from the lower edge.
 - **Next step:** a white card with headline left, text and button right, over a quiet moving field: small strokes on the homepage, the data mosaic on the four MOVE pages and Private and sovereign AI (`ds/st-mosaic.js`): square tiles in cream and pale cyan at the edges, blue towards the card. The digital twin pages have a wave of small dashes (`ds/st-twin-field.js`). Every pattern is flat: one simple mark repeated across the whole section.
-  The card is 1080 by 448 on every page, 64/48 inside, with its content in the middle: label 12, headline 36 (28 on phones), lead line 18 level with the headline, button 24px under it, note 13. Only the button and its note, no extra links; a list that is not links goes bottom left, under the headline. On phones this section is left out where the chapter bar has Get in touch.
+  The card is 1080 by 448 on every page, 64/48 inside, with its content in the middle: label 12, headline 36 (28 on phones), lead line 18 level with the headline, button 24px under it, note 13. Only the button and its note, no extra links; a list that is not links goes bottom left, under the headline. On phones this section is left out where the chapter bar or the homepage's button has Get in touch.
 - **Menu (`ds/st-menu.js`):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
   Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
   each menu carries a picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between
@@ -272,13 +272,15 @@ Designed for phones (640px and below), not the desktop layout made narrow. Table
 and the phone part of the case studies in `12-page.js`; tested in `tests/home-phone.spec.ts`. The words are the same as on desktop.
 
 - **Sheets and cards** keep their 20px margin. No statement from edge to edge, and no scene that holds the scroll.
-- **Who we are:** as tall as the screen below the header and never held in place: the sentence stands in the middle at its usual size, the facts above the chapter bar. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. The blue in the sentence drifts slowly through the words and back while the section is in view, on every screen size; it stands still for people who ask for less motion.
+- **Who we are:** as tall as the screen below the header and never held in place: the sentence stands in the middle at its usual size, the facts at the bottom of the screen. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. The blue in the sentence drifts slowly through the words and back while the section is in view, on every screen size; it stands still for people who ask for less motion.
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure.
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
 - **Case studies:** the names stand above the picture.
 - **Why Rokkun:** the reasons are swipe cards with the next one showing at the edge and a line that follows, as on the inner pages.
-- **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice; the chapter bar turns to the next chapter. `tests/home-phone.spec.ts` swipes with a real finger.
+- **Get in touch, no Chapters:** the homepage has no chapter bar. A small, quiet Get in touch stands in the lower right corner, 12px from the edges and 44px high: white, a thin line, navy words. It comes up after the banner,
+  steps aside for the footer and turns into the blue button when it is tapped. The same on upright tablets (`QuietTouch.tsx`). It takes the place of the closing next step section, as the chapter bar does elsewhere.
+- **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice. `tests/home-phone.spec.ts` swipes with a real finger.
 - **Who we are:** one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for enterprises and startups." It says one thing: applied AI, outcome-driven.
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
@@ -303,7 +305,7 @@ page's other styles or scripts. The words come from the same content file as on 
   - *Swipe cards (`Swipe`)*: three to six equal points, such as the reasons in Why Rokkun. The next card always shows at the edge and a line follows. Nothing needed to understand the page stands only on a later card's end.
   - *Row of names that scrolls (`Deck` "scroll")*: four or more choices with names too long for one row.
   - *Names down the left (`Deck` "side")*: three to five steps with short names.
-- **Chapter bar (`Dock`), on every page on a phone:** a ring with the number of the section you are in, "Chapters" (opens the list in a drawer) and Get in touch. It comes up when the banner leaves and goes away at the footer. It looks the same on every page and never changes its width or its words: 12px from both sides on a phone, 440px in the middle on a portrait tablet (`st-phone.css` for the MOVE pages, the end of `st-fold.css` for the others). The chapters are the page's sections, named by their small titles. Because Get in touch is always in reach, **a phone page has no closing next step section**; the desktop layout keeps it.
+- **Chapter bar (`Dock`), on phones and upright tablets; not on the homepage or Contact:** a ring with the number of the section you are in, "Chapters" (opens the list in a drawer) and Get in touch. It comes up when the banner leaves and goes away at the footer. It looks the same on every page and never changes its width or its words: 12px from both sides on a phone, 440px in the middle on a portrait tablet (`st-phone.css` for the MOVE pages, the end of `st-fold.css` for the others). The chapters are the page's sections, named by their small titles. Because Get in touch is always in reach, **a phone page has no closing next step section**; the desktop layout keeps it.
 - **Hand gestures (`ds/st-swipe.js`):** a swipe on a card goes to the next or previous choice; the words and the line over the choices follow the finger. A swipe along the chapter bar goes to the next or previous chapter; a pull on a drawer's bar closes it. Every gesture is a shortcut: a button always does the same. Left to the phone: up and down (scroll), two fingers (zoom), the 24px at each edge (back). A card inside a card, and a zoomed page, answer to taps only.
 - **List of chapters:** one look on every page: the title "On this page", a number and a name per row, and the tag "You’re here" at the end of the row you are in.
 - **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
@@ -319,7 +321,7 @@ Each of these has one file, for every page.
   - Short texts of one card (the reasons in Why Rokkun) take the same room, so nothing below the list moves.
   - A plain plus or minus: it opens here. **An arrow up in its square: a drawer comes up.** Never a plus on something that opens a drawer.
 - **Taps: `ds/st-tap.css`.** A phone has no hover.
-  - *Answers a tap:* a link, a button, a tab, a row that opens, a card that leads somewhere. It dims to 60% for as long as the finger is on it. Nothing moves, grows or changes colour.
+  - *Answers a tap:* a link, a button, a tab, a row that opens, a card that leads somewhere. It dims to 60% for as long as the finger is on it. Nothing moves, grows or changes colour. One exception: the quiet Get in touch on the homepage turns blue.
   - *Does not answer:* figures and stats, cards that only hold words, lists, pictures. If it does nothing, it shows nothing.
   - Write hover styles as always. `tools/build/touch.ts` keeps every `:hover` and `:active` rule for devices with a pointer when the site is built.
 - **Questions:** one look on every page: the card with the switch "The right fit when / Not the right fit when", then numbered rows, 17px, weight 500, with a plain plus. Up to seven stand there; of a longer list five, and a drawer.
@@ -335,7 +337,8 @@ The script moves the page's own parts, never copies them. A new section is added
 - **Drawers:** what a service delivers, comparisons, lists for the IT team, and everything a box of What we build says after its first line.
 - **Swipe cards:** the four situations, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
 - **What we build:** names in one row, one box, a button that names the next one (`ds/st-bento.js`, "pick").
-- **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. Contact and White papers have none: Contact is the next step, and White papers keeps its closing section.
+- **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. The homepage has only its quiet Get in touch, and Contact has neither, because it is the next step itself.
+  Every other page keeps its bar. White papers, the Guides overview and the Case studies overview have none today; Akshay has not decided about these three, so ask before changing them.
 - **A choice never changes the height of the page:** the script makes every panel as tall as the tallest.
 - **One accordion row open at a time,** on every page, the homepage, the footer and inside drawers. Opening one closes the others. See "Accordions, drawers and taps on phones".
 - **Hand gestures,** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px
@@ -367,7 +370,7 @@ The order and the look of every stage page. AI strategy is the example. A page l
 | White paper | one wide panel, straight before Why Rokkun | the same, stacked |
 | Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | the same pale blue; the reasons as swipe cards or rows that open, then the facts |
 | Questions | headline, lead line and link stay in place left, the questions pass on the right; the fit card below both, in two columns | rows that open |
-| Next step | white card over its flat pattern | left out where the chapter bar has Get in touch |
+| Next step | white card over its flat pattern | left out where the chapter bar or the homepage's button has Get in touch |
 
 
 ## Words
