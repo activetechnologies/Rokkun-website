@@ -48,14 +48,15 @@ html body footer.fz .rf-end p{margin:0;font:inherit;color:inherit}
 html body footer.fz .rf-end .rf-copy{margin-right:auto}
 html body footer.fz .rf-legal{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 html body footer.fz .rf-legal li{margin:0;padding:0}
-html body footer.fz .rf-legal a{display:inline-block;padding:6px 0;font:inherit;color:#56627A;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 calc(100% - 4px)/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
-@media (hover:hover){html body footer.fz .rf-legal a:hover{color:#172C50;background-size:100% 1.5px}}
-@media (max-width:980px){html body footer.fz .rf-legal a{padding:12px 0;background-position:0 calc(100% - 8px)}}
+html body footer.fz .rf-legal button{margin:0;border:0;border-radius:0;letter-spacing:inherit;cursor:pointer}
+html body footer.fz .rf-legal :is(a,button){display:inline-block;padding:6px 0;font:inherit;color:#56627A;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 calc(100% - 4px)/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){html body footer.fz .rf-legal :is(a,button):hover{color:#172C50;background-size:100% 1.5px}}
+@media (max-width:980px){html body footer.fz .rf-legal :is(a,button){padding:12px 0;background-position:0 calc(100% - 8px)}}
 @media (max-width:860px){
 html body footer.fz .rf-end{flex-wrap:wrap;gap:4px 24px;padding:16px 0 28px}
-html body footer.fz .rf-legal{order:-1;gap:24px;width:100%}
+html body footer.fz .rf-legal{order:-1;flex-wrap:wrap;gap:0 24px;width:100%}
 }
 @media (max-width:599px){
 html body footer.fz .rf-end{display:grid;white-space:normal}
 }
-@media (prefers-reduced-motion:reduce){html body footer.fz .rf-l a,html body footer.fz .rf-legal a,html body footer.fz .rf-b::before,html body footer.fz .rf-b::after{transition:none}}
+@media (prefers-reduced-motion:reduce){html body footer.fz .rf-l a,html body footer.fz .rf-legal :is(a,button),html body footer.fz .rf-b::before,html body footer.fz .rf-b::after{transition:none}}

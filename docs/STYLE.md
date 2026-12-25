@@ -44,7 +44,7 @@ Never bring these back, not even as an option to choose from.
 | Lines | the three-colour line in yellow, aqua and blue, plain lines between sections, plus signs where lines cross |
 | Shape | round corners, 3D, isometric or wireframe drawings, blocks with depth, flow charts, icons on boxes, tabs or buttons |
 | Colour | navy buttons, tabs, tags or cards; a chosen tab filled with blue (the Picker is the one exception); green or orange for a state |
-| Guides page | a grid of small charts and figures, one per guide, with a text link "Read the guide" that gets lost between them |
+| Guides page | a grid of small charts and figures, one per guide, with a text link "Read the guide" that gets lost between them; page numbers as bare figures under a thin line, with Previous and Next far away at the edges |
 | Layout | the lead line beside the headline (the homepage has three exceptions, see "Lead lines"), a headline across the top of a graphic, an empty left column, large outlined numbers |
 | Movement | tabs that change by themselves or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
 | Next step | bars, 3D scenes or line drawings behind the card, extra links in it |
@@ -217,7 +217,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Behind a graphic:** no colour. Every graphic stands on one white card: 1px navy line at 8%, soft shadow `0 24px 48px -16px rgba(23,44,80,.16)`, 32px inside. Groups inside it, and the sample beside a list, use the near-white `#F7F8FB`. Blue stays for the one thing that matters: the active block, the ticks, the thin line. A picture that fills its own sample screen, such as the press camera in the case studies, stands on the pale sky `#F1F5FF` to `#C3D5FF`, never on solid blue. It never looks like an app: no title bar, tabs, boxed or selected rows, or checkboxes, because visitors click them. Notes beside it are plain names with a thin line for the score.
   - *The one exception, `/insights/case-studies` only:* each project's picture stands on a flat colour that belongs to its sector: `#D5E1FE`, `#D9F0DC`, `#FBE1BD` or `#CDEDF0`; in dark
     `#24489A`, `#155463`, `#4A6BB8` and `#155463`, in the same order. The projects follow one by one, and the picture and the words change sides from row to row.
-- **Guides page (`Overview.tsx` and `Peek.tsx` in `pages/guides`):** one guide per row: label, name 36, one sentence and the button "Read guide" on the left; on the right a piece of the guide itself on the pale sky. The button always stands beside or under the picture, never in it, and is the solid blue one. Above the list the three filters of the case studies, below it numbered pages with six guides each. A new page of guides starts at the top of the list.
+- **Guides page (`Overview.tsx` and `Peek.tsx` in `pages/guides`):** one guide per row: label, name 36, one sentence and the button "Read guide" on the left; on the right a piece of the guide itself on the pale sky. The button always stands beside or under the picture, never in it, and is the solid blue one. Above the list the three filters of the case studies, below it numbered pages with six guides each: on the left "Guides 7 to 12 of 40", on the right one joined bar in the look of the filters with Previous, the numbers and Next. The open page is solid blue; at the first and last page Previous or Next turns grey but stays. Phones have the two arrows with "Page 2 of 7" between them. A new page of guides starts at the top of the list.
 - **A filter row** (Trust and security): the question, the choices and the result are one line, so all are 16px Inter; the question in navy 500, the result in 400.
 - **Currency of a calculator** (`Payback.tsx`): the first row of the form, INR, USD, AUD and EUR as joined names in 16px Inter 500, the chosen one navy over a 2px blue line. A guide
   in another currency offers its own first. Choosing one converts every amount; the rates are in `src/content/guides/currencies.ts`, and the page shows no date for them.
@@ -241,6 +241,9 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Rokkun ONICX™ graphic (`ds/st-graphic.css`):** flat, on the white card. Layers of an earlier step are light blue, layers this step starts are white with a blue edge.
 - **You get:** what the client receives stands directly under the text it belongs to, not at the bottom of the column. Figures such as "60%" stand under the lead line.
 - **Pop-ups:** one frame, `RK.pop`: a pop-up on a computer, a drawer from the bottom at 980px and below.
+- **Cookie question** (`Visits.tsx`, `ds/st-visits.css`): one small white card in the lower right corner, clear of the words of a banner, 24px from the edges and 400px wide; on phones 12px from both sides, and the
+  bars at the foot of the screen wait until it is answered. It never covers the page with a tint or holds the scroll. Name 24 (22 on phones), one short text, the link to the Privacy page, then
+  Decline and Accept as two joined cells of the same size and look, because neither answer may be favoured. Only visitors who must be asked see it ([ANALYTICS.md](ANALYTICS.md)).
 
 ## Dark theme
 
