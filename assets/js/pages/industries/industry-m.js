@@ -187,6 +187,7 @@
 
   /* founders: swipe the top card away to the left, or pull the one before it back */
   (function () {
+    if (!$('#fk')) return;
     var box = $('#fk'), pile = $('ol', box), cards = $$('li', pile), back = $('.fk-p', box), next = $('.fk-x', box), num = $('.fk-c b', box);
     var cur = 0, from = null, y0 = 0, by = 0, held = null;
     function show(k) {
