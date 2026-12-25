@@ -13,7 +13,7 @@ import { pages, widths } from './pages';
  * stylesheet draws them. Read from the drawn page, so a new section or page type without them fails. Returns the sections without.
  */
 async function sectionsWithoutGuides(page: Page): Promise<string[]> {
-  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand';
+  const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand, .gd-hero';
   const count = await page.evaluate((hero) => {
     const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
       && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact' && s.id !== 'enquiry');
