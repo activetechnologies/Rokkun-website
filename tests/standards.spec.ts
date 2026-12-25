@@ -84,6 +84,17 @@ async function wrongSeparators(page: Page): Promise<string[]> {
   });
 }
 
+/** Phone: a line between two sections is dashed and can be seen, wherever a page draws one. */
+async function undashedLines(page: Page): Promise<string[]> {
+  return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main section')].filter((s) => !s.parentElement!.closest('section') && s.checkVisibility() && s.offsetHeight > 60).flatMap((s) => {
+    const lines = (['::before', '::after'] as const).map((at) => getComputedStyle(s, at)).filter((c) => c.content !== 'none' && c.display !== 'none' && c.position === 'absolute'
+      && parseFloat(c.height) <= 2 && parseFloat(c.width) > 200 && Math.abs(parseFloat(c.top)) <= 1);
+    const own = [...s.querySelectorAll(':scope > .sep')].map((e) => getComputedStyle(e)).filter((c) => c.display !== 'none');
+    const drawn = [...lines, ...own].filter((c) => parseFloat(c.height) + parseFloat(c.borderTopWidth) > 0);
+    return drawn.filter((c) => c.borderTopStyle !== 'dashed' || parseFloat(c.borderTopWidth) < 1).map(() => `separator: #${s.id || s.className} (the line above it is not dashed)`);
+  }));
+}
+
 /** "page path | check | selector the message names": reason */
 const EXCEPTIONS: Record<string, string> = {
   '/ | card-swipe | #clients div.sg-m': 'client logos drift by on their own; there is nothing to swipe',
@@ -349,7 +360,7 @@ for (const w of widths) {
       }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path) });
 
       const found = await measure();
-      const guides = w.name === 'desktop' ? [...await sectionsWithoutGuides(page), ...await wrongSeparators(page)] : [];
+      const guides = w.name === 'desktop' ? [...await sectionsWithoutGuides(page), ...await wrongSeparators(page)] : await undashedLines(page);
       // open every tab, switch and row that opens, and measure again each time
       const n = await page.evaluate(() => {
         const all = [...document.querySelectorAll<HTMLElement>('section :is([role="tab"], button[aria-pressed], [role="radio"], summary, button[aria-expanded="false"])')]
