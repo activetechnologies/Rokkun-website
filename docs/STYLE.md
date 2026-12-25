@@ -326,7 +326,7 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Case studies:** the names stand above the picture.
 - **Why Rokkun:** the reasons are swipe cards with the next one showing at the edge and a line that follows, as on the inner pages (25 Dec 2026).
 - **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice; the chapter bar turns to the next chapter. `tests/home-phone.spec.ts` swipes with a real finger.
-- **Who we are:** one large line, "AI that delivers. We stay until it does.", and one smaller line under it that says who we are (Akshay's choice, 25 Dec 2026).
+- **Who we are:** one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for enterprises and startups." It says one thing: applied AI, outcome-driven (Akshay's choice, 25 Dec 2026, after a smaller line under a slogan was tried and turned down).
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
