@@ -1,4 +1,4 @@
-// Cloudflare Workers: serves the exported site in out/, plus worker/index.ts for the contact form (/api/* only).
+// Cloudflare Workers: serves the exported site in out/, plus worker/index.ts for the forms and the jobs on Careers (/api/* only).
 // Build command: npm run build   Deploy command: npx wrangler deploy
 // _headers in out/ (staging noindex, security and cache headers) is applied by Cloudflare.
 // One secret is set in Cloudflare, never here: DESKMATE_KEY. See docs/CONTACT-FORM.md.
@@ -13,22 +13,25 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io" },
+  "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io", "JOBS_SOURCE": "deskmate" },
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }],
+  // The last list of jobs, for when Deskmate does not answer (docs/CAREERS.md). No id: Wrangler creates it at the first deploy and keeps it linked.
+  "kv_namespaces": [{ "binding": "JOBS" }],
   // The preview address of every branch: staging settings, its own request limit and no DESKMATE_KEY, so its forms send nothing.
   "previews": {
-    "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io" },
+    "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io", "JOBS_SOURCE": "deskmate" },
     "ratelimits": [{ "name": "LIMIT", "namespace_id": "4103", "simple": { "limit": 8, "period": 60 } }]
   },
   // The live site, a Worker of its own so that staging can never change it. See docs/GO-LIVE.md.
   // No workers.dev or preview address: only the domain added by hand in Cloudflare shows it.
   // Its forms go through the staging Worker, which holds DESKMATE_KEY, until this Worker gets the same secret itself.
+  // Its jobs come from there too. With a secret of its own it also needs its own "kv_namespaces", the same line as above.
   "env": {
     "production": {
       "name": "rokkun-website-live",
       "workers_dev": false,
       "preview_urls": false,
-      "vars": { "SITE_ENV": "production", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io" },
+      "vars": { "SITE_ENV": "production", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io", "JOBS_SOURCE": "deskmate" },
       "services": [{ "binding": "FORMS", "service": "rokkun-website" }],
       "ratelimits": [{ "name": "LIMIT", "namespace_id": "4102", "simple": { "limit": 8, "period": 60 } }]
     }

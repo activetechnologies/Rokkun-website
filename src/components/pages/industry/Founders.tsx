@@ -3,7 +3,7 @@ import { shared } from '@/content/industries/shared';
 import type { IndustryContent } from '@/content/industries/types';
 import { Head, linkHref, MoreLink, Sep } from './parts';
 
-export default function Founders({ c }: { c: IndustryContent['founders'] }) {
+export default function Founders({ c }: { c: NonNullable<IndustryContent['founders']> }) {
   return (
     <section className="sec grey fd" id="founders">
       <Sep />

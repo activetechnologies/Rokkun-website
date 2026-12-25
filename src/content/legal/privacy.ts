@@ -33,7 +33,7 @@ export const privacy: LegalDoc = {
         { rows: [
           { title: 'Enquiries', what: 'Your message, any file you attach, your name and email address and, if you give them, your phone number, company and country. We also keep the topic, industry and timing taken from your message, and your answer to our follow-up question. With it we save your approximate location (city, region and country) and local time, which our hosting provider estimates from your internet connection.', why: 'To understand what you need, reply to you at a good time of day and prepare a proposal.', keep: 'Up to 24 months after our last contact. If you become a client, for as long as our contract and the law require.' },
           { title: 'White paper requests', what: 'Your work email address, the paper you asked for and whether you want to hear about new papers.', why: 'To email you the paper and, only if you ticked the box, to tell you when we publish a new one.', keep: 'Up to 12 months. If you asked to hear about new papers, until you tell us to stop.' },
-          { title: 'Job applications', what: 'Your name, email address, phone number, profile link, CV and anything else you send us.', why: 'To consider you for a role and tell you the outcome.', keep: 'Up to 6 months after the decision, or up to 12 months if you ask us to keep your profile for future roles.' },
+          { title: 'Job applications', what: 'Your name, email address, phone number, profile link, CV and anything else you send us.', why: 'To consider you for a role and tell you the outcome.', keep: 'Up to 6 months after the decision, or up to 12 months if you ask us to keep your profile for future roles. If we have not decided, up to 12 months after you applied.' },
           { title: 'Calls and messages', what: 'Your contact details and what you tell us by phone, WhatsApp, LinkedIn or email.', why: 'To answer you and keep a record of what we agreed.', keep: 'The same as for enquiries.' },
           { title: 'Visits', what: 'The pages you open and how far you read them, the links and files you choose, the website you came from, your approximate location, and your browser, device and language. A cookie with a random number tells one visitor from another.', why: 'To see which pages are useful and improve them.', keep: 'The cookies up to 13 months. In Google Analytics, the details of a visit 2 months, and what is linked to your cookie’s number up to 14 months after your last visit. After that we keep totals only.' },
           { title: 'Technical data', what: 'Your IP address, the country it suggests, browser type and the pages requested.', why: 'To deliver the website, suggest your country in the form, add an approximate location to an enquiry you send, limit repeated requests and block abuse.', keep: 'For the short time our hosting provider keeps its security logs. We do not use this data to build a profile of you.' },
@@ -55,7 +55,7 @@ export const privacy: LegalDoc = {
     },
     {
       id: 'careers', title: 'How Careers works', blocks: [
-        'The tool on our [Careers](careers) page that matches your CV to open roles runs in your own browser. The text or file you add to it is not sent to us. We receive your details only when you send us your application.',
+        'The tool on our [Careers](careers) page that matches your CV to open roles runs in your own browser. The text or file you add to it is not sent to us. We receive your details only when you send us your application. If you used the tool, your application includes the fit it showed for that role.',
         'If you start on the contact page and we send you to Careers, what you wrote is carried over inside your browser and removed as soon as the page has read it. If you had already pressed Continue, the contact form’s AI may have read your message, as described above.',
       ],
     },
@@ -76,9 +76,9 @@ export const privacy: LegalDoc = {
       id: 'sharing', title: 'Who we share it with', blocks: [
         'We do not sell personal data or share it for advertising. We use these providers to run the website and answer you:',
         { list: [
-          '**Cloudflare** hosts this website, protects it and stores our encrypted backups.',
+          '**Cloudflare** hosts this website, protects it, and stores CVs and our encrypted backups.',
           '**Google** provides Google Analytics, which counts visits for us.',
-          '**DigitalOcean** hosts our internal customer system, which also sends the white papers.',
+          '**DigitalOcean** hosts our internal customer and hiring systems, which also send the white papers.',
           '**Anthropic** provides the AI model that reads messages from our enquiry forms.',
           '**Resend** and our company email provider deliver our emails.',
           '**jsDelivr** delivers the tool that opens a PDF in your browser. It receives your IP address, but not your file.',

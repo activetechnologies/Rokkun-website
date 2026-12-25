@@ -1,5 +1,6 @@
 /* The guide "How much does a digital twin cost?". Section order is the page order. Words: src/content/pages/guide-digital-twin-cost.ts. */
 import { content as c, questions } from '@/content/pages/guide-digital-twin-cost';
+import { authorOf } from '@/content/guides/authors';
 import Enquiry from './Enquiry';
 import { Ask, Bars, Faq, Hero, Sources } from './Guide';
 import Payback from './Payback';
@@ -67,7 +68,7 @@ function Need() {
 export default function DigitalTwinCost() {
   return (
     <main id="main">
-      <Hero c={{ ...c.hero, leadSource: 1 }} />
+      <Hero c={{ ...c.hero, leadSource: 1 }} author={authorOf['guide-digital-twin-cost']} />
       <Bars c={{ ...c.price, id: 'price' }} />
       <Parts /><Drivers /><Need />
       <Payback c={c.payback} />

@@ -59,14 +59,17 @@ export interface IndustryContent {
   name: string;
   hero: { line1: string; line2: string; lead: string };
   problem: { heading: string; intro: string; cards: { title: string; text: string; help: string }[] };
-  useCases: { heading: string; teams: { team: string; items: UseCase[] }[] };
-  software: { intro: string; items: SoftwareItem[] };
-  control: { intro: string; rows: { work: string; ai: string; team: string }[] };
+  /** `intro` replaces the shared lead line, for a page whose tabs are not all teams. */
+  useCases: { heading: string; intro?: string; teams: { team: string; items: UseCase[] }[] };
+  /** `heading` replaces the shared headline, here and in `control`. */
+  software: { heading?: string; intro: string; items: SoftwareItem[] };
+  control: { heading?: string; intro: string; rows: { work: string; ai: string; team: string }[] };
   systems: { eyebrow: string; intro: string; items: { name: string; text: string }[] };
   data: { heading: string; intro: string; laws: { region: string; law: string; text: string }[] };
   /** Two kinds of organisation; each step has one text for each of them, in the same order. */
   start: { intro: string; note: string; options: { name: string; example: string }[]; steps: { title: string; text: string[] }[] };
-  founders: { heading: string; intro: string; proof: string; needs: { kind: FounderNeed; need: string; answer: string; link: IndustryLink }[] };
+  /** Left out on a page that is only for companies in the industry, such as Manufacturing. */
+  founders?: { heading: string; intro: string; proof: string; needs: { kind: FounderNeed; need: string; answer: string; link: IndustryLink }[] };
   why: { heading: string; points: { title: string; text: string }[] };
   faq: { fit: string[]; notFit: string; questions: { q: string; a: string; link?: IndustryLink }[] };
   closing: { heading: string; text: string };

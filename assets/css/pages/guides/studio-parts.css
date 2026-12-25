@@ -3,6 +3,7 @@
 .gd-hero .ab-w{position:relative;z-index:1}
 .gd-hero h1{max-width:960px;font:500 clamp(48px,5.6vw,76px)/1.04 "Space Grotesk",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance}
 .gd-hero ul{display:flex;flex-wrap:wrap;gap:8px 32px;margin:32px 0 0;padding:0;list-style:none;font-size:13px;color:#4A5872}
+.gd-hero li{text-wrap:balance}
 .gd-h{margin-bottom:48px}
 .gd-src{margin-left:2px;font:500 12px/1 Inter,Arial,sans-serif;vertical-align:super}
 .gd-src a{padding:4px 2px;color:#143DB2;text-decoration:none}
