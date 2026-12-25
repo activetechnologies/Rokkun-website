@@ -8,7 +8,7 @@ export default function Visits() {
   return (
     <>
       <template id="ck-t">
-        <section className="ck" aria-labelledby="ck-h" tabIndex={-1}>
+        <section className="ckq" aria-labelledby="ck-h" tabIndex={-1}>
           <div className="ck-w">
             <p className="ck-h" id="ck-h">{t.title}</p>
             <p>{t.text}</p>
