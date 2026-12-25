@@ -155,9 +155,10 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 
 The space around a section never depends on the height of the window. A large component may follow the window's height, but the space above and below it stays, on short laptop
 windows too. `npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
-**The homepage's case studies fit one screen** on computers, tablets and phones: from the headline to the choices everything is seen at once under the header.
+**The case studies fit one screen on every page**, on computers, tablets and phones: from the small title to the choices everything is seen at once under the header, on inner pages under the chapter bar too.
 On phones that is the height Safari leaves with its bars showing, about 660px on an iPhone.
-The picture takes the height that is left; the words keep their size and are never cut, so on a very short window the section runs on. `tests/case-studies.spec.ts` measures it.
+The picture takes the height that is left; the words keep their size and are never cut, so on a very short window the section runs on.
+On inner pages the lead line gives way first: phones and laptop windows up to 860px high leave it out, never with a filler line in its place. "What we engineered" is left out on phones and in windows up to 740px high. A new headline takes three lines at most on a phone. `tests/case-studies.spec.ts` measures it.
 
 ## Shape and depth
 
@@ -196,8 +197,8 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **What we do (`StudioTabs.tsx`; on the startup pages `StartupOffer.tsx`):** a row of joined tabs over one white panel on the sky gradient. Square, the open
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
   edge, or a list of names on near-white `#F7F8FB`, one open at a time. On phones and tablets the tabs become rows that open; on the MOVE pages three sheets.
-- **Case studies on phones and tablets:** the industries are tabs on top of the card, one story at a time, and a button below names the
-  next one. Never cards that scroll sideways.
+- **Case studies on phones and tablets:** the industries are tabs on top of the card, one story at a time. On inner pages a button below names the
+  next one on tablets; on phones a tab or a swipe turns to it, and the result stands beside the picture, which runs off its right and bottom edge. Never cards that scroll sideways.
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each. On the homepage, one sentence and the link to outcome-based pricing stand after them (`.obl`): on desktop under the step names, level with the panels' bottom edge.
 - **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`). Only the link at the foot of a step is clickable.
 - **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on the right, with the thin line and soft shadow of every graphic and no blue behind it. All phases share one height, so choosing one never moves the page. The sample slides in and plays once. The same on phones, with the sample below the words. A link with `data-ph="2"` opens the third phase.
