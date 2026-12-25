@@ -25,7 +25,7 @@ export default function Faq() {
   return (
     <section className="sec rk-faq ab-faq" id="faq">
       <div className="ab-w">
-        <Head label={f.questionsLeadersAsk} title={f.beforeWeStartWorking} intro={f.straightAnswersToWhat} />
+        <Head label={f.questionsLeadersAsk} title={f.beforeWeStartWorking} />
         <div className="fq-list" id="hmF">
           {questions.map(([q, a, to, link], i) => (
             <div key={q} className="fq-i" id={`faq-${i + 1}`}>

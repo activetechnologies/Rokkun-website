@@ -14,7 +14,6 @@ export const healthcare: IndustryContent = {
   },
   problem: {
     heading: 'Paperwork takes your care teams’ time away from patients.',
-    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Doctors',

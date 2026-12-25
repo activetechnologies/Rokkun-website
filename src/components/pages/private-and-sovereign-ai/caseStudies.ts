@@ -9,7 +9,6 @@ export const caseStudies: CaseStudiesProps = {
   studio: true,
   eyebrow: c.cases.caseStudies,
   title: c.cases.sovereignAIInPractice,
-  intro: c.cases.resultsAreShared,
   cases: [
     {
       art: 'logistics',

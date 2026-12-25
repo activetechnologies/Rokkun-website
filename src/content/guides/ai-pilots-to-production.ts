@@ -115,7 +115,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common pilot questions', lead: 'Time, accuracy, partners and rescuing a pilot.',
+    eyebrow: 'Questions', title: 'Common pilot questions',
     items: [
       { q: 'How long should an AI pilot take?', a: 'A few weeks to a few months, depending on scope. If you have no result after three months, the scope is usually too wide. Cut it to one type of case and one team.' },
       { q: 'How accurate does it have to be?', a: 'As good as the way you do it today, or a little less if a person checks every result. Measure how often people make mistakes in the same task first. Many teams ask 99% of AI and have never measured themselves.' },

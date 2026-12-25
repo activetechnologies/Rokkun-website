@@ -114,7 +114,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common RAG questions', lead: 'Long prompts, invented answers, examples, privacy and agents.',
+    eyebrow: 'Questions', title: 'Common RAG questions',
     items: [
       { q: 'Models read very long texts now. Do we still need RAG?', a: 'For a few documents, no. Put them in the prompt. With thousands of pages RAG is still cheaper for each question and faster, it can respect access rights, and it can show the passage behind an answer.' },
       { q: 'Does RAG stop a model from inventing things?', a: 'It reduces it and does not end it. Two things help most: tell the model to say “I do not know” when the passages are not enough, and show the source, so that people can check. Then measure it with your own questions.' },

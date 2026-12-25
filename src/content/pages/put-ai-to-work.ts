@@ -211,7 +211,7 @@ export const content = {
     decide: {
       decide: "Decide",
       atTheEndA: "At the end of the pilot, you decide based on the numbers.",
-      thePilotsResultsAre: "We read the results of the pilot against the targets that you agreed with us at the start. They lead to one of two clear outcomes, so you know exactly what to do next.",
+      thePilotsResultsAre: "We read the results of the pilot against the targets that you agreed with us at the start.",
       endOfThePilot: "End of the pilot",
       resultsAgainstTheAgreed: "Results against the agreed targets",
       handlingTime: "Handling time",
@@ -314,7 +314,6 @@ export const content = {
     proof: {
       caseStudies: "Case studies",
       title: "AI that people at these companies already use in their work.",
-      intro: "A factory, a recruitment firm and a hospital group, each with AI at work inside it. Our clients share their results with us, and we keep the names of all three private.",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -353,7 +352,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouStart: "Before you start.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       theDataAndSystems: "The data and systems for the use case are ready",
       aBusinessOwnerAnd: "A business owner and a pilot group can give time",

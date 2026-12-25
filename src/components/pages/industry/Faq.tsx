@@ -12,7 +12,7 @@ export default function Faq({ c }: { c: IndustryContent['faq'] }) {
       <Sep />
       <div className="wrap fq-grid">
         <div className="fq-left">
-          <p className="eb">{s.eyebrow}</p><h2 className="h2">{s.heading}</h2><p className="fq-intro st-lead">{s.intro}</p>
+          <p className="eb">{s.eyebrow}</p><h2 className="h2">{s.heading}</h2>
           <MoreLink to={href('contact')} className="lk fq-ask">{s.ask}</MoreLink>
         </div>
         <FaqList items={c.questions.map(({ link, ...f }) => (link ? { ...f, link: { label: link.label, to: linkHref(link) } } : f))} />

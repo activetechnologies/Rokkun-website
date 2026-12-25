@@ -396,7 +396,6 @@ export const content = {
     proof: {
       caseStudies: "Case studies",
       title: "Old systems that we replaced with software our clients own.",
-      intro: "Two CRMs and a hiring system, each of them rebuilt around the way that the firm really works. Our clients share their results with us, and we keep their names private.",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -434,7 +433,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouModernise: "Before you modernise.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       aSystemTheBusiness: "A system the business depends on is slowing you down",
       aIOrNewIntegrations: "AI or new integrations are blocked by it",

@@ -133,7 +133,7 @@ export const content = {
     moments: {
       outsideTheSprint: "Outside the sprint",
       festivalDaysAndCricket: "Festival days at the office and cricket nights after work.",
-      weCelebrateTogetherAt: "We celebrate the festivals together at the office, and we play together when the work is done. Every photo that you see here is of our own team, on one of those days.",
+      weCelebrateTogetherAt: "Every photo that you see here is of our own team, on one of those days.",
       theWholeTeamOn: "The whole team, on a festival day",
       cricketNightUnderThe: "Cricket night under the floodlights",
       kasavuMundusAndMarigolds: "Kasavu, mundus and marigolds",
@@ -144,7 +144,7 @@ export const content = {
     care: {
       whatWeLookAfter: "What we look after",
       theBasicsLookedAfter: "We look after the basics, so you can focus on your work.",
-      soYourEnergyGoes: "These are the things that you should never have to worry about, so that your energy goes into the work. Your offer letter sets out the details of each one before you join.",
+      soYourEnergyGoes: "Your offer letter sets out the details of each one before you join.",
       healthInsurance: "Health insurance",
       medicalCoverThroughThe: "Medical cover through the company.",
       paidTimeOff: "Paid time off",
@@ -165,7 +165,6 @@ export const content = {
     faq: {
       questionsCandidatesAsk: "Questions candidates ask",
       beforeYouApply: "Before you apply.",
-      straightAnswersToWhat: "Straight answers to what candidates ask before they apply.",
       stillHaveAQuestion: "Still have a question? Ask us when you apply",
     },
     contact: {

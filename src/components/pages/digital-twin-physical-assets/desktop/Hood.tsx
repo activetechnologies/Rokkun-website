@@ -15,8 +15,6 @@ export default function Hood() {
             <h2 className="h2" data-rv="">{c.hood.safeForYourMachines}
             </h2>
           </div>{" "}
-          <p className="st-lead" data-rv="">{c.hood.whatYourPlantHead}
-          </p>
         </div>{" "}
         <div className="uhd" id="uhd" data-rv="">
           <div className="uhd-r on">

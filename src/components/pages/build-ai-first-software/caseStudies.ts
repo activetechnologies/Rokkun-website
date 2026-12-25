@@ -10,6 +10,5 @@ export const caseStudies: CaseStudiesProps = {
   id: 'proof',
   eyebrow: c.caseStudies,
   title: c.title,
-  intro: c.intro,
   cases: storiesFor('build-ai-first-software'),
 };
