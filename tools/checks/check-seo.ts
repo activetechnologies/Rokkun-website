@@ -45,6 +45,7 @@ for (const r of routes.filter((x) => x.status !== 'system')) {
   const tpl = html.match(/<template id="rk-vd">([\s\S]*?)<\/template>/)?.[1];
   if (tpl !== undefined && count(/<div data-h1[\s>]/g, tpl) !== 1) err(`${r.path}: the desktop layout has no main heading (<div data-h1>)`);
   if (r.parent === 'guides') {
+    if (!/"author":\{"@type":"Person"/.test(html) || !/<li>By [^<]+<\/li>/.test(html)) err(`${r.path}: no author (src/content/guides/authors.ts)`);
     const md = read(`${r.path.slice(1)}.md`);
     if (!md?.startsWith('# ') || /undefined|\[object|\{cur\}/.test(md)) err(`${r.path}: its markdown copy is missing or broken`);
     if (!html.includes(`<link rel="alternate" type="text/markdown" href="${SITE}${r.path}.md"`)) err(`${r.path}: no link to its markdown copy`);
