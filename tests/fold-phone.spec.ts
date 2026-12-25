@@ -134,6 +134,11 @@ test('a sideways swipe turns tabs, steps and boxes, and stops at the ends; an up
   await expect(page.locator('.sf-pop.on')).toHaveCount(0);
   await swipe('.rkh-c.on', -120);
   await expect(page.locator('.rkh-c.on')).toContainText('Step 2 of 4');
+  const story = page.locator('.rkc-ts [role=tab]');
+  await swipe('.rkc-m.on .rkc-b', -120);
+  await expect(story.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await swipe('.rkc-m.on .rkc-b', 120);
+  await expect(story.nth(0)).toHaveAttribute('aria-selected', 'true');
   await ready(page, '/about/trust-and-security');
   await swipe('#tmCp0', -120);
   await expect(page.locator('#tmCt [role=tab]').nth(1)).toHaveAttribute('aria-selected', 'true');

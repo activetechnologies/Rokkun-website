@@ -75,7 +75,7 @@ html body section .rkc-cv.rkc-sh::after{display:none}
 .rkc .rkc-ls svg{display:block;width:auto;max-width:min(170px,100%)}
 /* phone and tablet: one story at a time under tabs. All stories share one place, so choosing another moves nothing below them */
 .rkc .rkc-a{margin-top:32px}
-.rkc .rkc-i{background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);touch-action:pan-y pinch-zoom}
+.rkc .rkc-i{background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
 .rkc .rkc-ts{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-bottom:1px solid rgba(23,44,80,.1)}
 .rkc .rkc-ts::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(100%/var(--n));background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/100% 2px no-repeat;transform:translate3d(calc(var(--k,0)*100%),0,0);transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .rkc .rkc-ts button{min-height:56px;margin:0;padding:8px 4px;border:0;background:none;font:500 15px/1.25 Inter,Arial,sans-serif;text-align:center;text-wrap:balance;color:#56627A;cursor:pointer;transition:color .3s}
