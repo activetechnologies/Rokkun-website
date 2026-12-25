@@ -1,0 +1,3 @@
+/* Digital twins for physical assets, dark theme: what the colour map cannot know. The rest is made from the page's own styles (tools/build/dark.ts). */
+/* the letters of Rokkun BEACON: a tint lighter than the group they stand on */
+html[data-theme=dark] body .bcn i{background:#1C3166}

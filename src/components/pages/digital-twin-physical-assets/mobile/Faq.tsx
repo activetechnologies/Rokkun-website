@@ -131,11 +131,35 @@ export default function Faq() {
             <button type="button" aria-expanded="false" aria-controls="fa3">
               <small className="n">{"03"}
               </small>
-              <span>{c.faq.ourMaintenanceTeamKnows}
+              <span>{c.faq.isIoTPartOf}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
             <div className="fa-a" id="fa3" role="region">
+              <div>
+                <div className="fa-in">
+                  <p>{c.faq.yesIoTIsThe}
+                  </p>
+                  <a className="tl" href="#beacon">
+                    <span>{c.faq.seeTheStack}
+                    </span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 8h10M9 4l4 4-4 4" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="fa" id="faq-4">
+            <button type="button" aria-expanded="false" aria-controls="fa4">
+              <small className="n">{"04"}
+              </small>
+              <span>{c.faq.ourMaintenanceTeamKnows}
+              </span>
+              <i className="pm" aria-hidden="true" />
+            </button>
+            <div className="fa-a" id="fa4" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.theyDoAndThe}
@@ -151,15 +175,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-4">
-            <button type="button" aria-expanded="false" aria-controls="fa4">
-              <small className="n">{"04"}
+          <div className="fa" id="faq-5">
+            <button type="button" aria-expanded="false" aria-controls="fa5">
+              <small className="n">{"05"}
               </small>
               <span>{c.faq.howSoonWillWe}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa4" role="region">
+            <div className="fa-a" id="fa5" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.youSeeHowAccurate}
@@ -175,15 +199,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-5">
-            <button type="button" aria-expanded="false" aria-controls="fa5">
-              <small className="n">{"05"}
+          <div className="fa" id="faq-6">
+            <button type="button" aria-expanded="false" aria-controls="fa6">
+              <small className="n">{"06"}
               </small>
               <span>{c.faq.isThisJustPredictive}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa5" role="region">
+            <div className="fa-a" id="fa6" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.noFewerBreakdownsIs}
@@ -199,15 +223,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-6">
-            <button type="button" aria-expanded="false" aria-controls="fa6">
-              <small className="n">{"06"}
+          <div className="fa" id="faq-7">
+            <button type="button" aria-expanded="false" aria-controls="fa7">
+              <small className="n">{"07"}
               </small>
               <span>{c.faq.whereShouldWeStart}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa6" role="region">
+            <div className="fa-a" id="fa7" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.usuallyWithTheMachine}
@@ -223,15 +247,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-7">
-            <button type="button" aria-expanded="false" aria-controls="fa7">
-              <small className="n">{"07"}
+          <div className="fa" id="faq-8">
+            <button type="button" aria-expanded="false" aria-controls="fa8">
+              <small className="n">{"08"}
               </small>
               <span>{c.faq.weBuildMachinesCan}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa7" role="region">
+            <div className="fa-a" id="fa8" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.yesWeCanBuild}
@@ -247,15 +271,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-8">
-            <button type="button" aria-expanded="false" aria-controls="fa8">
-              <small className="n">{"08"}
+          <div className="fa" id="faq-9">
+            <button type="button" aria-expanded="false" aria-controls="fa9">
+              <small className="n">{"09"}
               </small>
               <span>{c.faq.doWeNeedNew}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa8" role="region">
+            <div className="fa-a" id="fa9" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.usuallyNotToStart}
@@ -271,15 +295,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-9">
-            <button type="button" aria-expanded="false" aria-controls="fa9">
-              <small className="n">{"09"}
+          <div className="fa" id="faq-10">
+            <button type="button" aria-expanded="false" aria-controls="fa10">
+              <small className="n">{"10"}
               </small>
               <span>{c.faq.canYouConnectTo}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa9" role="region">
+            <div className="fa-a" id="fa10" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.yesThroughStandardProtocols}
@@ -295,15 +319,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-10">
-            <button type="button" aria-expanded="false" aria-controls="fa10">
-              <small className="n">{c.value.s10}
+          <div className="fa" id="faq-11">
+            <button type="button" aria-expanded="false" aria-controls="fa11">
+              <small className="n">{"11"}
               </small>
               <span>{c.faq.canItRunOn}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa10" role="region">
+            <div className="fa-a" id="fa11" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.yesTheTwinCan}
@@ -319,15 +343,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-11">
-            <button type="button" aria-expanded="false" aria-controls="fa11">
-              <small className="n">{c.faq.s11}
+          <div className="fa" id="faq-12">
+            <button type="button" aria-expanded="false" aria-controls="fa12">
+              <small className="n">{"12"}
               </small>
               <span>{c.faq.doesItWorkWith}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa11" role="region">
+            <div className="fa-a" id="fa12" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.yesJobsTheTwin}
@@ -343,15 +367,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-12">
-            <button type="button" aria-expanded="false" aria-controls="fa12">
-              <small className="n">{c.faq.s12}
+          <div className="fa" id="faq-13">
+            <button type="button" aria-expanded="false" aria-controls="fa13">
+              <small className="n">{"13"}
               </small>
               <span>{c.faq.whoseDataIsIt}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa12" role="region">
+            <div className="fa-a" id="fa13" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.yourDataIsAlways}
@@ -367,15 +391,15 @@ export default function Faq() {
               </div>
             </div>
           </div>
-          <div className="fa" id="faq-13">
-            <button type="button" aria-expanded="false" aria-controls="fa13">
-              <small className="n">{c.faq.s13}
+          <div className="fa" id="faq-14">
+            <button type="button" aria-expanded="false" aria-controls="fa14">
+              <small className="n">{"14"}
               </small>
               <span>{c.faq.howIsItPriced}
               </span>
               <i className="pm" aria-hidden="true" />
             </button>
-            <div className="fa-a" id="fa13" role="region">
+            <div className="fa-a" id="fa14" role="region">
               <div>
                 <div className="fa-in">
                   <p>{c.faq.aFixedFeeFor}

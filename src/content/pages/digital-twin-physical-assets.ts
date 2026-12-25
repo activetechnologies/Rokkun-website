@@ -8,7 +8,7 @@ import type { PageContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Digital twin for manufacturing in India · Rokkun",
-    description: "Digital twins and predictive maintenance for manufacturers. See wear before it becomes a breakdown, cut power and scrap, and start with just one machine.",
+    description: "Digital twins, IoT and predictive maintenance for manufacturers. See wear before a breakdown, cut power and scrap, and start with just one machine.",
   },
   sections: {
     top: {
@@ -305,8 +305,6 @@ export const content = {
       jobsAndParts: "Jobs and parts",
       eRP: "ERP",
       sparesInStock: "Spares in stock",
-      builtWith: "Built with",
-      oPCUAMQTTPython: "OPC UA · MQTT · Python · TimescaleDB · Grafana",
       whatWeDeliver: "What we deliver",
       close: "Close",
       linksToYourPLCs: "Links to your PLCs, SCADA or historian, read-only",
@@ -319,7 +317,6 @@ export const content = {
       bearingVibrationNext14: "Bearing vibration, next 14 days · Sample",
       actual: "Actual",
       likelyRange: "Likely range",
-      pythonScikitLearnPyTorch: "Python · scikit-learn · PyTorch · SimPy · MLflow",
       aHealthScoreAnd: "A health score and time-left forecast for each part",
       processModelsThatLink: "Models linking settings to output and power",
       simulationsOfNewSettings: "Simulations of new settings, products, changeovers and layouts",
@@ -338,7 +335,6 @@ export const content = {
       sparePart: "Spare part",
       inStock: "In stock",
       reject: "Reject",
-      langGraphReactNodeJs: "LangGraph · React · Node.js · REST APIs",
       aClearScreenFor: "A clear screen for each machine that a technician reads at a glance",
       alertsThatReachThe: "Alerts that reach the right person when a machine needs attention",
       agentsThatSuggestThe: "Agents that suggest the job, the spare part and the best time, for a person to approve",
@@ -349,7 +345,7 @@ export const content = {
       prepareYourDataAnd: "Prepare your data and systems",
       readyToTakeAI: "Ready to take AI live?",
       putAIToWork: "Put AI to work",
-      weBringTheReadings: "We bring the readings from your PLCs, sensors, energy meters and maintenance records into one live, checked record for each machine.",
+      weBringTheReadings: "We bring the readings from your PLCs, IoT sensors, energy meters and maintenance records into one live, checked record for each machine.",
       youGet: "You get",
       liveMachineFeeds: "Live machine feeds",
       assetModel: "Asset model",
@@ -362,6 +358,14 @@ export const content = {
       machineScreens: "Machine screens",
       alertsAndAgents: "Alerts and agents",
       multiPlantView: "Multi-plant view",
+    },
+    beacon: {
+      rokkunBEACON: "Rokkun BEACON",
+      theStack: "The stack",
+      oneStackFromThe: "One stack, from the machine to the decision.",
+      weBuildYourTwin: "We build your twin on Rokkun BEACON, our stack for manufacturers with $10 million to $100 million in annual revenue. It starts with the readings your machines and IoT sensors already give, and ends with a suggestion your team can approve.",
+      agentsRunOnONICX: "The agents that suggest the next step run on Rokkun ONICX™, our AI engineering stack. Rokkun BEACON gives them the machine: its readings, its limits and its history.",
+      illustrationTheSix: "The six layers of Rokkun BEACON, from the machine to the decision",
     },
     hood: {
       underTheHood: "Under the hood",
@@ -618,8 +622,8 @@ export const content = {
       weBringTheProcess: "We bring the process know-how; your plant team brings the rules only they know.",
       checkedOnYourOwn: "Checked on your own records",
       everyTwinIsChecked: "Every twin is checked against your own production, power and service records before anyone relies on it.",
-      builtOnOurOwn: "Built on our own framework",
-      eachTwinIsSet: "Each twin is set up for your plant on our proven twin framework, so it starts from working parts, not a blank page.",
+      builtOnOurOwn: "Built on Rokkun BEACON",
+      eachTwinIsSet: "Each twin is set up for your plant on our own stack, so it starts from working parts, not a blank page.",
       s19: "19",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
@@ -660,6 +664,9 @@ export const content = {
       seeWhatATwin: "See what a twin does",
       weAlreadyHaveSCADA: "We have SCADA and dashboards. What does a twin add?",
       sCADAShowsWhatIs: "SCADA shows what is happening now. A twin remembers how each machine has behaved, warns you what is coming and lets you test a change before you make it. It reads the same data your SCADA already collects.",
+      isIoTPartOf: "Is IoT part of a digital twin?",
+      yesIoTIsThe: "Yes. IoT is the part that senses: sensors, meters and gateways that send readings from the machine. On its own it shows you numbers. The twin adds a model of the machine, so the same readings tell you what is coming and what to do about it.",
+      seeTheStack: "See the stack",
       ourMaintenanceTeamKnows: "Our team knows these machines. Why do this?",
       theyDoAndThe: "They do, and the twin is built with them. It watches every machine all the time, keeps their know-how as rules and gives them days of warning to plan the fix.",
       seeTheQuestionsIt: "See the questions it answers",
@@ -682,15 +689,12 @@ export const content = {
       canItRunOn: "Can it run on-premise?",
       yesTheTwinCan: "Yes. The twin can run on a server inside the plant, or on your cloud on AWS, Google Cloud or Microsoft Azure. Your machine data can stay on site.",
       seeWhereItRuns: "See where it runs",
-      s11: "11",
       doesItWorkWith: "Does it work with our ERP and maintenance system?",
       yesJobsTheTwin: "Yes. Jobs the twin suggests become work orders in the maintenance system you already use, and spares data can come from your ERP.",
       seeWhatWeDo: "See what we do",
-      s12: "12",
       whoseDataIsIt: "Whose data is it, and who runs the twin?",
-      yourDataIsAlways: "Your data is always yours. The twin runs on our own twin framework, licensed to you and set up for your plant. Your maintenance team runs it day to day, with our support if you want it.",
+      yourDataIsAlways: "Your data is always yours. The twin runs on Rokkun BEACON, our own stack, licensed to you and set up for your plant. Your maintenance team runs it day to day, with our support if you want it.",
       seeWhyRokkun: "See why Rokkun",
-      s13: "13",
       howIsItPriced: "How is it priced?",
       aFixedFeeFor: "A fixed fee for an agreed scope, or time and materials. Ranges are confirmed per project after scoping.",
     },
@@ -707,3 +711,19 @@ export const content = {
     },
   },
 } as const satisfies PageContent;
+
+/** The layers of Rokkun BEACON in three groups. Each layer: letter, name, what it does, built with. */
+export const beaconGroups = [
+  { name: "IoT", text: "brings in the readings", layers: [
+    ["B", "Bridge", "Reads PLCs, meters and IoT sensors, read-only", "OPC UA · Modbus · MQTT"],
+    ["E", "Edge", "Checks readings, and keeps them if the internet drops", "Edge gateway · Sparkplug · Python"],
+  ] },
+  { name: "The twin", text: "works out what they mean", layers: [
+    ["A", "Asset model", "One live record per machine: parts, readings, limits", "TimescaleDB · REST APIs"],
+    ["C", "Condition", "A health score and the time left for each part", "scikit-learn · PyTorch · MLflow"],
+    ["O", "Options", "Tries a setting or a new product before the line does", "SimPy · Python"],
+  ] },
+  { name: "Your team", text: "decides", layers: [
+    ["N", "Next step", "An agent suggests the job, and a person approves it", "LangGraph · React · Node.js · Grafana"],
+  ] },
+] as const;
