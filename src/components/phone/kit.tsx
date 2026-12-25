@@ -164,7 +164,8 @@ export function Drawers({ items, className = '' }: { items: readonly { q: string
     </div>
   );
 }
-const Up = () => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 9.5L8 5.5l4 4" /></svg></i>;
+/** The sign on everything that opens a drawer. */
+export const Up = () => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 9.5L8 5.5l4 4" /></svg></i>;
 
 /** The drawer itself. The button straight before it opens it, when it carries `data-drawer`. */
 export const Sheet = ({ title, children }: { title: string; children: ReactNode }) => (

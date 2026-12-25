@@ -17,6 +17,8 @@ export const phoneWords = {
   seeInside: 'See what is inside',
   openSource: 'Open source',
   commercial: 'Commercial',
+  stageDetails: 'What to build now, and what can wait',
+  trustModel: 'How we work with TrustModel',
   moreQuestions: '{n} more questions',
   stages: [
     { letter: 'M', name: 'Measure', route: 'ai-strategy' },

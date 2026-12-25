@@ -1,7 +1,9 @@
 /* ai-engineering: the layout for phones and upright tablets (980px and below). Section order is the page order. Words live in src/content/pages/ai-engineering.ts. */
 import { content, offer, stack } from '@/content/pages/ai-engineering';
 import { Dock, Faq, Hero, Paragraph, Section, Why } from '@/components/phone/kit';
+import { Cases } from '@/components/phone/more';
 import { Build, How, Situations, Stack, StartupOffer } from '@/components/phone/startup';
+import LinkedText from '@/components/shared/LinkedText';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
@@ -51,7 +53,7 @@ function Questions() {
 
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
-  ['problem', c.problem.theGapAfterThe], ['offer', offer.eyebrow], ['capabilities', c.capabilities.aIAndMLCapabilities], ['tech', c.tech.technologies], ['feature', c.feature.howWeWork], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+  ['problem', c.problem.theGapAfterThe], ['offer', offer.eyebrow], ['capabilities', c.capabilities.aIAndMLCapabilities], ['tech', c.tech.technologies], ['feature', c.feature.howWeWork], ['cases', c.cases.caseStudies], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
 ] as const;
 
 export function PhonePage() {
@@ -63,6 +65,7 @@ export function PhonePage() {
       <Build page="ai-engineering" id="capabilities" eyebrow={c.capabilities.aIAndMLCapabilities} title={c.capabilities.everyKindOfAI} lead={c.capabilities.lLMsAndAgentsClassic} />
       <Stack eyebrow={c.tech.technologies} title={c.tech.ourAIAndML} lead={c.tech.commercialAPIsAndOpen} areas={stack} />
       <How of={howWeWork} />
+      <Cases page="ai-engineering" id="cases" eyebrow={c.cases.caseStudies} title={c.cases.title} lead={<LinkedText text={c.cases.intro} />} />
       <Section id="paper"><PaperFeature page="ai-engineering" /></Section>
       <Rokkun />
       <Questions />

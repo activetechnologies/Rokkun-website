@@ -8,7 +8,7 @@ import type { StartupOfferContent, StartupSample, ToolArea } from '@/content/typ
 import type { HowWeWorkProps } from '@/components/shared/HowWeWork';
 import { phoneWords as w } from '@/content/site/phone';
 import { href } from '@/lib/href';
-import { Deck, Drawers, Go, Head, Offer, Section, Sheet, Sheets, Swap, Tick, Ticks } from './kit';
+import { Deck, Drawers, Go, Head, Offer, Section, Sheet, Sheets, Swap, Tick, Ticks, Up } from './kit';
 
 /** Four situations: the reader picks the one they know, and it leads to where the work starts. */
 export function Situations({ eyebrow, title, lead, items, start, end }: {
@@ -61,7 +61,7 @@ export function StartupOffer({ offer, ask }: { offer: StartupOfferContent; ask: 
   );
 }
 
-const Chips = ({ label, names }: { label: string; names: readonly string[] }) => (
+export const Chips = ({ label, names }: { label: string; names: readonly string[] }) => (
   <div className="pk-ch ps-ch"><p className="pk-lb">{label}</p><ul>{names.map((n) => <li key={n}>{n}</li>)}</ul></div>
 );
 
@@ -98,12 +98,12 @@ export function Build({ page, id, eyebrow, title, lead }: { page: keyof typeof b
 /** Technologies: an index of the areas; each opens its tools in a drawer. */
 export function Stack({ id = 'tech', eyebrow, title, lead, areas }: { id?: string; eyebrow: string; title: string; lead: string; areas: readonly ToolArea[] }) {
   return (
-    <Section id={id}>
+    <Section id={id} tone="pale">
       <Head eyebrow={eyebrow} title={title} lead={lead} />
       <ul className="ps-tx">
         {areas.map((a, i) => (
           <li key={a.name}>
-            <button type="button" data-drawer="" aria-haspopup="dialog"><small>{String(i + 1).padStart(2, '0')}</small><span>{a.name}</span></button>
+            <button type="button" data-drawer="" aria-haspopup="dialog"><small>{String(i + 1).padStart(2, '0')}</small><span>{a.name}</span><Up /></button>
             <Sheet title={a.name}>
               <p className="ps-tl">{a.text}</p>
               {a.open.length > 0 && <Chips label={w.openSource} names={a.open} />}
@@ -140,3 +140,21 @@ export function How({ of }: { of: HowWeWorkProps }) {
     </Section>
   );
 }
+
+/** Two sides of one job, side by side: what AI or the client does, and what our engineer does. */
+export const Lanes = ({ items }: { items: readonly (readonly [label: string, text: ReactNode])[] }) => (
+  <ul className="ps-ln ps-lb in">{items.map(([label, text]) => <li key={label}><small>{label}</small><b>{text}</b></li>)}</ul>
+);
+
+/** A remark that counts, on a tinted ground. */
+export const Note = ({ label, children }: { label: string; children: ReactNode }) => <div className="ps-wn"><p className="pk-lb">{label}</p><p>{children}</p></div>;
+
+/** Numbered steps or roles as a plain list. */
+export const Steps = ({ items }: { items: readonly (readonly [name: string, text: string])[] }) => (
+  <ol className="ps-sp">{items.map(([name, text], i) => <li key={name}><small>{String(i + 1).padStart(2, '0')}</small><div><b>{name}</b><p>{text}</p></div></li>)}</ol>
+);
+
+/** A partner's own logo with a link to them, and what they do in a drawer. */
+export const Partner = ({ label, href: to, name, logo, children }: { label: string; href: string; name: string; logo: ReactNode; children: ReactNode }) => (
+  <div className="ps-pt"><p><span>{label}</span><a href={to} target="_blank" rel="noopener" aria-label={name}>{logo}</a></p>{children}</div>
+);

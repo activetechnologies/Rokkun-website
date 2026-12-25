@@ -150,6 +150,9 @@
     });
   });
 
+  /* two pictures of one screen: the line between them follows the finger or the arrow keys */
+  all('[data-compare]').forEach(f => { const r = f.querySelector('input'), set = () => f.style.setProperty('--w', r.value); r.addEventListener('input', set); set(); });
+
   /* figures and the letters answer a tap: a phone has no hover */
   document.addEventListener('click', e => { const hit = e.target.closest('.pk-fx>li'); all('.pk-fx>li').forEach(x => x.classList.toggle('tap', x === hit)); });
 
