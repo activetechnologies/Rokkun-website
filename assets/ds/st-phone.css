@@ -602,10 +602,17 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .ph-ro .pk-tk{margin:0;background:rgba(255,255,255,.2);color:#fff}
 .pk-m .ph-dc{margin-top:16px}
 .ph-cs{display:flex;flex-direction:column;height:100%}
-.ph-csr{min-height:124px;margin:-24px -24px 20px;padding:20px 24px;background:var(--B);color:#fff;font-size:14px}
-.ph-csr b{display:block;margin-bottom:4px;font:500 32px/1.1 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em}
-.ph-cs h3{margin-top:8px}
-.ph-cs>a{margin-top:auto;padding-top:16px;align-self:flex-start}
+.ph-cd>.pk-ts .pk-t{padding:8px 4px;font:500 15px/1.25 Inter,Arial,sans-serif;letter-spacing:0}
+.ph-shot{position:relative;height:260px;margin:-24px -24px 0;overflow:hidden;background:var(--t1);border-bottom:1px solid var(--ln)}
+.pk-m .ph-csr{min-height:92px;margin-bottom:16px;padding:20px 0 12px;border-bottom:1px solid var(--ln);font-size:14px}
+.ph-csr b{display:block;font:500 32px/1.1 var(--sg);letter-spacing:-.03em;color:var(--ink)}
+.ph-cs h3+p{margin-top:8px}
+.ph-did{margin-top:16px;font-size:14px}
+.ph-did p+p{margin-top:4px}
+.ph-did b{color:var(--ink)}
+.ph-cs>a{margin-top:auto;padding-top:20px;align-self:flex-start}
+@media (min-width:641px){.ph-shot{height:360px;margin:-24px -32px 0}.ph-cd>.pk-ts .pk-t{font-size:18px}}
+@media (max-width:359px){.ph-shot{margin-inline:-20px}.ph-cd>.pk-ts .pk-t{padding-inline:0;font-size:13px}}
 
 /* Run and scale */
 .ph-nw figure{padding:20px 20px 0}
@@ -692,5 +699,5 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 @media (max-width:359px){.ph-sm .rk em{display:table;margin:4px 0 0;white-space:nowrap}.ph-who .jb{padding-inline:16px}.ph-who .jb>p{width:58%;gap:4px}.ph-who .jb li{grid-template-columns:minmax(0,1fr) 58%}}
 
 /* case studies: the same pale blue band as on every other page (st-inner.css) */
-#proof.pk{--bg:#E4EDFF}
+#proof.pk{--bg:#E4EDFF;--mut:var(--lead)}
 #proof.pk::before,#proof.pk+.pk::before{content:none!important}

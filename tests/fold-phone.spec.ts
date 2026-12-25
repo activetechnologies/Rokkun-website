@@ -181,3 +181,23 @@ test('a wide screen keeps the desktop page', async ({ page }) => {
   await expect(page.locator('.sf-row, .sf-nav, .sf-dock .abd:visible')).toHaveCount(0);
   await expect(page.locator('#contact')).toBeVisible();
 });
+
+for (const [path, width] of [['/tech-startups/qa-engineering', 390], ['/ai-first-software/build', 320], ['/tech-startups/data-engineering', 820]] as const) {
+  test(`${path} at ${width}px: one case study at a time, by tab, button or key, and nothing moves below it`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await ready(page, path);
+    const card = page.locator('[data-rkc-m]:visible'), tabs = card.getByRole('tab'), next = card.locator('.rkc-nx'), shown = card.locator('.rkc-m:visible');
+    const height = () => card.evaluate((e) => (e as HTMLElement).offsetHeight);
+    await expect(tabs).toHaveCount(3);
+    const names = await tabs.allTextContents(), tall = await height();
+    for (const [act, k] of [[() => tabs.nth(1).click(), 1], [() => next.click(), 2], [() => next.click(), 0], [() => tabs.nth(0).press('ArrowRight'), 1]] as const) {
+      await act();
+      await expect(tabs.nth(k)).toHaveAttribute('aria-selected', 'true');
+      await expect(shown).toHaveCount(1);
+      await expect(shown).toHaveAttribute('id', `rkc-m${k}`);
+      await expect(next).toContainText(names[(k + 1) % 3]);
+      expect(await height()).toBe(tall);
+    }
+    expect(await tabs.evaluateAll((ts) => ts.filter((t) => t.scrollWidth > t.clientWidth).length), 'names that do not fit').toBe(0);
+  });
+}
