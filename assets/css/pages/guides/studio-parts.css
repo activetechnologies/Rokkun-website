@@ -146,46 +146,13 @@ main>section:not(#contact,#enquiry,.gd-hero)::after{left:calc(50% + 576px)}}
 .gd-send:hover{background:#EAF0FF}
 .gd-send:focus-visible{outline-color:#fff}
 
-/* the enquiry form: headline left, form right */
+/* the enquiry form: headline left, form right. The form itself: ds/st-ask.css */
 #enquiry{position:relative;padding:96px 0;scroll-margin-top:0}
 #enquiry .nx-sq{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 html body #enquiry .gd-enq{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;box-sizing:border-box;width:min(1080px,100% - 80px);margin:0 auto;padding:64px 48px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)}
-.gd-enq [hidden]{display:none!important}
 html body main #enquiry .gd-enq h2{margin-top:16px;font:500 52px/1.1 "Space Grotesk",Arial,sans-serif;letter-spacing:-.03em;text-wrap:balance}
-.gd-enq label{display:block;margin-bottom:8px;font-weight:500;line-height:1.5;color:#172C50}
-.gd-enq label small{font-size:13px;font-weight:400;color:#4A5872}
-.gd-enq :is(textarea,input:not(.gd-hp)){display:block;width:100%;height:48px;margin:0;padding:0 16px;border:1px solid #8590A4;border-radius:0;background:#fff;font:400 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
-.gd-enq textarea:not(.gd-hp){height:auto;min-height:148px;padding:12px 16px;resize:vertical}
-.gd-enq ::placeholder{color:#4A5872;opacity:1}
-.gd-enq [aria-invalid]{border-color:#8A5A12}
-.gd-enq .btn{margin-top:24px}
-.gd-enq .btn[aria-disabled]{cursor:progress}
-.gd-chip{display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding-left:12px;background:#EAF0FF;font-size:13px;font-weight:500;color:#172C50}
-.gd-chip button{position:relative;width:36px;height:36px;border:0;background:none;cursor:pointer}
-.gd-chip button::before,.gd-chip button::after{content:"";position:absolute;left:12px;top:17px;width:12px;height:2px;background:#143DB2;transform:rotate(45deg)}
-.gd-chip button::after{transform:rotate(-45deg)}
-.gd-err:not(:empty){margin-top:12px;font-weight:500;color:#8A5A12}
-.gd-err a{color:#143DB2}
-.gd-read{margin-bottom:24px;padding:20px;background:#F1F6FF}
-.gd-read .gd-l{font-size:13px;font-weight:500;color:#4A5872}
-.gd-read [data-e=summary]{max-height:144px;margin-top:4px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;color:#172C50}
-.gd-back{margin-top:8px;padding:4px 0;border:0;background:none;font:500 13px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.gd-read [data-e=ask]{margin-top:16px;padding-top:16px;border-top:1px solid var(--ln)}
-.gd-ans{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.gd-ans:empty{display:none}
-.gd-ans button{min-height:40px;padding:8px 12px;border:1px solid #A9C4FF;background:#fff;font:500 16px/1.4 Inter,Arial,sans-serif;color:#172C50;cursor:pointer}
-.gd-ans button:hover{background:#EAF0FF}
-.gd-ans [aria-pressed=true]{border-color:#143DB2;background:#DAE5FF;color:#143DB2}
-.gd-fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.gd-fs>:first-child{grid-column:1/-1}
-.gd-hp{position:absolute;left:-9999px;width:1px;height:1px}
-.gd-enq .gd-n{margin-top:16px}
-.gd-enq .gd-n a{color:#143DB2}
-.gd-enq [data-step="3"]{outline:0}
-.gd-enq [data-step="3"] h3{font-size:24px}
-.gd-enq [data-step="3"] p{margin-top:12px}
 @media (max-width:1160px){#enquiry{padding:64px 0}html body #enquiry .gd-enq{grid-template-columns:minmax(0,1fr);gap:32px;padding:40px 32px}html body main #enquiry .gd-enq .eb{margin-bottom:0!important}html body main #enquiry .gd-enq h2{margin-top:12px;font-size:44px}}
-@media (max-width:640px){html body #enquiry .gd-enq{width:calc(100% - 40px);padding:32px 20px}html body main #enquiry .gd-enq h2{font-size:32px}.gd-fs{grid-template-columns:minmax(0,1fr)}.gd-enq textarea:not(.gd-hp){min-height:172px}}
+@media (max-width:640px){html body #enquiry .gd-enq{width:calc(100% - 40px);padding:32px 20px}html body main #enquiry .gd-enq h2{font-size:32px}}
 
 /* what the other guides add: tables of two to four columns, steps, figures, links, the list to tick */
 .gd-c2 th:first-child{width:28%}

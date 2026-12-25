@@ -5,6 +5,7 @@
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
  *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md)
  *   POST /api/paper         has Deskmate email a white paper to a work address
+ * An enquiry also carries the visitor's approximate place and local time, which Cloudflare derives from the connection (docs/CONTACT-FORM.md).
  * Deskmate (Rokkun's internal platform) holds the Claude and email keys, sends the visitor's confirmation and reports a bounce.
  * This Worker holds one secret, the key it shows Deskmate. It is set in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
@@ -36,6 +37,24 @@ const reply = (body: object, status = 200) => Response.json(body, { status, head
 /** One line of visitor text: no line breaks or control characters, cut to length. */
 const line = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, ' ').trim().slice(0, max) : '');
 const block = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim().slice(0, max) : '');
+
+/** Where the visitor's connection seems to be: Cloudflare's estimate, without asking the browser. Often the right city, sometimes only the provider's or a VPN's. */
+interface Place { country: string; region: string; city: string; zone: string }
+/** The live site hands its forms to the staging Worker and names the place in this header, for when the estimate does not travel along. */
+const PLACE = 'X-Visitor-Place';
+function placeOf(request: Request): Place {
+  const cf = (request as Request & { cf?: Record<string, unknown> }).cf ?? {};
+  let o: Record<string, unknown> = { country: cf.country, region: cf.region, city: cf.city, zone: cf.timezone };
+  if (!cf.country) { try { o = JSON.parse(decodeURIComponent(request.headers.get(PLACE) ?? '%7B%7D')) ?? {}; } catch { o = {}; } }
+  const code = line(o.country, 2);
+  let country = '';
+  try { if (/^[A-Z]{2}$/.test(code) && code !== 'XX') country = new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? ''; } catch { /* a code without a name */ }
+  return { country, region: line(o.region, 60), city: line(o.city, 60), zone: line(o.zone, 40) };
+}
+/** The visitor's clock when they sent the enquiry, so that a call back comes at a good hour. */
+function clock(zone: string): string {
+  try { return zone && `${new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date())} (${zone})`; } catch { return ''; }
+}
 
 /** Calls Deskmate, server to server. null when it does not answer in time or not with JSON. */
 async function deskmate(env: Env, path: string, body: object, ms: number): Promise<{ ok: boolean; body: Record<string, unknown> } | null> {
@@ -95,7 +114,7 @@ async function check(body: Record<string, unknown>, _env: Env, request: Request)
   return reply({ country, mail: ADDRESS.test(email) ? await takesMail(email) : null });
 }
 
-async function send(body: Record<string, unknown>, env: Env) {
+async function send(body: Record<string, unknown>, env: Env, request: Request) {
   if (line(body.website, 10)) return reply({ sent: true }); // hidden field: only bots fill it in
   const name = line(body.name, 100), email = line(body.email, 200), message = block(body.message, 4000);
   if (!name || !ADDRESS.test(email)) return reply({ error: 'invalid' }, 400);
@@ -113,11 +132,13 @@ async function send(body: Record<string, unknown>, env: Env) {
     // Staging without the key shows the last screen and says that nothing was sent. Production reports the failure.
     return env.SITE_ENV === 'staging' ? reply({ sent: false, preview: true }) : reply({ error: 'unavailable' }, 503);
   }
-  const need = line(body.need, 60);
+  const need = line(body.need, 60), place = placeOf(request);
+  // always an estimate, so it never stands in for the country the visitor chose. A job application carries neither
+  const near = need === 'Job application' ? {} : { location: [...new Set([place.city, place.region, place.country])].filter(Boolean).join(', '), local_time: clock(place.zone) };
   const r = await deskmate(env, 'enquiry', {
     ...(need === 'Job application' && env.CAREERS_INBOX ? { to: env.CAREERS_INBOX } : {}), // set here, never by the page
     name, email, message, file, email_type: personal(email) ? 'Personal' : 'Work',
-    company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need,
+    company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need, ...near,
     industry: line(body.industry, 60), timing: line(body.timing, 60), question: line(body.question, 160), answer: line(body.answer, 400),
   }, 20000);
   return r?.ok && r.body.sent === true ? reply({ sent: true }) : reply({ error: 'unavailable' }, 502);
@@ -155,7 +176,11 @@ const worker = {
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);
     if (Number(request.headers.get('Content-Length') ?? MAX_BODY + 1) > MAX_BODY) return reply({ error: 'too_large' }, 413);
-    if (!env.DESKMATE_KEY && env.FORMS) return env.FORMS.fetch(request);
+    if (!env.DESKMATE_KEY && env.FORMS) {
+      const on = new Request(request), { cf } = request as Request & { cf?: Record<string, unknown> };
+      on.headers.set(PLACE, encodeURIComponent(JSON.stringify({ country: cf?.country, region: cf?.region, city: cf?.city, zone: cf?.timezone })));
+      return env.FORMS.fetch(on);
+    }
     const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
     if (env.LIMIT && !(await env.LIMIT.limit({ key: `${url.pathname}:${ip}` })).success) return reply({ error: 'slow_down' }, 429);
     let body: unknown;

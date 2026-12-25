@@ -32,10 +32,26 @@ card in Deskmate says when the key can only send.
 
 In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
 
-## Guides
+## The short form: service pages, guides and phones
 
-The small form at the end of each guide (`src/components/pages/guides/Enquiry.tsx`) uses the same Read and Send steps, with no file, country or company.
-The message ends with the name of the guide, so that the email shows where the enquiry came from.
+`src/components/shared/AskForm.tsx` uses the same Read and Send steps, with no file, country or company. The message ends with the name of the page or guide, so that the
+email shows where the enquiry came from. It stands in three places, never twice on one page:
+
+- in the next step section of the 17 For enterprises and For tech startups pages, on a computer (`NextStep.tsx`);
+- at the end of every guide (`src/components/pages/guides/Enquiry.tsx`);
+- in a drawer behind Get in touch in the chapter bar, at 980px and below (`AskDrawer.tsx`). If the script does not run, the button leads to `/contact`.
+
+What it asks on each page is in `src/content/site/ask.ts`. Behaviour and look: `assets/ds/st-ask.js` and `st-ask.css`.
+
+## What comes with an enquiry without asking
+
+| Field | From | When |
+|---|---|---|
+| `location`: city, region, country | Cloudflare's estimate from the connection (`request.cf`), added by the Worker. The browser shows no question. It can be the provider's city or a VPN's | every enquiry |
+| `local_time`: the visitor's clock and time zone | the same | every enquiry |
+
+Both are estimates and never replace the country a visitor chooses. Job applications carry neither. The email shows them once Deskmate knows the fields (`apps/deskmate/src/website.js`); until then it leaves them out.
+Change the Privacy page in the same pull request as anything here.
 
 ## White papers
 

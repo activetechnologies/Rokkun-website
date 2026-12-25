@@ -1,13 +1,15 @@
-/* The enquiry form of a guide. Continue has /api/enquiry/read (Claude, on our server) sum the message up and ask one question back; when that is
-   not available the visitor sees their own words and goes on. Send posts to /api/enquiry, as the contact form does. Words: src/content/pages/guides.ts. */
+/* The enquiry form with our AI (components/shared/AskForm.tsx): in a guide, in the next step of a service page, or in a drawer on phones.
+   Continue has /api/enquiry/read (Claude, on our server) sum the message up and ask one question back; when that is not available the visitor sees
+   their own words and goes on. Send posts to /api/enquiry, as the contact form does. Words: src/content/pages/guides.ts and src/content/site/ask.ts. */
 (() => {
   'use strict';
-  const box = document.getElementById('gdEnq');
-  if (!box) return;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* `roll`: the part of a drawer that scrolls. In the page there is none. Returns what makes a sent form ready for another message */
+function form(box, roll) {
   const W = JSON.parse(box.dataset.words), $ = q => box.querySelector(q), fill = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => o[k]);
   const s1 = $('[data-step="1"]'), s2 = $('[data-step="2"]'), s3 = $('[data-step="3"]'), msg = $('#gdMsg'), chip = $('[data-numbers]'), err1 = $('#gdErr1'), err2 = $('#gdErr2');
   const ask = $('[data-e=ask]'), sum = $('[data-e=summary]'), ans = $('#gdAns'), taps = $('.gd-ans');
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let numbers = '', ai = {}, busy = false;
 
   const post = async (url, body, ms) => {
@@ -24,6 +26,7 @@
   const show = s => {
     for (const x of [s1, s2, s3]) x.hidden = x !== s;
     if (!calm) s.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' });
+    if (roll) { roll.scrollTop = 0; return; }
     const top = box.getBoundingClientRect().top;
     if (top < 64 && s !== s1) scrollTo({ top: scrollY + box.querySelector('.gd-enq-f').getBoundingClientRect().top - 104, behavior: calm ? 'auto' : 'smooth' });
   };
@@ -68,7 +71,7 @@
     try {
       const r = await post('/api/enquiry', {
         message: `${whole()}\n\n${W.from}`, name: name.value.trim(), email: who.email, phone: $('#gdTel').value.trim(), need: ai.need || box.dataset.need,
-        industry: ai.industry || '', timing: ai.timing || '', question: ai.question || '', answer: ai.question ? ans.value.trim() : '', website: s2.elements.website.value,
+        industry: ai.industry || '', timing: ai.timing || '', question: ai.question || '', answer: ai.question ? ans.value.trim() : '', website: s2.elements.website.value, visit: window.rkVisit ? window.rkVisit() : null,
       }, 30000);
       s3.textContent = '';
       const h = document.createElement('h3'), p = document.createElement('p');
@@ -80,5 +83,35 @@
       flag(mail, dead);
       err2.textContent = dead ? fill(W.dead, { domain: who.email.split('@').pop() }) : fill(x.status === 429 ? W.slow : W.failed, { phone: W.phone });
     } finally { done(); }
+  });
+  return () => { if (!s3.hidden) show(s1); };
+}
+
+  const here = document.getElementById('gdEnq');
+  if (here) { form(here); return; }
+
+  /* phones and upright tablets: Get in touch beside Chapters opens the form in a drawer. What is typed stays when it is closed */
+  const wait = document.getElementById('askD');
+  if (!wait || !matchMedia('(max-width:980px)').matches || !window.RK || !RK.pop) return;
+  let pop = null, fresh = null;
+  const make = () => {
+    const root = wait.content.firstElementChild.cloneNode(true), view = window.visualViewport;
+    (document.querySelector('main.pk-m') || document.body).append(root);
+    fresh = form(root.querySelector('#gdEnq'), root.querySelector('.rk-pop-b'));
+    /* the keyboard of a phone covers the page without making it smaller: the drawer stands on top of the keyboard */
+    const fit = () => {
+      const keys = pop.isOpen() && view.scale < 1.05 && innerHeight - view.height > 120;
+      root.style.top = keys ? view.offsetTop + 'px' : ''; root.style.bottom = keys ? innerHeight - view.offsetTop - view.height + 'px' : ''; root.classList.toggle('keys', keys);
+    };
+    pop = RK.pop(root, { onClose: () => { if (view) setTimeout(fit, 420); } });
+    if (view) { view.addEventListener('resize', fit); view.addEventListener('scroll', fit); }
+    root.getBoundingClientRect(); /* drawn once below the screen, so that it slides up the first time too */
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest(':is(.dk,.abd,.pk-dock) a.btn[href="/contact"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (!pop) make();
+    a.setAttribute('aria-haspopup', 'dialog'); fresh(); pop.open(a);
   });
 })();
