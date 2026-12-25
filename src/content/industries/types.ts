@@ -61,9 +61,9 @@ export interface IndustryContent {
   problem: { heading: string; intro: string; cards: { title: string; text: string; help: string }[] };
   /** `intro` replaces the shared lead line, for a page whose tabs are not all teams. */
   useCases: { heading: string; intro?: string; teams: { team: string; items: UseCase[] }[] };
-  /** `heading` replaces the shared headline. */
+  /** `heading` replaces the shared headline, here and in `control`. */
   software: { heading?: string; intro: string; items: SoftwareItem[] };
-  control: { intro: string; rows: { work: string; ai: string; team: string }[] };
+  control: { heading?: string; intro: string; rows: { work: string; ai: string; team: string }[] };
   systems: { eyebrow: string; intro: string; items: { name: string; text: string }[] };
   data: { heading: string; intro: string; laws: { region: string; law: string; text: string }[] };
   /** Two kinds of organisation; each step has one text for each of them, in the same order. */

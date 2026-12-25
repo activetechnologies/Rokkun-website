@@ -14,7 +14,7 @@ export const manufacturing: IndustryContent = {
   },
   problem: {
     heading: 'Your factory makes parts, but small delays eat up the day.',
-    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Under each one you can see the part that AI can take over, so your people have more time for everything else.',
     cards: [
       {
         title: 'Supervisors',
@@ -63,10 +63,10 @@ export const manufacturing: IndustryContent = {
               from: 4,
             },
             fact: {
-              label: 'A published result',
-              text: 'Beko, the appliance maker, cut one type of sheet-metal joining defect by 66% with AI that adjusts the process ([World Economic Forum, 2024](https://www.weforum.org/stories/2024/10/ai-transforming-factory-floor-artificial-intelligence/)).',
+              label: 'Why it matters',
+              text: 'In a study of 82 inspectors, people missed 15% of the defective parts and rejected 35% of the good ones ([Sandia National Laboratories, 2015](https://www.sandia.gov/research/publications/details/visual-inspection-reliability-for-precision-manufactured-parts-2015-12-01/)).',
             },
-            more: { label: 'See our camera AI on moulding presses', route: 'case-press-monitoring' },
+            more: { label: 'Read our case study: camera AI on moulding presses', route: 'case-press-monitoring' },
           },
           {
             name: 'Assembly step check',
@@ -153,14 +153,14 @@ export const manufacturing: IndustryContent = {
               kind: 'rows',
               title: 'Count of last night, aisle B',
               rows: [
-                { label: 'Places that match', value: '412 of 418', state: 'ok' },
+                { label: 'Places that match', value: '318 of 324', state: 'ok' },
                 { label: 'Seal 18 mm', value: 'Shelf empty', state: 'check' },
                 { label: 'Bearing 6204', value: 'Found in aisle C', state: 'check' },
               ],
             },
             fact: {
               label: 'A published result',
-              text: 'LAPP went from two full stock counts a year to 26 with a drone that flies at night ([The Conveyor, 2025](https://www.theconveyor.co/p/how-lapp-increased-warehouse-inventory-counting-by-13x)).',
+              text: 'LAPP, a cable maker, went from two full stock counts a year to 26 with a drone that flies at night ([The Conveyor, 2025](https://www.theconveyor.co/p/how-lapp-increased-warehouse-inventory-counting-by-13x)).',
             },
           },
           {
@@ -203,7 +203,7 @@ export const manufacturing: IndustryContent = {
               rows: [
                 { label: 'Jobs moved to press 5', value: '4', state: 'ok' },
                 { label: 'Changeovers saved', value: '2', state: 'ok' },
-                { label: 'Order 7731', value: 'One day late, tell customer', state: 'check' },
+                { label: 'Order 7802', value: 'One day late, tell customer', state: 'check' },
               ],
             },
           },
@@ -355,7 +355,7 @@ export const manufacturing: IndustryContent = {
               rows: [
                 { label: 'Confirmed on time', value: '118', state: 'ok' },
                 { label: 'No reply yet', value: '7, reminded' },
-                { label: 'Castings, supplier in Pune', value: '8 days late', state: 'check' },
+                { label: 'Castings, main supplier', value: '8 days late', state: 'check' },
               ],
             },
           },
@@ -436,7 +436,7 @@ export const manufacturing: IndustryContent = {
             steps: [
               'Brings machine, order, quality and cost data together, and fixes names that don’t match',
               'Explains OEE, scrap and downtime, and shows where each number comes from',
-              'Writes the shift summary by itself, so supervisors can stay on the floor',
+              'Answers follow-up questions, so you don’t have to wait for the next report',
             ],
             sample: {
               kind: 'chat',
@@ -471,7 +471,7 @@ export const manufacturing: IndustryContent = {
           'Work instructions that follow the product',
           'A full history for each batch or part',
         ],
-        ai: 'Writes the shift handover, and answers questions such as “why was line 2 slow?”',
+        ai: 'Writes the handover from the stops, the scrap and the notes of the shift. The supervisor checks it.',
         tools: 'React · Java · Speech to text',
         sample: {
           draw: 'prog',
@@ -520,21 +520,21 @@ export const manufacturing: IndustryContent = {
         },
       },
       {
-        key: 'twin',
-        name: 'Digital twin',
-        short: 'Ask “what if” and see the answer',
-        outcome: 'Ask what a second welder or an extra shift would change. The twin tries it on a live model of your line.',
+        key: 'energy',
+        name: 'Energy monitoring',
+        short: 'See what is wasting power tonight',
+        outcome: 'The power bill is one number for the whole plant. Here you see the use of each machine, and what is running for no reason.',
         builds: [
-          'A live view of lines, machines and stock',
-          'Questions asked in plain words',
-          'Links to machine and order data',
-          'Comparison of each plan before you choose',
+          'Power use by machine, shift and product',
+          'Alerts when something runs empty',
+          'Energy cost for each part you make',
+          'Figures ready for energy and carbon reports',
         ],
-        ai: 'Turns your question into a test, tries many plans and explains the best few.',
-        tools: 'Python · TimescaleDB · LLM',
+        ai: 'Finds waste such as an air leak, and suggests when to start ovens and heavy jobs.',
+        tools: 'Python · React · TimescaleDB',
         sample: {
           draw: 'bars',
-          data: { w: 240, t: 'What if we add a welder?', s: '', v: [['Now', 412], ['A', 440], ['B', 468], ['C', 431]], f: ['Plan B', 'Best', 'ok'] },
+          data: { w: 240, t: 'Power at night, kW', s: 'Hall B', v: [['Air', 84], ['Ovens', 41], ['Paint', 22], ['Light', 12]], f: ['Air leak likely', 'Check', 'wn'] },
         },
       },
       {
@@ -548,11 +548,11 @@ export const manufacturing: IndustryContent = {
           'Calibration dates for each gauge',
           'Files ready for customer audits',
         ],
-        ai: 'Groups similar faults and drafts the 8D report from the photos and notes.',
+        ai: 'Reads the photos and notes, groups similar faults and fills in the test record.',
         tools: 'React · Java · PostgreSQL · Computer vision',
         sample: {
           draw: 'list',
-          data: { t: 'Batch 88', s: 'Camera 6', r: [['', 'Size', 'Passed', 'ok'], ['', 'Surface', '2 marks', 'wn'], ['', '8D report', 'Drafted', 'ok']] },
+          data: { t: 'Batch 88', s: 'Camera 6', r: [['', 'Size', 'Passed', 'ok'], ['', 'Surface', '2 marks', 'wn'], ['', 'Test record', 'Filed', 'ok']] },
         },
       },
       {
@@ -565,7 +565,7 @@ export const manufacturing: IndustryContent = {
         tools: 'Flutter · Node.js · PostgreSQL · Computer vision',
         sample: {
           draw: 'plan',
-          data: { t: 'Aisle B', s: 'Counted 02:00', r: [['Shelf 1', '111011'], ['Shelf 2', '010112'], ['Shelf 3', '110100']], f: ['Seal 18 mm', 'Found', 'ok'] },
+          data: { t: 'Aisle B', s: 'Counted 02:00', r: [['Shelf 1', '111011'], ['Shelf 2', '010112'], ['Shelf 3', '110100']], f: ['Bearing 6204', 'Found', 'ok'] },
         },
       },
       {
@@ -616,6 +616,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   control: {
+    heading: 'AI prepares the work, and your staff make the key decisions.',
     intro: 'A wrong decision can hurt someone or stop a customer’s line. So your own engineers and supervisors approve anything that affects safety, quality or delivery to a customer.',
     rows: [
       { work: 'Scrap or good part', ai: 'Marks parts that look unusual', team: 'The inspector decides on scrap or rework' },
@@ -635,7 +636,7 @@ export const manufacturing: IndustryContent = {
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your teams see the results on the screens they already know and have nothing new to learn.',
+    intro: 'The AI reads from the systems you run today and shows its results on the screens that your teams already know, so there is very little for them to learn before they start.',
     items: [
       { name: 'ERP', text: 'Reads orders, parts and stock' },
       { name: 'Machines and sensors', text: 'Reads speed, temperature and stops from PLC and SCADA, also on older machines' },
@@ -668,7 +669,7 @@ export const manufacturing: IndustryContent = {
     ],
   },
   start: {
-    intro: 'You see the result on one line or one product before you pay for more. Then we take it to the next line and the next plant.',
+    intro: 'You see the result on one line or one product first. Then we take it to the next line and the next plant.',
     note: 'We agree the number to beat before we start. If it isn’t moving, you find out early, before you have paid for a full rollout.',
     options: [
       { name: 'Quality', example: 'Example: spotting surface defects on one line' },
@@ -740,7 +741,7 @@ export const manufacturing: IndustryContent = {
       { title: 'We build the AI and the software', text: 'One company for the machine data, the screens on the line and the AI inside them.' },
       {
         title: 'Built to run beside production',
-        text: 'We test next to the running line first. Your people approve the results, and we are ISO 27001 certified.',
+        text: 'We test next to the running line first. It goes live when your people are happy with the results.',
       },
       { title: 'It belongs to you', text: 'You own the code and the documentation, and your own team can run it and change it.' },
     ],
@@ -773,11 +774,6 @@ export const manufacturing: IndustryContent = {
         link: { label: 'See what AI does and what people decide', hash: 'decides' },
       },
       {
-        q: 'What is a digital twin, and do we need one?',
-        a: 'It is a computer model of a machine or a line that is kept up to date with real data, so you can try a change there first. It pays off when a wrong decision is expensive, such as a new layout or an extra shift. If you don’t yet know your real cycle times and stops, start by recording those.',
-        link: { label: 'See the digital twin use case', hash: 'use-digital-twin' },
-      },
-      {
         q: 'We make many products in small batches. Can AI work?',
         a: 'Yes, but choose the problem with care. Quotes, scheduling, finding past designs and machine warnings work well with a wide mix. Camera checks take more effort because each part looks different, so we start with the product family you make most.',
       },
@@ -787,8 +783,8 @@ export const manufacturing: IndustryContent = {
         link: { label: 'Read about private AI', route: 'private-and-sovereign-ai' },
       },
       {
-        q: 'How do we get operators and the works council on board?',
-        a: 'Early, and in person. We show what the system records, what it doesn’t and who can see it. Cameras look at the part, the station and the step. We blur faces, and we never score individual people. A tool that saves operators from typing usually gets support faster than one that watches them.',
+        q: 'How do we get operators and unions on board?',
+        a: 'Early, and in person. We show what the system records, what it doesn’t and who can see it. Cameras check the part, the station and the step. Safety cameras also notice people in danger, with faces blurred. We never score individual people, and we start with something that saves operators work.',
       },
       {
         q: 'What does a first project cost, and how long does it take?',
