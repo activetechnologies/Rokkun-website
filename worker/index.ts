@@ -11,7 +11,7 @@
 import { form } from '../src/content/pages/contact';
 import { papers } from '../src/content/pages/white-papers';
 import { deskmate, type Env } from './deskmate';
-import { jobs } from './jobs';
+import { openJobs } from './jobs';
 
 export type { Env };
 
@@ -79,7 +79,8 @@ function application(v: unknown) {
   const a = v as Record<string, unknown>, job = typeof a.job === 'string' && /^[a-z0-9-]{1,120}$/.test(a.job) ? a.job : '';
   const link = typeof a.link === 'string' && a.link.length <= 300 && /^https?:\/\/\S+$/i.test(a.link) ? a.link : '';
   const fit = typeof a.fit === 'number' && a.fit >= 0 && a.fit <= 100 ? Math.round(a.fit) : null;
-  return { job, link, note: block(a.note, 2500), fit, keep: a.keep === true };
+  const other = link ? '' : line(a.link, 300), note = block(a.note, 2500); // a link that cannot be opened still reaches HR, as words
+  return { job, link, note: other ? `Link: ${other}\n\n${note}`.trim().slice(0, 2500) : note, fit, keep: a.keep === true };
 }
 
 async function send(body: Record<string, unknown>, env: Env) {
@@ -127,7 +128,11 @@ async function paper(body: Record<string, unknown>, env: Env) {
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname === '/api/jobs') return request.method === 'GET' ? reply({ jobs: await jobs(env) }) : reply({ error: 'method' }, 405);
+    if (url.pathname === '/api/jobs') {
+      if (request.method !== 'GET') return reply({ error: 'method' }, 405);
+      const { jobs, known } = await openJobs(env);
+      return reply(known ? { jobs } : { jobs, known });
+    }
     const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);

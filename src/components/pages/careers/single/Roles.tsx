@@ -107,7 +107,7 @@ export default function Roles() {
             <p className="cr-cnt" id="crCnt" aria-live="polite" />{" "}
           </div>{" "}
         </div>{" "}
-        <ul className="cr-grid" id="crGrid" />{" "}
+        <ul className="cr-grid" id="crGrid" aria-busy="true" />{" "}
       </div>{" "}
     </section>
   );

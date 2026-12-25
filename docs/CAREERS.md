@@ -12,8 +12,8 @@ The jobs on `/careers` are written, paused, ordered and closed in Deskmate, Jobs
 
 | When | What visitors see |
 |---|---|
-| Deskmate does not answer within 4 seconds | the last list it gave, from Cloudflare KV (`JOBS` in `wrangler.jsonc`, key `jobs`) |
-| There is no saved list, or the page waits longer than 6 seconds | "No open roles right now", with a button to send a CV |
+| Deskmate does not answer within 4 seconds | the last list it gave, from Cloudflare KV (`JOBS` in `wrangler.jsonc`, key `jobs`) or the Worker's memory |
+| There is no list at all (the answer then says `known: false`), or the page waits longer than 6 seconds | "No open roles right now", with a button to send a CV |
 | No job is open | the same |
 | A link such as `/careers#role-data` to a job that is closed | a line that says so, above the jobs that are open |
 
@@ -21,6 +21,11 @@ The preview address of a branch has no key, so it always shows "No open roles ri
 http://localhost:4400.
 
 The page writes every job as plain text. A skill or team it does not know is left out of the matcher and the filter, and the job still shows.
+
+## The order of the first release
+
+Deskmate first, because without its Jobs the page has no roles at all. Then staging (`main`): open `/api/jobs` there and see the jobs. Then the live site, which asks staging.
+The privacy policy describes Deskmate's Jobs too, so its new words go live in the same order.
 
 ## Cloudflare KV
 

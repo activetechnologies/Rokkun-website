@@ -53,11 +53,26 @@ test('when Deskmate does not answer, the saved copy is used, and Deskmate is lef
   expect(await jobs(env({ JOBS: kv }), 46_000)).toHaveLength(12);
 });
 
+test('a failure keeps the list this server already had, also when a newer answer came in the meantime', async () => {
+  await jobs(env(), 0);
+  answer = () => { throw new Error('down'); };
+  expect(await jobs(env(), 50_000)).toHaveLength(12);
+  forget();
+  let fail = () => {};
+  answer = () => new Promise<Response>((_, no) => { fail = () => no(new Error('slow')); });
+  const slow = jobs(env(), 0);
+  answer = () => Response.json({ version: 7, jobs: list });
+  expect(await jobs(env(), 1000)).toHaveLength(12);
+  fail();
+  expect(await slow).toHaveLength(12);
+  expect(await jobs(env(), 2000)).toHaveLength(12);
+});
+
 test('with no saved copy the list is empty, never the samples', async () => {
   answer = () => Response.json({ error: 'unavailable' }, { status: 500 });
   const r = await get(env({ JOBS: store() }));
   expect(r.status).toBe(200);
-  expect(await r.json()).toEqual({ jobs: [] });
+  expect(await r.json()).toEqual({ jobs: [], known: false }); // for the live site: a failure, not a day without jobs
 });
 
 test('a saved copy that cannot be read or written never breaks the page', async () => {
@@ -111,7 +126,12 @@ test('the live site, which has no key, gets its jobs through staging', async () 
   expect(asked).toHaveLength(0);
   forget();
   const down = { fetch: async () => { throw new Error('down'); } };
-  expect(await (await get(env({ DESKMATE_KEY: undefined, FORMS: down }))).json()).toEqual({ jobs: [] });
+  expect(await (await get(env({ DESKMATE_KEY: undefined, FORMS: down }))).json()).toMatchObject({ jobs: [] });
+  forget();
+  await jobs(live, 0);
+  const lost = { fetch: async () => Response.json({ jobs: [], known: false }) };
+  expect(await jobs({ ...live, FORMS: lost }, 50_000)).toHaveLength(12);
+  expect(await jobs({ ...live, FORMS: { fetch: async () => Response.json({ jobs: [] }) } }, 100_000)).toEqual([]);
   forget();
   expect(await (await get(env({ DESKMATE_KEY: undefined, JOBS_SOURCE: 'off', FORMS }))).json()).toEqual({ jobs: [] });
 });
@@ -136,10 +156,11 @@ test.describe('an application', () => {
     expect((await apply({ ...good, job: '../data' })).application).toEqual({ ...good, job: '' });
   });
 
-  test('what is wrong in it is dropped, the rest is sent', async () => {
-    expect((await apply({ job: 7, link: 'javascript:alert(1)', note: 'x'.repeat(3000), fit: 140, keep: 'yes', extra: 1 })).application)
+  test('what is wrong in it is dropped, but a link that cannot be opened goes into the note', async () => {
+    expect((await apply({ job: 7, link: '', note: 'x'.repeat(3000), fit: 140, keep: 'yes', extra: 1 })).application)
       .toEqual({ job: '', link: '', note: 'x'.repeat(2500), fit: null, keep: false });
-    expect((await apply({ job: 'data', link: `https://example.com/${'x'.repeat(400)}` })).application).toMatchObject({ job: 'data', link: '', fit: null, keep: false });
+    expect((await apply({ job: 'data', link: 'example.com/a, github.com/a', note: 'Hello' })).application).toEqual({ job: 'data', link: '', note: 'Link: example.com/a, github.com/a\n\nHello', fit: null, keep: false });
+    expect((await apply({ job: 'data', link: 'javascript:alert(1)' })).application).toMatchObject({ link: '', note: 'Link: javascript:alert(1)' });
   });
 
   test('without details, or for another need, nothing is added', async () => {

@@ -1,5 +1,6 @@
 /** Careers: the jobs it receives from the server (tests/server.ts gives the twelve in the fixture), the job panel and the application. */
 import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import list from './fixtures/jobs.json' with { type: 'json' };
 
 const answer = async (page: Page, status: number, body: object) => {
@@ -123,6 +124,57 @@ test('a link to a role that is gone says so and shows the others', async ({ page
   await expect(page.locator('#crGone')).toBeInViewport();
   await expect(cards(page)).toHaveCount(2);
   await expect(page.locator('#crDw')).not.toHaveClass(/\bon\b/);
+  await expect(page.locator('#crGone')).toBeFocused(); // so that a screen reader reads it
+  await cards(page).first().click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#crGone')).toBeHidden(); // it has been read
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the invitation and the line about a closed role are accessible, ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const [jobs, part] of [[[], '#crNone'], [list.slice(0, 2), '#crGone']] as const) {
+      await page.goto('about:blank');
+      await page.unrouteAll();
+      await withJobs(page, [...jobs], '#role-data');
+      await expect(page.locator(part)).toBeVisible();
+      expect((await new AxeBuilder({ page }).include(part).analyze()).violations.map((v) => v.id)).toEqual([]);
+    }
+  });
+}
+
+test('a list that arrives late never replaces a form someone is filling in', async ({ page }) => {
+  await withJobs(page, list, '#role-data', 1500);
+  await page.click('[data-apply]:visible');
+  await page.fill('#crF_name', 'Priya Rao');
+  await expect(cards(page)).toHaveCount(12);
+  await expect(page.locator('#crF_name')).toHaveValue('Priya Rao');
+});
+
+test('on a phone, the fit tool closes when it turns out that no job is open', async ({ page }) => {
+  await page.setViewportSize(phone);
+  await withJobs(page, [], '', 1500);
+  await page.click('#cmGo');
+  await expect(page.locator('#cmMatch')).toHaveClass(/\bon\b/);
+  await expect(page.locator('#crNone')).toBeVisible();
+  await expect(page.locator('#cmMatch')).not.toHaveClass(/\bon\b/);
+});
+
+test('the experience a role asks for is shown as it was written', async ({ page }) => {
+  await withJobs(page, [{ ...list[0]!, years: [0, 3] }], `#role-${list[0]!.id}`);
+  await expect(page.locator('.cr-sh-f')).toContainText('0 to 3 years');
+});
+
+test('a link that cannot be opened is asked for again', async ({ page }) => {
+  const sent = await answer(page, 200, { sent: true });
+  await withJobs(page, list);
+  await page.click('[data-apply]:visible');
+  await page.fill('#crF_name', 'Priya Rao');
+  await page.fill('#crF_email', 'priya@example.com');
+  await page.fill('#crF_link', 'example.com/a, github.com/a');
+  await page.click('#crDwF .btn');
+  await expect(page.locator('#crDwF .cr-err')).toHaveText('Please add one link, such as github.com/your-name. Others can go in the note.');
+  expect(sent).toHaveLength(0);
 });
 
 for (const [name, size, jobs] of [['on a computer', { width: 1440, height: 900 }, []], ['on a phone', phone, []], ['when the list fails', { width: 1440, height: 900 }, null]] as const) {

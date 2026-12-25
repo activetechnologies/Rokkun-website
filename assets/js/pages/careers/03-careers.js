@@ -38,7 +38,7 @@ function analyse(text){
   if(y!==null&&r.years){if(y<r.years[0]){lf=Math.max(.35,1-.15*(r.years[0]-y));lnote=(y===0?'You\u2019re early in your career; this role asks for ':'Your '+y+(y===1?' year':' years')+' sit under the ')+r.years[0]+'+ years this role asks for.'}
    else if(y>r.years[1]){lf=Math.max(.35,1-.15*(y-r.years[1]));lnote=y>r.years[1]+2?'You may be more senior than this role asks for; mention the level you want in your note.':'Your experience fits the level.'}
    else lnote='Your experience fits the level.'}
-  var boost=0;r.tags.forEach(function(t){if(new RegExp('\\b'+t.replace(/[^\w\s]/g,'\\$&')+'\\b','i').test(text))boost+=.06});
+  var boost=0;r.tags.forEach(function(t){if(new RegExp('(^|\\W)'+t.replace(/[^\w\s]/g,'\\$&')+'(?!\\w)','i').test(text))boost+=.06});
   if(wantsAI&&r.team==='ai')boost+=.04;
   var p=Math.round(Math.min(.97,base*lf+Math.min(.15,boost))*100);
   return {id:r.id,p:p,has:rh.concat(oh).filter(function(k){return k!=='coding'&&k!=='backend'}).map(function(k){return SK[k][0]}),gap:r.req.filter(function(k){return !found[k]}).map(function(k){return SK[k][0]}),lnote:lnote}});
@@ -155,7 +155,7 @@ function addList(cls,items){var u=el('ul',cls);items.forEach(function(t){u.appen
 function navyBtn(label,type){var b=el('button','btn');b.type=type||'button';b.innerHTML='<span class="btn-lb"></span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>';b.firstChild.textContent=label;return b}
 function openRole(id,from){
  var r=id?roleById(id):null;
- if(r)roleView(r);else applyView(null);
+ if(r){roleView(r);$('#crGone').hidden=true}else applyView(null);
  pop.open(from);
  if(r)history.replaceState(null,'','#role-'+r.id)}
 function fresh(back,step,note){dwB.textContent='';dwF.textContent='';dwF.hidden=false;dwB.scrollTop=0;bk.hidden=!back;bk.onclick=back;dw.dataset.step=step||2;dwN.textContent=note||'';dwN.hidden=!!back||!note;
@@ -164,7 +164,7 @@ function title(kicker,text){var k=el('p','cr-sh-k',kicker),h=el('h3','cr-sh-t',t
 
 function roleView(r){
  fresh(null,1,'Open role');title(r.teamName,r.title);
- var dl=el('dl','cr-sh-f');[['Level',r.level],['Experience',r.years?r.years[0]?r.years[0]+'+ years':'0 to 1 year':''],['Where',r.location],['Type',r.type]].forEach(function(x){if(!x[1])return;var d=el('div');d.appendChild(el('dt',null,x[0]));d.appendChild(el('dd',null,x[1]));dl.appendChild(d)});dwB.appendChild(dl);
+ var dl=el('dl','cr-sh-f');[['Level',r.level],['Experience',r.years?r.years[0]?r.years[0]+'+ years':'0 to '+r.years[1]+(r.years[1]===1?' year':' years'):''],['Where',r.location],['Type',r.type]].forEach(function(x){if(!x[1])return;var d=el('div');d.appendChild(el('dt',null,x[0]));d.appendChild(el('dd',null,x[1]));dl.appendChild(d)});dwB.appendChild(dl);
  if(state.match){var s=state.match.by[r.id],fit=el('div','cr-fit'),ft=el('div');fit.appendChild(ring(s.p));ft.appendChild(el('b','t','Your fit'));ft.appendChild(el('p',null,whyText(r)));fit.appendChild(ft);dwB.appendChild(fit)}
  dwB.appendChild(el('p','cr-sh-a',r.about));
  [['What you\u2019ll do',r.do],['What you\u2019ll bring',r.bring],['Nice to have',r.nice]].forEach(function(x){if(!x[1].length)return;var g=el('section','cr-sh-s');g.appendChild(el('h4',null,x[0]));g.appendChild(addList('cr-sh-l',x[1]));dwB.appendChild(g)});
@@ -213,10 +213,12 @@ function applyView(r){
   if(!v('name'))return bad('name','Please add your name.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return bad('email','Please add a valid email address.');
   if(!cv0&&!v('link')&&v('note').length<20)return bad(null,'Please add your CV, a link to your work or a few lines about it.');
+  var link=v('link');if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
+  if(link&&!/^https?:\/\/[^\s,;]+\.[^\s,;]+$/i.test(link))return bad('link','Please add one link, such as github.com/your-name. Others can go in the note.');
   bad(null,'');busy=true;b.disabled=true;b.firstChild.textContent='Sending\u2026';
   var s=r&&state.match?state.match.by[r.id]:null,name=v('name'),email=v('email');
   var msg=['Job application: '+(r?r.title:'General application'),v('link')?'Link: '+v('link'):'',v('note'),s?'Fit on the careers page: '+band(s.p)+' ('+s.p+'%)':'','Keep for future roles: '+(cb.checked?'yes':'no')].filter(Boolean).join('\n\n');
-  (cv0?b64(cv0):Promise.resolve('')).then(function(d){return post({name:name,email:email,phone:v('phone'),message:msg,need:'Job application',application:{job:r?r.id:'',link:v('link')&&!/^https?:\/\//i.test(v('link'))?'https://'+v('link'):v('link'),note:v('note'),fit:s?s.p:null,keep:cb.checked},website:hi.value,file:d?{name:cv0.name,data:d}:null})})
+  (cv0?b64(cv0):Promise.resolve('')).then(function(d){return post({name:name,email:email,phone:v('phone'),message:msg,need:'Job application',application:{job:r?r.id:'',link:link,note:v('note'),fit:s?s.p:null,keep:cb.checked},website:hi.value,file:d?{name:cv0.name,data:d}:null})})
   .then(function(a){sentView(name.split(/\s+/)[0],email,a.preview);cv0=null})
   .catch(function(x){if(x&&x.error==='email_domain')bad('email','That email address can\u2019t receive mail. Please check it.');
    else say(x&&x.status===429?'Too many tries in a short time. Please wait a minute and send again.':'Your application didn\u2019t go through. Please try again, or call us on '+PHONE+'.')})
@@ -236,15 +238,15 @@ $$('[data-apply]').forEach(function(b){b.addEventListener('click',function(e){e.
 
 /* a link to a role opens it; when the role is gone, the page says so and shows what is open now */
 var gone=$('#crGone'),none=$('#crNone');
-function see(x){x.scrollIntoView({block:'center',behavior:'instant'})}
+function see(x){x.tabIndex=-1;x.focus({preventScroll:true});x.scrollIntoView({block:'center',behavior:'instant'})}
 function fromHash(){var m=location.hash.match(/^#role-([\w-]+)$/),r=m&&roleById(m[1]);if(!m||!ready)return;
  gone.hidden=!!r||!R.length;if(r)openRole(r.id);else see(R.length?gone:none)}
 addEventListener('hashchange',fromHash);
 
 /* the list has arrived: draw it, or ask for a CV when no job is open */
-window.RK_JOBS.then(function(list){var box=$('#roles');R=list;ready=true;box.classList.remove('cr-wait');
+window.RK_JOBS.then(function(list){var box=$('#roles');R=list;ready=true;box.classList.remove('cr-wait');grid.removeAttribute('aria-busy');
  if(R.length){drawPills();syncPills();render()}else{box.classList.add('cr-no');none.hidden=false}
- fromHash()});
+ if(!pop.isOpen())fromHash()}); /* never over a form that someone has opened in the meantime */
 
 /* ---------------- benefits: three expanding panels (option B) ---------------- */
 (function(){
