@@ -15,7 +15,7 @@
     let near = false, tick = 0;
     const run = () => { tick = 0; const H = innerHeight, r = sec.getBoundingClientRect(), row = figures[0].b.closest('ul').getBoundingClientRect().top;
       tint(Math.min(1.15, Math.max(0, (H * .75 - r.top) / (H * .75 + r.height * .5))));
-      figures.forEach((f, k) => { const o = Math.min(1, Math.max(0, (H * .98 - row) / (H * .24) - k * .12)), now = o < 1 ? (f.to * (1 - (1 - o) ** 2)).toFixed(f.part) : f.to; if (f.n.data !== now) f.n.data = now; }); };
+      figures.forEach((f, k) => { const o = Math.min(1, Math.max(0, (H * .98 - row) / (H * .16) - k * .12)), now = o < 1 ? (f.to * (1 - (1 - o) ** 2)).toFixed(f.part) : f.to; if (f.n.data !== now) f.n.data = now; }); };
     const fit = () => { lay(); run(); }; fit(); document.fonts.ready.then(fit); let wideNow = innerWidth; addEventListener('resize', () => { if (innerWidth !== wideNow) { wideNow = innerWidth; fit(); } });
     new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; run(); }).observe(sec);
     addEventListener('scroll', () => { if (near && !tick) tick = requestAnimationFrame(run); }, { passive: true });
