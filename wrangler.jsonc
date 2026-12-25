@@ -28,8 +28,8 @@
       "name": "rokkun-website-live",
       "workers_dev": false,
       "preview_urls": false,
-      // Rehearsal: only two addresses the old website does not use. The switch replaces them with rokkun.io/*
-      "routes": [{ "pattern": "rokkun.io/launch-check*", "zone_name": "rokkun.io" }, { "pattern": "rokkun.io/api/*", "zone_name": "rokkun.io" }],
+      // This route is the switch: rokkun.io is served from here, and the old website stays behind it. Remove the line to go back
+      "routes": [{ "pattern": "rokkun.io/*", "zone_name": "rokkun.io" }],
       "vars": { "SITE_ENV": "production", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io" },
       "services": [{ "binding": "FORMS", "service": "rokkun-website" }],
       "ratelimits": [{ "name": "LIMIT", "namespace_id": "4102", "simple": { "limit": 8, "period": 60 } }]
