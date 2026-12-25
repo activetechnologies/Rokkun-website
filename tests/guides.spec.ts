@@ -34,6 +34,12 @@ test('every source number leads to its source', async ({ page }) => {
   for (const id of new Set(ids)) await expect(page.locator(id)).toHaveCount(1);
 });
 
+test('the guide has no link to another website', async ({ page }) => {
+  await page.goto(PAGE);
+  const out = await page.locator('main a').evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement)).filter((a) => a.host !== location.host).map((a) => a.href));
+  expect(out).toEqual([]);
+});
+
 test('a question opens and closes', async ({ page }) => {
   await page.goto(PAGE);
   const first = page.locator('.fq-b').first();

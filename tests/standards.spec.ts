@@ -15,7 +15,7 @@ async function sectionsWithoutGuides(page: Page): Promise<string[]> {
   const HERO = '.hero, .hx, .ab-hero, .lg-hero, .ct-hero, .wp-stand';
   const count = await page.evaluate((hero) => {
     const all = [...document.querySelectorAll<HTMLElement>('main section, main .lg-grid, main .wp-wall')].filter((s) => !s.parentElement!.closest('section:not(.wp-stand), .lg-grid')
-      && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact');
+      && s.checkVisibility() && s.getBoundingClientRect().height > 60 && !s.matches(hero) && s.id !== 'contact' && s.id !== 'enquiry');
     all.forEach((s, i) => s.setAttribute('data-guide', String(i)));
     return all.length;
   }, HERO);

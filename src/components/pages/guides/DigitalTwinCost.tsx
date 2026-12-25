@@ -135,7 +135,7 @@ function Sources() {
       <div className="sep" />
       <div className="ab-w">
         <Head c={s} />
-        <ol>{s.items.map((x, i) => <li key={x.by} id={`source-${i + 1}`}>{x.url ? <a className="rk-il" href={x.url} target="_blank" rel="noopener">{x.by}</a> : <b>{x.by}</b>}<p>{x.what}</p></li>)}</ol>
+        <ol>{s.items.map((x, i) => <li key={x.by} id={`source-${i + 1}`}><b>{x.by}</b><p>{x.what}</p></li>)}</ol>
       </div>
     </section>
   );

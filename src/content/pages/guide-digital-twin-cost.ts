@@ -136,11 +136,12 @@ export const content = {
     eyebrow: 'Sources',
     title: 'Where the prices come from',
     lead: 'Suppliers’ prices are their own estimates and are not independently checked. We found no independent survey of digital twin prices in India.',
+    /* Guides never link to other websites (Akshay, 25 Dec 2026). To check the figures again: https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-61.pdf, https://m.indiamart.com/impcat/wireless-vibration-sensor.html, https://aws.amazon.com/iot-twinmaker/pricing */
     items: [
       { by: 'Suppliers in India', what: 'Prices, timelines and cost shares that suppliers of digital twins and machine monitoring published in 2026. The monitoring total is our sum of one-time costs; a software licence of up to ₹1.5 lakh a year is extra.' },
-      { by: 'NIST, US Department of Commerce', what: 'Economics of Digital Twins, AMS 100-61, October 2024. Building costs are from Table 5.1, which cites Lengthorn, 2022.', url: 'https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-61.pdf' },
-      { by: 'IndiaMART', what: 'Sellers’ listed prices for wireless vibration sensors, seen in December 2026.', url: 'https://m.indiamart.com/impcat/wireless-vibration-sensor.html' },
-      { by: 'Amazon Web Services', what: 'AWS IoT TwinMaker pricing, small factory example, US East region, seen in December 2026.', url: 'https://aws.amazon.com/iot-twinmaker/pricing' },
+      { by: 'NIST, US Department of Commerce', what: 'Economics of Digital Twins, AMS 100-61, October 2024. Building costs are from Table 5.1, which cites Lengthorn, 2022.' },
+      { by: 'IndiaMART', what: 'Sellers’ listed prices for wireless vibration sensors, seen in December 2026.' },
+      { by: 'Amazon Web Services', what: 'AWS IoT TwinMaker pricing, small factory example, US East region, seen in December 2026.' },
     ],
   },
   enquiry: {
