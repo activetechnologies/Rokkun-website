@@ -4,14 +4,14 @@
 /* square corners everywhere */
 html body .pnav,html body .dk,html body .dk *,html body .dk *::before{border-radius:0!important}
 html body section *,html body section *::before,html body section *::after,html body section::before{border-radius:0!important}
-/* backgrounds: white, with one hairline between sections. .st-core: the sky gradient (What we do). .st-quiet: pale blue (Why Rokkun) */
+/* backgrounds: white, with one dashed line between sections (on desktop: st-sep.css). .st-core: the sky gradient (What we do). .st-quiet: pale blue (Why Rokkun) */
 html body section:is(.sec,.s){background-color:#fff!important}
 html body section.st-core{position:relative;background:radial-gradient(60% 75% at 100% 0,#A9CBFF 0,rgba(169,203,255,0) 100%),radial-gradient(55% 70% at 0 100%,#A8E6F2 0,rgba(168,230,242,0) 100%),radial-gradient(55% 65% at 100% 100%,#FFE7AE 0,rgba(255,231,174,0) 100%),radial-gradient(60% 60% at 0 0,#DCE9FF 0,rgba(220,233,255,0) 100%),#E6F1FF!important}
 html body section:is(#rokkun,.st-quiet){background:#F1F6FF!important}
-html body section .sep{border-top:1px solid var(--ln)!important}
+html body section .sep{border-top:1.5px dashed #D3DAE6!important}
 html.v-m body main section.s{border-top:0!important;background-image:none}
 html.v-m body main section.s::after{display:none!important}
-html.v-m body main section.s+section.s:not(.st-core,#rokkun)::before{content:"";position:absolute;z-index:1;top:0;left:var(--g);right:var(--g);height:1px;background:var(--ln)}
+html.v-m body main section.s+section.s:not(.st-core,#rokkun)::before{content:"";position:absolute;z-index:1;top:-.75px;left:var(--g);right:var(--g);height:0;border-top:1.5px dashed #D3DAE6}
 html.v-m body main section.s{position:relative}
 html.v-m body main :is(.st-core,#rokkun)+section.s::before{display:none!important}
 /* type */
@@ -89,10 +89,6 @@ html body section .rk-row::before{background:linear-gradient(90deg,#143DB2,#386A
 html body section .pill-gl::before{background:linear-gradient(90deg,#143DB2,#386AF8)!important}
 /* no hairline where the colour changes */
 html body section:is(#rokkun,.st-core) .sep,html body section:is(#rokkun,.st-core)+section .sep{display:none}
-/* the chapter bar has its own hairline: no second one right under it */
-html.v-d body .pnav+section .sep{display:none}
-/* none below the pale blue case study band either */
-html.v-d body section.rkc+section>.sep{display:none}
 html.v-d body .st-core .head{margin-bottom:48px}
 /* the homepage's type, exactly: headlines 1.12 and -.03em, lead lines two or three short lines in a 304px column, sentences in st-t */
 html.v-d body section:not(#contact):not(#x):not(#y) .h2{line-height:1.12!important;letter-spacing:-.03em!important}

@@ -151,7 +151,7 @@ No plus signs where lines cross. Content never touches the vertical lines.
 Where the lines run on desktop, on every page (measured by `tests/standards.spec.ts`):
 
 - **Vertical:** both lines run without a break from the first section below the banner to the last section before the closing one, and again through the footer. None in the banner or behind the closing card.
-- **Horizontal:** one hairline, 1080px wide, between two white sections. None where the colour changes, none right under the chapter bar (it has its own line), none above the closing section (its pattern marks the start). The homepage is different: a dashed line, 1.5px `#D3DAE6`, above every section after the client logos, also where the colour changes (Akshay, 25 Dec 2026).
+- **Horizontal:** one dashed line, 1.5px `#D3DAE6`, 1080px wide, above every section, also where the background changes colour (Akshay, 25 Dec 2026). `ds/st-sep.css` draws it on every page, so a new section needs nothing; the homepage draws the same line in `homepage/02-home.css`. None above the first section after the banner (the banner or the chapter bar marks the start) and none above the closing section (its pattern does).
 - **The line under a link** is `var(--st-line)`, never a colour of its own. It is blue; on a strong blue surface it is white, in both themes, because blue on blue cannot be seen. Give the surface the class `st-on-blue` and every link in it follows (Akshay, 24 Dec 2026). `tests/hover-lines.spec.ts` measures every line on every page, also with the pointer on it.
 
 ## Type
