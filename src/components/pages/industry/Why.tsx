@@ -3,7 +3,7 @@ import { shared } from '@/content/industries/shared';
 import { Sep, Tick } from './parts';
 
 const FIGURES = [
-  { to: 18, after: ' yrs', unit: 'yrs', label: 'software and data engineering' },
+  { to: 19, after: ' yrs', unit: 'yrs', label: 'software and data engineering' },
   { to: 100, after: '+', unit: '+', label: 'engineers, 40+ in AI' },
   { to: 37, after: ' mo', unit: 'mo', label: 'average engagement' },
 ];

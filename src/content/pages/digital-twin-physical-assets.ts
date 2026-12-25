@@ -620,7 +620,7 @@ export const content = {
       everyTwinIsChecked: "Every twin is checked against your own production, power and service records before anyone relies on it.",
       builtOnOurOwn: "Built on our own framework",
       eachTwinIsSet: "Each twin is set up for your plant on our proven twin framework, so it starts from working parts, not a blank page.",
-      s19: "18",
+      s19: "19",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

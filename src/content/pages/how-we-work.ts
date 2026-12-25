@@ -332,7 +332,7 @@ export const content = {
       accountableForTheOutcome: "We answer for the outcome.",
       fourThingsYouCan: "Four things you can hold us to, from the first call to long after launch.",
       rokkunInFigures: "Rokkun in figures",
-      s19Yrs: "18 yrs",
+      s19Yrs: "19 yrs",
       ofEngineering: "of engineering",
       s100: "100+",
       engineers40InAI: "engineers, 40+ in AI",
