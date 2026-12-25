@@ -381,7 +381,7 @@ The order and the look of every stage page. AI strategy is the example. A page l
 - Plain, short sentences that say what the client gets. Short, but never cut to a slogan. How long, not what it costs, unless the question is about price.
 - No negatives, no invented results, no message twice on a page, and no client named in a case study.
 - The full names with the sign: Rokkun MOVE™ and Rokkun ONICX™. Never ™ on MOVE or ONICX alone.
-- Company facts come from `src/content/site/company.ts`: founded in 2008, 18 years, 100+ engineers. Never type a fact from memory.
+- Company facts come from `src/content/site/company.ts`: founded in 2008, 19 years, 100+ engineers. Never type a fact from memory.
 - When a page is restyled, its sections, graphics and full text stay. Shorten only what the rules for lead lines and small text name, or what Akshay asks for.
   The open text in a list you pick from is one short sentence, two at most; what stands beside a label is two to six words.
 
