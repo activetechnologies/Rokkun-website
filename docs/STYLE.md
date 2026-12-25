@@ -113,7 +113,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 |---|---|---|---|
 | Core section, exactly one | Sky gradient: `#D4E8FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right | For tech startups | What we do (What we build on the engineering pages) |
 | Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | Why Rokkun, with the facts |
-| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it. On white it read as part of the section before it (Akshay, 25 Dec 2026) | its own tabs on white | the shared section, on every page |
+| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it. On white it read as part of the section before it (Akshay, 25 Dec 2026) | the same band `#E4EDFF`, with its own tabs in a `#DAE5FF` tray | the shared section, on every page |
 | Everything else | White | | |
 
 - At least one white section lies between the two coloured ones. The case studies band may stand right before Why Rokkun: it is one step stronger.
@@ -204,7 +204,7 @@ space then shrinks on shorter windows so nothing needs a second scroll.
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list | turns `#143DB2` |
 
-Boxes, cards, tabs, logos, table rows and numbered lists beside a graphic have a hover background you can see: pale sky, never white on white and never near-white grey. **Small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list) have none**: they are read, not chosen. A step on a line (a square with a number and a name, such as How attacks work) is no box either: its square turns pale blue with a blue edge and the name turns blue, with no tint around them (Akshay, 24 Dec 2026). The blue line belongs to boxes; rows of plain text, such as a numbered list, only tint. The tint never touches the words: at least 16px of room left and right, also in the first cell of a row (Akshay, 24 Dec 2026).
+Boxes, cards, tabs, logos, table rows and numbered lists beside a graphic have a hover background you can see: pale sky, never white on white and never near-white grey. **Small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list) have none**: they are read, not chosen. A step on a line (a square with a number and a name, such as How attacks work) is no box either: its square turns pale blue with a blue edge and the name turns blue, with no tint around them (Akshay, 24 Dec 2026). The blue line belongs to boxes; rows of plain text, such as a numbered list, only tint. The tint never touches the words: at least 16px of room left and right, also in the first cell of a row (Akshay, 24 Dec 2026), and the same goes for a picture, an icon or an arrow in it. Rows that stand flush with the edge on a phone get their 16px back wherever there is a mouse (`ds/st-tap.css`, "Room inside a hover"); a new flush row that tints goes on that list. `tests/hover-room.spec.ts` switches on every hover of every page at three widths and measures the room (Akshay, 25 Dec 2026).
 
 Names in a list you pick from (`.rk-pick`) are 20px on every page, also when the name is a sentence.
 
@@ -310,10 +310,12 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 
 - **Chosen by Akshay, 24 Dec 2026:** this is the first phone version he saw. Two others were turned down: everything edge to edge with one large statement (it read as static, running text), and the tablet components in one column with a scene that holds the scroll (it felt stuck). Sheets and cards keep their 20px margin.
 - **Who we are:** shorter than the screen and never held in place. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up.
-- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap draws the gradient line and the sky tint, because a phone has no hover (Akshay, 24 Dec 2026).
+- **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure (Akshay, 25 Dec 2026).
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
 - **Case studies:** the names stand above the picture.
+- **Why Rokkun:** the reasons are swipe cards with the next one showing at the edge and a line that follows, as on the inner pages (25 Dec 2026).
+- **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice; the chapter bar turns to the next chapter. `tests/home-phone.spec.ts` swipes with a real finger.
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (Akshay, 24 Dec 2026: the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.

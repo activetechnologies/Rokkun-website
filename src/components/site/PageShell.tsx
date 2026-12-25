@@ -136,6 +136,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />
       {!phone && <script type="application/json" id="foldW" dangerouslySetInnerHTML={{ __html: JSON.stringify(fold) }} />}
+      {!phone && <script src={asset('ds/st-swipe.js')} />}
       {plan.body.map((it, i) => (studio && isCss(it) ? null : body(it, i)))}
       {phone && <script type="text/rk-p" src={asset('ds/rk-pop.js')} />}
       {phone && body({ kind: 'run' }, -2)}

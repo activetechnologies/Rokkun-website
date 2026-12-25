@@ -89,9 +89,19 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 .stk .trt.on .tra{transform:rotate(90deg)}
 
 /* Why Rokkun: each reason has its own marker, so nothing changes size while the page scrolls */
-.wyl::after{display:none}
-.wyl li::before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#386AF8,#143DB2);opacity:0;transition:opacity .4s}
-.wyl li.now::before{opacity:1}
+/* the reasons: cards to swipe, the next one always shows at the edge (st-phone.css, .pk-cs) */
+html .B .why .wy{gap:0}
+html .B .why .wyl{display:flex;gap:8px;margin:32px -20px 0;padding:0 20px 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.wyl::-webkit-scrollbar{display:none}
+.wyl::before,.wyl::after,.wyl li+li::after{display:none}
+html .B .why .wyl li{flex:0 0 82%;scroll-snap-align:start;padding:24px;background:#fff;outline:1px solid var(--ln);outline-offset:-1px}
+html .B .why .wyl .now h3{color:var(--ink)}html .B .why .wyl .now p{color:#4A5872}
+.wyl:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
+.wyb{height:2px;margin:16px 0 0;background:var(--ln)}
+.wyb i{display:block;width:25%;height:100%;background:linear-gradient(90deg,#143DB2,#386AF8)}
+/* a finger moves these cards sideways (18-phone.js); up and down stays the page's */
+.mwc{touch-action:pan-y pinch-zoom}
+.ent.drag .mwn::before{transition:none}
 
 /* Case studies: the names first, then the picture, then the story */
 html .B .cs .pin .pg{margin:0 0 12px}

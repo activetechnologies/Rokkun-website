@@ -86,3 +86,32 @@ test('a figure is not a button: a tap leaves it as it is', async ({ browser }) =
   }
   await page.close();
 });
+
+test('a sideways swipe turns the MOVE card, the case studies, the reasons and the chapter bar', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  const page = await context.newPage(), cdp = await context.newCDPSession(page);
+  await page.goto('/'); await page.waitForLoadState('load');
+  const swipe = async (selector: string, dx: number, dy = 0) => {
+    const box = page.locator(selector).first();
+    if (!/abD/.test(selector)) await box.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
+    await page.waitForTimeout(900);
+    const b = (await box.boundingBox())!, x = 195 - dx / 2, y = b.y + Math.min(b.height / 2, 90);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let k = 1; k <= 8; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + (dx * k) / 8, y: y + (dy * k) / 8 }] }); await page.waitForTimeout(16); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(700);
+  };
+  const ent = page.locator('#enterprise'), cases = page.locator('#work .pg button');
+  await swipe('.mwc', -140); await expect(ent).toHaveAttribute('data-step', '1');
+  await swipe('.mwc', 140); await expect(ent).toHaveAttribute('data-step', '0');
+  await swipe('.mwc', 140); await expect(ent, 'it stops at the first').toHaveAttribute('data-step', '0');
+  await swipe('.mwc', 10, -140); await expect(ent, 'up and down scrolls the page').toHaveAttribute('data-step', '0');
+  await swipe('#work .fr', -140); await expect(cases.nth(1)).toHaveAttribute('aria-current', 'true');
+  await swipe('#work .fr', 140); await expect(cases.nth(0)).toHaveAttribute('aria-current', 'true');
+  await swipe('.wyl', -220); expect(await page.locator('.wyl').evaluate((e) => e.scrollLeft)).toBeGreaterThan(200);
+  await page.locator('#why').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
+  const before = await page.evaluate(() => scrollY);
+  await swipe('#abD', -120); await page.waitForTimeout(600);
+  expect(await page.evaluate(() => scrollY), 'the bar goes to the next chapter').toBeGreaterThan(before + 300);
+  await context.close();
+});

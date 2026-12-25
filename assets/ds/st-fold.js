@@ -188,6 +188,13 @@
     if (Math.abs(x) >= 48 && Math.abs(x) > 2 * Math.abs(y)) turn(x < 0 ? 1 : -1);
   });
 
+  /* a swipe along the chapter bar goes to the next or the previous chapter, as on the MOVE pages */
+  $$('#dk,#abD').forEach(bar => {
+    const parts = bar.id === 'dk' ? $$('main [data-ch]').filter(s => !/^(top|contact)$/.test(s.id)) : $$('.abd-l a[href^="#"]').map(a => $(a.hash)).filter(Boolean);
+    bar.style.touchAction = 'pan-y pinch-zoom';
+    RK.swipe(bar, { move: () => {}, end: step => { const now = parts.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .4), to = parts[Math.max(0, now) + step]; if (step && to) to.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); } });
+  });
+
   /* the arrow of a link never stands alone on a line */
   $$('main a>[aria-hidden]:last-child').forEach(b => { const t = b.previousSibling; if (t && t.nodeType === 3 && !t.data.trim()) t.data = '\u00a0'; });
 

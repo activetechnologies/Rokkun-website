@@ -6,3 +6,17 @@
 html{-webkit-tap-highlight-color:transparent}
 html body :is(a[href],button,summary,[role=button],[role=tab],label:has(input)):not(:disabled):active{opacity:.6!important;transition:opacity 0s!important}
 }
+
+/* Room inside a hover (Akshay, 25 Dec 2026): a tint never touches the words or the picture in it. On a finger's screen these rows stand flush with the
+   page's edge, because nothing is tinted there; a mouse on a narrow window tints them, so there they get the room they have on a desktop. */
+@media (hover:hover) and (max-width:980px){
+html body :is(.ct-ot a,.sp-p li a,.ks-tech>div,.ks-calls li,.aq-fx>li,.tm-st>li,.pb-row):not(#_):not(#_):not(#_):not(#_){padding-inline:16px!important}
+html body .tm-st>li:not(#_):not(#_):not(#_):not(#_){padding-block:16px!important}
+html body .cv-t:not(#_):hover b{transform:none}
+html body .ks-tab tbody tr:hover{background:#F1F6FF}
+html body .ks-tab tbody tr:hover :is(th,td){background:none}
+}
+@media (hover:hover){
+html body .sc-f{padding-inline:16px 20px}
+html body .pb-row:not(#_):not(#_):hover .pb-go{background:#1D4CD0}
+}
