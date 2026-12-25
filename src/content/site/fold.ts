@@ -16,6 +16,7 @@ export const fold = {
   threatworx: 'How we work with ThreatWorx',
   covlant: 'What Covlant covers',
   moreEngineered: '{n} more things we engineered',
+  unsure: 'When AI isn’t sure, or someone asks why',
   boxDetails: 'See what we build',
 } as const;
 

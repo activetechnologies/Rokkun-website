@@ -95,7 +95,11 @@ for (const { id } of industries) {
     await page.locator('.or-m button').nth(4).click();
     await expect(page.locator('.or-g .on h3')).toHaveText(c.systems.items[4].name);
     await page.locator('.mv .rk-sw button').nth(1).click();
-    await expect(page.locator('.mv li p:visible')).toHaveText(c.start.steps.map((x) => x.text[1]));
+    // the four steps are rows on a phone: the open one shows its text, and each other one opens with a tap
+    for (const [k, step] of c.start.steps.entries()) {
+      if (k) await page.locator('.mv li .sf-b').nth(k).click();
+      await expect(page.locator('.mv li.sf-on p:visible')).toHaveText(step.text[1]);
+    }
     if (c.founders) {
       // founders: the next card comes up, and a swipe to the right brings the first one back
       await page.locator('.fk-x').click();

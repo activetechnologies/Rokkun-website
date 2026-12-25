@@ -155,6 +155,10 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 
 The space around a section never depends on the height of the window. A large component may follow the window's height, but the space above and below it stays, on short laptop
 windows too. `npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
+**One screen per section.** On inner pages a section's main part, such as a panel, a table or a set of boxes, is seen at once: at most 771px on a computer (a window of 900 less the header and the chapter bar), and about 660px on a phone. The space around the section stays.
+When a section is too tall, take these steps in this order: put equal parts side by side; tighten the inside of cards and rows; on a phone, let equal cards move sideways or stand behind a row that opens a drawer. Words keep their size and are never cut.
+Notes and links under the main part may stand below the screen. Long reading runs on: guides, case stories, Privacy, Terms, the questions, and lists people search, such as the technologies and open jobs. Sizes for all pages: `ds/st-fit.css` (sizes only, never a colour, because the dark theme does not read it). `tests/one-screen.spec.ts` measures it.
+Outside the case studies, no word is hidden to save height: what does not stand open is always one tap away.
 **The case studies fit one screen on every page**, on computers, tablets and phones: from the small title to the choices everything is seen at once under the header, on inner pages under the chapter bar too.
 On phones that is the height Safari leaves with its bars showing, about 660px on an iPhone.
 The picture takes the height that is left; the words keep their size and are never cut, so on a very short window the section runs on.
@@ -206,7 +210,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **White paper (`PaperFeature.tsx`):** its own section straight before Why Rokkun, never below the questions. One wide panel: words on `#EAF0FF` left, the homepage's Insights picture right; the whole panel is the link and its bars grow on hover.
 - **Lead lines:** the text straight under a headline, banner and next step included.
   - *Look, always the same:* Inter 500, 18px on every screen, line height 1.55, letter spacing -0.01em, `#3D4C68`. Never Space Grotesk, no second weight or colour inside it. Headlines and names are Space Grotesk; everything that is read as a sentence is Inter.
-  - *Only where it says something (Akshay, 25 Dec 2026):* a lead line stands only where it tells the reader something the headline doesn't: a fact, a figure, a reason, a condition. Otherwise there is none, and the block follows the headline. It has no minimum length and is never written to fill the width; one short line is fine. Never: a second way to say the headline, a list of what the cards below say, "Straight answers to what leaders ask us", "Pick one below", or an excuse such as "told without the client's name". What matters goes in the first sentence, because phones may show only that one.
+  - *Only where it says something (Akshay, 25 Dec 2026):* a lead line stands only where it tells the reader something the headline doesn't: a fact, a figure, a reason, a condition. Otherwise there is none, and the block follows the headline. It has no minimum length and is never written to fill the width; one short line is fine. Never: a second way to say the headline, a list of what the cards below say, "Straight answers to what leaders ask us", "Pick one below", or an excuse such as "told without the client's name". What matters goes in the first sentence.
   - *Line breaks:* on desktop, above a full-width block, the headline takes two even lines, and the longer one fills about 70% of the 1080px, so the right side is not empty: about 54 to 62 characters, using only what the page already says. `tests/standards.spec.ts` accepts 60% to 80%. Where Akshay asks for a shorter head, that wish wins: mark that `.st-head` with `data-short` (so far only "Our AI consulting services" on the AI strategy page). Small text (card names, lists, steps, tables, questions) that spills over by a word or two is shortened too. Text that needs two lines has two full ones (`text-wrap: pretty` in `ds/st-theme.css`). Facts, official names and certificates are never shortened.
   - *Position (one below the other, without an empty right side):* always below the headline, on its left edge. On desktop, above a full-width block (`.st-head`), the headline is at most 840px wide and the lead line 780px, 20px apart. In a column beside a graphic it is 24px below and at most 760px wide; on phones and tablets 16px. The next step card, which has two columns, keeps it above the button.
   - *Homepage:* the same type. In For tech startups, Case studies and Insights, where a short headline stands above a full-width block, the lead line and its link stand on the right (`.st-side`), on the left edge of that block's last column and level with the headline's last line. Under the headline they left the right side empty. Below 981px they stand under it. Why Rokkun and For enterprises have a graphic or list on the right, so there the lead line stays under the headline. The hero stands on deep blue, so its lead line is white (`.hx-lead`).
@@ -316,7 +320,7 @@ page's other styles or scripts. The words come from the same content file as on 
 - **Banner:** the small title, the headline, one sentence and the button, with room around them, and the next section showing below. No large letter, no step line, no row of the four stages: each made it crowded.
 - **One card, one choice (`Deck`):** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list. All bodies share one place.
 - **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
-- **What we do (`Sheets`):** three sheets on top of each other, one open, its sample below the words. **Longer lists (`Rows`)** open where they stand and everything below glides.
+- **What we do (`Sheets`):** three sheets on top of each other, one open: the question, the answer, and what the client gets, the tools and the sample in one drawer. **Longer lists (`Rows`)** open where they stand and everything below glides.
 - **Save space, the right part for each job (for the whole site):**
   - *Drawer (`Drawers`, `Sheet`)*: long lists, comparisons, large graphics and less important parts stand behind one row and rise from the bottom. A pop-up on desktop is always a drawer on a phone. It is the site's one pop-up frame, `RK.pop`.
   - *Accordion (`Rows`)*: questions and short answers, opened in place. One open at a time: opening one closes the other.
@@ -353,9 +357,9 @@ Each of these has one file, for every page.
 keep their `mobile/` or single layout, and one shared layer shortens it: `ds/st-fold.css` and `ds/st-fold.js`, words in `src/content/site/fold.ts`, tested in `tests/fold-phone.spec.ts`.
 The script moves the page's own parts, never copies them. A new section is added in its list "where each one stands".
 
-- **Rows that open:** reasons, use cases, beliefs, design steps, the sections of Privacy and Terms.
-- **Drawers:** what a service delivers, comparisons, lists for the IT team, and everything a box of What we build says after its first line.
-- **Swipe cards:** the four situations, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
+- **Rows that open:** the reasons on tablets, use cases, beliefs, design steps, the sections of Privacy and Terms.
+- **Drawers:** what a service delivers with its sample screen, comparisons, lists for the IT team, and everything a box of What we build says after its first line.
+- **Swipe cards:** the four situations, the reasons in Why Rokkun on phones, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
 - **What we build:** names in one row, one box, a button that names the next one (`ds/st-bento.js`, "pick").
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. The homepage has only its quiet Get in touch, and Contact has neither, because it is the next step itself.
   Every other page keeps its bar. White papers, the Guides overview and the Case studies overview have none today; Akshay has not decided about these three, so ask before changing them.
@@ -388,7 +392,7 @@ The order and the look of every stage page. AI strategy is the example. A page l
 | Ways to start | one white card, three columns between hairlines, the top row on `#F7F8FB`; names 24 | part of "Where leaders start" |
 | Outcomes | the sample on its white card, what the client leaves with as rows; then the Picker across the full width | the same, stacked |
 | White paper | one wide panel, straight before Why Rokkun | the same, stacked |
-| Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | the same pale blue; the reasons as swipe cards or rows that open, then the facts |
+| Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | the same pale blue; the reasons as swipe cards on phones and rows that open on tablets, then the facts |
 | Questions | headline and link stay in place left, the questions pass on the right; the fit card below both, in two columns | rows that open |
 | Next step | white card over its flat pattern | left out where the chapter bar or the homepage's button has Get in touch |
 
