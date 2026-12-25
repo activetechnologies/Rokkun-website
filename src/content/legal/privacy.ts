@@ -1,5 +1,5 @@
 /**
- * Privacy policy: all words. It describes what the site does today, checked in the code on 23 Dec 2026.
+ * Privacy policy: all words. It describes what the site does today, checked in the code on 25 Dec 2026.
  * Change it in the same pull request as any change to the contact form, Careers applications, analytics, embedded
  * services or storage periods, and update `updated`. Draft until a lawyer approves it (facts.legalText in company.ts).
  */
@@ -17,7 +17,7 @@ export const privacy: LegalDoc = {
   short: [
     'We collect what you choose to send us, such as an enquiry, a white paper request or a job application.',
     'We use it to reply to you, to discuss your project or to consider you for a role.',
-    'We do not sell personal data, show adverts or run analytics on this website.',
+    'We count visits with Google Analytics. We do not sell personal data or show adverts.',
     'You can ask to see, correct or delete your data at any time.',
   ],
   sections: [
@@ -35,6 +35,7 @@ export const privacy: LegalDoc = {
           { title: 'White paper requests', what: 'Your work email address, the paper you asked for and whether you want to hear about new papers.', why: 'To email you the paper and, only if you ticked the box, to tell you when we publish a new one.', keep: 'Up to 12 months. If you asked to hear about new papers, until you tell us to stop.' },
           { title: 'Job applications', what: 'Your name, email address, phone number, profile link, CV and anything else you send us.', why: 'To consider you for a role and tell you the outcome.', keep: 'Up to 6 months after the decision, or up to 12 months if you ask us to keep your profile for future roles.' },
           { title: 'Calls and messages', what: 'Your contact details and what you tell us by phone, WhatsApp, LinkedIn or email.', why: 'To answer you and keep a record of what we agreed.', keep: 'The same as for enquiries.' },
+          { title: 'Visits', what: 'The pages you open and how far you read them, the links and files you choose, the website you came from, your approximate location, and your browser, device and language. A cookie with a random number tells one visitor from another.', why: 'To see which pages are useful and improve them.', keep: 'The cookies up to 13 months. In Google Analytics, the details of a visit 2 months, and what is linked to your cookie’s number up to 14 months after your last visit. After that we keep totals only.' },
           { title: 'Technical data', what: 'Your IP address, the country it suggests, browser type and the pages requested.', why: 'To deliver the website, suggest your country in the form, limit repeated requests and block abuse.', keep: 'For the short time our hosting provider keeps its security logs. We do not use this data to build a profile of you.' },
         ] },
         'Please leave out sensitive information, such as health, financial account or identity document details, unless we have asked for it.',
@@ -60,10 +61,15 @@ export const privacy: LegalDoc = {
     },
     {
       id: 'cookies', title: 'Cookies and similar storage', blocks: [
-        'We do not set advertising or analytics cookies, so there is no cookie banner. Our hosting provider may set a cookie that is strictly needed for security.',
+        'We use Google Analytics to count visits. It sets cookies whose names start with “_ga”. We have switched off its advertising features, and we set no advertising cookies.',
+        { list: [
+          '**In the European Economic Area, the UK and Switzerland,** we ask you first. Nothing from Google Analytics loads unless you accept, and the website works the same if you decline.',
+          '**In other countries,** counting starts when you visit. If your browser sends the Global Privacy Control signal, we do not count your visit.',
+          '**You can change your answer at any time** with “Cookie settings” at the foot of every page. If you decline there, counting stops and its cookies are removed.',
+        ] },
+        'Your answer is kept in your browser for 12 months, so that we do not ask on every page. Our hosting provider may set a cookie that is strictly needed for security.',
         'Some pages keep a small note in your browser, for example that you have already seen a tip or which service you asked about. It stays on your device and is cleared when you close the tab.',
         'If you choose the light or the dark theme with the switch in the header, your browser keeps that choice so the next page opens in the same one. It stays on your device until you clear your browser data, and is not sent to us.',
-        'If we add analytics later, we will update this policy first and ask for your consent where the law requires it.',
       ],
     },
     {
@@ -71,6 +77,7 @@ export const privacy: LegalDoc = {
         'We do not sell personal data or share it for advertising. We use these providers to run the website and answer you:',
         { list: [
           '**Cloudflare** hosts this website, protects it and stores our encrypted backups.',
+          '**Google** provides Google Analytics, which counts visits for us.',
           '**DigitalOcean** hosts our internal customer system, which also sends the white papers.',
           '**Anthropic** provides the AI model that reads messages from our enquiry forms.',
           '**Resend** and our company email provider deliver our emails.',

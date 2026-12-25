@@ -3,6 +3,7 @@
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
+ *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md)
  *   POST /api/paper         has Deskmate email a white paper to a work address
  * Deskmate (Rokkun's internal platform) holds the Claude and email keys, sends the visitor's confirmation and reports a bounce.
  * This Worker holds one secret, the key it shows Deskmate. It is set in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
@@ -135,9 +136,20 @@ async function paper(body: Record<string, unknown>, env: Env) {
   return r?.body.error === 'not_ready' ? reply({ error: 'not_ready' }, 409) : reply({ error: 'unavailable' }, 502);
 }
 
+/** Where analytics cookies need a yes first: the EU with its outer regions, Iceland, Liechtenstein, Norway, the UK with Gibraltar, Jersey, Guernsey and the Isle of Man, Switzerland. */
+const ASK = new Set(('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE AX GF GP MQ RE YT MF ' +
+  'IS LI NO GB GI JE GG IM CH').split(' '));
+/** Nothing is stored here. An unknown country (XX, Tor's T1, none) is asked. The visitor's own browser keeps the answer for a day. */
+function visit(request: Request): Response {
+  const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? '';
+  const known = /^[A-Z]{2}$/.test(country) && country !== 'XX';
+  return Response.json({ ask: !known || ASK.has(country) }, { headers: { 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex' } });
+}
+
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/api/visit') return request.method === 'GET' ? visit(request) : reply({ error: 'method' }, 405);
     const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
