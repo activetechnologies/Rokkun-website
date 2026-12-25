@@ -11,12 +11,18 @@ The overview is `/insights/case-studies`. Every project has a card there. A proj
 
 ## Add a project
 
-1. Add it to `cases` in `src/content/pages/case-studies.ts`. `sectors` (one or two) is where the industry filter finds it. `client` is shown on the card. The card stays bare: picture, industry, client, title, one result and the link to its story. "Ask who" and everything else is on the project's own page.
-2. Show the product: add its screen to `Screens.tsx` and its sample words to `shots`. A white window on the grey ground, the thing people really use, never an abstract picture. Text 13px or more. Yellow only for the one thing that matters.
+1. Add it to `cases` in `src/content/pages/case-studies.ts`. `sectors` (one or two) is where the industry filter finds it. `client` is shown on the card. The row shows the picture, industry, client, title, `text`, one result, the first three kinds of engineering from `case-offers.ts` and the link to its story. "Ask who" and everything else is on the project's own page.
+2. Show the product: add its screen to `Screens.tsx` and its sample words to `shots`. A white window on a flat colour, the thing people really use, never an abstract picture. Text 13px or more. Yellow only for the one thing that matters.
 
-There are three filters. **Client** reads `client`: enterprises or startups. **Industry** reads `sectors` of each project. **Offering** reads `case-offers.ts` and has the same names as the menu (`offerGroups`). Each option shows its number of projects, and an option without any is left out, so nobody reaches an empty page. The first eight projects (`first`) stand there at once, the others after "Show more". A filter always shows all of its projects. The page counts them and lays out the cards itself: two in a row, and the first across the page when the number is odd.
+There are three filters. **Client** reads `client`: enterprises or startups. **Industry** reads `sectors` of each project. **Offering** reads `case-offers.ts` and has the same names as the menu (`offerGroups`). Each option shows its number of projects, and an option without any is left out, so nobody reaches an empty page. The first six projects (`first`) stand there at once, the others after "Show more". A filter always shows all of its projects. The page counts them, and the picture changes sides from row to row.
 
 3. List the offerings it used in `src/content/pages/case-offers.ts`: the page of each offering, and one sentence on what it did here. The client record and the "Offerings used" section read that list. Name an offering only when that work was really done.
+
+## Projects
+
+One project at a time across the page (Akshay, 25 Dec 2026; two in a row was too basic). The product stands on one flat colour for its industry: blue, green, peach or aqua, the four of the White papers page (`GROUND` in `parts.tsx`).
+In the dark theme the list stands on the page's own dark blue and the products on blue or teal, so their dark windows stand out. Green and brown turn muddy there. The banner stays flat, with words and one button.
+The filter is the three boxes on every screen (Akshay, 25 Dec 2026).
 
 ## Add its story
 

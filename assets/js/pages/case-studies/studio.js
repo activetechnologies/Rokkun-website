@@ -22,7 +22,7 @@
       if (move && !calm) cards.forEach(function (c) { if (!c.hidden) old.set(c, c.getBoundingClientRect()); });
       var hits = cards.filter(function (c) { return fits(c, on); }), show = hits.filter(function (c) { return any || open || !('late' in c.dataset); });
       cards.forEach(function (c) { c.hidden = !show.includes(c); });
-      show.forEach(function (c, i) { c.classList.toggle('full', i === 0 && show.length % 2 === 1); });
+      show.forEach(function (c, i) { c.classList.toggle('flip', i % 2 === 1); });
       picks.forEach(function (p) {
         var k = p.dataset.pick, name = p.querySelector('.ks-pick-b b');
         all('[data-v]', p).forEach(function (b) {

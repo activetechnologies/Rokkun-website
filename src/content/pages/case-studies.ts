@@ -45,7 +45,7 @@ export interface CaseItem {
 }
 
 /** In the order of the page: the first `first` of them stand there at once, the others after a press. */
-export const first = 8;
+export const first = 6;
 export const cases: CaseItem[] = [
   { id: 'press', sectors: ['manufacturing'], kind: 'ai', client: 'enterprise', industry: 'Manufacturing', title: 'Presses that show staff when to clean them.', text: 'Cameras spot debris on the moulding presses before it spoils parts.', result: '15% to 11%', resultText: 'defective parts, within six months', route: 'case-press-monitoring' },
   { id: 'dental', sectors: ['healthcare'], kind: 'ai', client: 'startup', industry: 'Healthcare', title: 'A phone photo that becomes a dental check.', text: 'We labelled the images, trained the model and built the platform clinics run on.', result: '125,000', resultText: 'dental images labelled by practising dentists', route: 'case-dental-screening' },
@@ -170,6 +170,7 @@ export const content = {
       forEnterprise: 'Enterprise',
       forStartup: 'Startup',
       read: 'Read the story',
+      engineered: 'What we engineered',
       ask: 'Ask who',
       askLabel: 'Ask who the client is:',
     },
