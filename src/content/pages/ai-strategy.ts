@@ -154,7 +154,7 @@ export const content = {
       aIOptionsAreTested: "AI options are tested on your own cases during the strategy, so the investment case rests on evidence.",
       independentAndYours: "Independent, and yours",
       notVendorLedEvery: "Not vendor-led. Every output, and the code and IP when we build, is yours. TrustModel and Lyzr where independence matters.",
-      s19: "18",
+      s19: "19",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

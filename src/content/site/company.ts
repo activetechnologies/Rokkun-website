@@ -5,7 +5,7 @@
 export interface Fact<T> { value: T; open?: boolean; note?: string }
 
 export const facts = {
-  foundedYear: { value: 2008, open: false, note: '2008 everywhere (Akshay, 25 Dec 2026): "since 2008", and "18 years" where a number is given.' } as Fact<number>,
+  foundedYear: { value: 2008, open: false, note: '"Since 2008" everywhere, and "19+ years" or "19 years" where a number is given (Akshay, 25 Dec 2026).' } as Fact<number>,
   teamSize: { value: '100+', open: false } as Fact<string>,
   officeAddresses: { value: 'India, United Kingdom, United States', open: false } as Fact<string>,
   jobOpenings: { value: 'Sample roles', open: false, note: 'Careers goes live with the roles in careers-data as they are (Akshay, 25 Dec 2026). A panel in Deskmate to manage them comes next.' } as Fact<string>,

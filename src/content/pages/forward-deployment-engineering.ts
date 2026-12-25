@@ -215,7 +215,7 @@ export const content = {
       rokkunIsISO27001: "Rokkun is ISO 27001 certified for information security, so your customer’s IT team knows who is in their systems.",
       readyWhenTheDeal: "Ready for the deal",
       signedContractToFirst: "Signed contract to first standup in five business days. Scale up or down with two weeks’ notice.",
-      s19: "18",
+      s19: "19",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",
