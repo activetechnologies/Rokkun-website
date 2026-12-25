@@ -6,3 +6,39 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /_assets/*
   Cache-Control: public, max-age=31536000, immutable
+/insights/guides/digital-twin-cost.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/digital-twin-cost>; rel="canonical"
+/insights/guides/digital-twin-existing-plc-data.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/digital-twin-existing-plc-data>; rel="canonical"
+/insights/guides/digital-twin-uk-manufacturers.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/digital-twin-uk-manufacturers>; rel="canonical"
+/insights/guides/ai-implementation-cost-india.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/ai-implementation-cost-india>; rel="canonical"
+/insights/guides/ai-consulting-australia.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/ai-consulting-australia>; rel="canonical"
+/insights/guides/ai-pilots-to-production.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/ai-pilots-to-production>; rel="canonical"
+/insights/guides/digital-twin-in-manufacturing.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/digital-twin-in-manufacturing>; rel="canonical"
+/insights/guides/predictive-maintenance-in-manufacturing.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/predictive-maintenance-in-manufacturing>; rel="canonical"
+/insights/guides/ai-in-manufacturing.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/ai-in-manufacturing>; rel="canonical"
+/insights/guides/ai-agents-for-business.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/ai-agents-for-business>; rel="canonical"
+/insights/guides/rag-vs-fine-tuning.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/rag-vs-fine-tuning>; rel="canonical"
+/insights/guides/forward-deployed-engineer.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://rokkun.io/insights/guides/forward-deployed-engineer>; rel="canonical"
