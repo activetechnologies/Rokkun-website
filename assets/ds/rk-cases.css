@@ -89,12 +89,12 @@ html body section .rkc-a .rkc-cv.rkc-sh{flex:none;height:260px;min-height:0;bord
 html body section.rkc:not(#_) .rkc-cv{min-height:0}
 @media (min-width:981px){html.v-d body section.rkc:not(#_){scroll-margin-top:-84px}
 /* 129 of header and chapter bar, 12 above the headline, 20 under the card */
-html.v-d body section.rkc .wrap{display:flex;flex-direction:column;min-height:min(100vh - 161px,760px);min-height:min(100svh - 161px,760px)}
+html.v-d body section.rkc .wrap{display:flex;flex-direction:column}
+html.v-d body section.rkc .wrap:has(.rkc-r){min-height:min(100vh - 161px,760px);min-height:min(100svh - 161px,760px)}
 html.v-d body section.rkc .qhead{margin-bottom:0}
 html.v-d body section.rkc .rkc-w{flex:1;display:flex;flex-direction:column;margin-top:48px}
 html.v-d body section.rkc .rkc-st{flex:1}
-/* a story without a result has few words: its card keeps its height */
-html.v-d body section.rkc .rkc-w:not(:has(.rkc-r)){flex:none}
+/* a story without a result has few words: it does not stretch */
 html.v-d body section.rkc:not(#_) .rkc-w:not(:has(.rkc-r)) .rkc-cv{min-height:300px}
 html.v-d body section.rkc .rkc-p{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 html.v-d body section.rkc .rkc-b{padding:32px 32px 28px}
