@@ -487,7 +487,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBuildA: "Before you build a twin.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       aWorkflowCrossesTwo: "A workflow crosses teams, and its delays cost money",
       theSystemsInvolvedKeep: "The systems involved keep a time stamp for each step",

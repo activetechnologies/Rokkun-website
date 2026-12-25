@@ -24,7 +24,6 @@ export const content = {
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
       theProductCreatesMore: "Your product creates more data each day than you can use.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       numbersNobodyAgreesOn: "Numbers nobody agrees on",
       productSalesAndFinance: "Product, sales and finance each count active users differently. The board deck takes a week to put together.",
       whereWeStart: "Where we start",
@@ -52,12 +51,12 @@ export const content = {
     build: {
       whatWeBuild: "What we build",
       theDataWorkStartups: "The data work that startups bring to us, from reports to AI.",
-      fromTheNumbersYour: "It runs from the numbers your board reads to the data your AI features depend on. Open any piece below to see what we deliver, how we build it and where AI helps us do it.",
+      fromTheNumbersYour: "It runs from the numbers your board reads to the data your AI features depend on.",
     },
     stage: {
       stageByStage: "Stage by stage",
       theDataStackYour: "The data stack your startup needs now, and what can wait.",
-      mostStartupsEitherBuild: "Most startups either build too little and lose trust in their numbers, or build too much and pay for a platform that nobody uses. Pick your stage to see what we would do.",
+      mostStartupsEitherBuild: "Most startups either build too little and lose trust in their numbers, or build too much and pay for a platform that nobody uses.",
       startupStages: "Startup stages",
       preSeedAndSeed: "Pre-seed and seed",
       firstUsers: "First users",
@@ -208,7 +207,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups that are already building on data platforms we set up.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
+      intro: "We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -246,7 +245,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBringIn: "Before you bring in a data partner.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       yourProductHasUsers: "Your product has users and data is piling up",
       youPlanAIFeatures: "You plan AI features, or one is stuck waiting on data",

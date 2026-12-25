@@ -70,7 +70,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'More detail', eyebrow: 'More detail', title: 'Look closer: the services, prices and results behind this', lead: 'These pages go into the detail behind this overview. If you want a budget first, begin with the cost guide. If you want to see what changed for others, read the case studies.',
+      type: 'links', id: 'next', chapter: 'More detail', eyebrow: 'More detail', title: 'Look closer: the services, prices and results behind this', lead: 'If you want a budget first, begin with the cost guide. If you want to see what changed for others, read the case studies.',
       items: [
         { name: 'AI consulting services', text: 'AI strategy consulting and a readiness assessment, in about 4 to 6 weeks.', to: 'ai-strategy' },
         { name: 'Put AI to work', text: 'Building AI and proving it on your own cases.', to: 'put-ai-to-work' },
@@ -81,7 +81,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Before you contact us', lead: 'Size, price, location, data and time.',
+    eyebrow: 'Questions', title: 'Before you contact us',
     items: [
       { q: 'What does an AI transformation company do?', a: 'It helps a company change how work is done with AI: choosing the right tasks, preparing data, building and connecting the systems, training people and checking results. A company that only advises leaves the building to you. We do both.' },
       { q: 'Are you an AI consulting company or an AI development company?', a: 'Both. We work out which task is worth it and what it should bring, and our own engineers then build the system, connect it and keep it running. You can also take only the first part.' },

@@ -24,7 +24,7 @@ export const content = {
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
       theDealIsSigned: "The deal is signed. Now somebody has to make it all work.",
-      sellingToLargerCustomers: "Selling to larger customers brings their cloud, their systems and their IT team into your product. Founders come to us for help at one of these four points along the way.",
+      sellingToLargerCustomers: "Selling to larger customers brings their cloud, their systems and their IT team into your product.",
       signedButNotLive: "Signed, but not live",
       goLiveWaitsFor: "Go-live waits for weeks on a security review, their sign-in and their cloud. Revenue and the renewal wait with it.",
       whereWeStart: "Where we start",
@@ -53,12 +53,12 @@ export const content = {
     build: {
       whatWeBuild: "What we build",
       theDeploymentWorkStartups: "The deployment work that startups hand to our engineers.",
-      fromTheirCloudAnd: "It runs from their cloud and sign-in to their own workflows and your AI on their data. Open any piece below to see what we build, what you get and where AI helps us do it.",
+      fromTheirCloudAnd: "It runs from their cloud and sign-in to their own workflows and your AI on their data.",
     },
     fit: {
       everyCustomerIsDifferent: "Every customer is different",
       oneProductEveryCustomers: "One product. Every customer’s stack.",
-      pickACustomerEverything: "Pick a customer. Everything that differs, their workflows included, lives around your product as settings, extensions and reusable pieces, never inside it as a fork.",
+      pickACustomerEverything: "Everything that differs, their workflows included, lives around your product as settings, extensions and reusable pieces, never inside it as a fork.",
       sampleCustomers: "Sample customers",
       aHospitalNetwork: "A hospital network",
       healthAndFitness: "Health and fitness",
@@ -241,7 +241,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBringIn: "Before you bring in a deployment partner.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       youSellToLarger: "You sell to larger customers and deals need deployment",
       yourCoreEngineersSpend: "Your core engineers spend weeks in customer systems",
@@ -302,7 +301,7 @@ export const content = {
 export const offer = {
   eyebrow: "What we do",
   title: "Three ways in, from the signature to the customer’s renewal.",
-  lead: "Get a signed customer live, shape your product to the way each customer works, or let us look after your customers once they are live. Pick one to see what we deliver.",
+  lead: "Get a signed customer live, shape your product to the way each customer works, or let us look after your customers once they are live.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

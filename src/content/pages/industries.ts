@@ -14,14 +14,12 @@ export const content = {
   cards: {
     eyebrow: 'Where we can help',
     heading: 'Industries whose work we understand, down to each team.',
-    intro: 'Each page explains the everyday problems of one industry, team by team. You will see what we would build to solve them, and which decisions your own people still make.',
     more: 'See the use cases',
     other: { title: 'Don’t see your industry?', text: 'Calls, papers, planning and reports slow down every business. Tell us what takes too long in yours.', link: 'Tell us about your work' },
   },
   problems: {
     eyebrow: 'Start from the problem',
     heading: 'The industries are different. The problem is often the same.',
-    intro: 'Many problems look the same from one industry to the next, and so does the way to solve them. Choose a problem below and see what solving it means in each of the industries.',
     tabs: 'Problem',
     items: [
       { key: 'calls', tab: 'Calls and messages', title: 'People ask, and nobody is free to answer.', text: 'An AI agent that answers at any hour, finishes simple requests and passes the rest to your team.' },

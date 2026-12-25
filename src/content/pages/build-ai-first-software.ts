@@ -119,7 +119,7 @@ export const content = {
       dataNotReadyYet: "Data not ready yet?",
       replacingASystem: "Replacing a system?",
       whatWeBuild: "What we build",
-      designedBuiltTestedAnd: "One team designs, builds, tests and launches your software, so nothing gets lost between suppliers. Pick a type of app to see what we build and what you get at the end.",
+      designedBuiltTestedAnd: "One team designs, builds, tests and launches your software, so nothing gets lost between suppliers.",
       sample: "Sample",
       canCustomersPartnersAnd: "Can customers, partners and field teams do more without calling you?",
       illustrationACustomerPortal: "Illustration: a customer portal showing an order's progress, with an AI answer from the company's own delivery policy",
@@ -292,7 +292,6 @@ export const content = {
     proof: {
       caseStudies: "Case studies",
       title: "Software that we have already built with AI at its centre.",
-      intro: "A cloud platform, a job portal and an ad platform, each built around AI from the start. Our clients share their results with us, and we keep the names of all three private.",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -330,7 +329,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBuild: "Before you build.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       aTeamWorksAround: "A team works around software that doesn't fit",
       youPayForSaaS: "You pay for SaaS you only half use",

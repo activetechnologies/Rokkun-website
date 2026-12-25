@@ -6,12 +6,12 @@ export function Src({ n }: { n: number }) {
   return <sup className="gd-src"><a href={`#source-${n}`} aria-label={`Source ${n}`}>{n}</a></sup>;
 }
 
-export function Head({ c, children }: { c: { eyebrow: string; title: string; lead: string; leadSource?: number }; children?: ReactNode }) {
+export function Head({ c, children }: { c: { eyebrow: string; title: string; lead?: string; leadSource?: number }; children?: ReactNode }) {
   return (
     <div className="gd-h st-head">
       <p className="eb">{c.eyebrow}</p>
       <h2 className="h2">{c.title}</h2>
-      <p className="st-lead">{c.lead}{c.leadSource && <Src n={c.leadSource} />}</p>
+      {c.lead && <p className="st-lead">{c.lead}{c.leadSource && <Src n={c.leadSource} />}</p>}
       {children}
     </div>
   );

@@ -27,7 +27,7 @@ export default function Habits() {
   return (
     <section className="ab-band" id="problem">
       <div className="ab-w">
-        <Head label={p.whatWeHoldTo} title={p.fourHabitsBehindEvery} intro={p.whetherYouAreTransforming} />
+        <Head label={p.whatWeHoldTo} title={p.fourHabitsBehindEvery} />
         <ul className="hm-dk" id="hmK">
           {habits.map((h, i) => (
             <li key={h.name} style={{ '--r': i, zIndex: habits.length - i } as CSSProperties}>
