@@ -1,28 +1,31 @@
-/* The Guides page: one card per guide, each with a small excerpt of what is inside (its price bars, its calculator or its check), drawn from the guide's own content. */
-import { guides, overview as c } from '@/content/guides';
-import type { Bars, Calc, Check } from '@/content/guides/types';
-import { content as cost } from '@/content/pages/guide-digital-twin-cost';
+/* The Guides page. Each group opens with one large guide; the others stand in one joined grid, two and then three in a row. Every guide shows an answer it gives, as a drawing
+   (CoverArt.tsx). At 980px and below each guide is a row that opens (ds/st-rows.js moves it, js/pages/guides/03-cover.js opens it). */
+import { overview as c } from '@/content/guides';
 import { href } from '@/lib/href';
+import CoverArt from './CoverArt';
 import Enquiry from './Enquiry';
 
-const block = <T extends { type: string }>(slug: string, type: T['type']) => guides[slug]?.blocks.find((b) => b.type === type) as T | undefined;
+type Item = { slug: string; title: string; text: string; has: string; answer?: { value: string; text: string } };
 
-function Excerpt({ slug, kind }: { slug: string; kind: 'bars' | 'calc' | 'check' }) {
-  if (kind === 'bars') {
-    const { rows, max } = block<Bars>(slug, 'bars') ?? cost.price;
-    return <div className="gd-x gd-x-bars">{rows.slice(0, 3).map((r) => <p key={r.name}><span>{r.price}</span><i style={{ marginLeft: `${(r.from / max) * 100}%`, width: `${((r.to - r.from) / max) * 100}%` }} /></p>)}</div>;
-  }
-  if (kind === 'calc') {
-    const { result, example } = block<Calc>(slug, 'calc')!;
-    return <div className="gd-x gd-x-calc"><span>{result.label}</span><b>{example.big}</b></div>;
-  }
-  return <div className="gd-x gd-x-check">{block<Check>(slug, 'check')!.items.slice(0, 3).map((x, i) => <p key={x.text} className={i < 2 ? 'on' : undefined}>{x.text}</p>)}</div>;
+function Guide({ x, open }: { x: Item; open: boolean }) {
+  const to = href(`guide-${x.slug}`), id = `g-${x.slug}`;
+  return (
+    <li className={open ? 'gl-i gl-lead' : 'gl-i'}>
+      <h3><a href={to}>{x.title}</a><button type="button" aria-expanded={open} aria-controls={id}><span>{x.title}</span><i aria-hidden="true" /></button></h3>
+      <div className="gl-p" id={id}>
+        <p className="gl-t">{x.text}</p>
+        {x.answer && <p className="gl-a"><b>{x.answer.value}</b><span>{x.answer.text}</span></p>}
+        <CoverArt slug={x.slug} />
+        <p className="gl-f"><a href={to} aria-label={`${c.read}: ${x.title}`}><span>{c.read}</span> <b aria-hidden="true">→</b></a><small>{x.has}</small></p>
+      </div>
+    </li>
+  );
 }
 
 export default function Overview() {
   return (
     <main id="main">
-      <section className="gd-hero" id="top">
+      <section className="gd-hero gl-hero" id="top">
         <div className="st-drift" />
         <div className="ab-w"><p className="eb">{c.hero.eyebrow}</p><h1>{c.hero.title}</h1><p className="rk-lead st-lead">{c.hero.lead}</p></div>
       </section>
@@ -31,14 +34,7 @@ export default function Overview() {
           {i > 0 && <div className="sep" />}
           <div className="ab-w">
             <div className="gd-h st-head"><p className="eb">{g.eyebrow}</p><h2 className="h2">{g.title}</h2><p className="st-lead">{g.lead}</p></div>
-            <ul className="gd-cards">
-              {g.items.map((x) => (
-                <li key={x.slug}><a href={href(`guide-${x.slug}`)}>
-                  <div aria-hidden="true"><Excerpt slug={x.slug} kind={x.pic} /></div>
-                  <h3>{x.title}</h3><p>{x.text}</p><p className="gd-has">{x.has} <b aria-hidden="true">→</b></p>
-                </a></li>
-              ))}
-            </ul>
+            <ul className="gl-list">{g.items.map((x, k) => <Guide key={x.slug} x={x} open={k === 0} />)}</ul>
           </div>
         </section>
       ))}

@@ -147,7 +147,7 @@ for (const [path, c] of ALL) {
 
 test('the Guides page leads to every guide, and stands under Insights in the menu', async ({ page }) => {
   await page.goto('/insights/guides');
-  const paths = await page.locator('.gd-cards a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+  const paths = await page.locator('.gl-i h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
   expect(paths.sort()).toEqual([PAGE, ...Object.keys(guides).map((s) => `/insights/guides/${s}`)].sort());
   expect(await page.locator('header a[href="/insights/guides"]').count()).toBeGreaterThan(0);
 });
