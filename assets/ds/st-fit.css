@@ -70,11 +70,11 @@ html body #tech .tch:not(#_){grid-template-columns:304px minmax(0,1fr);column-ga
 html body #tech .tch-hd:not(#_) .h2{font-size:36px}
 html body #tech .tch-ix:not(#_){display:none}
 html body #tech .tch-l:not(#_){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
-html body #tech .tch-r:not(#_){display:block;padding-block:14px}
+html body #tech .tch-r:not(#_){display:block;padding-block:8px}
 html body #tech .tch-r:not(#_) .tch-a{display:flex;align-items:baseline;gap:10px}
 html body #tech .tch-r:not(#_) .tch-a>*{margin:0}
 html body #tech .tch-r:not(#_) .tch-w{display:none}
-html body #tech .tch-t:not(#_){gap:6px;margin-top:10px}
+html body #tech .tch-t:not(#_){gap:4px;margin-top:8px}
 html body #tech .tch-t:not(#_) li:not(#_){padding:4px 8px}
 }
 

@@ -8,8 +8,8 @@ import { pages } from './pages';
 
 const paths = pages.map((p) => p.path).filter((p) => /^\/(ai-transformation|digital-twins|ai-first-software|tech-startups|industries)\/./.test(p));
 const screens = [
-  { name: 'desktop', width: 1440, height: 900, room: 771, parts: { rokkun: '', offer: '.stb', software: '.stb,.wb,.wbl', decides: '', founders: '.fn' } },
-  { name: 'phone', width: 390, height: 664, room: 664, parts: { 'use-cases': '', offer: '.stb,.pk-sh', rokkun: '.rcp', decides: '.ib' } },
+  { name: 'desktop', width: 1440, height: 900, room: 771, parts: { rokkun: '', offer: '.stb', software: '.st-head + *', 'use-cases': '.st-head + *', tech: '.tch-l', decides: '', founders: '.fn' } },
+  { name: 'phone', width: 390, height: 664, room: 664, parts: { 'use-cases': '', offer: '.stb,.pk-sh', rokkun: '.rcp,.pk-cs', software: '.st-head + *', decides: '.ib' } },
 ] as const;
 
 for (const s of screens) {
@@ -22,7 +22,7 @@ for (const s of screens) {
         await page.waitForTimeout(300);
         const tall = await page.evaluate(({ parts, room }) => Object.entries(parts).flatMap(([id, part]) => {
           const section = document.getElementById(id); if (!section || !section.offsetHeight) return [];
-          const box = part ? section.querySelector<HTMLElement>(part) : section; if (!box) return [];
+          const box = part ? section.querySelector<HTMLElement>(part) : section; if (!box) return [`#${id} has no ${part}`];
           const inside = getComputedStyle(box), pad = part ? 0 : parseFloat(inside.paddingTop) + parseFloat(inside.paddingBottom);
           const h = Math.round(box.getBoundingClientRect().height - pad);
           return h > room ? [`#${id} ${h}`] : [];
