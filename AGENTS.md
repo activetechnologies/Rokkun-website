@@ -54,7 +54,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `src/components/pages/homepage/` | The homepage since 24 Dec 2026. |
 | `assets/js/site/review.js` | Staging review tool (docs/REVIEW.md) |
 | `public/images/pages/<id>/` | Page images |
-| `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt |
+| `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt, a markdown copy of every guide (`guides-md.ts`) |
 | `src/config/redirects.ts` | Addresses of the previous rokkun.io and the page each leads to; becomes `public/_redirects` |
 | `src/components/shared/FaqList.tsx` | The questions of a page, in the page itself; `RK.faq` only opens and closes them |
 | `tools/checks/` | Link, SEO, design-rules and Stylelint checks with their baselines |
