@@ -241,7 +241,7 @@ const B=[
 ];
 
 /* B */
-const S=['Health cover and time off, so life outside work is looked after.','Time, money and mentors to keep you learning.','Real products for startups and growing companies in 8+ countries.'];
+const S=['Health cover and time off.','Time, money and mentors to keep you learning.','Products for companies in 8+ countries.'];
 const G=[['01','Care for you','p1','<circle cx="130" cy="130" r="110" fill="#C9D9FF"/><circle cx="130" cy="130" r="70" fill="#DAE5FF"/><circle cx="130" cy="130" r="30" fill="#FFC44D"/>'],
          ['02','Grow faster','p2','<rect x="30" y="150" width="50" height="90" rx="10" fill="#C9D9FF"/><rect x="100" y="100" width="50" height="140" rx="10" fill="#7FA6FB"/><rect x="170" y="40" width="50" height="200" rx="10" fill="#386AF8"/>'],
          ['03','Work that matters','p3','<circle cx="130" cy="130" r="105" fill="none" stroke="#C9D9FF" stroke-width="14"/><ellipse cx="130" cy="130" rx="50" ry="105" fill="none" stroke="#7FA6FB" stroke-width="14"/><path d="M25 130h210" stroke="#7FA6FB" stroke-width="14"/>']];
@@ -295,10 +295,10 @@ var ST=[
 (function(){
  var fy=$('#crFy');if(!fy)return;
  var Y=[
-  {w:'Week 1',t:'Settle in',d:'You meet your team, get set up and ship something small.',li:['Meet your team and your senior buddy','Set up and ship a first small change','Learn how we review, test and release']},
-  {w:'Month 1',t:'Join a client team',d:'You are on a live product, pairing with a senior engineer.',li:['Work on a live client product','Pair with a senior engineer every day','Start the AI builders programme']},
+  {w:'Week 1',t:'Settle in',d:'You meet your team, get set up and ship something small.',li:['Meet your team and your senior buddy','Ship a first small change','Learn how we review, test and release']},
+  {w:'Month 1',t:'Join a client team',d:'You are on a live product, pairing with a senior engineer.',li:['Work on a live client product','Pair with a senior engineer','Start the AI builders course']},
   {w:'Month 3',t:'Own a feature',d:'You take a feature from idea to production and talk to the client.',li:['Take a feature from idea to production','Review other engineers\u2019 code','Speak with the client directly']},
-  {w:'Month 12',t:'Lead and share',d:'You lead a workstream and pass on what you have learned.',li:['Lead a workstream or mentor a new joiner','Add to one of our 20+ reusable systems','Present at the research lab briefing']}];
+  {w:'Month 12',t:'Lead and share',d:'You lead a workstream and pass on what you have learned.',li:['Lead a workstream or mentor a new joiner','Add to one of our 20+ reusable systems','Present at a research briefing']}];
  var rg=$('#crFyR'),tk=$('#crFyTk'),ol=$('#crFyLi'),W=$('#crFyW'),T=$('#crFyT'),D=$('#crFyD'),N=$('#crFyN'),items=[],btns=[],cur=-1;
  Y.forEach(function(s,i){s.li.forEach(function(x){var li=el('li',null,x);li.dataset.s=i;ol.appendChild(li);items.push(li)});
   var b=el('button',null,s.w);b.type='button';b.addEventListener('click',function(){rg.value=i;set(i)});tk.appendChild(b);btns.push(b)});

@@ -13,8 +13,8 @@ export const hospitality: IndustryContent = {
     lead: 'We build AI and software for hotels, resorts and restaurants that cut the calls, typing and chasing.',
   },
   problem: {
-    heading: 'Guests need your team. Routine work takes the time.',
-    intro: 'This is what slows each team down today, and the part AI can take over.',
+    heading: 'Routine work keeps your team away from the guests they serve.',
+    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Housekeeping',
@@ -39,7 +39,7 @@ export const hospitality: IndustryContent = {
     ],
   },
   useCases: {
-    heading: 'Where AI can change how hospitality works.',
+    heading: 'Where AI can change the way that your hospitality teams work.',
     teams: [
       {
         team: 'Bookings and sales',
@@ -69,7 +69,7 @@ export const hospitality: IndustryContent = {
             },
           },
           {
-            name: 'Group and event enquiries',
+            name: 'Group and event leads',
             headline: 'Send the event quote while the client is still deciding',
             today: 'A company asks for 40 rooms, two meeting rooms and a dinner. Sales checks each date with three departments, builds the quote in a document and replies days later. The first venue to answer often wins.',
             build: 'an AI agent that reads the enquiry and drafts the quote.',
@@ -113,7 +113,7 @@ export const hospitality: IndustryContent = {
             },
           },
           {
-            name: 'Room rates and revenue',
+            name: 'Room rates, revenue',
             headline: 'Set tomorrow’s price with today’s facts',
             today: 'Your revenue manager checks other hotels’ rates by hand, looks at last year and changes rates in several places. A concert is announced, rooms sell out at the old price, and you find out the next morning.',
             build: 'AI that predicts demand and suggests a price every day, with the reasons.',
@@ -266,8 +266,8 @@ export const hospitality: IndustryContent = {
             },
           },
           {
-            name: 'Repairs before they break',
-            headline: 'Fix the air conditioning before the guest calls',
+            name: 'Repairs in good time',
+            headline: 'Fix the cooling before the guest calls',
             today: 'Most repairs start with an unhappy guest. The room is closed, an engineer is called at a weekend price, and the same unit fails again a month later.',
             build: 'AI that notices when equipment starts to behave differently.',
             steps: [
@@ -284,7 +284,7 @@ export const hospitality: IndustryContent = {
             },
           },
           {
-            name: 'Energy in empty rooms',
+            name: 'Empty room energy',
             headline: 'Stop cooling rooms with nobody in them',
             today: 'The air conditioning runs all day in rooms where guests are out, and in rooms that aren’t sold. Nobody can walk the floors to turn it down, so you see the cost only when the bill comes.',
             build: 'AI that predicts when rooms will be empty and controls the temperature.',
@@ -338,7 +338,7 @@ export const hospitality: IndustryContent = {
             build: 'AI that sees what is thrown away and predicts what to cook.',
             steps: [
               'Uses a camera and a scale to record what is thrown away',
-              'Predicts how many portions each meal will need',
+              'Predicts the portions each meal needs',
               'Suggests smaller batches or a menu change. The chef decides',
             ],
             sample: {
@@ -415,7 +415,7 @@ export const hospitality: IndustryContent = {
         team: 'Reports and data',
         items: [
           {
-            name: 'Answers from your data',
+            name: 'Answers from data',
             headline: 'Ask why Tuesday was slow, and get the answer in a minute',
             today: 'Each hotel or restaurant sends its own spreadsheet, in its own format. Head office joins them by hand. The report shows that sales fell, but not why, and finding out takes another week of calls.',
             build: 'an AI analyst that any owner or manager can ask, in plain words.',
@@ -435,7 +435,7 @@ export const hospitality: IndustryContent = {
             },
           },
           {
-            name: 'Daily closing and invoices',
+            name: 'Closing and invoices',
             headline: 'Close the day without hunting for the missing €40',
             today: 'Every night, someone compares the till, the card machine and the booking system line by line. Supplier invoices arrive on paper and are typed in, and a wrong price is easy to miss.',
             build: 'AI that matches every payment and reads every invoice overnight.',
@@ -476,8 +476,8 @@ export const hospitality: IndustryContent = {
             },
           },
           {
-            name: 'Planning for busy weeks',
-            headline: 'See the busy weeks while you can still prepare',
+            name: 'Busy week planning',
+            headline: 'See busy weeks in time to prepare',
             today: 'You know the holidays, but not the trade fair or the late bookings. Staff, food and linen are ordered for a normal week, and then the house is full.',
             build: 'AI that predicts guests for each day of the weeks ahead.',
             steps: [
@@ -498,7 +498,7 @@ export const hospitality: IndustryContent = {
     ],
   },
   software: {
-    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build it for you. If you have a good one, keep it and we’ll add AI to it.',
+    intro: 'If you don’t have a system yet, or yours is too old to build on, we design and build one for you. If you already have a good one, keep it and we’ll add the AI to it.',
     items: [
       {
         key: 'book',
@@ -663,22 +663,22 @@ export const hospitality: IndustryContent = {
     ],
   },
   control: {
-    intro: 'Guests remember how people treated them. So your staff decide anything that affects a guest’s safety, money or trust.',
+    intro: 'Guests remember how people treated them. So your own staff decide anything that affects a guest’s safety, their money or their trust, and AI only prepares the work for it.',
     rows: [
-      { work: 'Room prices', ai: 'Suggests a price and explains why', team: 'Your manager approves it, within limits you set' },
-      { work: 'Complaints and refunds', ai: 'Collects the facts and drafts a reply', team: 'A manager decides what to offer and sends it' },
+      { work: 'Room prices', ai: 'Suggests a price and explains why', team: 'Your manager approves it, within limits' },
+      { work: 'Complaints and refunds', ai: 'Collects the facts and drafts a reply', team: 'A manager decides what to offer' },
       { work: 'Allergies', ai: 'Shows which dishes contain an allergen', team: 'The chef confirms the recipe and any doubt' },
       { work: 'Repairs', ai: 'Points out equipment that behaves differently', team: 'Your engineer decides what to fix and when' },
       {
         work: 'Confirmations and simple requests',
-        ai: 'Sends them, and passes on the request for towels',
-        team: 'No approval needed. Your staff can step in at any time',
+        ai: 'Sends them, and passes on requests',
+        team: 'No approval needed. Your staff can step in',
       },
     ],
   },
   systems: {
     eyebrow: 'Your systems',
-    intro: 'Keep the systems that work. We connect to them, so your staff see the results on the screens they already know.',
+    intro: 'Keep the systems that already work well for you. We connect the AI to them, so your staff see the results on the screens they already know and have nothing new to learn.',
     items: [
       { name: 'Hotel system (PMS)', text: 'Reads bookings, rooms and bills' },
       { name: 'Booking channels', text: 'Reads rooms and prices on your website and OTAs, and keeps them the same' },
@@ -742,13 +742,13 @@ export const hospitality: IndustryContent = {
     ],
   },
   founders: {
-    heading: 'Bring your hospitality product to life.',
-    intro: 'Build it AI-first, or add AI to the product you already sell. Our engineers join where you are today, and stay as you grow.',
+    heading: 'Bring your hospitality product from an idea to real use.',
+    intro: 'Build your product AI-first, or add AI to the product you already sell. Our engineers join you where you are today, and they stay with you as your product and team grow.',
     proof: 'Our team has worked on hospitality projects, and Bay Area founders trust us, from bootstrapped builders to Series D.',
     needs: [
       {
         kind: 'idea',
-        need: 'We have an idea, but no product yet.',
+        need: 'We have an idea, but no product.',
         answer: 'We start with the riskiest part, usually the AI, and try it with real guest questions or bookings. Then we build the first version you can put in front of users and investors.',
         link: { label: 'Build your first version', route: 'product-engineering' },
       },
@@ -779,10 +779,10 @@ export const hospitality: IndustryContent = {
     ],
   },
   why: {
-    heading: 'A partner who starts with how your team serves guests.',
+    heading: 'A partner who starts with how your team serves its guests.',
     points: [
       {
-        title: 'We start with your staff',
+        title: 'We start with staff',
         text: 'We spend time with the people at the desk, on the floors and in the kitchen, so the system fits a real shift.',
       },
       {
@@ -790,7 +790,7 @@ export const hospitality: IndustryContent = {
         text: 'One company for the booking site, the guest app, the data behind them and the AI inside them.',
       },
       {
-        title: 'Guest trust comes first',
+        title: 'Guest trust first',
         text: 'Staff approval, access rules and a record of every AI suggestion are part of the first version. We are ISO 27001 certified.',
       },
       { title: 'It belongs to you', text: 'You own the code and the documentation, and your own team can run it and change it.' },
@@ -799,13 +799,13 @@ export const hospitality: IndustryContent = {
   faq: {
     fit: [
       'One task costs your teams hours every week',
-      'Someone can decide on budget and access to your systems',
+      'Someone can decide on budget and system access',
       'Or you are building a hospitality product',
     ],
     notFit: 'You want AI to replace the people your guests meet',
     questions: [
       {
-        q: 'There are many ready-made hotel tools. Why build our own?',
+        q: 'There are many hotel tools. Why build our own?',
         a: 'Often you shouldn’t. If a ready-made tool does the job, we’ll tell you. Building makes sense when you run several locations with your own way of working, when the tools you have don’t share data, or when the monthly fees for each hotel add up to more than owning the software.',
         link: { label: 'See the problems we can solve', hash: 'use-cases' },
       },
@@ -833,7 +833,7 @@ export const hospitality: IndustryContent = {
         link: { label: 'See how we protect guest data', hash: 'data' },
       },
       {
-        q: 'Our staff change every season. How will new people learn it?',
+        q: 'Our staff change every season. How will they learn it?',
         a: 'We design each screen so that a new colleague can do the task on the first day, in their own language, on the phone they already carry. We watch real staff use it before launch and simplify the steps where they stop.',
       },
       {
@@ -846,7 +846,7 @@ export const hospitality: IndustryContent = {
         a: 'Start talking in high season, when the problem is easiest to see, and build when it gets quieter. We don’t switch anything new on during your busiest weeks.',
       },
       {
-        q: 'What does the first project cost, and how long does it take?',
+        q: 'What does a first project cost, and how long does it take?',
         a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many locations and languages you need, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
         link: { label: 'See How we work', route: 'how-we-work' },
       },
@@ -860,7 +860,7 @@ export const hospitality: IndustryContent = {
         link: { label: 'See how we help founders', hash: 'founders' },
       },
       {
-        q: 'How long does it take to connect our product to a hotel system?',
+        q: 'How long does it take to connect to a hotel system?',
         a: 'The vendor’s approval often takes longer than the code. At one 2026 industry roundtable, startups described two to three months with some large vendors. We build against a test hotel while you wait, and start the paperwork in the first week.',
         link: {
           label: 'Read about the roundtable',
@@ -875,13 +875,13 @@ export const hospitality: IndustryContent = {
   },
   overview: {
     who: 'Hotels, resorts, restaurants and venues',
-    top: ['Phone and message bookings', 'Room rates and revenue', 'Food waste'],
+    top: ['Phone and message bookings', 'Room rates, revenue', 'Food waste'],
     same: {
       calls: 'Phone and message bookings',
-      docs: 'Daily closing and invoices',
-      early: 'Repairs before they break',
-      plan: 'Planning for busy weeks',
-      data: 'Answers from your data',
+      docs: 'Closing and invoices',
+      early: 'Repairs in good time',
+      plan: 'Busy week planning',
+      data: 'Answers from data',
     },
   },
 };

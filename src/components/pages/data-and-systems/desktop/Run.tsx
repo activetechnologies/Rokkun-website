@@ -7,7 +7,7 @@ const c = content.sections;
 
 export default function Run() {
   return (
-    <HowWeWorkDesktop {...howWeWork}>
+    <HowWeWorkDesktop {...howWeWork} under>
         <div className="notes" data-rv="">{" "}
           <div>
             <h4>{c.run.whatWeNeedFrom}

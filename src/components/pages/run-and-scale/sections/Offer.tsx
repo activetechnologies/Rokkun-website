@@ -62,9 +62,10 @@ function Builds({ items, id }: { items: readonly Item[]; id: string }) {
 export default function Offer({ v }: { v: Layout }) {
   const d = v === 'd';
   const tabs = offerings.map(({ name, title, text, gets, items }, i) => ({
-    name, title, text, gets: [[o.youGet, gets]] as const,
-    points: d ? [] : items.map((x) => x.name),
-    pointsLabel: d ? undefined : b.whatWeBuild,
+    name, title, text,
+    points: d ? gets : items.map((x) => x.name),
+    pointsLabel: d ? o.youGet : b.whatWeBuild,
+    gets: d ? undefined : [[o.youGet, gets]] as const,
     picture: d ? <Builds items={items} id={`builds-${i + 1}`} /> : undefined,
   }));
   return (

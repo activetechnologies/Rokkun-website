@@ -87,7 +87,8 @@ html body .stb-v>.g1{max-width:400px}
 .g1-st li:not(.on),.g3-ag li:not(.on){color:#56627A}
 .g1-ask{background:#EAF0FF}
 .g2-ai,.g2-ok,.m1-n em,.m3-t s.ok{background:#EAF0FF!important;color:#143DB2!important}
-.g2-ok,.m1-n .t-mod{background:#143DB2!important;color:#fff!important}
+.g2-ok{background:#143DB2!important;color:#fff!important}
+.m1-n .t-mod{background:#DAE5FF!important;color:#143DB2!important}
 .g2-dn{opacity:1}
 .m2-ai{background:#EAF0FF}
 .g2-c{background:var(--ds-w)}
