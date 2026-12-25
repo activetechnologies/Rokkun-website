@@ -212,7 +212,7 @@ export const content = {
       aIDraftsCodeTests: "AI drafts code, tests and test cases. A senior engineer sets the acceptance criteria and reviews every change.",
       yoursFromDayOne: "Yours from day one",
       codePromptsTestSets: "Code, prompts, test sets and models live in your accounts. Signed contract to first standup in five business days.",
-      s19: "18",
+      s19: "19",
       yrs: "yrs",
       softwareAndDataEngineering: "software and data engineering",
       s100: "100",

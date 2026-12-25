@@ -52,7 +52,7 @@ export const guide: GuideContent = {
       type: 'stats', id: 'why', chapter: 'Why Rokkun', eyebrow: 'Why Rokkun', title: 'The engineering company behind your AI transformation',
       lead: 'The company that advises you also builds AI products for technology companies. So the plan you get is one that our own engineers would be willing to build and to look after.',
       items: [
-        { value: '18 years', text: 'of software and data engineering' },
+        { value: '19 years', text: 'of software and data engineering' },
         { value: '100+', text: 'engineers, more than 40 of them in AI' },
         { value: '37 months', text: 'average length of an engagement' },
         { value: '9.2 / 10', text: 'rating by our clients' },
