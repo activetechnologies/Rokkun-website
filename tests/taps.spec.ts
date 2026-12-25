@@ -139,3 +139,19 @@ test('the footer on a phone: one group is open at a time', async ({ browser }) =
   await expect(rows.nth(0)).toHaveAttribute('aria-expanded', 'true'); await expect(rows.nth(1)).toHaveAttribute('aria-expanded', 'false');
   await context.close();
 });
+
+/* a busy phone can start a movement a frame late: until then every row stands where it stood, never at its new place for one frame */
+test('the footer on a phone: nothing flashes when the movement starts late', async ({ browser }) => {
+  const context = await browser.newContext(phone), page = await context.newPage();
+  await ready(page, '/privacy-policy');
+  const rows = page.locator('footer .rf-b');
+  await rows.nth(0).click(); await page.waitForTimeout(900);
+  const tops = await rows.nth(1).evaluate((b: HTMLElement) => {
+    b.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const before = b.getBoundingClientRect().top, y = scrollY; b.click();
+    document.getAnimations().filter((a) => a.timeline === document.timeline && !(a instanceof CSSTransition) && !(a instanceof CSSAnimation)).forEach((a) => { a.pause(); a.currentTime = -1; });
+    return [before, b.getBoundingClientRect().top, scrollY - y];
+  });
+  expect(Math.abs(tops[1] - tops[0]), `the row before and after the tap: ${tops.join(', ')}`).toBeLessThan(2);
+  await context.close();
+});
