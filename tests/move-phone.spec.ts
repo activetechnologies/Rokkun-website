@@ -162,6 +162,7 @@ for (const path of paths) test(`${path}: a swipe changes the card, and leaves sc
 });
 
 for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row open at a time, the page does not scroll and the tapped one stays on the screen (motion: ${reducedMotion})`, async ({ browser }) => {
+  test.setTimeout(180_000); /* it waits for every row of four pages */
   const page = await browser.newPage({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true, reducedMotion });
   for (const path of paths) {
     await page.goto(path);
@@ -173,7 +174,7 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row 
         await rows.nth(k).evaluate((e) => window.scrollBy({ top: e.getBoundingClientRect().top - 300, behavior: 'instant' }));
         if (!k) await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 1300); /* the list has arrived */
         const before = await rows.nth(k).evaluate((e) => { const y = scrollY; (e as HTMLElement).click(); return y; });
-        await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 650);
+        await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 900); /* the movement is over (up to .76s) and the copy of the closed row is gone */
         const now = await rows.nth(k).evaluate((e) => ({ top: e.getBoundingClientRect().top, y: scrollY }));
         expect(now.top, 'below the header').toBeGreaterThanOrEqual(79);
         if (now.top > 81) expect(now.y, 'the page did not scroll').toBe(before);

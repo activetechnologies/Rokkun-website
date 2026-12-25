@@ -181,7 +181,7 @@ The picture takes the height that is left; the words keep their size and are nev
 - Only a link is clickable, not the block around it. The white paper panel and the cards of the case studies are the exceptions. Links open in the same window.
 - **Choosing never moves the page:** everything that opens in one place has the height of the tallest. Tabs, phases and choices change on a click or the arrow keys, never by scrolling and never by themselves.
 - Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row.
-- Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Movement starts after the page has loaded, and everything that moves has a still version for people who ask for less motion.
+- Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Accordions have a softer curve of their own, see "Accordions, drawers and taps". Movement starts after the page has loaded, and everything that moves has a still version for people who ask for less motion.
 - Up, Down, Page Up, Page Down, Space, Home and End always scroll the page, also after a click on a tab or the menu.
 - Tests: `hover-lines.spec.ts` measures every line under a link, `hover-room.spec.ts` the room around every hover.
 
@@ -318,11 +318,13 @@ page's other styles or scripts. The words come from the same content file as on 
 - **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
 - **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner follows the finger. With reduced motion nothing moves.
 
-## Accordions, drawers and taps on phones
+## Accordions, drawers and taps
 
 Each of these has one file, for every page.
 
-- **Accordions: `ds/st-rows.js` moves every one,** on the MOVE pages, the homepage, the footer and inside drawers too. A row is a button with `aria-expanded` or a `<summary>`. A page's own script only says open or closed; it never sets a height, scrolls or closes the other rows.
+- **Accordions: `ds/st-rows.js` moves every one,** on computers, tablets and phones, on the MOVE pages, the homepage, the footer and inside drawers too. A row is a button with `aria-expanded` or a `<summary>`. A page's own script only says open or closed; it never sets a height, scrolls or closes the other rows.
+  - **They open and close smoothly, never fast:** curve `cubic-bezier(.36,0,.12,1)`, .52s for a short text up to .76s for a long one. The row starts softly, the text fades in while it is uncovered, and everything below follows at the same pace. The three sheets of What we do on phones use the same curve, .68s.
+  - On a computer, a new accordion is added to the list `WIDE` in that file; tabs and steps beside a picture are not accordions.
   - One row is open at a time in a list.
   - The new places are set at once, then everything glides there. The page does not scroll, unless the tapped row would end up under the header.
   - Short texts of one card (the reasons in Why Rokkun) take the same room, so nothing below the list moves.
@@ -347,7 +349,7 @@ The script moves the page's own parts, never copies them. A new section is added
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. The homepage has only its quiet Get in touch, and Contact has neither, because it is the next step itself.
   Every other page keeps its bar. White papers, the Guides overview and the Case studies overview have none today; Akshay has not decided about these three, so ask before changing them.
 - **A choice never changes the height of the page:** the script makes every panel as tall as the tallest.
-- **One accordion row open at a time,** on every page, the homepage, the footer and inside drawers. Opening one closes the others. See "Accordions, drawers and taps on phones".
+- **One accordion row open at a time,** on every page, the homepage, the footer and inside drawers. Opening one closes the others. See "Accordions, drawers and taps".
 - **Hand gestures,** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px
   and more than twice the way up or down. One element has one swipe: a page's own handler on a block that has the shared one moves two steps at once. It never starts on something that moves sideways itself, on a slider or a form field, within 24px of the edge (there it means "go back"), or while the page is zoomed. A drawer closes with a pull on its top bar.
   A gesture is always an extra: the same thing can be done with a tap.
