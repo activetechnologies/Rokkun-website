@@ -302,7 +302,7 @@ export const content = {
       everySystemIsTested: "Every system is tested with TrustModel before launch, and again after each change.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",

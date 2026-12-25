@@ -464,7 +464,7 @@ export const content = {
       notHandedDownFrom: "Not handed down from a sales team. You meet them before you sign.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       mo: "mo",
