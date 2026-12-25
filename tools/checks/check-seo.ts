@@ -14,7 +14,7 @@ import { routes } from '../../src/config/routes';
 
 const OUT = path.resolve(import.meta.dirname, '../../out');
 const PROD = process.env.SITE_ENV === 'production';
-const SITE = (process.env.SITE_URL ?? 'https://www.rokkun.io').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL ?? 'https://rokkun.io').replace(/\/$/, '');
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
 const warnings: string[] = [];

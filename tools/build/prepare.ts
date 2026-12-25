@@ -15,7 +15,7 @@ import { company, facts } from '../../src/content/site/company';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const SITE_ENV = process.env.SITE_ENV ?? 'staging';
-const SITE_URL = (process.env.SITE_URL ?? 'https://www.rokkun.io').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL ?? 'https://rokkun.io').replace(/\/$/, '');
 const W = (p: string, s: string | Buffer) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
 
 // 1 · navigation
