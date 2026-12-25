@@ -344,7 +344,7 @@ export const content = {
       agentsThatSuggestThe: "Agents that suggest the job, the spare part and the best time, for a person to approve",
       oneLiveViewAcross: "One live view across plants, and customer portals for remote service",
       notSureWhereTo: "Not sure where to start?",
-      wellTellYouWhich: "We'll tell you which piece your first twin needs most. See an example for [manufacturing](industry-manufacturing#use-digital-twin-of-a-machine).",
+      wellTellYouWhich: "We'll tell you which piece your first twin needs most. See an example for [manufacturing](industry-manufacturing#use-digital-twin).",
       dataNotReadyYet: "Data not ready yet?",
       prepareYourDataAnd: "Prepare your data and systems",
       readyToTakeAI: "Ready to take AI live?",

@@ -359,7 +359,7 @@ export const content = {
       alertsWhenAQueue: "Alerts when a queue starts to build",
       weeklyTrackingOfThe: "Weekly tracking of the change against the baseline",
       notSureWhereTo: "Not sure where to start?",
-      wellTellYouWhich: "We'll tell you which workflow and which part your first twin needs most. See an example for [manufacturing](industry-manufacturing#use-digital-twin-of-a-line), [healthcare](industry-healthcare#use-digital-twin-of-a-hospital) or [real estate](industry-real-estate#use-digital-twin-of-a-building).",
+      wellTellYouWhich: "We'll tell you which workflow and which part your first twin needs most. See an example for [manufacturing](industry-manufacturing#use-digital-twin), [healthcare](industry-healthcare#use-digital-twin-of-a-hospital) or [real estate](industry-real-estate#use-digital-twin-of-a-building).",
       dataNotReadyYet: "Data not ready yet?",
       prepareYourDataAnd: "Prepare your data and systems",
       readyToTakeAI: "Ready to take AI live?",

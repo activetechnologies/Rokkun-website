@@ -7,7 +7,7 @@ import { Head, linkHref, MoreLink, Sep } from '../parts';
 
 const Chevron = ({ d }: { d: string }) => <svg viewBox="0 0 16 16" aria-hidden="true"><path d={d} /></svg>;
 
-export default function Founders({ c }: { c: IndustryContent['founders'] }) {
+export default function Founders({ c }: { c: NonNullable<IndustryContent['founders']> }) {
   const s = shared.founders;
   return (
     <section className="sec grey" id="founders">
