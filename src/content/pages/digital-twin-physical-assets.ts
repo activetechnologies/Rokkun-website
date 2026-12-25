@@ -7,8 +7,8 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "Digital twin for physical assets · Rokkun",
-    description: "A digital twin is a live copy of your machines. Cut breakdowns, power and scrap, and test changes first. Start with one machine, where the loss is biggest.",
+    title: "Digital twin for manufacturing in India · Rokkun",
+    description: "Digital twins and predictive maintenance for manufacturers. See wear before it becomes a breakdown, cut power and scrap, and start with just one machine.",
   },
   sections: {
     top: {

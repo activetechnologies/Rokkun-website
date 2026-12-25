@@ -8,7 +8,7 @@ import type { PageContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Build AI-first software · Rokkun",
-    description: "AI has made custom software faster and more affordable. We build AI-first web apps, mobile apps, portals and enterprise systems that fit how you work, and you own all the code and IP.",
+    description: "AI has made custom software faster and more affordable. We build AI-first web apps, mobile apps, portals and enterprise systems, and you own the code and IP.",
   },
   sections: {
     hdr: {

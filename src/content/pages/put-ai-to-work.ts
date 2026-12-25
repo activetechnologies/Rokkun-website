@@ -7,8 +7,8 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "Put AI to work · Rokkun",
-    description: "",
+    title: "Put AI to work: models and agents in live use · Rokkun",
+    description: "We take one AI use case live with a small team and prove it against how the work runs today. Models and agents tested on your real cases, not on a demo.",
   },
   sections: {
     hdr: {

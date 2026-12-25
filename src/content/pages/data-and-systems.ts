@@ -7,8 +7,8 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "Prepare your data and systems · Rokkun",
-    description: "",
+    title: "Prepare your data and systems for AI · Rokkun",
+    description: "We make sure AI can reach your data, trust it and work inside the systems your teams use: data engineering, BI and analytics, and systems integration.",
   },
   sections: {
     hdr: {

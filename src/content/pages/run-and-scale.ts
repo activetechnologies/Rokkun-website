@@ -7,8 +7,8 @@ import type { PageContent } from '@/content/types';
 
 export const content = {
   meta: {
-    title: "Run and scale · Rokkun",
-    description: "",
+    title: "Run and scale AI across your teams · Rokkun",
+    description: "We roll AI out team by team, with governance, an audit trail and improvement after launch. For companies going from one AI use case to many.",
   },
   sections: {
     hdr: {
