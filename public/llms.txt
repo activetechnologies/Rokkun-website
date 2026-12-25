@@ -100,7 +100,7 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 - [Digital twin using existing PLC and machine data](https://rokkun.io/insights/guides/digital-twin-existing-plc-data): Which machine signals help, how to read them safely, when a sensor is still needed, and a readiness check.
 - [Digital twin for UK manufacturers](https://rokkun.io/insights/guides/digital-twin-uk-manufacturers): Prices in pounds, grants and tax relief, security advice, and a payback calculator.
 - [AI implementation cost in India](https://rokkun.io/insights/guides/ai-implementation-cost-india): Price ranges by size of project, monthly running costs, why quotes differ, and a payback calculator.
-- [AI consulting for mid-sized companies in Australia](https://rokkun.io/insights/guides/ai-consulting-australia): Prices in Australian dollars, the privacy rules that apply, state support in Sydney, Melbourne and Brisbane, and how to choose a consultant.
+- [AI consulting for mid-sized companies in Australia](https://rokkun.io/insights/guides/ai-consulting-australia): Prices in Australian dollars, the privacy rules that apply, and how to choose a consultant.
 - [Why AI pilots fail to reach production](https://rokkun.io/insights/guides/ai-pilots-to-production): What the studies really say, five causes, a go-live check, and when to fix, stop or scale.
 
 ## About Rokkun

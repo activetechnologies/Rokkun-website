@@ -4,7 +4,7 @@ import { calcWords, type GuideContent } from './types';
 export const guide: GuideContent = {
   meta: {
     title: 'AI consulting for mid-sized companies in Australia | Rokkun',
-    description: 'AI consulting for mid-sized companies in Australia: what it costs in A$, what to get for it, the new privacy rule, and state support in Sydney, Melbourne and Brisbane.',
+    description: 'AI consulting for mid-sized companies in Australia: prices in A$, the new privacy rule, and what differs in Sydney, Melbourne and Brisbane.',
   },
   need: 'AI',
   hero: {
@@ -94,12 +94,12 @@ export const guide: GuideContent = {
     },
     {
       type: 'table', id: 'cities', chapter: 'Sydney, Melbourne, Brisbane', eyebrow: 'By city', title: 'AI consulting in Sydney, Melbourne and Brisbane: what differs',
-      lead: 'Prices and privacy rules are the same in all three. What changes is the state support you may get, mostly for manufacturers, and the hours you share with a team in India.',
-      head: ['City', 'State support for new technology', 'When it is 9 AM in Bengaluru'], strong: 0,
+      lead: 'The same privacy rules apply in all three. What changes is the state support you may get, mostly for manufacturers, and the hours you share with a team in India.',
+      head: ['City', 'When it is 9 AM in Bengaluru', 'State support for new technology'], strong: 0,
       rows: [
-        { cells: ['Sydney', 'New South Wales plans a second round of its manufacturing technology fund for early 2027, with A$5 million in grants. In the first round, work done outside the state had to be justified, so ask before you choose a supplier', '2:30 PM in summer, 1:30 PM in winter'], sources: [7] },
-        { cells: ['Melbourne', 'Victoria pays for six-week courses, AI and data among them, for staff of manufacturers and builders with fewer than 200 employees. The last round starts in February 2027', '2:30 PM in summer, 1:30 PM in winter'], sources: [8] },
-        { cells: ['Brisbane', 'Queensland ran an AI trial for manufacturers with services worth up to A$250,000 each. It closed on 6 November 2026, so watch for a new round', '1:30 PM all year, because Queensland does not change its clocks'], sources: [9] },
+        { cells: ['Sydney', '2:30 PM in summer, 1:30 PM in winter', 'New South Wales plans a second round of its manufacturing technology fund for early 2027, with A$5 million in grants. In the first round, work done outside the state had to be justified, so ask before you choose a supplier'], sources: [7] },
+        { cells: ['Melbourne', '2:30 PM in summer, 1:30 PM in winter', 'Victoria pays for six-week courses, AI and data among them, for staff of manufacturers and builders with fewer than 200 employees. The last round starts in February 2027'], sources: [8] },
+        { cells: ['Brisbane', '1:30 PM all year, because Queensland does not change its clocks', 'Queensland ran an AI trial for manufacturers with services worth up to A$250,000 each. It closed on 6 November 2026, so watch for a new round'], sources: [9] },
       ],
       note: 'Checked on 25 December 2026. Programmes open and close quickly, so confirm the dates with the state before you plan around one.',
     },
