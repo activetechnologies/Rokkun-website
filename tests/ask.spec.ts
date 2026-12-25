@@ -49,6 +49,8 @@ for (const r of services) {
     expect(ask.x, 'the form stands on the right').toBeGreaterThan(words.x + 400);
     expect(Math.abs(card.w - 1080)).toBeLessThan(2);
     expect(card.h, 'the size of every next step card, or a little more').toBeLessThan(560);
+    const end = await page.evaluate(() => Math.max(...[...document.querySelectorAll('#contact .gd-enq-h *')].map((e) => { const x = document.createRange(); x.selectNodeContents(e); return x.getBoundingClientRect().right; })));
+    expect(end, 'the words end before the form').toBeLessThanOrEqual(ask.x - 32);
     await page.goto('about:blank'); // crossing 981px reloads a page
     await page.setViewportSize(phone);
     await page.goto(r.path);
@@ -75,6 +77,7 @@ for (const path of ['/ai-transformation/ai-strategy', '/tech-startups/ai-enginee
     const button = await open(page), pop = page.locator('.ask-pop'), y = await page.evaluate(() => scrollY);
     await expect(pop.locator('#gdEnqT')).toHaveText(drawer.title);
     await expect(pop.locator('form[data-step="1"] .btn')).toBeInViewport({ ratio: 1 });
+    expect(await pop.locator('form[data-step="1"] .btn').evaluate((b) => getComputedStyle(b).padding), 'the button of every drawer').toBe('0px 6px 0px 20px');
     expect(await pop.locator('.rk-pop-b').evaluate((b) => b.scrollWidth <= b.clientWidth)).toBe(true);
     await page.fill('#gdMsg', 'Half a sentence');
     await page.keyboard.press('Escape');
