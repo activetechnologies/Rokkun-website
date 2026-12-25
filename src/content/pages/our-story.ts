@@ -26,7 +26,7 @@ export const content = {
       bengaluruIndia: "Bengaluru, India",
       s19: "19",
       yearsOf: "years of",
-      engineering: "engineering",
+      engineering: "client success",
       softwareProductAndData: "Software, product and data engineering for clients worldwide, and applied AI in production today.",
       s2008: "2008",
       firstClientProject: "First client project",

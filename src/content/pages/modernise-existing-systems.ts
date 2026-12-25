@@ -411,7 +411,7 @@ export const content = {
       allCodeIPAnd: "All code, IP and documentation handed over. We work with your engineers, not instead of them.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",

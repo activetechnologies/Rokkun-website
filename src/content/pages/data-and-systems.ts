@@ -293,7 +293,7 @@ export const content = {
       documentedPipelinesRunbooksAnd: "Documented pipelines, runbooks and metric definitions your team can run, with support only if you want it.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",
