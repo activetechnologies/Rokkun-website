@@ -330,7 +330,7 @@ export const content = {
       theDataTheAI: "The data, the AI and the platform it runs on, so a problem is traced to its source and fixed.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",

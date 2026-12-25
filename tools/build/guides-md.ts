@@ -4,6 +4,7 @@
  */
 import { routeById, routes } from '../../src/config/routes';
 import { guides } from '../../src/content/guides';
+import { authorOf, byline } from '../../src/content/guides/authors';
 import type { Block, GuideContent } from '../../src/content/guides/types';
 import { currencies } from '../../src/content/guides/currencies';
 import { content as cost, questions } from '../../src/content/pages/guide-digital-twin-cost';
@@ -63,7 +64,7 @@ export function guideMarkdown(id: string, site: string): string {
   return [
     `# ${g.hero.title}`,
     `> ${g.meta.description}`,
-    `Web page: ${link(id)}  \nPublished by [Rokkun](${site}/), an applied AI engineering studio in Bengaluru, India. ${g.hero.facts.map((f) => `${f}.`).join(' ')}`,
+    `Web page: ${link(id)}  \n${byline(authorOf[id]!)}. Published by [Rokkun](${site}/), an applied AI engineering studio in Bengaluru, India. ${g.hero.facts.map((f) => `${f}.`).join(' ')}`,
     g.hero.lead + src(g.hero.leadSource),
     ...g.blocks.flatMap((b) => [`## ${b.title}`, b.lead + src(b.leadSource), ...body(b, link)]),
     `## ${g.faq.title}`,

@@ -18,7 +18,7 @@
 .gd-read{margin-bottom:24px;padding:20px;background:#F1F6FF}
 .gd-read .gd-l{font-size:13px;font-weight:500;color:#4A5872}
 .gd-read [data-e=summary]{max-height:144px;margin-top:4px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;color:#172C50}
-.gd-back{margin-top:8px;padding:4px 0;border:0;background:none;font:500 13px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gd-enq .gd-back:not(#_){margin-top:8px;padding:4px 0;border:0;background:none;font:500 13px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .gd-read [data-e=ask]{margin-top:16px;padding-top:16px;border-top:1px solid rgba(23,44,80,.12)}
 .gd-ans{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .gd-ans:empty{display:none}
@@ -47,6 +47,6 @@ html.v-d body #contact .gd-enq:not(#_) .gd-err{font-weight:500}}
 .ask-pop .gd-read [data-e=summary]{margin-top:4px}
 .ask-pop .gd-enq [data-step="3"] p{margin-top:12px}
 .ask-pop .gd-enq .ask-t{margin-bottom:24px}
-.ask-pop .gd-enq .btn{width:100%;justify-content:space-between}
+.ask-pop .gd-enq .btn:not(#_){width:100%;height:52px;padding:0 6px 0 20px;justify-content:space-between;font:500 16px/1.25 Inter,Arial,sans-serif;white-space:nowrap}
 .ask-pop .gd-enq h3{font:500 24px/1.2 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
 @media (max-width:640px){.gd-fs{grid-template-columns:minmax(0,1fr)}.gd-enq textarea:not(.gd-hp){min-height:172px}}

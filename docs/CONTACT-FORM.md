@@ -1,6 +1,6 @@
 # Contact form
 
-`/contact` is a static page. The form has three server steps in `worker/index.ts`, which Cloudflare runs only for `/api/*`.
+`/contact` is a static page. The form has three server steps in `worker/index.ts`, which Cloudflare runs only for `/api/*`. The jobs on Careers come through the same Worker: [CAREERS.md](CAREERS.md).
 
 | Step | Address | What it does | Without it |
 |---|---|---|---|
@@ -9,7 +9,9 @@
 | Send | `POST /api/enquiry` | Checks the form and hands it to Deskmate, which emails it to Rokkun with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
 
 Applications from `/careers` use the Send step too, with the need `Job application`. The Worker then adds `to` with the address in `CAREERS_INBOX`
-(`wrangler.jsonc`), so Deskmate emails them to HR instead of the enquiries inbox. Deskmate must support `to`.
+(`wrangler.jsonc`), so Deskmate tells HR instead of the enquiries inbox, and `application`: the job's id, the link, the note,
+the fit the matcher showed (or null) and whether to keep the profile. Deskmate saves the application and the CV in Jobs. The message still says the same in words,
+so an older Deskmate can read it too.
 
 Job seekers are recognised from their words or their file and go to Careers with what they wrote. That text stays in their browser tab.
 

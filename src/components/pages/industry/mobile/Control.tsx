@@ -11,7 +11,7 @@ export default function Control({ c }: { c: IndustryContent['control'] }) {
     <section className="sec" id="decides">
       <Sep />
       <div className="wrap">
-        <Head eyebrow={s.eyebrow} heading={s.heading} intro={c.intro} />
+        <Head eyebrow={s.eyebrow} heading={c.heading ?? s.heading} intro={c.intro} />
         <ul className="ib" id="ib">
           {c.rows.map((r, i) => {
             const alone = i === c.rows.length - 1;
