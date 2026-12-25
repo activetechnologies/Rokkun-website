@@ -49,11 +49,12 @@ const withoutMobile = (items: BodyItem[]) => {
  * The phone layout stands in the page itself, so that readers that run no scripts (most AI crawlers) get the full text; the desktop layout
  * waits in a <template>. EARLY runs in the head and names the layout; until the loader runs, a wide screen does not draw the phone layout.
  * The loader then either unwraps the phone layout or takes it out and puts the desktop layout in its place.
+ * A page has one <h1> in its file: postbuild.ts turns the one in the template into <div data-h1>, and the loader turns it back.
  */
 const EARLY = (small: 'm' | 'p') => `document.documentElement.classList.add('v-'+(matchMedia('(max-width:980px)').matches?'${small}':'d'))`;
 const WAIT = '.v-d #rk-vm,.v-d #rk-vp{display:none}';
 const LOADER = `window.RKV=(function(){var mq=matchMedia('(max-width:980px)'),s=document.getElementById('rk-vp')||document.getElementById('rk-vm'),h=document.documentElement,v=h.classList.contains('v-d')?'d':s.id==='rk-vp'?'p':'m';
-if(v==='d'){var t=document.getElementById('rk-vd');s.remove();t.parentNode.insertBefore(t.content.cloneNode(true),t)}else s.replaceWith.apply(s,[].slice.call(s.childNodes));
+if(v==='d'){var t=document.getElementById('rk-vd'),c=t.content.cloneNode(true),a=c.querySelector('[data-h1]'),b;if(a){b=document.createElement('h1');[].forEach.call(a.attributes,function(x){if(x.name!=='data-h1')b.setAttribute(x.name,x.value)});b.append.apply(b,[].slice.call(a.childNodes));a.replaceWith(b)}s.remove();t.parentNode.insertBefore(c,t)}else s.replaceWith.apply(s,[].slice.call(s.childNodes));
 mq.addEventListener('change',function(){location.reload()});
 return {v:v,run:function(){var s=document.currentScript.previousElementSibling;if(!s||s.type!=='text/rk-'+v)return;
 var src=s.getAttribute('src'),id=s.id?' id="'+s.id+'-run"':'';document.write(src?'<script'+id+' src="'+src+'"><\\/script>':'<script'+id+'>'+s.textContent+'<\\/script>')}}})();`;
@@ -130,6 +131,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
           ? <meta name="robots" content="index, follow" />
           : <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />}
         <link rel="canonical" href={url} />
+        {route.parent === 'guides' && <link rel="alternate" type="text/markdown" href={`${url}.md`} />}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Rokkun" />
         <meta property="og:title" content={meta.title} />

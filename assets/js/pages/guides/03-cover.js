@@ -16,16 +16,25 @@
     keep.forEach((n, i) => { const gap = i ? n - keep[i - 1] : 1; if (gap === 2) out.push(n - 1); if (gap > 2) out.push(0); out.push(n); });
     return out;
   }
-  function pages(last) {
+  /* left, which guides these are; right, one joined bar: Previous, the numbers, Next. Phones show "Page 2 of 7" in place of the numbers (the css picks). */
+  function pages(last, total) {
     nav.hidden = last < 2;
-    const step = (to, word, side) => { const b = document.createElement('button'), s = document.createElement('span'); b.type = 'button'; b.className = `gl-step ${side}`; b.dataset.turn = to; b.disabled = to < 1 || to > last; s.textContent = word; b.append(s); return b; };
-    const ol = document.createElement('ol');
+    const make = (tag, cls, text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+    const button = (to, cls, text) => { const b = make('button', cls, text); b.type = 'button'; b.dataset.turn = to; return b; };
+    const step = (to, word, side) => {
+      const b = button(to, `gl-step ${side}`), off = to < 1 || to > last;
+      b.setAttribute('aria-label', word); b.disabled = off;
+      b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>'; b[side === 'on' ? 'prepend' : 'append'](make('span', '', word));
+      return b;
+    };
+    const ol = document.createElement('ol'), bar = make('div', 'gl-bar'), a = (page - 1) * SIZE + 1, b = Math.min(page * SIZE, total);
     numbers(last).forEach(n => {
-      const li = document.createElement('li');
-      if (n) { const b = document.createElement('button'); b.type = 'button'; b.dataset.turn = n; b.textContent = n; b.setAttribute('aria-label', W.page.replace('{n}', n)); if (n === page) b.setAttribute('aria-current', 'page'); li.append(b); } else li.textContent = '…';
+      const li = make('li', '', n ? '' : '…');
+      if (n) { const x = button(n, '', n); x.setAttribute('aria-label', W.page.replace('{n}', n)); if (n === page) x.setAttribute('aria-current', 'page'); li.append(x); }
       ol.append(li);
     });
-    nav.replaceChildren(step(page - 1, W.previous, 'back'), ol, step(page + 1, W.next, 'on'));
+    bar.append(step(page - 1, W.previous, 'back'), ol, make('p', 'gl-at', W.pageOf.replace('{n}', page).replace('{m}', last)), step(page + 1, W.next, 'on'));
+    nav.replaceChildren(make('p', 'gl-range', (a === b ? W.rangeOne : W.range).replace('{a}', a).replace('{b}', b).replace('{n}', total)), bar);
   }
   function apply(moved) {
     const hits = items.filter(x => fits(x, on)), last = Math.max(1, Math.ceil(hits.length / SIZE));
@@ -43,7 +52,7 @@
     });
     count.textContent = hits.length === 1 ? count.dataset.one : count.dataset.many.replace('{n}', hits.length);
     clear.hidden = !Object.values(on).some(Boolean);
-    pages(last);
+    pages(last, hits.length);
     if (!moved) return;
     const s = new URLSearchParams(Object.entries(on).filter(([, v]) => v)); if (page > 1) s.set('page', page);
     try { history.replaceState(null, '', location.pathname + (String(s) ? `?${s}` : '') + location.hash); } catch { /* a preview without an address */ }
