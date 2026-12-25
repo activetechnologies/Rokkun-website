@@ -43,3 +43,13 @@ export const calcWords = {
   net: 'Left after the yearly cost',
   send: 'Send us these numbers',
 };
+
+/** The words of a check that are the same in every guide. */
+export const checkWords = {
+  count: '{n} of {total}',
+  missing: 'What to do next',
+  none: 'Nothing is missing from this list.',
+  send: 'Send us these answers',
+  chip: 'Your answers',
+  caveat: 'Nothing is sent unless you send it to us.',
+};
