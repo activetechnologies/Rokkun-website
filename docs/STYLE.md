@@ -44,6 +44,7 @@ Never bring these back, not even as an option to choose from.
 | Lines | the three-colour line in yellow, aqua and blue, plain lines between sections, plus signs where lines cross |
 | Shape | round corners, 3D, isometric or wireframe drawings, blocks with depth, flow charts, icons on boxes, tabs or buttons |
 | Colour | navy buttons, tabs, tags or cards; a chosen tab filled with blue (the Picker is the one exception); green or orange for a state |
+| Guides page | a grid of small charts and figures, one per guide, with a text link "Read the guide" that gets lost between them |
 | Layout | the lead line beside the headline (the homepage has three exceptions, see "Lead lines"), a headline across the top of a graphic, an empty left column, large outlined numbers |
 | Movement | tabs that change by themselves or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
 | Next step | bars, 3D scenes or line drawings behind the card, extra links in it |
@@ -180,7 +181,7 @@ The picture takes the height that is left; the words keep their size and are nev
 - Only a link is clickable, not the block around it. The white paper panel and the cards of the case studies are the exceptions. Links open in the same window.
 - **Choosing never moves the page:** everything that opens in one place has the height of the tallest. Tabs, phases and choices change on a click or the arrow keys, never by scrolling and never by themselves.
 - Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row.
-- Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Movement starts after the page has loaded, and everything that moves has a still version for people who ask for less motion.
+- Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Accordions have a softer curve of their own, see "Accordions, drawers and taps". Movement starts after the page has loaded, and everything that moves has a still version for people who ask for less motion.
 - Up, Down, Page Up, Page Down, Space, Home and End always scroll the page, also after a click on a tab or the menu.
 - Tests: `hover-lines.spec.ts` measures every line under a link, `hover-room.spec.ts` the room around every hover.
 
@@ -212,7 +213,10 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Behind a graphic:** no colour. Every graphic stands on one white card: 1px navy line at 8%, soft shadow `0 24px 48px -16px rgba(23,44,80,.16)`, 32px inside. Groups inside it, and the sample beside a list, use the near-white `#F7F8FB`. Blue stays for the one thing that matters: the active block, the ticks, the thin line. A picture that fills its own sample screen, such as the press camera in the case studies, stands on the pale sky `#F1F5FF` to `#C3D5FF`, never on solid blue. It never looks like an app: no title bar, tabs, boxed or selected rows, or checkboxes, because visitors click them. Notes beside it are plain names with a thin line for the score.
   - *The one exception, `/insights/case-studies` only:* each project's picture stands on a flat colour that belongs to its sector: `#D5E1FE`, `#D9F0DC`, `#FBE1BD` or `#CDEDF0`; in dark
     `#24489A`, `#155463`, `#4A6BB8` and `#155463`, in the same order. The projects follow one by one, and the picture and the words change sides from row to row.
+- **Guides page (`Overview.tsx` and `Peek.tsx` in `pages/guides`):** one guide per row: label, name 36, one sentence and the button "Read guide" on the left; on the right a piece of the guide itself on the pale sky. The button always stands beside or under the picture, never in it, and is the solid blue one. Above the list the three filters of the case studies, below it numbered pages with six guides each. A new page of guides starts at the top of the list.
 - **A filter row** (Trust and security): the question, the choices and the result are one line, so all are 16px Inter; the question in navy 500, the result in 400.
+- **Currency of a calculator** (`Payback.tsx`): the first row of the form, INR, USD, AUD and EUR as joined names in 16px Inter 500, the chosen one navy over a 2px blue line. A guide
+  in another currency offers its own first. Choosing one converts every amount; the rates are in `src/content/guides/currencies.ts`, and the page shows no date for them.
 - **Questions** are Space Grotesk 400, 20px, on every page on a computer; 17px and weight 500 on phones. Shared in `ds/st-inner.css`.
 - **FAQ, it moves on scroll:** on desktop the headline, the lead line and the link stay in place, 176px from the top, while the questions pass beside them. That column holds nothing else, because it must be at least 200px shorter than the questions or nothing moves. The "right fit" card stands under both, in two columns, as its own block after the questions, so the headline never slides over it. Shared style `ds/st-faq.css`; the standards test measures it. Phones and tablets: one plain column.
 - **Chips** are for short names in a row, such as the tools under "Built with": 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
@@ -275,7 +279,7 @@ Designed for phones (640px and below), not the desktop layout made narrow. Table
 and the phone part of the case studies in `12-page.js`; tested in `tests/home-phone.spec.ts`. The words are the same as on desktop.
 
 - **Sheets and cards** keep their 20px margin. No statement from edge to edge, and no scene that holds the scroll.
-- **Who we are:** as tall as the screen below the header and never held in place: the sentence stands in the middle at its usual size, the facts at the bottom of the screen. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. The blue in the sentence drifts slowly through the words and back while the section is in view, on every screen size; it stands still for people who ask for less motion.
+- **Who we are:** as tall as the screen below the header (`100lvh`, the screen with Safari's bars folded away, because they are gone by the time anyone scrolls here; with `100svh` the next section showed about 80px early) and never held in place: the sentence stands in the middle at its usual size, the facts at the bottom of the screen. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. The blue in the sentence drifts slowly through the words and back while the section is in view, on every screen size; it stands still for people who ask for less motion.
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure.
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
@@ -284,7 +288,7 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Get in touch, no Chapters:** the homepage has no chapter bar. A small, quiet Get in touch stands in the lower right corner, 12px from the edges and 44px high: white, a thin line, navy words. It comes up after the banner,
   steps aside for the footer and turns into the blue button when it is tapped. The same on upright tablets (`QuietTouch.tsx`). It takes the place of the closing next step section, as the chapter bar does elsewhere.
 - **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice. `tests/home-phone.spec.ts` swipes with a real finger.
-- **Who we are:** one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for enterprises and startups." It says one thing: applied AI, outcome-driven.
+- **Who we are:** one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for enterprises and startups." It says one thing: applied AI, outcome-driven. Its background is the sunrise field on every screen in the light theme. Under the drawn field lies the same sunrise as a still CSS gradient (yellow `#FFC44D` from the bottom right, pale blue `#DCE8FF` from the top), never grey, so the section looks the same where the browser cannot draw the field or takes it away.
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
@@ -314,11 +318,13 @@ page's other styles or scripts. The words come from the same content file as on 
 - **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
 - **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner follows the finger. With reduced motion nothing moves.
 
-## Accordions, drawers and taps on phones
+## Accordions, drawers and taps
 
 Each of these has one file, for every page.
 
-- **Accordions: `ds/st-rows.js` moves every one,** on the MOVE pages, the homepage, the footer and inside drawers too. A row is a button with `aria-expanded` or a `<summary>`. A page's own script only says open or closed; it never sets a height, scrolls or closes the other rows.
+- **Accordions: `ds/st-rows.js` moves every one,** on computers, tablets and phones, on the MOVE pages, the homepage, the footer and inside drawers too. A row is a button with `aria-expanded` or a `<summary>`. A page's own script only says open or closed; it never sets a height, scrolls or closes the other rows.
+  - **They open and close smoothly, never fast:** curve `cubic-bezier(.36,0,.12,1)`, .52s for a short text up to .76s for a long one. The row starts softly, the text fades in while it is uncovered, and everything below follows at the same pace. The three sheets of What we do on phones use the same curve, .68s.
+  - On a computer, a new accordion is added to the list `WIDE` in that file; tabs and steps beside a picture are not accordions.
   - One row is open at a time in a list.
   - The new places are set at once, then everything glides there. The page does not scroll, unless the tapped row would end up under the header.
   - Short texts of one card (the reasons in Why Rokkun) take the same room, so nothing below the list moves.
@@ -343,7 +349,7 @@ The script moves the page's own parts, never copies them. A new section is added
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. The homepage has only its quiet Get in touch, and Contact has neither, because it is the next step itself.
   Every other page keeps its bar. White papers, the Guides overview and the Case studies overview have none today; Akshay has not decided about these three, so ask before changing them.
 - **A choice never changes the height of the page:** the script makes every panel as tall as the tallest.
-- **One accordion row open at a time,** on every page, the homepage, the footer and inside drawers. Opening one closes the others. See "Accordions, drawers and taps on phones".
+- **One accordion row open at a time,** on every page, the homepage, the footer and inside drawers. Opening one closes the others. See "Accordions, drawers and taps".
 - **Hand gestures,** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px
   and more than twice the way up or down. One element has one swipe: a page's own handler on a block that has the shared one moves two steps at once. It never starts on something that moves sideways itself, on a slider or a form field, within 24px of the edge (there it means "go back"), or while the page is zoomed. A drawer closes with a pull on its top bar.
   A gesture is always an extra: the same thing can be done with a tap.

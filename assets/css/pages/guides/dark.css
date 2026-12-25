@@ -1,0 +1,2 @@
+/* Guides, dark theme: only what the colour map cannot know (docs/THEME-FILES.md). */
+html[data-theme=dark] body .gl-pic{background:linear-gradient(160deg,#172750,#233E80)}

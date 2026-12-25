@@ -50,6 +50,13 @@ html[data-theme=dark] body .shot-med .shot-photo .shot-code{fill:#8FB0FF}
 /* these last lines have no yellow ground, so their words are light again */
 html[data-theme=dark] body .shot :is(.shot-prop,.shot-checks,.shot-inv,.shot-desk,.shot-pay) .shot-run.shot-run li:last-child b{color:#F1F4FA}
 /* case study pages: the band of the next story stands out from the page, and the + of a row is light enough to see */
+/* the case studies overview: the list stands on the page's own dark blue, and every product on a clear colour, so its dark window stands out. No green or brown at night: both turn muddy */
+html[data-theme=dark] body main section.ks-list.ks-list{background:#0B1120!important}
+html[data-theme=dark] body .ks-pic[data-ground=blue]{background:#24489A}
+html[data-theme=dark] body .ks-pic[data-ground=peach]{background:#4A6BB8}
+html[data-theme=dark] body .ks-pic:is([data-ground=green],[data-ground=aqua]){background:#155463}
+/* the one row that matters on a screen keeps its yellow, in the words: a yellow tint turns brown */
+html[data-theme=dark] body .ks-g .shot .shot-l .hot b{color:#FFDC94}
 html[data-theme=dark] body main section.ks-door.ks-door{background:#1C3166!important}
 html[data-theme=dark] body .ks-rows .ks-rows-x::before,html[data-theme=dark] body .ks-rows .ks-rows-x::after{background:#8FB0FF}
 /* the case studies band is the same blue on every page, clearly lighter than the cards on it */

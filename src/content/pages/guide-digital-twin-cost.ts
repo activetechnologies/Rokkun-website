@@ -88,10 +88,10 @@ export const content = {
     lead: 'Put in your own numbers and the result changes as you type. The ones shown are an example, with a project price from the middle of the range above.',
     fields: [
       { id: 'hours', label: 'Unplanned stops, hours a month', help: 'From the maintenance log of this one machine.', value: 10, step: 1, money: false },
-      { id: 'rate', label: 'Cost of one stopped hour, ₹', help: 'Lost margin, idle wages and scrap. Use margin, not sales, and leave it out if you make up the output later.', value: 40000, step: 1000, money: true },
+      { id: 'rate', label: 'Cost of one stopped hour, {cur}', help: 'Lost margin, idle wages and scrap. Use margin, not sales, and leave it out if you make up the output later.', value: 40000, step: 1000, money: true },
       { id: 'share', label: 'Hours you expect to avoid, %', help: 'Count only stops that gave a warning first. Power cuts and missing material do not count.', value: 30, step: 1, money: false, max: 100 },
-      { id: 'build', label: 'Project cost, ₹', help: 'All of it, with wiring and the shutdown.', value: 2500000, step: 50000, money: true },
-      { id: 'run', label: 'Yearly cost, ₹', help: 'Upkeep, software and hosting.', value: 500000, step: 10000, money: true },
+      { id: 'build', label: 'Project cost, {cur}', help: 'All of it, with wiring and the shutdown.', value: 2500000, step: 50000, money: true },
+      { id: 'run', label: 'Yearly cost, {cur}', help: 'Upkeep, software and hosting.', value: 500000, step: 10000, money: true },
     ],
     /** The results of the example, so that they stand in the page before the script runs. tests/guides.spec.ts compares them with what the script works out. */
     example: { big: '32 months', saved: '₹14.4 lakh', net: '₹9.4 lakh', need: '37% of the stopped hours' },
@@ -108,7 +108,7 @@ export const content = {
       needOver: 'more hours than you lose today',
       send: 'Send us these numbers',
       /** How the numbers read in the enquiry. */
-      sentence: 'From the payback calculator: {hours} stopped hours a month, ₹{rate} an hour, {share}% avoided, project ₹{build}, yearly ₹{run}. Result: {result}.',
+      sentence: 'From the payback calculator: {hours} stopped hours a month, {cur}{rate} an hour, {share}% avoided, project {cur}{build}, yearly {cur}{run}. Result: {result}.',
       caveat: 'Counted from the day the twin is in use, and for avoided stops only. Savings in power or scrap come on top. Nothing is sent unless you send it to us.',
     },
   },

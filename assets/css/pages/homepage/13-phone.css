@@ -1,9 +1,9 @@
 /* The homepage on phones (640px and below), designed for phones on 24 Dec 2026. Tablets and desktop never read this file.
    Only transform and opacity move, so scrolling stays smooth. Behaviour: 18-phone.js and 12-page.js */
 @media (max-width:640px){
-/* Who we are: as tall as the screen below the header, the sentence in the middle, the facts above the chapter bar (Akshay, 25 Dec 2026). Nothing holds the scroll */
+/* Who we are: as tall as the screen below the header, the sentence in the middle, the facts above the chapter bar (Akshay, 25 Dec 2026). Nothing holds the scroll . The height is the screen with Safari's bars folded away (lvh): by the time anyone has scrolled here the bars are gone, and with svh the next section showed 80px early (Akshay, 25 Dec 2026, 5 PM) */
 html .B .say.say{height:auto!important;overflow:hidden}
-html .B .say.say .sb{display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding:0 0 104px}
+html .B .say.say .sb{display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 64px);min-height:calc(100lvh - 64px);padding:0 0 128px}
 html .B .say.say .gr{display:flex;flex-direction:column;flex:1}
 html .B .say.say .a{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 20px}
 .say :is(.s1,.s2) i{will-change:auto;transition:opacity .6s var(--E) calc(var(--i,0)*32ms),transform .8s var(--E) calc(var(--i,0)*32ms)}
@@ -74,7 +74,7 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 /* For tech startups: three sheets on top of each other */
 .tr.stk{display:block;overflow:clip}
 .stk .trt{position:absolute;inset:0 0 auto;padding:0;transform:translate3d(0,var(--y,0),0);-webkit-tap-highlight-color:transparent}
-.stk.ready .trt{transition:transform .62s var(--E)}
+.stk.ready .trt{transition:transform .68s cubic-bezier(.36,0,.12,1)}
 .stk .trn{padding:22px 60px 20px 24px}
 .stk .trl,.stk .trt.on .trl{display:block;padding:4px 24px 24px;animation:none;visibility:hidden;opacity:0;transform:translate3d(0,16px,0)}
 .stk .trt.on .trl{visibility:visible;opacity:1;transform:none}

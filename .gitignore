@@ -2,6 +2,7 @@ node_modules/
 .next/
 out/
 public/_assets/
+public/insights/
 src/generated/
 test-results/
 playwright-report/

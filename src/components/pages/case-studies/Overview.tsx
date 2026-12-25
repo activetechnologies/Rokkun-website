@@ -3,7 +3,7 @@ import { cases, content, first, sectors } from '@/content/pages/case-studies';
 import { offerGroups } from '@/content/pages/case-offers';
 import { href } from '@/lib/href';
 import Arrow from '@/components/pages/contact/single/Arrow';
-import { Card, Contact, Head, offerName } from './parts';
+import { Contact, Head, Project, offerName } from './parts';
 
 const c = content.sections;
 
@@ -46,7 +46,7 @@ export default function Overview() {
           </div>
           <div className="ks-now"><p role="status" id="ks-count" data-many={l.shown} data-one={l.one}>{l.shown.replace('{n}', String(cases.length))}</p><button type="button" className="ks-l" id="ks-clear" hidden><span>{l.clear}</span></button></div>
         </div>
-        <div className="ks-w ks-g">{cases.map((x, i) => <Card key={x.id} x={x} late={i >= first} />)}</div>
+        <div className="ks-w ks-g">{cases.map((x, i) => <Project key={x.id} x={x} odd={i % 2 === 1} late={i >= first} />)}</div>
         <div className="ks-w ks-more"><button type="button" id="ks-more" hidden><span>{l.more.replace('{n}', String(cases.length - first))}</span></button></div>
       </section>
       <Contact t={c.contact} />

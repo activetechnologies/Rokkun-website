@@ -1,7 +1,7 @@
 /**
  * SEO and go-live check on the exported site (out/). Fails the build when a page is missing what search engines and
  * AI crawlers need, or when staging could be indexed.
- *   Every page: one <title> (10 to 70 characters), a description (50+, noted above 160), exactly one <h1> in each layout,
+ *   Every page: one <title> (10 to 70 characters), a description (50+, noted above 160), exactly one <h1>,
  *   lang="en", a canonical URL on the production domain, valid JSON-LD, Open Graph title and URL.
  *   Staging (SITE_ENV not production): every page noindex, robots.txt disallows everything, X-Robots-Tag header set.
  *   Production: no noindex, robots.txt allows crawling and names the sitemap.
@@ -39,12 +39,17 @@ for (const r of routes.filter((x) => x.status !== 'system')) {
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   if (!PROD && !noindex) err(`${r.path}: staging page is indexable (no noindex)`);
   if (PROD && noindex) err(`${r.path}: production page has noindex`);
-  // one h1 per layout. The phone layout stands in the page (readers without scripts get its text), the desktop one in a template
-  const inPage = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  // one h1 in the file; the desktop layout in the template has its own as <div data-h1>, which the loader turns into the h1
+  const count = (re: RegExp, t = html) => (t.match(re) ?? []).length;
+  if (count(/<h1[\s>]/g) !== 1) err(`${r.path}: expected one <h1>, found ${count(/<h1[\s>]/g)}`);
   const tpl = html.match(/<template id="rk-vd">([\s\S]*?)<\/template>/)?.[1];
-  const h1 = (s: string) => (s.match(/<h1[\s>]/g) ?? []).length;
-  const counts = tpl === undefined ? [h1(inPage)] : [h1(tpl) + h1(inPage.replace(/<div id="rk-v[mp]">[\s\S]*?<script id="rk-view">/, '')), h1(inPage)];
-  if (counts.some((c) => c !== 1)) err(`${r.path}: expected one <h1> per layout, found ${counts.join(' / ')}`);
+  if (tpl !== undefined && count(/<div data-h1[\s>]/g, tpl) !== 1) err(`${r.path}: the desktop layout has no main heading (<div data-h1>)`);
+  if (r.parent === 'guides') {
+    const md = read(`${r.path.slice(1)}.md`);
+    if (!md?.startsWith('# ') || /undefined|\[object|\{cur\}/.test(md)) err(`${r.path}: its markdown copy is missing or broken`);
+    if (!html.includes(`<link rel="alternate" type="text/markdown" href="${SITE}${r.path}.md"`)) err(`${r.path}: no link to its markdown copy`);
+    if (!read('llms.txt')?.includes(`${SITE}${r.path}.md`)) err(`${r.path}: llms.txt does not list its markdown copy`);
+  }
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch { err(`${r.path}: JSON-LD does not parse`); }
   }
