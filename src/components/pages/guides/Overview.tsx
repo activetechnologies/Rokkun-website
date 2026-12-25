@@ -52,7 +52,7 @@ export default function Overview() {
           </div>
           <div className="gl-now"><p role="status" data-many={l.shown} data-one={l.one}>{l.shown.replace('{n}', String(c.items.length))}</p><button type="button" hidden><span>{l.clear}</span></button></div>
           <ul className="gl-list">{c.items.map((x) => <Guide key={x.slug} x={x} />)}</ul>
-          <nav className="gl-pages" aria-label={l.pages} data-previous={l.previous} data-next={l.next} data-page={l.page} hidden />
+          <nav className="gl-pages" aria-label={l.pages} data-previous={l.previous} data-next={l.next} data-page={l.page} data-page-of={l.pageOf} data-range={l.range} data-range-one={l.rangeOne} hidden />
         </div>
       </section>
       <Enquiry c={c.enquiry} guide={c.hero.eyebrow} need="" service />
