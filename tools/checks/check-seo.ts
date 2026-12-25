@@ -5,6 +5,7 @@
  *   lang="en", a canonical URL on the production domain, valid JSON-LD, Open Graph title and URL.
  *   Staging (SITE_ENV not production): every page noindex, robots.txt disallows everything, X-Robots-Tag header set.
  *   Production: no noindex, robots.txt allows crawling and names the sitemap.
+ *   _redirects: old addresses lead to live pages and never cover one.
  *   sitemap.xml lists every live route and nothing else; llms.txt exists.
  */
 import fs from 'node:fs';
@@ -61,6 +62,13 @@ for (const r of routes) {
   const u = SITE + (r.path === '/' ? '/' : r.path);
   if (r.status === 'live' && !locs.has(u)) err(`sitemap.xml: missing ${u}`);
   if (r.status !== 'live' && locs.has(u)) err(`sitemap.xml: lists ${r.status} route ${u}`);
+}
+// redirects from the previous site: each leads to a live page, none covers one
+for (const line of (read('_redirects') ?? '').split('\n').filter(Boolean)) {
+  const [from, to] = line.split(' ');
+  if (!routes.some((r) => r.status === 'live' && r.path === to)) err(`_redirects: ${from} leads to ${to}, which is not a live page`);
+  const hit = routes.find((r) => (from.endsWith('*') ? r.path.startsWith(from.slice(0, -1)) : r.path === from));
+  if (hit) err(`_redirects: ${from} would hide the page ${hit.path}`);
 }
 if (!read('llms.txt')) err('llms.txt missing');
 

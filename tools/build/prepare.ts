@@ -2,7 +2,7 @@
  * Runs before `next build` (and `npm run dev`):
  *  1. builds the navigation component from src/content/site/navigation.ts
  *  2. copies assets/ (css, js, ds) to public/_assets with a content hash and writes src/generated/asset-manifest.json
- *  3. writes robots.txt, _headers, sitemap.xml and llms.txt for the build environment (staging blocks all crawling)
+ *  3. writes robots.txt, _headers, _redirects, sitemap.xml and llms.txt for the build environment (staging blocks all crawling)
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -10,6 +10,7 @@ import path from 'node:path';
 import { buildNav } from '../nav/build-nav';
 import { darkSheets } from './dark';
 import { routeById, routes } from '../../src/config/routes';
+import { redirects } from '../../src/config/redirects';
 import { company, facts } from '../../src/content/site/company';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -60,6 +61,9 @@ W(path.join(ROOT, 'public/_headers'), [
   '  Cache-Control: public, max-age=31536000, immutable',
   '',
 ].join('\n'));
+// old addresses: exact ones first, then those that end in * (Cloudflare reads them in this order)
+const moved = Object.entries(redirects).flatMap(([id, from]) => from.map((f) => `${f} ${routeById(id).path} 301`));
+W(path.join(ROOT, 'public/_redirects'), [...moved.filter((l) => !l.includes('*')), ...moved.filter((l) => l.includes('*'))].join('\n') + '\n');
 // no <lastmod>: the build date on every page is not a real change date, and search engines stop trusting such dates
 W(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${live.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 const group = (g: string, title: string) => {
