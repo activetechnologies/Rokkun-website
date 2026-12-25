@@ -132,7 +132,7 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 | Lead line | 18 | 18 | 18 |
 | Sentences, list points, links, the section links under the header | 16 | 16 | 16 |
 | Labels, notes, text in a graphic | 13 | 13 | 13 |
-| Eyebrow, capitals, 2px letter spacing | 12 | 12 | 12 |
+| Eyebrow, capitals, weight 600, 2px letter spacing | 12 | 12 | 12 |
 | Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 (32 in a list of facts) and 13 |
 
 - **Same job, same size.** Every headline with an eyebrow above it is a section headline, also a second one inside a section, such as Rokkun ONICX™. Names in a row of columns are all 24. Key figures are 40, also in a graphic.

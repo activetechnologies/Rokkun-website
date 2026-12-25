@@ -16,7 +16,7 @@ html.v-d body section:is(.st-core,.st-quiet)+.ab-faq::before,html body .ab-hero+
 html body section.ab-band.st-core{background:radial-gradient(60% 75% at 100% 0,#A9CBFF 0,rgba(169,203,255,0) 100%),radial-gradient(55% 70% at 0 100%,#A8E6F2 0,rgba(168,230,242,0) 100%),radial-gradient(55% 65% at 100% 100%,#FFE7AE 0,rgba(255,231,174,0) 100%),radial-gradient(60% 60% at 0 0,#DCE9FF 0,rgba(220,233,255,0) 100%),#E6F1FF!important}
 html body section.ab-band.st-quiet{background:#F1F6FF!important}
 /* headings: small title, headline, lead line, all on one left edge */
-html body .ab-k.eb{display:block;margin:0 0 16px;font:500 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;color:#143DB2}
+html body .ab-k.eb{display:block;margin:0 0 16px;font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:2px;color:#143DB2}
 html body section:not(#contact) .ab-h2.h2{margin:0;font:500 52px/1.12 var(--ab-s);letter-spacing:-.03em;color:#172C50}
 html body .ab-head.st-head{margin-bottom:48px!important}
 html body .ab-tag{padding:6px 10px;border-radius:0;background:#F7F8FB;box-shadow:inset 0 0 0 1px var(--ln)}
@@ -124,3 +124,6 @@ html body section:not(#_):not(#_) .ts-d:hover{background-color:#EAF0FF}}
 html body section:not(#_):not(#_):not(#_) :is(.hwh-c:hover h3,.wcx-c:hover h3,.hwy-st>div:hover b,.os-pr li:hover h3,.ts-inc li:hover b,.la-ways li:hover h3,.la-hp:hover h3,.ct-ot a:hover b,.mvx-t:hover b,.rk-pick [role=tab]:hover :is(b,.t)){transform:translateX(6px)}}
 /* the blue line on a cell, a card or a tab runs from edge to edge (Akshay, 24 Dec 2026) */
 html body section :is(.la-hp,.as-ls li.cur,.obp-seg button,.ppx-aud button,.rk-sw>button,.hm-wl article,.ct-tabs button)::before,html body .rk-sw>button::before,html body section .ts-rg-b button.on::after{left:0!important;right:0!important}
+
+/* the FAQ, as on every other page: the link's words 24px under the lead line (the link itself is 36px tall) */
+@media (min-width:981px){html body .rk-faq.ab-faq .fq-ask.fq-ask{margin-top:16px}}
