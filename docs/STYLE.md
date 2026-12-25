@@ -237,6 +237,9 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Rokkun ONICX™ graphic (`ds/st-graphic.css`):** flat, on the white card. Layers of an earlier step are light blue, layers this step starts are white with a blue edge.
 - **You get:** what the client receives stands directly under the text it belongs to, not at the bottom of the column. Figures such as "60%" stand under the lead line.
 - **Pop-ups:** one frame, `RK.pop`: a pop-up on a computer, a drawer from the bottom at 980px and below.
+- **Cookie question** (`Visits.tsx`, `ds/st-visits.css`): one small white card in the lower right corner, clear of the words of a banner, 24px from the edges and 400px wide; on phones 12px from both sides, and the
+  bars at the foot of the screen wait until it is answered. It never covers the page with a tint or holds the scroll. Name 24 (22 on phones), one short text, the link to the Privacy page, then
+  Decline and Accept as two joined cells of the same size and look, because neither answer may be favoured. Only visitors who must be asked see it ([ANALYTICS.md](ANALYTICS.md)).
 
 ## Dark theme
 
