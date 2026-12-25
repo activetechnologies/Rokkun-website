@@ -102,6 +102,12 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 - [AI implementation cost in India](https://rokkun.io/insights/guides/ai-implementation-cost-india): Price ranges by size of project, monthly running costs, why quotes differ, and a payback calculator.
 - [AI consulting for mid-sized companies in Australia](https://rokkun.io/insights/guides/ai-consulting-australia): Prices in Australian dollars, the privacy rules that apply, and how to choose a consultant.
 - [Why AI pilots fail to reach production](https://rokkun.io/insights/guides/ai-pilots-to-production): What the studies really say, five causes, a go-live check, and when to fix, stop or scale.
+- [Digital twin in manufacturing: types and examples](https://rokkun.io/insights/guides/digital-twin-in-manufacturing): Model, shadow or twin, four types, published results from real plants, and a check whether you need one.
+- [Predictive maintenance in manufacturing](https://rokkun.io/insights/guides/predictive-maintenance-in-manufacturing): Which machines suit it, which sensor sees which fault, prices in India, and a payback calculator.
+- [AI in manufacturing](https://rokkun.io/insights/guides/ai-in-manufacturing): Eight uses, the data each one needs, prices in India, and a check for a first project.
+- [AI agents for business](https://rokkun.io/insights/guides/ai-agents-for-business): Agent or chatbot, six uses, why agents fail, prices in India, and a payback calculator.
+- [RAG or fine-tuning](https://rokkun.io/insights/guides/rag-vs-fine-tuning): Which problem each one solves, prices in India, and a check whether your documents are ready.
+- [What does a forward deployed engineer do?](https://rokkun.io/insights/guides/forward-deployed-engineer): The role compared with others, salaries in India, and a check for founders.
 
 ## About Rokkun
 

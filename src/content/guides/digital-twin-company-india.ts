@@ -91,6 +91,7 @@ export const guide: GuideContent = {
         { name: 'AI for manufacturing', text: 'Use cases in the plant, from inspection to maintenance.', to: 'industry-manufacturing' },
         { name: 'How much does a digital twin cost?', text: 'What each line of a quote pays for, and a payback calculator.', to: 'guide-digital-twin-cost' },
         { name: 'Digital twin using existing PLC and machine data', text: 'Check what your own data can do.', to: 'guide-digital-twin-existing-plc-data' },
+        { name: 'Digital twin in manufacturing: types and examples', text: 'Results from real plants, and a check whether you need one.', to: 'guide-digital-twin-in-manufacturing' },
       ],
     },
   ],
