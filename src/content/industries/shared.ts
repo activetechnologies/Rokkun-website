@@ -4,14 +4,14 @@ export const shared = {
   problem: { eyebrow: 'The problem', help: 'How we help' },
   useCases: {
     eyebrow: 'What we can build for you',
-    intro: 'Choose a team, then a problem you recognise. You’ll see what happens today, what AI takes over and what your people still decide.',
+    intro: 'Choose a team, then a problem you recognise. You’ll see what happens today, what AI takes over, and which decisions your own people still make once the system is running.',
     tabs: 'Your team',
     build: 'We would build',
     sample: 'Sample',
   },
   software: {
     eyebrow: 'The software itself',
-    heading: 'Need the software too? We build that as well.',
+    heading: 'Need the software as well as the AI? We can build that too.',
     note: 'The screens are samples. Not sure whether to keep, improve or replace what you have? We’ll tell you.',
     build: 'How we build new software',
     modernise: 'How we modernise old systems',
@@ -19,14 +19,14 @@ export const shared = {
   },
   control: {
     eyebrow: 'Who stays in control',
-    heading: 'AI prepares the work. Your staff make the decisions.',
+    heading: 'AI prepares the work, and your staff make every decision.',
     ai: 'AI prepares',
     team: 'Your team decides',
     unsure: { title: 'When AI isn’t sure', text: 'It is designed to say so and hand the case to a person, instead of guessing.' },
     why: { title: 'When someone asks why', text: 'You can see what AI suggested, what it was based on and who approved it.' },
   },
   systems: {
-    heading: 'It works with the software you already have.',
+    heading: 'It works with the software that your teams already have.',
     assistant: 'Your AI assistant',
     steps: ['Reads what it needs', 'Prepares the work', 'Waits for approval'],
     note: 'We confirm the rules that apply to you with your legal adviser before we build.',
@@ -35,7 +35,7 @@ export const shared = {
   },
   start: {
     eyebrow: 'How we would start',
-    heading: 'Start with one problem in one place. Then grow.',
+    heading: 'Start with one problem in one place.',
     tabs: 'Your organisation',
     more: 'See How we work',
   },
@@ -79,5 +79,5 @@ export const shared = {
       start: 'How we would start', founders: 'For founders', rokkun: 'Why Rokkun', faq: 'Questions',
     },
   },
-  closing: { eyebrow: 'Your next step', note: 'A 30-minute conversation with a senior engineer. No proposal, no commitment.' },
+  closing: { eyebrow: 'Your next step', note: 'A 30-minute call with a senior engineer. No commitment.' },
 };

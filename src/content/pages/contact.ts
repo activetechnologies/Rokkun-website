@@ -42,8 +42,8 @@ export const content = {
     },
     offices: {
       eyebrow: 'Our offices',
-      title: 'Bengaluru, London and Fremont.',
-      lead: 'Our headquarters are in Bengaluru, India. We work with clients in more than eight countries.',
+      title: 'You can meet our team in Bengaluru, London and Fremont.',
+      lead: 'Our headquarters are in Bengaluru, India, and we also have offices in London and in Fremont. From these three we work with clients in more than eight countries worldwide.',
       hq: 'Headquarters',
       day: 'Day',
       night: 'Night',
@@ -71,8 +71,8 @@ export const offices = [
  * When the partner programme page exists, link `partners` to it in single/Others.tsx. */
 export const others: { id: string; title: string; text: string; need?: string }[] = [
   { id: 'careers', title: 'Work at Rokkun', text: 'See our open roles, and add your CV to find the ones that fit.' },
-  { id: 'partners', title: 'Partner on client projects', text: 'For agencies and consultancies whose clients need AI or software.', need: 'Partnership' },
-  { id: 'investors', title: 'Invest in an idea or a startup', text: 'Tell us what you want to back, including startups we already work with.', need: 'Investment' },
+  { id: 'partners', title: 'Partner on client projects', text: 'For agencies and consultancies whose clients need AI.', need: 'Partnership' },
+  { id: 'investors', title: 'Invest in an idea or a startup', text: 'Tell us what you want to back, or which startups we share.', need: 'Investment' },
 ];
 
 /** Words and rules the page's script uses. */

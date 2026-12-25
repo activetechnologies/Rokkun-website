@@ -30,14 +30,14 @@ export default function Why() {
                 <path d="M40 40H540M40 110H540M40 180H540M40 250H540" />
               </g>
               <path className="aw-ax" d="M40 282H540" />
-              <rect className="aw-zone" x="236" y="28" width="108" height="242" rx="10" />
+              <rect className="aw-zone" x="236" y="40" width="108" height="210" rx="10" />
               <path className="aw-a" d="M40 250 C180 240 240 190 290 150 S430 60 540 50" pathLength="1" />
               <path className="aw-b" d="M40 50 C180 60 240 110 290 150 S430 240 540 250" pathLength="1" />
               <g className="aw-pin">
                 <circle cx="290" cy="150" r="16" className="aw-ring" />
                 <circle cx="290" cy="150" r="6" className="aw-dot" />
               </g>
-              <text className="aw-la" x="540" y="38" textAnchor="end">{"Can carry business-critical risk"}
+              <text className="aw-la" x="540" y="26" textAnchor="end">{"Can carry business-critical risk"}
               </text>
               <text className="aw-lb" x="540" y="274" textAnchor="end">{"Senior attention on your work"}
               </text>
@@ -45,7 +45,7 @@ export default function Why() {
               </text>
               <text className="aw-x" x="540" y="306" textAnchor="end">{"Larger partner"}
               </text>
-              <text className="aw-r" x="290" y="20" textAnchor="middle">{"Rokkun"}
+              <text className="aw-r" x="290" y="66" textAnchor="middle">{"Rokkun"}
               </text>
             </svg>
             <div className="aw-lg" aria-hidden="true">

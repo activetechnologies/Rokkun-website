@@ -18,7 +18,10 @@ function setCh(k) { if (k === cur) return; cur = k; cs.forEach((c, i) => c.class
   if (now) now.textContent = NAMES[k]; if (pg) pg.style.width = ((k + 1) / cs.length * 100) + '%' }
 if (cs.length) { setCh(0);
   const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setCh(cs.indexOf(e.target)) }) }, { rootMargin: '-45% 0px -45% 0px' });
-  cs.forEach(c => io.observe(c)) }
+  cs.forEach(c => io.observe(c));
+  // a quick scroll can jump over the last chapter: once it is above the middle of the screen, the whole stack is lit
+  const last = cs[cs.length - 1];
+  new IntersectionObserver(es => { if (es[0].isIntersecting && last.getBoundingClientRect().bottom < innerHeight * .45) setCh(cs.length - 1) }, { rootMargin: '99999px 0px -45% 0px' }).observe(last) }
 
 /* FAQ: the design-system list (white, no right-fit card) */
 if(window.RK&&RK.faq)RK.faq(document.getElementById('faqList'));

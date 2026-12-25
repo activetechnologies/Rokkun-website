@@ -19,6 +19,7 @@
 .mwg{color:#143DB2;display:inline-flex;align-items:center;gap:8px;font:500 16px/1.5 Inter,Arial,sans-serif}
 .mwg span{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
 .mwg b{font-weight:500;transition:transform .25s}
+@media (min-width:981px){.mwg{display:block}.mwg b{display:inline-block;margin-left:8px}}
 .mwc svg{position:absolute;right:clamp(24px,3vw,40px);bottom:-1.4%;height:48%;width:auto;transition:transform .8s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){.mwc a:hover .mwg span{background-size:100% 1.5px}
 .mwc a:hover .mwg b{transform:translateX(4px)}
