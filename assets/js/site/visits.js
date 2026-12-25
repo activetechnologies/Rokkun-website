@@ -24,8 +24,10 @@
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      // with `set`, before `config`: our property ignores the same settings when `config` carries them (measured 25 Dec 2026)
+      window.gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 34128000, cookie_flags: 'SameSite=Lax;Secure' }); // 13 months
       window.gtag('js', new Date());
-      window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 34128000, cookie_flags: 'SameSite=Lax;Secure' }); // 13 months
+      window.gtag('config', id);
       var s = document.createElement('script');
       s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
       document.head.appendChild(s);

@@ -51,7 +51,8 @@ test('elsewhere it counts by itself, once, without advertising, and Cookie setti
   await expect(card(page)).toHaveCount(0);
   const sent = await page.evaluate(() => (window as unknown as { dataLayer: ArrayLike<unknown>[] }).dataLayer.map((a) => Array.from(a)));
   expect(sent[0]).toEqual(['consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]);
-  expect(sent[2]).toMatchObject(['config', visits.measurementId, { allow_google_signals: false }]);
+  expect(sent[1]).toMatchObject(['set', { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 34128000 }]);
+  expect(sent[3]).toEqual(['config', visits.measurementId]);
   await context.addCookies([{ name: '_ga', value: 'x', url: baseURL! }, { name: '_ga_T7LW13DEK3', value: 'x', url: baseURL! }]);
   const open = page.locator('footer').getByRole('button', { name: visits.settings });
   await open.click();

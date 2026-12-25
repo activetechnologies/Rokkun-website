@@ -16,7 +16,7 @@ could be found, so its numbers start with this one. Staging and previews never c
 - **Elsewhere** counting starts by itself. A browser that sends Global Privacy Control is not counted. If `/api/visit` does not answer, nobody is counted.
 - **Change of mind:** "Cookie settings" in the footer opens the question on every page. Decline stops the counting and removes the `_ga` cookies.
 - **Speed:** Google's script loads on the visitor's first move, or 2.5 seconds after the page. Someone who leaves sooner without a move is not counted.
-- **Advertising** features are off in the script. Leave Google signals off in Google Analytics too, and data retention at 2 months: the Privacy page says so.
+- **Advertising** features are off in the script. They are sent with `gtag('set', …)`, because our property ignores them in `gtag('config', …)`. Leave Google signals off in Google Analytics too, and data retention at 2 months: the Privacy page says so.
 - **See the question on staging:** add `?cookies=ask` to any address.
 
 Change the Privacy page (`src/content/legal/privacy.ts`) in the same pull request as anything here.
