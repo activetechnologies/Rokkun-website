@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact 0f748f6c-2d41-4ba2-a8f5-c519c66d56fa.
  */
-import type { PageContent, StartupOfferContent } from '@/content/types';
+import type { PageContent, StartupOfferContent, ToolArea } from '@/content/types';
 
 export const content = {
   meta: {
@@ -393,3 +393,15 @@ export const offer = {
     { lead: "Need the product around it?", name: "Product and software engineering", to: "product-engineering" },
   ],
 } as const satisfies StartupOfferContent;
+
+/** Technologies on phones: each area with its open source and its commercial tools. */
+export const stack = [
+  { name: "Collect and ingest", text: "Connectors, tracking and change data capture", open: ["Airbyte", "Debezium", "RudderStack", "Singer"], paid: ["Fivetran", "Segment", "AWS DMS"] },
+  { name: "Streaming", text: "Live data, events and real-time processing", open: ["Apache Kafka", "Apache Flink", "Spark Structured Streaming"], paid: ["Redpanda", "Confluent Cloud", "Amazon Kinesis", "Google Pub/Sub"] },
+  { name: "Warehouses and lakehouses", text: "Where all the data lives", open: ["PostgreSQL", "ClickHouse", "DuckDB", "Apache Iceberg", "Delta Lake"], paid: ["Snowflake", "BigQuery", "Databricks", "Amazon Redshift"] },
+  { name: "Transform and orchestrate", text: "Models, jobs and schedules", open: ["dbt", "Apache Airflow", "Dagster", "Prefect", "Apache Spark", "SQLMesh"], paid: ["dbt Cloud"] },
+  { name: "Quality and governance", text: "Tests, lineage, catalogues and access", open: ["Great Expectations", "Soda", "OpenLineage", "DataHub"], paid: ["Monte Carlo", "Unity Catalog"] },
+  { name: "Analytics and BI", text: "Dashboards and analytics inside your product", open: ["Metabase", "Apache Superset", "Cube", "PostHog"], paid: ["Looker", "Power BI", "Tableau"] },
+  { name: "Data for AI and ML", text: "Embeddings, features, labels and experiments", open: ["pgvector", "Weaviate", "Feast", "MLflow", "Label Studio", "Unstructured"], paid: ["Pinecone", "Weights & Biases"] },
+  { name: "Cloud and infrastructure", text: "Where it runs and how it is deployed", open: ["Terraform", "Docker", "Kubernetes"], paid: ["AWS", "Google Cloud", "Azure", "GitHub Actions"] },
+] as const satisfies ToolArea[];
