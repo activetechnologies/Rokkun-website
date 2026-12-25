@@ -314,16 +314,7 @@ var ST=[
 })();
 
 /* ---------------- FAQ (design-system RK.faq) ---------------- */
-if(window.RK&&RK.faq)RK.faq($('#faqList'),[
- ['Do I need AI experience to join?','Not for most roles. Product, data, cloud, QA and design engineers learn to build with AI through our AI builders programme. The AI engineering roles ask for hands-on work with LLMs or machine learning.'],
- ['Is there a coding test?','No puzzles or trick questions. The technical conversation is a real problem from our work, and the build session is pair work with a senior engineer, with AI coding tools welcome.'],
- ['How does the matcher use my CV?','Matching runs in your browser: your text is not sent or saved. The AI second opinion sends your text to an AI model only when you choose it. When you apply, we use your details only for hiring at Rokkun, and keep them for future roles only if you tick the box.'],
- ['Where will I work?','The roles listed are based at our engineering office in Bengaluru, and some include travel to client sites. Ask about working arrangements in your intro call.'],
- ['Will I work with clients in other time zones?','Often. Many teams work with startups and companies in the US, UK, Europe and Asia Pacific, with a daily overlap agreed for each team.'],
- ['Can I apply for more than one role?','Yes. Apply for the closest fit and mention the others in your note. We\u2019ll consider you for every role that fits.'],
- ['Do you hire graduates?','Yes. The graduate engineer role has a structured first year: a client team, a senior engineer to pair with, and the AI builders programme.'],
- ['What if no role fits me today?','Send a general application. An engineer reads it, and we\u2019ll reach out when a role opens that fits.']
-],[['See how you grow','#grow'],['See the five steps','#hire'],null,null,null,['See open roles','#roles'],['See open roles','#roles'],null]);
+if(window.RK&&RK.faq)RK.faq(document.getElementById('faqList'));
 
 
 /* ---------------- closing band: many paths, one team (unique to this page) ---------------- */

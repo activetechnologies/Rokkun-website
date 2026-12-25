@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact bbb8ef47-2c4d-4f21-a125-7905277debde.
  */
-import type { PageContent } from '@/content/types';
+import type { PageContent, Question } from '@/content/types';
 
 export const content = {
   meta: {
@@ -246,3 +246,16 @@ export const content = {
     },
   },
 } as const satisfies PageContent;
+
+/** The questions and answers, drawn by src/components/shared/FaqList.tsx. */
+export const questions: Question[] = [
+  { q: 'Which certifications does Rokkun hold?', a: 'ISO/IEC 27001:2022 for information security and ISO 9001:2015 for quality. Both are issued by an accredited certification body and checked in yearly surveillance audits. We share the certificates and their scope on request.', link: { label: 'See certifications and compliance', to: '#certs' } },
+  { q: 'What is the difference between certified, compliant and aligned?', a: 'Certified means an independent body audited us and issued a certificate. Compliant means our policies, contracts and controls meet a law, such as GDPR. Aligned means we follow a framework’s controls by our own assessment, without an external certificate.', link: { label: 'See what each one covers', to: '#certs' } },
+  { q: 'Will you sign our NDA, DPA or BAA?', a: 'Yes. We sign an NDA before any data is shared, a data processing agreement where we process personal data, and a business associate agreement for US health data.', link: { label: 'See the documents we share', to: '#review' } },
+  { q: 'Where is our data stored, and who can see it?', a: 'In your own accounts and the region you choose, wherever we can. Only the engineers on your project have access, through single sign-on, and you can review or remove it at any time.', link: { label: 'Follow your data', to: '#data' } },
+  { q: 'Do you use our data or code to train AI?', a: 'No. We use approved AI tools under terms that do not train on your data, a senior engineer reviews all AI-written code, and you can limit or switch off AI tools on your project.', link: { label: 'See what happens near AI tools', to: '#data' } },
+  { q: 'Can your team work inside our environment and policies?', a: 'Yes. We can work on your devices or virtual desktops, through your single sign-on, in your repositories and under your security policies.', link: { label: 'Follow your data', to: '#data' } },
+  { q: 'What happens if there is a security incident?', a: 'Our incident team contains it, tells you within the time agreed in your contract and the law, fixes the cause and shares what happened.', link: { label: 'See how we respond', to: '#data' } },
+  { q: 'Can you help our product meet HIPAA, PCI DSS or SOC 2?', a: 'Yes. We design and build to the standard, collect the evidence as we go and work with your auditor. The audit itself is done by an independent firm.', link: { label: 'See Cybersecurity and AI security', to: 'cybersecurity-ai-security' } },
+  { q: 'How do we start a security review with you?', a: 'Pick the documents you need and email the request, or send us your questionnaire. Our security lead answers it with you.', link: { label: 'Request the documents', to: '#review' } },
+];

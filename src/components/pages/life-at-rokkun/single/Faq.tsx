@@ -1,5 +1,6 @@
 /* life-at-rokkun · single · section "faq". Words live in src/content/pages/life-at-rokkun.ts. */
-import { content } from '@/content/pages/life-at-rokkun';
+import { content, questions } from '@/content/pages/life-at-rokkun';
+import FaqList from '@/components/shared/FaqList';
 
 const c = content.sections;
 
@@ -21,7 +22,7 @@ export default function Faq() {
             </b>
           </a>{" "}
         </div>{" "}
-        <div className="fq-list" id="faqList" />{" "}
+        <FaqList items={questions} />{" "}
       </div>{" "}
     </section>
   );
