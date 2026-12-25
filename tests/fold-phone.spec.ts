@@ -195,12 +195,13 @@ for (const [path, width] of [['/tech-startups/qa-engineering', 390], ['/ai-first
     const height = () => card.evaluate((e) => (e as HTMLElement).offsetHeight);
     await expect(tabs).toHaveCount(3);
     const names = await tabs.allTextContents(), tall = await height();
-    for (const [act, k] of [[() => tabs.nth(1).click(), 1], [() => next.click(), 2], [() => next.click(), 0], [() => tabs.nth(0).press('ArrowRight'), 1]] as const) {
+    for (const [act, k] of [[() => tabs.nth(1).click(), 1], [() => (width > 640 ? next : tabs.nth(2)).click(), 2], [() => (width > 640 ? next : tabs.nth(0)).click(), 0], [() => tabs.nth(0).press('ArrowRight'), 1]] as const) {
       await act();
       await expect(tabs.nth(k)).toHaveAttribute('aria-selected', 'true');
       await expect(shown).toHaveCount(1);
       await expect(shown).toHaveAttribute('id', `rkc-m${k}`);
-      await expect(next).toContainText(names[(k + 1) % 3]);
+      if (width > 640) await expect(next).toContainText(names[(k + 1) % 3]);
+      else await expect(next).toBeHidden(); // no room for it: the section fits one screen
       expect(await height()).toBe(tall);
     }
     expect(await tabs.evaluateAll((ts) => ts.filter((t) => { const word = document.createElement('span'); word.style.cssText = 'position:absolute;white-space:nowrap'; t.append(word); const wide = (t.firstChild!.textContent ?? '').split(' ').some((x) => { word.textContent = x; return word.offsetWidth > t.clientWidth; }); word.remove(); return wide; }).length), 'names with a word that does not fit').toBe(0);

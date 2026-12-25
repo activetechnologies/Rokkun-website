@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { agentRun, content, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows } from '@/content/pages/put-ai-to-work';
 import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
 import Shot from '@/components/pages/case-studies/Shot';
+import { pickWords } from '@/content/pages/case-picks';
+import { CaseLead } from '@/components/shared/CaseStudies';
 import { storiesFor } from '@/components/shared/caseStories';
 import LinkedText from '@/components/shared/LinkedText';
 import PaperFeature from '@/components/shared/PaperFeature';
@@ -201,13 +203,15 @@ function Proof() {
   return (
     <Section id="proof">
       <i className="st-arr" aria-hidden="true" />
-      <Head eyebrow={p.caseStudies} title={p.title} lead={p.intro} />
+      <Head eyebrow={p.caseStudies} title={p.title} lead={<CaseLead text={p.intro} short={pickWords.short['put-ai-to-work']} />} />
       <Deck look="names" className="ph-cd" label={p.caseStudies} items={storiesFor('put-ai-to-work').map((x) => ({
         name: x.name, tab: x.name,
         body: (
           <article className="ph-cs">
-            <div className="ph-shot in" aria-hidden="true"><Shot id={x.shot!} /></div>
-            <p className="ph-csr in"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
+            <div className="ph-top in">
+              <div className="ph-shot" aria-hidden="true"><Shot id={x.shot!} /></div>
+              <p className="ph-csr"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
+            </div>
             <h3 className="in">{x.title}</h3>
             <p className="in">{x.text}</p>
             {x.did!.rows.map((r) => <div className="ph-did in" key={r.name}><p className="pk-lb">{x.did!.label}</p><p><b>{r.name}.</b> {r.how}</p></div>)}

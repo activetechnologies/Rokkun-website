@@ -2,6 +2,7 @@
  * The one case study section, used on every page (23 Dec 2026). Takes one to three stories.
  * Desktop: one story card, with tabs under it when there is more than one.
  * Phone and tablet: one story at a time under tabs, with the next one named below it. One story has no tabs and no controls.
+ * From the headline to the end of the card it fits one screen: the picture takes the height that is left (docs/STYLE.md, "Spacing").
  * Styles and behaviour: assets/ds/rk-cases.css and rk-cases.js. A page passes its own words from its content file.
  */
 import type { ComponentType } from 'react';
@@ -25,7 +26,7 @@ export interface CaseStory {
   shot?: ArtId;
   /** Short name: the tab. */
   name: string;
-  /** Industry or client, on the cover and under the tab name. */
+  /** Industry or client, on the cover. */
   client: string;
   /** Text for the empty logo slot, until there is a logo. */
   logo?: string;
@@ -49,6 +50,8 @@ export interface CaseStudiesProps {
   title: string;
   /** May hold links: see LinkedText. */
   intro?: string;
+  /** The lead line on a phone: one line. */
+  short?: string;
   /** One to three. */
   cases: CaseStory[];
   /** Label over the client logos; without it the logos are left out. */
@@ -91,7 +94,7 @@ function Body({ story }: { story: CaseStory }) {
       {story.did && (
         <div className="rkc-d">
           <p>{story.did.label}</p>
-          <ul>{story.did.rows.map((x) => <li key={x.name}><b>{x.name}</b> <span>{x.how}</span></li>)}</ul>
+          <ul>{story.did.rows.map((x) => <li key={x.name}><b>{x.name}.</b> <span>{x.how}</span></li>)}</ul>
         </div>
       )}
       {story.result && (
@@ -122,11 +125,26 @@ function Body({ story }: { story: CaseStory }) {
   );
 }
 
-/** On a phone: the result first, then the story and what we engineered. */
+/** The lead line, by the room there is: whole; its first sentence in a low laptop window (.rkc-mo hides); the short line on a phone (.rkc-so). */
+export function CaseLead({ text, short }: { text: string; short?: string }) {
+  const end = text.indexOf('. ') + 1;
+  const whole = end ? <>{text.slice(0, end)}<span className="rkc-mo">{' '}<LinkedText text={text.slice(end + 1)} /></span></> : <LinkedText text={text} />;
+  return short ? <><span className="rkc-lo">{whole}</span><span className="rkc-so">{short}</span></> : whole;
+}
+
+/** Phone and tablet: the picture and the result; on a phone they stand side by side. */
+function Top({ story }: { story: CaseStory }) {
+  return (
+    <div className="rkc-tp">
+      <Cover story={story} />
+      <p className="rkc-v"><b>{story.result!.value}</b> <span>{story.result!.label}</span></p>
+    </div>
+  );
+}
+
 function Short({ story }: { story: CaseStory }) {
   return (
     <div className="rkc-b">
-      <p className="rkc-v"><b>{story.result!.value}</b> <span>{story.result!.label}</span></p>
       <h3>{story.title}</h3>
       <p className="rkc-t">{story.text}</p>
       {story.did?.rows.map((x) => (
@@ -158,7 +176,7 @@ export function CaseStudiesDesktop(p: CaseStudiesProps) {
             <p className="eb" data-rv="">{p.eyebrow}</p>
             <h2 className="h2" data-rv="">{p.title}</h2>
           </div>
-          {p.intro && <p className={p.studio ? 'st-lead' : undefined} data-rv=""><LinkedText text={p.intro} /></p>}
+          {p.intro && <p className={p.studio ? 'st-lead' : undefined} data-rv=""><CaseLead text={p.intro} /></p>}
         </div>
         <div className="rkc-w" data-rkc="">
           <div className="rkc-st">
@@ -179,9 +197,7 @@ export function CaseStudiesDesktop(p: CaseStudiesProps) {
                   key={story.name} type="button" role="tab" id={`rkc-t${i}`} aria-controls={`rkc-p${i}`}
                   aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}
                 >
-                  <small>{`0${i + 1}`}</small>
                   <b>{story.name}</b>
-                  <span>{story.client}</span>
                   <i aria-hidden="true" />
                 </button>
               ))}
@@ -203,7 +219,7 @@ export function CaseStudiesMobile(p: CaseStudiesProps) {
         <div className="hd">
           <span className="eb rv">{p.eyebrow}</span>
           <h2 className="h2 kt">{p.title}</h2>
-          {p.intro && <p className={p.studio ? 'ld rv st-lead' : 'ld rv'}><LinkedText text={p.intro} /></p>}
+          {p.intro && <p className={p.studio ? 'ld rv st-lead' : 'ld rv'}><CaseLead text={p.intro} short={p.short} /></p>}
         </div>
         <div className="rkc-a">
           <div className="rkc-i" data-rkc-m="">
@@ -223,8 +239,7 @@ export function CaseStudiesMobile(p: CaseStudiesProps) {
                   key={story.name} className={i === 0 ? 'rkc-m on' : 'rkc-m'} id={`rkc-m${i}`}
                   {...(many && { role: 'tabpanel', 'aria-labelledby': `rkc-n${i}`, 'aria-hidden': i > 0 })}
                 >
-                  <Cover story={story} />
-                  {story.result ? <Short story={story} /> : <Body story={story} />}
+                  {story.result ? <><Top story={story} /><Short story={story} /></> : <><Cover story={story} /><Body story={story} /></>}
                 </article>
               ))}
             </div>
