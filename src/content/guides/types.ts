@@ -1,5 +1,6 @@
 /** The shape of a guide (/insights/guides) and of the two overview service pages. A page is a list of blocks; src/components/pages/guides/Guide.tsx draws them in order. */
 import type { PageMeta, Question } from '../types';
+import type { Currency } from './currencies';
 
 interface Head { id: string; /** Its name in the list of chapters on phones. */ chapter: string; eyebrow: string; title: string; lead: string; /** Number of a source, from 1. */ leadSource?: number }
 
@@ -11,9 +12,10 @@ export interface Table extends Head { type: 'table'; head: string[]; strong?: nu
 export interface Flow extends Head { type: 'flow'; items: { name: string; text: string; time?: string }[]; note?: string }
 /** Numbered questions or rules, two columns. */
 export interface Ask extends Head { type: 'ask'; items: { q: string; why: string }[] }
+/** `{cur}` in a label is the sign of the chosen currency, and makes the field an amount of money. */
 export interface Field { id: string; label: string; help: string; value: number; max?: number }
-/** The payback calculator. `example` is what the script works out from the values, so that the page is right before it runs (tests/guides.spec.ts). */
-export interface Calc extends Head { type: 'calc'; currency: 'INR' | 'GBP' | 'AUD'; fields: Field[]; example: Record<'big' | 'saved' | 'net' | 'need', string>; result: Record<'label' | 'months' | 'never' | 'neverText' | 'empty' | 'saved' | 'net' | 'need' | 'needValue' | 'needOver' | 'send' | 'sentence' | 'caveat', string> }
+/** The payback calculator. `currency` is the one its values are in; the visitor can choose another (currencies.ts). `example` is what the script works out from the values, so that the page is right before it runs (tests/guides.spec.ts). */
+export interface Calc extends Head { type: 'calc'; currency: Currency; fields: Field[]; example: Record<'big' | 'saved' | 'net' | 'need', string>; result: Record<'label' | 'months' | 'never' | 'neverText' | 'empty' | 'saved' | 'net' | 'need' | 'needValue' | 'needOver' | 'send' | 'sentence' | 'caveat', string> }
 /** A list to tick. `levels` go from the lowest score up; the first whose `upTo` is not passed is shown. */
 export interface Check extends Head { type: 'check'; items: { text: string; help: string; /** What is missing, when it is not ticked. */ gap: string }[]; levels: { upTo: number; title: string; text: string }[]; count: string; missing: string; none: string; send: string; chip: string; sentence: string; caveat: string }
 export interface Stats extends Head { type: 'stats'; items: { value: string; text: string }[] }

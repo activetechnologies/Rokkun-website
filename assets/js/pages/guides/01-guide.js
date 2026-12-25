@@ -4,19 +4,22 @@ if (document.getElementById('faqList')) RK.faq(document.getElementById('faqList'
   'use strict';
   const box = document.getElementById('gdCalc');
   if (!box) return;
-  const W = JSON.parse(box.dataset.words), rupees = box.dataset.currency === 'INR', sign = { INR: '₹', GBP: '£', AUD: 'A$' }[box.dataset.currency], locale = rupees ? 'en-IN' : 'en-GB', form = box.querySelector('form'), out = k => box.querySelector(`[data-o="${k}"]`);
-  const num = i => { const t = i.value.replace(/[,\s₹£$%A]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(t) ? Math.min(+t, +(i.dataset.max || Infinity)) : NaN; };
+  const W = JSON.parse(box.dataset.words), R = JSON.parse(box.dataset.rates), form = box.querySelector('form'), out = k => box.querySelector(`[data-o="${k}"]`);
+  const fields = [...form.querySelectorAll('input[inputmode]')], amounts = fields.filter(i => i.dataset.money);
+  let cur = box.dataset.currency;
+  const text = n => n.toLocaleString(cur === 'INR' ? 'en-IN' : 'en-GB');
+  const num = i => { const t = i.value.replace(/[,\s₹£€$%AUS]/gi, ''); return /^\d*\.?\d+$|^\d+\.$/.test(t) ? Math.min(+t, +(i.dataset.max || Infinity)) : NaN; };
   const short = n => String(+n.toFixed(n < 10 ? 1 : 0));
   const money = n => {
-    const a = Math.abs(n), s = (n < 0 ? '−' : '') + sign;
-    if (!rupees) return a >= 999500 ? `${s}${+(a / 1e6).toFixed(2)} million` : s + Math.round(a).toLocaleString(locale);
+    const a = Math.abs(n), s = (n < 0 ? '−' : '') + R[cur].sign;
+    if (cur !== 'INR') return a >= 999500 ? `${s}${+(a / 1e6).toFixed(2)} million` : s + text(Math.round(a));
     if (a >= 9995000) return `${s}${+(a / 1e7).toFixed(2)} crore`;
     if (a >= 99950) return `${s}${+(a / 1e5).toFixed(1)} lakh`;
-    return s + Math.round(a).toLocaleString(locale);
+    return s + text(Math.round(a));
   };
   function work() {
     const v = {}; let whole = true;
-    for (const i of form.elements) { v[i.name] = num(i); const bad = Number.isNaN(v[i.name]); if (bad) { i.setAttribute('aria-invalid', 'true'); whole = false; } else i.removeAttribute('aria-invalid'); }
+    for (const i of fields) { v[i.name] = num(i); const bad = Number.isNaN(v[i.name]); if (bad) { i.setAttribute('aria-invalid', 'true'); whole = false; } else i.removeAttribute('aria-invalid'); }
     const why = out('why');
     out('label').hidden = false; why.hidden = true;
     if (!whole) {
@@ -32,10 +35,21 @@ if (document.getElementById('faqList')) RK.faq(document.getElementById('faqList'
     out('big').textContent = W.months.replace('{n}', short(v.build / net * 12));
   }
   /* the numbers as one sentence, for the enquiry form */
-  window.gdNumbers = () => W.sentence.replace(/\{(\w+)\}/g, (m, k) => (k === 'result' ? [out('label').hidden ? '' : W.label, out('big').textContent].join(' ').trim() : form.elements[k].value.trim()));
+  window.gdNumbers = () => W.sentence.replace(/\{(\w+)\}/g, (m, k) => (k === 'cur' ? R[cur].sign : k === 'result' ? [out('label').hidden ? '' : W.label, out('big').textContent].join(' ').trim() : form.elements[k].value.trim()));
   form.addEventListener('submit', e => e.preventDefault());
-  form.addEventListener('input', work);
-  form.addEventListener('change', e => { const n = num(e.target); if (!Number.isNaN(n)) e.target.value = n.toLocaleString(locale); });
+  /* Another currency: every amount is converted from what was last typed, so that changing back brings the same number back. Three figures are enough, such as 26,900. */
+  const typed = new Map(), keep = i => typed.set(i, { n: num(i), cur });
+  amounts.forEach(keep);
+  const change = to => {
+    cur = to;
+    for (const i of amounts) {
+      const t = typed.get(i);
+      if (!Number.isNaN(t.n)) i.value = text(t.cur === cur ? t.n : +(t.n * R[t.cur].rupees / R[cur].rupees).toPrecision(3));
+    }
+    box.querySelectorAll('[data-cur]').forEach(x => { x.textContent = R[cur].sign; });
+  };
+  form.addEventListener('input', e => { if (e.target.name === 'currency') change(e.target.value); else if (typed.has(e.target)) keep(e.target); work(); });
+  form.addEventListener('change', e => { if (e.target.name === 'currency') return; const n = num(e.target); if (!Number.isNaN(n)) e.target.value = text(n); });
   work();
 })();
 (() => {
