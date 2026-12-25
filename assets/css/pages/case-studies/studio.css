@@ -13,9 +13,9 @@
 html body main.ks section .eb{font:600 12px/1.3 Inter,Arial,sans-serif;letter-spacing:2px;color:#143DB2}
 /* a headline without a lead line keeps its place under the small title */
 html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h2:last-child{margin-top:0!important}
-/* column guides from the banner to the last section before the next step */
-@media (min-width:1240px){.ks>section:not(#contact)::before,.ks>section:not(#contact)::after{content:"";position:absolute;z-index:0;top:0;bottom:0;width:1px;background:rgba(23,44,80,.06)}
-.ks>section::before{left:calc(50% - 576px)}.ks-top-w::before{content:"";position:absolute;left:-36px;top:0;bottom:0;width:1px;background:rgba(23,44,80,.06)}.ks>section::after{left:calc(50% + 576px)}}
+/* column guides from the first section below the banner to the last one before the next step, as on every page */
+@media (min-width:1240px){.ks>section:not(#contact,.ks-top)::before,.ks>section:not(#contact,.ks-top)::after{content:"";position:absolute;z-index:0;top:0;bottom:0;width:1px;background:rgba(23,44,80,.06)}
+.ks>section::before{left:calc(50% - 576px)}.ks>section::after{left:calc(50% + 576px)}}
 .ks>section{position:relative;scroll-margin-top:72px}
 
 /* banner: with the filters (overview) or the facts (a story) it fills one screen */

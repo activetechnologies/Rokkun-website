@@ -29,7 +29,7 @@ const tabs = [
 
 export default function Offer({ v }: { v: Layout }) {
   return (
-    <StudioSection v={v} id="offer" core chapter={c.whatWeDo} eyebrow={c.whatWeDo} title={v === 'd' ? c.threeOfferingsTogetherData : c.threeOfferingsTogether} lead={c.weRecommendTheMix2}>
+    <StudioSection v={v} id="offer" core under chapter={c.whatWeDo} eyebrow={c.whatWeDo} title={v === 'd' ? c.threeOfferingsTogetherData : c.threeOfferingsTogether} lead={c.weRecommendTheMix2}>
       <StudioTabs tabs={tabs.map((t) => ({ ...t, pointsLabel: c.weDeliver, href: '/contact' }))} />
       <p className="stb-n">
         <span><b>{c.vendorNeutral}</b> {c.weRecommendThePlatform}</span>

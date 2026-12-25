@@ -231,6 +231,10 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/st-lead.css"
+    },
+    {
+      "kind": "css",
       "src": "ds/st-faq.css",
       "media": "(min-width:981px)"
     },

@@ -218,3 +218,6 @@ html.v-m body #value .src a{background:none;text-decoration:underline;text-under
 .svs li span+em{grid-area:1/2/3/3}}
 html body :is(#top,#contact) a.btn{border-radius:0!important}
 html body #contact a.btn,html body #contact .btn-lb{font-size:16px}
+
+/* desktop: one project with no figures yet, so the card is lower and leaves no empty half */
+@media (min-width:981px){html body #cases .rkc-cv{min-height:300px}}

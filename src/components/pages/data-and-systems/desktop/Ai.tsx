@@ -21,7 +21,7 @@ export default function Ai() {
           <div className="ds-w">
             <p className="eb" data-rv="">{c.builtForAI}</p>
             <h2 className="h2" data-rv="">{c.reportsCanWaitFor}</h2>
-            <p className="rk-lead" data-rv="">{c.aIReadsAndActs}</p>
+            <p className="rk-lead st-lead" data-rv="">{c.aIReadsAndActs}</p>
           </div>
           <div className="cmp2" id="cmp2" data-rv="" data-in="" role="table" aria-label={c.dataBuiltForReports}>
             <div className="c2h" role="row">
