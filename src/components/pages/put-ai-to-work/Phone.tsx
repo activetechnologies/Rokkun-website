@@ -72,7 +72,7 @@ function OfferSection() {
   return (
     <Section id="offer" tone="sky">
       <Head eyebrow={b.whatWeDo} title={b.everyKindOfAI} lead={b.threeOfferingsOneFor} />
-      <Sheets items={items.map((x) => ({ name: x.name, picture: x.picture, body: <Offer title={x.title} text={x.text} label={b.youGet} points={x.points} chips={[[b.builtWith, x.tools.split(' · ')]]} link={x.link}>{x.build}</Offer> }))} />
+      <Sheets items={items.map((x) => ({ name: x.name, body: <Offer picture={x.picture} title={x.title} text={x.text} label={b.youGet} points={x.points} chips={[[b.builtWith, x.tools.split(' · ')]]} link={x.link}>{x.build}</Offer> }))} />
       <div className="pk-tx ph-lk">
         <p><b>{b.modelNeutral}</b> <LinkedText text={b.weWorkWithOpenAI} /></p>
         <p>{b.dataCantLeaveYour}<br /><Go to={href('private-and-sovereign-ai')}>{b.privateAndSovereignAI}</Go></p>

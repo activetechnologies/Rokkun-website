@@ -1,4 +1,4 @@
-/* The software itself: the shared What we build bento, drawn by assets/js/pages/industries/bento.js from the page's data. */
+/* The software itself: the shared What we build bento, drawn by assets/ds/st-bento.js; assets/js/pages/industries/bento.js brings its boxes and samples. */
 import { shared } from '@/content/industries/shared';
 import type { IndustryContent } from '@/content/industries/types';
 import { href } from '@/lib/href';

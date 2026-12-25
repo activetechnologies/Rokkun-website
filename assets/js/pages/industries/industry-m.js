@@ -56,6 +56,8 @@
     function show(k) {
       cur = k; fill(k);
       rows.forEach(function (b, i) { if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      var row = rows[k].closest('.pl-q'); /* on a phone the names stand in one row that moves sideways */
+      row.scrollTo({ left: rows[k].offsetLeft - row.offsetLeft - 20, behavior: still ? 'auto' : 'smooth' });
       box.classList.remove('play'); void box.offsetWidth;
       if (!still) { screen.classList.add('play'); RK.m.swap([screen, head, line]); }
       run();

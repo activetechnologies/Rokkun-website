@@ -110,10 +110,20 @@
   $$('#faq .ft').forEach(f => fit(f, $$('details', f).map(x => [x.querySelector('summary').textContent.trim(), x.querySelector('ul')])));
   $$('#faq .fq-b').forEach(b => { if (!b.querySelector('small')) b.prepend(el('small', 'n', String([...b.parentElement.parentElement.children].indexOf(b.parentElement) + 1).padStart(2, '0'))); });
   $$('#faq .fq2, #faqList, #hmF').forEach(l => { l.classList.add('sf-q'); if (l.children.length > 7) keep(l, 5, W.moreQuestions); });
+  const small = matchMedia('(max-width:640px)').matches;
+  if (small) { /* one screen per section: a lead line keeps its first sentence, the rest is for wider screens */
+    $$(':is(#software,#start,#build,#capabilities,#problem,#feature) .st-lead').forEach(p => {
+      const t = p.childNodes.length === 1 && p.firstChild.nodeType === 3 ? p.textContent.trim() : '', cut = t.search(/[.?!] (?=[A-Z])/) + 1;
+      if (cut > 24) p.replaceChildren(t.slice(0, cut), el('span', 'sf-mo', t.slice(cut)));
+    });
+    $$('#decides .dn').forEach(d => drawer([...d.children], W.unsure));
+    rows($$('#mvp li'), 'h3', { open: 0, even: true });
+  }
   // the technologies stand in a drawer
   $$('.txg-b').forEach(b => b.setAttribute('aria-haspopup', 'dialog'));
-  $$('.stb-p>.stb-c').forEach(c => { const n = $$(':scope>.stb-pl,:scope>ul,:scope>dl', c); if (n.length) drawer(n, W.deliver); });
-  $$('.rcp-i').forEach(l => rows($$(':scope>li', l), 'div>b', { open: 0, even: true }));
+  $$('.stb-p>.stb-c').forEach(c => { const n = $$(':scope>.stb-pl,:scope>ul,:scope>dl', c), v = small && c.closest('#offer') && c.nextElementSibling; if (n.length) drawer(v ? [...n, v] : n, W.deliver); });
+  // Why Rokkun: on a phone the reasons are cards to swipe, so the section fits one screen (st-fit.css)
+  $$('.rcp-i').forEach(l => (small ? swipe(l) : rows($$(':scope>li', l), 'div>b', { open: 0, even: true })));
   // cards of equal weight
   ['#stk', '#wgStk', '#ms6Stk', '#tn5', '#gap .hv', '#lmPh'].forEach(q => swipe($(q)));
   // digital twins

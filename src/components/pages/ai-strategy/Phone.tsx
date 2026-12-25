@@ -167,7 +167,7 @@ function OfferSection() {
   return (
     <Section id="offer" tone="sky">
       <Head eyebrow={o.whatWeDo} title={o.threeOfferingsTogetherA} lead={o.mostClientsTakeAll2} />
-      <Sheets items={t.tabs.map((x, i) => ({ name: x.name, body: <Offer title={x.title} text={x.text} points={x.points} link={x.link} />, picture: pictures[i] }))} />
+      <Sheets items={t.tabs.map((x, i) => ({ name: x.name, body: <Offer title={x.title} text={x.text} points={x.points} picture={pictures[i]} link={x.link} /> }))} />
       <p className="pk-tx"><b>{o.furtherAlong}</b> {o.youMayNeedOne} <Go to="#start">{c.top.findYourStartingPoint}</Go></p>
     </Section>
   );

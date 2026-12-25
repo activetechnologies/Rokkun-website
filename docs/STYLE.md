@@ -154,6 +154,10 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 
 The space around a section never depends on the height of the window. A large component may follow the window's height, but the space above and below it stays, on short laptop
 windows too. `npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
+**One screen per section.** On inner pages a section's main part, such as a panel, a table or a set of boxes, is seen at once: at most 771px on a computer (a window of 900 less the header and the chapter bar), and about 660px on a phone. The space around the section stays.
+When a section is too tall, take these steps in this order: put equal parts side by side; tighten the inside of cards and rows; on a phone, let equal cards move sideways or stand behind a row that opens a drawer. Words keep their size and are never cut.
+Notes and links under the main part may stand below the screen. Long reading runs on: guides, case stories, Privacy, Terms, the questions, and lists people search, such as open jobs. Sizes for all pages: `ds/st-fit.css` (sizes only, never a colour, because the dark theme does not read it). `tests/one-screen.spec.ts` measures it.
+On a phone a lead line keeps its first sentence, or steps aside where the headline already says it, so the first sentence carries what matters.
 **The homepage's case studies fit one screen** on computers, tablets and phones: from the headline to the choices everything is seen at once under the header.
 On phones that is the height Safari leaves with its bars showing, about 660px on an iPhone.
 The picture takes the height that is left; the words keep their size and are never cut, so on a very short window the section runs on. `tests/case-studies.spec.ts` measures it.
@@ -305,7 +309,7 @@ page's other styles or scripts. The words come from the same content file as on 
 - **Banner:** the small title, the headline, one sentence and the button, with room around them, and the next section showing below. No large letter, no step line, no row of the four stages: each made it crowded.
 - **One card, one choice (`Deck`):** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list. All bodies share one place.
 - **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
-- **What we do (`Sheets`):** three sheets on top of each other, one open, its sample below the words. **Longer lists (`Rows`)** open where they stand and everything below glides.
+- **What we do (`Sheets`):** three sheets on top of each other, one open: the question, the answer, and what the client gets, the tools and the sample in one drawer. **Longer lists (`Rows`)** open where they stand and everything below glides.
 - **Save space, the right part for each job (for the whole site):**
   - *Drawer (`Drawers`, `Sheet`)*: long lists, comparisons, large graphics and less important parts stand behind one row and rise from the bottom. A pop-up on desktop is always a drawer on a phone. It is the site's one pop-up frame, `RK.pop`.
   - *Accordion (`Rows`)*: questions and short answers, opened in place. One open at a time: opening one closes the other.
@@ -342,9 +346,9 @@ Each of these has one file, for every page.
 keep their `mobile/` or single layout, and one shared layer shortens it: `ds/st-fold.css` and `ds/st-fold.js`, words in `src/content/site/fold.ts`, tested in `tests/fold-phone.spec.ts`.
 The script moves the page's own parts, never copies them. A new section is added in its list "where each one stands".
 
-- **Rows that open:** reasons, use cases, beliefs, design steps, the sections of Privacy and Terms.
-- **Drawers:** what a service delivers, comparisons, lists for the IT team, and everything a box of What we build says after its first line.
-- **Swipe cards:** the four situations, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
+- **Rows that open:** the reasons on tablets, use cases, beliefs, design steps, the sections of Privacy and Terms.
+- **Drawers:** what a service delivers with its sample screen, comparisons, lists for the IT team, and everything a box of What we build says after its first line.
+- **Swipe cards:** the four situations, the reasons in Why Rokkun on phones, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
 - **What we build:** names in one row, one box, a button that names the next one (`ds/st-bento.js`, "pick").
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. The homepage has only its quiet Get in touch, and Contact has neither, because it is the next step itself.
   Every other page keeps its bar. White papers, the Guides overview and the Case studies overview have none today; Akshay has not decided about these three, so ask before changing them.
@@ -377,7 +381,7 @@ The order and the look of every stage page. AI strategy is the example. A page l
 | Ways to start | one white card, three columns between hairlines, the top row on `#F7F8FB`; names 24 | part of "Where leaders start" |
 | Outcomes | the sample on its white card, what the client leaves with as rows; then the Picker across the full width | the same, stacked |
 | White paper | one wide panel, straight before Why Rokkun | the same, stacked |
-| Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | the same pale blue; the reasons as swipe cards or rows that open, then the facts |
+| Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | the same pale blue; the reasons as swipe cards on phones and rows that open on tablets, then the facts |
 | Questions | headline, lead line and link stay in place left, the questions pass on the right; the fit card below both, in two columns | rows that open |
 | Next step | white card over its flat pattern | left out where the chapter bar or the homepage's button has Get in touch |
 
