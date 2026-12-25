@@ -194,6 +194,7 @@ Text is left aligned. In a side by side section the words are centred on the gra
 The space around a section never depends on the height of the window (Akshay, 25 Dec 2026). A large component may follow the window's height,
 but the 96 above and below it, and the 48 under its headline, stay on short laptop windows too. Only banners and the closing band may differ.
 `npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
+**The homepage's case studies fit one screen** (Akshay, 25 Dec 2026), on computers, tablets and phones: from the headline to the choices everything is seen at once under the header. The picture takes the height that is left; the words keep their size and are never cut, so on a very short window the section runs on. `tests/case-studies.spec.ts` measures it.
 
 ## Shape and depth
 
