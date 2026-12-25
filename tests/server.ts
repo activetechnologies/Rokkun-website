@@ -1,0 +1,12 @@
+/** The exported site for the browser tests, as `serve out` shows it, plus the jobs that Careers asks the server for (tests/fixtures/jobs.json). */
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+// @ts-expect-error -- it comes without types
+import handler from 'serve-handler';
+
+const jobs = `{"jobs":${readFileSync(new URL('./fixtures/jobs.json', import.meta.url), 'utf8')}}`;
+
+createServer((req, res) => {
+  if (req.url === '/api/jobs') res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(jobs);
+  else void handler(req, res, { public: 'out' });
+}).listen(Number(process.env.PORT ?? 4400));

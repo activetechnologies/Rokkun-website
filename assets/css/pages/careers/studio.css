@@ -19,3 +19,12 @@ html body .cr-pn button:is(.p1,.p2,.p3){background:#fff}
 /* the year slider: easy to grab with a thumb */
 @media (max-width:980px){html body #crFyR{height:44px;margin-block:-8px}}
 html.v-d body #join .cr-pn button:not([aria-expanded="true"]) .cr-pn-art{transform:translateY(-104px)} /* a closed panel: its picture stands above "4 benefits" */
+/* the openings: room for the list while it is on its way, a link to a role that is gone, and the invitation when no job is open */
+html body .cr-wait .cr-grid{min-height:960px}
+html body .cr-gone{margin:0 0 24px;padding:16px 24px;background:#F1F6FF;font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
+html body .cr-none{padding:32px;background:#F1F6FF}
+html body .cr-none h3{margin:0;font:500 24px/1.25 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
+html body .cr-none p{max-width:640px;margin:8px 0 24px;font-size:16px;line-height:1.5;color:#4A5872}
+html body .cr-gone[hidden],html body .cr-none[hidden],html body .cr-no :is(.cr-con,.cm-fit,.cr-tools,.cr-grid,.ab-intro,.sf-ask){display:none}
+html body .cr-no .cr-rh{display:block;margin-bottom:48px}
+@media (max-width:980px){html body .cr-none{padding:24px}html body .cr-none h3{font-size:22px}html body .cr-no .cr-rh{margin-bottom:32px}}

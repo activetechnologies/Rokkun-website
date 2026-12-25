@@ -3,13 +3,14 @@
 import { Drawer } from '@/components/shared/AboutDock';
 import { aboutPhone as t } from '@/content/site/about-phone';
 import { content } from '@/content/pages/careers';
+import NoRoles from '../single/NoRoles';
 
 const c = content.sections;
 const levels = [['all', c.roles.allLevels], ['graduate', c.roles.graduate], ['mid', c.roles.mid], ['senior', c.roles.senior], ['lead', c.roles.lead]];
 
 export default function Roles() {
   return (
-    <section className="ab-band" id="roles">
+    <section className="ab-band cr-wait" id="roles">
       <div className="ab-w">
         <div className="ab-head st-head" data-rv="">
           <div>
@@ -37,6 +38,8 @@ export default function Roles() {
             </i>
           </button>
         </div>
+        <p className="cr-gone" id="crGone" role="status" hidden>{c.roles.gone}</p>
+        <NoRoles />
         <div className="cr-tools">
           <div className="cr-fs">{" "}
             <label className="vh" htmlFor="crQ">{c.roles.searchRoles}
