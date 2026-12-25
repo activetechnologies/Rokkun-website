@@ -3,8 +3,8 @@ import type { GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'AI transformation company in India | Rokkun, Bengaluru',
-    description: 'Rokkun is an AI transformation company in Bengaluru, India. We find where AI pays back, prove it on your own cases, build it and keep it running.',
+    title: 'AI transformation and consulting company in India | Rokkun',
+    description: 'Rokkun is an AI transformation and consulting company in Bengaluru. We find where AI pays back, prove it on your own cases, build it and keep it running.',
   },
   need: 'AI',
   hero: {
@@ -84,6 +84,7 @@ export const guide: GuideContent = {
     eyebrow: 'Questions', title: 'Before you contact us', lead: 'Size, price, location, data and time.',
     items: [
       { q: 'What does an AI transformation company do?', a: 'It helps a company change how work is done with AI: choosing the right tasks, preparing data, building and connecting the systems, training people and checking results. A company that only advises leaves the building to you. We do both.' },
+      { q: 'Are you an AI consulting company or an AI development company?', a: 'Both. We work out which task is worth it and what it should bring, and our own engineers then build the system, connect it and keep it running. You can also take only the first part.' },
       { q: 'What size of company do you work with?', a: 'Mostly growing companies that are big enough to have a costly task and small enough to decide quickly. We also build AI for technology start-ups.' },
       { q: 'What does it cost?', a: 'It depends on the task, your data and the systems it connects to. Our cost guide shows the usual ranges in India, and our prices are within them. We confirm a fixed fee for an agreed scope, or work on time and materials.', link: { label: 'See the usual ranges', to: 'guide-ai-implementation-cost-india' } },
       { q: 'How soon will we see a result?', a: 'An AI strategy takes about 4 to 6 weeks. A first use is then built and tested over a few weeks to a few months, depending on scope. You see results on your own cases before it goes live.' },

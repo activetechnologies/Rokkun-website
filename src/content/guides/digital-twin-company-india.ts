@@ -16,7 +16,7 @@ export const guide: GuideContent = {
   },
   blocks: [
     {
-      type: 'table', id: 'build', chapter: 'What we build', eyebrow: 'What we build', title: 'Four kinds of digital twin that we build for companies',
+      type: 'table', id: 'build', chapter: 'What we build', eyebrow: 'Digital twins in manufacturing and operations', title: 'Four kinds of digital twin that we build for companies',
       lead: 'Start with the one whose question costs you most today. They can use the same data connections, so a second twin in the same plant does not have to begin again from nothing.',
       head: ['What we build', 'The question it answers', 'What it runs on'], strong: 0,
       rows: [
