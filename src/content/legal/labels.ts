@@ -2,7 +2,6 @@
 export const labels = {
   kicker: 'Legal',
   updated: 'Last updated',
-  draft: 'Draft for legal review',
   short: 'In short',
   contents: 'On this page',
   what: 'What',

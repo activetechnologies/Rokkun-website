@@ -1,6 +1,6 @@
 /**
  * The one layout for the legal pages: title, "In short", a contents list that follows the reader, and numbered sections.
- * Words live in src/content/legal/. On staging a tag says that the text still needs legal review (facts.legalText).
+ * Words live in src/content/legal/.
  */
 import { Fragment, type ReactNode } from 'react';
 import PageShell from './PageShell';
@@ -8,9 +8,8 @@ import { plan } from './legal.plan';
 import type { LegalBlock, LegalDoc } from '@/content/legal/types';
 import { labels as L } from '@/content/legal/labels';
 import { offices } from '@/content/pages/contact';
-import { company, facts } from '@/content/site/company';
+import { company } from '@/content/site/company';
 import { href } from '@/lib/href';
-import { IS_PRODUCTION } from '@/lib/env';
 
 /** Turns **bold** and [label](route id or https address) into elements. */
 function rich(text: string): ReactNode {
@@ -66,7 +65,6 @@ export default function LegalPage({ routeId, doc }: { routeId: string; doc: Lega
           <p className="ab-lead st-lead">{doc.lead}</p>
           <p className="lg-meta">
             <span>{L.updated} <time dateTime={doc.updated}>{date}</time></span>
-            {!IS_PRODUCTION && facts.legalText.open && <span className="lg-draft">{L.draft}</span>}
           </p>
         </div>
       </section>
