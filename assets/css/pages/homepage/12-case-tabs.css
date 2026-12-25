@@ -61,8 +61,11 @@ html .B .cs .pin .fr,html .B .cs .pin.pin .fr,html .B .cs .cfm.pin .fr{box-shado
 @media (max-width:374px){.pg button,.pg button:first-of-type{padding-inline:6px;font-size:12px;letter-spacing:-.02em}}
 @media (max-width:349px){.pg button,.pg button:first-of-type{padding-inline:4px;letter-spacing:-.04em}}
 @media (prefers-reduced-motion:reduce){.pg *,.pg button,.pin .pg:before,.pg button:before{transition:none!important}}
-/* the homepage is the one page where the case studies stand on white, without the blue band and its arrows (Akshay, 25 Dec 2026).
-   Every other page keeps them: st-inner.css, st-arrows.css */
+/* the blue band and its arrows (st-arrows.css) on phones and tablets, as on every page. On a computer the homepage is the one page
+   where the case studies stand on white, without them (Akshay, 25 Dec 2026) */
+@media (max-width:980px){html body .B>section.cs{background:#E4EDFF}
+.pin .pg{background:#DAE5FF}}
+@media (min-width:981px){.cs .st-arr{display:none}}
 .wyb{display:none}
 @media (max-width:980px){.cfm .fr{touch-action:pan-y pinch-zoom}}
 @media (max-width:640px){.wyb{display:block}}

@@ -113,7 +113,7 @@ White is the default. **Sections no longer alternate.** A page has at most two c
 |---|---|---|---|
 | Core section, exactly one | Sky gradient: `#D4E8FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right | For tech startups | What we do (What we build on the engineering pages) |
 | Quiet section, one at most | Flat pale blue `#F1F6FF` | Insights | Why Rokkun, with the facts |
-| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it, with the slowly moving arrows of the next story on the case study pages behind them (`ds/st-arrows.css`). On white it read as part of the section before it (Akshay, 25 Dec 2026) | white, without the band and the arrows: the one exception (Akshay, 25 Dec 2026). Its tabs stand in the `#EAF0FF` tray | the shared section, on every page |
+| Case studies | Pale blue band `#E4EDFF` from edge to edge, one step stronger than Why Rokkun, white cards on it, with the slowly moving arrows of the next story on the case study pages behind them (`ds/st-arrows.css`). On white it read as part of the section before it (Akshay, 25 Dec 2026) | on phones and tablets the same band and arrows, with its tabs in a `#DAE5FF` tray; on a computer white, without the band and the arrows: the one exception (Akshay, 25 Dec 2026), with its tabs in the `#EAF0FF` tray | the shared section, on every page |
 | Everything else | White | | |
 
 - At least one white section lies between the two coloured ones. The case studies band may stand right before Why Rokkun: it is one step stronger.
