@@ -13,6 +13,8 @@
 .is li.bst::after{background-image:linear-gradient(90deg,#2456DE,#2456DE)}
 .is li:is(.lo,.bst) :is(span,b){color:var(--ink);font-weight:600}
 .is li:not([style]){flex-direction:column}
+/* the result, on phones only: 13-phone.css */
+.rs{display:none}
 /* press */
 .cam{position:relative;flex:1;min-height:0;margin-top:12px;container-type:size}
 .cmi{position:absolute;left:50%;top:50%;width:min(140cqw,142cqh);aspect-ratio:360/290;transform:translate(-50%,-50%)}
