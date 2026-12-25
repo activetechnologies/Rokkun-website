@@ -41,6 +41,7 @@ async function measure(page: Page): Promise<Measured> {
       while (walk.nextNode()) {
         const el = walk.currentNode.parentElement!;
         if (!walk.currentNode.nodeValue!.trim() || el.closest('[aria-hidden="true"], script, style') || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (el.offsetWidth < 2 && el.offsetHeight < 2) continue; // words for screen readers only
         const range = document.createRange();
         range.selectNodeContents(walk.currentNode);
         const r = range.getBoundingClientRect();
