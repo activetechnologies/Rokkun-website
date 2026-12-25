@@ -172,3 +172,15 @@ test('the project in short: three closed rows, one open at a time; the next stor
   await expect(page.locator('#next')).toHaveCSS('background-color', 'rgb(228, 237, 255)');
   await expect(page.locator('#next .btn')).toHaveAttribute('href', /^\/insights\/case-studies\/.+/);
 });
+
+test('case studies stand on the blue band with the arrows on every page except the homepage', async ({ page }) => {
+  for (const [path, id, band] of [['/', 'work', false], ['/tech-startups/qa-engineering', 'cases', true], ['/ai-transformation/put-ai-to-work', 'proof', true]] as const) {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const section = page.locator(`section#${id}:visible`);
+      await expect(section).toHaveCSS('background-color', band ? 'rgb(228, 237, 255)' : 'rgb(255, 255, 255)');
+      await expect(section.locator('.st-arr')).toHaveCount(band ? 1 : 0);
+    }
+  }
+});

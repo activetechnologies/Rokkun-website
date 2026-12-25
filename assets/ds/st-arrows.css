@@ -1,5 +1,5 @@
 /* The pale blue band of other people's stories: slowly moving arrows behind it, the same as behind the next story on the case study pages
-   (Akshay, 25 Dec 2026). Put <i className="st-arr" aria-hidden="true" /> first in the section. Faint behind the words, clearer lower down.
+   (Akshay, 25 Dec 2026). Every page except the homepage, which stays white. Put <i className="st-arr" aria-hidden="true" /> first in the section. Faint behind the words, clearer lower down.
    Dark: st-dark.css. Only a transform moves, so nothing is drawn again for it. */
 section:has(.st-arr){position:relative;isolation:isolate}
 .st-arr{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}

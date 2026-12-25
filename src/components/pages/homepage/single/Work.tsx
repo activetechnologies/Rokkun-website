@@ -14,7 +14,6 @@ const matches = [[c.work.candidate118Name, c.work.match118], [c.work.candidate07
 export default function Work() {
   return (
     <section className="cs" id="work" aria-labelledby="csh">{" "}
-      <i className="st-arr" aria-hidden="true" />
       <div className="csh">
         <div>
           <p className="k">{c.work.caseStudies}
