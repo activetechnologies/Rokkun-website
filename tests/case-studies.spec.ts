@@ -222,3 +222,24 @@ test('homepage: the case studies fit one screen', async ({ browser }) => {
     await page.close();
   }
 });
+
+/* The same on every inner page (Akshay, 25 Dec 2026): from the small title to the end of the card, under the header (64 on phones) and, on a computer, the chapter bar (129) */
+const offerings = [...Object.keys(picks), 'private-and-sovereign-ai'].map((id) => routes.find((r) => r.id === id)!.path);
+for (const [width, height] of [[390, 664], [430, 739], [820, 1180], [1366, 650], [1366, 768], [1440, 900], [1920, 950]] as const) {
+  test(`inner pages: the case studies fit one screen at ${width}x${height}`, async ({ browser }) => {
+    for (const path of offerings) {
+      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+      await page.goto(path, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const size = await page.evaluate(() => {
+        const s = [...document.querySelectorAll<HTMLElement>('section:is(#cases, #proof)')].find((e) => e.offsetHeight)!;
+        const card = s.querySelector('.rkc-w, .rkc-i, .ph-cd')!.getBoundingClientRect(), stage = s.querySelector('.rkc-st, .rkc-ps, .pk-ps')!.getBoundingClientRect();
+        const last = [...s.querySelectorAll('.rkc-b, .ph-cs')].map((b) => b.lastElementChild!.getBoundingClientRect().bottom);
+        return { tall: card.bottom - s.querySelector('.eb')!.getBoundingClientRect().top, cut: last.filter((y) => y > stage.bottom + 1).length };
+      });
+      expect(size.tall, `${path}: height from the small title to the end of the card`).toBeLessThanOrEqual(height - (width > 980 ? 129 : 64) + 4);
+      expect(size.cut, `${path}: stories with cut words`).toBe(0);
+      await page.close();
+    }
+  });
+}

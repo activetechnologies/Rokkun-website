@@ -613,7 +613,26 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .ph-did p+p{margin-top:4px}
 .ph-did b{color:var(--ink)}
 .ph-cs>a{margin-top:auto;padding-top:20px;align-self:flex-start}
-@media (min-width:641px){.ph-shot{height:360px;margin:-24px -32px 0}.ph-cd>.pk-ts .pk-t{font-size:18px}}
+/* one screen, as on every page (rk-cases.css): the picture takes the height that is left */
+.pk-w:has(>.ph-cd){display:flex;flex-direction:column;min-height:min(100vh + 64px,1024px);min-height:min(100svh + 64px,1024px)}
+.ph-cd,.ph-cd>.pk-ps{flex:1}
+.pk-dk.ph-cd{display:flex;flex-direction:column}
+.ph-cs,.ph-top{flex:1;display:flex;flex-direction:column;height:auto}
+.ph-top>.ph-shot{flex:1 1 200px;height:auto;min-height:200px}
+.pk-m .ph-top>.ph-csr{min-height:0}
+@media (min-width:641px){.ph-shot{margin:-24px -32px 0}.ph-cd>.pk-ts .pk-t{font-size:18px}}
+@media (max-width:640px){.pk-hd:has(+.ph-cd)>.st-lead,.ph-cd .ph-did,.pk-m .ph-cd>.pk-nx{display:none}
+.ph-cd>.pk-ts .pk-t{min-height:48px;padding-block:4px}
+.ph-cd>.pk-ps>.pk-p{padding:0 24px 4px}
+.ph-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:104px;margin:0 -24px 16px;border-bottom:1px solid var(--ln)}
+.ph-top>.ph-shot{min-height:104px;margin:0;border:0}
+.ph-top .shot{justify-content:flex-start}
+.ph-top .shot{zoom:.7}
+.ph-top .shot>*{flex:none;width:264px;margin:20px 0 0 20px}
+.ph-top .shot-h span{display:none}
+.pk-m .ph-top>.ph-csr{align-self:center;margin:0;padding:8px 16px;border:0;line-height:1.4}
+.ph-csr b{margin-bottom:4px;font-size:28px}
+.ph-cs>a{min-height:44px;padding-top:0}}
 @media (max-width:359px){.ph-shot{margin-inline:-20px}.ph-cd>.pk-ts .pk-t{padding-inline:0;font-size:13px}}
 
 /* Run and scale */
