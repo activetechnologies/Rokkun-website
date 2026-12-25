@@ -84,7 +84,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'More detail', eyebrow: 'More detail', title: 'Look closer: our digital twin services, guides and industries', lead: 'These pages go into the detail behind this overview. If you want a budget first, begin with the cost guide. If you want to know what your data can do, take the readiness check.',
+      type: 'links', id: 'next', chapter: 'More detail', eyebrow: 'More detail', title: 'Look closer: our digital twin services, guides and industries', lead: 'If you want a budget first, begin with the cost guide. If you want to know what your data can do, take the readiness check.',
       items: [
         { name: 'Digital twins for physical assets', text: 'Machines, lines and utilities.', to: 'digital-twin-physical-assets' },
         { name: 'Digital twins for operations', text: 'Production, stock, deliveries and planning.', to: 'digital-twin-operations' },
@@ -96,7 +96,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Before you contact us', lead: 'Industries, location, data and time.',
+    eyebrow: 'Questions', title: 'Before you contact us',
     items: [
       { q: 'Which industries do you build digital twins for?', a: 'Mainly manufacturing, from moulding and machining to process plants. Utilities such as compressors, chillers and pumps are a common start in any plant. Twins of operations also fit distribution and logistics.' },
       { q: 'Do you work outside Bengaluru?', a: 'Yes. Most of the work is done remotely, and we plan visits for the survey and going live anywhere in India, the UAE and Saudi Arabia. Travel is agreed with you before it is booked.' },

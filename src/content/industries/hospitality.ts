@@ -14,7 +14,6 @@ export const hospitality: IndustryContent = {
   },
   problem: {
     heading: 'Routine work keeps your team away from the guests they serve.',
-    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Housekeeping',

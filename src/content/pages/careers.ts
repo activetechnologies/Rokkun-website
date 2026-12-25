@@ -51,7 +51,7 @@ export const content = {
     join: {
       benefits: "Benefits",
       whatYouGetWhen: "What you and your family get when you join our team at Rokkun.",
-      careForYouAnd: "You get care for you and your family, time and money to keep learning, and work that people around the world use. Here is what that means in practice, benefit by benefit.",
+      careForYouAnd: "You get care for you and your family, time and money to keep learning, and work that people around the world use.",
     },
     hire: {
       howWeHire: "How we hire",
@@ -84,7 +84,6 @@ export const content = {
     faq: {
       questionsCandidatesAsk: "Questions candidates ask",
       beforeYouApply: "Before you apply.",
-      straightAnswersToWhat: "Straight answers to what candidates ask before they apply.",
       stillHaveAQuestion: "Still have a question? Get in touch",
     },
     contact: {

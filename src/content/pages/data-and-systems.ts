@@ -158,7 +158,7 @@ export const content = {
       weRecommendThePlatform: "We recommend the platform that fits your workloads and running cost, on AWS, Google Cloud or Microsoft Azure.",
       buildAIFirstSoftware: "Build AI-first software",
       moderniseExistingSystems: "Modernise existing systems",
-      weRecommendTheMix2: "We map your data and systems first, then recommend the mix your first use case needs. Pick one of the three to see what we deliver and what your team keeps at the end.",
+      weRecommendTheMix2: "We map your data and systems first, then recommend the mix your first use case needs.",
       sampleRunIllustrative: "Sample run · Illustrative",
       weConnectYourSources: "We connect your sources into one governed platform, so AI works from data that is complete, current and traceable.",
       snowflake: "Snowflake",
@@ -317,7 +317,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouStart: "Before you start.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       aFirstAIUse: "A first AI use case has been chosen",
       dataOwnersCanGive: "Data owners can give time and access",

@@ -14,8 +14,6 @@ export default function Numbers() {
             <h2 className="ab-h2 h2">{c.numbers.aRecordBuiltOne}
             </h2>
           </div>
-          <p className="ab-intro st-lead">{c.numbers.steadyGrowthLongRelationships}
-          </p>
         </div>{" "}
         <div className="os-rec">{" "}
           <div className="rc-y" data-rv="">{" "}

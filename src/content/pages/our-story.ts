@@ -21,7 +21,6 @@ export const content = {
     numbers: {
       inNumbers: "In numbers",
       aRecordBuiltOne: "A record that we have built with care, one client at a time.",
-      steadyGrowthLongRelationships: "Steady growth, long relationships and a team that keeps on learning. These are the figures we hold ourselves to, and the ones we would want to know if we were choosing.",
       since2008: "Since 2008",
       bengaluruIndia: "Bengaluru, India",
       s19: "19",
@@ -68,7 +67,6 @@ export const content = {
     story: {
       howWeGotHere: "How we got here",
       everyChapterAddedA: "Every chapter of our story added a layer we still build on.",
-      eachStageOfOur: "Each stage of our work left us with skills that we still use on every project today. Scroll through the story, chapter by chapter, and watch the stack grow as you read.",
       whatWeBuildOn: "What we build on",
       webProducts: "Web products",
       appliedAI: "Applied AI",
@@ -212,7 +210,6 @@ export const content = {
     faq: {
       questionsAboutRokkun: "Questions about Rokkun",
       beforeWeMeet: "Before we meet.",
-      straightAnswersToWhat: "Straight answers to what leaders ask about us before a first call.",
       stillHaveAQuestion: "Still have a question? Get in touch",
     },
     contact: {

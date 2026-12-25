@@ -114,7 +114,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common questions on the role', lead: 'Skills, remote work, timing, targets and ownership.',
+    eyebrow: 'Questions', title: 'Common questions on the role',
     items: [
       { q: 'Which skills does a forward deployed engineer need?', a: 'Solid coding, usually in Python or TypeScript, cloud and data connections, and today some experience with AI models. The rarer half is about people: asking good questions, saying no politely, and explaining a delay to someone who is not technical.' },
       { q: 'Can the work be done remotely?', a: 'A large part of it. Set-up, connectors and tests work well from a distance if the customer gives access. Plan visits for the start, for the first days of use and for difficult meetings. Some customers, such as banks, may insist on more.' },

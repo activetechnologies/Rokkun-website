@@ -6,8 +6,10 @@ html body .st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) *{font:inheri
 /* directly under the headline, on its left edge: 24px on desktop, 16px on phones and tablets. .st-head: a heading row that holds both.
    --down: the space under it, where the next thing brings none of its own */
 html body .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f){display:block!important;width:auto!important;max-width:none!important}
-html body :is(h1,h2)+.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f),html body .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)>:last-child{max-width:760px!important;margin:16px 0 var(--down,0)!important;padding:0!important}
-@media (min-width:981px){html body :is(h1,h2)+.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f),html body .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)>:last-child{margin-top:24px!important}}
+html body :is(h1,h2)+.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f),html body .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)>:last-child:not(h2,h3,:has(h2,h3)){max-width:760px!important;margin:16px 0 var(--down,0)!important;padding:0!important}
+@media (min-width:981px){html body :is(h1,h2)+.st-lead:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f),html body .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)>:last-child:not(h2,h3,:has(h2,h3)){margin-top:24px!important}}
+/* a head without a lead line: the headline keeps its own width and its distance to the small title */
+html body .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f)>:last-child:is(h2,h3,:has(h2,h3)){margin-bottom:var(--down,0)!important}
 /* next step: above the button, level with the top of the headline */
 @media (min-width:981px){html.v-d body #contact.close .nxc .nxc-t.st-lead{margin:30px 0 24px}}
 /* section headlines: 52px on desktop (each page's base), 40px on small laptops, never wider than the lead line (last rule below) */

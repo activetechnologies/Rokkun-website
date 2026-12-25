@@ -30,7 +30,7 @@ export interface GuideContent {
   need: string;
   hero: { eyebrow: string; title: string; lead: string; leadSource?: number; button: string; facts: string[] };
   blocks: Block[];
-  faq: { eyebrow: string; title: string; lead: string; items: Question[] };
+  faq: { eyebrow: string; title: string; items: Question[] };
   sources?: { eyebrow: string; title: string; lead: string; items: { by: string; what: string }[] };
   enquiry: { title: string; text: string; question: string; example: string };
 }
