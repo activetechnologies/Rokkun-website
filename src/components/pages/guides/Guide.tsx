@@ -5,6 +5,7 @@ import FaqList from '@/components/shared/FaqList';
 import Arrow from '@/components/pages/contact/single/Arrow';
 import type { Ask as AskBlock, Bars as BarsBlock, Block, Flow, GuideContent, Links, Stats, Table } from '@/content/guides/types';
 import type { Question } from '@/content/types';
+import { byline, type Author } from '@/content/guides/authors';
 import { href } from '@/lib/href';
 import Check from './Check';
 import Enquiry from './Enquiry';
@@ -17,7 +18,7 @@ function Sec({ c, sep, children }: { c: Heading & { id: string }; sep?: boolean;
   return <section className="sec" id={c.id}>{sep && <div className="sep" />}<div className="ab-w"><Head c={c} />{children}</div></section>;
 }
 
-export function Hero({ c }: { c: GuideContent['hero'] }) {
+export function Hero({ c, author }: { c: GuideContent['hero']; author?: Author }) {
   return (
     <section className="gd-hero" id="top">
       <div className="st-drift" />
@@ -26,7 +27,7 @@ export function Hero({ c }: { c: GuideContent['hero'] }) {
         <h1>{c.title}</h1>
         <p className="rk-lead st-lead">{c.lead}{c.leadSource && <Src n={c.leadSource} />}</p>
         <a href="#enquiry" className="btn"><span className="btn-lb">{c.button}</span><Arrow /></a>
-        <ul>{c.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+        <ul>{author && <li>{byline(author)}</li>}{c.facts.map((f) => <li key={f}>{f}</li>)}</ul>
       </div>
     </section>
   );
@@ -143,10 +144,10 @@ function Draw({ c, sep }: { c: Block; sep: boolean }) {
 /** Tools stand on a tinted section of their own, so no line is drawn before or after them. */
 const tool = (b?: Block) => b?.type === 'calc' || b?.type === 'check';
 
-export default function Guide({ c, service }: { c: GuideContent; /** A service page, which the enquiry email should not call a guide. */ service?: boolean }) {
+export default function Guide({ c, author, service }: { c: GuideContent; author?: Author; /** A service page, which the enquiry email should not call a guide. */ service?: boolean }) {
   return (
     <main id="main">
-      <Hero c={c.hero} />
+      <Hero c={c.hero} author={author} />
       {c.blocks.map((b, i) => <Draw key={b.id} c={b} sep={i > 0 && !tool(c.blocks[i - 1])} />)}
       <Faq c={c.faq} items={c.faq.items} />
       {c.sources && <Sources c={c.sources} />}
