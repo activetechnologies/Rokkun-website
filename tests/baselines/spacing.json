@@ -295,8 +295,7 @@
     "why": [64,64,64,88],
     "fit": [64,64,64,87],
     "next": [64,64,64,89],
-    "faq": [64,64,64,81],
-    "enquiry": [64,64,96,111]
+    "faq": [64,64,64,81]
   },
   "/ai-transformation/company-in-india tablet": {
     "top": [136,56,136,59],
@@ -306,8 +305,7 @@
     "why": [64,64,64,88],
     "fit": [64,64,64,87],
     "next": [64,64,64,91],
-    "faq": [72,72,72,91],
-    "enquiry": [64,64,104,119]
+    "faq": [72,72,72,91]
   },
   "/ai-transformation/prepare-your-data-and-systems desktop": {
     "top": [72,0,296,241],
@@ -519,8 +517,7 @@
     "why": [64,64,64,88],
     "choose": [64,64,64,88],
     "next": [64,64,64,89],
-    "faq": [64,64,64,83],
-    "enquiry": [64,64,96,111]
+    "faq": [64,64,64,83]
   },
   "/digital-twins/company-in-india tablet": {
     "top": [136,56,136,59],
@@ -531,8 +528,7 @@
     "why": [64,64,64,88],
     "choose": [64,64,64,92],
     "next": [64,64,64,90],
-    "faq": [72,72,72,91],
-    "enquiry": [64,64,104,119]
+    "faq": [72,72,72,91]
   },
   "/digital-twins/operations desktop": {
     "top": [72,0,296,241],
@@ -2342,8 +2338,7 @@
     "payback": [64,64,64,91],
     "next": [64,64,64,89],
     "faq": [64,64,64,81],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-agents-for-business tablet": {
     "top": [136,56,136,59],
@@ -2355,8 +2350,7 @@
     "payback": [64,64,64,107],
     "next": [64,64,64,89],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-consulting-australia desktop": {
     "top": [176,80,176,83],
@@ -2385,8 +2379,7 @@
     "quote": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,64,81],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-consulting-australia tablet": {
     "top": [136,56,136,59],
@@ -2400,8 +2393,7 @@
     "quote": [64,64,64,92],
     "next": [64,64,64,93],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-implementation-cost-india desktop": {
     "top": [176,80,176,83],
@@ -2426,8 +2418,7 @@
     "quote": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,64,83],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-implementation-cost-india tablet": {
     "top": [136,56,136,59],
@@ -2439,8 +2430,7 @@
     "quote": [64,64,64,92],
     "next": [64,64,64,90],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-in-manufacturing desktop": {
     "top": [176,80,176,83],
@@ -2465,8 +2455,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,89],
     "faq": [64,64,64,81],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-in-manufacturing tablet": {
     "top": [136,56,136,59],
@@ -2478,8 +2467,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,90],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-pilots-to-production desktop": {
     "top": [176,80,176,83],
@@ -2504,8 +2492,7 @@
     "next-pilot": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,64,83],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/ai-pilots-to-production tablet": {
     "top": [136,56,136,59],
@@ -2517,8 +2504,7 @@
     "next-pilot": [64,64,64,92],
     "next": [64,64,64,90],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/digital-twin-cost desktop": {
     "top": [176,80,176,83],
@@ -2541,8 +2527,7 @@
     "payback": [64,64,64,91],
     "quote": [64,64,64,88],
     "faq": [64,64,64,83],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/digital-twin-cost tablet": {
     "top": [136,56,136,59],
@@ -2553,8 +2538,7 @@
     "payback": [64,64,64,107],
     "quote": [64,64,64,92],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/digital-twin-existing-plc-data desktop": {
     "top": [176,80,176,83],
@@ -2581,8 +2565,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,89],
     "faq": [64,64,64,83],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/digital-twin-existing-plc-data tablet": {
     "top": [136,56,136,59],
@@ -2595,8 +2578,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,90],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/digital-twin-in-manufacturing desktop": {
     "top": [176,80,176,83],
@@ -2621,8 +2603,7 @@
     "price": [64,64,64,68],
     "next": [64,64,64,89],
     "faq": [64,64,64,83],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/digital-twin-in-manufacturing tablet": {
     "top": [136,56,136,59],
@@ -2634,8 +2615,7 @@
     "price": [64,64,64,68],
     "next": [64,64,64,91],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/digital-twin-uk-manufacturers desktop": {
     "top": [176,80,176,83],
@@ -2660,8 +2640,7 @@
     "abroad": [64,64,64,87],
     "next": [64,64,64,89],
     "faq": [64,64,64,81],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/digital-twin-uk-manufacturers tablet": {
     "top": [136,56,136,59],
@@ -2673,8 +2652,7 @@
     "abroad": [64,64,64,85],
     "next": [64,64,64,90],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/forward-deployed-engineer desktop": {
     "top": [176,80,176,83],
@@ -2701,8 +2679,7 @@
     "rules": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,64,83],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/forward-deployed-engineer tablet": {
     "top": [136,56,136,59],
@@ -2715,8 +2692,7 @@
     "rules": [64,64,64,92],
     "next": [64,64,64,93],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/predictive-maintenance-in-manufacturing desktop": {
     "top": [176,80,176,83],
@@ -2743,8 +2719,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,89],
     "faq": [64,64,64,81],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/predictive-maintenance-in-manufacturing tablet": {
     "top": [136,56,136,59],
@@ -2757,8 +2732,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,90],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/rag-vs-fine-tuning desktop": {
     "top": [176,80,176,83],
@@ -2783,8 +2757,7 @@
     "repair": [64,64,64,87],
     "next": [64,64,64,89],
     "faq": [64,64,64,83],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,96,111]
+    "sources": [64,64,64,67]
   },
   "/insights/guides/rag-vs-fine-tuning tablet": {
     "top": [136,56,136,59],
@@ -2796,8 +2769,7 @@
     "repair": [64,64,64,85],
     "next": [64,64,64,91],
     "faq": [72,72,72,91],
-    "sources": [64,64,64,67],
-    "enquiry": [64,64,104,119]
+    "sources": [64,64,64,67]
   },
   "/insights/white-papers desktop": {
     "top": [176,96,176,132],

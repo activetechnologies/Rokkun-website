@@ -202,9 +202,9 @@ export function AskPop({ items }: { items: CaseItem[] }) {
             <p className="w"><label htmlFor="ks-e">{a.email}</label><input id="ks-e" name="email" type="email" autoComplete="email" required aria-describedby="ks-s" /></p>
             <p className="w"><label htmlFor="ks-q">{a.why}</label><textarea id="ks-q" name="why" rows={3} placeholder={a.whyHint} maxLength={1500} /></p>
             <input className="ks-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <div className="w ks-send">
+            <div className="w ks-send" data-go="">
               <button type="submit" className="btn"><span className="btn-lb">{a.send}</span><Arrow /></button>
-              <p className="ks-note">{a.note} <a href={href('privacy')}>{a.privacy}</a></p>
+              <p className="ks-note" data-nokeys="">{a.note} <a href={href('privacy')}>{a.privacy}</a></p>
             </div>
             <p className="w ks-s" id="ks-s" role="status" />
           </form>
