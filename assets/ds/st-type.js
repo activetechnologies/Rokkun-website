@@ -2,12 +2,13 @@
    (ds/rk-pop.css), the list of countries on Contact and the fields in a page. Where to next? always fills the screen and looks after itself (st-next.js).
    An iPhone moves the whole page up to show a field that the keyboard would cover, a fixed drawer goes along, and what its browsers then report
    about the move is wrong (WebKit bug 311821). So nothing here follows the page. Before a field gets the focus it already stands in the upper part of
-   the screen: a drawer fills the screen from the top (.keys), a page scrolls the field's label to just under the header (html.typing). Then there is
+   the screen: a drawer fills the screen from the top (.full) and scrolls (.keys: with room below), a page scrolls the field's label to just under the header (html.typing). Then there is
    nothing to move. The one thing measured is how much of the screen can be seen above the keyboard (--rk-see; --rk-kb: what it covers of the list
-   of countries). Until a keyboard has been seen, the styles take 44% of the screen.
+   of countries). Until a keyboard has been seen, 56% of the screen is taken for it.
+   The drawer grows once, at the first field, and keeps that size until it is closed. The button is never pinned over a field: it scrolls with the form.
    When the keyboard closes, everything goes back to its place, whatever closed it. The field alone cannot tell: the key that hides the keyboard, or
    another app, takes the focus from the page, and the iPhone's Chrome still names the field as the active one. So the size of the screen decides.
-   Markup: data-go = the row with a form's button, it stays in view in a drawer; data-glide = what moves in a drawer (without it: all that scrolls);
+   Markup: data-go = the row with a form's button, it comes into view with the last field; data-glide = what moves in a drawer (without it: all that scrolls);
    data-nokeys = steps aside while someone types. */
 (() => {
   'use strict';
@@ -45,7 +46,7 @@
     };
     /* Only positions are animated: a phone moves those smoothly while it is busy opening the keyboard. A height or a margin would stutter there.
        It starts softly and a moment late (delay), so that the work of the keyboard does not swallow the first part. The curve is that of the accordions */
-    const still = () => { for (const a of runs) a.cancel(); runs = []; if (panel) panel.style.boxShadow = roll.style.flex = roll.style.height = ''; };
+    const still = () => { for (const a of runs) a.cancel(); runs = []; if (panel) panel.style.boxShadow = ''; };
     const glide = change => {
       if (calm) { change(); return; }
       const first = !was;
@@ -64,7 +65,6 @@
         }
         if (!runs.length) return;
         if (panel && far < -1) panel.style.boxShadow = `0 ${-far}px 0 ${getComputedStyle(panel).backgroundColor}`; /* on the way down the drawer is shorter already: its colour goes on below it */
-        if (panel && far > 1 && !roll.scrollTop && roll.scrollHeight <= roll.clientHeight + 1) { roll.style.flex = '1'; roll.style.height = 'auto'; } /* on the way up the button is still where the keyboard is about to be: do not cut it off */
         const mine = runs; Promise.all(mine.map(x => x.finished)).then(() => { if (mine === runs) { still(); covered(); } }, () => {});
       });
     };
@@ -75,8 +75,29 @@
       /* the list of countries is measured itself: in the iPhone's Chrome it is higher than the page says it is */
       const v = typed() ? Math.round(view.height) + 'px' : '', k = panel || page ? '' : Math.max(0, Math.round(root.offsetHeight - view.height)) + 'px';
       const now = html.style, set = () => { now.setProperty('--rk-see', v); if (k) now.setProperty('--rk-kb', k); };
-      if (!v || v === now.getPropertyValue('--rk-see') && (!k || k === now.getPropertyValue('--rk-kb')) || was || runs.length) return; /* not in the middle of a movement: it is asked again at the end */
-      if (panel && on()) glide(set); else set();
+      if (!v || was || runs.length) return; /* not in the middle of a movement: it is asked again at the end */
+      const same = v === now.getPropertyValue('--rk-see') && (!k || k === now.getPropertyValue('--rk-kb'));
+      if (same && (!panel || !on() || fits(mine()))) return;
+      if (panel && on()) glide(() => { set(); place(mine(), true); }); else set();
+    };
+    /* Scrolls a drawer so that the field can be seen with its label, and the last field of a form with its button. `stay`: no further than it takes */
+    const spot = f => {
+      const box = f.closest('form') || roll, go = [...box.querySelectorAll('[data-go],[type=submit]')].find(seen), btn = go && (go.querySelector('.btn') || go).getBoundingClientRect();
+      const last = [...box.querySelectorAll('input,textarea')].filter(n => text(n) && n.tabIndex >= 0 && seen(n)).pop() === f, bar = top(roll), end = (parseInt(html.style.getPropertyValue('--rk-see')) || innerHeight) - 12;
+      /* a large field leaves room for its label above and its button below */
+      if (btn && f.matches('textarea')) root.style.setProperty('--rk-area', Math.round(end - bar - 12 - (f.labels[0] ? top(f) - top(f.labels[0]) : 0) - (go.getBoundingClientRect().bottom - f.getBoundingClientRect().bottom)) + 'px');
+      const label = f.labels && f.labels[0] && seen(f.labels[0]) ? f.labels[0] : f, high = Math.min(top(label), top(f)), low = last && btn ? go.getBoundingClientRect().bottom : f.getBoundingClientRect().bottom;
+      return { btn, last, bar, end, high, low };
+    };
+    const fits = f => { if (!f) return true; const { bar, end, high, low } = spot(f); return high >= bar && low <= end; };
+    const place = (f, stay) => {
+      if (!f || stay && fits(f)) return;
+      const { btn, last, bar, end, high, low } = spot(f);
+      const up = high - bar - 12; let by = up;
+      if (last && !f.matches('textarea') || stay && high >= bar) by = Math.min(up, low - end);
+      /* never a button cut in half at the edge of the keyboard: then rather none yet */
+      else if (btn && btn.top - by < end + 12 && btn.bottom - by > end && low - (by - (end + 12 - btn.top + by)) <= end) by -= end + 12 - btn.top + by;
+      roll.scrollTop += by;
     };
     const back = () => {
       clearTimeout(leave); clearTimeout(check); clearTimeout(none); up = false;
@@ -85,10 +106,6 @@
     };
     /* The keyboard is gone although a field is still the active one */
     const gone = () => { if (!on() || typed()) return; if (mine()) lost = true; back(); };
-    const clear = f => {
-      const go = [...roll.querySelectorAll('[data-go]')].find(seen), a = f.getBoundingClientRect(), label = f.labels && f.labels[0] && seen(f.labels[0]) ? f.labels[0] : f;
-      return top(label) >= top(roll) && a.bottom <= Math.min(go ? top(go) : Infinity, roll.getBoundingClientRect().bottom) + 1;
-    };
     return {
       root, page, roll, on,
       /* the screen has changed its size: the keyboard opens, closes or gets another height, or the phone is turned */
@@ -103,15 +120,15 @@
         clearTimeout(leave);
         if (bare) return;
         if (!on()) { tall = html.clientHeight; wide = html.clientWidth; up = false; }
-        else if (roll && up && clear(f)) return; /* from field to field: what can be seen stays where it is */
         clearTimeout(none);
         if (view) none = setTimeout(() => { if (!on() || up || typed()) return; bare = by === f; back(); }, 1000);
-        const label = f.labels && f.labels[0] && seen(f.labels[0]) ? f.labels[0] : f;
+        const label = f.labels && f.labels[0] && seen(f.labels[0]) ? f.labels[0] : f, stay = on() && up;
+        if (!html.style.getPropertyValue('--rk-see')) html.style.setProperty('--rk-see', Math.round(tall * .56) + 'px');
         glide(() => {
           root.classList.add(name);
-          if (panel) root.style.setProperty('--rk-bar', roll.offsetTop + 'px');
+          if (panel) root.classList.add('full');
           const y = Math.min(top(label), top(f));
-          if (roll) roll.scrollTop += y - top(roll) - 8;
+          if (roll) place(f, stay);
           else if (page) {
             const go = f.form && [...f.form.querySelectorAll('[data-go],[type=submit]')].find(seen), end = Math.max(f.getBoundingClientRect().bottom, f.matches('textarea') && go ? go.getBoundingClientRect().bottom : 0);
             if (y < HEAD - 8 || end > innerHeight * .5) scrollTo({ top: scrollY + y - HEAD, behavior: 'instant' });

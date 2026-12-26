@@ -12,7 +12,7 @@ RK.pop = function (root, opt) {
   function isOpen() { return root.classList.contains('on'); }
   function open(back) {
     if (!isOpen()) last = back || document.activeElement;
-    root.classList.add('on'); root.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden';
+    root.classList.remove('full'); root.classList.add('on'); root.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden';
     setTimeout(function () { if (x && isOpen()) x.focus(); }, 60);
   }
   function close() {

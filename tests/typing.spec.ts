@@ -35,10 +35,12 @@ for (const [name, path, open, fields, button] of FORMS) {
       await expect(page.locator(f)).toBeFocused();
       expect(await page.evaluate(() => (window as unknown as W).at.at(-1)), `${f}: above the keyboard before the focus, so an iPhone has nothing to move`).toBeLessThan(SEEN);
       await page.evaluate((h) => (window as unknown as W).keyboard(h), SEEN);
-      await expect.poll(() => page.evaluate(([q, b, h]) => {
+      await expect.poll(() => page.evaluate(([q, b, h, last]) => {
         const f = document.querySelector(q as string)!.getBoundingClientRect(), g = b ? document.querySelector(b as string)!.getBoundingClientRect() : f;
-        return f.top >= 60 && f.bottom <= (h as number) && g.bottom <= (h as number) && (!b || f.bottom <= g.top);
-      }, [f, button, SEEN]), { message: `${f} and its button` }).toBe(true);
+        // the button comes with the last field; before that it stands whole or not at all, and never over a field
+        const cut = g.top < (h as number) && g.bottom > (h as number);
+        return f.top >= 60 && f.bottom <= (h as number) && (!b || f.bottom <= g.top) && (last ? g.bottom <= (h as number) : !cut);
+      }, [f, button, SEEN, f === fields.at(-1)]), { message: `${f} and its button` }).toBe(true);
     }
     // the key that hides the keyboard leaves the field active: everything goes back all the same, and the next tap on the field works again
     const last = page.locator(fields.at(-1)!), high = page.viewportSize()!.height;
@@ -68,7 +70,7 @@ test.describe('the Get in touch drawer, with the details open', () => {
     await page.fill('#gdMsg', 'Our support team answers the same thirty questions every day.');
     await page.tap('.ask-pop form[data-step="1"] .btn');
     await expect(page.locator('#gdTel')).toBeVisible();
-    await expect(page.locator('#gdName')).toBeFocused(); // by itself, and a phone opens no keyboard for that
+    await expect(page.locator('.ask-pop form[data-step="2"]')).toBeFocused(); // no field: nobody tapped one, so no keyboard opens
     await page.waitForTimeout(200);
     expect(await page.locator(keys).count(), 'the next step opens at full height').toBe(0);
   });
@@ -87,8 +89,7 @@ test.describe('the Get in touch drawer, with the details open', () => {
     await page.tap('#gdTel');
     await kb(page, 383);
     await still(page);
-    for (const f of ['#gdName', '#gdMail', '#gdTel']) expect((await box(page, f)).bottom, `${f} is not under the button`).toBeLessThanOrEqual((await box(page, send)).top);
-    // the bars of the browser are back and the page is lower, before the drawer has moved
+    // the bars of the browser are back and the page is lower
     const before = await box(page, send);
     await page.setViewportSize({ width: 402, height: 684 });
     expect(Math.abs((await box(page, send)).top - before.top)).toBeLessThan(2);
@@ -106,6 +107,47 @@ test.describe('the Get in touch drawer, with the details open', () => {
       await expect(page.locator(keys)).toHaveCount(0);
       await still(page);
     }
+  });
+
+  test('at no moment does the button stand over a field, and the drawer keeps its size', async ({ browser }) => {
+    const page = await (await browser.newContext({ viewport: { width: 402, height: 684 }, hasTouch: true, isMobile: true, reducedMotion: 'no-preference' })).newPage();
+    await keyboard(page);
+    await page.route('**/api/**', async (r) => { await new Promise((f) => { setTimeout(f, 300); }); await r.fulfill({ status: 503, json: {} }); });
+    await page.goto('/tech-startups/ai-engineering');
+    await page.evaluate(() => scrollTo({ top: 1400, behavior: 'instant' }));
+    await page.locator(':is(.dk,.abd,.pk-dock).on a.btn').tap();
+    await expect(page.locator('.ask-pop .rk-pop-x')).toBeFocused();
+    await still(page);
+    // every picture of what follows is looked at
+    await page.evaluate(() => {
+      const w = window as unknown as { bad: string[]; full: number[] }; w.bad = []; w.full = [];
+      const look = () => {
+        const form = [...document.querySelectorAll('.ask-pop form')].find((n) => n.getClientRects().length), panel = document.querySelector('.ask-pop.full .rk-pop-p');
+        if (form) {
+          const b = form.querySelector('.btn')!.getBoundingClientRect();
+          for (const n of form.querySelectorAll('textarea,input:not(.gd-hp)')) { const f = n.getBoundingClientRect(); if (f.height && b.top - f.bottom < 20) w.bad.push(`${n.id} ${Math.round(b.top - f.bottom)}`); }
+        }
+        if (panel) w.full.push(Math.round(panel.getBoundingClientRect().top));
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    const type = async (f: string) => { await page.tap(f); await page.waitForTimeout(150); await kb(page, 383); await page.waitForTimeout(200); await still(page); };
+    await type('#gdMsg');
+    await kb(page, 684); await page.waitForTimeout(300); await still(page);
+    await type('#gdMsg');
+    await page.keyboard.type('Our support team answers the same thirty questions.');
+    await page.evaluate(() => { (window as unknown as { full: number[] }).full = []; });
+    await page.tap('.ask-pop form[data-step="1"] .btn');
+    await page.waitForTimeout(100); await kb(page, 684);
+    await expect(page.locator('#gdTel')).toBeVisible();
+    await page.waitForTimeout(600);
+    for (const f of ['#gdName', '#gdMail', '#gdTel']) await type(f);
+    await kb(page, 684); await page.waitForTimeout(300); await still(page);
+    for (const f of ['#gdTel', '#gdName']) { await type(f); await kb(page, 684); await page.waitForTimeout(300); await still(page); }
+    const seen = await page.evaluate(() => { const w = window as unknown as { bad: string[]; full: number[] }; return { bad: [...new Set(w.bad)], tops: [...new Set(w.full)] }; });
+    expect(seen).toEqual({ bad: [], tops: [0] });
+    await page.context().close();
   });
 
   test('from field to field the form stays where it is', async ({ page }) => {
@@ -126,6 +168,7 @@ test.describe('the Get in touch drawer, with the details open', () => {
     await page.tap('#gdName');
     await kb(page, SEEN);
     await still(page);
+    await page.tap('#gdTel');
     await page.setViewportSize({ width: 402, height: 812 }); // the bars of the browser are gone; the keyboard covers as much of the glass as before
     await expect.poll(async () => (await box(page, send)).bottom).toBeLessThanOrEqual(SEEN);
   });
