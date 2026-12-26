@@ -16,6 +16,7 @@ export default function Faq() {
       items={[
         { q: f.whatIsADigital, a: f.aLiveModelOf, link: { label: f.seeWhatATwin, to: '#twin' } },
         { q: f.weAlreadyHaveSCADA, a: f.sCADAShowsWhatIs, link: { label: f.seeWhatATwin, to: '#twin' } },
+        { q: f.isIoTPartOf, a: f.yesIoTIsThe, link: { label: f.seeTheStack, to: '#sempta' } },
         { q: f.ourMaintenanceTeamKnows, a: f.theyDoAndThe, link: { label: f.seeTheQuestionsIt, to: '#signs' } },
         { q: f.howSoonWillWe, a: f.youSeeHowAccurate, link: { label: f.seeHowWeWork, to: '#run' } },
         { q: f.isThisJustPredictive, a: f.noFewerBreakdownsIs, link: { label: f.seeWhatYouGet, to: '#value' } },

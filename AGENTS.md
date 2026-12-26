@@ -33,6 +33,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 8. **The trademarks are the full names: write Rokkun MOVE™ and Rokkun ONICX™**, always with "Rokkun" and the ™ sign, wherever
    visitors read them. Never put ™ on MOVE or ONICX alone, and avoid the short names in page words. The applications are
    pending, so never use ®. No possessive: write "the Rokkun ONICX™ integrations layer", not "Rokkun ONICX's".
+   Rokkun SEMPTA, the digital twin stack, is written in full too, without ™ until Akshay decides about a trademark.
 9. Never commit secrets. The site has none: it needs no API keys.
 10. **Never send test emails** (Akshay, 26 Dec 2026). Every form on staging and on rokkun.io sends real email through Deskmate and Resend, so never submit
    one to test it: no test enquiries, job applications or white paper requests, and no test email from Deskmate. Use the browser tests, which mock `/api/*`.

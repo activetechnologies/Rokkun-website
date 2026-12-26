@@ -256,6 +256,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **What we build (`ds/st-bento.js`):** one bento for every engineering page. A page gives only its boxes and their samples. On phones the names stand in one row, with one box and a button that names the next.
 - **Case studies (`CaseStudies.tsx`):** one shared section for one to three stories, on the `#E4EDFF` band; on the homepage on white on a computer. No client is named.
 - **Rokkun ONICX™ graphic (`ds/st-graphic.css`):** flat, on the white card. Layers of an earlier step are light blue, layers this step starts are white with a blue edge.
+- **Rokkun SEMPTA stack (`Sempta.tsx`, on the page for physical assets):** full width, headline and lead line above. On one white card six near-white rows, one letter each (Sense, Edge and data, Model, Predict, Test, Act): the name with its tools, then its three parts. A last pale blue row holds what runs across all layers. The tools stand here, so "Built with" does not stand a second time in What we do. It is read, so it has no hover. Phones and tablets: rows that open (`OpenRows`).
 - **You get:** what the client receives stands directly under the text it belongs to, not at the bottom of the column. Figures such as "60%" stand under the lead line.
 - **Pop-ups:** one frame, `RK.pop`: a pop-up on a computer, a drawer from the bottom at 980px and below.
 - **Cookie question** (`Visits.tsx`, `ds/st-visits.css`): one small white card in the lower right corner, clear of the words of a banner, 24px from the edges and 400px wide; on phones 12px from both sides, and the
@@ -428,6 +429,7 @@ The order and the look of every stage page. AI strategy is the example. A page l
 - Private AI runs in the client's own cloud. Sovereign AI runs on the client's own premises. Use the two words only in this sense.
 - The enterprise pages never talk about IP or who owns it. Say that the code, and every output, is the client's. The pages for tech startups keep their IP lines (Akshay, 26 Dec 2026).
 - Company facts come from `src/content/site/company.ts`: founded in 2008, 19 years, 100+ engineers. Never type a fact from memory.
+- Rokkun SEMPTA is always the full name, for now without a sign.
 - When a page is restyled, its sections, graphics and full text stay. Shorten only what the rules for lead lines and small text name, or what Akshay asks for.
   The open text in a list you pick from is one short sentence, two at most; what stands beside a label is two to six words.
 
