@@ -115,6 +115,7 @@ White is the default.
 | Active item | 2px gradient line: on top of a cell, under an open tab, on the left of a list row |
 | Page frame | two faint upright lines at the edges of a 1152px frame; content sits 36px inside (1080px) and never touches them |
 
+- **Never two lines under each other with nothing between them.** One line closes a list, a row or a card. When a list stands last in a row that opens, or right above a row, a table, a set of facts or the edge of its card, one of the two lines goes. `tests/lines.spec.ts` looks for pairs on every page, also with every row, tab and drawer open.
 - **Between sections:** above every section, also where the background changes colour. None above the first section after the banner and none above the closing one. `ds/st-sep.css` draws it on
   every page, so a new section needs nothing; the homepage draws the same line in `homepage/02-home.css`.
 - **Upright:** without a break from the first section below the banner to the last one before the closing section, and again through the footer. None in the banner or behind the closing card.
