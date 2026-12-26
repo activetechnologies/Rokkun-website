@@ -317,6 +317,8 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Motion while scrolling (the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
 - **Footer:** the large wordmark runs off the lower edge as on desktop; "All rights reserved." has its own line, with the office directly after it; 20px under the links, 12px between the lines, 40px above the wordmark.
+- **The scrolled header is solid,** white or `#0B1120`, never see-through glass (Akshay, 26 Dec 2026: on an iPhone the page's text showed above it, behind the clock and the battery). iOS continues a fixed header up there only if it
+  has a plain background colour and no `backdrop-filter`. The same holds for any other bar that touches the top of the screen. `tests/header.spec.ts` measures it.
 - **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
   window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
 

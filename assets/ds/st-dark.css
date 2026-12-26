@@ -15,6 +15,7 @@ html[data-theme=dark] body .st-on-blue{--st-line:linear-gradient(90deg,#fff,#C9D
 /* the logo keeps its white mark on the blue disc */
 html[data-theme=dark] body footer.fz.ga .fz-logo path[fill="#ffffff"]{fill:#fff!important}
 /* footer: the evening version of the pale sky. No yellow corner: on dark blue it turns brown */
+html[data-theme=dark] body #rk-hd.rk-hd.rk-sc{background:#0B1120!important;box-shadow:0 -120px 0 #0B1120}
 html[data-theme=dark] body footer.fz.ga{--ln:rgba(143,176,255,.18);background:radial-gradient(48% 60% at 100% 0,rgba(47,84,170,.5) 0,rgba(47,84,170,0) 100%),radial-gradient(60% 60% at 0 100%,rgba(40,72,150,.55) 0,rgba(40,72,150,0) 100%),#0D1529!important}
 html[data-theme=dark] body footer.fz.ga::after{opacity:.35}
 html[data-theme=dark] body footer.fz.ga .rf-top .ga-social a{background:rgba(143,176,255,.14)}
