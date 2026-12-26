@@ -24,10 +24,13 @@ could be found, so its numbers start with this one. Staging and previews never c
 Our own note of a visitor's visits, so that an enquiry says how they found us and what they read (Akshay, 25 Dec 2026). It has its own yes in the cookie question,
 because consent is given for each purpose. Outside the countries that must be asked it starts by itself, unless the browser sends Global Privacy Control.
 
-- **In the browser:** `rk-visit` in local storage: first page and date, source (campaign or the other website's name), visits, pages. A page counts after five
+- **In the browser:** `rk-visit` in local storage: a random number, first page and date, source (campaign or the other website's name), visits, pages. A page counts after five
   seconds in view, a new visit starts after half an hour. Nothing is sent before an enquiry.
 - **With an enquiry:** a form adds `visit: window.rkVisit ? window.rkVisit() : null`. The Worker keeps only pages from `src/config/routes.ts` and adds their names.
-- **Taken back:** Decline deletes the note.
+- **When they come back:** the browser sends the number and the pages of that visit to `POST /api/visit`. Deskmate adds them to the lead, counts an interest level and emails the
+  lead's owner, at most once a day (`apps/crm/src/visits.js` there). A browser that Deskmate does not know stops sending.
+- **Taken back:** Decline deletes the note, and Deskmate forgets the browser and its later visits, also in the lead's timeline.
+- **A yes from before 26 Dec 2026** did not cover return visits: the answer has no `back`, so the note gets no number and tells nothing later.
 - **On staging** it is kept only after a yes: open any address with `?cookies=ask`. Safari may delete it after seven days without a visit.
 
 Change the Privacy page (`src/content/legal/privacy.ts`) in the same pull request as anything here.

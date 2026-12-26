@@ -58,16 +58,18 @@
   }
 
   function answer(ok, note) {
-    try { localStorage.setItem(KEY, JSON.stringify({ ok: ok, note: note, at: Date.now() })); } catch (e) { /* storage is off: asked again on the next page */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ ok: ok, note: note, back: note, at: Date.now() })); } catch (e) { /* storage is off: asked again on the next page */ }
     close();
     if (ok) start(); else stop();
     if (note) keep(); else forget();
   }
 
-  /* The visit note: how they found us, the pages they read, how often they came. It stays in this browser until rkVisit() gives it to a form on Send. */
+  /* The visit note: how they found us, the pages they read, how often they came. It stays in this browser. rkVisit() gives it to a form on Send. Only
+     from then on does the browser tell us about later visits (POST /api/visit), by the note's random number, until we don't know it or they say no. */
   var NOTE = 'rk-visit', PAUSE = 18e5, noting = false;
   function read() { try { return JSON.parse(localStorage.getItem(NOTE)); } catch (e) { return null; } }
   function write(n) { try { if (n) localStorage.setItem(NOTE, JSON.stringify(n)); else localStorage.removeItem(NOTE); } catch (e) { /* storage is off: no note */ } }
+  function tell(body) { return fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
 
   /* where this visit came from: the campaign in the address, else the other website. Never the rest of either address. */
   function source() {
@@ -77,32 +79,56 @@
   }
   function page(n) { if (n.pages.indexOf(location.pathname) < 0) n.pages = n.pages.concat(location.pathname).slice(-20); n.last = Date.now(); return n; }
 
+  /* the random number is what makes a later visit known. A yes to the question before 26 Dec 2026, which did not say so (no `back`), gives none */
+  function number(n) {
+    var a = saved();
+    if (!n.id && (!a || a.back)) n.id = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    return n;
+  }
+
   function keep() {
-    if (noting) return;
-    noting = true;
     var n = read(), now = Date.now();
-    if (!n || now - n.last > YEAR) {
-      n = { since: now, last: now, visits: 1, found: source(), first: location.pathname, before: [], pages: [] };
+    if (noting) { if (n) write(number(n)); return; }
+    noting = true;
+    if (!n || n.forget || now - n.last > YEAR) {
+      n = { since: now, at: now, last: now, visits: 1, found: source(), first: location.pathname, before: [], pages: [] };
     } else if (now - n.last > PAUSE) { // half an hour without a page: a new visit
       n.before = n.before.concat(n.pages).filter(function (p, i, l) { return l.lastIndexOf(p) === i; }).slice(-20);
-      n.pages = []; n.visits++;
+      n.pages = []; n.at = now; n.visits++; n.told = 0;
     }
-    n.last = now;
-    write(n);
+    n.last = now; n.at = n.at || now;
+    write(number(n));
     // read, not only opened: five seconds in view
     var left = 5, t = setInterval(function () {
       if (!noting) { clearInterval(t); return; }
       if (document.visibilityState !== 'visible' || --left > 0) return;
       clearInterval(t);
-      var x = read(); if (x) write(page(x));
+      var x = read(); if (x && !x.forget) write(page(x));
     }, 1000);
   }
-  function forget() { noting = false; write(null); }
+  function forget() {
+    noting = false;
+    var n = read();
+    if (!n) return;
+    if (!n.sent || !n.id) { write(null); return; }
+    n = { id: n.id, sent: true, forget: true }; write(n); // kept until we have heard it, then gone
+    tell({ id: n.id, forget: true }).then(function (r) { if (r) write(null); });
+  }
+  document.addEventListener('visibilitychange', function () {
+    var n = noting && document.visibilityState === 'hidden' && read();
+    if (!n || !n.sent || n.told === n.pages.length || !n.pages.length) return;
+    var many = n.pages.length;
+    tell({ id: n.id, at: new Date(n.at).toISOString(), pages: n.pages }).then(function (r) {
+      var x = read(); if (!r || !x || x.id !== n.id || x.forget) return;
+      if (r.known) x.told = many; else delete x.sent;
+      write(x);
+    });
+  });
   window.rkVisit = function () {
     var n = noting && read();
-    if (!n) return null;
-    n = page(n); write(n);
-    return { since: new Date(n.since).toISOString(), visits: n.visits, found: n.found, first: n.first, pages: n.before.concat(n.pages).filter(function (p, i, l) { return l.lastIndexOf(p) === i; }).slice(-20) };
+    if (!n || n.forget) return null;
+    n = page(n); n.sent = !!n.id; n.told = n.pages.length; write(n);
+    return { id: n.id, at: new Date(n.at).toISOString(), since: new Date(n.since).toISOString(), visits: n.visits, found: n.found, first: n.first, pages: n.before.concat(n.pages).filter(function (p, i, l) { return l.lastIndexOf(p) === i; }).slice(-20) };
   };
 
   function ask(from) {
@@ -136,8 +162,8 @@
     if (b) ask(b);
   });
 
-  var said = saved();
-  if (said ? !said.note : navigator.globalPrivacyControl) forget();
+  var said = saved(), old = read();
+  if (said ? !said.note : navigator.globalPrivacyControl) forget(); else if (old && old.forget) forget();
   if (said && said.note) keep();
   if (!id) { if (/[?&]cookies=ask\b/.test(location.search)) ask(); return; }
   if (said) { if (said.ok) start(); return; }
