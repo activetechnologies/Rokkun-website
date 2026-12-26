@@ -403,6 +403,8 @@ html body #data .tm-in:not(#_){margin-top:24px;padding-block:0}
 html body #data .tm-in:not(#_)>.sf-row>button{border:0}
 html body #data .tm-rt:not(#_) button{padding-block:12px}
 html body #people .hm-pr:not(#_) li{padding-bottom:16px}
+html body #people .hm-pr:not(#_)>.sf-row{padding-bottom:0}
+html body #people .hm-pr:not(#_)>.sf-row i{position:relative;left:auto;top:auto;margin:0}
 html body #people .hm-pr:not(#_):has(>.sf-row)+.hm-pn{padding-top:0;border-top-width:0}
 html body #checks .hm-ck:not(#_) .hd{padding-block:16px 12px}
 html body #rhythm .hm-dl:not(#_){padding-block:16px}
