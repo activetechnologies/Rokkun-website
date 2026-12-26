@@ -133,6 +133,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
         <style dangerouslySetInnerHTML={{ __html: SCHEME }} />
         <meta name="theme-color" content="#ffffff" />
+        {!IS_PRODUCTION && <script src={asset('js/site/safari-check.js')} />}
         {IS_PRODUCTION
           ? <meta name="robots" content="index, follow" />
           : <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />}
