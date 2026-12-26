@@ -176,7 +176,7 @@ export const content = {
     feature: {
       howWeWork: "How we work",
       fourStepsFromYour: "From your product to your customer’s go-live, then the next.",
-      weLearnYourProduct: "We learn your product once, then take it to each of your customers in turn. AI speeds up every step along the way, and a senior engineer owns each go-live from start to end.",
+      weLearnYourProduct: "We learn your product once, then take it to each of your customers in turn. AI speeds up every step, and a senior engineer owns each go-live.",
       startHere: "Start here",
       learnYourProduct: "Learn your product",
       ourEngineersWorkInside: "Our engineers work inside your team first: your code, your install steps, your best customer calls. Then we write the deployment playbook.",

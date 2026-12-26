@@ -196,7 +196,7 @@ export const hospitality: IndustryContent = {
           },
           {
             name: 'Guest reviews',
-            headline: 'Learn from every review, not only the angry ones',
+            headline: 'Learn from every review, the happy ones too',
             today: 'Reviews are spread over several sites and languages. A manager answers a few at the end of the week. The same complaint about slow breakfast appears for months before anyone counts it.',
             build: 'AI that reads every review, in any language, and finds the pattern.',
             steps: [

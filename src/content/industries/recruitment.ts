@@ -112,7 +112,7 @@ export const recruitment: IndustryContent = {
             name: 'Your talent pool',
             headline: 'Look in your own database before you pay for an advert',
             today: 'You have 60,000 people in your ATS after ten years. The search finds only those who wrote the same word in their CV. So you post an advert, and someone you met in 2023 applies again.',
-            build: 'AI search that understands experience, not only keywords.',
+            build: 'AI search that understands experience as well as keywords.',
             steps: [
               'Finds people by what they have done, also when they call it something else',
               'Shows why each person fits',
@@ -135,7 +135,7 @@ export const recruitment: IndustryContent = {
             build: 'AI that prepares every application in the same way.',
             steps: [
               'Lists what each person shows for each point in the brief, with the line from the CV',
-              'Asks the applicant when something is missing, instead of guessing',
+              'Asks the applicant when something is missing',
               'Hides names, photos and ages if you want. A recruiter reads and decides, and AI rejects nobody',
             ],
             sample: {
@@ -271,7 +271,7 @@ export const recruitment: IndustryContent = {
           },
           {
             name: 'Interview notes',
-            headline: 'Decide on what was said, not on who remembers best',
+            headline: 'Decide on what was said in the interview',
             today: 'Four people interview the same candidate. Two write notes, one writes “good feeling” and one forgets. A week later the loudest opinion wins.',
             build: 'AI that prepares the interview and writes the notes.',
             steps: [
@@ -437,7 +437,7 @@ export const recruitment: IndustryContent = {
           {
             name: 'Answers from data',
             headline: 'Ask why jobs stay open, get a reason',
-            today: 'Each team counts in its own way. “Filled” means signed in one report and started in another. The meeting is about the numbers, not about the jobs.',
+            today: 'Each team counts in its own way. “Filled” means signed in one report and started in another. The meeting is spent on the numbers.',
             build: 'a data platform and an AI analyst that any manager can ask, in plain words.',
             steps: [
               'Brings jobs, candidates, hours and invoices together, with one meaning for each number',
