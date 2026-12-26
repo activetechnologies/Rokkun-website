@@ -8,6 +8,7 @@ export const howWeWork: HowWeWorkProps = {
   id: 'run',
   eyebrow: c.run.howItRuns,
   title: c.run.fourStepsFromMap,
+  short: true,
   intro: c.run.eachStepLeavesYou,
   ownLabel: c.run.youOwn,
   steps: [
