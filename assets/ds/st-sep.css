@@ -1,4 +1,4 @@
-/* The line between sections on desktop, on every page except the homepage, which draws the same line in homepage/02-home.css
+/* The line between sections, on every page and every screen except the homepage, which draws the same line in homepage/02-home.css
    (Akshay, 25 Dec 2026: dashed on every page, also where the background changes colour). docs/STYLE.md, "Lines".
    The banner is the first section. The second has no line: it starts under the banner or the chapter bar. Neither has the closing one.
    ::before carries both upright lines, so ::after is free for the dashed one. On the About pages it is the other way round (st-about.css). */
@@ -13,4 +13,11 @@ html[data-theme=dark] body main:not(.B)>section~section~section:is(.ab-band,.ab-
 @media (min-width:1240px){
 html body main:not(.B)>section~section~section:not(.ab-band,.ab-faq):not(#contact,#enquiry):not(#_):not(#_)::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 576px);width:1153px;box-sizing:border-box;background:none;border:solid rgba(23,44,80,.06);border-width:0 1px;pointer-events:none}
 html[data-theme=dark] body main:not(.B)>section~section~section:not(.ab-band,.ab-faq):not(#contact,#enquiry):not(#_):not(#_)::before{border-color:rgba(205,219,247,.075)}
+}
+/* Phones and tablets: the same line, as wide as the content. It stands inside the section, so a coloured section that cuts its edges shows it too. */
+@media (max-width:980px){
+html body main:not(.B)>section>.sep:not(#_):not(#_):not(#_){display:none}
+html body main:not(.B)>section:not(#_):not(#_)::before{display:none}
+html body main:not(.B)>section~section~section:not(#contact,#enquiry):not(#_):not(#_)::before{content:"";display:block;position:absolute;z-index:1;top:0;bottom:auto;left:var(--g,var(--px,20px));right:var(--g,var(--px,20px));width:auto;height:0;margin:0;transform:none;background:none;border:0;border-top:1.5px dashed #D3DAE6;pointer-events:none}
+html[data-theme=dark] body main:not(.B)>section~section~section:not(#contact,#enquiry):not(#_):not(#_)::before{border-top-color:rgba(205,219,247,.16)}
 }

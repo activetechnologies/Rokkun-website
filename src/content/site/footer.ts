@@ -33,7 +33,7 @@ export const footer = {
       heading: 'For tech startups',
       lists: [
         { label: 'Engineering', links: menu('eng') },
-        { label: 'Ways to work with us', links: menu('ways') },
+        { label: 'Teams and deployment', links: menu('ways') },
       ],
     },
     {
