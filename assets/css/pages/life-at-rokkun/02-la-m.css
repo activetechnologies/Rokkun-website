@@ -4,7 +4,7 @@
 /* the studio: larger statement, facts as a short list */
 .abm .la-say{font-size:32px;line-height:1.16}
 .abm .la-spec{display:block;margin-top:32px}
-.abm .la-spec>div,.abm .la-spec>div+div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;border-left:0;border-bottom:1px solid rgba(23,44,80,.12)}
+.abm .la-spec>div,.abm .la-spec>div+div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;border-left:0;border-top:0;border-bottom:1px solid rgba(23,44,80,.12)}
 .abm .la-spec p{margin:0;font-size:16px;line-height:1.35}
 
 /* habits: a wheel of names. The picked name sits on top, the next two wait under it */
@@ -47,7 +47,9 @@
 .lm-dp dd{margin-top:2px;font:500 16px/1.35 "Space Grotesk",Arial,sans-serif;color:#172C50}
 .lm-n{margin-top:12px;font-size:13px;line-height:1.45;color:#4A5872}
 
-.abm .lm-ro{margin-top:24px}
+/* the box with the figures stands right above */
+.abm .lm-ro{margin-top:24px;border-top:0}
+.abm .lm-ro>.rk-row:first-child::before{content:none}
 
 /* photos */
 #moments{overflow:clip}
