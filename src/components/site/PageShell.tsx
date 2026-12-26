@@ -19,6 +19,7 @@ import AboutDock, { type Chapter } from '@/components/shared/AboutDock';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import JsonLd from './JsonLd';
+import Sideways from './Sideways';
 import Visits from './Visits';
 import NextPage from '@/components/shared/NextPage';
 import AskDrawer from '@/components/shared/AskDrawer';
@@ -198,6 +199,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       <script src={asset('ds/st-list.js')} />
       <script src={asset('ds/st-rows.js')} />
       <script src={asset('js/site/site.js')} data-turned={asset('js/site/turned.js')} />
+      {routeId === 'home' && <Sideways />}
       <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>

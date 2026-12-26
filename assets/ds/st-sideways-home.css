@@ -1,0 +1,217 @@
+/* The homepage on a phone held sideways (docs/STYLE.md, "Phones held sideways"). Nothing else reads this file: Sideways.tsx links it for a low, wide phone screen only,
+   so every rule here is for that screen, and no rule for it stands anywhere else. Its script: st-sideways-home.js.
+   The screen shows about 290px under the header. A section is a headline across the page and one working part under it, and that part always fits one screen. */
+:root{--side:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));--px:var(--side)!important;--g:var(--side)!important;--hd:52px!important;
+  --sw-ink:#172C50;--sw-soft:#4A5872;--sw-line:rgba(23,44,80,.12);--sw-card:#fff;--sw-tab:#DAE5FF;--sw-link:#143DB2;--sw-pale:#F1F6FF;--sw-e:cubic-bezier(.22,1,.36,1)}
+/* Chrome on an iPhone keeps the page out of the camera's strip itself and still reports the strip: the space would be there twice (Sideways.tsx) */
+html.beside:root{--side:20px}
+/* the dark theme does not read this file, so its colours stand here too */
+html[data-theme=dark]:root{--sw-ink:#f1f4fa;--sw-soft:#b9c4d8;--sw-line:rgba(205,219,247,.175);--sw-card:#131c30;--sw-tab:#24365F;--sw-link:#8fb0ff;--sw-pale:#131c30}
+
+/* ---------------- the page ---------------- */
+html #rk-hd.rk-hd:not(#_){height:52px}
+html body :is(main,footer.fz) :is(.w,.wrap):not(#_):not(:is(.w,.wrap) *){padding-inline:var(--side)}
+html body main.B:not(#_) #clients .sg-l{margin-left:calc(var(--side) - 40px)}
+html .B>section:is(.ent,.why,.ins,.sta,.cs) h2{max-width:none;font-size:32px;line-height:1.12}
+/* only the lines of a headline: its entrance puts every word in a span of its own */
+html .B>section:is(.why,.ins,.cs) h2>span{display:inline}
+html .B>section:is(.ent,.why,.ins,.sta,.cs) .lead{max-width:none;margin-top:12px;font-size:18px;line-height:1.45}
+html .B :is(.why,.cs,.ins) h2{margin-top:12px!important}
+html .B :is(.why,.cs,.ins) .k{margin:0!important}
+/* Get in touch stands in the header, where there is room, so nothing floats over the page */
+html body:not(#_) .qt:not(#_):not(#_){position:fixed;top:6px;bottom:auto;left:auto;right:calc(var(--side) + 100px);z-index:1001;width:auto;height:40px;margin:0;padding:0;gap:8px;border:0;box-shadow:none!important;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none!important;translate:none;transition:opacity .3s,visibility 0s .3s;opacity:0}
+html body:not(#_) .qt.on:not(#_):not(#_){opacity:1;transition-delay:0s}
+
+/* ---------------- the banner: one screen, with its button and the rating ---------------- */
+html body main.B:not(#_) #hx{min-height:100vh!important;min-height:100svh!important;padding-block:60px 12px!important}
+html body main.B.B:not(#_) #hx h1:not(#_):not(#_){margin:0 0 12px!important;font-size:44px!important;line-height:1.06!important}
+html body main.B:not(#_) .hrow{grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;padding-top:16px}
+html body main.B:not(#_) .hrow>div:first-child{display:contents}
+html body main.B:not(#_) .hrow .hx-lead{grid-column:1/-1;max-width:none;margin:0}
+html body main.B:not(#_) .hrow .hx-lead br{display:none}
+html body main.B:not(#_) .hrow .btn{margin:0;justify-self:start}
+html body main.B:not(#_) .rate{justify-self:end;align-items:flex-end;text-align:right}
+
+/* ---------------- Who we are: the sentence, then the three facts in one row ---------------- */
+html .B .say.say{height:auto!important}
+html .B .say .sb{position:relative;height:auto;min-height:0;display:block;padding-block:var(--s)}
+html .B .say .gr{display:block;width:auto;margin-inline:var(--px)}
+html .B .say .gr>.a:not(#_){padding:0}
+html .B .say .s1{max-width:none;font-size:32px;line-height:1.2}
+html .B .say .gr>ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;margin:32px 0 0;border:0;border-top:1px solid var(--ln)}
+html .B .say .gr>ul::before,html .B .say li+li::before{display:none}
+html .B .say .gr>ul>li:not(#_){padding:16px 16px 0 0;border:0}
+html .B .say .fc{padding:0;margin:0}
+html .B .say .fc b{font-size:32px;line-height:1.1}
+html .B .say .fc em{margin-top:4px;font-size:13px}
+
+/* ---------------- For enterprises: M, O, V and E stand side by side as four sheets. The open one is wide; choosing another slides the sheets sideways over each other.
+   The buttons of the upright page lie over the sheets, unseen. The name that is seen belongs to the sheet itself, so the two can never drift apart (the script copies it). --i: which sheet, --sh: what is seen of a closed one ---------------- */
+html .B .ent .mst{display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:0;padding-block:var(--s)}
+.B .ent .mh.mh{display:contents}
+html .B .ent h2>span{display:block}
+.B .ent :is(.mwn,.mwc){--sh:88px}
+.B .ent .mwn.mwn,.B .ent .mwc.mwc{grid-area:4/1;width:100%;height:236px;margin:32px 0 0}
+.B .ent .mwn.mwn{container-type:inline-size;position:relative;z-index:2;display:block;pointer-events:none}
+.B .ent .mwn.mwn button{position:absolute;inset:0 auto 0 0;display:flex;align-items:flex-end;width:var(--sh);margin:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translate3d(calc(100cqw - (4 - var(--i))*var(--sh)),0,0);transition:transform .7s var(--sw-e)}
+.B .ent .mwn.mwn button:is(:first-child,.near){transform:translate3d(calc(var(--i)*var(--sh)),0,0)}
+.B .ent .mwn.mwn button[aria-current=true]{pointer-events:none}
+.B .ent .mwn.mwn button::before,.B .ent .mwn i{display:none}
+.B .ent .mwn.mwn :is(button,b){color:transparent}
+.B .ent .mwc.mwc>li::after{content:attr(data-name);position:absolute;bottom:20px;left:16px;font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.01em;color:var(--sw-ink)}
+.B .ent :is(.mwn button,.mwc>li):nth-child(1){--i:0}.B .ent :is(.mwn button,.mwc>li):nth-child(2){--i:1}.B .ent :is(.mwn button,.mwc>li):nth-child(3){--i:2}.B .ent :is(.mwn button,.mwc>li):nth-child(4){--i:3}
+.B .ent .mwc.mwc{position:relative;display:block;overflow:hidden;touch-action:pan-y pinch-zoom}
+.B .ent .mwc.mwc>li{position:absolute;inset:0 auto 0 0;width:calc(100% - 3*var(--sh));height:100%;min-height:0;transform:translate3d(calc(100% + (var(--i) - 1)*var(--sh)),0,0);transition:transform .7s var(--sw-e)}
+.B .ent .mwc.mwc>li:is(:first-child,.near){transform:translate3d(calc(var(--i)*var(--sh)),0,0)}
+/* drawn large and made smaller, so that the open letter is always sharp */
+.B .ent .mwc.mwc svg{position:absolute;top:24px;right:auto;bottom:auto;left:16px;width:auto;height:110px;margin:0;transform-origin:0 0;translate:none;transform:scale(.4);transition:transform .7s var(--sw-e)}
+.B .ent .mwc.mwc>li:is(.now) svg,.B .ent .mwc.mwc:not(:has(.now))>li:first-child svg{transform:none}
+.B .ent .mwb,.B .ent .mwk{display:none}
+html .B .ent.ent .mwi{position:absolute;inset:0;display:flex;flex-direction:column;height:auto;padding:22px 20px 18px 164px;opacity:0;transform:translate3d(32px,0,0);transition:opacity .2s,transform 0s .2s}
+html .B .ent.ent .mwc>li.now .mwi,html .B .ent.ent .mwc:not(:has(.now))>li:first-child .mwi{opacity:1;transform:none;transition:opacity .45s .22s,transform .7s var(--sw-e) .18s}
+html .B .ent .mwc.mwc h3{max-width:none;margin:0;font-size:22px;line-height:1.2}
+.B .ent .mwf.mwf{display:flex;flex:1;flex-direction:column;justify-content:flex-start;margin:0;padding:0}
+.B .ent .mwt.mwt{margin:12px 0 0}
+.B .ent .mwd.mwd{max-width:none;margin:2px 0 0}
+.B .ent .mwd li{padding-block:8px}
+.B .ent .mwd li:last-child{border-bottom:0}
+.B .ent .mwg.mwg{display:block;margin:auto 0 0;white-space:nowrap}
+.B .ent .mwg b{display:inline-block;margin-left:8px}
+.B .ent .obl{grid-row:5;margin-top:20px;padding-top:0}
+html .B .ent .obl.obl{border-top:0}
+.B .ent .obl p{display:none}
+
+/* ---------------- For tech startups: the three coloured sheets, one large and two small. The chosen one trades places with the large one, as on a computer ---------------- */
+html .B .sta .sx{padding-bottom:24px}
+html .B .sta .tr.tr{container-type:inline-size;display:block;height:268px;min-height:0;--g:8px}
+html .B .tr>.trt{position:absolute;left:0;top:0;z-index:2;display:block;width:calc(66.666% - var(--g)/2);height:100%;padding:0;transition:left .55s cubic-bezier(.6,0,.12,1) .22s,width .55s cubic-bezier(.6,0,.12,1) .22s,top .5s cubic-bezier(.6,0,.12,1) .06s,height .5s cubic-bezier(.6,0,.12,1) .06s}
+html .B .tr>.trt:is(.a,.b){left:calc(66.666% + var(--g)/2);width:calc(33.334% - var(--g)/2);height:calc(50% - var(--g)/2)}
+html .B .tr>.trt.b{top:calc(50% + var(--g)/2)}
+html .B .tr>.trt.on{z-index:3;transition:left .55s cubic-bezier(.6,0,.12,1),width .55s cubic-bezier(.6,0,.12,1),top .5s cubic-bezier(.6,0,.12,1) .24s,height .5s cubic-bezier(.6,0,.12,1) .24s}
+html .B .tr>.trt.out{z-index:1}
+html .B .tr .trn{position:absolute;top:18px;left:20px;display:block;width:calc(33.334cqw - 44px);margin:0;padding:0}
+html .B .tr .trn :is(h3,h3 button){font-size:18px;line-height:1.25;letter-spacing:-.02em;text-align:left;white-space:nowrap}
+html .B .tr .trs{margin:4px 0 0!important;font-size:14px;line-height:1.45}
+html .B .tr .on .trn{display:flex;align-items:baseline;gap:12px;width:calc(66.666cqw - 44px)}
+html .B .tr .on .trs{margin:0!important;white-space:nowrap}
+html .B .tr .tra{top:auto;right:20px;bottom:14px;left:auto;font-size:18px}
+html .B .tr .trl{position:absolute;inset:56px auto 18px 20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);grid-template-rows:auto auto 1fr;gap:0 24px;width:calc(66.666cqw - 44px);padding:0;visibility:hidden;transition:visibility 0s .2s}
+html .B .tr .on>.trl{visibility:visible;transition-delay:.25s}
+html .B .tr .trl>*{opacity:0;transform:translate3d(0,16px,0);transition:opacity .2s,transform 0s .2s}
+html .B .tr .on>.trl>*{opacity:1;transform:none;transition:opacity .45s .42s,transform .7s var(--sw-e) .42s}
+html .B .tr .trl .trh{grid-area:1/1;margin:0!important;font-size:20px!important;line-height:1.2;letter-spacing:-.03em}
+html .B .tr .trl .trd{grid-area:2/1;margin-top:8px!important;font-size:14px;line-height:1.5}
+html .B .tr .trl .lk{grid-area:3/1;align-self:end;justify-self:start;margin:0;font-size:14px;white-space:nowrap}
+html .B .tr .trl ul{grid-area:1/2/4/3;display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:0;margin:0}
+html .B .tr .trl li{border-color:color-mix(in srgb,currentColor 26%,transparent);padding:8px 0;font-size:14px;line-height:1.45}
+html .B .tr .trl li:last-child{padding-bottom:0}
+
+/* ---------------- Why Rokkun: words only (Akshay, 26 Dec 2026). All four points stand on the left, the sentence of the chosen one large on the right.
+   One blue shape holds both, and its arm slides to the point that is tapped. --k: which one (st-sideways-home.js), --l: the width of the names ---------------- */
+.B .why .wy{display:block}
+html .B .why .wyh{position:static}
+html .B .why .wyh>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 32px}
+html .B .why .wyh>div>:not(a){grid-column:1/-1}
+html .B .why .wyh>div>.lead{grid-column:1}
+html .B .why .wyh a.lk{margin:0}
+html .B .why .wyl{--k:0;--l:46%;position:relative;display:block;height:236px;margin:32px 0 0;padding:0;overflow:hidden;background:var(--sw-pale);touch-action:pan-y pinch-zoom}
+html .B .why .wyl::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#143DB2,#386AF8);clip-path:polygon(0 calc(var(--k)*25%),var(--l) calc(var(--k)*25%),var(--l) 0,100% 0,100% 100%,var(--l) 100%,var(--l) calc(var(--k)*25% + 25%),0 calc(var(--k)*25% + 25%));transition:clip-path .6s var(--sw-e)}
+html .B .why .wyl li{position:static;padding:0;background:none;outline:0}
+html .B .why .wyl li+li::after{display:block;top:calc(var(--n)*25%);right:auto;width:var(--l);background:var(--sw-line);transform:none;transition:opacity .3s}
+html .B .why .wyl li:is(.pick,.pick+li)::after{opacity:0}
+html .B .why .wyl li h3,html .B .why .wyl .now h3{position:absolute;top:calc(var(--n)*25%);left:0;width:var(--l);height:25%;margin:0;font-size:20px;line-height:1.2;color:var(--sw-ink);opacity:1;transform:none;transition:color .3s!important}
+html .B .why .wyl li h3 span{display:flex;align-items:center;height:100%;padding:0 20px;font-size:inherit;line-height:inherit;letter-spacing:-.025em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html .B .why .wyl li h3 span:focus-visible{outline:2px solid #FFC44D;outline-offset:-4px}
+html .B .why .wyl .pick h3{color:#fff}
+html .B .why .wyl li p,html .B .why .wyl .now p{position:absolute;inset:0 0 0 var(--l);display:flex;align-items:center;margin:0;padding:20px 28px;font:500 24px/1.3 var(--sg);letter-spacing:-.025em;color:#fff!important;visibility:hidden;opacity:0;transform:translate3d(0,20px,0);transition:opacity .15s,visibility 0s .15s,transform 0s .15s!important}
+html .B .why .wyl .pick p{visibility:visible;opacity:1;transform:none;transition:opacity .45s .18s,visibility 0s .15s,transform .7s var(--sw-e) .15s!important}
+html .B .why .wyb{display:none}
+html .B .why .fx{margin-top:24px}
+html .B .why .fx li{padding-block:16px}
+html .B .why .fx>li:first-child{margin-left:0;padding-left:0}
+html .B .why .fx b{font-size:32px}
+
+/* ---------------- Case studies: headline and link, then the picture beside its story ---------------- */
+html .B .cs .csh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:end;margin-bottom:0;padding-bottom:32px}
+html .B .cs .csh>div:first-child{grid-column:1/-1}
+html .B .cs .csh .st-side{display:contents}
+html .B .cs .csh .st-side a.lk{margin:0}
+html .B .cs .cfm .fr{height:232px}
+/* one picture, whole: the list that stands beside it on wider screens would shrink it until its words touch */
+html .B .cs .cfm .pc{width:42%;height:232px!important}
+html .B .cs .cfm .sc.sc{display:block;padding:20px}
+html .B .cs .cfm .sc .is{display:none}
+html .B .cs .cfm .sc .ig{width:100%;height:100%}
+html .B .cs .cfm .rd text{font-size:26px}
+html .B .cs .cfm .ig ol li{font-size:12px}
+html .B .cs .cfm .tx{inset:0 0 0 42%;width:auto;height:auto;justify-content:space-between}
+html .B .cs .cfm .tx>div:first-child{padding:16px 20px 0}
+html .B .cs .cfm .tx .tl{padding:0 20px 16px}
+html .B .cs .cfm .tx h3{font-size:20px}
+html .B .cs .cfm .tx .cp{margin-top:8px}
+html .B .cs .cfm .tx .tl .cr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;margin-bottom:4px;padding-top:8px}
+html .B .cs .cfm .tx .tl .cr em{margin:0}
+html .B .cs .cfm .pg{margin-top:8px;padding:4px}
+html .B .cs .cfm .pg button{padding-block:8px}
+
+/* ---------------- Insights: headline and link, then three papers beside each other ---------------- */
+html .B .ins.ins.ins:not(#_){display:block;padding:var(--s) var(--px)!important}
+html .B .ins h2 br{display:none}
+html .B .ins.ins.ins>.top:not(#_){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:end;width:auto;margin:0;padding:0!important}
+html .B .ins .top>div:first-child{grid-column:1/-1}
+html .B .ins .top .st-side{display:contents}
+html .B .ins .top .st-side a.lk{margin:0}
+html .B .ins .inp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:auto;height:auto;margin:32px 0 0;background:none;box-shadow:none}
+html .B .ins .inp>a,html .B .ins .inp.wait>a{display:flex;flex-direction:column;height:auto;padding:0;background:var(--sw-card);box-shadow:0 0 0 1px var(--sw-line);transform:none}
+html .B .ins .inp a+a::before{display:none}
+html .B .ins .ina{order:-1;flex:none;width:100%;height:108px}
+html .B .ins .int{display:block;height:auto;padding:12px 16px 16px}
+html .B .ins .inp h3{margin-top:4px;font-size:20px;line-height:1.2}
+html .B .ins .inl{margin-top:8px}
+html .B .ins .inr{display:none}
+
+/* ---------------- the footer: groups that open, as on an upright phone ---------------- */
+html body footer.fz:not(#_) .rf-top{display:flex;padding:28px 0 20px}
+html body footer.fz:not(#_) .rf-top .ga-social{margin:0}
+html body footer.fz:not(#_) .rf-map{display:block;padding:0;border-top:0}
+html body footer.fz:not(#_) .rf-map .rf-g:nth-child(n){padding:0;border:0!important;border-top:1px solid var(--ln,#E5E5E5)!important}
+html body footer.fz:not(#_) .rf-h{display:flex;align-items:center;min-height:56px;margin:0}
+html body footer.fz:not(#_) .rf-b{display:block;position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body footer.fz:not(#_) .rf-b::before,html body footer.fz:not(#_) .rf-b::after{content:"";position:absolute;right:4px;top:50%;width:12px;height:1.5px;background:var(--sw-link);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+html body footer.fz:not(#_) .rf-b::after{transform:rotate(90deg)}
+html body footer.fz:not(#_) .rf-b[aria-expanded=true]::after{transform:none}
+html body footer.fz:not(#_) .rf-b:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
+html body footer.fz:not(#_) .rf-g .rf-ls{display:none;padding:4px 0 24px}
+html body footer.fz:not(#_) .rf-g.open .rf-ls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}
+html body footer.fz:not(#_) .rf-end{flex-wrap:wrap;gap:4px 24px;padding:16px 0 28px}
+html body footer.fz:not(#_) .rf-legal{order:-1;gap:0 24px;width:100%}
+
+/* ---------------- what follows the finger while the page scrolls, as on the upright page (keyframes: 13-phone.css) ---------------- */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.hero{view-timeline:--hero block}
+.hero .w{animation:ph-leave linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+.cs{view-timeline:--work block}
+.cs .cfm .fr{transform-origin:50% 0;animation:ph-grow linear both;animation-timeline:--work;animation-range:cover 10% cover 38%}
+}}
+
+/* ---------------- narrow phones: measured on the section itself, because the camera's strip takes a different part of every phone ---------------- */
+.B .ent .mst,.B .why .wy,.B .cs .cfm,html .B .ins.ins{container-type:inline-size}
+@container (max-width:670px){
+.B .ent .mwn.mwn,.B .ent .mwc.mwc{--sh:72px}
+html .B .ent.ent .mwi{padding:22px 16px 18px 128px}
+.B .ent .mwc.mwc>li::after{left:12px;font-size:13px}
+.B .ent .mwc.mwc svg{left:12px}
+.B .ent .mwc.mwc>li:is(.now) svg,.B .ent .mwc.mwc:not(:has(.now))>li:first-child svg{transform:scale(.88)}
+html .B .ent .mwc.mwc h3{font-size:20px}
+html .B .tr .trn :is(h3,h3 button){font-size:16px!important}
+html .B .tr .trs.trs{font-size:14px!important}
+html .B .tr .trn{left:16px;width:calc(33.334cqw - 32px)}
+html .B .tr .trl{left:16px;width:calc(66.666cqw - 36px)}
+html .B .why .wyl li h3{font-size:18px}
+html .B .cs .cfm .sc.sc{padding:16px}
+html .B .cs .cfm .rd~*,html .B .cs .cfm .rd~* *{font-size:12px;white-space:nowrap}
+html .B .cs .cfm .rd~*{gap:12px}
+html .B .cs .cfm .cam{scale:.88}
+html .B .ins .int{padding-inline:12px}
+html .B .ins .inm{gap:8px;font-size:12px}
+}
