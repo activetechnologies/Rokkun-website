@@ -168,6 +168,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <link rel="stylesheet" href={asset('ds/st-fit.css')} />
         <link rel="stylesheet" href={asset('ds/st-tap.css')} />
         <link rel="stylesheet" href={asset('ds/st-arrows.css')} />
+        <link rel="stylesheet" href={asset('ds/st-low.css')} />
         {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) + CANVAS }} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />

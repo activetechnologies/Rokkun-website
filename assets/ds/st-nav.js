@@ -70,3 +70,6 @@ s.textContent=`${B} .btn-lb.btn-lb::after{background:linear-gradient(90deg,#1D4C
 r.querySelectorAll('.tr').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()))};go();
 /* shown inside a frame, the page takes the arrow keys as soon as the pointer is on it */
 if(window!==window.top)document.addEventListener('pointerover',()=>{if(!document.hasFocus())window.focus()},{once:true})})();
+/* a phone held sideways: a slimmer header, clear of the camera (its height on the page: st-low.css). Every other screen: clear of the camera only */
+(()=>{let n=0;const go=()=>{const h=document.getElementById('rk-hd'),r=h&&h.shadowRoot;if(!r||!r.querySelector('.hd')){if(n++<120)requestAnimationFrame(go);return}
+const s=document.createElement('style');s.textContent=`@media (min-width:641px) and (max-width:980px) and (max-height:500px){:host{--hd:52px}.hi.hi.hi{padding-inline:max(40px,env(safe-area-inset-left),env(safe-area-inset-right))}.logo.logo svg{width:124px}.mb.mb{width:40px;height:40px}}`;r.append(s)};go()})();

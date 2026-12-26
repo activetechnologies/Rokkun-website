@@ -91,6 +91,7 @@ html .sf-pop .rk-pop-x::before,html .sf-pop .rk-pop-x::after{background:#143DB2}
 .sfon .sf-cl+.sf-nav{margin-bottom:24px}
 .sfon .sf-nav svg{transition:opacity .3s;width:16px;height:16px;fill:none;stroke:#143DB2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
+@media (min-width:641px){.sfon .sf-sw{--g:40px}}
 /* the chapter bar of a page with one layout is for phones only */
 .sf-dock{display:none}
 /* the chapter bar stands in for the closing section */
@@ -147,4 +148,4 @@ html.sfe .qt.on{opacity:0;visibility:hidden;transform:translate3d(0,calc(100% + 
 .qt:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.qt,.qt.on{transition:none}}
 /* Why Rokkun on a phone: the reasons are cards (their size: st-fit.css; the colour stands here, so the dark theme finds it) */
-@media (max-width:640px){html.sfon body #rokkun .rcp-i:not(#_)>li:not(#_){background:#fff}}
+@media (max-width:640px),(min-width:641px) and (max-width:980px) and (max-height:500px){html.sfon body #rokkun .rcp-i:not(#_)>li:not(#_){background:#fff}}

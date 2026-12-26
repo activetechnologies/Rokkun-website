@@ -34,7 +34,7 @@ html body footer.fz .rf-map{--rf-gap:clamp(18px,2.4vw,32px);gap:0;padding:0;just
 html body footer.fz .rf-l a{padding:6px 0;background-position:0 calc(100% - 3px)}html body footer.fz .rf-ls{gap:28px}}
 html body footer.fz a[href^='tel:']{white-space:nowrap}
 /* tablet: the three lower groups get the same hairlines */
-@media (min-width:600px) and (max-width:980px){html body footer.fz .rf-map{gap:0}html body footer.fz .rf-g.wide{padding:0 0 28px}html body footer.fz .rf-g:not(.wide){padding:28px 20px 36px}html body footer.fz .rf-g:nth-child(2){padding-left:0}html body footer.fz .rf-g:last-child{padding-right:0}html body footer.fz .rf-g:nth-child(n+3){border-left:1px solid var(--ln)!important}html body footer.fz .rf-map{padding-bottom:0}html body footer.fz .rf-l a{padding:10px 0}}
+@media (min-width:600px) and (max-width:980px) and (min-height:501px){html body footer.fz .rf-map{gap:0}html body footer.fz .rf-g.wide{padding:0 0 28px}html body footer.fz .rf-g:not(.wide){padding:28px 20px 36px}html body footer.fz .rf-g:nth-child(2){padding-left:0}html body footer.fz .rf-g:last-child{padding-right:0}html body footer.fz .rf-g:nth-child(n+3){border-left:1px solid var(--ln)!important}html body footer.fz .rf-map{padding-bottom:0}html body footer.fz .rf-l a{padding:10px 0}}
 @media (hover:hover){html body footer.fz .rf-l a:hover,html body footer.fz .rf-legal :is(a,button):hover{color:#143DB2}}
 /* phones: the wordmark runs off the lower edge as on desktop, "All rights reserved." has its own line, followed by the office, and the lines have room (Akshay, 24 Dec 2026) */
 @media (max-width:640px){html body footer.fz .rf-end{display:flex;flex-wrap:wrap;gap:12px;padding:20px 0 40px}
@@ -42,7 +42,7 @@ html body footer.fz .rf-legal{gap:24px;margin-bottom:8px}
 html body footer.fz .rf-copy{display:contents}
 html body footer.fz .rf-c{width:100%}
 html body footer.fz.ga .ga-tag{font-size:18px}html body footer.fz .rf-top{padding:40px 0 28px}}
-@media (max-width:599px){html body footer.fz .rf-b::before,html body footer.fz .rf-b::after{background:#143DB2}html body footer.fz .rf-map{padding:0}html body footer.fz.ga .rf-top .ga-social{margin:20px 0 0}}
+@media (max-width:599px),(min-width:641px) and (max-width:980px) and (max-height:500px){html body footer.fz .rf-b::before,html body footer.fz .rf-b::after{background:#143DB2}html body footer.fz .rf-map{padding:0}html body footer.fz.ga .rf-top .ga-social{margin:20px 0 0}}
 /* desktop: no text ends in a single word on its own line. Headlines and lead lines set their own balance */
 @media (min-width:981px){main{text-wrap:pretty}html body :is(.stb-c li,.sy-f p,.nxc-n,.mwg){text-wrap:balance}}
 /* one blue line under the label. On the blue hero the button is white and turns blue on hover */

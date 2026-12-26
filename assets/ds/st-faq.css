@@ -103,5 +103,7 @@
 .faq:not(#_) .faq-w{padding:0 20px}
 .faq:not(#_) h2{font-size:32px}
 }
+/* a phone held sideways: nothing stands under the camera (--side: st-low.css) */
+@media (min-width:641px) and (max-width:980px) and (max-height:500px){.faq:not(#_) .faq-w{padding-inline:var(--side,40px)}}
 @media (min-width:981px){.faq-d{display:none}}
 @media (prefers-reduced-motion:reduce){:is(.faq,.faq-d):not(#_) *,:is(.faq,.faq-d):not(#_) ::before,:is(.faq,.faq-d):not(#_) ::after{transition:none}}

@@ -402,6 +402,20 @@ The script moves the page's own parts, never copies them. A new section is added
 `ds/st-lock.css` loads on every page. The page never moves sideways. Two-finger zoom stays on, because people with weak eyesight need it, and the layout holds while zoomed.
 A double tap and a tap into a form field no longer zoom the page: form fields are 16px or larger at 980px and below. Bars that float over the page hide while it is zoomed (`html.zoomed`, `js/site/site.js`).
 
+## Phones held sideways and foldables
+
+A phone held sideways is wide and low (641 to 980px wide, at most 500px high). It gets a layout of its own, also when the phone is turned while the page is open (Akshay, 26 Dec 2026: "It is like text one below the other and boxes one below the other"). `ds/st-low.css` loads on every page; the homepage's part is `css/pages/homepage/14-low.css`.
+
+- **Side by side, never a stack.** The headline stands on the left, and what belongs to it on the right: the card, the swipe cards, the papers, the picture beside its story.
+- **Parts of the same kind are tabs in one row** or cards to swipe: the four MOVE steps, the three startup offers. When all names can be seen, no button names the next one.
+- **The banner fits the screen, with its button,** also at 667 by 325.
+- **The header is 52px high.** Chapters and Get in touch stand in it, so nothing floats over the page. Only the way to the next page comes up from below.
+- **Nothing stands under the camera.** The page's side is `--side`: 40px, or the camera's edge when that is wider. The background runs to both edges of the screen.
+- **The space around a section stays the same** as on every other screen.
+- **An opened foldable** (nearly square) has the tablet layout. Who we are takes the height of its words, and the button to the next page stands beside the Chapters bar, never on top of it.
+
+`tests/sideways.spec.ts` measures this on every page.
+
 ## The inner page, section by section
 
 The order and the look of every stage page. AI strategy is the example. A page leaves out what it has no content for; it does not invent a new look.

@@ -1,7 +1,7 @@
-/* Phones only (640px and below): the parts of the homepage that work differently there. Styles: 13-phone.css.
+/* Phones (640px and below): the parts of the homepage that work differently there. Styles: 13-phone.css. Held sideways, MOVE and Why Rokkun work the same way (14-low.css).
    Everything moves with transform and opacity, so scrolling never waits for it. */
 (() => {
-  const phone = matchMedia('(max-width:640px)'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, ease = 'cubic-bezier(.22,1,.36,1)';
+  const phone = matchMedia('(max-width:640px)'), hand = matchMedia('(max-width:640px),(min-width:641px) and (max-width:980px) and (max-height:500px)') /* a phone, upright or held sideways */, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, ease = 'cubic-bezier(.22,1,.36,1)';
 
   /* Rokkun MOVE: one card, one step at a time. The letters choose; the button under the card names the next step */
   const ent = document.querySelector('.ent'), list = ent && ent.querySelector('.mwc');
@@ -20,12 +20,12 @@
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }).onfinish = () => { old.classList.remove('old'); go.cancel(); };
       [...el.querySelectorAll('.mwk,h3,.mwt,.mwd li,.mwg')].forEach((x, i) => x.animate([{ opacity: 0, transform: `translate3d(${dir * 32}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 60 + i * 35, easing: ease, fill: 'backwards' }));
     };
-    tabs.forEach((t, k) => t.addEventListener('click', () => { if (phone.matches && k !== now) show(k, !calm); }));
+    tabs.forEach((t, k) => t.addEventListener('click', () => { if (hand.matches && k !== now) show(k, !calm); }));
     next.addEventListener('click', () => show((now + 1) % steps.length, !calm));
-    const set = () => { ent.classList.toggle('one', phone.matches); next.hidden = !phone.matches; if (phone.matches) show(0, false); else steps.forEach(s => s.classList.remove('vis', 'old')); };
-    set(); phone.addEventListener('change', set);
+    const set = () => { ent.classList.toggle('one', hand.matches); next.hidden = !hand.matches; if (hand.matches) show(0, false); else steps.forEach(s => s.classList.remove('vis', 'old')); };
+    set(); hand.addEventListener('change', set);
     /* the first time the letters are seen they fill one after another; then only the open step stays filled */
-    if (phone.matches && !calm && tabs[0].getBoundingClientRect().top > innerHeight) {
+    if (hand.matches && !calm && tabs[0].getBoundingClientRect().top > innerHeight) {
       const row = tabs[0].parentElement; row.classList.add('dry');
       new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); row.classList.remove('dry'); row.classList.add('wave'); setTimeout(() => row.classList.remove('wave'), 1500); }, { rootMargin: '0px 0px -25% 0px' }).observe(row);
     }
@@ -70,7 +70,7 @@
       if (go) to.click();
     },
   });
-  if (list && phone.matches) {
+  if (list && hand.matches) {
     const letters = [...ent.querySelectorAll('.mwn button')];
     finger(list, letters, () => letters.findIndex(b => b.getAttribute('aria-current') === 'true'), () => [...list.querySelectorAll('.vis .mwi>*')], (k, on) => { ent.classList.toggle('drag', on); ent.style.setProperty('--k', k); });
   }
@@ -87,7 +87,7 @@
     let due = 0;
     const draw = () => { due = 0; const p = why.scrollLeft / Math.max(1, why.scrollWidth - why.clientWidth); run.style.transform = `translate3d(${Math.min(1, Math.max(0, p)) * (why.children.length - 1) * 100}%,0,0)`; };
     why.addEventListener('scroll', () => { due ||= requestAnimationFrame(draw); }, { passive: true });
-    const reach = () => { why.tabIndex = phone.matches ? 0 : -1; }; reach(); phone.addEventListener('change', reach);
+    const reach = () => { why.tabIndex = hand.matches ? 0 : -1; }; reach(); hand.addEventListener('change', reach);
   }
 
   /* Entrances. Every headline comes up word by word, then its lead line and link; rows and cards follow as they are reached.

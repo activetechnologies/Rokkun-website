@@ -92,7 +92,9 @@
 
   /* ---- where each one stands ---- */
   // every page
-  const small = matchMedia('(max-width:640px)').matches;
+  const hand = matchMedia('(max-width:640px),(min-width:641px) and (max-width:980px) and (max-height:500px)'), small = hand.matches; /* a phone, upright or held sideways: turning it changes nothing */
+  /* unfolding or folding the phone does: the parts were moved for the other screen, so the page starts again, as it does at 981px. Never while someone types */
+  hand.addEventListener('change', () => { if (innerWidth <= 980 && !document.activeElement.matches('input,textarea,select')) location.reload(); });
   if (small) { /* one screen per section (docs/STYLE.md) */
     $$('#decides .dn').forEach(d => drawer([...d.children], W.unsure));
     rows($$('#mvp li'), 'h3', { open: 0, even: true });
