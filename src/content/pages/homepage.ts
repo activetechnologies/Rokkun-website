@@ -30,7 +30,7 @@ export const content = {
     },
     who: {
       whoWeAre: "Who we are",
-      rokkunIsAnApplied: "Rokkun engineers AI transformation for business leaders and complex products for technology leaders.",
+      rokkunIsAnApplied: "Rokkun is an outcome-driven applied AI engineering studio for enterprises and startups.",
       s19YearsOfExperience: "19+ years of client success",
       s19: "19",
       yearsOfExperience: "years of client success",
