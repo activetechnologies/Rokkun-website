@@ -222,7 +222,7 @@ export const content = {
 
 /** The questions and answers, drawn by src/components/shared/FaqList.tsx. */
 export const questions: Question[] = [
-  { q: 'Where is Rokkun based?', a: 'Our engineering studio and headquarters are in Bengaluru, India. Partners in the United Kingdom, Australia and India work close to our clients there.' },
+  { q: 'Where is Rokkun based?', a: 'Our engineering studio and headquarters are in Bengaluru, India, and we also have offices in London and in Fremont, California. Partners in the United Kingdom, Australia and India work close to our clients there.' },
   { q: 'Do you work with startups or with larger companies?', a: 'Both. Tech startups bring us in for AI and product engineering, remote teams and forward deployment. Growing companies and enterprises work with us on AI transformation, data, cloud and modernising older systems. The standards are the same; where we start is different.', link: { label: 'For tech startups', to: 'ai-engineering' } },
   { q: 'Who will work on our project?', a: 'Senior people lead every engagement. Before the work starts, we tell you who is on each part of it.', link: { label: 'Meet the leadership', to: '#people' } },
   { q: 'Who owns the code and the IP?', a: 'You do. Code and IP are yours under contract, documented and handed over so your own team can run it.' },
