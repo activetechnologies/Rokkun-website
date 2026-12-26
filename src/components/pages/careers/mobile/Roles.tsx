@@ -114,7 +114,7 @@ export function RoleDrawers() {
               <label className="cr-ql" htmlFor="crTa">{c.roles.pasteYourCVOr}
               </label>{" "}
               <textarea className="cr-ta" id="crTa" placeholder={c.roles.forExample6Years} defaultValue="" />{" "}
-              <div className="cr-try" aria-label={c.roles.tryAnExample}>
+              <div className="cr-try" data-nokeys="" aria-label={c.roles.tryAnExample}>
                 <button type="button" data-t="4 years as a Python backend developer (Django, FastAPI, PostgreSQL) on AWS. Built a small RAG chatbot with LangChain and OpenAI as a side project. I want to work on AI agents.">{c.roles.pythonDevMovingInto}
                 </button>
                 <button type="button" data-t="7 years building web products with React, TypeScript, Next.js and Node.js. REST and GraphQL APIs, Postgres, CI/CD with GitHub Actions. Led a team of four.">{c.roles.seniorReactEngineer}
@@ -122,7 +122,7 @@ export function RoleDrawers() {
                 <button type="button" data-t="Final-year computer science student. Python and Java, a computer vision project with PyTorch and OpenCV, and an internship building a Flutter app.">{c.roles.finalYearStudent}
                 </button>
               </div>{" "}
-              <div className="cr-con-a">{" "}
+              <div className="cr-con-a" data-go="">{" "}
                 <button type="button" className="btn" id="crGo">
                   <span className="btn-lb">{c.roles.matchMeToRoles}
                   </span>
@@ -132,7 +132,7 @@ export function RoleDrawers() {
                     </svg>
                   </i>
                 </button>{" "}
-                <label className="cr-up">
+                <label className="cr-up" data-nokeys="">
                   <svg viewBox="0 0 16 16" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M8 11V3M4.5 6.5L8 3l3.5 3.5M3 13h10" />
                   </svg>

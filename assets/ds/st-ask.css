@@ -41,20 +41,14 @@ html.v-d body #contact .gd-enq:not(#_) .gd-err{font-weight:500}}
 .ask-pop{--rk-pop-w:720px}
 .ask-pop:not(.on):not(#_){display:grid} /* st-fold.css takes a closed drawer away at once; this one slides out, and in */
 .ask-pop .rk-pop-b:not(#_){padding-top:16px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-/* A field is being filled in: the drawer fills the screen from the top, so that field and button stand above the keyboard, which covers --ask-k (st-ask.js) */
-.ask-pop.keys:not(#_) .rk-pop-p{height:100%;max-height:none;border-radius:0}
-.ask-pop.keys:not(#_) .rk-pop-h{min-height:0;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:8px}
-.ask-pop.keys:not(#_) .rk-pop-x{margin-top:0;margin-bottom:0}
-.ask-pop.keys:not(#_) .rk-pop-b{margin-bottom:var(--ask-k,45vh);padding-top:12px;padding-bottom:0}
+/* while a field is being filled in (ds/st-type.js; the drawer itself: ds/rk-pop.css) */
 .ask-pop .ask-t{transition:opacity .25s .45s,visibility 0s .45s}
 .ask-pop.keys:not(#_) .ask-t{position:absolute;left:20px;right:20px;opacity:0;visibility:hidden;transition:opacity .08s,visibility 0s .08s}
 .ask-pop.keys:not(#_) .ask-w{display:none}
-.ask-pop.keys:not(#_) textarea:not(.gd-hp){height:clamp(72px,100vh - var(--ask-k,45vh) - 210px,172px);height:clamp(72px,100dvh - var(--ask-k,45vh) - 210px,172px);min-height:0}
-.ask-pop.keys:not(#_) .gd-go{position:sticky;bottom:0;z-index:1;margin-top:6px;padding:6px 0 12px;background:#fff}
-.ask-pop.keys:not(#_) .gd-go .btn:not(#_){margin:0}
+:is(.ask-pop.keys,.typing .gd-enq):not(#_) textarea:not(.gd-hp){height:clamp(72px,100vh - var(--rk-kb,45vh) - 210px,172px);height:clamp(72px,100dvh - var(--rk-kb,45vh) - 210px,172px);min-height:0}
 .ask-pop .gd-enq :is(p,h3){margin:0}
 .ask-pop .gd-enq .gd-n{margin-top:16px;font-size:13px}
-.ask-pop .gd-enq .gd-err:not(:empty){margin-top:12px}
+.ask-pop .gd-enq :is(.gd-err:not(:empty),.gd-chip){margin-top:12px}
 .ask-pop .gd-read [data-e=summary]{margin-top:4px}
 .ask-pop .gd-enq [data-step="3"] p{margin-top:12px}
 .ask-pop .gd-enq .ask-t{margin-bottom:24px}

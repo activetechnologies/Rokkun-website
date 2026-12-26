@@ -39,6 +39,5 @@ export const plan: PagePlan = {
     { kind: 'css', src: 'ds/st-pages.css' },
     { kind: 'css', src: 'ds/st-lead.css' },
     { kind: 'js', src: 'ds/st-mosaic.js' },
-    { kind: 'js', src: 'ds/st-ask.js' },
   ],
 };
