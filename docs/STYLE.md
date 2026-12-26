@@ -403,6 +403,21 @@ The script moves the page's own parts, never copies them. A new section is added
 `ds/st-lock.css` loads on every page. The page never moves sideways. Two-finger zoom stays on, because people with weak eyesight need it, and the layout holds while zoomed.
 A double tap and a tap into a form field no longer zoom the page: form fields are 16px or larger at 980px and below. Bars that float over the page hide while it is zoomed (`html.zoomed`, `js/site/site.js`).
 
+## Phones held sideways
+
+A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The other pages follow once Akshay has approved it.
+
+- **Files of its own, never the main ones.** `ds/sideways-home.css` and `ds/sideways-home.js`, loaded by `Sideways.tsx`. The stylesheet applies to that screen only, the script is fetched only when the phone is held that way. No other file gets a rule for this screen, and these two never change another one.
+- **A headline across the page, then one working part** under it: whole parts beside each other, never a headline in a narrow column and never boxes one below the other. The working part fits one screen.
+- **Choices are tabs in one row on top of their panel:** the four MOVE steps with their large letter, the three startup offers. The three cases keep their choices under the story.
+- **Nothing is cut at the edge:** the reasons stand two and two, the papers three in a row.
+- **A case shows one picture, whole, beside its story;** the list beside the picture is left out, because its words would touch.
+- **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
+- **The side is 20px,** or the camera's edge when the page runs under it. Chrome on an iPhone keeps that strip free itself; the strip takes the colour of the section in view.
+- The dark theme does not read this stylesheet: its colours stand at the top of the file, light and dark.
+
+`tests/sideways.spec.ts` measures this at the sizes of real phones, also after a turn, and checks that no other screen uses the two files.
+
 ## The inner page, section by section
 
 The order and the look of every stage page. AI strategy is the example. A page leaves out what it has no content for; it does not invent a new look.
