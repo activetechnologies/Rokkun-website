@@ -4,6 +4,7 @@
  * Imported from the published claude.ai artifact 9493677d-4ae3-4f40-9be4-37e9efeb1db3.
  */
 import type { PageContent } from '@/content/types';
+import type { MovePlace } from '@/content/site/move-steps';
 
 export const content = {
   meta: {
@@ -109,12 +110,12 @@ export const content = {
     },
     stack: {
       rokkunONICX: "Rokkun ONICX™",
-      theWorkBuiltOn: "The work your people do, built on the foundation you have.",
-      theDecisionLayerAgents: "The decision layer, the agents and the apps people use all sit on the data layers from Get AI-ready. Tracing and testing start here in the pilot, well before you scale.",
+      theWorkBuiltOn: "Three layers go live: decisions, agents and apps.",
+      theDecisionLayerAgents: "They sit on the data layers from the step before. Each use case has a metric, a baseline and a target, and every release is scored on your own cases first.",
       builtInThePilot: "Built in the pilot",
       theDecisionLayerAgents2: "The decision layer, agents and workflows, and the apps people use.",
       alreadyInPlace: "Already in place",
-      integrationsDataAndContext: "Integrations, data and context, from Get AI-ready.",
+      integrationsDataAndContext: "Integrations, data and context, from Prepare your data and systems.",
       startedHere: "Started here",
       runAndAssureEach: "Run and Assure: each step is traced and tested from day one.",
       comesInRunAnd: "Comes in Run and scale",
@@ -129,7 +130,7 @@ export const content = {
       applications: "Applications",
       wherePeopleUseAI: "Where people use AI",
       foundation: "Foundation",
-      getAIReady: "Get AI-ready",
+      getAIReady: "Prepare your data",
       contextAndKnowledge: "Context and knowledge",
       documentsAndRules: "Documents and rules",
       dataAndOntology: "Data and ontology",
@@ -288,7 +289,7 @@ export const content = {
       mCPAndToolConnections: "MCP and tool connections",
       agentsConnectedToYour: "Agents connected to your systems by controlled tools.",
       anAgentReadsThe: "An agent reads the ERP but can only draft, never post.",
-      whereYourAIRuns: "Where your AI runs, in your cloud or on-premises, with tested releases and a safe rollback.",
+      whereYourAIRuns: "Your AI runs where your data is allowed to be: private in your own cloud, or sovereign on your own premises. Every release is tested and can be rolled back.",
       productionSetupInYour: "Production setup in your cloud, pipelines with evaluation gates, and deployment and recovery runbooks.",
       kubernetesTerraformGitHubActions: "Kubernetes · Terraform · GitHub Actions · LangSmith",
       evaluationGates: "Evaluation gates",
@@ -474,3 +475,11 @@ export const goLiveKey = [
   [['draft', 'AI drafts every case, staff approve it']],
   [['alone', 'Routine cases, handled end to end'], ['ask', 'Exceptions, approved by staff']],
 ] as const;
+
+/** Where this page sits in Rokkun MOVE™: the headline and lead line over the four steps (src/content/site/move-steps.ts) */
+export const movePlace: MovePlace = {
+  here: 2,
+  title: "Putting AI to work is the third of four steps in Rokkun MOVE™.",
+  lead: "Your data is ready. Now AI does real work, and the numbers decide whether it grows.",
+  link: { label: "See what we build", to: "#offer" },
+};

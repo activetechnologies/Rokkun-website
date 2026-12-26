@@ -76,7 +76,9 @@ html .B .ent .obl a.lk{font-size:16px}
 .mst>.mwc{grid-area:1/2}
 .B .ent .obl{position:relative;z-index:2;grid-area:1/1;align-self:end}}
 @media (max-width:980px){.B .ent .obl{margin-top:32px}}
-@media (max-width:400px){html .B .ent .obl a.lk{display:block;width:auto;max-width:17em;text-wrap:balance}
+/* phones: the arrow is part of the text, so it follows the last word when the link takes two lines */
+@media (max-width:480px){html .B .ent .obl a.lk{display:block;width:fit-content;text-wrap:balance}
 html .B .ent .obl a.lk>*{display:inline}}
+@media (max-width:413px){html .B .ent .obl a.lk{max-width:17em}}
 /* computers: "Scale / the impact." in two lines, clear of the large E (Akshay, 26 Dec 2026) */
 @media (min-width:981px){.mwc h3 span{display:block}}

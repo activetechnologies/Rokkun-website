@@ -11,7 +11,7 @@
   all('[data-deck]').forEach(d => {
     const own = q => all(q, d).filter(x => x.closest('[data-deck]') === d);
     const tabs = own('.pk-t'), row = tabs[0].parentElement, panels = own('.pk-p'), next = own('.pk-nx')[0], names = next && JSON.parse(next.dataset.names), end = next && next.dataset.last && JSON.parse(next.dataset.last);
-    let now = 0;
+    let now = +d.dataset.step;
     const show = (k, move = !calm) => {
       const old = panels[now], el = panels[k], dir = k > now ? 1 : -1, last = k === tabs.length - 1; now = k;
       d.style.setProperty('--k', k); d.dataset.step = k;

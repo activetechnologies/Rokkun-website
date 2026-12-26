@@ -2,11 +2,6 @@
 /* the gap: three problems, then the facts */
 html.v-d #gap .pb-cards,html.v-d #gap .pb-ev{border-color:var(--ln)}
 html.v-d #gap .pb-c .mt{font-size:16px!important;line-height:1.5!important}
-/* situations: names 24, one line under each row */
-html.v-d #situations .sit{grid-template-columns:40px 488px minmax(0,1fr)!important;background-image:none;transition:background .3s}
-html.v-d #situations .sit h3{font-size:24px!important;line-height:1.25!important;letter-spacing:-.03em!important;transition:color .3s}
-html.v-d #situations .sit p{font-size:16px!important;line-height:1.5!important}
-html.v-d #situations .sit:hover h3{color:#143DB2}
 /* the engagement: four questions on a tinted panel */
 html.v-d #engagement .qrow{border-color:rgba(20,61,178,.4)}
 html.v-d #engagement .qrow p{font-size:20px;letter-spacing:-.02em}
@@ -65,6 +60,7 @@ html.v-d #waysList .way{border:0!important;background:#fff!important;transition:
 html.v-d #waysList .way+.way{border-left:1px solid rgba(23,44,80,.08)!important}
 html.v-d #waysList .way .w-sit{padding:28px 32px 24px;border-bottom:1px solid rgba(23,44,80,.08);background:#F7F8FB!important}
 html.v-d #waysList .way .w-sit p{font:500 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
+html.v-d #waysList .way .w-sit .w-x{margin:8px 0 0;font-weight:400;color:#4A5872}
 html.v-d #waysList .w-l{color:#56627A;line-height:1.4}
 html.v-d #waysList .w-op{padding:28px 32px 0}
 html.v-d #waysList .way h3{margin:0;letter-spacing:-.03em;color:#172C50;transform:none!important}
@@ -88,8 +84,6 @@ html.v-d #outcomes .leave:hover{padding-left:0}
 html.v-d #outcomes .leave>span{padding-top:4px;font-weight:500}
 html.v-d #outcomes .leave b{transition:color .3s}
 html.v-d #outcomes .leave p span{color:#4A5872!important}
-html.v-d #situations .sit .n{font-weight:500}
-html.v-d #situations .sit h3{transform:none!important}
 @media (min-width:981px){html.v-d #engagement .row>div:first-child>.rk-lead{margin:0!important}html.v-d #engagement .row>div:first-child>.lb{margin:32px 0 4px!important}}
 /* hovers: cells tint and draw a line; names in a list turn blue */
 @media (hover:hover){html.v-d #gap :is(.pb-c,.stat):hover{background-size:100% 2px!important;background-color:rgba(226,236,255,.55)!important}
@@ -104,8 +98,6 @@ html.v-d #gap .pb-f{display:flex;flex-wrap:wrap;gap:4px 0}
 html.v-d #gap .pb-f span{flex:0 0 100%}
 html.v-d #gap .pb-f i{position:static;margin:0 0 0 6px!important;font-size:16px;line-height:1.5}
 html.v-d #waysList .way h3{font-size:24px!important;line-height:1.25!important}
-@media (hover:hover){html.v-d #situations .sit:hover{background-size:0 0!important}
-}
 /* ---- phone and tablet, matched to the homepage: flat blue panels, plain rows, no side bars, no stacked edges ---- */
 html.v-m #gap .sc{position:static;min-height:0;margin:0;padding:24px;border:0;background:none;box-shadow:none;transform:none!important}
 html.v-m #gap .sc+.sc{border-top:1px solid rgba(23,44,80,.08)}

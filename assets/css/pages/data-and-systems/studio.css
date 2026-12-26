@@ -1,7 +1,6 @@
 /* Data and systems in the studio theme (docs/STYLE.md). The page keeps its own sections, words and graphics; here they get the theme's colours,
    type, square corners and stages. Shared parts are in the ds/st- files, the layout and the ONICX graphic in ds/st-graphic.css. */
 @media (min-width:981px){html.v-d body section:not(#contact):not(#x):not(#y) #doc{margin:0}
-html.v-d body section#ai:not(#x):not(#y) .ds-g{grid-template-columns:minmax(0,10fr) minmax(0,13fr)}
 /* the readiness gap: the figure, and five signs to tick */
 .ds-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:32px!important;padding:24px 0;border:solid var(--ln);border-width:1px 0}
 .ds-f>b{display:block;font:500 40px/1.15 var(--ds-s);letter-spacing:-.04em;color:#1D4CD0}
@@ -44,17 +43,6 @@ html.v-d body #ready .doc-sx b{font:500 16px/1.4 Inter,Arial,sans-serif}
 html.v-d body #ready .doc-ok{padding:8px 12px;background:var(--ds-d);font-size:13px}
 html.v-d body #ready .doc-ok svg{stroke:#fff}
 /* built for AI: the comparison, with the AI side in blue */
-html.v-d body #ai .cmp2{padding:0;overflow:visible;background:#fff;box-shadow:var(--ds-c)}
-html.v-d body #ai :is(.c2h,.c2r){grid-template-columns:112px minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}
-html.v-d body #ai .c2h>span{padding:16px 20px;font:500 16px/1.5 var(--ds-s);color:#4A5872}
-html.v-d body #ai .c2r{border-top:1px solid var(--ln)}
-html.v-d body #ai .c2r>span{align-content:center;min-height:68px;padding:12px 20px;font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-html.v-d body #ai .c2r>span:first-child{font-weight:500;color:#172C50}
-html.v-d body #ai :is(.c2h,.c2r)>.ai{background:var(--ds-w);color:#172C50}
-html.v-d body #ai .c2h .ai::before{height:2px;background:var(--ds-a)}
-html.v-d body #ai .c2r .ai{gap:12px;margin:0;border:0;font:500 16px/1.4 Inter,Arial,sans-serif;clip-path:none}
-html.v-d body #ai .c2r .ai i{width:20px;height:20px;background:#1D4CD0}
-html.v-d body #ai .c2r .ai svg{width:12px;height:12px;stroke:#fff}
 /* how we scope it: the same blocks, square, on the theme's blues */
 html.v-d body .ig{max-width:none}
 html.v-d body .ig-h{margin-bottom:8px;font:400 13px/1.5 Inter,Arial,sans-serif;color:#3D4C68}
@@ -147,7 +135,6 @@ html.v-d body #run .notes h4{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02e
 html.v-d body #run .notes p{font-size:16px;line-height:1.5;color:#4A5872}}
 @media (hover:hover){html.v-d body #signs .chk button:hover{color:#143DB2}
 html.v-d body #signs .chk button:hover .bx{border-color:#1D4CD0}
-html.v-d body #ai .c2r:hover{background:#F7F8FB}
 .of-p>ul li{transition:color .3s}
 .of-p>ul li:hover{color:#143DB2}}
 @media (prefers-reduced-motion:no-preference){.of-p.run>svg .fl{animation:ds-flow 1.2s linear infinite}}

@@ -13,7 +13,7 @@ export default function Faq() {
         { name: f.startWithAIStrategy, list: [f.theFirstAIUse, f.youWantAData], end: { label: f.seeAIStrategy, to: 'ai-strategy' } },
       ]}
       items={[
-        { q: f.canYouConnectAI, a: f.yesWeIntegrateThrough, link: { label: f.seeHowItIs, to: '#ai' } },
+        { q: f.canYouConnectAI, a: f.yesWeIntegrateThrough, link: { label: f.seeTheOfferings, to: '#offer' } },
         { q: f.willOurSensitiveData, a: f.sensitiveFieldsAreMasked, link: { label: f.seeWhatReadyMeans, to: '#ready' } },
         { q: f.doWeNeedPerfect, a: f.noDataNeedsTo, link: { label: f.seeTheScope, to: '#scope' } },
         { q: f.doWeNeedTo, a: f.notNecessarilyWeWork, link: { label: f.seeTheOfferings, to: '#offer' } },

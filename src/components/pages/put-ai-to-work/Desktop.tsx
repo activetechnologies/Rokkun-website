@@ -4,11 +4,12 @@ import Menu from './desktop/Menu';
 import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Gap from './desktop/Gap';
+import MoveSection from '@/components/shared/MoveSection';
+import { movePlace } from '@/content/pages/put-ai-to-work';
 import Flow from './desktop/Flow';
 import Stack from './desktop/Stack';
 import Loop from './desktop/Loop';
 import Score from './desktop/Score';
-import Decide from './desktop/Decide';
 import Offer from './sections/Offer';
 import Paper from './sections/Paper';
 import Proof from './desktop/Proof';
@@ -25,12 +26,12 @@ export function DesktopPart0() {
         <Top />
         <Pnav />
         <Gap />
+        <MoveSection place={movePlace} />
         <Offer v="d" />
         <Flow />
         <Stack />
         <Loop />
         <Score />
-        <Decide />
         <Proof />
         <Paper v="d" />
         <Rokkun />

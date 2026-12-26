@@ -5,13 +5,14 @@ const c = content.sections;
 
 export default function Ways() {
   return (
-    <section className="sec grey" id="ways">{" "}
+    <section className="sec" id="ways">{" "}
+      <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
         <div className="head st-head">{" "}
           <div>
-            <p className="eb" data-rv="">{c.ways.whereToStart}
+            <p className="eb" data-rv="">{c.situations.whereLeadersStart}
             </p>
-            <h2 className="h2" data-rv="">{c.ways.threeWaysToStart}
+            <h2 className="h2" data-rv="">{c.situations.mostEngagementsBeginIn}
             </h2>
           </div>
           <div className="sh1-r">

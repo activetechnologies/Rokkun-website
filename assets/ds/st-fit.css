@@ -215,10 +215,7 @@ html body #levels .ucs:not(#_) .ucs-n{margin-block:12px 0}
 html body #levels .lv-t:not(#_) thead :is(th,td){padding-block:16px}
 html body #levels .lv-t:not(#_) tbody :is(th,td){padding-block:8px}
 html body #levels .lv-all:not(#_){padding-block:20px}
-html body #decide .dfork:not(#_){padding-block:20px}
-html body #decide .df-card:not(#_){padding-block:16px}
 html body #decide .df-o:not(#_) li{padding-block:16px!important}
-html body #decide .dc-n:not(#_){padding-block:12px}
 html body #decide .dnotes:not(#_){margin-top:24px}
 html body #decide .dnotes:not(#_) :is(.dn-own,.dn-side>div){padding-block:16px}
 html body #decide .dnotes:not(#_) h4{margin-bottom:8px}
