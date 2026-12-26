@@ -1,0 +1,90 @@
+/** Phones and upright tablets: the next page rises out of the chapter bar near the end of a page or on a race down, and goes when the reader turns back up (docs/STYLE.md, "Next page"). */
+import { expect, test, type Page } from '@playwright/test';
+import { pages } from './pages';
+
+const NO_BAR = ['/', '/contact', '/insights/white-papers', '/insights/guides', '/insights/case-studies'];
+const LEGAL = ['/privacy', '/terms'];
+const phone = { viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' as const };
+const ROW = '.nxp.on a', BAR = ':is(#dk,#abD,.pk-dock).on';
+/** Scrolls by `by` pixels in `steps` frames, as a finger does when `finger` is set. */
+const scroll = (page: Page, by: number, steps: number, finger = true) => page.evaluate(async ([d, n, f]) => {
+  if (f) document.querySelector('main')!.dispatchEvent(new Event('touchstart', { bubbles: true }));
+  for (let i = 0; i < n; i++) { scrollBy({ top: d / n, behavior: 'instant' }); await new Promise((r) => { requestAnimationFrame(r); }); }
+  await new Promise((r) => { setTimeout(r, 80); });
+}, [by, steps, finger] as const);
+/** To the last screen before the footer, slowly enough not to count as a race. */
+const nearEnd = async (page: Page) => {
+  await page.evaluate(() => scrollTo({ top: scrollY + document.querySelector('footer')!.getBoundingClientRect().top - innerHeight * 1.6, behavior: 'instant' }));
+  await page.waitForTimeout(80);
+  await scroll(page, 300, 10, false);
+  // a page that ends in its own form has no bar until the form has passed
+  if (await page.locator('#enquiry[data-nodock]').count()) await scroll(page, await page.evaluate(() => document.querySelector('footer')!.getBoundingClientRect().top - innerHeight + 200), 12, false);
+};
+
+for (const { path } of pages) {
+  test(`${path}: the way to the next page`, async ({ browser }) => {
+    for (const width of [320, 390, 820]) {
+      const context = await browser.newContext({ ...phone, viewport: { width, height: width > 640 ? 1180 : 664 } }), page = await context.newPage();
+      await page.goto(path); await page.waitForTimeout(200);
+      await expect(page.locator(ROW)).toHaveCount(0);
+      await nearEnd(page);
+      if ([...NO_BAR, ...LEGAL].includes(path)) { await expect(page.locator('.nxp')).toHaveCount(0); await context.close(); continue; }
+      const row = page.locator(ROW), bar = page.locator(BAR);
+      await expect(row).toBeVisible();
+      const [r, b] = [(await row.boundingBox())!, (await bar.boundingBox())!];
+      expect(Math.abs(r.x - b.x) + Math.abs(r.width - b.width), `as wide as the bar, ${width}px`).toBeLessThanOrEqual(1);
+      expect(Math.abs(r.y + r.height - b.y), 'stands on the bar').toBeLessThanOrEqual(1);
+      expect(r.height, 'two lines at most').toBeLessThanOrEqual(60);
+      expect(await row.evaluate((a) => a.scrollWidth - a.clientWidth), 'no word is cut').toBeLessThanOrEqual(0);
+      const to = await row.getAttribute('href');
+      expect(to).not.toBe(path);
+      await scroll(page, -120, 6);
+      await expect(page.locator(ROW), 'gone after turning back up').toHaveCount(0);
+      if (width === 390) {
+        await scroll(page, 60, 4);
+        await page.locator(ROW).tap();
+        await page.waitForURL(`**${to}`);
+      }
+      await context.close();
+    }
+  });
+}
+
+test.describe('on a long page', () => {
+  test.use(phone);
+  const path = '/ai-transformation/ai-strategy';
+  /** Past the banner, where the bar stands. */
+  const start = async (page: Page) => { await page.goto(path); await page.waitForTimeout(200); await scroll(page, 900, 60, false); await page.waitForTimeout(1100); await expect(page.locator(BAR)).toBeVisible(); };
+
+  test('a race down shows it, Chapters and Get in touch stay where they are', async ({ page }) => {
+    await start(page);
+    const places = () => page.locator(`${BAR} > :is(button,a)`).evaluateAll((x) => x.map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }));
+    const before = await places();
+    expect(before).toHaveLength(2);
+    await scroll(page, 664 * 3, 12);
+    await expect(page.locator(ROW)).toBeVisible();
+    expect(await places()).toEqual(before);
+    await scroll(page, -120, 6);
+    await expect(page.locator(ROW)).toHaveCount(0);
+  });
+  test('reading speed does not', async ({ page }) => {
+    await start(page);
+    for (let i = 0; i < 4; i++) { await scroll(page, 500, 20); await page.waitForTimeout(600); }
+    await expect(page.locator(ROW)).toHaveCount(0);
+  });
+  test('a jump to a chapter does not', async ({ page }) => {
+    await start(page);
+    await page.locator(`${BAR} > button`).tap();
+    await page.locator('.pk-dl a').nth(3).tap();
+    await page.waitForTimeout(700);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(664 * 3);
+    await expect(page.locator(ROW)).toHaveCount(0);
+  });
+  test('a reader who comes from the next page gets the one after it', async ({ page }) => {
+    await page.goto('/ai-transformation/prepare-your-data-and-systems');
+    await page.evaluate((to) => { const a = document.createElement('a'); a.href = to; document.body.append(a); a.click(); }, path);
+    await page.waitForURL(`**${path}`); await page.waitForTimeout(300);
+    await nearEnd(page);
+    await expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/put-ai-to-work');
+  });
+});
