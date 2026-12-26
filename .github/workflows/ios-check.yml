@@ -1,0 +1,25 @@
+# Temporary: finds the cause of the faded homepage banner on a real iOS WebKit. Removed before the pull request.
+name: iOS check
+on:
+  push:
+    branches: [claude/project-thread-wujx06]
+    paths: ['tools/ios-check/**', '.github/workflows/ios-check.yml']
+permissions: { contents: read }
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcrun simctl list runtimes | tail -5
+          xcrun simctl list devices available | grep -E "iPhone|--" | head -40
+          sudo safaridriver --enable || true
+          node tools/ios-check/run.mjs
+      - if: always()
+        run: |
+          pip3 install --break-system-packages -q pillow || true
+          python3 tools/ios-check/sheet.py || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: shots }
