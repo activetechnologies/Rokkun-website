@@ -30,7 +30,7 @@ export const content = {
     },
     who: {
       whoWeAre: "Who we are",
-      rokkunIsAnApplied: "Rokkun is an applied AI engineering company helping business leaders navigate AI transformation and technology leaders architect, build and scale complex products.",
+      rokkunIsAnApplied: "Rokkun engineers AI transformation for business leaders and complex products for technology leaders.",
       s19YearsOfExperience: "19+ years of client success",
       s19: "19",
       yearsOfExperience: "years of client success",
@@ -70,7 +70,8 @@ export const content = {
       aPilotRunningOn: "Working AI on live workflows",
       aScorecardAgainstYour: "Impact against your baseline",
       seeHowWePut: "See how we put AI to work",
-      scaleWhatWorks: "Scale the impact.",
+      scaleWhatWorks: "Scale",
+      theImpact: "the impact.",
       aIRolledOutTeam: "AI across teams and systems",
       regularReviewsOfCost: "Live monitoring and optimization",
       seeHowWeRun: "See how we run and scale",

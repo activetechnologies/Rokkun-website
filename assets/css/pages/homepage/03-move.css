@@ -77,3 +77,5 @@ html .B .ent .obl a.lk{font-size:16px}
 @media (max-width:980px){.B .ent .obl{margin-top:32px}}
 @media (max-width:400px){html .B .ent .obl a.lk{display:block;width:auto;max-width:17em;text-wrap:balance}
 html .B .ent .obl a.lk>*{display:inline}}
+/* computers: "Scale / the impact." in two lines, clear of the large E (Akshay, 26 Dec 2026) */
+@media (min-width:981px){.mwc h3 span{display:block}}
