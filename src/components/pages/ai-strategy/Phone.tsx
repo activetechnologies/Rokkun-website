@@ -1,6 +1,7 @@
 /* ai-strategy: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/ai-strategy.ts. */
 import { content, leaders, measurePhases as mp, movePath, offerTabs, startingPoints } from '@/content/pages/ai-strategy';
-import { Cross, Deck, Dock, Faq, Go, Head, Hero, Offer, Paragraph, Drawers, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import { Cross, Deck, Dock, Go, Head, Hero, Offer, Drawers, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import Faq from './Faq';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
@@ -206,23 +207,6 @@ function Rokkun() {
   );
 }
 
-function Questions() {
-  const f = c.faq;
-  return (
-    <Faq c={f} title={f.beforeYouStart}
-      fit={[[f.theRightFitWhen, [f.aSeniorSponsorOwns, f.thereIsABusiness, f.theTeamsWhoRun]], [f.notTheRightFit, [f.youWantASpecific, f.aIIsTheGoal, f.leadershipCantTakePart]]]}
-      items={([
-        [f.whatDoServices, f.threePartsA, f.seeTheThreeParts, '#offer'],
-        [f.howLongDoesIt, f.typically46Weeks, f.seeHowItWorks, '#method'],
-        [f.howIsItPriced, f.aFixedFeeAgreed, f.seeHowItWorks, '#method'],
-        [f.howIsThisDifferent, f.aWorkshopProducesIdeas, f.seeOurMethod, '#method'],
-        [f.whatDoYouNeed, f.anExecutiveSponsorAccess, f.seeWhatYouLeave, '#outcomes'],
-        [f.weAlreadyHavePilots, f.yesWeAssessWhether, c.top.findYourStartingPoint, '#start'],
-        [f.whatHappensAfter, f.youReceiveAPilot, f.seeThePathForward, '#move'],
-      ] as const).map(([q, a, label, to]) => ({ q, a: <Paragraph text={a} link={[label, to]} /> }))} />
-  );
-}
-
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
   ['gap', c.gap.theExecutionGap], ['start', c.situations.whereLeadersStart], ['move', movePath.eyebrow], ['engagement', c.engagement.theEngagement], ['method', c.method.ourMethod], ['offer', c.offer.whatWeDo], ['outcomes', c.outcomes.definedOutcomes], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
@@ -241,7 +225,7 @@ export function PhonePage() {
       <Outcomes />
       <Section id="paper"><PaperFeature page="ai-strategy" /></Section>
       <Rokkun />
-      <Questions />
+      <Faq />
       <Dock chapters={chapters} />
     </main>
   );

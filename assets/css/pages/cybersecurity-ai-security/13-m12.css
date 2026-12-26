@@ -343,9 +343,7 @@ html.fast .kt .wd>span{transition-duration:.3s!important;transition-delay:0s!imp
 .sl b{font:600 13px/1 var(--in);color:var(--mu)}
 .sl span{font:500 16px/1 var(--sg);color:#56627A;letter-spacing:-.2px;transition:color .3s}
 .sl em{font:500 13px/1 var(--in);font-style:normal;color:var(--mu2);background:var(--gr);padding:5px 7px;border-radius:4px;transition:background .3s,color .3s}
-.sl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--gradv);transform:scaleY(0);transition:transform .45s var(--ease)}
 .sl.on{z-index:5;transform:translate3d(10px,0,0) scale(1);box-shadow:0 2px 4px rgba(23,44,80,.06),0 14px 30px rgba(23,44,80,.12),inset 0 0 0 1px rgba(56,106,248,.18)}
-.sl.on::before{transform:none}
 .sl.on b{color:var(--bl)}.sl.on span{color:var(--ink)}.sl.on em{background:var(--pb);color:var(--bl)}
 .op{position:absolute;inset:0 0 auto 0;padding:20px 20px 8px;opacity:0;visibility:hidden;transform:translate3d(32px,0,0);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s}
 .op.back{transform:translate3d(-32px,0,0)}
@@ -376,36 +374,9 @@ a.btn{text-decoration:none}
 @keyframes ag{from{transform:scale(0)}}
 /* why: tracing beam list */
 .bd{position:absolute;left:-28px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #C5CDDB;transition:box-shadow .3s,background .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
-
-/* FAQ: fit check */
-.fc{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:20px 20px 8px}
 .fk{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--hl2);font-size:16px;line-height:1.45;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fk input{position:absolute;opacity:0;pointer-events:none}
-.fc-x{margin:4px -20px 0;border-radius:0;border-top:1px solid var(--hl2);background:transparent}
-.fc-x>button{padding:12px 20px;min-height:56px;font-size:13px;color:var(--bd)}
-.fc-x ul{padding:0 20px 12px}
-/* FAQ: accordion */
-.fq2{margin-top:24px;border-top:1px solid var(--hl)}
-.fa{border-bottom:1px solid var(--hl)}
-.fa>button{width:100%;display:grid;grid-template-columns:28px 1fr 36px;gap:8px;align-items:center;text-align:left;padding:20px 0;min-height:76px}
-.fa>button small{color:var(--mu);transition:color .3s}
-.fa>button span{font:500 18px/1.3 var(--sg);letter-spacing:-.2px;color:var(--ink);transition:transform .25s var(--ease)}
-.fa .pm{background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1)}
-.fa.on>button small{color:var(--bl)}
-.fa.on .pm{background:#143DB2;box-shadow:none}
-.fa.on .pm::before,.fa.on .pm::after{background:#fff}
-.fa.on .pm::after{transform:rotate(0)}
-.fa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.fa.on .fa-a{grid-template-rows:1fr}
-.fa-a>div{overflow:hidden}
-.fa-in{position:relative;margin:0 0 20px 36px;padding:2px 0 0 16px;opacity:0;transform:translateY(-6px);transition:opacity .35s var(--ease),transform .45s var(--ease)}
-.fa.on .fa-in{opacity:1;transform:none;transition-delay:.12s}
-.fa-in::before{content:"";position:absolute;left:0;top:2px;bottom:6px;width:2px;border-radius:2px;background:var(--gradv);transform-origin:top;transform:scaleY(0);transition:transform .6s var(--ease) .15s}
-.fa.on .fa-in::before{transform:none}
-.fa-in p{font-size:16px;line-height:1.55;color:var(--bd)}
-.fa-in .tl{margin-top:4px;min-height:40px}
-.fa:target>button,.fa:focus-within>button{scroll-margin-top:88px}
-@media (hover:hover){.fa>button:hover span{transform:translateX(4px)}.fa>button:hover .pm{background:#143DB2}.fa>button:hover .pm::before,.fa>button:hover .pm::after{background:#F1F6FF}.fa>button:hover{background:linear-gradient(var(--hv),var(--hv))}.fk:hover{background:linear-gradient(90deg,transparent,var(--hv) 10%,var(--hv) 90%,transparent)}}
+@media (hover:hover){.fk:hover{background:linear-gradient(90deg,transparent,var(--hv) 10%,var(--hv) 90%,transparent)}}
 
 /* outcomes: animated list (notifications) */
 .kit.al ul{display:grid;gap:8px;margin-top:12px}
@@ -455,11 +426,7 @@ a.btn{text-decoration:none}
 .stk+.st{margin-top:24px}
 .path{margin-top:48px}
 .nt .ni:first-of-type{margin-top:12px}
-.fq2{margin-top:24px}
-.fq2+.tl{margin-top:16px}
-/* FAQ to next step: the band starts right under the FAQ */
 .nx{padding:24px 0 64px}
-#faq{padding-bottom:48px}
 .tk{margin-top:24px}
 .kit{margin-top:24px}
 .rcp-p::before{display:none}
@@ -550,14 +517,6 @@ a.btn{text-decoration:none}
 .rcp-h span+span{display:none}
 .rcp-i b{font-size:18px}
 /* Is this the right fit: two plain rows, both closed */
-.fc{padding:0;overflow:hidden}
-.fc .fc-x{margin:0;border-top:1px solid var(--hl2);background:transparent;border-radius:0}
-.fc .fc-x:first-child{border-top:0}
-.fc .fc-x>button{padding:14px 20px;min-height:64px;font:500 16px/1.3 var(--sg);color:var(--ink)}
-.fc .fc-x ul{padding:0 20px 16px}
-.fc .fc-x li{display:flex;gap:12px;padding:8px 0;font-size:16px;line-height:1.45;color:var(--bd)}
-.fc .fc-x li .ck,.fc .fc-x li .x{margin-top:3px}
-.fc .fc-x:hover>button{background:var(--hv)}
 /* dock never covers the footer */
 html.foot .dk.il{transform:translate(-50%,calc(100% + 32px))!important}
 .fold{padding:0 7px}
@@ -638,16 +597,10 @@ html.foot .dk.il.on{opacity:0;visibility:hidden;transition:transform .5s cubic-b
  .rcp-p{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:28px;align-items:start}
  .rcp-h{grid-column:1/-1}
  .rcp-p .trk{margin-top:14px}
- /* faq: fit rows left and sticky, questions right */
- #faq .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:32px;align-items:start}
- #faq .w>.hd{grid-column:1/-1}
- #faq .fc{grid-column:1;grid-row:2;position:sticky;top:96px}
- #faq .fq2{grid-column:2;grid-row:2/4;margin-top:0}
- #faq .w>.tl{grid-column:1;grid-row:3}
 }
 /* foldables spanning two screens: keep the hinge in the column gap */
 @media (horizontal-viewport-segments:2){
- #start .w,#faq .w{column-gap:calc(env(viewport-segment-left 1 0,0px) - env(viewport-segment-right 0 0,0px) + 32px)}
+ #start .w{column-gap:calc(env(viewport-segment-left 1 0,0px) - env(viewport-segment-right 0 0,0px) + 32px)}
 }
 /* v12b tablet: swipe track starts on the gutter; problem cards side by side from 840 */
 @media (min-width:840px){
@@ -662,17 +615,13 @@ html.foot .dk.il.on{opacity:0;visibility:hidden;transition:transform .5s cubic-b
 /* v12d: taller bars that climb up beside and behind the card */
 .nx{padding-bottom:152px}
 @media (min-width:600px){.nx{padding-bottom:184px}}
-/* v12f tablet FAQ: the link travels with the sticky fit card instead of being covered by it */
 /* card and link sit still in the left column: the list is short, and a sticky card can collide with the link when opened */
-@media (min-width:720px){#faq .fc{position:relative;top:auto}#faq .w>.tl{position:relative;align-self:start}}
-@media (min-width:720px){#faq .w{grid-template-rows:auto auto 1fr}}
 /* v12g hero: exactly the live page's morning-sky gradient; no drifting glow blobs (site rule) */
 .hx{background:radial-gradient(50% 60% at 0% 0%,#FFF1CF 0%,rgba(255,243,226,0) 70%),radial-gradient(40% 70% at 6% 85%,#EAF0FF 0%,rgba(205,239,243,0) 70%),radial-gradient(50% 70% at 55% 40%,#CCDDFF 0%,rgba(204,221,255,0) 70%),radial-gradient(55% 90% at 100% 60%,#7FA6FB 0%,rgba(127,166,251,0) 75%),linear-gradient(180deg,#F7F8FB,#EEF2FA)}
 /* the strip above the page (iPhone status bar, pull-down bounce) takes the hero's top colour instead of white */
 html{background:#F7F8FB}
 
 
-/* FAQ: arrow marks in the second fit row */
 .ck.ar{background:var(--gr);color:var(--bl)}
 .ck.ar svg{stroke-width:1.6}
 
@@ -748,9 +697,7 @@ html{background:#F7F8FB}
    A row with a mark beside its text is a block with the mark pinned left, never a flex row:
    in a flex row an inline link becomes its own column and breaks the sentence.
    Inline links stay inline, in #143DB2, with a thin gradient underline and no browser underline. */
-.fc .fc-x li{display:block;position:relative;padding-left:28px}
-.fc .fc-x li>.ck,.fc .fc-x li>.x{position:absolute;left:0;top:8px}
-.fc-il,.fq-il,a.rk-il{display:inline;min-height:0;color:#143DB2;font:inherit;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/100% 1.5px;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a.rk-il{display:inline;min-height:0;color:#143DB2;font:inherit;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/100% 1.5px;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-left:3px}
 /* 16 Dec 2026: a standalone source link on its own line (under a figure or stat): quiet grey, thin gradient underline, 36px tap height */
 .src a,a.rk-src{display:inline-flex;align-items:center;gap:4px;min-height:36px;font:500 13px/1.3 var(--in);color:#56627A;text-decoration:none;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 calc(100% - 9px)/100% 1px}
@@ -814,13 +761,11 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 /* Example card from the design system (rk-eg), unchanged */
 .rk-eg{position:relative;margin:12px 0 0;padding:12px 14px 12px 16px;background:#fff;border-radius:4px 12px 12px 4px;box-shadow:inset 0 0 0 1px rgba(23,44,80,.06);font:400 16px/1.55 var(--in);color:#172C50}
 .rk-eg.w{background:#F7F8FB}
-.rk-eg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(180deg,#143DB2,#386AF8)}
 .rk-eg>b:first-child{display:table;margin:0 0 6px;padding:4px 7px;border-radius:4px;background:#EAF0FF;font:500 13px/1 var(--in);color:#143DB2}
 
 /* 2 · the gap after the demo: figures and callout (cards use the shared card track) */
 .src{margin-top:8px}
-.dcl{position:relative;margin-top:32px;padding-left:18px;font:500 20px/1.35 var(--sg);letter-spacing:-.2px;color:var(--ink)}
-.dcl::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:2px;border-radius:1px;background:linear-gradient(180deg,#143DB2,#386AF8)}
+.dcl{position:relative;margin-top:32px;font:500 20px/1.35 var(--sg);letter-spacing:-.2px;color:var(--ink)}
 
 /* 3 · AI capabilities: accordion, starts closed */
 .cpm{position:relative;border-bottom:1px solid var(--hl)}

@@ -1,6 +1,7 @@
 /* run-and-scale: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/run-and-scale.ts. */
 import { connectedSystems, content, reviews, traceSteps, traceWords } from '@/content/pages/run-and-scale';
-import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import { Deck, Dock, Drawers, Go, Head, Hero, Named, Offer, Onicx, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import Faq from './Faq';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
@@ -209,20 +210,6 @@ function Run() {
   );
 }
 
-function Questions() {
-  const f = c.faq;
-  const rows: readonly (readonly [string, string, string, string])[] = [
-    [f.howDoWeKnow, f.atEveryReviewYou, f.seeHowWeProve, '#portfolio'], [f.howIsItPriced, f.outcomeDrivenWeAgree, f.talkToASpecialist, href('contact')], [f.isSupportRoundThe, f.ifYouNeedIt, f.seeHowWeRun, '#run'], [f.doWeNeedA, f.noWeBuildIn, f.seeTheApproach, '#layer'],
-    [f.canWeTakeIt, f.yesHandoverIncludesThe, f.seeHowWeRun, '#run'], [f.doYouOnlyRun, f.noAgentsWeBuild, f.seeTheApproach, '#layer'], [f.whenDoesAnAgent, f.whenItsTracesShow, f.seeHowWeImprove, '#trace'], [f.willTracesStoreSensitive, f.sensitiveFieldsAreMasked, f.seeHowWeImprove, '#trace'],
-    [f.whatDoesReinforcementLearning, f.correctionsAndOutcomesBecome, f.seeHowWeImprove, '#trace'], [f.howManyUseCases, f.itIsBuiltTo, f.seeTheApproach, '#layer'], [f.whatHappensWhenA, f.wePinModelVersions, f.seeTheApproach, '#layer'],
-  ];
-  return (
-    <Faq c={f} title={f.beforeYouScale} items={rows.map(([q, a, label, to]) => ({ q, a: <Paragraph text={a} link={[label, to]} /> }))}
-      fit={[[f.theRightFitWhen, [f.atLeastOneUse, f.moreTeamsWantAI, f.severalAISystemsOr]],
-        [f.notTheRightFit, [<>{f.noPilotHasProved} <a className="rk-il" href={href('put-ai-to-work')}>{c.layer.putAIToWork}</a>)</>, f.youWantAPlatform]]]} />
-  );
-}
-
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
   ['gap', c.gap.whyScalingStalls], ['layer', c.layer.theApproach], ['offer', c.build.whatWeDo], ['portfolio', c.portfolio.prove], ['trace', c.build.continuousImprovement], ['run', c.run.runItTogether], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
@@ -242,7 +229,7 @@ export function PhonePage() {
       <Section id="paper"><PaperFeature page="run-and-scale" /></Section>
       <Why c={r} title={r.weStayAccountableAfter} lead={r.runningAIIsWhere} end={[r.judgedOn, t.costPerCorrectOutcome]}
         reasons={[[r.onePartnerTracedTo, r.whenSomethingBreaksWe], [r.engineeringUnderTheHood, r.fineTuningDistillationAnd], [r.secureByDefault, r.iSO27001CertifiedWith], [r.inItForThe, r.a37MonthAverage]]} />
-      <Questions />
+      <Faq />
       <Dock chapters={chapters} />
     </main>
   );

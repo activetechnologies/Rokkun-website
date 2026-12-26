@@ -6,7 +6,7 @@ import Data, { StopDrawer } from './mobile/Data';
 import Certs, { RegionDrawer } from './mobile/Certs';
 import Answers from './mobile/Answers';
 import Review from './mobile/Review';
-import Faq from './single/Faq';
+import Faq from './Faq';
 import Contact from './single/Contact';
 
 const c = content.sections;

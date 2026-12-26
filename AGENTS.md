@@ -57,7 +57,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `public/images/pages/<id>/` | Page images |
 | `tools/build/prepare.ts` | Runs before every build: menu, hashed assets, robots.txt, `_headers`, sitemap, llms.txt, a markdown copy of every guide (`guides-md.ts`) |
 | `src/config/redirects.ts` | Addresses of the previous rokkun.io and the page each leads to; becomes `public/_redirects` |
-| `src/components/shared/FaqList.tsx` | The questions of a page, in the page itself; `RK.faq` only opens and closes them |
+| `src/components/shared/Faq.tsx` | The one FAQ of the whole site, phone and computer (`ds/st-faq.css`, `ds/st-faq.js`). A page passes only its words; `npm run check` stops a page that builds or styles its own |
 | `tools/checks/` | Link, SEO, design-rules and Stylelint checks with their baselines |
 | `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
 | `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |

@@ -241,19 +241,6 @@
   m.pick(ups, tells, 0);
   if (!m.still) { own.classList.add('wait'); seen(own, function () { own.classList.remove('wait'); }, .3); }
 
-  /* questions: one open at a time; #faq-N opens that one */
-  var qs = $$('#hmF .fq-i');
-  function ask(q, open) {
-    qs.forEach(function (x) { var on = x === q && open; x.classList.toggle('open', on); x.querySelector('.fq-b').setAttribute('aria-expanded', on); });
-  }
-  qs.forEach(function (q) { q.querySelector('.fq-b').addEventListener('click', function () { ask(q, !q.classList.contains('open')); }); });
-  function toAsk() {
-    var q = /^#faq-\d+$/.test(location.hash) && $(location.hash.slice(1));
-    if (q) { ask(q, true); setTimeout(function () { q.scrollIntoView({ block: 'center', behavior: m.still ? 'auto' : 'smooth' }); }, 60); }
-  }
-  $$('a[href^="#faq-"]').forEach(function (a) { a.addEventListener('click', function () { if (location.hash === a.hash) setTimeout(toAsk, 0); }); });
-  addEventListener('hashchange', toAsk); toAsk();
-
   /* the last card: a field of working days that fills week by week; demo days shine */
   var cv = $('hmE'), x = cv.getContext('2d'), W, H, cells = [], n = 0, raf = 0, last = 0, owed = 0;
   function box(px, py, s, r) { x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + s, py, px + s, py + s, r); x.arcTo(px + s, py + s, px, py + s, r); x.arcTo(px, py + s, px, py, r); x.arcTo(px, py, px + s, py, r); x.closePath(); }

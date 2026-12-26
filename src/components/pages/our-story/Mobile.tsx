@@ -9,7 +9,7 @@ import People from './mobile/People';
 import Believe from './mobile/Believe';
 import Clients from './mobile/Clients';
 import Trust from './mobile/Trust';
-import Faq from './single/Faq';
+import Faq from './Faq';
 import Contact from './single/Contact';
 
 const c = content.sections;

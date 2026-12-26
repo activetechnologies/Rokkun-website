@@ -25,7 +25,6 @@ html.v-d body #act .aq-hd{padding:24px 24px 0}
 html.v-d body #act .aq-ss{margin:20px -24px 0}
 html.v-d body #act .aq-ss li{padding:16px 24px}
 html.v-d body #act .aq-it{padding-inline:24px}
-html.v-d body #act .aq-it::before{width:2px}
 html.v-d body #act .aq-it.on{background:var(--ds-w)}
 html.v-d body #act .aq-ok{background:var(--ds-d)}
 html.v-d body #act .aq-left .aq-fx{margin-top:32px}
@@ -55,7 +54,6 @@ html.v-m body #what .wt-pt li{border-color:var(--ln)}
 html.v-m body #see .se-mt button .se-mn{font-size:16px}
 html.v-m body #see :is(.xf-fl,.se-w){background:var(--ds-w)}
 html.v-m body #act .aq-stg{padding:0;background:none}
-html.v-m body #act .aq-it::before{width:2px}
 html.v-m body #act .aq-it.on{background:var(--ds-w)}
 html.v-m body #act .aq-ok{background:var(--ds-d)}
 html.v-m body #act .aq-fx li+li{border-top:1px solid var(--ln)}

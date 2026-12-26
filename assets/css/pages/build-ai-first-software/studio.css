@@ -76,9 +76,8 @@ html.v-m body :is(.tn5,.ly5,.fd5,.vs5) :is(p,s,li,.t,.q):not(small,b){font-famil
 html.v-m body :is(.tn5 li>p,.tn5-o s,.ly5-d p,.ly5-fl li,.fd5-g p,.vs5-o p,.vs5-r p,.vs5-n){font-size:16px;line-height:1.5}
 html.v-m body :is(.tn5 li>p,.ly5-d p,.fd5-g p,.vs5-o p){color:#4A5872}
 html.v-m body :is(.tn5 small,.tn5-v i,.ly5-b small,.fd5-h em,.vs5-q,.vs5-hd span:first-child,.fd5-t>span){color:#4A5872}
-html.v-m body .ly5-r::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
 html.v-m body .ly5-b span{color:#4A5872}
-html.v-m body .ly5-r.on .ly5-b span{color:#172C50}
+html.v-m body .ly5-r.on .ly5-b span{color:#143DB2}
 html.v-m body .ly5-p{background:var(--ds-w)}
 html.v-m body .ly5-ui :is(li,.q){font-size:13px;line-height:1.5}
 html.v-m body .ly5-ui li s{color:#143DB2}

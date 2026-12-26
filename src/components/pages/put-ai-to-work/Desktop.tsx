@@ -13,7 +13,7 @@ import Offer from './sections/Offer';
 import Paper from './sections/Paper';
 import Proof from './desktop/Proof';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {
@@ -34,7 +34,7 @@ export function DesktopPart0() {
         <Proof />
         <Paper v="d" />
         <Rokkun />
-        <Faq />
+        <Faq wide />
         <Contact />
       </main>
     </>

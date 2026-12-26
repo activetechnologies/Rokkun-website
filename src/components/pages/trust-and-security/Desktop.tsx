@@ -4,7 +4,7 @@ import Data from './single/Data';
 import Certs from './single/Certs';
 import Answers from './single/Answers';
 import Review from './single/Review';
-import Faq from './single/Faq';
+import Faq from './Faq';
 import Contact from './single/Contact';
 
 export function DesktopPart0() {

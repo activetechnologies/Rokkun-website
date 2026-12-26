@@ -5,7 +5,6 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* questions: they stand in the page (FaqList.tsx) */
-RK.faq($('#faqList'));
 if(!$('.uc-t'))return; /* phones and tablets: industry-m.js */
 
 /* use cases */

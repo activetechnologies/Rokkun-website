@@ -6,6 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { faqAndLines } from './check-faq';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const BASE = path.join(import.meta.dirname, 'baselines/rules.json');
@@ -128,6 +129,11 @@ for (const f of ['AGENTS.md', 'CLAUDE.md', 'README.md', ...['assets', 'src', 'do
 }
 if (retired.length) {
   console.error('Design rules: names of retired designs. The only source of design rules is docs/STYLE.md:\n' + retired.map((l) => '  ' + l).join('\n'));
+  process.exit(1);
+}
+const broken = ['assets', 'src'].flatMap(readFrom).filter((f) => /\.(?:css|js|tsx)$/.test(f)).sort().flatMap((f) => faqAndLines(f, fs.readFileSync(path.join(ROOT, f), 'utf8')));
+if (broken.length) {
+  console.error('Design rules: one FAQ, and no upright line beside a row (docs/STYLE.md, "Questions" and "Lines"):\n' + broken.map((l) => '  ' + l).join('\n'));
   process.exit(1);
 }
 const total = Object.values(now).reduce((a, b) => a + b, 0);

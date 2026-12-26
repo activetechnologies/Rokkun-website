@@ -54,10 +54,10 @@ for (const { id } of industries) {
     }
     // the eight software boxes and the questions
     await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
-    await expect(page.locator('#faq .fq-i')).toHaveCount(c.faq.questions.length);
+    await expect(page.locator('.faq-i')).toHaveCount(c.faq.questions.length);
     // links drawn by scripts are not seen by the link check
     const known = new Set(routes.map((r) => r.path));
-    for (const h of await hrefs(page, '#faqList a, #rk-bento a')) {
+    for (const h of await hrefs(page, '.faq-i a, #rk-bento a')) {
       if (/^https:/.test(h!)) continue;
       const [path, hash] = h!.split('#');
       if (path) expect(known, h!).toContain(path);
@@ -115,7 +115,7 @@ for (const { id } of industries) {
     await page.locator('#rk-bento article.t').first().click();
     await expect(page.locator('a:visible', { hasText: 'Talk to us about this' }).first()).toHaveAttribute('href', '/contact');
     await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
-    await expect(page.locator('#faq .fq-i')).toHaveCount(c.faq.questions.length);
+    await expect(page.locator('.faq-i')).toHaveCount(c.faq.questions.length);
   });
 }
 
@@ -136,7 +136,7 @@ test('nothing blinks off while a phone scrolls down the page', async ({ page }) 
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto('/industries/healthcare');
   const blinked = await page.evaluate(async () => {
-    const parts = [...document.querySelectorAll<HTMLElement>('main.im .rk-sh, main.im .hv li *, main.im .fq-i, main.im .rkw h2, main.im .nxc')];
+    const parts = [...document.querySelectorAll<HTMLElement>('main.im .rk-sh, main.im .hv li *, main.im .faq-i, main.im .rkw h2, main.im .nxc')];
     const shown = new Set<HTMLElement>(), out = new Set<string>();
     for (let last = -1; last !== scrollY; ) {
       last = scrollY;

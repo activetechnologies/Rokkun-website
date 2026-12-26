@@ -9,7 +9,7 @@ import People from './desktop/People';
 import Checks from './desktop/Checks';
 import Own from './desktop/Own';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {

@@ -24,12 +24,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/rk-faq.css",
-      "media": "(min-width:981px)",
-      "id": "rk-faq"
-    },
-    {
-      "kind": "css",
       "src": "ds/rk-emph.css",
       "media": "(min-width:981px)",
       "id": "rk-emph"
@@ -132,15 +126,6 @@ export const plan: PagePlan = {
       "kind": "js",
       "src": "ds/rk-nav.js",
       "id": "rk-nav-js"
-    },
-    {
-      "kind": "js",
-      "src": "js/pages/run-and-scale/16-rk-faq-js.js",
-      "gate": "d",
-      "id": "rk-faq-js"
-    },
-    {
-      "kind": "run"
     },
     {
       "kind": "css",
@@ -247,11 +232,6 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "ds/st-lead.css"
-    },
-    {
-      "kind": "css",
-      "src": "ds/st-faq.css",
-      "media": "(min-width:981px)"
     },
     {
       "kind": "js",

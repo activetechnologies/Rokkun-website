@@ -8,7 +8,7 @@ import Covlant from './mobile/Covlant';
 import Feature from './mobile/Feature';
 import Cases from './mobile/Cases';
 import Rokkun from './mobile/Rokkun';
-import Faq from './mobile/Faq';
+import Faq from './Faq';
 import Contact from './mobile/Contact';
 import Dk from './mobile/Dk';
 import Sh from './mobile/Sh';

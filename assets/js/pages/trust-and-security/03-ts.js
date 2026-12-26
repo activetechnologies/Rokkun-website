@@ -65,8 +65,6 @@ function tabKeys(list,sel,go,vert){list.addEventListener('keydown',function(e){v
  L.addEventListener('change',upd);upd();
 })();
 
-/* FAQ (design-system RK.faq) */
-if(window.RK&&RK.faq)RK.faq($('#faqList'));
 
 /* closing band: a field of padlocks that close as a sweep passes (unique to this page) */
 (function(){var c=$('#tsC');if(!c)return;var x=c.getContext('2d'),W,H,dpr=Math.min(2,devicePixelRatio||1),on=false,raf=0,L=[];

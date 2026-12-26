@@ -13,7 +13,7 @@ import Ways from './desktop/Ways';
 import Outcomes from './desktop/Outcomes';
 import Paper from './desktop/Paper';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 import Modal from './desktop/Modal';
 
@@ -35,7 +35,7 @@ export function DesktopPart0() {
         <Outcomes />
         <Paper />
         <Rokkun />
-        <Faq />
+        <Faq wide />
         <Contact />
       </main>
       <Modal />

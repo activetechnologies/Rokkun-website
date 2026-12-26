@@ -9,7 +9,7 @@ import Offer from './sections/Offer';
 import Hood from './desktop/Hood';
 import Run from './desktop/Run';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {

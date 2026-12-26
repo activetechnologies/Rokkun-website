@@ -8,7 +8,7 @@ import Offer from './sections/Offer';
 import Hood from './mobile/Hood';
 import Run from './mobile/Run';
 import Rokkun from './mobile/Rokkun';
-import Faq from './mobile/Faq';
+import Faq from './Faq';
 import Contact from './mobile/Contact';
 import Dk from './mobile/Dk';
 import Sh from './mobile/Sh';

@@ -21,7 +21,6 @@ import MobileControl from './mobile/Control';
 import MobileSystems from './mobile/Systems';
 import MobileStart from './mobile/Start';
 import MobileFounders from './mobile/Founders';
-import MobileFaq from './mobile/Faq';
 import ChapterBar from '@/components/shared/AboutDock';
 
 /** Words that the page's scripts draw: the bento boxes. `ask` is where their link leads: phones have no closing section to jump to. */
@@ -76,7 +75,7 @@ export function MobileIndustry({ id }: { id: IndustryId }) {
         <MobileStart c={c.start} />
         {c.founders && <MobileFounders c={c.founders} />}
         <Why {...c.why} />
-        <MobileFaq c={c.faq} />
+        <Faq c={c.faq} />
         <Closing {...c.closing} />
       </main>
       <CaseDrawer c={c.useCases} drawings={g.drawings} />

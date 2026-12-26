@@ -9,7 +9,7 @@ import Week from './mobile/Week';
 import Grow from './mobile/Grow';
 import Moments, { PhotoViewer } from './mobile/Moments';
 import Care from './single/Care';
-import Faq from './single/Faq';
+import Faq from './Faq';
 import Contact from './single/Contact';
 
 const c = content.sections;

@@ -10,7 +10,7 @@ import Rhythm from './mobile/Rhythm';
 import People from './mobile/People';
 import Checks from './mobile/Checks';
 import Own from './mobile/Own';
-import Faq from './mobile/Faq';
+import Faq from './Faq';
 import Contact from './mobile/Contact';
 
 const c = content.sections;

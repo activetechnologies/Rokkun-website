@@ -103,9 +103,9 @@ test('/careers: the last benefit card opens in place while the first one closes'
 
 /* Akshay, 25 Dec 2026: accordions opened too fast. A row takes its time, starts softly and never overlaps the next one, on a computer and on a phone */
 for (const [name, path, rows, size] of [
-  ['questions on a computer', '/ai-transformation/ai-strategy', '#faq .fq-b', { viewport: { width: 1440, height: 900 } }],
+  ['questions on a computer', '/ai-transformation/ai-strategy', '#faq .faq-i button', { viewport: { width: 1440, height: 900 } }],
   ['a case study on a computer', '/insights/case-studies/ai-workspace', '.ks-rows button', { viewport: { width: 1440, height: 900 } }],
-  ['questions on a phone', '/about/how-we-work', '#faq .fq-b', phone],
+  ['questions on a phone', '/about/how-we-work', '#faq .faq-i button', phone],
   ['the footer on a phone', '/privacy-policy', 'footer .rf-b', phone],
 ] as const) {
   test(`${name}: a row opens softly`, async ({ browser }) => {
@@ -160,7 +160,7 @@ test('the footer on a phone: nothing flashes when the movement starts late', asy
 
 /* Akshay, 26 Dec 2026: the row ran away from the finger, or its text opened behind the chapter bar */
 for (const [name, path, rows] of [
-  ['questions', '/ai-transformation/ai-strategy', '#faq h3>button'], ['questions of a service page', '/about/how-we-work', '#faq .fq-b'], ['What we do', '/ai-first-software/build', '#offer .stb-t button'],
+  ['questions', '/ai-transformation/ai-strategy', '#faq h3>button'], ['questions of a service page', '/about/how-we-work', '#faq .faq-i button'], ['What we do', '/ai-first-software/build', '#offer .stb-t button'],
   ['the sheets', '/ai-transformation/ai-strategy', '#offer .pk-sn button'], ['the homepage sheets', '/', '#startups .trn button'], ['the legal pages', '/privacy', 'main .sf-h>button'],
 ] as const) {
   test(`${name}: the row stays under the finger and its text can be read`, async ({ browser }) => {
