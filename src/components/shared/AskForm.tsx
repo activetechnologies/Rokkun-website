@@ -17,7 +17,7 @@ export default function AskForm({ question, example }: { question: string; examp
         <textarea id="gdMsg" name="message" rows={4} maxLength={3000} placeholder={example} aria-describedby="gdErr1" />
         <p className="gd-chip" data-numbers="" hidden><span /><button type="button" aria-label={w.removeNumbers} /></p>
         <p className="gd-err" id="gdErr1" role="alert" />
-        <div className="gd-go"><button type="submit" className="btn"><span className="btn-lb">{w.next}</span><Arrow /></button></div>
+        <button type="submit" className="btn"><span className="btn-lb">{w.next}</span><Arrow /></button>
       </form>
       <form data-step="2" noValidate aria-labelledby="gdEnqT" hidden>
         <div className="gd-read">
@@ -37,7 +37,7 @@ export default function AskForm({ question, example }: { question: string; examp
         </div>
         <input className="gd-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <p className="gd-err" id="gdErr2" role="alert" />
-        <div className="gd-go"><button type="submit" className="btn"><span className="btn-lb">{w.send}</span><Arrow /></button></div>
+        <button type="submit" className="btn"><span className="btn-lb">{w.send}</span><Arrow /></button>
         <p className="gd-n">{w.note} <a href={href('privacy')}>{w.privacy}</a></p>
       </form>
       <div data-step="3" role="status" tabIndex={-1} hidden />
