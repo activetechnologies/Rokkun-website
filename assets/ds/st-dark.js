@@ -45,7 +45,7 @@ ${B} :is(i,b){background:#2456DE!important;color:#fff!important}
 ${HOVER} .btn-lb.btn-lb.btn-lb{color:#fff!important}
 ${HOVER} :is(i,b){background:#fff!important;color:#2456DE!important}
 ${B} .btn-lb.btn-lb::after{background:linear-gradient(90deg,#fff,#C9D9FF)}
-${ON} .hd.sc{background:rgba(11,17,32,.86);border-bottom-color:rgba(205,219,247,.12)}
+${ON} .hd.hd.sc{background:#0B1120;border-bottom-color:rgba(205,219,247,.12)}
 ${ON} :is(.hd.op,.dd-c){background:#0F172A}
 ${ON} .cur{background:rgba(5,8,16,.66)}
 ${ON} :is(.sh,.sh-l,.l2){background:#0B1120}

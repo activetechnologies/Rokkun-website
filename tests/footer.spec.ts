@@ -41,7 +41,8 @@ for (const colorScheme of ['light', 'dark'] as const) for (const path of ['/', '
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await page.goto(path);
-    const ground = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+    // Safari takes the body's plain colour first, Chrome that of the page
+    const ground = () => page.evaluate(() => { const [a, b] = [document.body, document.documentElement].map((e) => getComputedStyle(e).backgroundColor); return a === b || !document.documentElement.classList.contains('at-end') ? a : `different: ${a} ${b}`; });
     const above = await ground();
     await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     await expect(page.locator('html')).toHaveClass(/\bat-end\b/);
