@@ -1,11 +1,9 @@
 @media (min-width:981px){
 /* Run it together in the AI-first pattern */
 #run .rm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:56px!important;margin-top:44px}
-#run .rm-m{display:block!important;position:relative;border-left:2px solid rgba(23,44,80,.08)}
+#run .rm-m{display:block!important;position:relative}
 #run .rm-m button{all:unset;box-sizing:border-box;position:relative;display:flex!important;gap:18px;width:100%;text-align:left;cursor:pointer;border-bottom:1px solid rgba(23,44,80,.08);padding:22px 0 22px 24px!important;border-radius:0;transition:background .25s}
 #run .rm-m button:hover{background:#F7F8FB}
-#run .rm-m button::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.22,1,.36,1)}
-#run .rm-m button[aria-selected="true"]::before{transform:scaleY(1)}
 #run .rm-m button[aria-selected="true"]{box-shadow:none;border-color:rgba(23,44,80,.08)}
 #run .rm-m .n{flex:none;font:500 13px Inter,Arial,sans-serif;color:#143DB2;padding-top:7px}
 #run .rm-m b{display:block;font:500 26px/1.2 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.5px;color:#8590A4;transition:color .25s,transform .25s cubic-bezier(.22,1,.36,1)}

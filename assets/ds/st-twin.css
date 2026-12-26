@@ -72,8 +72,7 @@ html.v-d body #signs .rk-cell:first-child{padding-left:0}
 html.v-d body #signs .rk-cell b{font:500 40px/1.15 var(--ds-s);letter-spacing:-.04em;color:#172C50}
 html.v-d body #signs .rk-cell>:is(p,span){font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html.v-d body #signs .dt-src{margin-top:16px}
-html.v-d body #signs .rk-call{max-width:760px;margin-top:48px;padding:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em;color:#172C50;text-wrap:pretty}
-html.v-d body #signs .rk-call::before{display:none}}
+html.v-d body #signs .rk-call{max-width:760px;margin-top:48px;padding:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em;color:#172C50;text-wrap:pretty}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body section .wrap:is(.sz,.wt,.aq,.uhw){gap:32px}
 html.v-d body section :is(.wt-d,.uh2,.tg2c){padding:24px}}
 /* small round marks stay round */
@@ -98,7 +97,6 @@ html.v-m body .dst b{font-size:32px;letter-spacing:-.04em}
 html.v-m body .dst b em{font-size:20px}
 html.v-m body .dst>div>span,html.v-m body .dst p{color:#4A5872}
 html.v-m body .dcl{margin-top:40px;padding:0;font-size:24px;letter-spacing:-.03em;text-wrap:pretty}
-html.v-m body .dcl::before{display:none}
 html.v-m body .st-core .stb-n{gap:20px}
 html.v-m body .stb-n>span{flex:0 0 100%}
 /* How we work, one step at a time */

@@ -21,7 +21,7 @@
 /* column guides: two faint vertical lines, 36px outside the content, on every section between the hero and the closing band.
    Service and industry pages draw the same lines on .sec. tests/standards.spec.ts looks for them on every page. */
 .rk-ph-list,.lg-grid,.wp-wall{position:relative}
-@media (min-width:1240px){:is(.ab-band,.ab-faq,.rk-ph-list,.lg-grid,.wp-wall)::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 576px);width:1153px;box-sizing:border-box;border:solid rgba(23,44,80,.06);border-width:0 1px;pointer-events:none}.wp-wall::after{top:-28px;bottom:-112px}}
+@media (min-width:1240px){:is(.ab-band,.rk-ph-list,.lg-grid,.wp-wall)::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 576px);width:1153px;box-sizing:border-box;border:solid rgba(23,44,80,.06);border-width:0 1px;pointer-events:none}.wp-wall::after{top:-28px;bottom:-112px}}
 /* ---------- text link ---------- */
 .lk{display:inline-flex;gap:6px;align-items:baseline;font:500 15px Inter,Arial,sans-serif;color:var(--acc);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .lk span{background:var(--G) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size .4s var(--E)}
@@ -50,10 +50,8 @@
 .grey .rk-cell:hover{background:rgba(255,255,255,.75)}
 .rk-cell:hover b,.rk-cell:hover span{color:var(--ink)}
 /* ---------- selectable list ---------- */
-.rk-sel{position:relative;border-left:2px solid rgba(23,44,80,.08)}
+.rk-sel{position:relative}
 .rk-sel button{position:relative;display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(23,44,80,.08);padding:18px 0 18px 18px;cursor:pointer;font:inherit;transition:background .25s var(--E)}
-.rk-sel button::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--GV);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--E)}
-.rk-sel button[aria-selected=true]::before{transform:scaleY(1)}
 .rk-sel button:hover{background:var(--hov)}
 .grey .rk-sel button:hover{background:rgba(255,255,255,.75)}
 .rk-sel small{flex:none;font:500 13px Inter,Arial,sans-serif;color:var(--blue);padding-top:5px}
@@ -61,7 +59,7 @@
 .rk-sel button:hover b,.rk-sel button[aria-selected=true] b{color:var(--ink);transform:translateX(4px)}
 .rk-sel em{display:block;font-style:normal;font-size:15px;line-height:1.55;color:var(--body);max-height:0;opacity:0;overflow:hidden;transition:max-height .4s var(--E),opacity .3s,margin .4s var(--E)}
 .rk-sel button[aria-selected=true] em{max-height:120px;opacity:1;margin-top:8px}
-@media (prefers-reduced-motion:reduce){.lk span,.lk b,.rk-ctl,.rk-ctl::before,.rk-ctl::after,.rk-cell,.rk-sel button,.rk-sel button::before,.rk-sel b,.rk-sel em{transition:none}}
+@media (prefers-reduced-motion:reduce){.lk span,.lk b,.rk-ctl,.rk-ctl::before,.rk-ctl::after,.rk-cell,.rk-sel button,.rk-sel b,.rk-sel em{transition:none}}
 
 /* ---------- button hover 6f-4 A ---------- */
 
@@ -95,60 +93,12 @@ h1.rk-hl.run i.hl:nth-child(2){transition-delay:.12s}h1.rk-hl.run i.hl:nth-child
 .qpull span{transition:background-size 1s cubic-bezier(.22,1,.36,1) .3s,color .6s cubic-bezier(.22,1,.36,1) .9s}
 .qpull.in span{color:#143DB2}
 /* 3B callout: one size, 2px gradient rail grows down the left edge */
-.rk-call{position:relative;margin:0;padding-left:22px;max-width:760px;font:500 24px/1.35 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:#172C50;opacity:0;transform:translateY(12px)}
-.rk-call::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:2px;border-radius:1px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transform:scaleY(0);transform-origin:top}
+.rk-call{position:relative;margin:0;max-width:760px;font:500 24px/1.35 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:#172C50;opacity:0;transform:translateY(12px)}
 .rk-call small{display:block;margin-top:10px;font:400 13px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#56627A}
 .rk-call.run{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .rk-call.run::before{transform:scaleY(1);transition:transform .7s cubic-bezier(.22,1,.36,1) .15s}
-@media (max-width:640px){.rk-call{font-size:20px;padding-left:18px}}
-@media (prefers-reduced-motion:reduce){h1.rk-hl i.hl,.rk-call{opacity:1;transform:none;transition:none!important}.rk-call::before{transform:none;transition:none!important}.qpull span{transition:none!important}}
-
-/* ---------- FAQ ---------- */
-
-/* FAQ (approved 9 Dec 2026) */
-.rk-faq .fq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:64px;align-items:start}
-.rk-faq .fq-left{position:sticky;top:132px}
-.rk-faq .fq-intro{margin:16px 0 0;font-size:16px;max-width:360px}
-.rk-faq .fq-card{margin-top:36px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);overflow:hidden}
-.rk-faq .fq-card>div{padding:22px 24px}
-.rk-faq .fq-card>div+div{border-top:1px solid rgba(23,44,80,.08)}
-.rk-faq .fq-card>.fq-n{background:#F7F8FB}
-.rk-faq .fq-lbl{margin:0 0 10px;font:500 13px Inter,Arial,sans-serif;color:#56627A}
-.rk-faq .fq-ul{list-style:none;margin:0;padding:0}
-.rk-faq .fq-ul li{position:relative;padding:4px 0 4px 24px;font-size:15px;line-height:1.5;color:#4A5872}
-.rk-faq .fq-ul li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border-radius:2px;background:#E9EFFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.8' fill='none' stroke='%23143DB2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.rk-faq .fq-ul.n li::before{background:#F2F4F7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7h6' fill='none' stroke='%236B7790' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
-.rk-faq .fq-il{color:#143DB2;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 100%/0 1.5px;padding-bottom:2px;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
-.rk-faq .fq-il:hover{background-size:100% 1.5px}
-.rk-faq .fq-ask{margin-top:24px}
-.rk-faq .fq-list{border-top:1px solid rgba(23,44,80,.12)}
-.rk-faq .fq-i{position:relative;border-bottom:1px solid rgba(23,44,80,.12)}
-.rk-faq .fq-i::before{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.22,1,.36,1);z-index:1}
-.rk-faq .fq-i.open::before{transform:scaleY(1)}
-.rk-faq .fq-b{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;background:transparent;border:0;padding:28px 16px;cursor:pointer;text-align:left;font:500 19px/1.3 'Space Grotesk',Arial,sans-serif;color:#172C50;transition:background .25s cubic-bezier(.22,1,.36,1)}
-.rk-faq .fq-q{transition:transform .25s cubic-bezier(.22,1,.36,1)}
-.rk-faq .fq-b:hover,.rk-faq .fq-i.open .fq-b{background:rgba(255,255,255,.75)}
-.rk-faq .fq-b:hover .fq-q,.rk-faq .fq-i.open .fq-q{transform:translateX(4px)}
-.rk-faq .fq-b:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
-.rk-faq .fq-c{flex:none;position:relative;width:36px;height:36px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1);transition:background .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1)}
-.rk-faq .fq-c::before,.rk-faq .fq-c::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;margin:-.8px 0 0 -6px;background:#172C50;border-radius:1px;transition:transform .4s cubic-bezier(.22,1,.36,1),background .25s cubic-bezier(.22,1,.36,1)}
-.rk-faq .fq-c::after{transform:rotate(90deg)}
-.rk-faq .fq-b:hover .fq-c,.rk-faq .fq-i.open .fq-c{background:#172C50;box-shadow:none}
-.rk-faq .fq-b:hover .fq-c::before,.rk-faq .fq-b:hover .fq-c::after,.rk-faq .fq-i.open .fq-c::before,.rk-faq .fq-i.open .fq-c::after{background:#fff}
-.rk-faq .fq-i.open .fq-c::after{transform:rotate(0)}
-.rk-faq .fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
-.rk-faq .fq-i.open .fq-a{grid-template-rows:1fr}
-.rk-faq .fq-a>div{overflow:hidden;padding:0 72px 0 20px;background:rgba(255,255,255,.75)}
-.rk-faq .fq-a p{margin:0;font-size:15px;line-height:1.6;opacity:0;transform:translateY(8px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
-.rk-faq .fq-a .lk{display:inline-flex;margin:12px 0 28px;font-size:15px;opacity:0;transition:opacity .4s cubic-bezier(.22,1,.36,1) .1s}
-.rk-faq .fq-i.open .fq-a p{opacity:1;transform:none;transition-delay:.08s}
-.rk-faq .fq-i.open .fq-a .lk{opacity:1}
-@media (max-width:980px){.rk-faq .fq-grid{grid-template-columns:1fr;gap:40px}.rk-faq .fq-left{position:static}}
-@media (max-width:640px){.rk-faq .fq-b{font-size:17px;padding:22px 12px}.rk-faq .fq-a>div{padding:0 20px 0 14px}.rk-faq .fq-card>div{padding:20px}}
-@media (prefers-reduced-motion:reduce){.rk-faq .fq-i::before,.rk-faq .fq-b,.rk-faq .fq-q,.rk-faq .fq-c,.rk-faq .fq-c::before,.rk-faq .fq-c::after,.rk-faq .fq-a,.rk-faq .fq-a p,.rk-faq .fq-a .lk{transition:none}}
-.rk-faq .fq-sp{display:block;height:28px}
-.rk-faq:not(.grey) .fq-b:hover,.rk-faq:not(.grey) .fq-i.open .fq-b,.rk-faq:not(.grey) .fq-a>div{background:#F7F8FB}
-.rk-faq:not(.grey) .fq-c{background:#F2F4F7;box-shadow:none}
+@media (max-width:640px){.rk-call{font-size:20px}}
+@media (prefers-reduced-motion:reduce){h1.rk-hl i.hl,.rk-call{opacity:1;transform:none;transition:none!important}.qpull span{transition:none!important}}
 
 /* ---------- Why Rokkun block ---------- */
 /* ===== rk-why: reusable "Why Rokkun" block for inner pages · v1, 9 Dec 2026 ===== */
@@ -204,7 +154,6 @@ h1.rk-hl.run i.hl:nth-child(2){transition-delay:.12s}h1.rk-hl.run i.hl:nth-child
    Tag text is always "Example". One sentence, navy, 15px. */
 .rk-eg{position:relative;margin:12px 0 0;padding:12px 14px 12px 16px;background:#fff;border-radius:4px 12px 12px 4px;box-shadow:inset 0 0 0 1px rgba(23,44,80,.06);font:400 14px/1.5 Inter,Arial,sans-serif;color:#172C50}
 .rk-eg.w{background:#F7F8FB}
-.rk-eg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8)}
 .rk-eg>b:first-child{display:table;margin:0 0 6px;padding:4px 7px;border-radius:4px;background:#E9EFFE;font:500 13px/1 Inter,Arial,sans-serif;color:#143DB2}
 /* ===== /rk-eg ===== */
 

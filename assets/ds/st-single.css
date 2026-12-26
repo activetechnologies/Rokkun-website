@@ -15,8 +15,6 @@ html body #contact.close>.wrap{width:100%;max-width:none;padding-inline:0}
 html body #contact .nxc h2{font-size:36px!important;line-height:1.2!important;letter-spacing:-.03em!important}
 html body #contact .nxc .nxc-t{margin:28px 0 24px}
 html body #contact .nxc .nxc-n{margin:14px 0 0;font-size:13px!important;color:#4A5872}
-/* questions: the line of an open one */
-html body main section .fq-i:not(#_)::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
 /* pop-ups and drawers */
 html body :is(.rk-pop-p,.rk-pop-x){border-radius:0}
 html body .rk-pop-h::before{border-radius:0}

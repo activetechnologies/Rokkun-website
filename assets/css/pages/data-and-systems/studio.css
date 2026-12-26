@@ -163,7 +163,7 @@ html.v-m body :is(.sg,.bfa,.rkh .rkh-c){border:0;background:#fff;box-shadow:var(
 html.v-m body :is(.ev p,.gate-k,.gate-k b,.xp>button,.xp-p,.rkh .rkh-t,.rkh .rkh-own,.rkh .rkh-f,.rkh .rkh-ft button,.bfa-l p,.bfa-t button,.bfa-c b,.sg-f p){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
 html.v-m body #ready .rk-row-p>p{font-size:16px;line-height:1.5}
 html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
-html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
+html.v-m body :is(#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
 html body .of{min-height:0;padding:32px 24px 56px}
 .of figcaption{left:24px}
 .of-o>div>p b{font-size:32px}}
@@ -185,7 +185,7 @@ html body .of{min-height:0;padding:32px 24px 56px}
 .of-d li{flex-wrap:wrap;gap:0 12px}}
 /* every lead line looks the same (docs/STYLE.md, "Lead lines"). On desktop ds/st-lead.css sets them; these keep the phone lines the same */
 html body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) :is(.rk-lead,.lead,.ld,.nxc-t,.rkh-hd>p,.head>p){font:500 18px/1.55 Inter,Arial,sans-serif!important;letter-spacing:-.01em!important;color:#3D4C68!important;text-wrap:balance}
-@media (min-width:981px){html.v-d body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) :is(.fq-intro,.ds-t .rk-lead,.lead){max-width:760px;margin-top:24px!important}}
+@media (min-width:981px){html.v-d body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) :is(.ds-t .rk-lead,.lead){max-width:760px;margin-top:24px!important}}
 @media (min-width:981px){html.v-d body #top .lead{--down:32px}}
 @media (max-width:980px){html.v-m body section:not(#s):not(#t):not(#u):not(#v):not(#w):not(#x):not(#y):not(#z) .ld{max-width:760px;margin-top:16px!important}
 html.v-m body #top.hx .ld{margin-bottom:0!important}

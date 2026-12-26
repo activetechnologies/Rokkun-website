@@ -9,7 +9,7 @@ import Feature from './desktop/Feature';
 import Cases from './desktop/Cases';
 import Paper from './sections/Paper';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {

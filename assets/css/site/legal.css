@@ -12,12 +12,9 @@
 .lg-nav { position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; }
 .lg-nav b { display: block; margin-bottom: 12px; color: var(--mut2); font-size: 13px; font-weight: 500; }
 .lg-nav ol, .lg-fold ol { margin: 0; padding: 0; list-style: none; }
-.lg-nav ol { border-left: 2px solid rgb(23 44 80 / 8%); }
-.lg-nav a { position: relative; display: block; padding: 6px 12px 6px 18px; color: var(--mut2); font-size: 14px; line-height: 1.45; text-decoration: none; transition: color .25s var(--E), background .25s var(--E); }
-.lg-nav a::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--GV); transform: scaleY(0); transform-origin: top; transition: transform .4s var(--E); }
-.lg-nav a:hover { background: var(--st-pale); color: var(--ink); }
-.lg-nav a[aria-current] { color: var(--ink); font-weight: 500; }
-.lg-nav a[aria-current]::before { transform: none; }
+.lg-nav a { position: relative; display: block; padding: 6px 12px 6px 0; color: var(--mut2); font-size: 14px; line-height: 1.45; text-decoration: none; transition: color .25s var(--E), background .25s var(--E); }
+.lg-nav a:hover { color: var(--blue); }
+.lg-nav a[aria-current] { color: var(--blue); font-weight: 500; }
 .lg-nav a:focus-visible { outline-offset: -2px; }
 
 /* contents that fold on phone and tablet */
@@ -83,7 +80,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lg-nav a, .lg-nav a::before { transition: none; }
+  .lg-nav a { transition: none; }
 }
 
 @media print {

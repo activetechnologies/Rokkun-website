@@ -1,5 +1,4 @@
 /* Guides: the questions open and close, and the payback calculator or the check to tick works. What the reader enters leaves the page only with an enquiry the reader sends (02-enquiry.js). */
-if (document.getElementById('faqList')) RK.faq(document.getElementById('faqList'));
 (() => {
   'use strict';
   const box = document.getElementById('gdCalc');

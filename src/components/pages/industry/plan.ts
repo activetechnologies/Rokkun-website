@@ -34,7 +34,6 @@ const page = (dark: string, css: BodyItem[], content: BodyItem[], js: string[]):
     { kind: 'css', src: 'ds/st-single.css' },
     { kind: 'css', src: `css/${DIR}/studio.css` },
     { kind: 'css', src: 'ds/st-lead.css' },
-    { kind: 'css', src: 'ds/st-faq.css', media: '(min-width:981px)' },
     { kind: 'js', src: 'ds/st-mosaic.js' },
   ],
 });

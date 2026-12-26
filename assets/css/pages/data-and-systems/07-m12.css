@@ -194,9 +194,7 @@ html.fast .kt .wd>span{transition-duration:.3s!important;transition-delay:0s!imp
 .sl b{font:600 13px/1 var(--in);color:var(--mu)}
 .sl span{font:500 16px/1 var(--sg);color:#8590A4;letter-spacing:-.2px;transition:color .3s}
 .sl em{font:500 12px/1 var(--in);font-style:normal;color:var(--mu2);background:var(--gr);padding:5px 7px;border-radius:4px;transition:background .3s,color .3s}
-.sl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--gradv);transform:scaleY(0);transition:transform .45s var(--ease)}
 .sl.on{z-index:5;transform:translate3d(10px,0,0) scale(1);box-shadow:0 2px 4px rgba(23,44,80,.06),0 14px 30px rgba(23,44,80,.12),inset 0 0 0 1px rgba(56,106,248,.18)}
-.sl.on::before{transform:none}
 .sl.on b{color:var(--bl)}.sl.on span{color:var(--ink)}.sl.on em{background:var(--pb);color:var(--bl)}
 .s3 .th{width:calc((100% - 8px)/3);transform:translateX(calc(var(--i,0)*100%))}
 .op{position:absolute;inset:0 0 auto 0;padding:20px 20px 8px;opacity:0;visibility:hidden;transform:translate3d(32px,0,0);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s}
@@ -217,24 +215,6 @@ a.btn{text-decoration:none}
 /* viz 3: hub */
 @keyframes ln{to{stroke-dashoffset:0}}
 @keyframes ag{from{transform:scale(0)}}
-/* FAQ: accordion */
-.fq2{margin-top:24px;border-top:1px solid var(--hl)}
-.fa{border-bottom:1px solid var(--hl)}
-.fa>button{width:100%;display:grid;grid-template-columns:28px 1fr 36px;gap:8px;align-items:center;text-align:left;padding:20px 0;min-height:76px}
-.fa>button small{color:var(--mu);transition:color .3s}
-.fa>button span{font:500 17px/1.3 var(--sg);letter-spacing:-.2px;color:var(--ink);transition:transform .25s var(--ease)}
-.fa.on>button small{color:var(--bl)}
-.fa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.fa.on .fa-a{grid-template-rows:1fr}
-.fa-a>div{overflow:hidden}
-.fa-in{position:relative;margin:0 0 20px 36px;padding:2px 0 0 16px;opacity:0;transform:translateY(-6px);transition:opacity .35s var(--ease),transform .45s var(--ease)}
-.fa.on .fa-in{opacity:1;transform:none;transition-delay:.12s}
-.fa-in::before{content:"";position:absolute;left:0;top:2px;bottom:6px;width:2px;border-radius:2px;background:var(--gradv);transform-origin:top;transform:scaleY(0);transition:transform .6s var(--ease) .15s}
-.fa.on .fa-in::before{transform:none}
-.fa-in p{font-size:15px;line-height:1.55;color:var(--bd)}
-.fa-in .tl{margin-top:4px;min-height:40px}
-.fa:target>button,.fa:focus-within>button{scroll-margin-top:88px}
-@media (hover:hover){.fa>button:hover span{transform:translateX(4px)}.fa>button:hover{background:linear-gradient(var(--hv),var(--hv))}}
 
 /* outcomes: animated list (notifications) */
 .kit.al ul{display:grid;gap:8px;margin-top:12px}
@@ -252,11 +232,7 @@ a.btn{text-decoration:none}
 .src{margin-top:8px}
 .path{margin-top:48px}
 .nt .ni:first-of-type{margin-top:12px}
-.fq2{margin-top:24px}
-.fq2+.tl{margin-top:16px}
-/* FAQ to next step: the band starts right under the FAQ */
 .nx{padding:24px 0 64px}
-#faq{padding-bottom:48px}
 .kit{margin-top:24px}
 
 /* ================= v8: method stage fits every phone ================= */
@@ -270,7 +246,6 @@ a.btn{text-decoration:none}
 .mc h3{margin-top:16px;font-size:22px;letter-spacing:-.4px}
 .mc>p{margin-top:8px;font-size:15px;line-height:1.5}
 .mc .ans{margin:12px 0 0;padding:10px 12px 10px 14px;border-radius:4px 12px 12px 4px;background:var(--hv);position:relative;font:500 15px/1.35 var(--sg);color:var(--ink)}
-.mc .ans::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:var(--gradv)}
 .mc .ans span{display:block;margin-bottom:4px;font:500 12px/1 var(--in);color:var(--mu2)}
 .mc .out{margin-top:16px;padding-top:16px;border-top:1px solid var(--hl2);display:grid;gap:12px}
 .mc .out span{font:500 12px/1 var(--in);color:var(--mu2)}
@@ -376,15 +351,10 @@ body{overflow-wrap:break-word}
  /* what it is not: three columns */
  .w>.nt{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;padding:20px 24px 12px}
  .nt .ni,.nt .ni:first-of-type{border-top:1px solid var(--hl2)}
- /* faq: fit rows left and sticky, questions right */
- #faq .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:32px;align-items:start}
- #faq .w>.hd{grid-column:1/-1}
- #faq .fq2{grid-column:2;grid-row:2/4;margin-top:0}
- #faq .w>.tl{grid-column:1;grid-row:3}
 }
 /* foldables spanning two screens: keep the hinge in the column gap */
 @media (horizontal-viewport-segments:2){
- #start .w,#faq .w{column-gap:calc(env(viewport-segment-left 1 0,0px) - env(viewport-segment-right 0 0,0px) + 32px)}
+ #start .w{column-gap:calc(env(viewport-segment-left 1 0,0px) - env(viewport-segment-right 0 0,0px) + 32px)}
 }
 /* v12c phone next-step band: the desktop's morning-sky bars, sized for phones.
    Bars rise from the centre outward as the band scrolls in, and sit below the card where they can be seen. */
@@ -393,10 +363,7 @@ body{overflow-wrap:break-word}
 /* v12d: taller bars that climb up beside and behind the card */
 .nx{padding-bottom:152px}
 @media (min-width:600px){.nx{padding-bottom:184px}}
-/* v12f tablet FAQ: the link travels with the sticky fit card instead of being covered by it */
 /* card and link sit still in the left column: the list is short, and a sticky card can collide with the link when opened */
-@media (min-width:720px){#faq .w>.tl{position:relative;align-self:start}}
-@media (min-width:720px){#faq .w{grid-template-rows:auto auto 1fr}}
 /* v12g hero: exactly the live page's morning-sky gradient; no drifting glow blobs (site rule) */
 .hx{background:radial-gradient(50% 60% at 0% 0%,#FFF3E2 0%,rgba(255,243,226,0) 70%),radial-gradient(40% 70% at 6% 85%,#CDEFF3 0%,rgba(205,239,243,0) 70%),radial-gradient(50% 70% at 55% 40%,#CCDDFF 0%,rgba(204,221,255,0) 70%),radial-gradient(55% 90% at 100% 60%,#7FA6FB 0%,rgba(127,166,251,0) 75%),linear-gradient(180deg,#F7F6F2,#EEF2FA)}
 /* the strip above the page (iPhone status bar, pull-down bounce) takes the hero's top colour instead of white */
@@ -416,7 +383,7 @@ html{background:#F7F6F2}
    A row with a mark beside its text is a block with the mark pinned left, never a flex row:
    in a flex row an inline link becomes its own column and breaks the sentence.
    Inline links stay inline, in #143DB2, with a thin gradient underline and no browser underline. */
-.fq-il,a.rk-il{display:inline;min-height:0;color:#143DB2;font:inherit;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 100%/100% 1.5px;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a.rk-il{display:inline;min-height:0;color:#143DB2;font:inherit;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 100%/100% 1.5px;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-left:3px}
 /* 16 Dec 2026: a standalone source link on its own line (under a figure or stat): quiet grey, thin gradient underline, 36px tap height */
 .src a,a.rk-src{display:inline-flex;align-items:center;gap:4px;min-height:36px;font:500 13px/1.3 var(--in);color:#56627A;text-decoration:none;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8) no-repeat 0 calc(100% - 9px)/100% 1px}

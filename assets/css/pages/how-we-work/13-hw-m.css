@@ -8,8 +8,7 @@ html #rk-hd.rk-hd{position:fixed;left:0;right:0}
 .hm-on{display:grid;gap:4px;margin-top:24px;font-size:16px;line-height:1.5}
 .hm-on .ab-lk,.hm-dk .ab-lk{justify-self:start;min-height:36px;align-items:center}
 /* a line worth remembering: larger type with a gradient rail */
-.hm-say{position:relative;margin-top:40px;padding-left:20px;font:500 20px/1.35 "Space Grotesk",Arial,sans-serif;letter-spacing:-.3px;color:#172C50;text-wrap:pretty}
-.hm-say::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:2px;border-radius:0;background:linear-gradient(180deg,#143DB2,#386AF8)}
+.hm-say{position:relative;margin-top:40px;font:500 20px/1.35 "Space Grotesk",Arial,sans-serif;letter-spacing:-.3px;color:#172C50;text-wrap:pretty}
 
 /* four habits: a stack of cards. The front one follows the finger; --r is a card's place in the stack */
 .abm .hm-dk{display:grid;margin-bottom:24px;touch-action:pan-y}
@@ -249,9 +248,6 @@ html #rk-hd.rk-hd{position:fixed;left:0;right:0}
 
 /* questions, and the last card */
 /* the section before is white too, so the site's dashed line parts them */
-.hm #faq{position:relative}
-.hm #faq::before{content:"";position:absolute;left:20px;right:20px;top:0;border-top:1px solid rgba(23,44,80,.12)}
-.hm .fq-list .fq-a:not(.fq-i.open .fq-a){visibility:hidden}
 .hm-end .ln{display:grid;gap:12px;padding-top:20px;border-top:1px solid rgba(23,44,80,.1)}
 .hm-end .ln p{display:grid;gap:2px;font-size:13px;color:#4A5872}
 .hm-end .ln .ab-lk{justify-self:start;min-height:36px;align-items:center}
@@ -259,7 +255,6 @@ html #rk-hd.rk-hd{position:fixed;left:0;right:0}
 @media (max-width:349px){.hm-dl text{font-size:16px}.hm-ow .up span{font-size:12px;letter-spacing:-.2px}}
 @media (min-width:600px){
  #hmMn .hm-say{margin-top:40px}
- .hm #faq::before{left:40px;right:40px}
  .hm-dk>li{flex-direction:row;gap:12px;min-height:280px}
  .hm-dk .p{flex:0 0 44%;height:auto}
  .hm-dk svg{width:160px;height:160px}

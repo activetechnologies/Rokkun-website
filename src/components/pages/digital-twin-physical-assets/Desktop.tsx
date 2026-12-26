@@ -10,7 +10,7 @@ import Size from './desktop/Size';
 import Uses from './desktop/Uses';
 import Run from './desktop/Run';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {

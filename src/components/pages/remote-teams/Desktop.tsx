@@ -9,7 +9,7 @@ import Hours from './desktop/Hours';
 import Feature from './desktop/Feature';
 import Cases from './desktop/Cases';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {
