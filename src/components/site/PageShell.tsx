@@ -132,7 +132,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
         <meta name="color-scheme" content={plan.dark ? 'light dark' : 'light only'} />
         <style dangerouslySetInnerHTML={{ __html: SCHEME }} />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#F7F6F2" />
         {IS_PRODUCTION
           ? <meta name="robots" content="index, follow" />
           : <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />}
