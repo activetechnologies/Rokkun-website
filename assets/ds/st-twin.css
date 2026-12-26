@@ -107,8 +107,7 @@ html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
 html.v-m body .rkh .rkh-own{background:var(--ds-w)}
 html.v-m body .rkh .rkh-ft .rkh-bk{background:#EAF0FF}}
 /* the phone's sheet: square, its line straight, a pale close button */
-html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
-html.v-m body #sh .sh-p::after{height:2px;-webkit-mask:none;mask:none}
+html.v-m body #sh :is(.sh-p,.sh-x){border-radius:0}
 html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}
 /* the banner and closing buttons are square, like every other button */

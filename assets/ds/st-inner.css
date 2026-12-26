@@ -135,7 +135,7 @@ html body .hero:not(#_) h1 .hl:last-child::after{background:linear-gradient(90de
 html.v-d body section:not(#_):not(#_):not(#_) :is(.sit h3,.qrow p,#nots p,.leave p,.fq-q,.rkw-cols h3,.pb-c h3,.way h3,.stm h3,.stb-c li,.fq-ul li){transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s!important}
 html.v-d body section:not(#_):not(#_):not(#_) :is(.sit:hover h3,.qrow:hover p,.leave:hover p,#nots>div:hover p,.fq-b:hover .fq-q,.rkw-cols li:hover h3,.pb-c:hover h3,.way:hover h3,.stm li:hover h3,.stb-c li:hover,.fq-ul li:hover){transform:translateX(6px)!important}}
 /* the old cream to cyan to blue line, wherever shared files still draw it (inline links, reasons list, ONICX cards, headline, pop-up): the theme's blue */
-html body:not(#_):not(#_) :is(.rk-il,.fq-il,.fc-il),html body:not(#_):not(#_) :is(.rkw-cols,.sh-p,.hx h1 i:last-child)::after,html body:not(#_):not(#_) .ox-c3.ox-lit::before{background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
+html body:not(#_):not(#_) :is(.rk-il,.fq-il,.fc-il),html body:not(#_):not(#_) :is(.rkw-cols,.hx h1 i:last-child)::after,html body:not(#_):not(#_) .ox-c3.ox-lit::before{background-image:linear-gradient(90deg,#143DB2,#386AF8)!important}
 #dkg stop{stop-color:#386AF8}#dkg stop:first-child{stop-color:#143DB2}
 /* a list you pick from: names 20px on every page, also where the name is a long sentence */
 html.v-d body .rk-pick:not(#_):not(#_):not(#_) [role=tab] :is(b,.t),html.v-d body .rk-pick:not(#_):not(#_):not(#_) .rv-b>span{font:500 20px/1.3 "Space Grotesk",Arial,sans-serif!important;letter-spacing:-.02em}

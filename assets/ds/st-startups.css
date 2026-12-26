@@ -141,8 +141,7 @@ html.v-m body #problem .dcl:not(#_)::before,html.v-m body #problem .dcl:not(#_) 
 html.v-m body section .rkc-b h3:not(#_){font-size:24px}
 html.v-m body #faq :is(p,li):not(.st-lead){font-size:16px;line-height:1.5}
 /* the phone's sheet: square, its line straight, a pale close button */
-html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
-html.v-m body #sh .sh-p::after{height:2px;-webkit-mask:none;mask:none}
+html.v-m body #sh :is(.sh-p,.sh-x){border-radius:0}
 html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}}
 /* rows of a numbered list: room for the tint on both sides. They are text, not boxes: no blue line (Akshay, 24 Dec 2026) */

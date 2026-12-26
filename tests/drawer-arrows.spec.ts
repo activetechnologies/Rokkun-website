@@ -1,4 +1,5 @@
-/** Everything that opens a drawer on a phone has the same arrow: up, in its pale square (docs/STYLE.md, "Accordions, drawers and taps"). */
+/** Everything that opens a drawer on a phone has the same arrow: up, in its pale square (docs/STYLE.md, "Accordions, drawers and taps"),
+    and a drawer's top edge is plain: no blue line on it. */
 import { expect, test } from '@playwright/test';
 import { pages } from './pages';
 
@@ -6,7 +7,7 @@ import { pages } from './pages';
 const OTHER = '.btn, .qt, .cr-dd-b, .tm-rg, .ks-ask, .ab-w, .lm-ph *, .wp-wall *, .wp-wall, .ct-code, .ct-in, [aria-haspopup=listbox]';
 
 for (const { path } of pages) {
-  test(`${path}: a drawer's arrow points up, in its square`, async ({ page }) => {
+  test(`${path}: a drawer's arrow points up in its square, and its top edge is plain`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path, { waitUntil: 'load' });
@@ -24,6 +25,14 @@ for (const { path } of pages) {
         if (!up) bad.push(`${name}: the arrow does not point up`);
         if (![28, 36].includes(Math.round(box.width)) || Math.round(box.width) !== Math.round(box.height)) bad.push(`${name}: the square is ${box.width} by ${box.height}`);
         if (look.borderRadius !== '0px' || !/^rgb\((234, 240, 255|247, 248, 251|255, 255, 255)\)$/.test(look.backgroundColor)) bad.push(`${name}: the square is ${look.backgroundColor}, corners ${look.borderRadius}`);
+      }
+      /* the top edge: nothing blue drawn over the first pixels of the panel, by itself or by a pseudo element */
+      for (const panel of document.querySelectorAll<HTMLElement>('.rk-pop-p, .sh-p')) {
+        for (const part of ['', '::before', '::after']) {
+          const s = getComputedStyle(panel, part || undefined);
+          if (part && ['none', 'normal'].includes(s.content)) continue;
+          if (/gradient/.test(s.backgroundImage) || parseFloat(s.borderTopWidth) > 0) bad.push(`${panel.parentElement?.id || panel.parentElement?.className}: a line on top of the drawer`);
+        }
       }
       return bad;
     }, OTHER);
