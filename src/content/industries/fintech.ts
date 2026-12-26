@@ -112,7 +112,7 @@ export const fintech: IndustryContent = {
         items: [
           {
             name: 'Loan underwriting',
-            headline: 'Read the file in minutes, not days',
+            headline: 'Get through the loan file in minutes',
             today: 'A small business sends bank statements, tax returns and accounts. An officer types the numbers into a spreadsheet, finds a page missing and writes back. The owner needed the money last week.',
             build: 'AI that reads the documents and fills in the credit file.',
             steps: [
@@ -156,7 +156,7 @@ export const fintech: IndustryContent = {
           },
           {
             name: 'The credit memo',
-            headline: 'Spend the day on the risk, not on writing it up',
+            headline: 'Spend the day on the risk while AI drafts the memo',
             today: 'For every business loan, an analyst writes ten pages: the company, the numbers, the risks. Half of it is copied from the last memo. The committee asks one question and the memo goes back.',
             build: 'AI that writes the first draft of the memo from the credit file.',
             steps: [
@@ -228,7 +228,7 @@ export const fintech: IndustryContent = {
             build: 'AI that spots a payment made under pressure and slows it down.',
             steps: [
               'Looks for signs such as a new payee, a long phone call and emptying of savings',
-              'Shows a warning about this kind of scam, not a standard text',
+              'Shows a warning written for this kind of scam',
               'Holds the riskiest payments until one of your people has talked to the customer',
             ],
             sample: {
@@ -361,7 +361,7 @@ export const fintech: IndustryContent = {
           },
           {
             name: 'Call and chat checks',
-            headline: 'Listen to every call, not two in a hundred',
+            headline: 'Check every call your team takes',
             today: 'A team leader listens to a few calls per person each month. An agent who forgets to mention a fee can do so for weeks before anyone hears it.',
             build: 'AI that reviews every conversation against your own checklist.',
             steps: [

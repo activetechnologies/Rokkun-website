@@ -140,7 +140,7 @@ export const manufacturing: IndustryContent = {
           },
           {
             name: 'Stock count',
-            headline: 'Count the shelves overnight, not once a year',
+            headline: 'Count the shelves overnight',
             today: 'The ERP says 400 seals, the shelf says 40. You find out when the line stops, because a full count means closing for a weekend.',
             build: 'cameras or drones that read your shelves and compare them with your ERP.',
             steps: [
@@ -208,7 +208,7 @@ export const manufacturing: IndustryContent = {
           },
           {
             name: 'Scrap and root cause',
-            headline: 'Find the cause in the data, not in a meeting',
+            headline: 'Find the cause of scrap in the data',
             today: 'Scrap doubles on Tuesday night. Was it the material, the temperature or the tool? Engineers compare spreadsheets for days.',
             build: 'AI that compares good and bad batches and points to what changed.',
             steps: [
@@ -327,7 +327,7 @@ export const manufacturing: IndustryContent = {
             build: 'AI that predicts orders for each product and shows how sure it is.',
             steps: [
               'Learns from past orders, seasons, customer forecasts and open quotes',
-              'Gives a range, not one number, so you can see the risk',
+              'Gives a range, so you can see the risk',
               'Works out the parts you will need and drafts the orders for your buyer to approve',
             ],
             sample: {

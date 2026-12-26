@@ -227,7 +227,7 @@ export const healthcare: IndustryContent = {
             build: 'AI that reads the scan images and drafts the report.',
             steps: [
               'Reads the measurements from the scan images',
-              'Fills in the worksheet and flags a missing or unusual value, instead of guessing it',
+              'Fills in the worksheet and flags any missing or unusual value',
               'Drafts the report in your template for the radiologist to check and sign',
             ],
             sample: {
@@ -683,7 +683,7 @@ export const healthcare: IndustryContent = {
           'Alert limits set by your doctors',
           'A daily work list for your nurses',
         ],
-        ai: 'Looks at the trend, not one reading, and suggests who to call first.',
+        ai: 'Looks at the trend over several readings and suggests who to call first.',
         tools: 'Flutter · Python · Kafka',
         sample: {
           draw: 'app',

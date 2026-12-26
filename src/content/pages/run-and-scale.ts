@@ -50,7 +50,7 @@ export const content = {
     },
     gap: {
       whyScalingStalls: "Why scaling stalls",
-      oneWorkingUseCase: "One working use case is easy to celebrate. Twenty are hard to run.",
+      oneWorkingUseCase: "One use case is easy to run. Twenty are much harder.",
       mostGrowingCompaniesHave: "Most growing companies have AI working somewhere. Few have it built into core work, because what works for one system strains at twenty.",
       numberOfUseCases: "Number of use cases",
       s1UseCase: "1 use case",
@@ -554,7 +554,7 @@ export const reviews = {
 export const traceSteps = [
   { start: 0, end: 2, came: 'A supplier invoice arrives in the accounts payable inbox.', left: 'Invoice record created', why: 'The starting point every later step is linked to.' },
   { start: 2, end: 34, came: 'Invoice, two pages, scanned.', left: 'Supplier, amounts, tax and 14 line items, each linked to its page', why: 'Shows which page each field came from, so a wrong field is traced to the scan or the model.' },
-  { start: 34, end: 37, came: 'Invoice lines, purchase order and goods receipt.', left: 'Three-way match passed', why: 'A rule, not a model: cheap, exact and easy to audit.' },
+  { start: 34, end: 37, came: 'Invoice lines, purchase order and goods receipt.', left: 'Three-way match passed', why: 'A fixed rule does this step: cheap, exact and easy to audit.' },
   { start: 37, end: 54, came: "Line items and the supplier's history.", left: 'Suggested: office supplies', why: 'The step staff corrected. The trace keeps the model, version and inputs that produced it.' },
   { start: 54, end: 86, came: 'Suggested account and the evidence behind it.', left: 'Changed to IT equipment. Reason: the lines are laptops on an IT purchase order', why: 'The correction is linked to this run and becomes a new test case, and a training signal.' },
   { start: 86, end: 95, came: 'Coded invoice and its approval.', left: 'Invoice posted, payment scheduled', why: 'A write to your ERP, logged against the agent and its permissions.' },
