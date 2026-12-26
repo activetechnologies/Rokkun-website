@@ -26,7 +26,9 @@ for (const w of widths) {
         await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
         await open(page, path);
         expect(await isDark(page)).toBe(true);
-        expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(11, 17, 32)');
+        // at its end the page takes the footer's colour (footer.spec.ts); everywhere else it is the plain dark one
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+        await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 17, 32)');
         expect(await contrast(page)).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
         expect(errors).toEqual([]);

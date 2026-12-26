@@ -10,7 +10,14 @@ html body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible) .btn-lb{color:#143D
 /* the scrolled header is solid, never glass: an iPhone (iOS 26 and later) draws the page behind the clock and the battery, and continues the header up there only if it has a plain
    background colour and no backdrop-filter. With the glass the page's text showed above the header (Akshay, 26 Dec 2026). Inside the shadow root: st-nav.js, dark: st-dark.js */
 html body #rk-hd.rk-hd.rk-sc{background:#fff!important;box-shadow:0 -120px 0 #fff} /* the shadow is the same white above the header, where a browser shows that part of the page */
-html body footer.fz.ga{--ln:rgba(20,61,178,.16);border-top:0!important;background:radial-gradient(48% 60% at 100% 0,rgba(169,203,255,.65) 0,rgba(169,203,255,0) 100%),radial-gradient(38% 46% at 100% 100%,rgba(255,230,174,.7) 0,rgba(255,226,160,0) 100%),radial-gradient(60% 60% at 0 100%,rgba(160,192,255,.62) 0,rgba(143,180,255,0) 100%),#EDF3FF!important}
+/* light is set up like dark: html and body have the same plain colour, and so has the bar colour in PageShell.tsx (Akshay, 26 Dec 2026: in Safari dark mode was right and light mode was not) */
+html:root:not([data-theme=dark]){background:#fff!important}
+/* the end of the page: a browser that bounces shows the page's own colour below the footer, in one flat tone. The footer's colours therefore
+   settle into its base colour over the last 96px, and js/site/site.js gives the page that colour while the footer is in view (Akshay, 26 Dec 2026) */
+html.at-end:root:not([data-theme=dark]){background:#EDF3FF!important}
+/* Safari takes the plain colour of the body first. The layer of white over it keeps every part of the page above the footer as it was; the last 300px are the footer's own */
+html.at-end:root body{background:#EDF3FF linear-gradient(#fff,#fff) no-repeat 0 0/100% calc(100% - 300px)!important}
+html body footer.fz.ga{--ln:rgba(20,61,178,.16);border-top:0!important;background:linear-gradient(0deg,#EDF3FF 0,rgba(237,243,255,0) 96px),radial-gradient(48% 60% at 100% 0,rgba(169,203,255,.65) 0,rgba(169,203,255,0) 100%),radial-gradient(38% 46% at 100% 100%,rgba(255,230,174,.7) 0,rgba(255,226,160,0) 100%),radial-gradient(60% 60% at 0 100%,rgba(160,192,255,.62) 0,rgba(143,180,255,0) 100%),#EDF3FF!important}
 html body footer.fz.ga .fz-pat{display:none}
 html body footer.fz.ga :is(.rf-map,.rf-end,.rf-g){border-color:var(--ln)!important}
 html body footer.fz .rf-top{padding:44px 0 32px}html body footer.fz.ga .ga-tag{font:500 20px/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.4px;margin-top:16px}
@@ -18,7 +25,7 @@ html body footer.fz .rf-l a,html body footer.fz .rf-end,html body footer.fz .rf-
 html body footer.fz .rf-l a,html body footer.fz .rf-legal :is(a,button){background-image:linear-gradient(90deg,#143DB2,#386AF8)}
 html body footer.fz.ga .rf-top .ga-social{gap:8px;margin:0}html body footer.fz.ga .rf-top .ga-social a{background:#fff;border-radius:0;color:#2456DE!important}html body footer.fz.ga .rf-top .ga-social a:hover{background:#2456DE!important;color:#fff!important}
 html body footer.fz .rf-map{padding:32px 0 32px}html body footer.fz .rf-end{padding:20px 0}
-.fmk{position:relative;z-index:1;width:min(1080px,100% - 2*var(--px,20px));margin:8px auto 0;overflow:hidden;line-height:0;aspect-ratio:91.2/11.4}.fmk svg{display:block;width:100%;height:auto}.fmk path{fill:#fff;fill-opacity:.9}.fmk{-webkit-mask-image:linear-gradient(#000 25%,rgba(0,0,0,.18));mask-image:linear-gradient(#000 25%,rgba(0,0,0,.18))}
+.fmk{position:relative;z-index:1;width:min(1080px,100% - 2*var(--px,20px));margin:8px auto 0;overflow:hidden;line-height:0;aspect-ratio:91.2/11.4}.fmk svg{display:block;width:100%;height:auto}.fmk path{fill:#fff;fill-opacity:.9}.fmk{-webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent)}
 /* on the blue hero the button is white */
 html body :is(.fld,.gd-out) a.btn.lt:not(:hover):not(:focus-visible){background:#fff!important}html body :is(.fld,.gd-out) a.btn.lt .btn-lb{color:#143DB2}html body :is(.fld,.gd-out) a.btn.lt i{background:#2456DE!important;color:#fff!important}
 /* desktop: one ruled frame. Logo, tagline and icons share the top row; a hairline separates the four groups, from rule to rule */
