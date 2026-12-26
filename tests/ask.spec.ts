@@ -185,6 +185,9 @@ test('the drawer glides to its place for the keyboard and back, without a jump',
       };
     });
     await act();
+    // a phone that is busy with its keyboard moves positions smoothly, nothing else
+    const moved = await page.evaluate(() => document.getAnimations().filter((a) => !(a instanceof CSSTransition) && (a.effect as KeyframeEffect).target?.closest('.ask-pop')).flatMap((a) => (a.effect as KeyframeEffect).getKeyframes().flatMap((k) => Object.keys(k))).filter((k) => !['offset', 'computedOffset', 'easing', 'composite', 'transform'].includes(k)));
+    expect(moved).toEqual([]);
     const held = await (await page.waitForFunction(() => (window as unknown as { held?: number[] }).held)).jsonValue();
     held!.forEach((y, i) => expect(Math.abs(y - before[i]!), `part ${i} starts where it stood`).toBeLessThan(8));
     await settled();
