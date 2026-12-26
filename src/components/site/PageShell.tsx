@@ -193,6 +193,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {studio && <script src={asset('ds/st-menu.js')} />}
       {plan.dark && <script src={asset('ds/st-dark-map.js')} />}
       {plan.dark && <script src={asset('ds/st-dark.js')} />}
+      <script src={asset('ds/st-list.js')} />
       <script src={asset('ds/st-rows.js')} />
       <script src={asset('js/site/site.js')} />
       <Visits />

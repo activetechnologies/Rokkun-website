@@ -146,7 +146,7 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 | Where | Desktop | Tablet and phone |
 |---|---|---|
 | Above and below a section | 96 | 64 |
-| Headline block to content | 48 | 32 |
+| Headline block to content | 48, or 32 above a block that fills the screen | 32 |
 | Eyebrow to headline | 16 | 12 |
 | Headline to lead line | 20 above a full-width block, 24 in a column | 16 |
 | Lead line to a figure, list or second sentence under it | 32 | 32 |
@@ -157,7 +157,7 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 The space around a section never depends on the height of the window. A large component may follow the window's height, but the space above and below it stays, on short laptop
 windows too. `npm run test:spacing` measures every section of every page. After a change on purpose, run `npm run test:spacing:baseline` and commit the file.
 **One screen per section.** On inner pages a section's main part, such as a panel, a table or a set of boxes, is seen at once: at most 771px on a computer (a window of 900 less the header and the chapter bar), and about 660px on a phone. The space around the section stays.
-When a section is too tall, take these steps in this order: put equal parts side by side; tighten the inside of cards and rows; on a phone, let equal cards move sideways or stand behind a row that opens a drawer. Words keep their size and are never cut.
+When a section is too tall, take these steps in this order: put equal parts side by side; tighten the inside of cards and rows; for a list beside a picture, keep the names and open one part (`ds/st-list.js`, on computers); on a phone, let equal cards move sideways or stand behind a row that opens a drawer. Words keep their size and are never cut.
 Notes and links under the main part may stand below the screen. Long reading runs on: guides, case stories, Privacy, Terms, the questions, and lists people search, such as the technologies and open jobs. Sizes for all pages: `ds/st-fit.css` (sizes only, never a colour, because the dark theme does not read it). `tests/one-screen.spec.ts` measures it.
 Outside the case studies, no word is hidden to save height: what does not stand open is always one tap away.
 **The case studies fit one screen on every page**, on computers, tablets and phones: from the small title to the choices everything is seen at once under the header, on inner pages under the chapter bar too.
