@@ -5,6 +5,7 @@
 import AskForm, { askData, fromPage } from './AskForm';
 import type { RouteDef } from '@/config/routes';
 import { drawer as d, type Ask } from '@/content/site/ask';
+import { company } from '@/content/site/company';
 import { fold } from '@/content/site/fold';
 
 export default function AskDrawer({ route, ask, phone }: { route: RouteDef; ask: Ask; /** A MOVE page: its drawers have the look of ds/st-phone.css. */ phone: boolean }) {
@@ -18,6 +19,7 @@ export default function AskDrawer({ route, ask, phone }: { route: RouteDef; ask:
             <div className="gd-enq" {...askData(ask.need, fromPage(route.title))}>
               <p className="ask-t">{d.text}</p>
               <AskForm {...ask} />
+              <a className="ask-w" href={company.whatsapp} target="_blank" rel="noopener"><span>{d.whatsapp}</span></a>
             </div>
           </div>
         </div>
