@@ -11,13 +11,13 @@ export const fromPage = (title: string) => w.fromPage.replace('{title}', title);
 
 export default function AskForm({ question, example }: { question: string; example: string }) {
   return (
-    <div className="gd-enq-f">
+    <div className="gd-enq-f" data-glide="">
       <form data-step="1" noValidate aria-labelledby="gdEnqT">
         <label htmlFor="gdMsg">{question}</label>
         <textarea id="gdMsg" name="message" rows={4} maxLength={3000} placeholder={example} aria-describedby="gdErr1" />
         <p className="gd-chip" data-numbers="" hidden><span /><button type="button" aria-label={w.removeNumbers} /></p>
         <p className="gd-err" id="gdErr1" role="alert" />
-        <div className="gd-go"><button type="submit" className="btn"><span className="btn-lb">{w.next}</span><Arrow /></button></div>
+        <div className="gd-go" data-go=""><button type="submit" className="btn"><span className="btn-lb">{w.next}</span><Arrow /></button></div>
       </form>
       <form data-step="2" noValidate aria-labelledby="gdEnqT" hidden>
         <div className="gd-read">
@@ -37,7 +37,7 @@ export default function AskForm({ question, example }: { question: string; examp
         </div>
         <input className="gd-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <p className="gd-err" id="gdErr2" role="alert" />
-        <div className="gd-go"><button type="submit" className="btn"><span className="btn-lb">{w.send}</span><Arrow /></button></div>
+        <div className="gd-go" data-go=""><button type="submit" className="btn"><span className="btn-lb">{w.send}</span><Arrow /></button></div>
         <p className="gd-n">{w.note} <a href={href('privacy')}>{w.privacy}</a></p>
       </form>
       <div data-step="3" role="status" tabIndex={-1} hidden />
