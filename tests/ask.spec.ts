@@ -116,3 +116,38 @@ test('the cookie question comes first: the bar and its drawer wait for the answe
   await open(page);
   await expect(page.locator('body > .ckq')).toHaveCount(0);
 });
+
+/* A stand-in for the keyboard of a phone: it covers the lower part of the screen, the page keeps its size, and an iPhone also moves the page up.
+   `shrinks`: a browser that makes the page itself smaller instead. */
+for (const [name, size, seen, moved, shrinks] of [['iPhone', { width: 402, height: 714 }, 400, 180, false], ['small phone', { width: 375, height: 553 }, 292, 0, false], ['a page that shrinks', { width: 402, height: 714 }, 400, 0, true]] as const) {
+  test(`the keyboard is open, ${name}: field and button stand above it in every step`, async ({ page }) => {
+    await page.addInitScript(() => {
+      const view = Object.assign(new EventTarget(), { height: innerHeight, width: innerWidth, offsetTop: 0, offsetLeft: 0, scale: 1 });
+      Object.defineProperty(window, 'visualViewport', { value: view });
+      addEventListener('resize', () => { view.height = innerHeight; view.dispatchEvent(new Event('resize')); });
+      Object.assign(window, { keyboard: (height: number, offsetTop: number) => { Object.assign(view, { height, offsetTop }); view.dispatchEvent(new Event('resize')); } });
+    });
+    const keyboard = (h: number, top: number) => page.evaluate(([a, b]) => (window as unknown as { keyboard: (a: number, b: number) => void }).keyboard(a, b), [h, top]);
+    await api(page);
+    await page.setViewportSize(size);
+    await page.goto('/tech-startups/ai-engineering');
+    await open(page);
+    const inView = async (field: string, step: number) => {
+      await expect.poll(() => page.evaluate(([q, n, top, h]) => {
+        const f = document.querySelector(q as string)!.getBoundingClientRect(), b = document.querySelector(`.ask-pop form[data-step="${n}"] .btn`)!.getBoundingClientRect(), bar = document.querySelector('.ask-pop .rk-pop-h')!.getBoundingClientRect();
+        return bar.top >= (top as number) - 1 && f.top >= bar.bottom && f.bottom <= b.top && b.bottom <= (top as number) + (h as number);
+      }, [field, step, moved, seen]), { message: `${field} and its button` }).toBe(true);
+    };
+    await expect(page.locator('.ask-pop .rk-pop-x')).toBeFocused(); // the frame puts the focus there a moment after opening
+    await page.locator('#gdMsg').focus();
+    if (shrinks) await page.setViewportSize({ width: size.width, height: seen }); else await keyboard(seen, moved);
+    await inView('#gdMsg', 1);
+    await expect(page.locator('.ask-t')).toBeHidden();
+    await page.fill('#gdMsg', TEXT);
+    await page.locator('#gdMsg').evaluate((m: HTMLTextAreaElement) => m.form!.requestSubmit());
+    for (const f of ['#gdAns', '#gdName', '#gdMail', '#gdTel']) { await page.locator(f).focus(); await inView(f, 2); }
+    if (shrinks) await page.setViewportSize(size); else await keyboard(size.height, 0);
+    await expect(page.locator('.ask-pop')).not.toHaveClass(/keys/);
+    expect(await page.locator('.ask-pop').evaluate((r) => r.style.top + r.style.bottom)).toBe('');
+  });
+}
