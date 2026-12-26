@@ -103,3 +103,5 @@ html body section .shot-phone{border-radius:40px!important}html body section .sh
 .shot-demand .shot-map em{left:20px;top:20px}
 .shot-sky{display:block;width:100%;height:216px;padding:12px 0;background:#F1F5FF}.shot-astro{padding-bottom:20px}
 @media (max-width:640px){.shot-sky{height:128px;padding:12px 0}}
+/* the bar below the list has the line */
+.shot-run:has(+.shot-bar)>li:last-child{border-bottom:0}

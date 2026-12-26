@@ -70,7 +70,7 @@ for (const path of paths) {
     await open.locator('a').last().click();
     await expect(open).toHaveCount(0);
     await expect(page.locator('#faq')).toBeInViewport();
-    await expect(bar.locator('b')).toHaveText(String(links.length));
+    await expect(bar.locator('.pk-dc b')).toHaveText(String(links.length));
     await page.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' }));
     await expect(bar).not.toHaveClass(/\bon\b/);
   });
@@ -151,9 +151,9 @@ for (const path of paths) test(`${path}: a swipe changes the card, and leaves sc
   const top = await page.locator('.rk-pop.on .rk-pop-h').evaluate((e) => e.getBoundingClientRect().top);
   await swipe(120, top + 20, 0, 160);
   await expect(page.locator('.rk-pop.on'), 'a pull on its bar closes the drawer').toHaveCount(0);
-  const chapter = Number(await bar.locator('b').textContent());
+  const chapter = Number(await bar.locator('.pk-dc b').textContent());
   await swipe(100, 800, 150);
-  await expect(bar.locator('b'), 'along the bar: the chapter before').toHaveText(String(chapter - 1));
+  await expect(bar.locator('.pk-dc b'), 'along the bar: the chapter before').toHaveText(String(chapter - 1));
   await touch.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
   await swipe(150, 200, -100);
   await touch.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 });
