@@ -312,7 +312,6 @@ html body #rokkun .rcp:not(#_),html body #rokkun .rcp:not(#_) .rcp-clip{overflow
 html body #rokkun .rcp-i:not(#_)>li{flex-direction:row;padding:20px;border:0}
 html body #rokkun .rcp-i:not(#_)>li>:first-child{margin-top:4px}
 html body #rokkun .trk:not(#_){margin:16px 0 0;padding:16px 20px 12px}
-html body #rokkun .trk:not(#_)::before{left:0;right:0}
 html body #rokkun .trk-g:not(#_){margin-top:0;border-top:0}
 html body #rokkun .trk-g:not(#_)>div{padding-block:12px 10px}
 html body #rokkun .trk-g:not(#_)>div>span{margin-top:4px}

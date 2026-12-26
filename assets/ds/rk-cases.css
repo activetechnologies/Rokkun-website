@@ -127,8 +127,9 @@ html.v-m body section.rkc .rkc-a .rkc-b{flex:none}
 .rkc .rkc-ts button{min-height:48px;padding-block:4px}
 html.v-m body section.rkc:not(#_) .rkc-a .rkc-cv{flex-basis:120px;min-height:120px}
 /* the screen has the full width, so no word in it is cut; it runs off the bottom only */
-.rkc .rkc-tp .shot{zoom:.75;align-items:flex-start}
-.rkc .rkc-tp .shot>*{flex:none;width:min(100% - 48px,400px);margin:24px auto 0}
+/* it fades out over its last 24px: a line of the screen just above the cut would read as a double line */
+.rkc .rkc-tp .shot{zoom:.75;align-items:flex-start;-webkit-mask:linear-gradient(#000 calc(100% - 32px),transparent);mask:linear-gradient(#000 calc(100% - 32px),transparent)}
+.rkc .rkc-tp .shot>*{flex:none;width:min(100% - 48px,400px);margin:28px auto 0}
 .rkc .rkc-v{display:flex;align-items:center;gap:16px;margin:0!important;padding:10px 24px;border:0;border-bottom:1px solid rgba(23,44,80,.1);line-height:1.4}
 .rkc .rkc-v b{flex:none;margin:0;font-size:28px}
 html.v-m body section.rkc .rkc-a .rkc-b{padding:16px 24px 4px}

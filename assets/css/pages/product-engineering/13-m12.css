@@ -683,7 +683,7 @@ html{background:#F7F8FB}
 .ck.ar svg{stroke-width:1.6}
 
 /* gradient top lines run as long as the corner allows: inset = r - sqrt(4r - 4), r = inner radius, rounded up (rule 12 Dec 2026, option B) */
-.trk::before{left:9px;right:9px;border-radius:2px}
+
 
 /* What we do declutter (16 Dec 2026, page 3 standard): no offering number on tab cards, no Built with line */
 #offer .fold b{display:none}
