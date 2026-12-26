@@ -5,7 +5,15 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
-var R=window.CR_ROLES,SK=window.CR_SK,TEAMS=window.CR_TEAMS;
+var R=[],ready=false,SK=window.CR_SK,TEAMS=window.CR_TEAMS;
+/* the open jobs, from the site's own server (worker/jobs.ts). An empty list when there are none, on any failure and after 6 seconds */
+window.RK_JOBS=new Promise(function(y){setTimeout(function(){y([])},6000);
+ fetch('/api/jobs').then(function(r){return r.ok?r.json():{}}).then(function(d){y((Array.isArray(d.jobs)?d.jobs:[]).filter(function(j){return j&&typeof j.id==='string'&&typeof j.title==='string'}).map(job))}).catch(function(){y([])})});
+/* a job with every field in place: what is missing is empty, and a skill this page does not know is left out */
+function job(j){var r={id:j.id,title:j.title};['team','teamName','level','location','type','line','about'].forEach(function(k){r[k]=typeof j[k]==='string'?j[k]:''});
+ ['do','bring','nice','req','opt','tags'].forEach(function(k){r[k]=Array.isArray(j[k])?j[k].filter(function(x){return typeof x==='string'&&x}):[]});
+ ['req','opt'].forEach(function(k){r[k]=r[k].filter(function(x){return Object.prototype.hasOwnProperty.call(SK,x)})});
+ r.years=Array.isArray(j.years)&&j.years.length===2&&j.years.every(isFinite)?j.years:null;return r}
 var TC={ai:'#386AF8',product:'#7FA6FB',data:'#FFC44D',delivery:'#172C50',early:'#143DB2'};
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 var TICK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 6.2l2.2 2.2 4.6-4.9"/></svg>',DASH='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6"/></svg>';
@@ -25,12 +33,12 @@ function analyse(text){
  var y=readYears(text),wantsAI=/\b(ai|genai|llm|machine learning|agents?)\b/i.test(text);
  var scores=R.map(function(r){
   var rh=r.req.filter(function(k){return found[k]}),oh=r.opt.filter(function(k){return found[k]});
-  var base=(3*rh.length+oh.length)/(3*r.req.length+r.opt.length);
+  var all=3*r.req.length+r.opt.length,base=all?(3*rh.length+oh.length)/all:0;
   var lf=1,lnote='';
-  if(y!==null){if(y<r.years[0]){lf=Math.max(.35,1-.15*(r.years[0]-y));lnote=(y===0?'You\u2019re early in your career; this role asks for ':'Your '+y+(y===1?' year':' years')+' sit under the ')+r.years[0]+'+ years this role asks for.'}
+  if(y!==null&&r.years){if(y<r.years[0]){lf=Math.max(.35,1-.15*(r.years[0]-y));lnote=(y===0?'You\u2019re early in your career; this role asks for ':'Your '+y+(y===1?' year':' years')+' sit under the ')+r.years[0]+'+ years this role asks for.'}
    else if(y>r.years[1]){lf=Math.max(.35,1-.15*(y-r.years[1]));lnote=y>r.years[1]+2?'You may be more senior than this role asks for; mention the level you want in your note.':'Your experience fits the level.'}
    else lnote='Your experience fits the level.'}
-  var boost=0;r.tags.forEach(function(t){if(new RegExp('\\b'+t+'\\b','i').test(text))boost+=.06});
+  var boost=0;r.tags.forEach(function(t){if(new RegExp('(^|\\W)'+t.replace(/[^\w\s]/g,'\\$&')+'(?!\\w)','i').test(text))boost+=.06});
   if(wantsAI&&r.team==='ai')boost+=.04;
   var p=Math.round(Math.min(.97,base*lf+Math.min(.15,boost))*100);
   return {id:r.id,p:p,has:rh.concat(oh).filter(function(k){return k!=='coding'&&k!=='backend'}).map(function(k){return SK[k][0]}),gap:r.req.filter(function(k){return !found[k]}).map(function(k){return SK[k][0]}),lnote:lnote}});
@@ -43,6 +51,8 @@ var state={team:'all',lvl:'all',q:'',match:null,ai:null,profile:''};
 var ta=$('#crTa'),res=$('#crRes');
 function roleById(id){return R.find(function(r){return r.id===id})}
 function runMatch(){
+ if(!ready){window.RK_JOBS.then(runMatch);return}
+ if(!R.length)return;
  var t=ta.value.trim();state.profile=t;state.ai=null;res.innerHTML='';res.classList.remove('on');void res.offsetWidth;
  if(t.length<25){res.appendChild(el('p',null,'Add a little more: your main skills, tools and years of experience. Two or three sentences are enough.'));res.classList.add('on');return}
  state.match=analyse(t);var top=state.match.order[0],role=roleById(top.id),strong=state.match.order.filter(function(s){return s.p>=45}).length;
@@ -76,7 +86,7 @@ function aiCtl(){
  w.appendChild(b);w.appendChild(el('p','ab-note','Sends the text above to Claude to explain your fit. Nothing is saved.'));res.appendChild(w);
  b.addEventListener('click',function(){
   w.innerHTML='';var bz=el('span','cr-busy');bz.innerHTML='<i aria-hidden="true"></i>';bz.appendChild(document.createTextNode('Reading your profile against the roles\u2026'));w.appendChild(bz);
-  var brief=R.map(function(r){return {id:r.id,title:r.title,level:r.level,years:r.years[0]+'+',needs:r.bring,bonus:r.nice}});
+  var brief=R.map(function(r){return {id:r.id,title:r.title,level:r.level,years:r.years?r.years[0]+'+':'',needs:r.bring,bonus:r.nice}});
   var prompt='You help candidates find the right job at Rokkun, an AI-first software engineering company in Bengaluru. Read the candidate profile and the open roles, then pick the three best-fitting roles.\n'+
   'Be honest and specific; use only facts in the profile; never invent experience. Write to the candidate as "you", in plain British English, short sentences.\n'+
   'Return JSON only: {"summary":"one or two sentences on where they fit best","matches":[{"id":"role id","fit":0-100,"why":"one sentence on why it fits","prepare":"one sentence on what to brush up on before interviews"}]}\n\n'+
@@ -90,7 +100,7 @@ function aiCtl(){
 /* ---------------- openings: pills, search, level, card grid ---------------- */
 var pills=$('#crPills'),grid=$('#crGrid'),cnt=$('#crCnt');
 function countTeam(t){return t==='all'?R.length:R.filter(function(r){return r.team===t}).length}
-TEAMS.forEach(function(t){var b=el('button');b.type='button';b.dataset.t=t[0];b.appendChild(document.createTextNode(t[1]));b.appendChild(el('i',null,String(countTeam(t[0]))));pills.appendChild(b)});
+function drawPills(){TEAMS.forEach(function(t){if(!countTeam(t[0]))return;var b=el('button');b.type='button';b.dataset.t=t[0];b.appendChild(document.createTextNode(t[1]));b.appendChild(el('i',null,String(countTeam(t[0]))));pills.appendChild(b)})}
 function syncPills(){$$('button',pills).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===state.team)})}
 pills.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.team=b.dataset.t;syncPills();render()});
 $('#crQ').addEventListener('input',function(e){state.q=e.target.value.trim().toLowerCase();render()});
@@ -119,6 +129,7 @@ function whyText(r){var s=state.match.by[r.id],ai=state.ai&&state.ai[r.id];
  if(ai)return 'AI: '+ai.why+(ai.prepare?' To prepare: '+ai.prepare:'');
  return ((s.has.length?'Matches '+s.has.slice(0,3).join(', ')+'. ':'')+(s.gap.length?'To brush up: '+s.gap.slice(0,2).join(', ')+'. ':'')+s.lnote).trim()}
 function render(){
+ if(!ready)return;
  var rows=R.filter(function(r){return (state.team==='all'||r.team===state.team)&&(state.lvl==='all'||r.level.toLowerCase().indexOf(state.lvl)>-1)&&(!state.q||(r.title+' '+r.line+' '+r.teamName+' '+r.bring.join(' ')).toLowerCase().indexOf(state.q)>-1)});
  if(state.match)rows.sort(function(a,b){return state.match.by[b.id].p-state.match.by[a.id].p});
  grid.innerHTML='';cnt.textContent=rows.length?(state.match?'Sorted by your fit':'All openings')+' \u00b7 '+rows.length+(rows.length===1?' role':' roles'):'';
@@ -127,16 +138,15 @@ function render(){
   var li=el('li','cr-card');li.id='role-'+r.id;var s=state.match&&state.match.by[r.id];if(s&&i===0&&s.p>=25&&state.team==='all'&&!state.q)li.classList.add('best');
   var b=el('button','cr-cb');b.type='button';b.dataset.id=r.id;b.setAttribute('aria-haspopup','dialog');
   if(li.classList.contains('best'))b.appendChild(el('span','cr-best','Your best fit'));
-  var top=el('div','cr-top'),tl=el('div'),tm=el('span','cr-tm',r.teamName);tm.style.setProperty('--tc',TC[r.team]);tl.appendChild(tm);tl.appendChild(el('h3',null,r.title));top.appendChild(tl);if(s)top.appendChild(ring(s.p));b.appendChild(top);
+  var top=el('div','cr-top'),tl=el('div'),tm=el('span','cr-tm',r.teamName);tm.style.setProperty('--tc',TC[r.team]||TC.ai);tl.appendChild(tm);tl.appendChild(el('h3',null,r.title));top.appendChild(tl);if(s)top.appendChild(ring(s.p));b.appendChild(top);
   b.appendChild(el('p',null,r.line));
   if(s){var mx=el('div','cr-mx');s.has.slice(0,4).forEach(function(h){mx.appendChild(chip('y',h))});s.gap.slice(0,2).forEach(function(h){mx.appendChild(chip('n',h))});if(mx.children.length)b.appendChild(mx);var wt=whyText(r);if(wt&&li.classList.contains('best'))b.appendChild(el('p','cr-whyl',wt))}
-  var cf=el('div','cr-cf'),mt=el('span','cr-meta');mt.appendChild(el('span',null,r.level));mt.appendChild(el('span',null,r.location));cf.appendChild(mt);var ar=el('span','cr-arr');ar.innerHTML=ARR;cf.appendChild(ar);b.appendChild(cf);
+  var cf=el('div','cr-cf'),mt=el('span','cr-meta');[r.level,r.location].forEach(function(x){if(x)mt.appendChild(el('span',null,x))});cf.appendChild(mt);var ar=el('span','cr-arr');ar.innerHTML=ARR;cf.appendChild(ar);b.appendChild(cf);
   li.appendChild(b);grid.appendChild(li)});
  if(rows.length>5){$$('.cr-card',grid).forEach(function(x,i){if(i>=5)x.classList.add('more')});
   var ml=el('li','cr-morew'),mb=el('button','cr-moreb','Show all '+rows.length+' roles');mb.type='button';mb.addEventListener('click',function(){grid.classList.add('all');var f=$$('.cr-card.more .cr-cb',grid)[0];if(f)f.focus({preventScroll:true})});ml.appendChild(mb);grid.appendChild(ml)}
  if(!RM)$$('.cr-card',grid).forEach(function(x,i){x.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,delay:Math.min(i,8)*45,easing:E,fill:'backwards'})})}
 grid.addEventListener('click',function(e){var b=e.target.closest('.cr-cb');if(b)openRole(b.dataset.id,b)});
-syncPills();render();
 
 /* ---------------- job pop-up: two views, the role and the application. A pop-up on desktop, a drawer from the bottom at 980px and below ---------------- */
 var dw=$('#crDw'),dwB=$('#crDwB'),dwF=$('#crDwF'),bk=$('#crBk'),dwN=$('#crDwN'),cv0=null; /* cv0: the CV file, kept when the visitor moves between roles */
@@ -145,7 +155,7 @@ function addList(cls,items){var u=el('ul',cls);items.forEach(function(t){u.appen
 function navyBtn(label,type){var b=el('button','btn');b.type=type||'button';b.innerHTML='<span class="btn-lb"></span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>';b.firstChild.textContent=label;return b}
 function openRole(id,from){
  var r=id?roleById(id):null;
- if(r)roleView(r);else applyView(null);
+ if(r){roleView(r);$('#crGone').hidden=true}else applyView(null);
  pop.open(from);
  if(r)history.replaceState(null,'','#role-'+r.id)}
 function fresh(back,step,note){dwB.textContent='';dwF.textContent='';dwF.hidden=false;dwB.scrollTop=0;bk.hidden=!back;bk.onclick=back;dw.dataset.step=step||2;dwN.textContent=note||'';dwN.hidden=!!back||!note;
@@ -154,10 +164,10 @@ function title(kicker,text){var k=el('p','cr-sh-k',kicker),h=el('h3','cr-sh-t',t
 
 function roleView(r){
  fresh(null,1,'Open role');title(r.teamName,r.title);
- var dl=el('dl','cr-sh-f');[['Level',r.level],['Experience',r.years[0]?r.years[0]+'+ years':'0 to 1 year'],['Where',r.location],['Type',r.type]].forEach(function(x){var d=el('div');d.appendChild(el('dt',null,x[0]));d.appendChild(el('dd',null,x[1]));dl.appendChild(d)});dwB.appendChild(dl);
+ var dl=el('dl','cr-sh-f');[['Level',r.level],['Experience',r.years?r.years[0]?r.years[0]+'+ years':'0 to '+r.years[1]+(r.years[1]===1?' year':' years'):''],['Where',r.location],['Type',r.type]].forEach(function(x){if(!x[1])return;var d=el('div');d.appendChild(el('dt',null,x[0]));d.appendChild(el('dd',null,x[1]));dl.appendChild(d)});dwB.appendChild(dl);
  if(state.match){var s=state.match.by[r.id],fit=el('div','cr-fit'),ft=el('div');fit.appendChild(ring(s.p));ft.appendChild(el('b','t','Your fit'));ft.appendChild(el('p',null,whyText(r)));fit.appendChild(ft);dwB.appendChild(fit)}
  dwB.appendChild(el('p','cr-sh-a',r.about));
- [['What you\u2019ll do',addList('cr-sh-l',r.do)],['What you\u2019ll bring',addList('cr-sh-l',r.bring)],['Nice to have',addList('cr-sh-l',r.nice)]].forEach(function(x){var g=el('section','cr-sh-s');g.appendChild(el('h4',null,x[0]));g.appendChild(x[1]);dwB.appendChild(g)});
+ [['What you\u2019ll do',r.do],['What you\u2019ll bring',r.bring],['Nice to have',r.nice]].forEach(function(x){if(!x[1].length)return;var g=el('section','cr-sh-s');g.appendChild(el('h4',null,x[0]));g.appendChild(addList('cr-sh-l',x[1]));dwB.appendChild(g)});
  var b=navyBtn('Apply for this role');b.addEventListener('click',function(){applyView(r);$('.cr-cv input',dwB).focus({preventScroll:true})});dwF.appendChild(b);dwF.appendChild(el('span','cr-sh-n','About five minutes'))}
 
 function field(lbl,name,type,opts){opts=opts||{};var w=el('div','cr-f'+(opts.wide?' w':'')),id='crF_'+name,l=el('label',null,lbl);l.htmlFor=id;if(opts.opt)l.appendChild(el('span',null,'Optional'));
@@ -192,6 +202,7 @@ function applyView(r){
  g.appendChild(field('Full name','name','text',{req:1,ac:'name',max:100}));g.appendChild(field('Email','email','email',{req:1,ac:'email',max:200}));
  g.appendChild(field('Phone','phone','tel',{ac:'tel',opt:1,max:40}));g.appendChild(field('LinkedIn, GitHub or portfolio','link','url',{ph:'https://',opt:1,max:300}));
  g.appendChild(field(r?'Why this role?':'What would you like to build?','note','textarea',{wide:1,opt:!!r,ph:'A few lines is enough',max:2500}));
+ if(!r&&ready&&!R.length)$('textarea',g).value=ta.value.trim().slice(0,2500); /* what came along from the contact page */
  var hp=el('div','cr-hpot'),hi=el('input');hi.name='website';hi.tabIndex=-1;hi.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.appendChild(hi);g.appendChild(hp);
  var ck=el('label','cr-ck'),cb=el('input');cb.type='checkbox';cb.name='pool';ck.appendChild(cb);ck.appendChild(document.createTextNode('Keep my profile for future roles at Rokkun for up to 12 months.'));g.appendChild(ck);
  fm.appendChild(g);dwB.appendChild(fm);
@@ -202,10 +213,12 @@ function applyView(r){
   if(!v('name'))return bad('name','Please add your name.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return bad('email','Please add a valid email address.');
   if(!cv0&&!v('link')&&v('note').length<20)return bad(null,'Please add your CV, a link to your work or a few lines about it.');
+  var link=v('link');if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
+  if(link&&!/^https?:\/\/[^\s,;]+\.[^\s,;]+$/i.test(link))return bad('link','Please add one link, such as github.com/your-name. Others can go in the note.');
   bad(null,'');busy=true;b.disabled=true;b.firstChild.textContent='Sending\u2026';
   var s=r&&state.match?state.match.by[r.id]:null,name=v('name'),email=v('email');
   var msg=['Job application: '+(r?r.title:'General application'),v('link')?'Link: '+v('link'):'',v('note'),s?'Fit on the careers page: '+band(s.p)+' ('+s.p+'%)':'','Keep for future roles: '+(cb.checked?'yes':'no')].filter(Boolean).join('\n\n');
-  (cv0?b64(cv0):Promise.resolve('')).then(function(d){return post({name:name,email:email,phone:v('phone'),message:msg,need:'Job application',website:hi.value,file:d?{name:cv0.name,data:d}:null})})
+  (cv0?b64(cv0):Promise.resolve('')).then(function(d){return post({name:name,email:email,phone:v('phone'),message:msg,need:'Job application',application:{job:r?r.id:'',link:link,note:v('note'),fit:s?s.p:null,keep:cb.checked},website:hi.value,file:d?{name:cv0.name,data:d}:null})})
   .then(function(a){sentView(name.split(/\s+/)[0],email,a.preview);cv0=null})
   .catch(function(x){if(x&&x.error==='email_domain')bad('email','That email address can\u2019t receive mail. Please check it.');
    else say(x&&x.status===429?'Too many tries in a short time. Please wait a minute and send again.':'Your application didn\u2019t go through. Please try again, or call us on '+PHONE+'.')})
@@ -223,8 +236,17 @@ function sentView(name,email,preview){
 var pop=RK.pop(dw,{onClose:function(){if(/^#role-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#roles')}});
 $$('[data-apply]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openRole(null,b)})});
 
-function fromHash(){var m=location.hash.match(/^#role-([\w-]+)$/);if(m&&roleById(m[1]))openRole(m[1])}
-fromHash();addEventListener('hashchange',fromHash);
+/* a link to a role opens it; when the role is gone, the page says so and shows what is open now */
+var gone=$('#crGone'),none=$('#crNone');
+function see(x){x.tabIndex=-1;x.focus({preventScroll:true});x.scrollIntoView({block:'center',behavior:'instant'})}
+function fromHash(){var m=location.hash.match(/^#role-([\w-]+)$/),r=m&&roleById(m[1]);if(!m||!ready)return;
+ gone.hidden=!!r||!R.length;if(r)openRole(r.id);else see(R.length?gone:none)}
+addEventListener('hashchange',fromHash);
+
+/* the list has arrived: draw it, or ask for a CV when no job is open */
+window.RK_JOBS.then(function(list){var box=$('#roles');R=list;ready=true;box.classList.remove('cr-wait');grid.removeAttribute('aria-busy');
+ if(R.length){drawPills();syncPills();render()}else{box.classList.add('cr-no');none.hidden=false}
+ if(!pop.isOpen())fromHash()}); /* never over a form that someone has opened in the meantime */
 
 /* ---------------- benefits: three expanding panels (option B) ---------------- */
 (function(){
@@ -272,6 +294,9 @@ var ST=[
   var nx=el('button','ab-lk');nx.type='button';
   nx.appendChild(el('span',null,i<ST.length-1?'Next: '+ST[i+1].n:'Start with step 1: see open roles'));var ar=el('b',null,'\u2192');ar.setAttribute('aria-hidden','true');nx.appendChild(document.createTextNode(' '));nx.appendChild(ar);
   nx.addEventListener('click',function(){if(i<ST.length-1){set(i+1,true);tabs[i+1].focus({preventScroll:true})}else{var r=$('#roles');if(r)r.scrollIntoView({behavior:RM?'auto':'smooth'})}});
+  /* phones and tablets: the site's one button; on a computer it is a text link, like every "Next" beside a list of steps */
+  if(document.documentElement.classList.contains('v-m')){nx.className='btn st-nx';ar.remove();nx.firstChild.className='btn-lb';var sq=el('i');sq.setAttribute('aria-hidden','true');
+   sq.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';nx.appendChild(sq)}
   l.appendChild(nx);p.appendChild(l);
   var q=el('div','cr-hp-q'),a=el('div'),c=el('div');a.appendChild(el('h4',null,'What we look at'));a.appendChild(el('p',null,s.look));
   c.appendChild(el('h4',null,'How to prepare'));c.appendChild(el('p',null,s.prep));q.appendChild(a);q.appendChild(c);p.appendChild(q);

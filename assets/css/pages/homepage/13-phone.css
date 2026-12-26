@@ -14,7 +14,7 @@ html .B .say.say .a{flex:1;display:flex;flex-direction:column;justify-content:ce
 .say.wait .gr>ul>li{opacity:0;transform:translateY(20px)}
 /* facts: three in one row, the same in Who we are and Why Rokkun */
 html .B .say .gr>ul,html .B .why .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;margin:0 20px;border-block:1px solid var(--ln)}
-html .B .why .fx{margin-top:32px}
+html .B .why .fx{margin-top:32px;border-top:0}
 html .B :is(.say .gr>ul,.why .fx)>li{display:block;padding:16px 8px 16px 12px;border:0}
 html .B :is(.say .gr>ul,.why .fx)>li:first-child{padding-left:0}
 html .B :is(.say .gr>ul,.why .fx)>li+li{border-left:1px solid var(--ln)}
@@ -61,11 +61,7 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 .one .mwd{max-width:none;margin-bottom:20px}
 .one .mwd li:last-child{border-bottom:0}
 .one .mwg{margin-top:auto}
-.one .mwx{display:flex;align-items:center;gap:4px;width:100%;height:56px;padding:0 24px;background:var(--q1);color:var(--ink);font:500 16px/1.5 Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .35s}
-.one .mwx span{color:#3D4C68}
-.one .mwx b{font-weight:500}
-.one .mwx i{margin-left:auto;font-style:normal;color:#143DB2;transition:transform .3s var(--E)}
-.one .mwx:active i{transform:translateX(4px)}
+.one .mwb{display:block;padding:0 24px 24px;background:var(--p);transition:background-color .35s}
 
 /* the way to outcome-based pricing: only the link, close under the card (Akshay, 24 Dec 2026) */
 .B .ent .obl{margin-top:24px;padding-top:0;border-top:0}
@@ -74,7 +70,7 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 /* For tech startups: three sheets on top of each other */
 .tr.stk{display:block;overflow:clip}
 .stk .trt{position:absolute;inset:0 0 auto;padding:0;transform:translate3d(0,var(--y,0),0);-webkit-tap-highlight-color:transparent}
-.stk.ready .trt{transition:transform .68s cubic-bezier(.36,0,.12,1)}
+.stk.ready .trt{transition:transform .6s cubic-bezier(.25,.2,.15,1)}
 .stk .trn{padding:22px 60px 20px 24px}
 .stk .trl,.stk .trt.on .trl{display:block;padding:4px 24px 24px;animation:none;visibility:hidden;opacity:0;transform:translate3d(0,16px,0)}
 .stk .trt.on .trl{visibility:visible;opacity:1;transform:none}
@@ -148,7 +144,7 @@ html .B .ins .inp>a:active{background:#F1F6FF}
 @keyframes mw-fill{0%{clip-path:inset(100% 0 0)}45%,60%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
 @keyframes mw-stay{0%{clip-path:inset(100% 0 0)}45%,100%{clip-path:inset(0)}}
 @media (max-width:640px){
-.ent.one[data-step="3"] .mwx i{transform:rotate(180deg)}
+.ent.one[data-step="3"] .mwx i svg{rotate:180deg}
 html .B .sta .stk .tr2 li{border-color:rgba(255,255,255,.4)}
 }
 /* narrow phones: a little less room beside the words, so a headline keeps its two lines */

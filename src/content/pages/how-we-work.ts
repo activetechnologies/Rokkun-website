@@ -24,7 +24,6 @@ export const content = {
     problem: {
       whatWeHoldTo: "What we hold to",
       fourHabitsBehindEvery: "The four habits that sit behind every one of our engagements.",
-      whetherYouAreTransforming: "Whether you are transforming a business or building a product, these four habits hold on every engagement, from the very first call to the day we hand everything over to you.",
       theProblemBeforeThe: "The problem before the solution",
       weAgreeTheReal: "We agree the real problem, and how success will be measured, before anyone writes code.",
       seeItInRokkun: "See it in Rokkun MOVE™",
@@ -41,7 +40,7 @@ export const content = {
     move: {
       rokkunMOVE: "Rokkun MOVE™",
       oneMethodFromThe: "One method, from your first question to a growing return.",
-      ourMethodForEnterprises: "This is our method for enterprises. Each of its four steps ends at a gate that you sign off, so a weak case is stopped early, long before you pay for the full build of it.",
+      ourMethodForEnterprises: "Each of its four steps ends at a gate that you sign off, so a weak case is stopped early, before you pay for the full build.",
       theFourStepsOf: "The four steps of Rokkun MOVE™",
       m: "M",
       stage01AIStrategy: "Stage 01 · AI Strategy",
@@ -109,7 +108,7 @@ export const content = {
     ways: {
       waysToWorkWith: "Ways to work with us",
       fourWaysToWork: "Four ways to work with us, with one for every stage you reach.",
-      fourWaysToWork2: "Compare the four ways to work with us side by side. Every one of them keeps you in control of the work, and every one of them gives you all of the IP that we create for you.",
+      fourWaysToWork2: "In each of them you stay in control of the work and own all the IP we create for you.",
       forAITransformation: "For AI transformation",
       growingEnterprises: "Growing enterprises",
       outcomeBased: "Outcome-based",
@@ -169,8 +168,8 @@ export const content = {
     },
     rhythm: {
       theRhythm: "The rhythm",
-      youSeeWorkingSoftware: "You see working software from our team every single week.",
-      aSteadyRhythmSet: "We work to a steady rhythm that is set in your own time zone. Pick a meeting to see when in the week it happens, who is in it and what you will take away from it each time.",
+      youSeeWorkingSoftware: "You see working software from our engineers every week.",
+      aSteadyRhythmSet: "We work to a steady rhythm that is set in your own time zone.",
       meetings: "Meetings",
       demoAndWeeklyReport: "Demo and weekly report",
       everyWeek: "Every week",
@@ -270,7 +269,7 @@ export const content = {
     checks: {
       qualityAndSecurity: "Quality and security",
       everyChangePassesThe: "Every change that we make passes through the same checks.",
-      aIWritesFasterThan: "AI writes code faster than anyone can read it. These checks keep that speed from turning into risk, and we run them on every change that we make, all the way through a project.",
+      aIWritesFasterThan: "AI writes code faster than anyone can read it. These checks keep that speed from turning into risk.",
       oneChangeChecked: "One change, checked",
       addInvoiceMatchingTo: "Add invoice matching to the approvals queue",
       passed: "Passed",
@@ -344,7 +343,7 @@ export const content = {
       s9001And27001: "9001 and 27001",
       whatYouCanHold: "What you can hold us to",
       seniorEngineersLeadIt: "Senior engineers lead it",
-      notHandedDownFrom: "Not handed down from a sales team. You meet the people who lead your work before you sign.",
+      notHandedDownFrom: "You meet the people who lead your work before you sign.",
       measuredAgainstYourBaseline: "Measured against your baseline",
       everyUseCaseHas: "Every use case has a metric and a target. If it isn’t there yet, we keep optimising until it is.",
       onePartnerForThe: "One partner for the whole chain",
@@ -355,7 +354,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeWeStartWorking: "Before we start working together.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       stillHaveAQuestion: "Still have a question? Ask a senior engineer",
       whatHappensAfterThe: "What happens after the first call?",
       aSpecialistListensTo: "A specialist listens to the problem and tells you honestly whether AI or new software is the right answer. If it is, we suggest a first step, usually a fixed-scope discovery or assessment, or a scoping call for a defined project. You get a proposal only when you ask for one.",

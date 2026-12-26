@@ -60,7 +60,7 @@ export const content = {
       ownTheOutcome: "Own the outcome",
       weAgreeOnThe: "We agree on the real problem before anyone writes code.",
       whatYoullSee: "What you’ll see",
-      engineersOnTheFirst: "Engineers on the first client call, not only the build",
+      engineersOnTheFirst: "Engineers join from the first client call",
       aShortProblemNote: "A short problem note before every build starts",
       howWillWeMeasure: "“How will we measure this?” asked on day one",
       timeToTryNew: "Time to try new models and techniques is built into the week.",
@@ -73,7 +73,7 @@ export const content = {
       aIDraftsTheCode: "AI drafts the code, and an engineer owns the review",
       weMeasureTheNumber: "We measure the number that matters to the client until it moves.",
       aMetricAndA: "A metric and a baseline agreed before any AI is built",
-      engineersSeeTheClients: "Engineers see the client’s results, not only the tickets",
+      engineersSeeTheClients: "Engineers see the client’s results",
       problemsRaisedEarlyWith: "Problems raised early, with a fix already proposed",
     },
     week: {
@@ -133,7 +133,7 @@ export const content = {
     moments: {
       outsideTheSprint: "Outside the sprint",
       festivalDaysAndCricket: "Festival days at the office and cricket nights after work.",
-      weCelebrateTogetherAt: "We celebrate the festivals together at the office, and we play together when the work is done. Every photo that you see here is of our own team, on one of those days.",
+      weCelebrateTogetherAt: "Every photo that you see here is of our own team, on one of those days.",
       theWholeTeamOn: "The whole team, on a festival day",
       cricketNightUnderThe: "Cricket night under the floodlights",
       kasavuMundusAndMarigolds: "Kasavu, mundus and marigolds",
@@ -144,7 +144,7 @@ export const content = {
     care: {
       whatWeLookAfter: "What we look after",
       theBasicsLookedAfter: "We look after the basics, so you can focus on your work.",
-      soYourEnergyGoes: "These are the things that you should never have to worry about, so that your energy goes into the work. Your offer letter sets out the details of each one before you join.",
+      soYourEnergyGoes: "Your offer letter sets out the details of each one before you join.",
       healthInsurance: "Health insurance",
       medicalCoverThroughThe: "Medical cover through the company.",
       paidTimeOff: "Paid time off",
@@ -165,7 +165,6 @@ export const content = {
     faq: {
       questionsCandidatesAsk: "Questions candidates ask",
       beforeYouApply: "Before you apply.",
-      straightAnswersToWhat: "Straight answers to what candidates ask before they apply.",
       stillHaveAQuestion: "Still have a question? Ask us when you apply",
     },
     contact: {

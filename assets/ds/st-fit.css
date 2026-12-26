@@ -1,0 +1,437 @@
+/* A section takes one screen where its content allows it (docs/STYLE.md, "One screen per section"; Akshay, 25 Dec 2026). Loads on every page, after the page's own styles.
+   Only sizes and places stand here, never a colour. The room: the window less the header and, on a computer, the chapter bar (129px); on a phone less the header (64px).
+   Words keep their size and are never cut; on a very low window a section runs on. tests/one-screen.spec.ts measures it. */
+
+/* ---------------- computers ---------------- */
+@media (min-width:981px){
+/* Why Rokkun */
+html body .rkw .rkw-cols:not(#_)>li{padding-block:24px 20px}
+html body .rkw .rkw-cols:not(#_) .rkw-n{margin-bottom:12px}
+html body .rkw .rkw-proof:not(#_){margin-top:24px}
+html body .rkw .rkw-proof:not(#_) .rkw-c{padding-block:16px}
+html body .rkw .rkw-proof:not(#_) .rkw-c b{line-height:1}
+html body .rkw .rkw-proof:not(#_) .rkw-c span{margin-top:8px;font-size:14px;line-height:1.4}
+html body .rkw .rkw-proof:not(#_)+div{margin-top:20px}
+
+/* industries: use cases, who decides, systems, startups */
+html body #use-cases .uc-t:not(#_) button{padding-block:12px}
+html body #use-cases .uc-g:not(#_){padding-block:20px}
+html body #use-cases .uc-i:not(#_) .uc-b{padding-block:12px}
+html body #use-cases .uc-i:not(#_) .uc-p{gap:16px 32px}
+html body #use-cases .uc-i:not(#_) .uc-w ul{gap:8px;margin-top:12px}
+html body #use-cases .uc-i:not(#_) .uc-s{min-height:200px;padding:16px}
+html body #use-cases .uc-i:not(#_) .uc-c{padding-top:12px}
+html body #decides .dt:not(#_) :is(th,td){padding-block:10px}
+html body #decides .dn:not(#_){margin-top:24px}
+html body #systems .sg:not(#_){padding-block:16px}
+html body #systems .sg:not(#_) li{padding-block:8px}
+html body #software .sw-f:not(#_){padding-top:20px}
+html body #founders .fn:not(#_)>li{grid-template-columns:272px minmax(0,1fr);gap:32px;padding-block:10px;align-items:center}
+html body #founders .fn:not(#_)>li h3{font-size:20px;line-height:1.3}
+html body #founders .fn:not(#_)>li>div{display:grid;grid-template-columns:minmax(0,1fr) 204px;gap:24px;align-items:center}
+html body #founders .fn:not(#_)>li .lk{margin:0;justify-self:start}
+html body #founders .fn-f:not(#_){max-width:none;margin-top:20px}
+
+/* startups: situations, how we work */
+html body #problem .mg4:not(#_) .qc{padding-block:24px 20px}
+html body #problem .dt-call:not(#_){margin-top:32px}
+html body .rkh .rkh-l:not(#_)>li{padding-block:16px 8px}
+html body .rkh .rkh-l:not(#_) .rkh-n{margin-bottom:8px}
+html body .rkh .rkh-l:not(#_) .rkh-t{margin-bottom:8px}
+html body .rkh .rkh-l:not(#_) .rkh-r{padding-block:6px}
+html body .rkh .rkh-f:not(#_){margin-top:20px}
+/* what we do with a sample screen: "You get" and "Built with" stand under the sample, so the panel is as tall as its points */
+html body .stb:not(#_) .stb-t button{min-height:64px;padding-block:16px}
+html body #offer .stb-p:not(#_):has(.sts){position:relative}
+html body #offer .stb-p:not(#_):has(.sts) .stb-c{padding-block:28px 20px}
+html body #offer .stb-p:not(#_):has(.sts) .stb-c>p{margin-top:12px}
+html body #offer .stb-p:not(#_):has(.sts) .stb-c>.stb-pl{margin-top:16px}
+html body #offer .stb-p:not(#_):has(.sts) .stb-c>.stb-pl+ul{margin-bottom:0}
+html body #offer .stb-p:not(#_):has(.sts) .stb-c li{padding-block:8px}
+html body #offer .stb-p:not(#_):has(.sts) .stb-c li::before{top:13px}
+html body #offer .stb-p:not(#_):has(.sts) .stb-c dl{position:absolute;left:calc(100%*5/11 + 32px);right:32px;bottom:20px;gap:8px;margin:0}
+html body #offer .stb-p:not(#_):has(.sts) .stb-k{margin:6px 6px 0 0;padding-block:4px}
+html body #offer .stb-p:not(#_):has(.sts) .stb-v{align-content:start;padding-block:24px 148px}
+html body #offer .stb-p:not(#_) .sts{padding-block:16px 4px}
+html body #offer .stb-p:not(#_) .sts li{min-height:48px;padding-block:4px}
+/* the same without a sample screen: tighter points, "You get" and "Built with" side by side */
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-c{padding-block:28px 20px}
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-c>p{margin-top:12px}
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-c>.stb-pl{margin-top:16px}
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-c>.stb-pl+ul{margin-block:4px 16px}
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-c li{padding-block:8px}
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-c li::before{top:12px}
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-c dl{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 16px}
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-k{margin:6px 6px 0 0;padding-block:4px}
+html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-v figure.of{padding-block:28px 48px}
+
+/* the technologies: the areas stand in two columns beside the headline, so the list of areas to jump to is not needed */
+html body #tech .tch:not(#_){grid-template-columns:304px minmax(0,1fr);column-gap:32px}
+html body #tech .tch-hd:not(#_) .h2{font-size:36px}
+html body #tech .tch-ix:not(#_){display:none}
+html body #tech .tch-l:not(#_){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+html body #tech .tch-r:not(#_){display:block;padding-block:8px}
+html body #tech .tch-r:not(#_) .tch-a{display:flex;align-items:baseline;gap:10px}
+html body #tech .tch-r:not(#_) .tch-a>*{margin:0}
+html body #tech .tch-t:not(#_){gap:4px;margin-top:8px}
+html body #tech .tch-t:not(#_) li:not(#_){padding:4px 8px}
+/* ---- sections that stand on one page ---- */
+/* the headline stands closer to a tall block */
+html body section:not(#_):has(.as-g,.ap-gr,.cw,.mvx,.wcx,.ts-j,.ts-rg,.la-phs,.la-care,.ct-map,.ig,.dqb,.t3,.xp3s,.pbd,.se,.vg,.sv-card,.bmd-w,.sx,.dfork,.mx,.po,.rgx,.rvw,.tmx,.tm) .st-head{margin-bottom:0!important}
+html body section:not(#_) .st-head+:is(.as-g,.ap-gr,.cw,.mvx,.wcx,.ts-j,.ts-rg,.la-phs,.la-care,.ct-map,.ig,.dqb,.t3,.xp3s,.xp3-hint,.pbd,.se,.vg,.sv-card,.bmd-w,.sx,.dfork,.mx,.th,.rgx,.tmx,.tm,.rvw,div:has(>.dqb,>.rvw)){margin-top:32px}
+
+/* a list beside a picture: the names stay, one part is open (st-list.js) */
+html body .st-list:not(#_) .st-b{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+html body .st-list:not(#_) .st-b:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+html body .st-list:not(#_) .st-b i{position:relative;flex:none;width:12px;height:12px;margin-left:auto}
+html body .st-list:not(#_) .st-b i::before,html body .st-list:not(#_) .st-b i::after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:currentColor;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+html body .st-list:not(#_) .st-b i::after{transform:rotate(90deg)}
+html body .st-list:not(#_) .on .st-b i::after{transform:none}
+html body .st-list:not(#_) .st-x{display:grid;grid-template-rows:0fr;visibility:hidden}
+html body .st-list:not(#_) .on .st-x{grid-template-rows:1fr;visibility:visible}
+html body .st-list:not(#_) .st-x>div{min-height:0;overflow:hidden}
+
+/* About */
+html body #story .as-g:not(#_){grid-template-columns:368px minmax(0,1fr);gap:40px}
+html body #story .as-ls:not(#_) li{opacity:1}
+html body #story .as-c:not(#_){display:grid;grid-template-columns:152px minmax(0,1fr);align-items:baseline;min-height:0;padding:0;opacity:1}
+html body #story .as-c:not(#_) .as-y{margin:0;white-space:nowrap}
+html body #story .as-c:not(#_) h3{font-size:22px;letter-spacing:-.5px}
+html body #story .as-c:not(#_) .st-b{gap:8px;min-height:52px}
+html body #story .as-c:not(#_) .st-x{grid-column:2}
+html body #story .as-c:not(#_) .as-d{margin-top:0}
+html body #story .as-c:not(#_) .as-r{margin-block:16px 20px}
+html body #people .ap-gr:not(#_){grid-template-columns:minmax(0,1fr);gap:12px;padding-block:24px}
+html body #people .ap-gr:not(#_) .ap-c:has(.ap-ph){flex-direction:row;align-items:center;gap:16px}
+html body #people .ap-gr:not(#_) .ap-cn{aspect-ratio:auto;padding:8px 12px;gap:4px;justify-content:center}
+html body #people .ap-gr:not(#_) .ap-cn span{line-height:1.4}
+html body #people .ap-gr:not(#_) .ap-ph{flex:none;width:112px}
+html body #people .ap-gr:not(#_) .ap-tx{margin:0;padding:0}
+html body #clients .cw:not(#_){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
+html body #clients .cw-r:not(#_){grid-template-columns:minmax(0,1fr);align-content:space-between;gap:20px;padding-block:24px 8px;border-bottom-width:0}
+html body #clients .cw-r:not(#_) .cw-lk{padding-top:12px}
+html body #clients .cw-r:not(#_) .cw-c{height:80px}
+html body #clients .cw-in:not(#_){grid-column:1/-1;padding-block:20px}
+html body #move .mvx-t:not(#_){padding-block:16px;gap:8px}
+html body #move .mvx-ph:not(#_){padding-block:20px 16px}
+html body #move .mvx-c:not(#_){padding-block:20px;gap:8px}
+html body #move .mvx-gl:not(#_) li{padding-block:8px}
+html body #move .mvx-nt:not(#_){padding-block:12px}
+html body #move .qfoot:not(#_){margin-top:20px}
+html body #ways .wcx-h:not(#_){padding-block:20px 4px}
+html body #ways .wcx-r:not(#_){padding-block:8px}
+html body #ways .obp:not(#_){padding-block:24px}
+html body #ways .obp-s:not(#_){margin-top:8px}
+html body #ways .obp-s:not(#_) li{padding-block:8px}
+html body #ways .obp-tw:not(#_){margin-top:28px}
+html body #ways .qfoot:not(#_){margin-top:20px;padding-top:20px}
+html body #data .ts-j-p:not(#_){padding-block:28px 24px}
+html body #data .ts-j-h:not(#_){margin-top:8px}
+html body #data .ts-j-c:not(#_){margin-top:20px;padding-top:20px}
+html body #data .ts-j-list:not(#_) button{min-height:52px;padding-block:8px}
+html body #data .ts-inc:not(#_){grid-template-columns:200px minmax(0,1fr);margin-top:32px}
+html body #data .ts-inc:not(#_) li{padding-block:20px 8px}
+html body #data .ts-inc:not(#_) b{margin-top:0}
+html body #certs .ts-rg:not(#_){margin-bottom:20px}
+html body #certs .ts-col:not(#_){padding-block:20px 16px}
+html body #certs .ts-col-l:not(#_){gap:8px;margin-top:12px}
+html body #certs .ts-it:not(#_):not(.big){padding-block:8px}
+html body #certs .ts-it.big:not(#_){padding-block:16px}
+html body #certs .ts-it.big:not(#_) h4{margin-top:12px}
+html body #certs .ts-foot:not(#_){margin-top:20px;padding-top:16px}
+html body #habits .la-hb:not(#_){grid-template-columns:minmax(0,1fr);gap:32px}
+html body #habits .la-hb-l:not(#_){position:static}
+html body #habits .la-hb-idx:not(#_){display:none}
+html body #habits .la-hb-r:not(#_){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html body #habits .la-hp:not(#_){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;align-content:start;column-gap:12px;padding-block:24px 20px}
+html body #habits .la-hp:not(#_)>*{grid-column:1/-1}
+html body #habits .la-hp:not(#_)>.la-hp-n{grid-column:1;margin:0}
+html body #habits .la-hp:not(#_)>h3{grid-column:2;margin:0}
+html body #habits .la-hp:not(#_)>.la-hp-l{margin-top:8px}
+html body #habits .la-hp:not(#_)>.la-hp-k{margin-top:16px;padding-top:16px}
+html body #habits .la-hp:not(#_)>ul{margin-top:8px;gap:8px}
+html body #moments .la-phs:not(#_){height:540px;aspect-ratio:auto}
+html body #care .la-care li:not(#_){min-height:236px}
+html body #care .la-care .la-g:not(#_){padding-block:16px 12px}
+html body #care .la-care .la-g:not(#_)>svg{width:124px}
+html body #care .la-care .la-g-card:not(#_){height:112px;padding:16px}
+html body #care .la-care .la-g-h:not(#_){margin-bottom:12px;width:32px;height:32px}
+html body #care .la-care .la-g-cal:not(#_){width:160px}
+html body #care .la-care .la-g-hrs:not(#_){gap:8px}
+html body #care .la-care .la-g-hrs:not(#_) b{height:28px}
+html body #care .la-care-t:not(#_){padding-bottom:16px}
+html body #care .la-ca-f:not(#_){margin-top:16px}
+
+/* Contact, the industries overview */
+html body #offices .ab-w:not(#_)>.ct-map{margin-top:32px;padding-block:20px 12px}
+html body #offices #ctWorld:not(#_){max-width:660px;margin-inline:auto}
+html body #offices .ct-ofs:not(#_){margin-top:20px}
+html body #offices .ct-of:not(#_){padding-block:16px}
+html body #industries .ig:not(#_){gap:16px}
+html body #industries .ic-p:not(#_){position:absolute;right:16px;top:16px;width:112px;height:58px}
+html body #industries .ic-b:not(#_){padding:16px}
+html body #industries .ic-b:not(#_)>:is(h3,.ic-w){margin:0;padding-right:124px}
+html body #industries .ic-b:not(#_)>.ic-w{min-height:48px}
+html body #industries .ic-b:not(#_)>.ic-t{margin-top:12px}
+html body #industries .ic-t:not(#_){margin-bottom:8px}
+html body #industries .ic-t:not(#_) span{padding-block:4px;line-height:1.3}
+html body #industries .ic-n:not(#_)>div{padding-block:16px}
+
+/* Digital twins */
+html body #signs .dqb:not(#_){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+html body #signs .dqb:not(#_)>.dqb-t{grid-column:auto;padding:20px}
+html body #signs .dqb:not(#_) .dqb-h{margin-bottom:16px;font-size:20px}
+html body #signs .dqb:not(#_) .dqb-ui{padding:12px}
+html body #signs .dqb:not(#_) .dqb-rd{margin-top:12px}
+html body #signs :has(>.dqb)+.dts:not(#_){margin-top:24px}
+html body #signs :has(>.dqb)+.dts:not(#_) .rk-cell{padding-block:16px}
+html body #signs .dt-call:not(#_){margin-top:20px}
+html body #twin .t3-hd:not(#_){padding-block:12px}
+html body #twin .t3-segw:not(#_){padding-block:8px}
+html body #value .xp3-hint:not(#_){margin-top:20px}
+html body #value .xp3-b:not(#_){padding-top:20px}
+html body #value .xp3-in:not(#_){padding-bottom:20px}
+html body #uses .pbd-gb:not(#_){padding-block:16px}
+html body #uses .pbd-more:not(#_){padding-block:12px}
+html body #uses .us-also:not(#_){margin-top:24px;max-width:none}
+html body #see .se-card:not(#_){margin-top:16px;padding-block:20px}
+html body #see .xf-vw:not(#_){margin-top:16px}
+html body #see .xf-ctl:not(#_){margin-top:16px;padding-top:16px}
+html body #see .xf .se-w:not(#_){margin-top:12px;padding-block:12px}
+html body #see .se-n:not(#_){margin-top:16px}
+
+/* AI transformation */
+html body #value .vg-c:not(#_){padding-block:16px 12px}
+html body #value .vg-c:not(#_) small{margin-bottom:8px}
+html body #value .vg-c:not(#_) h3{margin-bottom:8px}
+html body #value .vg-c:not(#_) .vg-b{margin-bottom:12px}
+html body #value .vg-t:not(#_){padding-top:12px}
+html body #value .sv-st:not(#_){margin-top:0;border-top-width:0}
+html body #value .sv-st:not(#_) .rk-cell{padding-block:16px}
+html body #value .sv-end:not(#_){margin-top:24px}
+html body #levels .ucs:not(#_){padding-block:20px 16px}
+html body #levels .ucs:not(#_) :is(.ucs-l,.ucs-n){margin-block:0 12px}
+html body #levels .ucs:not(#_) .ucs-n{margin-block:12px 0}
+html body #levels .lv-t:not(#_) thead :is(th,td){padding-block:16px}
+html body #levels .lv-t:not(#_) tbody :is(th,td){padding-block:8px}
+html body #levels .lv-all:not(#_){padding-block:20px}
+html body #decide .dfork:not(#_){padding-block:20px}
+html body #decide .df-card:not(#_){padding-block:16px}
+html body #decide .df-o:not(#_) li{padding-block:16px!important}
+html body #decide .dc-n:not(#_){padding-block:12px}
+html body #decide .dnotes:not(#_){margin-top:24px}
+html body #decide .dnotes:not(#_) :is(.dn-own,.dn-side>div){padding-block:16px}
+html body #decide .dnotes:not(#_) h4{margin-bottom:8px}
+html body #decide .dnotes:not(#_) .dn-own li{padding-block:6px}
+html body #loop .sx-c:not(#_){padding-block:20px}
+html body #loop .sx-w:not(#_){margin-top:16px}
+html body #loop .sx-lg:not(#_){margin-top:16px}
+html body #loop .sx-b:not(#_){min-height:56px;padding-block:8px}
+html body #loop .ctls:not(#_){margin-top:24px}
+html body #loop .ctls:not(#_)>span{padding-bottom:8px}
+html body #loop .ctls:not(#_)>p{padding-block:12px}
+html body #loop .dl-note:not(#_){margin-top:16px}
+html body #flow .rk-pk:not(#_){padding-block:16px}
+html body #flow .bmd-h:not(#_){padding-top:16px}
+html body #flow .bmd-g:not(#_){margin-top:0;padding-block:12px 16px}
+html body #flow .p5-l:not(#_){margin-top:24px}
+html body #flow .p5-l:not(#_)>p{padding-block:16px}
+html body #flow .wf-note:not(#_){margin-top:16px}
+html body #gap .mx:not(#_){padding-block:20px}
+html body #gap .mx-top:not(#_){margin-bottom:12px}
+html body #gap .mx-r:not(#_) li{padding-block:12px}
+html body #gap .mx~.gstats:not(#_){margin-top:24px}
+html body #gap .mx~.gstats:not(#_) .stat{padding-block:16px}
+html body #gap .mx~.rk-call:not(#_){margin-top:24px}
+html body #build .stb-v .bd:not(#_){padding-block:20px}
+html body #build .stb-c:not(#_):has(+.stb-v .bd){padding-block:24px 20px}
+html body #build .stb+.stb-n:not(#_){margin-top:20px}
+html body #portfolio .th:not(#_) span{padding-block:12px}
+html body #portfolio .po:not(#_){margin-top:16px;padding-block:20px 16px}
+html body #portfolio .po-hd:not(#_){margin-top:12px}
+html body #portfolio .po-l:not(#_) li{padding-block:8px}
+html body #portfolio .po-f:not(#_){padding-top:12px}
+html body #portfolio .po-b:not(#_){margin-top:24px}
+html body #portfolio .rvw:not(#_) li{padding-block:6px}
+html body #portfolio .rvw:not(#_) ul{margin-top:8px}
+html body #run .rm-card:not(#_){padding-block:20px}
+html body #run .rm-m:not(#_) button{padding-block:12px!important}
+html body #run .nt4:not(#_){margin-top:24px;padding-block:16px}
+html body #run .notes:not(#_){margin-top:16px;gap:16px 40px}
+
+/* For tech startups */
+html body #design .dsn-i:not(#_){margin-top:20px}
+html body #design .dsn-l:not(#_) li{grid-template-columns:40px minmax(0,1fr);align-items:baseline;padding:0}
+html body #design .dsn-l:not(#_) .st-b{min-height:52px}
+html body #design .dsn-l:not(#_) h3{margin:0}
+html body #design .dsn-l:not(#_) .st-x>div::after{content:"";display:block;height:16px}
+html body #reeng .rgx-stage:not(#_){padding:16px}
+html body #reeng .rgx-c:not(#_){padding-block:16px 12px}
+html body #reeng .rgx-o:not(#_){margin-top:32px}
+html body #reeng .rgx-oh:not(#_){margin-bottom:12px}
+html body #reeng .rgx-og:not(#_) li{padding-block:16px 12px}
+html body #build .pw-hd:not(#_){max-width:none;margin-bottom:32px}
+html body #build .pw-st:not(#_){height:300px}
+html body #build .pw-s:not(#_){padding-block:8px}
+html body #build .pw-gr:not(#_){padding-block:8px}
+html body #build .pw-s:not(#_) .pw-i{min-height:32px;padding-block:0}
+html body #build .pw-tx:not(#_){padding-block:16px}
+html body #bill .rv-p:not(#_){padding-block:28px 24px}
+html body #bill .rv-tot:not(#_){padding-top:16px}
+html body #bill .rv-c:not(#_){margin-bottom:16px}
+html body #bill .rv-h:not(#_){margin-bottom:8px}
+html body #bill .rv-fx:not(#_){margin-bottom:20px;padding-block:12px}
+html body #team .tmx:not(#_){padding-top:16px}
+html body #team .tmx-seg:not(#_){margin-bottom:16px}
+html body #team .tmx-goal:not(#_){padding-block:20px}
+html body #team .tmx-map:not(#_){padding-bottom:20px}
+html body #team .tmx-ms:not(#_){margin-bottom:16px}
+html body #team .tmx-n:not(#_){padding-block:16px}
+html body #team .tmx-wh:not(#_)>p{padding-block:12px}
+html body #team .tmx-f:not(#_){margin-top:20px;padding-top:16px}
+html body #trust .tm-lock:not(#_){padding-block:12px}
+html body #trust .tm-st:not(#_) li{padding-block:8px}
+html body #trust .tm-g:not(#_){margin-top:20px}
+html body #trust .tm-g:not(#_) .tm-rt{padding:16px}
+html body #trust .tm-n:not(#_){margin-top:16px;padding-top:12px}
+}
+
+/* narrow computer windows: four questions in two rows, a smaller picture beside the name of an industry */
+@media (min-width:981px) and (max-width:1199px){
+html body #signs .dqb:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #industries .ic-p:not(#_){width:80px;height:44px}
+html body #industries .ic-b:not(#_)>:is(h3,.ic-w){padding-right:92px}
+}
+
+/* ---------------- phones ---------------- */
+@media (max-width:640px){
+/* Why Rokkun: the reasons are cards to swipe (st-fold.js), the facts stand under them */
+html body #rokkun .rcp:not(#_){margin-top:24px}
+html body #rokkun .rcp:not(#_) .rcp-p{padding:0;background:none;box-shadow:none}
+html body #rokkun .rcp:not(#_),html body #rokkun .rcp:not(#_) .rcp-clip{overflow:visible;background:none;box-shadow:none}
+html body #rokkun .rcp-i:not(#_)>li{flex-direction:row;padding:20px;border:0}
+html body #rokkun .rcp-i:not(#_)>li>:first-child{margin-top:4px}
+html body #rokkun .trk:not(#_){margin:16px 0 0;padding:16px 20px 12px}
+html body #rokkun .trk:not(#_)::before{left:0;right:0}
+html body #rokkun .trk-g:not(#_){margin-top:0;border-top:0}
+html body #rokkun .trk-g:not(#_)>div{padding-block:12px 10px}
+html body #rokkun .trk-g:not(#_)>div>span{margin-top:4px}
+html body #rokkun .trk-iso:not(#_){display:block;padding-top:10px}
+html body #rokkun .trk-iso:not(#_) span{display:block;margin-top:4px}
+html body #rokkun .rcp:not(#_) .sf-nav{display:none}
+html body #rokkun .rcp-i:not(#_){padding-bottom:4px!important}
+
+
+/* industries: use cases. The names of a team stand in one row under the open one */
+html body #use-cases .pl-t:not(#_){margin-bottom:12px}
+html body #use-cases .pl-s:not(#_){padding:12px 12px 0}
+html body #use-cases .pl-v:not(#_){min-height:calc(min(var(--vh,196),196)*1px);max-height:196px;align-items:start;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+html body #use-cases .pl-x:not(#_){padding-block:16px 0}
+html body #use-cases .pl-q.on:not(#_){padding:0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+html body #use-cases .pl-q:not(#_)::-webkit-scrollbar{display:none}
+html body #use-cases .pl-q:not(#_) ol{display:flex;gap:20px}
+html body #use-cases .pl-q:not(#_) li{flex:none;border:0}
+html body #use-cases .pl-q:not(#_) button{width:auto;gap:8px;white-space:nowrap}
+html body #use-cases .pl-q:not(#_) :is(small,i){display:none}
+
+/* who decides */
+html body #decides .ib:not(#_)>li+li{margin-top:4px}
+html body #decides .ib:not(#_) .ib-h{min-height:52px;padding-block:8px}
+html body #decides .ib:not(#_)>li:not(.on):not(.done) .ib-h small{display:none}
+html body #decides .ib:not(#_) dd+dt{margin-top:12px;padding-top:12px}
+html body #decides .ib:not(#_) dl{padding-bottom:12px}
+html body #decides .ib:not(#_) .ib-s{margin-bottom:12px}
+html body #decides .dn:not(#_){margin-top:16px}
+
+/* systems */
+html body #systems .or-m:not(#_){grid-template-rows:repeat(8,38px);padding-block:8px}
+html body #systems .or-m:not(#_) button{gap:4px}
+html body #systems .or-m:not(#_) button svg{width:40px;height:40px;padding:10px}
+html body #systems .or-c:not(#_){width:104px;height:104px}
+html body #systems .or-c:not(#_) span{padding:8px}
+html body #systems .or-x:not(#_){padding-block:16px}
+html body #systems #data:not(#_){margin-top:16px}
+
+/* how we would start: four names, one open */
+html body #start .mv-e:not(#_){margin:12px 0}
+html body #start .mv:not(#_) li{grid-template-columns:44px minmax(0,1fr);padding-bottom:8px}
+html body #start .mv:not(#_) li>b{width:44px;height:44px;font-size:24px}
+html body #start .mv:not(#_) li::before,html body #start .mv:not(#_) li::after{left:21px;top:44px}
+html body #start .mv:not(#_) h3{padding:0;font-size:22px}
+html body #start .mv:not(#_) .sf-b{min-height:44px;padding-block:0}
+html body #start .mv-f:not(#_){margin-top:16px;padding-top:12px}
+
+/* startups on industry pages */
+html body #founders .fk-f:not(#_){margin-top:16px;padding-top:16px}
+
+/* software and what we build */
+html body #software .sw-f:not(#_){padding-top:16px}
+
+/* startups: situations, what we do, how we work */
+html body #problem .dcl:not(#_){margin-top:16px}
+html body #offer .stb:not(#_) .stb-t button{min-height:64px;padding-block:12px}
+html body #offer .stb:not(#_) .stb-c{padding-block:20px}
+html body #offer .stb-n:not(#_){gap:4px;margin-top:16px}
+html body .rkh .rkh-c:not(#_){margin-top:24px;padding-block:16px}
+html body .rkh .rkh-c:not(#_) .rkh-pg{margin-bottom:12px}
+html body .rkh .rkh-c:not(#_) .rkh-two{margin-top:12px}
+html body .rkh .rkh-c:not(#_) :is(.rkh-two p,.rkh-own){padding-block:8px}
+html body .rkh .rkh-c:not(#_) .rkh-ft{margin-top:12px;padding-top:12px}
+html body .rkh .rkh-f:not(#_){margin-top:16px}
+
+/* the MOVE pages (ds/st-phone.css) */
+html body #rokkun .pk-cs:not(#_) li{padding:20px}
+html body #rokkun .pk-fx:not(#_) li{padding-block:12px 10px}
+html body #rokkun .pk-fx:not(#_) em{margin-top:4px}
+html body #rokkun .pk-en:not(#_){padding-top:12px}
+html body #rokkun .pk-en:not(#_)+.pk-dr{margin-top:16px}
+html body .pk-m .pk-sh:not(#_) .pk-sn button{min-height:64px}
+html body .pk-sc:not(#_){padding-bottom:20px}
+html body .pk-sc:not(#_) .pk-dr{margin-top:16px}
+html body .pk-sc:not(#_) .pk-dr+.pk-dr{margin-top:0;border-top:0}
+html body .pk-pop:not(#_) :is(.ph-gt+.pk-lb,.pk-ul+.pk-ch){margin-top:20px}
+html body .sf-pop:not(#_) .stb-v{margin-top:20px}
+html body .sf-pop:not(#_) .dn>*+*{margin-top:20px}
+html body .pk-pop:not(#_) .pk-sv{margin:24px calc(var(--px)*-1) 0}
+
+/* ---- sections that stand on one page ---- */
+/* About */
+html body #clients .sf-cl:not(#_) .sm-cl{padding:20px 0 12px}
+html body #clients .sf-cl:not(#_) .sm-mq{margin-inline:0;width:100%}
+html body #clients .cw-in:not(#_){margin-top:8px}
+html body #data .tm-in:not(#_){margin-top:24px;padding-block:0}
+html body #data .tm-in:not(#_)>.sf-row>button{border:0}
+html body #data .tm-rt:not(#_) button{padding-block:12px}
+html body #people .hm-pr:not(#_) li{padding-bottom:16px}
+html body #people .hm-pr:not(#_)>.sf-row{padding-bottom:0}
+html body #people .hm-pr:not(#_)>.sf-row i{position:relative;left:auto;top:auto;margin:0}
+html body #people .hm-pr:not(#_):has(>.sf-row)+.hm-pn{padding-top:20px;border-top-width:0}
+html body #checks .hm-ck:not(#_) .hd{padding-block:16px 12px}
+html body #rhythm .hm-dl:not(#_){padding-block:16px}
+html body #rhythm .hm-dl:not(#_) .dl{width:240px;height:240px;margin-inline:auto}
+html body #rhythm .hm-qt:not(#_){margin-top:20px}
+html body #care .la-care:not(#_)>li{min-height:0}
+
+/* the industries overview */
+html body #industries .ig:not(#_){gap:8px}
+html body #industries .ic-p:not(#_),html body #industries .ic-p:not(#_) svg{width:80px}
+html body #industries .ic-b:not(#_){padding:12px 16px}
+html body #industries .ic-n:not(#_)>div{padding-block:16px}
+
+/* digital twins, startups */
+html body #act .aq-fx:not(#_){margin-top:20px}
+html body #act .aq-fx:not(#_) li{padding-block:12px}
+html body #act .aq-fx:not(#_) span{margin-top:0}
+html body #design .dsn-st:not(#_){height:392px!important}
+html body #design .dsn-ph:not(#_){zoom:.7}
+html body #loop .rqm-who:not(#_) li{padding-block:8px;gap:0}
+html body #trust .tm:not(#_){gap:20px}
+
+/* the MOVE pages */
+html body .ph-nw .ph-cm:not(#_)>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:baseline;padding-block:8px}
+html body .ph-nw .ph-cm:not(#_) dd{margin:0}
+html body #prove .ph-sc:not(#_)>ol>li{gap:8px 12px;padding-block:8px}
+html body #prove .ph-ok:not(#_){padding-block:16px}
+html body #prove .ph-ok:not(#_) li{padding-block:8px}
+html body #run .ph-who:not(#_) .jb li{padding-block:8px}
+}

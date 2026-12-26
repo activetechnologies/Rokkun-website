@@ -107,7 +107,7 @@ export const guide: GuideContent = {
     },
   ],
   faq: {
-    eyebrow: 'Questions', title: 'Common twin questions', lead: 'Simulation, 3D, standards, software and time.',
+    eyebrow: 'Questions', title: 'Common twin questions',
     items: [
       { q: 'What is the difference between a digital twin and a simulation?', a: 'A simulation answers “what if” with numbers that someone typed in. A digital twin uses the same kind of model but takes its starting point from the real machine, again and again. If your question comes up once, such as the layout of a new line, a simulation is enough.' },
       { q: 'Does a digital twin need a 3D model?', a: 'No. 3D helps with training, layout and finding a part in a large plant. For most decisions about maintenance, quality or power, a few clear charts are quicker to read and cheaper to keep up to date.' },

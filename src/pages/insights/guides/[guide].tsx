@@ -4,6 +4,7 @@ import PageShell from '@/components/site/PageShell';
 import Guide, { chaptersOf } from '@/components/pages/guides/Guide';
 import { plan } from '@/components/pages/guides/plan';
 import { guides } from '@/content/guides';
+import { authorOf } from '@/content/guides/authors';
 import { aboutPhone } from '@/content/site/about-phone';
 
 /* Static HTML only: the page's behaviour comes from its own scripts in the plan, not from React in the browser. */
@@ -14,5 +15,5 @@ export const getStaticProps: GetStaticProps<{ slug: string }> = ({ params }) => 
 
 export default function Page({ slug }: { slug: string }) {
   const c = guides[slug]!;
-  return <PageShell routeId={`guide-${slug}`} meta={c.meta} plan={plan} single={[() => <Guide c={c} />]} chapters={chaptersOf(c)} dock={{ href: '#enquiry', label: aboutPhone.getInTouch }} />;
+  return <PageShell routeId={`guide-${slug}`} meta={c.meta} plan={plan} single={[() => <Guide c={c} author={authorOf[`guide-${slug}`]} />]} chapters={chaptersOf(c)} dock={{ href: '#enquiry', label: aboutPhone.getInTouch }} />;
 }

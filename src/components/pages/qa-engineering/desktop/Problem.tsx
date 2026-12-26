@@ -15,8 +15,6 @@ export default function Problem() {
             <h2 className="h2" data-rv="">{c.problem.shippingGotFasterTesting}
             </h2>
           </div>{" "}
-          <p className="st-lead" data-rv="">{c.problem.mostFoundersAndCTOs}
-          </p>
         </div>{" "}
         <div className="mg4 ae-mg" data-stagger="">
           <div className="qc">

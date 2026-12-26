@@ -3,6 +3,8 @@
  * Pure markup. Styles: assets/ds/st-phone.css. Behaviour: assets/ds/st-phone.js. Words come from the page or src/content/site/phone.ts.
  */
 import type { ReactNode } from 'react';
+import { NextButton } from '@/components/shared/NextButton';
+import { fold } from '@/content/site/fold';
 import { phoneWords as w } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
@@ -83,9 +85,7 @@ export function Deck({ label, items, look, tone = 'white', next = true, last, to
       </div>
       {children}
       {next && (
-        <button type="button" className="pk-nx" data-next={w.next} data-back={w.backTo} data-names={JSON.stringify(items.map((x) => x.name))} data-last={last && JSON.stringify(last)}>
-          <span>{w.next}</span> <b>{items[1].name}</b><i aria-hidden="true">→</i>
-        </button>
+        <div className="pk-nb"><NextButton className="pk-nx" words={w.next} name={items[1].name} data-next={w.next} data-back={w.backTo} data-names={JSON.stringify(items.map((x) => x.name))} data-last={last && JSON.stringify(last)} /></div>
       )}
     </div>
   );
@@ -97,7 +97,7 @@ export const Swap = ({ of, className = '' }: { of: readonly ReactNode[]; classNa
 );
 
 /** Sheets on top of each other: the chosen one opens in place and the others slide aside. */
-export function Sheets({ items }: { items: readonly { name: string; body: ReactNode; picture?: ReactNode }[] }) {
+export function Sheets({ items }: { items: readonly { name: string; body: ReactNode }[] }) {
   return (
     <div className="pk-sh" data-sheets="">
       {items.map((s, i) => (
@@ -105,7 +105,6 @@ export function Sheets({ items }: { items: readonly { name: string; body: ReactN
           <h3 className="pk-sn"><button type="button" id={`offer-${i + 1}`} aria-expanded={i === 0}>{s.name}<i aria-hidden="true" /></button></h3>
           <div className="pk-sb">
             <div className="pk-sc">{s.body}</div>
-            {s.picture && <div className="pk-sv">{s.picture}</div>}
           </div>
         </div>
       ))}
@@ -113,18 +112,25 @@ export function Sheets({ items }: { items: readonly { name: string; body: ReactN
   );
 }
 
-/** The usual words of a sheet. */
-export function Offer({ title, text, label, points, children, chips, link }: {
-  title: string; text: string; label?: string; points?: readonly string[]; children?: ReactNode; chips?: readonly (readonly [string, readonly string[]])[]; link: string;
+/** The usual words of a sheet: the question and the answer stand open, what the client gets, the tools and the sample stand in one drawer. */
+export function Offer({ title, text, label, points, note, children, chips, picture, link }: {
+  title: string; text: string; label?: string; points?: readonly string[]; /** what the client keeps, first in the drawer */ note?: string; children?: ReactNode; chips?: readonly (readonly [string, readonly string[]])[]; picture?: ReactNode; link: string;
 }) {
+  const more = (note || points || chips || picture) && (
+    <>
+      {note && <p className="ph-gt">{note}</p>}
+      {label && points && <p className="pk-lb">{label}</p>}
+      {points && <Ticks items={points} />}
+      {chips?.map(([k, names]) => <div className="pk-ch" key={k}><p className="pk-lb">{k}</p><ul>{names.map((n) => <li key={n}>{n}</li>)}</ul></div>)}
+      {picture && <div className="pk-sv">{picture}</div>}
+    </>
+  );
   return (
     <>
       <h4>{title}</h4>
       <p>{text}</p>
-      {label && points && <p className="pk-lb">{label}</p>}
-      {points && <Ticks items={points} />}
       {children}
-      {chips?.map(([k, names]) => <div className="pk-ch" key={k}><p className="pk-lb">{k}</p><ul>{names.map((n) => <li key={n}>{n}</li>)}</ul></div>)}
+      {more && <Drawers items={[{ q: fold.deliver, a: more }]} />}
       <Go to={href('contact')}>{link}</Go>
     </>
   );
@@ -210,11 +216,11 @@ export function Why({ c, title, lead, reasons, end, children }: { c: WhyWords; t
   );
 }
 
-type FaqWords = Readonly<Record<'questionsLeadersAsk' | 'straightAnswersToWhat' | 'stillHaveAQuestion', string>>;
+type FaqWords = Readonly<Record<'questionsLeadersAsk' | 'stillHaveAQuestion', string>>;
 export function Faq({ c, title, fit, items }: { c: FaqWords; title: string; fit: readonly (readonly [string, readonly ReactNode[], ReactNode?])[]; items: readonly { q: string; a: ReactNode }[] }) {
   return (
     <Section id="faq">
-      <Head eyebrow={c.questionsLeadersAsk} title={title} lead={c.straightAnswersToWhat} />
+      <Head eyebrow={c.questionsLeadersAsk} title={title} />
       <Deck className="fit" look="seg" label={fit[0][0]} next={false} items={fit.map(([name, list, more], i) => ({ tab: name, name, body: <><ul className="pk-ul">{list.map((x, k) => <li className="in" key={k}>{i ? <Cross /> : <Tick />}<span>{x}</span></li>)}</ul>{more}</> }))} />
       <Rows numbers items={items} />
       <Go to={href('contact')} className="up">{c.stillHaveAQuestion}</Go>

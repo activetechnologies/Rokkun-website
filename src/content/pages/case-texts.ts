@@ -27,7 +27,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['What the camera had to learn', 'We tuned a vision model on what debris looks like on a cutter. The model reads the cutter as five zones and scores each of them, so the answer is a place to clean and not only a warning. We also taught the system to judge its own view. When the picture is poor, it says that it has not checked the press.'],
       ['How it joined the shift', 'The cameras only watch. Nothing in the presses was changed, and the system cannot stop a machine. Staff see one screen with every press on it, and they decide when to stop, clean and restart. Within six months, 11 parts in every 100 were defective.'],
     ],
-    idea: 'We didn’t automate the press. We gave the people beside it better eyes.',
+    idea: 'The camera shows staff which zone to clean, and they decide when to stop.',
   },
   dental: {
     title: 'Before the model, there had to be data.',
@@ -67,7 +67,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['A payment that knows its invoice', 'An invoice goes out with a payment link, and the customer pays by card, wallet or bank without an account. AI reads the documents, pairs each payment with its invoice and flags a payment that looks wrong. In the other direction, a company can pay a supplier by card while the supplier still receives a bank transfer.'],
       ['What finance teams need to trust it', 'Large payments climb to the right approver, and a stalled one moves on by itself. Every approval is recorded. The platform was built for PCI DSS Level 1, the strictest level for card data, and it works through licensed payment partners.'],
     ],
-    idea: 'The payment carries its invoice with it, so the books close themselves.',
+    idea: 'AI pairs each payment with its invoice, so nobody matches them by hand.',
   },
   rent: {
     title: 'A year of rent, without a drawer full of cheques.',
@@ -77,7 +77,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['From a contract to a schedule', 'The platform reads the tenancy contract, in English or Arabic, and fills in the form. It checks the tenant’s identity, the owner’s title and the bank account. Then the tenant chooses how to split the rent, and each payment is taken on its day. Property companies use the same engine through payment links, QR codes, a branded checkout or an API.'],
       ['Why the engine matters most', 'Money must move once, and only once. The system rejects a duplicate payment, checks every amount on the server and compares its records with the payment providers. Several gateways sit behind one engine, so adding a new way to pay does not mean building the product again.'],
     ],
-    idea: 'One payment engine, and every product is a door to it.',
+    idea: 'One payment engine runs the links, the QR codes, the checkout and the API.',
   },
   astro: {
     title: 'An old practice, with an AI that writes for one reader.',
@@ -97,7 +97,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Three portals on one engine', 'We built three portals on one engine. Advertisers set up a campaign in four steps. Publishers upload contacts and see what they have earned. The operator approves, invoices and watches it all. Under them is a data platform that cleans and updates more than 10 million contact records, with the controls that GDPR asks for.'],
       ['Where the AI helps', 'Each email can leave through several providers. Models learn which route is most likely to reach the inbox, and which audience opens what. Delivery improved by more than 12%. The platform now sends three million emails a day, and a campaign stops by itself when it reaches its credit limit.'],
     ],
-    idea: 'Every send teaches the next one where to go.',
+    idea: 'The models learn which route is most likely to reach the inbox.',
   },
   clinical: {
     title: 'Three moments where a warning helps most.',
@@ -107,7 +107,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Three systems, one for each moment', 'The first system reads symptoms in plain words and suggests the right specialty. The second compares each new prescription with the patient’s allergies, reactions, conditions and other medicines. The third looks through results and visit history for early signs of risk, and gives the care team a list of people to call.'],
       ['How we kept it safe', 'None of them makes a diagnosis. Urgent symptoms go straight to urgent care, and a drug conflict appears with its level of severity, before the prescription is final. The systems are in a pilot now, where doctors can judge how useful each warning is.'],
     ],
-    idea: 'AI speaks early. The doctor speaks last.',
+    idea: 'The warning comes early, and the doctor still decides.',
   },
   property: {
     title: 'Most of property management is passing messages on.',
@@ -117,7 +117,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Three agents share the work', 'Three agents share the work. One answers questions about the portfolio in plain words. One takes a repair on WhatsApp, judges how urgent it is, finds a vendor and agrees the visit. One collects a new tenant’s documents and checks them. To start, AI reads the files a company already has: Excel, CSV, PDF and photos.'],
       ['Where AI is not allowed', 'Rent, tax and balances are worked out by fixed rules, because a sum should never be guessed. A quote goes to a person before work begins. A change to a record needs a yes. Every step an agent takes is on record.'],
     ],
-    idea: 'AI for the talking, rules for the money, people for the decisions.',
+    idea: 'AI handles the messages, fixed rules do the sums and a person approves.',
   },
   supply: {
     title: 'Planners don’t lack data. They lack time to read it.',
@@ -127,7 +127,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['What the team works on', 'The assistant follows orders, stock and suppliers, and explains what has changed. Models predict where a plan is likely to fail. Agents then gather the facts and draft the message to the supplier. Our AI and backend engineers work on the models, the agents and the links to the planning data.'],
       ['How far it may go alone', 'The assistant can work in two ways: beside the planner, or in the planner’s place on routine tasks. Each warning can be traced to the data behind it, so a planner can check it before acting. A message or an update waits for approval.'],
     ],
-    idea: 'A warning is only useful while there is still time to act on it.',
+    idea: 'Each warning shows the data behind it, so a planner can check it first.',
   },
   coal: {
     title: 'A market built on phone calls, moved to a live auction.',
@@ -137,7 +137,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['The whole path of a deal', 'We built the whole path of a deal. A seller lists the grade, the tonnes and the place, or a buyer posts what they need, and AI suggests who fits. In an auction, each bid shows at once and the lot closes on the minute. The contract is written, agreed and signed online, and payment follows on the platform.'],
       ['How strangers can trade', 'Trust had to come from the platform. Traders go through an identity check before they deal, and price trends are open to look at by the week, month, quarter and year. More than 500 verified traders use it, on the web and in two mobile apps. We still work on it.'],
     ],
-    idea: 'When everybody sees the same bid, nobody needs the right phone number.',
+    idea: 'Every trader sees the same bids, whoever they already know.',
   },
   deals: {
     title: 'The best way in is a colleague. But which one?',
@@ -147,7 +147,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['What the product does', 'It follows news, filings and job moves, and compares each with what a team looks for. A map of relationships then shows who knows whom, from a shared employer, team or school. The banker gets a short brief, a drafted introduction and a reason to call today.'],
       ['Where our engineers worked', 'Our backend and frontend engineers worked on the services behind the map, the briefs and the contact records, and on the screens where bankers read them. A tester in the same team checked each release. The product also answers other AI tools, through an MCP server.'],
     ],
-    idea: 'News tells you when to call. A relationship tells you who should.',
+    idea: 'The brief says why to call today, and the map shows who can introduce you.',
   },
   coach: {
     title: 'A good coach works with what is in the room.',
@@ -157,7 +157,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['What the team works on', 'The athlete names a goal and ticks the equipment they have. AI writes the full session, with video drills. Each set is logged, and the next session uses it. A coach in the chat answers questions about form, food or the next drill at any hour. The app also has guided sessions for focus before a game.'],
       ['Who is on it', 'Our part of the team has three to five people, for AI, backend, mobile, data, testing and project management. They work to the startup’s plan. The app has 4.8 of 5 in the App Store, from 60 ratings, and we still work on it.'],
     ],
-    idea: 'The plan adapts to the athlete, not the other way round.',
+    idea: 'Each session is written for the equipment that the athlete has.',
   },
   super: {
     title: 'One app for the patient. Many systems behind it.',
@@ -167,7 +167,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['The part that nobody sees', 'We built the part that nobody sees. The backend holds the accounts, the bookings and the records. An order engine takes each pharmacy order from the prescription to the payment and the delivery, for more than 50,000 products. Drivers have an app of their own, so the patient can follow the order.'],
       ['Where care needs a check', 'A pharmacy order is not like other orders. A pharmacist looks at the prescription before anything is sent. People pay by card, by wallet or later. Our testers checked the app and the systems behind it together, because a patient only notices the whole.'],
     ],
-    idea: 'A simple app is a sign that the hard work is somewhere else.',
+    idea: 'The patient sees one app, tested together with the systems behind it.',
   },
   payers: {
     title: 'The question is simple. Getting the answer took days.',
@@ -187,7 +187,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Two systems on the same data', 'We built two systems on the same data. Recruiters have search, full profiles and a workflow for each kind of role, and AI fills in the profile from the CV. Clients have a portal where they post a job, read CVs, shortlist and book the interview. One advert goes out to several job sites, and billing runs inside.'],
       ['What the portal changed', 'The clients now do a part of the process themselves, at the moment that suits them. The agency measured a 40% more efficient process. Its recruiters no longer carry messages between two sides that look at the same candidate.'],
     ],
-    idea: 'The quickest way to answer a client is to show them the same screen.',
+    idea: 'Clients and recruiters work from the same data, each on their own screens.',
   },
   market: {
     title: 'A marketplace where the seller keeps the whole price.',
@@ -197,7 +197,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Built around the enquiry', 'We built the listings, the search, the enquiries and the supplier accounts. Suppliers could answer from their phone, so the apps mattered as much as the website. One shared codebase served both iPhone and Android, which kept the work and the cost down.'],
       ['One team for all of it', 'Eighteen people worked on the product, from analysts to developers, with four testers. The same team ran the hosting, the releases and the monitoring. New features came sprint after sprint, and the startup had one partner to call.'],
     ],
-    idea: 'The product ended where the conversation between buyer and seller began.',
+    idea: 'The marketplace brought the two sides together and left the deal to them.',
   },
   fit: {
     title: 'A tailor’s knowledge, turned into software.',
@@ -217,7 +217,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['One question: once, or every time?', 'We built an ordering app for customers with one question that matters: once, or every time? The answer goes straight into Salesforce, the CRM that the sales team already used. When the day comes, a custom application creates the next order, with no check by staff.'],
       ['From the first talk to daily use', 'Six people worked on it at the start, and it was in daily use after eight months. We didn’t replace the CRM. We gave it the one job it could not do, and the company’s subsidiaries now share it.'],
     ],
-    idea: 'The best order form is the one you fill in once.',
+    idea: 'A customer sets a repeat order once, and the next ones create themselves.',
   },
   ride: {
     title: 'First we built the service. Then we taught it to look ahead.',
@@ -227,7 +227,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Then the data', 'Every ride, search and call flowed into one warehouse on Google Cloud. Models learned from the history when and where people would need a car. Drivers saw the busy areas on their map before they filled up. The call centre used the same idea to plan for its calls.'],
       ['What it changed', 'The demand forecast was right 85% of the time. Questions to the data were answered 70% faster than before. The platform handled more than 2,500 transactions a day, and it kept working when the number of rides doubled.'],
     ],
-    idea: 'A driver in the right place is worth more than a faster app.',
+    idea: 'The forecast showed drivers where the next rides would come from.',
   },
   parking: {
     title: 'The space was free. Nobody knew.',
@@ -237,7 +237,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['A sensor, an app and a camera', 'Sensors report if each space is free or taken. The app reads that signal, guides the driver to a free one and lets them book and pay ahead. Cameras read number plates and flag the cars that break the rules. The operator sees busy hours and unused spaces on one dashboard.'],
       ['What came of it', 'Drivers spent 40% less time looking for a space, operators used their spaces 25% better, and violations fell by 60%. The system runs on Google Cloud, so a new site can be added without stopping the others.'],
     ],
-    idea: 'One signal from the ground, and three problems get smaller.',
+    idea: 'One picture of the site serves the driver, the operator and the rules.',
   },
   billboard: {
     title: 'Online ads were measured. Billboards were guessed.',
@@ -247,7 +247,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Screens that count and price themselves', 'Cameras at each screen fed a vision model that counted the traffic and described the audience as a group. The platform used those figures to suggest screens for a campaign and to set a price by place and hour. Advertisers booked, uploaded and followed their ads online.'],
       ['What the test showed', 'The model described the audience with 85% accuracy. Advertisers who moved or changed an ad during the campaign saw 30% better engagement. The project has ended, and the figures came from real screens.'],
     ],
-    idea: 'Test it on 25 streets before you believe it on all of them.',
+    idea: 'Start with 25 screens, while the idea can still be changed quickly.',
   },
   checks: {
     title: 'A check is only worth as much as its proof.',
@@ -267,7 +267,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Proof first, then the match', 'Each profile is checked against education records before it goes live. AI compares the profile with the role, in the same way for everyone, and shows the reasons for a match. A language model helps recruiters write a clear advert. Interviews are planned in the portal, and universities follow applications as they happen.'],
       ['The first three months', 'More than 16,000 student profiles were verified in the first three months. Of the companies that posted a job, 95% found a suitable candidate within a week. The time to hire became 25% shorter.'],
     ],
-    idea: 'A match that shows its reasons can be questioned, and so it can be trusted.',
+    idea: 'Every match shows its reasons, so a recruiter can question it.',
   },
   cash: {
     title: 'The figures existed. The report was put together by hand.',
@@ -297,7 +297,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['What our engineers did', 'We put together a remote team of five. Most were AI engineers, who worked on the software behind the forecasts. Testers worked beside them, so a fault was found in the team and not by a customer.'],
       ['How the team fitted in', 'The startup kept the direction, the plan and the product. Our people worked to its priorities as one group. The engagement has ended.'],
     ],
-    idea: 'Put the tester in the same team as the model.',
+    idea: 'The testers worked in the same team, so faults were found before customers saw them.',
   },
   audit: {
     title: 'A large platform needed a team, not a list of CVs.',
@@ -307,7 +307,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Who we brought', 'We gave it more than ten people: full stack engineers with Azure experience, QA engineers and DevOps engineers. Developers built the features, testers checked each change, and DevOps engineers looked after the releases and the cloud environments.'],
       ['A year and a half on one platform', 'The team worked remotely with the client’s own engineers for 17 to 18 months. The knowledge stayed in the group, and the client had one partner to speak to. The engagement has ended.'],
     ],
-    idea: 'Build, test and release belong in one team.',
+    idea: 'One team built the features, tested them and looked after the releases.',
   },
   medical: {
     title: 'In an emergency, nobody unlocks a phone.',
@@ -317,7 +317,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['A chat, a code and a lighter cloud', 'Sign-up became a chat that asks one thing at a time. The product works in more than 35 languages, and so does the profile a paramedic opens. The code can sit on a lock screen or on a card in the wallet. The cloud set-up starts small and adds capacity only when more people come.'],
       ['Open to help, closed to curiosity', 'Anyone who scans the code must be able to read it, so the public profile shows no name and no address. A severe allergy stands out in red at the top. The data is stored encrypted. The startup has a dashboard for sign-ups and subscriptions, with its own email tool built in.'],
     ],
-    idea: 'Show a stranger what saves a life, and nothing that identifies it.',
+    idea: 'The public profile shows the medical facts, and no name or address.',
   },
   care: {
     title: 'The founder had built it with AI. It worked. It could not grow.',
@@ -347,7 +347,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Read, compare, book', 'Staff entered each nurse once, with the wards and hours they preferred. The tool read new shifts as they appeared and compared the ward, the time and the nurse. If all three fitted, it booked the shift, wrote the record and sent an email. The agency used it to book real shifts.'],
       ['Why we used rules, not AI', 'The decision had clear answers: the ward fits or it doesn’t, the nurse is free or not. Fixed rules make that choice faster than a model, in the same way every time, and staff can see why a shift was booked. This first version is no longer in use.'],
     ],
-    idea: 'Not every fast decision needs AI. This one needed three clear rules.',
+    idea: 'Fixed rules made this decision faster than a model would.',
   },
   cv: {
     title: 'The right person was in the pile. Nobody had time to look.',
@@ -357,7 +357,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['A model that reads for meaning', 'A language model reads each CV, whatever its layout, and turns it into the same clear profile. It reads the job description too, and compares the two by meaning. We trained the system on labelled CVs and job descriptions, so it learned the terms and the career paths of each industry.'],
       ['What recruiters do now', 'They begin with a shortlist and use their time on conversations. A CV takes over 60% less time to process, and the agency reports 38% better matches between people and jobs.'],
     ],
-    idea: 'Compare what people have done, not the words they used for it.',
+    idea: 'Compare people by what they have done, whatever words they use for it.',
   },
   debt: {
     title: 'The firm paid rent on its most important tool.',
@@ -377,7 +377,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['One warehouse, a view for each role', 'We brought the data into one warehouse, with access and privacy rules applied there. Dashboards show each role what it needs and nothing more. Models forecast enrolment and student progress, so support and resources can be planned earlier.'],
       ['Getting people to use it', 'We kept the screens simple and trained academic and administrative staff in separate sessions. After the launch, user engagement reached 80%. Manual work with data fell by half, and the platform took on 40% more data with no extra resources.'],
     ],
-    idea: 'A dashboard counts only when people open it.',
+    idea: 'Simple screens and separate training got staff to use the dashboards.',
   },
   hotel: {
     title: 'Guests notice a hotel when something goes wrong.',
@@ -387,7 +387,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Rooms, rosters and voice', 'Models read data from the rooms and warn when something is likely to fail. A planning engine, which we adapted deeply, matches each task with a person by skill, hours and workload. Staff see their tasks on a phone. Guests control the room and ask for services by voice.'],
       ['What hotels gained', 'Time spent on schedules and tasks fell by 20%, and guest ratings rose by 15%. Managers follow performance and feedback for each hotel as it comes in.'],
     ],
-    idea: 'The best service call is the one that no guest has to make.',
+    idea: 'The platform warns staff of a likely fault before a guest has to call.',
   },
   music: {
     title: 'Selling a track was easy. Proving it was yours was not.',
@@ -397,7 +397,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['A mark, a record and a payout', 'Musicians proved who they were and added a bank account. Every upload received a watermark that nobody can hear, so a copy could be traced. Each licence was written to a blockchain, where it could not be changed. Buyers could listen without waiting, buy the rights and leave a review.'],
       ['What came of it', 'More than 1,000 musicians were verified in the first year, and over 2,000 licence transactions were made in six months. Earnings went straight to the musician’s bank account, and the platform kept a commission. The project has ended.'],
     ],
-    idea: 'Protect the track first. Then musicians will upload it.',
+    idea: 'Every upload carried a hidden watermark, so a copy could be traced.',
   },
   wash: {
     title: 'Two cars, one bay, the same hour.',
@@ -407,7 +407,7 @@ export const texts: Record<ArtId, CaseText> = {
       ['Three lists became one system', 'We connected all three. A slot can only be booked when somebody is free to do the work. The job then goes to that person, and the customer sees the progress in the app. Services and prices follow the model of the car. When the car is ready, a message asks for a review by WhatsApp, text or web.'],
       ['What the owners can see', 'Each job is checked against a quality standard. Peak hours, revenue and customer trends are on one view, which helps to set prices and plans. Booking became 35% more efficient, and we still work on the system.'],
     ],
-    idea: 'Sell the hours that people can work, not the hours in the day.',
+    idea: 'A slot is only offered when somebody is free to do the work.',
   },
   donors: {
     title: 'A gift at the door is the start of a relationship.',

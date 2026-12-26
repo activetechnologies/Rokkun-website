@@ -56,6 +56,8 @@
     function show(k) {
       cur = k; fill(k);
       rows.forEach(function (b, i) { if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      var row = rows[k].closest('.pl-q'); /* on a phone the names stand in one row that moves sideways */
+      row.scrollTo({ left: rows[k].offsetLeft - row.offsetLeft - 20, behavior: still ? 'auto' : 'smooth' });
       box.classList.remove('play'); void box.offsetWidth;
       if (!still) { screen.classList.add('play'); RK.m.swap([screen, head, line]); }
       run();
@@ -187,6 +189,7 @@
 
   /* founders: swipe the top card away to the left, or pull the one before it back */
   (function () {
+    if (!$('#fk')) return;
     var box = $('#fk'), pile = $('ol', box), cards = $$('li', pile), back = $('.fk-p', box), next = $('.fk-x', box), num = $('.fk-c b', box);
     var cur = 0, from = null, y0 = 0, by = 0, held = null;
     function show(k) {

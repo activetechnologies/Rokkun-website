@@ -40,6 +40,7 @@ once (`once()` in `industry-m.js`) and let CSS move it.
 - Use the terms the audience uses (AML and KYC in fintech, RFQ and PPAP in manufacturing), explained by the sentence around them.
 - Use cases are what we would build, never client results. Never name a client. An outside figure needs its source as a link.
 - Samples hold made-up data and always say "Sample". No figures in the first screen.
+- The founders section is optional. Manufacturing leaves it out, because the page is sent to manufacturing leaders (Akshay, 25 Dec 2026).
 - The founders section is text only on desktop. It speaks to founders about their product, not about running a clinic or a hotel.
 - A use case's address comes from its name ("Contract review" is `#use-contract-review`). Renaming one breaks links to it;
   the link check finds them.

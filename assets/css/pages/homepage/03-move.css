@@ -2,6 +2,7 @@
 .mst{width:min(1080px,100% - 2*var(--px));margin-inline:auto}
 .B .ent .mh{width:auto;padding:0;margin:0}
 .mwc{list-style:none;margin:0;padding:0}
+.mwb{display:none}
 .mwc>li{position:relative;overflow:hidden;background:var(--c);color:var(--t,#172C50)}
 .mwc>li:nth-child(1){--c:#EAF0FF}
 .mwc>li:nth-child(2){--c:#DAE5FF}

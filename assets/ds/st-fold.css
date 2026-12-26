@@ -14,7 +14,10 @@
 .sfon .txg-b:not(#_) .txg-i::before{left:50%!important;top:50%!important;width:8px!important;height:8px!important;margin:-2px 0 0 -4px!important;border:solid #143DB2;border-width:1.6px 0 0 1.6px;border-radius:0!important;background:none!important;transform:rotate(45deg)!important}
 .sfon .txg-b:not(#_) .txg-i::after{content:none!important}
 /* the row closes a list that already has a line */
-.sfon :is(.fq2,.fq-list,.rg8-l,.hm-pr,.sp-p ul)>.sf-row>button{border-top:0}
+.sfon :is(.fq2,.fq-list,.rg8-l,.hm-pr,.sp-p ul,.ks-offers ul)>.sf-row>button,.sfon .tw-lk0+.sf-row>button,.sfon #reeng .rk-rows+.rgo>.sf-row>button{border-top:0}
+.sfon #reeng .rk-rows+.rgo{margin-top:0}
+/* the last thing on a card: the edge of the card is the line */
+.sfon .stb-c>.sf-row:last-child>button{border-bottom:0}
 .sfon .stb-c>.sf-row,.sfon .lvm-c>.sf-row{margin-top:20px}
 .sfon .lzm-c{padding-block:0}
 .sfon .lzm-c>.sf-row>button{border:0}
@@ -174,3 +177,5 @@ html body:not(#_) :is(.dk,.abd) .btn{height:52px!important;min-height:52px!impor
 html.sfe .qt.on{opacity:0;visibility:hidden;transform:translate3d(0,calc(100% + 40px),0)}
 .qt:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.qt,.qt.on{transition:none}}
+/* Why Rokkun on a phone: the reasons are cards (their size: st-fit.css; the colour stands here, so the dark theme finds it) */
+@media (max-width:640px){html.sfon body #rokkun .rcp-i:not(#_)>li:not(#_){background:#fff}}

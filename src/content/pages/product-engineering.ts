@@ -24,7 +24,6 @@ export const content = {
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
       theRoadmapIsGrowing: "Your roadmap is growing faster than the team and the code.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       aProductToLaunch: "A product to launch on a runway",
       investorsWantADate: "Investors want a date. You need a first release real users will pay for, not a demo you rebuild later.",
       whereWeStart: "Where we start",
@@ -54,7 +53,7 @@ export const content = {
     build: {
       whatWeBuild: "What we build",
       everyLayerOfYour: "Every layer of your product, front to back.",
-      oneFullStackTeam: "One full-stack team for every layer, from the screens your users touch to the pipeline that ships them. Pick a part to see it working.",
+      oneFullStackTeam: "One full-stack team for every layer, from the screens your users touch to the pipeline that ships them.",
       yourProduct: "your-product",
       layers: "Layers",
       shipAndRun: "Ship and run",
@@ -437,7 +436,7 @@ export const content = {
       shapeTheRelease: "Shape the release",
       weAgreeTheUsers: "We agree the users, the outcome and the smallest release that proves it, then cost it.",
       buildInSprints: "Build in sprints",
-      twoWeekSprintsEach: "Two-week sprints, each ending with a demo of working software, never slides.",
+      twoWeekSprintsEach: "Two-week sprints, each ending with a demo of working software.",
       testAndRelease: "Test and release",
       everyChangeIsTested: "Every change is tested automatically, then released behind flags to a few users first.",
       runAndGrow: "Run and grow",
@@ -460,7 +459,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups that are building and scaling their products with us.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
+      intro: "We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -475,7 +474,7 @@ export const content = {
       codeDesignsAndInfrastructure: "Code, designs and infrastructure live in your accounts. Signed contract to first standup in five business days.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",
@@ -498,7 +497,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBringIn: "Before you bring in an engineering partner.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       youHaveAProduct: "You have a product to build, grow or fix",
       youWantSeniorEngineers: "You want senior engineers, not just more hands",
@@ -565,7 +563,7 @@ export const content = {
 export const offer = {
   eyebrow: "What we do",
   title: "Senior engineers for your product, at every stage it is in.",
-  lead: "Launch a new product, grow one that customers already use, or re-engineer one that has started to fight back. Pick the one closest to you to see what our engineers do.",
+  lead: "Launch a new product, grow one that customers already use, or re-engineer one that has started to fight back.",
   pointsLabel: "We deliver",
   youGet: "You get",
   builtWith: "Built with",

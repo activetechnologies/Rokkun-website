@@ -72,7 +72,7 @@ function OfferSection() {
   return (
     <Section id="offer" tone="sky">
       <Head eyebrow={b.whatWeDo} title={b.everyKindOfAI} lead={b.threeOfferingsOneFor} />
-      <Sheets items={items.map((x) => ({ name: x.name, picture: x.picture, body: <Offer title={x.title} text={x.text} label={b.youGet} points={x.points} chips={[[b.builtWith, x.tools.split(' · ')]]} link={x.link}>{x.build}</Offer> }))} />
+      <Sheets items={items.map((x) => ({ name: x.name, body: <Offer picture={x.picture} title={x.title} text={x.text} label={b.youGet} points={x.points} chips={[[b.builtWith, x.tools.split(' · ')]]} link={x.link}>{x.build}</Offer> }))} />
       <div className="pk-tx ph-lk">
         <p><b>{b.modelNeutral}</b> <LinkedText text={b.weWorkWithOpenAI} /></p>
         <p>{b.dataCantLeaveYour}<br /><Go to={href('private-and-sovereign-ai')}>{b.privateAndSovereignAI}</Go></p>
@@ -179,13 +179,17 @@ function Prove() {
           <p className="ph-ro"><Tick />{s.rOIProven}</p>
         </div>
       </figure>
-      <p className="pk-lb ph-ev">{p.atTheEndOf}</p>
-      <Deck look="seg" tone="white" className="ph-dc" next={false} label={p.atTheEndOf} items={[
-        { name: d.targetsMet, tab: d.targetsMet, body: <><h3 className="in">{d.scaleIt}</h3><p className="in">{d.takeTheUseCase}</p><p className="pk-out in"><Go to={href('run-and-scale')}>{d.runAndScale}</Go></p></> },
-        { name: d.targetsMissed, tab: d.targetsMissed, body: <><h3 className="in">{d.seeExactlyWhy}</h3><p className="in">{d.theDataTheModel}</p></> },
-      ]} />
-      <p className="pk-tx">{d.onceTargetsAreMet}</p>
       <Drawers items={[
+        { q: p.atTheEndOf, a: (
+          <>
+            <ul className="pk-nm">
+              <li><p className="pk-lb">{d.targetsMet}</p><h3>{d.scaleIt}</h3><p>{d.takeTheUseCase}</p></li>
+              <li><p className="pk-lb">{d.targetsMissed}</p><h3>{d.seeExactlyWhy}</h3><p>{d.theDataTheModel}</p></li>
+            </ul>
+            <p>{d.onceTargetsAreMet}</p>
+            <Go to={href('run-and-scale')}>{d.runAndScale}</Go>
+          </>
+        ) },
         { q: c.top.whatYouOwn, a: <Ticks items={[d.testSetFromYour, d.testResults, d.shadowComparisonAIAnd, d.codeAndVersionedPrompts, d.deploymentPipeline, d.pilotDashboard, d.runbooks, d.pilotReport]} /> },
       ]} />
       <Rows items={[
@@ -201,13 +205,15 @@ function Proof() {
   return (
     <Section id="proof">
       <i className="st-arr" aria-hidden="true" />
-      <Head eyebrow={p.caseStudies} title={p.title} lead={p.intro} />
+      <Head eyebrow={p.caseStudies} title={p.title} />
       <Deck look="names" className="ph-cd" label={p.caseStudies} items={storiesFor('put-ai-to-work').map((x) => ({
         name: x.name, tab: x.name,
         body: (
           <article className="ph-cs">
-            <div className="ph-shot in" aria-hidden="true"><Shot id={x.shot!} /></div>
-            <p className="ph-csr in"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
+            <div className="ph-top in">
+              <div className="ph-shot" aria-hidden="true"><Shot id={x.shot!} /></div>
+              <p className="ph-csr"><b>{x.result!.value}</b><span>{x.result!.label}</span></p>
+            </div>
             <h3 className="in">{x.title}</h3>
             <p className="in">{x.text}</p>
             {x.did!.rows.map((r) => <div className="ph-did in" key={r.name}><p className="pk-lb">{x.did!.label}</p><p><b>{r.name}.</b> {r.how}</p></div>)}

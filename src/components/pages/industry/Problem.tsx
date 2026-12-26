@@ -6,7 +6,7 @@ export default function Problem({ c }: { c: IndustryContent['problem'] }) {
   return (
     <section className="sec grey" id="gap">
       <div className="wrap">
-        <Head eyebrow={shared.problem.eyebrow} heading={c.heading} intro={c.intro} />
+        <Head eyebrow={shared.problem.eyebrow} heading={c.heading} />
         <ul className="mg4" data-st="">
           {c.cards.map((x, i) => (
             <li key={x.title} className="qc st-cell">

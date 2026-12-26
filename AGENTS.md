@@ -87,6 +87,7 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 - **Add an industry**: docs/INDUSTRIES.md.
 - **Confirm an open fact** (founding year, job openings): update `company.ts` and set `open: false`. A production
   build fails while any fact is open. Facts are never highlighted on the site itself.
+- **Add, change or close a job**: in Deskmate, Jobs, never here. How Careers gets them: [docs/CAREERS.md](docs/CAREERS.md).
 - **Add a case study**: see [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md). Never name a client anywhere in this repo.
 - **Add a white paper**: add it to `papers` in `src/content/pages/white-papers.ts` and draw its cover in
   `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Name
@@ -130,7 +131,7 @@ Cloudflare builds every push (Workers with static assets, `wrangler.jsonc`: buil
 branch gets a preview address. The live site is a Worker of its own (`env.production` in `wrangler.jsonc`, branch `live`, `SITE_ENV=production`),
 after the open facts are confirmed and the privacy and terms pages have real text. Steps and the way back: [docs/GO-LIVE.md](docs/GO-LIVE.md).
 
-The contact form is the only server code: `worker/index.ts`, run for `/api/*` only. It passes enquiries to Deskmate with one secret set in Cloudflare; see `docs/CONTACT-FORM.md`.
+The only server code is in `worker/`, run for `/api/*` only. It passes enquiries and applications to Deskmate and fetches the jobs for Careers from it, with one secret set in Cloudflare; see `docs/CONTACT-FORM.md` and `docs/CAREERS.md`.
 
 ## Go-live checklist
 

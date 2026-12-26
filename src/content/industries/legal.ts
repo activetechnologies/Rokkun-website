@@ -14,7 +14,6 @@ export const legal: IndustryContent = {
   },
   problem: {
     heading: 'Clients pay for your judgement, but searching takes the day.',
-    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Lawyers',
@@ -70,7 +69,7 @@ export const legal: IndustryContent = {
           },
           {
             name: 'Conflicts and KYC',
-            headline: 'Open the file today, not next Thursday',
+            headline: 'Open the new file on the same day',
             today: 'Before you can start, someone searches old clients for a conflict and asks for ID and ownership papers. The name is spelled two ways, and the client has already asked why nothing is happening.',
             build: 'AI that searches for conflicts and prepares the KYC file.',
             steps: [
@@ -110,7 +109,7 @@ export const legal: IndustryContent = {
           },
           {
             name: 'Proposals and pitches',
-            headline: 'Write the pitch around the client, not around the firm',
+            headline: 'Write each pitch around the client',
             today: 'A company asks three firms for a proposal by Friday. Someone copies the last one, looks for similar cases and asks six partners for their CVs. It is finished at midnight and sounds like every other one.',
             build: 'AI that drafts the proposal from your own past work.',
             steps: [
@@ -157,7 +156,7 @@ export const legal: IndustryContent = {
           },
           {
             name: 'First drafts',
-            headline: 'Start from your best contract, not from the last one',
+            headline: 'Start every draft from your best contract',
             today: 'A lawyer opens the last similar contract, saves it under a new name and changes the details. The old client’s name survives on page nine.',
             build: 'AI that drafts from your approved templates and clauses.',
             steps: [
@@ -426,7 +425,7 @@ export const legal: IndustryContent = {
           },
           {
             name: 'Who has time for this?',
-            headline: 'Give the case to the right person, not the nearest one',
+            headline: 'Give the case to the person with the right experience',
             today: 'A partner needs help on Friday and asks the person in the next room. Someone two floors down has the experience and an empty week. The same three people are always overloaded.',
             build: 'AI that matches people, skills and workload.',
             steps: [
@@ -561,7 +560,7 @@ export const legal: IndustryContent = {
           'Access rights copied from your systems',
           'Best examples chosen by your lawyers',
         ],
-        ai: 'Finds work by meaning, not only by the words used.',
+        ai: 'Finds work by meaning, even when the words differ.',
         tools: 'Python · React · Elasticsearch',
         sample: {
           draw: 'list',

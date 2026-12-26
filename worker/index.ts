@@ -1,26 +1,25 @@
 /**
- * The server side of the contact form and the white paper forms. Everything else on the site is a static file that Cloudflare serves without this Worker.
+ * The server side of the contact form, the white paper forms and the jobs on Careers. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
+ *   POST /api/guide         finds the page for what a visitor types into the drawer of the next page row on phones: Claude through Deskmate, else simple words
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
  *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md)
+ *   POST /api/visit         has Deskmate add a later visit to the lead of someone who enquired and allows the visit note, or forget them
  *   POST /api/paper         has Deskmate email a white paper to a work address
+ *   GET  /api/jobs          the open jobs for Careers, kept in Deskmate (worker/jobs.ts)
+ * An enquiry also carries the visitor's approximate place and local time, which Cloudflare derives from the connection (docs/CONTACT-FORM.md).
  * Deskmate (Rokkun's internal platform) holds the Claude and email keys, sends the visitor's confirmation and reports a bounce.
  * This Worker holds one secret, the key it shows Deskmate. It is set in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
 import { form } from '../src/content/pages/contact';
 import { papers } from '../src/content/pages/white-papers';
+import { findPages } from '../src/content/site/find-page';
+import { routeById, routes } from '../src/config/routes';
+import { deskmate, type Env } from './deskmate';
+import { openJobs } from './jobs';
 
-export interface Env {
-  ASSETS: { fetch(request: Request): Promise<Response> };
-  /** The staging Worker, which holds the key. The live site hands its forms over while it has no key of its own. */
-  FORMS?: { fetch(request: Request): Promise<Response> };
-  LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
-  DESKMATE_URL?: string;
-  DESKMATE_KEY?: string;
-  SITE_ENV?: string;
-  CAREERS_INBOX?: string;
-}
+export type { Env };
 
 const NEEDS = form.topics.map((t) => t.label);
 const INDUSTRIES = form.industries.map((t) => t.label);
@@ -37,19 +36,22 @@ const reply = (body: object, status = 200) => Response.json(body, { status, head
 const line = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, ' ').trim().slice(0, max) : '');
 const block = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim().slice(0, max) : '');
 
-/** Calls Deskmate, server to server. null when it does not answer in time or not with JSON. */
-async function deskmate(env: Env, path: string, body: object, ms: number): Promise<{ ok: boolean; body: Record<string, unknown> } | null> {
-  if (!env.DESKMATE_URL || !env.DESKMATE_KEY) return null;
-  try {
-    const r = await fetch(`${env.DESKMATE_URL}/api/website/${path}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Website-Key': env.DESKMATE_KEY }, body: JSON.stringify(body), redirect: 'manual', signal: AbortSignal.timeout(ms),
-    });
-    if (!r.ok) console.error(`deskmate ${path} answered`, r.status);
-    return { ok: r.ok, body: (await r.json()) as Record<string, unknown> };
-  } catch {
-    console.error(`deskmate ${path} did not answer`);
-    return null;
-  }
+/** Where the visitor's connection seems to be: Cloudflare's estimate, without asking the browser. Often the right city, sometimes only the provider's or a VPN's. */
+interface Place { country: string; region: string; city: string; zone: string }
+/** The live site hands its forms to the staging Worker and names the place in this header, for when the estimate does not travel along. */
+const PLACE = 'X-Visitor-Place';
+function placeOf(request: Request): Place {
+  const cf = (request as Request & { cf?: Record<string, unknown> }).cf ?? {};
+  let o: Record<string, unknown> = { country: cf.country, region: cf.region, city: cf.city, zone: cf.timezone };
+  if (!cf.country) { try { o = JSON.parse(decodeURIComponent(request.headers.get(PLACE) ?? '%7B%7D')) ?? {}; } catch { o = {}; } }
+  const code = line(o.country, 2);
+  let country = '';
+  try { if (/^[A-Z]{2}$/.test(code) && code !== 'XX') country = new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? ''; } catch { /* a code without a name */ }
+  return { country, region: line(o.region, 60), city: line(o.city, 60), zone: line(o.zone, 40) };
+}
+/** The visitor's clock when they sent the enquiry, so that a call back comes at a good hour. */
+function clock(zone: string): string {
+  try { return zone && `${new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date())} (${zone})`; } catch { return ''; }
 }
 
 async function read(body: Record<string, unknown>, env: Env) {
@@ -67,6 +69,18 @@ async function read(body: Record<string, unknown>, env: Env) {
     question,
     answers: question && Array.isArray(o.answers) ? o.answers.map((a) => line(a, 40)).filter(Boolean).slice(0, 4) : [],
   });
+}
+
+/** The page that answers what a visitor typed. Deskmate reads it as it reads an enquiry, with our pages in place of the topics, so it needs nothing new there. Nothing is stored. */
+async function guide(body: Record<string, unknown>, env: Env) {
+  const text = line(body.text, 300);
+  if (text.length < 3) return reply({ error: 'too_short' }, 400);
+  const r = await deskmate(env, 'read', { message: `I am looking for this: ${text}`, needs: findPages.map((p) => p.need), industries: INDUSTRIES }, 8000);
+  const o = r?.ok ? r.body : null;
+  const chosen = o && (findPages.find((p) => p.need === o.need) ?? (o.kind === 'job' ? findPages.find((p) => p.id === 'careers') : undefined));
+  const hit = chosen ?? findPages.find((p) => new RegExp(`\\b(?:${p.match})\\b`, 'i').test(text)); // simple words also help when Claude names no page
+  const page = hit && routeById(hit.id);
+  return reply({ ai: !!chosen, summary: o ? line(o.summary, 240) : '', page: page ? { path: page.path, title: page.title } : null });
 }
 
 /** Whether a domain accepts mail, from public DNS. Only the domain is looked up, never the address. null when DNS does not answer in time. */
@@ -95,7 +109,34 @@ async function check(body: Record<string, unknown>, _env: Env, request: Request)
   return reply({ country, mail: ADDRESS.test(email) ? await takesMail(email) : null });
 }
 
-async function send(body: Record<string, unknown>, env: Env) {
+const PAGES = new Map(routes.filter((r) => r.status !== 'system').map((r) => [r.path, r.title]));
+/** Pages of our own by name; anything else a browser sends is dropped. */
+const pagesOf = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, 40).map((p) => (typeof p === 'string' && p.length > 1 ? p.replace(/\/$/, '') : p)).filter((p): p is string => PAGES.has(p)).slice(0, 20).map((path) => ({ path, title: PAGES.get(path)! }));
+const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(v) ? v : '');
+const NOTE_ID = /^[0-9a-f]{32}$/;
+/** The visit note of someone who allows it (assets/js/site/visits.js), checked. undefined when there is none. Without a number their later visits stay unknown. */
+function visitNote(v: unknown) {
+  if (!v || typeof v !== 'object') return undefined;
+  const o = v as Record<string, unknown>;
+  return { id: NOTE_ID.test(String(o.id)) ? o.id : undefined, at: day(o.at), since: day(o.since), visits: Math.max(1, Math.min(999, Math.trunc(Number(o.visits)) || 1)), found: line(o.found, 120), first: pagesOf([o.first])[0], pages: pagesOf(o.pages) };
+}
+/** What an application adds to its message, for Jobs in Deskmate: the job, and what the applicant filled in. */
+function application(v: unknown) {
+  if (!v || typeof v !== 'object') return undefined;
+  const a = v as Record<string, unknown>, job = typeof a.job === 'string' && /^[a-z0-9-]{1,120}$/.test(a.job) ? a.job : '';
+  const link = typeof a.link === 'string' && a.link.length <= 300 && /^https?:\/\/\S+$/i.test(a.link) ? a.link : '';
+  const fit = typeof a.fit === 'number' && a.fit >= 0 && a.fit <= 100 ? Math.round(a.fit) : null;
+  const other = link ? '' : line(a.link, 300), note = block(a.note, 2500); // a link that cannot be opened still reaches HR, as words
+  return { job, link, note: other ? `Link: ${other}\n\n${note}`.trim().slice(0, 2500) : note, fit, keep: a.keep === true };
+}
+/** A later visit of someone who enquired, or their wish to be forgotten. Deskmate knows them by the note's random number. */
+async function visited(body: Record<string, unknown>, env: Env) {
+  if (!NOTE_ID.test(String(body.id))) return reply({ error: 'invalid' }, 400);
+  const r = await deskmate(env, 'visit', body.forget === true ? { id: body.id, forget: true } : { id: body.id, at: day(body.at), pages: pagesOf(body.pages) }, 8000);
+  return r?.ok ? reply({ known: r.body.known === true }) : reply({ error: 'unavailable' }, 502);
+}
+
+async function send(body: Record<string, unknown>, env: Env, request: Request) {
   if (line(body.website, 10)) return reply({ sent: true }); // hidden field: only bots fill it in
   const name = line(body.name, 100), email = line(body.email, 200), message = block(body.message, 4000);
   if (!name || !ADDRESS.test(email)) return reply({ error: 'invalid' }, 400);
@@ -113,12 +154,16 @@ async function send(body: Record<string, unknown>, env: Env) {
     // Staging without the key shows the last screen and says that nothing was sent. Production reports the failure.
     return env.SITE_ENV === 'staging' ? reply({ sent: false, preview: true }) : reply({ error: 'unavailable' }, 503);
   }
-  const need = line(body.need, 60);
+  const need = line(body.need, 60), place = placeOf(request);
+  // always an estimate, so it never stands in for the country the visitor chose. A job application carries neither
+  const near = need === 'Job application' ? {} : { location: [...new Set([place.city, place.region, place.country])].filter(Boolean).join(', '), local_time: clock(place.zone) };
   const r = await deskmate(env, 'enquiry', {
     ...(need === 'Job application' && env.CAREERS_INBOX ? { to: env.CAREERS_INBOX } : {}), // set here, never by the page
+    ...(need === 'Job application' ? { application: application(body.application) } : {}),
     name, email, message, file, email_type: personal(email) ? 'Personal' : 'Work',
-    company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need,
+    company: line(body.company, 120), phone: line(body.phone, 40), country: line(body.country, 60), need, ...near,
     industry: line(body.industry, 60), timing: line(body.timing, 60), question: line(body.question, 160), answer: line(body.answer, 400),
+    visit: need === 'Job application' ? undefined : visitNote(body.visit),
   }, 20000);
   return r?.ok && r.body.sent === true ? reply({ sent: true }) : reply({ error: 'unavailable' }, 502);
 }
@@ -149,13 +194,22 @@ function visit(request: Request): Response {
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname === '/api/visit') return request.method === 'GET' ? visit(request) : reply({ error: 'method' }, 405);
-    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper }[url.pathname];
+    if (url.pathname === '/api/jobs') {
+      if (request.method !== 'GET') return reply({ error: 'method' }, 405);
+      const { jobs, known } = await openJobs(env);
+      return reply(known ? { jobs } : { jobs, known });
+    }
+    if (url.pathname === '/api/visit' && request.method === 'GET') return visit(request);
+    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper, '/api/guide': guide, '/api/visit': visited }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);
     if (Number(request.headers.get('Content-Length') ?? MAX_BODY + 1) > MAX_BODY) return reply({ error: 'too_large' }, 413);
-    if (!env.DESKMATE_KEY && env.FORMS) return env.FORMS.fetch(request);
+    if (!env.DESKMATE_KEY && env.FORMS) {
+      const on = new Request(request), { cf } = request as Request & { cf?: Record<string, unknown> };
+      on.headers.set(PLACE, encodeURIComponent(JSON.stringify({ country: cf?.country, region: cf?.region, city: cf?.city, zone: cf?.timezone })));
+      return env.FORMS.fetch(on);
+    }
     const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
     if (env.LIMIT && !(await env.LIMIT.limit({ key: `${url.pathname}:${ip}` })).success) return reply({ error: 'slow_down' }, 429);
     let body: unknown;

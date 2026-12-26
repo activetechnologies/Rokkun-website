@@ -24,7 +24,6 @@ export const content = {
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
       shippingGotFasterTesting: "Shipping got much faster with AI. Testing did not keep up.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       customersFindTheBugs: "Customers find the bugs first",
       everyReleaseIsFollowed: "Every release is followed by support tickets and a hotfix. Your team hears about bugs from the people paying you.",
       whereWeStart: "Where we start",
@@ -51,12 +50,11 @@ export const content = {
     build: {
       whatWeBuild: "What we build",
       theTestingWorkStartups: "The testing work that startups bring to us, piece by piece.",
-      fromTheFirstAutomated: "It runs from the first automated journey to evaluations for your AI features. Open any piece below to see what we build, what your team gets and where AI helps us do it.",
+      fromTheFirstAutomated: "It runs from the first automated journey to evaluations for your AI features.",
     },
     catch: {
       whereBugsGetCaught: "Where bugs get caught",
       everyBugGetsCaught: "Every bug gets caught in the end. The question is by whom.",
-      pickABugSee: "Pick a bug from the list below. You will see who finds it today, where we would catch it instead, and the exact test that does the work before your customers ever see it.",
       bugs: "Bugs",
       aDiscountCodeIs: "A discount code is ignored at checkout",
       hospitality: "Hospitality",
@@ -108,7 +106,7 @@ export const content = {
     },
     covlant: {
       endToEndTesting: "End-to-end testing with Covlant",
-      testWhatChangedOn: "Test exactly what has changed, on every single pull request.",
+      testWhatChangedOn: "Every pull request gets tests for exactly what it changed.",
       wePartnerWithCovlant: "We partner with Covlant, an AI impact testing platform. It maps each change to the flows it affects, then picks and writes the right tests. Our engineers own the result.",
       pullRequest482Sample: "Pull request #482 · Sample",
       changeHowDiscountsAre: "Change how discounts are applied",
@@ -193,14 +191,14 @@ export const content = {
     },
     cases: {
       caseStudies: "Case studies",
-      title: "Startups that have testing built into the way that they ship.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
+      title: "Startups that have testing built into how they ship software.",
+      intro: "We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
       qAEngineersWhoShip: "QA engineers who work inside your sprints and ship with you.",
-      qualityBuiltInNot: "Quality built in, not added at the end",
-      weJoinSprintPlanning: "We join sprint planning and write tests with each story, so quality is part of how you ship, not a phase before release.",
+      qualityBuiltInNot: "Quality built in from sprint planning",
+      weJoinSprintPlanning: "We join sprint planning and write tests with each story, so quality is part of how you ship.",
       aIWritesTestsEngineers: "AI writes tests. Engineers decide.",
       aIDraftsAndPicks: "AI drafts and picks tests and groups failures. A senior QA engineer reviews every test and signs off every release.",
       weHoldOurselvesTo: "We hold ourselves to it",
@@ -209,7 +207,7 @@ export const content = {
       testsPipelinesReportsAnd: "Tests, pipelines, reports and runbooks live in your repositories. Signed contract to first standup in five business days.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",
@@ -233,7 +231,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBringIn: "Before you bring in a QA partner.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       customersFindBugsBefore: "Customers find bugs before your team does",
       releasesWaitOnA: "Releases wait on a manual check, or on one person",
@@ -292,7 +289,7 @@ export const content = {
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
-  title: "Tests that your team trusts before each and every release.",
+  title: "Tests your team can trust before it ships the next release.",
   lead: "Automate the testing that holds up releases, bring in engineers who own release quality, or test the AI features in your product that nobody yet knows how to test well.",
   pointsLabel: "We deliver",
   youGet: "You get",
@@ -329,7 +326,7 @@ export const offer = {
       title: "No QA team, customers find the bugs?",
       text: "Senior QA engineers join your sprints, test each story as it is built, cover the devices your users have and sign off every release with you.",
       points: [
-        "Test cases written with each story, not after it",
+        "Test cases written with each story",
         "Exploratory testing of new features before release",
         "Real phones, browsers, load and accessibility",
         "A release sign-off and a quality report every sprint",

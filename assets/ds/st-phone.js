@@ -17,7 +17,7 @@
       d.style.setProperty('--k', k); d.dataset.step = k;
       tabs.forEach((t, i) => { t.setAttribute('aria-current', i === k); t.classList.toggle('done', i < k); });
       if (row.scrollWidth > row.clientWidth) { const t = tabs[k]; row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: move ? 'smooth' : 'instant' }); }
-      if (next) { const [a, b] = next.children; a.textContent = last ? (end ? '' : next.dataset.back) : next.dataset.next; b.textContent = last ? (end ? end.label : names[0]) : names[k + 1]; next.classList.toggle('back', last && !end); }
+      if (next) { const [a, b] = next.querySelector('.btn-lb').children; a.textContent = last ? (end ? '' : next.dataset.back) : next.dataset.next; b.textContent = last ? (end ? end.label : names[0]) : names[k + 1]; next.classList.toggle('back', last && !end); }
       if (old === el) return;
       panels.forEach(p => { p.classList.toggle('on', p === el); p.classList.remove('old'); });
       if (!move) return;
@@ -52,7 +52,7 @@
     });
   });
 
-  /* sheets on top of each other: the stack keeps one height, the sheets after the open one slide */
+  /* sheets on top of each other: the stack keeps one height. How the sheets slide after a tap: st-rows.js */
   const sheets = all('[data-sheets]').map(box => {
     const list = [...box.children], head = list.map(s => s.querySelector('.pk-sn')), body = list.map(s => s.querySelector('.pk-sb')), btn = head.map(h => h.firstElementChild);
     let open = 0, hs = [], tall = 0, wide = 0;
@@ -63,10 +63,9 @@
       body.forEach(b => { b.style.minHeight = tall + 'px'; }); box.style.height = hs.reduce((a, h) => a + h, tall) + 'px';
       list.forEach((s, k) => { s.style.height = hs[k] + tall + (k < list.length - 1 ? 120 : 0) + 'px'; }); place();
     };
-    const choose = (k, follow = true) => {
+    const choose = k => {
       if (k === open) return; open = k;
       list.forEach((s, i) => { s.classList.toggle('on', i === k); btn[i].setAttribute('aria-expanded', i === k); }); place();
-      const y = box.getBoundingClientRect().top + top(k); if (follow && y < 80) RK.glide(y - 80);
     };
     list.forEach((s, k) => s.addEventListener('click', () => choose(k)));
     box.classList.add('set'); measure(); document.fonts.ready.then(measure); addEventListener('load', measure);
@@ -81,7 +80,7 @@
   }); });
 
   /* links that open the right sheet or step on their way */
-  const sheetOf = hash => sheets.forEach(s => s.btn.forEach((b, k) => { if ('#' + b.id === hash) s.choose(k, false); }));
+  const sheetOf = hash => sheets.forEach(s => s.btn.forEach((b, k) => { if ('#' + b.id === hash) s.choose(k); }));
   main.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     if (a.dataset.stepTo) { const d = document.querySelector(a.hash + ' [data-deck]'); if (d) decks.get(d)(+a.dataset.stepTo, false); }

@@ -32,10 +32,10 @@ const GROUND: Record<Sector, 'blue' | 'green' | 'peach' | 'aqua'> = {
 };
 
 /** One project across the page: its product on one side, on the other what it is, the result, what we engineered and the way to its story. */
-export function Project({ x, odd, late }: { x: CaseItem; odd: boolean; late: boolean }) {
+export function Project({ x, odd }: { x: CaseItem; odd: boolean }) {
   const l = c.list;
   return (
-    <article className={odd ? 'ks-c flip' : 'ks-c'} data-client={x.client} data-industry={x.sectors.join(' ')} data-offering={offersOf(x.id).join(' ')} data-late={late ? '' : undefined}>
+    <article className={odd ? 'ks-c flip' : 'ks-c'} data-client={x.client} data-industry={x.sectors.join(' ')} data-offering={offersOf(x.id).join(' ')}>
       <a className="ks-pic" data-ground={GROUND[x.sectors[0]]} href={href(x.route!)} tabIndex={-1} aria-hidden="true"><Shot id={x.id} /></a>
       <div className="ks-b">
         <p className="ks-m">{x.industry}<span>{x.client === 'enterprise' ? l.forEnterprise : l.forStartup}</span></p>

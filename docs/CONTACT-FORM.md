@@ -1,15 +1,18 @@
 # Contact form
 
-`/contact` is a static page. The form has three server steps in `worker/index.ts`, which Cloudflare runs only for `/api/*`.
+`/contact` is a static page. The form has three server steps in `worker/index.ts`, which Cloudflare runs only for `/api/*`. The jobs on Careers come through the same Worker: [CAREERS.md](CAREERS.md).
 
 | Step | Address | What it does | Without it |
 |---|---|---|---|
 | Read | `POST /api/enquiry/read` | Deskmate has Claude read the message and returns the need, industry, timing, a one-line summary and one question with answers to tap. Nothing is stored by the site. | The page uses its own rules (`form` in `src/content/pages/contact.ts`). Visitors see no error. |
+| Find a page | `POST /api/guide` | On phones, "Tell our AI what you need" in the drawer "Where to next?". Deskmate's reading above, with our service pages (`src/content/site/find-page.ts`) in place of the needs, so Claude names one page. Nothing is stored. | Simple words (`match` in the same file) find the page, and the answer does not claim to be from the AI. |
 | Check | `POST /api/enquiry/check` | Asks public DNS (Cloudflare) whether the email address's domain can receive mail. Only the domain is looked up. It cannot tell whether the person's own mailbox exists. Also returns the visitor's country when the browser cannot tell. | The address is accepted on its spelling alone. |
 | Send | `POST /api/enquiry` | Checks the form and hands it to Deskmate, which emails it to Rokkun with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
 
 Applications from `/careers` use the Send step too, with the need `Job application`. The Worker then adds `to` with the address in `CAREERS_INBOX`
-(`wrangler.jsonc`), so Deskmate emails them to HR instead of the enquiries inbox. Deskmate must support `to`.
+(`wrangler.jsonc`), so Deskmate tells HR instead of the enquiries inbox, and `application`: the job's id, the link, the note,
+the fit the matcher showed (or null) and whether to keep the profile. Deskmate saves the application and the CV in Jobs. The message still says the same in words,
+so an older Deskmate can read it too.
 
 Job seekers are recognised from their words or their file and go to Careers with what they wrote. That text stays in their browser tab.
 
@@ -32,10 +35,26 @@ card in Deskmate says when the key can only send.
 
 In production set `SITE_ENV` to `production` in `wrangler.jsonc`.
 
-## Guides
+## The short form: service pages, guides and phones
 
-The small form at the end of each guide (`src/components/pages/guides/Enquiry.tsx`) uses the same Read and Send steps, with no file, country or company.
-The message ends with the name of the guide, so that the email shows where the enquiry came from.
+`src/components/shared/AskForm.tsx` uses the same Read and Send steps, with no file, country or company. The message ends with the name of the page or guide, so that the
+email shows where the enquiry came from. It stands in three places, never twice on one page:
+
+- in the next step section of the 17 For enterprises and For tech startups pages, on a computer (`NextStep.tsx`);
+- at the end of every guide (`src/components/pages/guides/Enquiry.tsx`);
+- in a drawer behind Get in touch in the chapter bar, at 980px and below (`AskDrawer.tsx`). If the script does not run, the button leads to `/contact`.
+
+What it asks on each page is in `src/content/site/ask.ts`. Behaviour and look: `assets/ds/st-ask.js` and `st-ask.css`.
+
+## What comes with an enquiry without asking
+
+| Field | From | When |
+|---|---|---|
+| `location`: city, region, country | Cloudflare's estimate from the connection (`request.cf`), added by the Worker. The browser shows no question. It can be the provider's city or a VPN's | every enquiry |
+| `local_time`: the visitor's clock and time zone | the same | every enquiry |
+
+Both are estimates and never replace the country a visitor chooses. Job applications carry neither. The email shows them once Deskmate knows the fields (`apps/deskmate/src/website.js`); until then it leaves them out.
+Change the Privacy page in the same pull request as anything here.
 
 ## White papers
 

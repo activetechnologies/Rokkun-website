@@ -62,11 +62,7 @@ html body section .rkc-cv.rkc-sh::after{display:none}
 .rkc .rkc-ps{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
 .rkc .rkc-m{grid-area:1/1;display:flex;flex-direction:column;min-width:0;visibility:hidden}
 .rkc .rkc-m.on{visibility:visible;z-index:1}
-.rkc .rkc-nx{display:flex;align-items:center;gap:6px;width:100%;min-height:60px;margin:0;padding:8px 24px;border:0;background:#E9EFFE;font:500 16px/1.35 Inter,Arial,sans-serif;text-align:left;color:#172C50;cursor:pointer}
-.rkc .rkc-nx span{color:#4A5872}
-.rkc .rkc-nx b{font-weight:500}
-.rkc .rkc-nx i{margin-left:auto;font-style:normal;color:#143DB2}
-.rkc .rkc-nx.back i{transform:rotate(180deg)}
+.rkc .rkc-nx{--nx-m:0 24px 24px;--nx-w:calc(100% - 48px)}
 .rkc .rkc-v{min-height:92px;padding-bottom:12px;border-bottom:1px solid rgba(23,44,80,.12);font:400 14px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 .rkc .rkc-v b{display:block;font:500 32px/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;color:#172C50}
 .rkc .rkc-e{margin-top:16px;font:400 14px/1.5 Inter,Arial,sans-serif;color:#4A5872}
@@ -76,10 +72,69 @@ html body section .rkc-cv.rkc-sh::after{display:none}
 .rkc .rkc-go b{font-weight:500}
 .rkc .rkc-a .rkc-cv{min-height:260px;padding:20px}
 html body section .rkc-a .rkc-cv.rkc-sh{flex:none;height:260px;min-height:0;border-bottom:1px solid rgba(23,44,80,.1)}
-@media (min-width:641px){html body section .rkc-a .rkc-cv.rkc-sh{height:360px}.rkc .rkc-ts button{font-size:18px}.rkc .rkc-nx{padding-inline:32px}.rkc .rkc-a .rkc-b.rkc-b{padding:24px 32px 32px}}
+@media (min-width:641px){html body section .rkc-a .rkc-cv.rkc-sh{height:360px}.rkc .rkc-ts button{font-size:18px}.rkc .rkc-nx{--nx-m:0 32px 32px;--nx-w:calc(100% - 64px)}.rkc .rkc-a .rkc-b.rkc-b{padding:24px 32px 32px}}
 @media (max-width:359px){.rkc .rkc-ts button{padding-inline:0;font-size:13px;letter-spacing:-.02em}}
 .rkc .rkc-a .rkc-art{transform:translateY(-104px)}
 .rkc .rkc-a .rkc-b{flex:1;padding:20px 24px 24px}
 .rkc .rkc-a .rkc-b h3{margin-top:16px;font-size:22px;letter-spacing:-.4px}
 .rkc .rkc-a :is(blockquote,.rkc-ch){margin-top:20px}
 @media (prefers-reduced-motion:reduce){.rkc *,.rkc *::before,.rkc *::after{animation:none!important;transition:none!important}.rkc .play .rkc-tb [aria-selected=true] i{transform:none}}
+
+/* one screen (Akshay, 25 Dec 2026): from the headline to the end of the card the section fits under the header. The picture takes the
+   height that is left; the words keep their size. A very low window runs on */
+html body section.rkc:not(#_) .rkc-cv{min-height:0}
+@media (min-width:981px){html.v-d body section.rkc:not(#_){scroll-margin-top:-84px}
+/* 129 of header and chapter bar, 12 above the headline, 20 under the card */
+html.v-d body section.rkc .wrap{display:flex;flex-direction:column}
+html.v-d body section.rkc .wrap:has(.rkc-r){min-height:min(100vh - 161px,760px);min-height:min(100svh - 161px,760px)}
+html.v-d body section.rkc .qhead{margin-bottom:0}
+html.v-d body section.rkc .rkc-w{flex:1;display:flex;flex-direction:column;margin-top:48px}
+html.v-d body section.rkc .rkc-st{flex:1}
+/* a story without a result has few words: it does not stretch */
+html.v-d body section.rkc:not(#_) .rkc-w:not(:has(.rkc-r)) .rkc-cv{min-height:300px}
+html.v-d body section.rkc .rkc-p{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+html.v-d body section.rkc .rkc-b{padding:32px 32px 28px}
+html.v-d body section.rkc .rkc-b h3{margin-top:12px}
+html.v-d body section.rkc .rkc-t{margin-top:8px}
+html.v-d body section.rkc .rkc-d{margin-top:20px;padding-top:16px;border-top:1px solid rgba(23,44,80,.12)}
+html.v-d body section.rkc .rkc-d ul{margin-top:4px;border:0}
+html.v-d body section.rkc .rkc-d li{padding:0;border:0}
+html.v-d body section.rkc .rkc-d li b{display:inline}
+html.v-d body section.rkc .rkc-r{flex-wrap:nowrap;align-items:center;padding-top:20px}
+html.v-d body section.rkc .rkc-r p{display:flex;align-items:center;gap:16px;max-width:none}
+html.v-d body section.rkc .rkc-r p b{flex:none;margin:0;font-size:32px}
+html.v-d body section.rkc .rkc-tb button{padding:16px 24px}
+html.v-d body section.rkc .rkc-tb b{margin:0}}
+/* laptop windows: no lead line, and the card's words stand closer */
+@media (min-width:981px) and (max-height:860px){html.v-d body section.rkc .qhead>p{display:none}
+html.v-d body section.rkc .rkc-b{padding-block:24px 20px}
+html.v-d body section.rkc .rkc-d{margin-top:16px;padding-top:12px}
+html.v-d body section.rkc .rkc-r{padding-top:16px}
+html.v-d body section.rkc .rkc-tb button{padding-block:12px}}
+/* the lowest laptop windows, as on the homepage: the story and its result. The tab names the industry */
+@media (min-width:981px) and (max-height:740px){html.v-d body section.rkc :is(.rkc-d,.rkc-p:not(:only-child) .rkc-mt){display:none}
+html.v-d body section.rkc .rkc-p:not(:only-child) h3{margin-top:0}}
+@media (max-width:980px){html.v-m body section.rkc>.w{display:flex;flex-direction:column;min-height:min(100vh - 64px,860px);min-height:min(100svh - 64px,860px)}
+html.v-m body section.rkc .hd{margin-bottom:0}
+html.v-m body section.rkc :is(.rkc-a,.rkc-i){flex:1;display:flex;flex-direction:column}
+html.v-m body section.rkc .rkc-ps{flex:1}
+.rkc .rkc-tp{flex:1;display:flex;flex-direction:column}
+html.v-m body section.rkc:not(#_) .rkc-a .rkc-cv{flex:1 1 200px;height:auto;min-height:200px}
+html.v-m body section.rkc .rkc-a .rkc-b{flex:none}
+.rkc .rkc-v{min-height:0;margin:0 32px!important;padding:20px 0 12px}}
+/* phones: the result beside the picture, then the story. A sideways swipe or a tab turns to the next one */
+@media (max-width:640px){html.v-m body section.rkc .hd>.ld,.rkc .rkc-e,html.v-m body:not(#_) section.rkc .rkc-a .rkc-nx.btn{display:none}
+.rkc .rkc-ts button{min-height:48px;padding-block:4px}
+.rkc .rkc-tp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:104px;border-bottom:1px solid rgba(23,44,80,.1)}
+html.v-m body section.rkc:not(#_) .rkc-a .rkc-cv{flex-basis:104px;min-height:104px;border:0}
+/* the screen keeps its size and runs off the right and the bottom of its small picture */
+.rkc .rkc-tp .shot{zoom:.7;justify-content:flex-start}
+.rkc .rkc-tp .shot>*{flex:none;width:264px;margin:20px 0 0 20px}
+.rkc .rkc-tp .shot-h span{display:none}
+.rkc .rkc-v{align-self:center;margin:0!important;padding:8px 16px;line-height:1.4}
+.rkc .rkc-v{border:0}
+.rkc .rkc-v b{margin-bottom:4px;font-size:28px}
+html.v-m body section.rkc .rkc-a .rkc-b{padding:16px 24px 4px}
+html.v-m body section.rkc .rkc-a .rkc-tp+.rkc-b h3{margin-top:0}
+.rkc .rkc-t{margin-top:8px}
+.rkc .rkc-go{align-items:center;padding-top:0}}

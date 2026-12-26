@@ -72,11 +72,14 @@ ${ON} .pn .s:nth-child(1),${ON} .vs:nth-child(1){--lc:#4A72DA}
   const styled = (prop, c) => [`[style^="${prop}:${c}" i]`, `[style*=";${prop}:${c}" i]`, `[style*="; ${prop}:${c}" i]`, `[style^="${prop}: ${rgb(c)}"]`, `[style*="; ${prop}: ${rgb(c)}"]`];
   const WRITTEN = [...map('color', INK, styled), ...map('background', TINT, styled), ...['fill', 'stroke'].flatMap((p) => map(p, ART, (prop, c) => [`[${prop}="${c}" i]`]))].join('\n');
   /* the blue strip in a sample screen is one step deeper, so the small yellow and grey words on it can be read */
+  /* the button under the boxes of What we build: white, as every button in ds/st-dark.css */
+  const NEXT = `${ON} .nxb.nxb{background:#fff}${ON} .nxb.nxb span{color:#143DB2}${ON} .nxb.nxb i{background:#2456DE;color:#fff}
+@media (hover:hover){${ON} .nxb.nxb::before{background:linear-gradient(112deg,#1D4CD0,#3565F2)}${ON} .nxb.nxb:hover span{color:#fff}${ON} .nxb.nxb:hover i{background:#fff;color:#2456DE}}`;
   const paintPart = (p, dark) => {
     p.sheet.remove();
     p.sheet.dataset.own = '';
     if (dark) p.e.dataset.theme = 'dark'; else delete p.e.dataset.theme;
-    if (dark) { p.sheet.textContent = `${made(p.e.shadowRoot)}\n${WRITTEN}\n${ON}{color-scheme:dark}\n${ON} .nvy{background:linear-gradient(112deg,#143DB2,#1D4CD0)}`; p.e.shadowRoot.append(p.sheet); }
+    if (dark) { p.sheet.textContent = `${made(p.e.shadowRoot)}\n${WRITTEN}\n${ON}{color-scheme:dark}\n${ON} .nvy{background:linear-gradient(112deg,#143DB2,#1D4CD0)}\n${NEXT}`; p.e.shadowRoot.append(p.sheet); }
   };
   /* a part made later, such as the drawer of a What we build box (st-bento.js), says so itself */
   addEventListener('rk-part', (e) => { const p = { e: e.detail, sheet: document.createElement('style') }; parts.push(p); paintPart(p, isDark()); });

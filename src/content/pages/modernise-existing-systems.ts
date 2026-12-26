@@ -185,7 +185,7 @@ export const content = {
       fixing: "Fixing",
       whatWeDo: "What we do",
       threePartsOfEvery: "The three parts that make up every modernisation we do.",
-      forWebApplicationsMobile: "For web applications, mobile apps, cloud infrastructure and data platforms. Every modernisation includes a UX and UI redesign, so the new system is easier to use, not just newer.",
+      forWebApplicationsMobile: "For web applications, mobile apps, cloud infrastructure and data platforms. Every modernisation includes a UX and UI redesign, so the new system is also easier to use.",
       assessAndMap: "Assess and map",
       whatDoWeHave: "What do we have, and what should we do with it?",
       illustrationAMapOf: "Illustration: a map of an older system and what depends on it, with a recommended option on each part",
@@ -396,7 +396,6 @@ export const content = {
     proof: {
       caseStudies: "Case studies",
       title: "Old systems that we replaced with software our clients own.",
-      intro: "Two CRMs and a hiring system, each of them rebuilt around the way that the firm really works. Our clients share their results with us, and we keep their names private.",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -408,10 +407,10 @@ export const content = {
       weBuildTheAI: "We build the AI too",
       s40AIAndML: "40+ AI and ML engineers, so nothing falls between two vendors.",
       yoursToKeep: "Yours to keep",
-      allCodeIPAnd: "All code, IP and documentation handed over. We work with your engineers, not instead of them.",
+      allCodeIPAnd: "All code, IP and documentation handed over. We work alongside your engineers.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",
@@ -434,7 +433,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouModernise: "Before you modernise.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       aSystemTheBusiness: "A system the business depends on is slowing you down",
       aIOrNewIntegrations: "AI or new integrations are blocked by it",

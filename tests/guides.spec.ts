@@ -139,7 +139,7 @@ test('on phones the bar at the bottom leads to the form, and steps aside there',
   await page.goto(PAGE);
   await page.locator('#parts').scrollIntoViewIfNeeded();
   await expect(page.locator('#abD')).toHaveClass(/\bon\b/);
-  await page.locator('#abD a').click();
+  await page.locator('#abD a.btn').click();
   await expect(page.locator('#gdMsg')).toBeInViewport();
   await expect(page.locator('#abD')).not.toHaveClass(/\bon\b/);
 });
@@ -186,19 +186,19 @@ test('the Guides page leads to every guide, and stands under Insights in the men
 
 test('the Guides page filters its guides, shows six at a time and keeps the choice in the address', async ({ page }) => {
   await page.goto('/insights/guides');
-  const shown = page.locator('.gl-i:visible'), pages = page.locator('.gl-pages li button');
+  const shown = page.locator('.gl-i:visible'), pages = page.locator('.st-pages li button');
   const total = Object.keys(guides).length + 1;
   await expect(shown).toHaveCount(6);
   await expect(pages).toHaveCount(Math.ceil(total / 6));
   // the shared count-up of figures must leave the page numbers alone once they are in view
-  await page.locator('.gl-pages').scrollIntoViewIfNeeded();
+  await page.locator('.st-pages').scrollIntoViewIfNeeded();
   await page.waitForTimeout(1500);
   await expect(pages).toHaveText([...Array(Math.ceil(total / 6)).keys()].map((n) => String(n + 1)));
   const seen = await shown.locator('h3').allTextContents();
-  await expect(page.locator('.gl-range')).toHaveText(`Guides 1 to 6 of ${total}`);
+  await expect(page.locator('.st-pages-r')).toHaveText(`Guides 1 to 6 of ${total}`);
   await expect(page.getByRole('button', { name: 'Previous' })).toBeDisabled();
   await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.locator('.gl-range')).toHaveText(`Guides 7 to ${Math.min(12, total)} of ${total}`);
+  await expect(page.locator('.st-pages-r')).toHaveText(`Guides 7 to ${Math.min(12, total)} of ${total}`);
   await expect(page).toHaveURL(/\?page=2$/);
   expect((await shown.locator('h3').allTextContents()).filter((t) => seen.includes(t))).toEqual([]);
   expect(await page.locator('.gl-now').evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThan(60);

@@ -70,7 +70,7 @@ for (const path of paths) {
     await open.locator('a').last().click();
     await expect(open).toHaveCount(0);
     await expect(page.locator('#faq')).toBeInViewport();
-    await expect(bar.locator('b')).toHaveText(String(links.length));
+    await expect(bar.locator('.pk-dc b')).toHaveText(String(links.length));
     await page.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' }));
     await expect(bar).not.toHaveClass(/\bon\b/);
   });
@@ -151,9 +151,9 @@ for (const path of paths) test(`${path}: a swipe changes the card, and leaves sc
   const top = await page.locator('.rk-pop.on .rk-pop-h').evaluate((e) => e.getBoundingClientRect().top);
   await swipe(120, top + 20, 0, 160);
   await expect(page.locator('.rk-pop.on'), 'a pull on its bar closes the drawer').toHaveCount(0);
-  const chapter = Number(await bar.locator('b').textContent());
+  const chapter = Number(await bar.locator('.pk-dc b').textContent());
   await swipe(100, 800, 150);
-  await expect(bar.locator('b'), 'along the bar: the chapter before').toHaveText(String(chapter - 1));
+  await expect(bar.locator('.pk-dc b'), 'along the bar: the chapter before').toHaveText(String(chapter - 1));
   await touch.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
   await swipe(150, 200, -100);
   await touch.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 });
@@ -161,7 +161,7 @@ for (const path of paths) test(`${path}: a swipe changes the card, and leaves sc
   await page.close();
 });
 
-for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row open at a time, the page does not scroll and the tapped one stays on the screen (motion: ${reducedMotion})`, async ({ browser }) => {
+for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row open at a time and the tapped one stays under the finger or goes up to show its text (motion: ${reducedMotion})`, async ({ browser }) => {
   test.setTimeout(180_000); /* it waits for every row of four pages */
   const page = await browser.newPage({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true, reducedMotion });
   for (const path of paths) {
@@ -173,11 +173,11 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row 
         await rows.nth(k).scrollIntoViewIfNeeded();
         await rows.nth(k).evaluate((e) => window.scrollBy({ top: e.getBoundingClientRect().top - 300, behavior: 'instant' }));
         if (!k) await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 1300); /* the list has arrived */
-        const before = await rows.nth(k).evaluate((e) => { const y = scrollY; (e as HTMLElement).click(); return y; });
-        await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 900); /* the movement is over (up to .76s) and the copy of the closed row is gone */
-        const now = await rows.nth(k).evaluate((e) => ({ top: e.getBoundingClientRect().top, y: scrollY }));
+        await rows.nth(k).evaluate((e) => (e as HTMLElement).click());
+        await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 900); /* the movement is over (up to .64s) and the copy of the closed row is gone */
+        const now = await rows.nth(k).evaluate((e) => ({ top: e.getBoundingClientRect().top }));
         expect(now.top, 'below the header').toBeGreaterThanOrEqual(79);
-        if (now.top > 81) expect(now.y, 'the page did not scroll').toBe(before);
+        expect(now.top, 'the row stays under the finger, or goes up to show its text').toBeLessThanOrEqual(301);
         await expect(lists.nth(l).locator('[aria-expanded=true]')).toHaveCount(1);
         await expect(rows.nth(k)).toHaveAttribute('aria-expanded', 'true');
         await expect(lists.nth(l).locator('.pk-ra:visible')).toHaveCount(1);

@@ -95,16 +95,25 @@ for (const { id } of industries) {
     await page.locator('.or-m button').nth(4).click();
     await expect(page.locator('.or-g .on h3')).toHaveText(c.systems.items[4].name);
     await page.locator('.mv .rk-sw button').nth(1).click();
-    await expect(page.locator('.mv li p:visible')).toHaveText(c.start.steps.map((x) => x.text[1]));
-    // founders: the next card comes up, and a swipe to the right brings the first one back
-    await page.locator('.fk-x').click();
-    await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[1].need}”`);
-    const card = (await page.locator('.fk li.on').boundingBox())!;
-    await page.mouse.move(card.x + 60, card.y + 60);
-    await page.mouse.down();
-    await page.mouse.move(card.x + 260, card.y + 60, { steps: 5 });
-    await page.mouse.up();
-    await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[0].need}”`);
+    // the four steps are rows on a phone: the open one shows its text, and each other one opens with a tap
+    for (const [k, step] of c.start.steps.entries()) {
+      if (k) await page.locator('.mv li .sf-b').nth(k).click();
+      await expect(page.locator('.mv li.sf-on p:visible')).toHaveText(step.text[1]);
+    }
+    if (c.founders) {
+      // founders: the next card comes up, and a swipe to the right brings the first one back
+      await page.locator('.fk-x').click();
+      await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[1].need}”`);
+      const card = (await page.locator('.fk li.on').boundingBox())!;
+      await page.mouse.move(card.x + 60, card.y + 60);
+      await page.mouse.down();
+      await page.mouse.move(card.x + 260, card.y + 60, { steps: 5 });
+      await page.mouse.up();
+      await expect(page.locator('.fk li.on h4')).toHaveText(`“${c.founders.needs[0].need}”`);
+    } else await expect(page.locator('#founders, .abd-l a[href="#founders"]')).toHaveCount(0);
+    // the link in an open software box leads to the enquiry form, because phones have no closing section
+    await page.locator('#rk-bento article.t').first().click();
+    await expect(page.locator('a:visible', { hasText: 'Talk to us about this' }).first()).toHaveAttribute('href', '/contact');
     await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
     await expect(page.locator('#faq .fq-i')).toHaveCount(c.faq.questions.length);
   });

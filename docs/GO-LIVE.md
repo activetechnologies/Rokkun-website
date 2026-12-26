@@ -28,6 +28,8 @@ Nothing below happens before Akshay has reviewed staging and said go.
 7. Check: the pages open, no `noindex`, robots.txt and the sitemap, the redirects, a real enquiry, a white paper, email still arriving.
 8. Google Search Console and Bing Webmaster Tools: submit the sitemap.
 
+Changes to Careers have an order of their own the first time: [CAREERS.md](CAREERS.md), "The order of the first release".
+
 ## The way back
 
 - A bad change on the new site: Cloudflare, `rokkun-website-live`, Deployments, roll back to the version before.

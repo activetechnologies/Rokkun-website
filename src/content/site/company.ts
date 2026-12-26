@@ -8,13 +8,15 @@ export const facts = {
   foundedYear: { value: 2008, open: false, note: '"Since 2008" everywhere, and "19+ years" or "19 years" where a number is given (Akshay, 25 Dec 2026).' } as Fact<number>,
   teamSize: { value: '100+', open: false } as Fact<string>,
   officeAddresses: { value: 'India, United Kingdom, United States', open: false } as Fact<string>,
-  jobOpenings: { value: 'Sample roles', open: false, note: 'Careers goes live with the roles in careers-data as they are (Akshay, 25 Dec 2026). A panel in Deskmate to manage them comes next.' } as Fact<string>,
+  jobOpenings: { value: 'Kept in Deskmate', open: false, note: 'The roles on Careers are written and closed in Deskmate, Jobs (docs/CAREERS.md).' } as Fact<string>,
   legalText: { value: 'Published', open: false, note: 'Akshay approved publishing the privacy policy and terms without a lawyer\'s review (25 Dec 2026). A review is still advised.' } as Fact<string>,
 };
 
 export const company = {
   name: 'Rokkun',
   legalName: 'Rokkun Systems Private Limited',
+  /** The name before Rokkun. Older listings still carry it, so search engines and AI assistants need to know that it is the same company. */
+  formerName: 'Tech Active',
   url: 'https://rokkun.io',
   phone: '+919886873001',
   phoneDisplay: '+91 98868 73001',

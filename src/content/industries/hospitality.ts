@@ -14,7 +14,6 @@ export const hospitality: IndustryContent = {
   },
   problem: {
     heading: 'Routine work keeps your team away from the guests they serve.',
-    intro: 'These are the everyday tasks that slow each of your teams down today. Next to each one you can see the part that AI can take over, and what your own people still do.',
     cards: [
       {
         title: 'Housekeeping',
@@ -197,7 +196,7 @@ export const hospitality: IndustryContent = {
           },
           {
             name: 'Guest reviews',
-            headline: 'Learn from every review, not only the angry ones',
+            headline: 'Learn from every review, the happy ones too',
             today: 'Reviews are spread over several sites and languages. A manager answers a few at the end of the week. The same complaint about slow breakfast appears for months before anyone counts it.',
             build: 'AI that reads every review, in any language, and finds the pattern.',
             steps: [

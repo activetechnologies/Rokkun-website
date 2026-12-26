@@ -1,14 +1,14 @@
 /* how-we-work · mobile: small pieces the sections share. */
 import type { ReactNode } from 'react';
 
-export function Head({ label, title, intro }: { label: string; title: string; intro: string }) {
+export function Head({ label, title, intro }: { label: string; title: string; intro?: string }) {
   return (
     <div className="ab-head st-head" data-rv="">
       <div>
         <span className="ab-k eb">{label}</span>
         <h2 className="ab-h2 h2">{title}</h2>
       </div>
-      <p className="ab-intro st-lead">{intro}</p>
+      {intro && <p className="ab-intro st-lead">{intro}</p>}
     </div>
   );
 }

@@ -6,7 +6,7 @@
   /* Rokkun MOVE: one card, one step at a time. The letters choose; the button under the card names the next step */
   const ent = document.querySelector('.ent'), list = ent && ent.querySelector('.mwc');
   if (list) {
-    const steps = [...list.children], tabs = [...ent.querySelectorAll('.mwn button')], next = ent.querySelector('.mwx'), words = next.querySelector('span'), name = next.querySelector('b');
+    const steps = [...list.children], tabs = [...ent.querySelectorAll('.mwn button')], next = ent.querySelector('.mwx'), words = next.querySelector('.btn-lb span'), name = next.querySelector('em');
     const ahead = words.textContent.trim(), back = next.dataset.last, names = tabs.map(t => t.querySelector('b').textContent.trim() + t.lastChild.textContent.trim());
     let now = 0;
     const show = (k, move) => {
@@ -45,11 +45,11 @@
       heads = part.map(p => p.head.offsetHeight); body = Math.max(...part.map(p => p.body.offsetHeight));
       sheets.forEach((s, k) => s.style.height = heads[k] + body + 200 + 'px'); /* 200 more than is seen: a sheet that is still arriving leaves no gap */ tr.style.height = heads.reduce((a, h) => a + h, body) + 'px'; place();
     };
-    sheets.forEach((s, k) => s.addEventListener('click', () => {
-      if (!phone.matches || k === open) return; open = k;
+    sheets.forEach((s, k) => s.addEventListener('click', e => {
+      if (!phone.matches || k === open) return;
+      if (!e.target.closest('button')) return part[k].btn.click(); /* beside the words: the same tap. How the sheets slide: ds/st-rows.js */
+      open = k;
       part.forEach((p, i) => { p.s.classList.toggle('on', i === k); p.btn.setAttribute('aria-expanded', i === k); }); place();
-      /* the chosen sheet may end up behind the header: the page follows it */
-      const y = tr.getBoundingClientRect().top + top(k), min = 80; if (y < min) RK.glide(y - min);
     }));
     measure(); document.fonts.ready.then(measure); phone.addEventListener('change', measure);
     /* only a new width matters: the browser's address bar changes the height while people scroll */

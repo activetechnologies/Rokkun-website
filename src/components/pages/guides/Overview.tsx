@@ -1,7 +1,8 @@
 /* The Guides page: banner, then three filters and the guides, one per row: words and button left, a piece of the guide right (Peek.tsx). js/pages/guides/03-cover.js filters them
-   and shows six at a time; without it every guide stands in the page. */
+   and shows one page of them at a time; without it every guide stands in the page. */
 import { guides, overview as c, type GuideCard } from '@/content/guides';
 import Arrow from '@/components/pages/contact/single/Arrow';
+import Pages from '@/components/shared/Pages';
 import { href } from '@/lib/href';
 import Enquiry from './Enquiry';
 import Peek from './Peek';
@@ -52,7 +53,7 @@ export default function Overview() {
           </div>
           <div className="gl-now"><p role="status" data-many={l.shown} data-one={l.one}>{l.shown.replace('{n}', String(c.items.length))}</p><button type="button" hidden><span>{l.clear}</span></button></div>
           <ul className="gl-list">{c.items.map((x) => <Guide key={x.slug} x={x} />)}</ul>
-          <nav className="gl-pages" aria-label={l.pages} data-previous={l.previous} data-next={l.next} data-page={l.page} data-page-of={l.pageOf} data-range={l.range} data-range-one={l.rangeOne} hidden />
+          <Pages label={l.pages} range={l.range} rangeOne={l.rangeOne} />
         </div>
       </section>
       <Enquiry c={c.enquiry} guide={c.hero.eyebrow} need="" service />

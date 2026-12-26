@@ -12,8 +12,6 @@ export default function Faq() {
           </span>
           <h2 className="h2 kt">{c.faq.beforeYouBuildA}
           </h2>
-          <p className="ld rv st-lead">{c.faq.straightAnswersToWhat}
-          </p>
         </div>{" "}
         <div className="fc rv" id="fc">{" "}
           <div className="xp fc-x">

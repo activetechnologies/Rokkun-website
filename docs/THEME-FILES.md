@@ -8,7 +8,8 @@ For whoever builds a page. What a page must look like is in [STYLE.md](STYLE.md)
    `assets/ds/st-nav.js` and `st-menu.js` (header and menu), and closes the footer with the large wordmark.
 2. At the end of the plan's body add `ds/st-inner.css`: square corners, white sections, headline sizes, blue lines, Why Rokkun, the
    questions, the white paper row and the next step, the same on every inner page. Then the shared pieces the page uses, each with
-   its own files: `st-drift.css` (banner), `st-move` (MOVE steps), `st-phases`, `st-picker`, `st-paper.css`, `st-mosaic.js` (next step).
+   its own files: `st-drift.css` (banner), `st-move` (MOVE steps), `st-phases`, `st-picker`, `st-paper.css`, `st-pages`
+   (page numbers under a long list, with `src/components/shared/Pages.tsx`; its script stands before the page's own), `st-mosaic.js` (next step).
 3. What we do: use `src/components/shared/StudioTabs.tsx` with `ds/st-tabs.css` and `ds/st-tabs.js`, inside a section with the class
    `st-core` (the sky gradient). The page brings its words and one picture per tab: `Ranking`, `Steps` or `Base`.
 4. Two more shared files, last, after the page's own `studio.css`: `ds/st-lead.css` (put the class `st-lead` on every lead line and `st-head` on

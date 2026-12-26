@@ -24,7 +24,6 @@ export const content = {
     problem: {
       whereStartupsGetStuck: "Where startups get stuck",
       aIMadeAttacksCheap: "AI has made attacks cheap, and security reviews have got harder.",
-      mostFoundersAndCTOs: "Most founders and CTOs come to us in one of four situations, and each one needs a different kind of help. See which of these sounds most like where you are right now.",
       theBigDealWaits: "The big deal waits on security",
       aLargeCustomerAsks: "A large customer asks for SOC 2, a recent pen test and how your AI uses their data. Nobody has the answers ready.",
       whereWeStart: "Where we start",
@@ -50,8 +49,8 @@ export const content = {
     },
     attack: {
       howAttacksWorkNow: "How attacks work now",
-      aIMadeEveryStep: "AI has made every single step of an attack much cheaper.",
-      attackersNoLongerNeed: "Attackers no longer need a reason to pick you, because trying costs them so little. Pick a step below to see what changed with AI, and what we would put in the way of it.",
+      aIMadeEveryStep: "How AI makes each step of an attack cheaper for attackers.",
+      attackersNoLongerNeed: "Attackers no longer need a reason to pick you, because trying costs them so little.",
       anAttackStepBy: "An attack, step by step",
       findAWayIn: "Find a way in",
       trickAPerson: "Trick a person",
@@ -129,7 +128,7 @@ export const content = {
     redteam: {
       aIRedTeaming: "AI red teaming",
       whatYourAIDoes: "What your AI does when someone tries to break it.",
-      weAttackYourAI: "We attack your AI features the way a user with bad intent would, before release and on every release after. Pick an attack and see the reply with and without guardrails.",
+      weAttackYourAI: "We attack your AI features the way a user with bad intent would, before release and on every release after.",
       attacks: "Attacks",
       instructionsHiddenInA: "Instructions hidden in a document",
       promptInjection: "Prompt injection",
@@ -329,7 +328,7 @@ export const content = {
     cases: {
       caseStudies: "Case studies",
       title: "Startups that have security built into the products they sell.",
-      intro: "Three projects, told without the client’s name. We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
+      intro: "We work with startups in [health and fitness](industry-healthcare#founders), [fintech](industry-fintech#founders), [real estate](industry-real-estate#founders), logistics and supply chain, and also in [hospitality](industry-hospitality#founders).",
     },
     rokkun: {
       whyRokkun: "Why Rokkun",
@@ -344,7 +343,7 @@ export const content = {
       codePoliciesEvidenceAnd: "Code, policies, evidence and runbooks live in your accounts. Signed contract to first standup in five business days.",
       s19: "19",
       yrs: "yrs",
-      softwareAndDataEngineering: "software and data engineering",
+      softwareAndDataEngineering: "of client success",
       s100: "100",
       engineers40InAI: "engineers, 40+ in AI",
       s37: "37",
@@ -368,7 +367,6 @@ export const content = {
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
       beforeYouBringIn: "Before you bring in a security partner.",
-      straightAnswersToWhat: "Straight answers to what leaders ask before they commit.",
       theRightFitWhen: "The right fit when",
       youAreSellingTo: "You are selling to larger customers, or about to",
       youShipAIFeatures: "You ship AI features or agents that touch customer data",
