@@ -1,6 +1,6 @@
 /* ai-strategy: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/ai-strategy.ts. */
 import { content, leaders, measurePhases as mp, movePlace, offerTabs, startingPoints } from '@/content/pages/ai-strategy';
-import { Cross, Deck, Dock, Go, Head, Hero, MoveCard, Offer, Drawers, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import { Deck, Dock, Go, Head, Hero, MoveCard, Offer, Drawers, Rows, Section, Sheets, Swap, Tick, Ticks, Why } from '@/components/phone/kit';
 import Faq from './Faq';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { moveWords } from '@/content/site/move-steps';
@@ -82,7 +82,7 @@ function Engagement() {
       </div>
       <Rows items={[{ q: e.whatItIsNot, a: (
         <ul className="pk-ul">
-          {[[h.aStrategyDeck, h.everyRecommendationIsCosted], [h.vendorLedAdvice, h.weRecommendWhatFits], [h.aBuildInDisguise, h.engineeringStartsOnlyWhen]].map(([t, x]) => <li key={t}><Cross /><span><b>{t}</b><br />{x}</span></li>)}
+          {[[h.aStrategyDeck, h.everyRecommendationIsCosted], [h.vendorLedAdvice, h.weRecommendWhatFits], [h.aBuildInDisguise, h.engineeringStartsOnlyWhen]].map(([t, x]) => <li key={t}><Tick /><span><b>{t}</b><br />{x}</span></li>)}
         </ul>
       ) }]} />
     </Section>

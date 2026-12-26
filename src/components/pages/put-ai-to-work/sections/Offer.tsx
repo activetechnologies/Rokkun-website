@@ -85,7 +85,7 @@ export default function Offer({ v }: { v: Layout }) {
   return (
     <section className="sec st-core" id="offer">
       <div className="wrap">
-        <div className="head st-head">
+        <div className="head st-head" data-short="">
           <div>
             <p className="eb" data-rv="">{b.whatWeDo}</p>
             <h2 className="h2" data-rv="">{b.everyKindOfAI}</h2>
