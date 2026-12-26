@@ -53,6 +53,24 @@ for (const s of screens) test.describe(s.name, () => {
   });
 });
 
+/** docs/STYLE.md: "An arrow up in its square: a drawer comes up." */
+test('the row that opens the drawer has the arrow up in its square', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  let seen = 0;
+  for (const p of withFaq.filter((x) => /class="faq-m"/.test(fs.readFileSync(html(x)!, 'utf8')))) {
+    await page.goto(p);
+    const mark = await page.locator('.faq-m i').evaluate((i) => {
+      const c = getComputedStyle(i), a = getComputedStyle(i, '::before');
+      return { square: `${c.width} ${c.height}`, tint: c.backgroundColor, arrow: a.width, 'only one mark': getComputedStyle(i, '::after').content, 'from the middle': Math.round(parseFloat(a.left) + 4.5 + .8 - i.clientWidth / 2) };
+    });
+    expect.soft(mark, p).toEqual({ square: '36px 36px', tint: 'rgb(234, 240, 255)', arrow: '9px', 'only one mark': 'none', 'from the middle': 0 });
+    seen++;
+  }
+  expect(seen).toBeGreaterThan(0);
+  await page.close();
+});
+
 test('a question has its own address, also when it stands in the drawer', async ({ browser }) => {
   for (const s of [screens[0], screens[2]]) {
     const page = await browser.newPage({ viewport: { width: s.width, height: s.height }, isMobile: s.width < 981, hasTouch: s.width < 981, reducedMotion: 'reduce' });
