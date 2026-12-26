@@ -28,6 +28,8 @@ export interface HowWeWorkProps {
   grey?: boolean;
   eyebrow: string;
   title: string;
+  /** A headline that Akshay approved shorter than two full lines (docs/STYLE.md, Line breaks). */
+  short?: boolean;
   intro: ReactNode;
   ownLabel: string;
   steps: HowStep[];
@@ -69,7 +71,7 @@ export function HowWeWorkDesktop({ children, ...p }: HowWeWorkProps & { children
     <section className={p.grey ? 'sec grey rkh' : 'sec rkh'} id={p.id}>
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
-        <div className={p.under ? 'qhead st-head rkh-hd' : 'qhead rkh-hd'}>
+        <div className={p.under ? 'qhead st-head rkh-hd' : 'qhead rkh-hd'} data-short={p.short ? '' : undefined}>
           <div>
             <p className="eb" data-rv="">{p.eyebrow}</p>
             <h2 className="h2" data-rv="">{p.title}</h2>

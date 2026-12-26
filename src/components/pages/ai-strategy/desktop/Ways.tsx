@@ -8,7 +8,7 @@ export default function Ways() {
     <section className="sec" id="ways">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head st-head">{" "}
+        <div className="head st-head" data-short="">{" "}
           <div>
             <p className="eb" data-rv="">{c.situations.whereLeadersStart}
             </p>

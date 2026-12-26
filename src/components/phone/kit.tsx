@@ -11,7 +11,6 @@ import { phoneWords as w } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
 export const Tick = () => <i className="pk-tk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg></i>;
-export const Cross = () => <i className="pk-tk no" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.4 3.4l5.2 5.2M8.6 3.4l-5.2 5.2" /></svg></i>;
 
 export function Go({ to, children, className = '', step }: { to: string; children: ReactNode; className?: string; /** opens this item of the deck it points to */ step?: number }) {
   return <a className={`pk-go ${className}`} href={to} data-step-to={step}><span>{children}</span> <b aria-hidden="true">{to.startsWith('#') ? '↓' : '→'}</b></a>;
@@ -93,7 +92,7 @@ export function Deck({ label, items, look, tone = 'white', next = true, start = 
   );
 }
 
-/** The homepage's MOVE card with the page's own step open first: the section "Where this fits" of the four MOVE pages. */
+/** The homepage's MOVE card with the page's own step open first: the section "Rokkun MOVE™" of the four MOVE pages. */
 export function MoveCard({ place }: { place: MovePlace }) {
   return (
     <Section id="move">
