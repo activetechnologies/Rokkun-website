@@ -21,7 +21,7 @@ html .B .sta .trl .trh{font-size:28px}
 /* spacing: section edges 96 (64 below 981px), whatever the height of the window; heading to content 48 (32); inside boxes 32 / 24 / 24 */
 @media (min-width:981px){html .B .ent .mwi{padding-left:32px;padding-right:32px;padding-top:32px}
 html .B .sta :is(.trn,.trl){left:32px}
-html .B .sta .trl{width:648px}
+/* never wider than its tile, or the third point is cut off on windows of 981 to 1080px */ html .B .sta .trl{width:min(648px,calc((100vw - 2*var(--px))*.66666 - 68px))}
 html .B :is(.say .gr>ul,.why .fx) li.li,html .B :is(.say,.why) :is(.gr>ul,.fx)>li{padding-inline:32px}
 html .B .cs .tx .tl{padding-bottom:32px}}
 @media (min-width:1160px){html .B .say .gr>ul{width:min(1080px,100% - 72px)}}

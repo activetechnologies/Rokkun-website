@@ -35,7 +35,8 @@
 .mwc svg{top:24px;right:24px;bottom:auto;height:48px}
 .B .mwc h3{font-size:28px}}
 @media (min-width:981px) and (max-width:1160px){.mst{grid-template-columns:minmax(0,1fr) 500px;gap:32px}
-.B .ent .mh h2{font-size:42px}}
+.B .ent .mh h2{font-size:42px}
+.mwc svg{height:40px}}
 /* held in place while the sheets slide */
 @media (min-width:981px) and (min-height:600px) and (prefers-reduced-motion:no-preference){/* --i: the space inside the held window, which shrinks on short windows; the section adds the rest above and below, so it always has the full --s */.B>section.ent.ent{--i:clamp(24px,calc((100svh - 600px)*.2),96px);box-sizing:content-box;height:calc(100svh - var(--hd) + 150svh);padding-block:calc(var(--s) - var(--i))!important}
 .mst{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));padding-block:var(--i);align-content:center;grid-template-rows:minmax(0,720px)}
