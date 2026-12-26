@@ -286,8 +286,8 @@ How it is made and how a page gets it: [THEME-FILES.md](THEME-FILES.md).
 | Banner of an inner page | pale cream, turning to apricot | strong blue `#162F7A`, turning to `#1B3C9C`. Never a blue close to the page's own, and never teal, violet, plum or graphite |
 | The deep blue hero, with its white button | | the same in both |
 
-- **Never tell Safari `color-scheme: light only`,** neither on the page nor on the header (Akshay's test on an iPhone, 26 Dec 2026). On a phone set to dark that shows the site
-  in its light theme, the page's text then stands above the header, behind the clock. Other browsers still get it, so Chrome on Android does not darken the site by itself. `PageShell` sets both.
+- Safari can darken a site by itself (Adaptive Dark Mode, Safari 27.3). `PageShell` tells it not to: a page with our dark theme shows ours,
+  every other page stays light until it has one. Plain `color-scheme:light` does not stop it, only `light only` does.
 - What is open or chosen is lighter than what surrounds it, never darker.
 - Yellow stays a bright accent in a picture. It is never a large dark tint or a glow: on dark blue it turns brown.
 - Words on a yellow label stay navy. White words on a blue blend: the blend keeps its strong blues (`#143DB2` to `#386AF8`).

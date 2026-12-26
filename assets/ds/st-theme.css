@@ -9,7 +9,7 @@ html body :is(.btn,.rk-gt,.nx-btn) :is(i,b,.b-ar){background:#fff!important;colo
 html body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible) .btn-lb{color:#143DB2!important}html body :is(.btn,.rk-gt,.nx-btn):is(:hover,:focus-visible) :is(i,b,.b-ar){background:#2456DE!important;color:#fff!important}
 /* the scrolled header is solid, never glass: an iPhone (iOS 26 and later) draws the page behind the clock and the battery, and continues the header up there only if it has a plain
    background colour and no backdrop-filter. With the glass the page's text showed above the header (Akshay, 26 Dec 2026). Inside the shadow root: st-nav.js, dark: st-dark.js */
-html body #rk-hd.rk-hd.rk-sc{background:#fff!important}
+html body #rk-hd.rk-hd.rk-sc{background:#fff!important;box-shadow:0 -120px 0 #fff} /* the shadow is the same white above the header, where a browser shows that part of the page */
 /* light is set up like dark: html and body have the same plain colour, and so has the bar colour in PageShell.tsx (Akshay, 26 Dec 2026: in Safari dark mode was right and light mode was not) */
 html:root:not([data-theme=dark]){background:#fff!important}
 /* the end of the page: a browser that bounces shows the page's own colour below the footer, in one flat tone. The footer's colours therefore

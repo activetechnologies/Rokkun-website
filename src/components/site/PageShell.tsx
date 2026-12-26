@@ -71,10 +71,9 @@ const DARK = (css: string) => `(function(){var e=document.documentElement,c;try{
 window.RKT={css:'${css}',words:${JSON.stringify(themeSwitch)}};
 if(c?c==='dark':matchMedia('(prefers-color-scheme:dark)').matches){e.setAttribute('data-theme','dark');document.write('<link rel="stylesheet" id="rk-dark" href="${css}">')}})();`;
 
-/** Browsers other than Safari: "light only" keeps Chrome on Android from darkening the light theme by itself.
- *  Safari must not read it, neither on the page nor on the header: on an iPhone set to dark, the page's text then shows above the header,
- *  behind the clock (Akshay's step by step test on an iPhone, 26 Dec 2026). The pages' own `color-scheme:light` and the header's `light only` are taken back here. */
-const SCHEME = 'html:root{color-scheme:normal}html:root[data-theme=dark]{color-scheme:dark}#rk-hd{color-scheme:inherit}@supports not (font:-apple-system-body){html:root:not([data-theme=dark]){color-scheme:light only}}';
+/** Safari can darken a site by itself ("Adaptive Dark Mode", Safari 27.3). It leaves alone a page that has a dark theme or says "light only".
+ *  Every page says so here; the pages' own `color-scheme:light` is weaker and would not stop it. */
+const SCHEME = 'html:root{color-scheme:light only}';
 
 function headItem(it: HeadItem, i: number) {
   switch (it.kind) {
@@ -131,9 +130,9 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <title>{meta.title}</title>
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content={plan.dark ? 'light dark' : 'light only'} />
         <style dangerouslySetInnerHTML={{ __html: SCHEME }} />
         <meta name="theme-color" content="#ffffff" />
-        {!IS_PRODUCTION && <script src={asset('js/site/safari-check.js')} />}
         {IS_PRODUCTION
           ? <meta name="robots" content="index, follow" />
           : <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />}

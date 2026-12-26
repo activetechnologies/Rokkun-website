@@ -39,21 +39,3 @@ test('light and dark are set up alike: page, body and the browser bar share one 
     await context.close();
   }
 });
-
-/* The rules a browser other than Safari reads are taken out of the page, so this sees what Safari sees. */
-test('Safari is never told "light only", which shows the text above the header on a phone set to dark', async ({ browser }) => {
-  for (const colorScheme of ['light', 'dark'] as const) for (const path of ['/', '/ai-transformation/ai-strategy', '/insights/guides', '/contact']) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme, reducedMotion: 'reduce' });
-    await context.addInitScript(() => localStorage.setItem('rk-theme', 'light'));
-    const page = await context.newPage();
-    await page.route((u) => u.pathname === path, async (route) => {
-      const answer = await route.fetch(), body = await answer.text();
-      expect(body).toContain('@supports not (font:-apple-system-body)');
-      await route.fulfill({ response: answer, body: body.replace(/@supports not \(font:-apple-system-body\)\{[^}]*\}\}/, '') });
-    });
-    await page.goto(path);
-    await expect(page.locator('meta[name=color-scheme]')).toHaveCount(0);
-    for (const part of ['html', '#rk-hd']) await expect(page.locator(part), `${path} ${part}`).toHaveCSS('color-scheme', 'normal');
-    await context.close();
-  }
-});
