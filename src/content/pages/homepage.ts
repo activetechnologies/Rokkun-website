@@ -117,7 +117,7 @@ export const content = {
       largeEnoughToCarry: "Big enough to own the outcome. Small enough to care.",
       seeHowWeWork: "See how we work",
       theRightProblemFirst: "R&D built into delivery.",
-      weAgreeWhatIs: "We prototype and benchmark emerging technologies.",
+      weAgreeWhatIs: "We prototype and benchmark emerging technologies, then bring what works into your project.",
       secureByDefault: "AI is a systems discipline.",
       yourDataNeverTrains: "Context engineering, orchestration, evaluations, guardrails and observability — built as one.",
       engineeringUnderTheHood: "Velocity without shortcuts.",
