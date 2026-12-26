@@ -16,9 +16,7 @@ export default function Hx() {
         </h1>{" "}
         <div className="hrow">
           <div>
-            <p className="hx-lead">{c.hx.fromTheBusinessCase}{" "}
-              <b>{c.hx.engineeredToRunIn}
-              </b>
+            <p className="hx-lead">{c.hx.fromTheBusinessCase}
             </p>
             <a className="btn lt" href={href('contact')}>
               <span className="btn-lb">{c.hx.discussYourProject}
