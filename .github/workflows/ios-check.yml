@@ -9,14 +9,16 @@ jobs:
   ios:
     strategy: { fail-fast: false, matrix: { os: [macos-26], part: [1, 2] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: |
           xcrun simctl list runtimes | tail -5
           xcrun simctl list devices available | grep -E "iPhone|--" | head -40
           sudo safaridriver --enable || true
-          node tools/ios-check/run.mjs ${{ matrix.part }}
+          curl -s -o /dev/null -w 'PREVIEW %{http_code}\n' https://claude-project-thread-wujx06-rokkun-website.tech-active-solutions-india-pvt-ltd.workers.dev/
+          curl -s https://claude-project-thread-wujx06-rokkun-website.tech-active-solutions-india-pvt-ltd.workers.dev/ | grep -oE '18-phone\.[0-9a-f]+' || true
+          perl -e 'alarm 780; exec @ARGV' node tools/ios-check/run.mjs ${{ matrix.part }}
       - if: always()
         run: |
           pip3 install --break-system-packages -q pillow || true

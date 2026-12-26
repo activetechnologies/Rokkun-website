@@ -1,18 +1,38 @@
 [
  {
   "part": 1,
-  "name": "main",
+  "name": "1old",
   "url": "https://rokkun-website.tech-active-solutions-india-pvt-ltd.workers.dev/",
   "sel": ".hero .w",
   "kinds": [
-   "none",
-   "yes"
+   "yes",
+   "none"
+  ]
+ },
+ {
+  "part": 1,
+  "name": "2new",
+  "url": "https://claude-project-thread-wujx06-rokkun-website.tech-active-solutions-india-pvt-ltd.workers.dev/",
+  "sel": ".hero .w",
+  "kinds": [
+   "yes",
+   "none"
   ]
  },
  {
   "part": 2,
-  "name": "main",
+  "name": "1old",
   "url": "https://rokkun-website.tech-active-solutions-india-pvt-ltd.workers.dev/",
+  "sel": ".hero .w",
+  "kinds": [
+   "no",
+   "choose"
+  ]
+ },
+ {
+  "part": 2,
+  "name": "2new",
+  "url": "https://claude-project-thread-wujx06-rokkun-website.tech-active-solutions-india-pvt-ltd.workers.dev/",
   "sel": ".hero .w",
   "kinds": [
    "no",
