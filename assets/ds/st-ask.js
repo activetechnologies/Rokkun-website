@@ -111,9 +111,9 @@ function form(box, roll) {
     f.again(); if (a && a.dataset.sendNumbers) f.send(a);
     pop.open(a);
   };
-  document.querySelectorAll('a[href="#enquiry"]').forEach(a => a.setAttribute('aria-haspopup', 'dialog'));
+  document.querySelectorAll('a[href$="#enquiry"]').forEach(a => a.setAttribute('aria-haspopup', 'dialog'));
   document.addEventListener('click', e => {
-    const a = e.target.closest(':is(.dk,.abd,.pk-dock) a.btn[href="/contact"],a[href="#enquiry"]');
+    const a = e.target.closest(':is(.dk,.abd,.pk-dock) a.btn[href="/contact"],a[href$="#enquiry"]');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     a.setAttribute('aria-haspopup', 'dialog'); open(a);
