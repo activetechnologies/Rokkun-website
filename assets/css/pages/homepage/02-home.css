@@ -20,7 +20,8 @@
 .say,.ent,.sta,.end{position:relative;background:#fff}
 .B>section:is(.say,.ent,.sta,.qs,.why,.ins,.end)::after{content:"";position:absolute;z-index:3;pointer-events:none;top:0;height:1px;left:calc(50% - 576px);width:1152px;background:var(--ln)}
 /* hero */
-.B .hero{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:calc(var(--hd) + 16px) 0 32px}
+/* as tall as the screen with the browser's bars folded away (lvh): with svh the next section showed under the banner on an iPhone (Akshay, 26 Dec 2026) */
+.B .hero{min-height:100vh;min-height:100lvh;display:grid;align-items:center;padding:calc(var(--hd) + 16px) 0 32px}
 .hero .k,.B .rate,.B .rate b,.B .rate span{color:#fff}
 .B h1{color:#fff;font-size:clamp(44px,min(6.6vw,11vh),92px);line-height:1.02;letter-spacing:-.042em;text-wrap:initial;margin-left:-.04em}
 .B h1 span{display:block}
@@ -297,7 +298,9 @@ details>div{padding:0 14px 20px}}
 @keyframes sgm{from{transform:translate3d(1440px,0,0)}to{transform:translate3d(-160px,0,0)}}
 @media (prefers-reduced-motion:reduce){.sg-m{overflow-x:auto}}
 /* hero, as on the staging homepage: headline low on the screen, a line under it, then the text with the button and the rating */
-.B .hero{align-items:end;padding:calc(var(--hd) + clamp(24px,5vh,72px)) 0 clamp(40px,11vh,120px);background-image:linear-gradient(115deg,#172C50,#143DB2 45%,#386AF8 80%,#7FD0D8)}
+@supports (height:100lvh){.B .hero.hero{--bars:calc(100lvh - 100svh)}}
+/* --bars: the height of the browser's bars, so the words stay above them on arrival; 0 on a computer */
+.B .hero{--bars:0px;align-items:end;padding:calc(var(--hd) + clamp(24px,5vh,72px)) 0 calc(clamp(40px,11vh,120px) + var(--bars));background-image:linear-gradient(115deg,#172C50,#143DB2 45%,#386AF8 80%,#7FD0D8)}
 .B .hero h1{font-size:clamp(44px,min(6.6vw,10.4vh),92px);letter-spacing:-.03em;margin:0 0 clamp(24px,4.4vh,48px)}
 .hrow{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:40px;align-items:end;padding-top:28px;border-top:1px solid rgba(255,255,255,.28)}
 .B .rate{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;margin:0}

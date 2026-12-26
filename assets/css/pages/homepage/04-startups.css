@@ -19,7 +19,7 @@
 .trt.on .tra{opacity:0}
 @media (min-width:981px){.B>section.sta.sta{padding-block:var(--s)!important}
 .B .sta .sx{padding-block:0 var(--h)}
-/* the tiles follow the window height; the space around them never does */.B>section.sta.sta{--air:calc(2*clamp(24px,calc((100svh - 600px)*.2),96px) + clamp(24px,calc((100svh - 560px)*.13),48px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:calc(100svh - var(--hd) + 2*var(--s) + var(--h) - var(--air))}
+/* the tiles follow the window height; the space around them never does */.B>section.sta.sta{--tl:60px;--air:calc(2*clamp(24px,calc((100svh - 600px)*.2),96px) + clamp(24px,calc((100svh - 560px)*.13),48px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:calc(100svh - var(--hd) + 2*var(--s) + var(--h) - var(--air) + var(--tl))}
 .B .sta .sx{flex:none}
 .tr{flex:1 1 352px;min-height:352px;max-height:640px}
 .trt{position:absolute;left:0;top:0;width:calc(66.666% - var(--g)/2);height:100%;z-index:2;transition:left .6s var(--M) .28s,width .6s var(--M) .28s,top .55s var(--M) .08s,height .55s var(--M) .08s}
@@ -57,3 +57,5 @@
 .tr li{padding:12px 0}}
 @keyframes tr-in{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.tr *,.trt{transition:none!important;animation:none!important}}
+/* the trust line closes the section, once, under all three tiles (Akshay, 26 Dec 2026). --tl above is its room (32px and one line), so the tiles keep their height */
+html .B .sta .st-trust{flex:none;width:min(1080px,100% - 2*var(--px));max-width:none;margin:32px auto 0}

@@ -40,8 +40,6 @@ export default function Why() {
           <li style={{ "--n": "1" }}>
             <h3>
               <span>{c.why.secureByDefault}
-              </span>{" "}
-              <span>{c.why.sovereignByDesign}
               </span>
             </h3>
             <p>{c.why.yourDataNeverTrains}
