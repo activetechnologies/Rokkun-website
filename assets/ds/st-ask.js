@@ -107,30 +107,26 @@ function form(box, roll) {
     /* The change itself is made at once, because the iPhone looks at the moment of the focus where the field stands. Only then, before the next picture
        is drawn, everything is put back to where it was seen and glides to its new place */
     const panel = root.querySelector('.rk-pop-p'), inner = root.querySelector('.gd-enq-f'), msg = root.querySelector('#gdMsg');
-    const spots = high => {
-      const top = n => n ? n.getBoundingClientRect().top : 0, go = [...root.querySelectorAll('.gd-go')].find(n => n.offsetParent), high0 = msg.offsetHeight;
-      if (high) msg.style.height = msg.style.minHeight = high + 'px'; /* the button as it stands below the text box in its old height */
-      const o = { panel: top(panel), inner: top(inner), go: top(go && go.querySelector('.btn')), high: high0, on: go };
-      msg.style.height = msg.style.minHeight = '';
-      return o;
+    const spots = () => {
+      const top = n => n ? n.getBoundingClientRect().top : 0, go = [...root.querySelectorAll('.gd-go')].find(n => n.offsetParent);
+      return { panel: top(panel), inner: top(inner), go: top(go && go.querySelector('.btn')), on: go };
     };
+    /* Only positions are animated: a phone moves those smoothly while it is busy opening the keyboard. A height or a margin would stutter there.
+       It starts softly and a moment late (hold), so that the work of the keyboard does not swallow the first part. The curve is that of the accordions */
+    const still = () => { for (const a of runs) a.cancel(); runs = []; panel.style.boxShadow = roll.style.marginBottom = ''; };
     const glide = change => {
       if (calm) { change(); return; }
       const first = !was;
-      if (first) { was = spots(); for (const a of runs) a.cancel(); runs = []; }
+      if (first) { was = spots(); still(); }
       change();
       if (first) requestAnimationFrame(() => {
-        const a = was, b = spots(a.high), by = a.panel - b.panel, on = a.inner - b.inner - by, go = a.on === b.on ? a.go - b.go - on - by : 0; was = null;
-        const run = (n, from, to) => runs.push(n.animate([from, to], { duration: 460, easing: 'cubic-bezier(.32,.72,0,1)' })); /* the drawer's own movement, ds/rk-pop.css */
-        const move = (n, y) => { if (n && Math.abs(y) > 1) run(n, { transform: `translateY(${y}px)` }, { transform: 'none' }); };
-        if (by < -1) { /* on the way down the drawer is shorter already: its colour goes on below it */
-          const fill = `0 ${-by}px 0 ${getComputedStyle(panel).backgroundColor}`; run(panel, { transform: `translateY(${by}px)`, boxShadow: fill }, { transform: 'none', boxShadow: fill });
-        } else move(panel, by);
-        move(inner, on); move(b.on, go);
-        if (by > 1 && !roll.scrollTop) { /* on the way up the button is still where the keyboard is about to be: do not cut it off */
-          const cut = parseFloat(getComputedStyle(roll).marginBottom); run(roll, { marginBottom: Math.max(0, cut - 1.5 * by) + 'px' }, { marginBottom: cut + 'px' });
-        }
-        if (a.high && b.high && a.high !== b.high) run(msg, { height: a.high + 'px', minHeight: 0 }, { height: b.high + 'px', minHeight: 0 });
+        const a = was, b = spots(), by = a.panel - b.panel, on = a.inner - b.inner - by, go = a.on === b.on ? a.go - b.go - on - by : 0, time = Math.abs(by) > 1 ? 680 : 480, hold = 60; was = null;
+        const move = (n, y) => { if (n && Math.abs(y) > 1) runs.push(n.animate([{ transform: `translateY(${y}px)` }, { transform: 'translateY(0)' }], { duration: time, delay: hold, fill: 'backwards', easing: 'cubic-bezier(.36,0,.12,1)' })); };
+        move(panel, by); move(inner, on); move(b.on, go);
+        if (!runs.length) return;
+        if (by < -1) panel.style.boxShadow = `0 ${-by}px 0 ${getComputedStyle(panel).backgroundColor}`; /* on the way down the drawer is shorter already: its colour goes on below it */
+        if (by > 1 && msg.offsetParent && !roll.scrollTop) roll.style.marginBottom = '0'; /* on the way up the button is still where the keyboard is about to be: do not cut it off */
+        const mine = runs; Promise.all(mine.map(x => x.finished)).then(() => { if (mine === runs) { still(); covered(); } }, () => {});
       });
     };
     const rest = ms => { clearTimeout(leave); leave = setTimeout(() => {
@@ -139,11 +135,12 @@ function form(box, roll) {
       if (pop.isOpen()) glide(off); else off();
     }, ms); };
     const covered = () => {
+      if (!view) return;
       const high = root.offsetHeight, k = Math.round(high - view.height);
       const v = k > 120 ? k + 'px' : root.classList.contains('keys') && high < tall - 120 ? '0px' : ''; /* 0: a browser that makes the page smaller instead */
       if (!v || v === root.style.getPropertyValue('--ask-k')) return;
-      const set = () => root.style.setProperty('--ask-k', v);
-      if (root.classList.contains('keys')) glide(set); else set();
+      if (was || runs.length) return; /* not in the middle of a movement: it is asked again at the end */
+      root.style.setProperty('--ask-k', v);
     };
     const type = f => {
       clearTimeout(leave); if (!root.classList.contains('keys')) tall = root.offsetHeight;
