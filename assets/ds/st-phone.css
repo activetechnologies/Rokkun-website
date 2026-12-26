@@ -500,8 +500,7 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .ph-gt{margin-top:4px;color:var(--ink);font-weight:500}
 .ph-lk>p+p{margin-top:16px}
 /* one switch, every line answers */
-.ph-ai2 .pk-tk{display:inline-grid;margin:0 8px 0 0;vertical-align:-4px}
-.ph-ai2 .ph-cm .pk-sw>span,.ph-nw .ph-cm .pk-sw>span,.ph-sp li .pk-sw>span{transition-delay:calc(var(--i)*40ms)!important}
+.ph-nw .ph-cm .pk-sw>span,.ph-sp li .pk-sw>span{transition-delay:calc(var(--i)*40ms)!important}
 .ph-sp figure{padding:24px}
 .ph-sp h3{font-size:24px;line-height:1.2;letter-spacing:-.025em}
 .ph-sp ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0 16px}
@@ -648,7 +647,6 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-m .pk-w>.ph-fg{margin-top:32px}
 .pk-w>.pk-hd+.pk-dk.cmp{margin-top:0!important}
 .ph-41{margin-top:24px;border-top:1px solid var(--ln)}
-.ph-41 b{flex:none;width:28px;color:var(--acc)!important}
 .ph-rm6 figure{padding:20px 24px 8px}
 .ph-rm6 .mp{position:relative;display:grid;grid-template-rows:repeat(3,1fr);height:276px;margin-top:14px;border:1px solid var(--ln)}
 .ph-rm6 .mp>p{padding:8px 10px;font-size:13px;color:var(--lead);background:var(--t1);border-top:1px solid var(--ln)}

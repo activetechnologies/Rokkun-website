@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const once=(el,fn,th=.35)=>{if(!el)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();fn()}}),{threshold:th});o.observe(el)};
-const NAV=[['gap','Why scaling stalls'],['layer','Rokkun ONICX™'],['build','What we do'],['portfolio','Prove'],['trace','Improve'],['run','Run it together'],['rokkun','Why Rokkun'],['faq','FAQ']];
+const NAV=[['gap','Why scaling stalls'],['move','Rokkun MOVE™'],['layer','Rokkun ONICX™'],['build','What we do'],['portfolio','Prove'],['trace','Improve'],['run','Run it together'],['rokkun','Why Rokkun'],['faq','FAQ']];
 if($('#hdr')&&$('#menu')){/* pre-v2 header retired: the site header replaces it */
 $('#pnav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-sec="${n[0]}">${n[1]}</a>`).join('');
 $('#menuList').innerHTML=[['For enterprises','/'],['For tech startups','/#startups'],['Industries','/#industries-we-know'],['Insights','/#insights'],['About','/about/our-story']].map(([t,u],i)=>`<a class="mi" href="${u}" data-close><em>0${i+1}</em>${t}</a>`).join('');

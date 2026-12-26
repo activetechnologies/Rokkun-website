@@ -35,6 +35,9 @@ scripts, kept exactly as approved. Read this file before changing anything.
    pending, so never use ®. No possessive: write "the Rokkun ONICX™ integrations layer", not "Rokkun ONICX's".
    Rokkun SEMPTA, the digital twin stack, is written in full too, without ™ until Akshay decides about a trademark.
 9. Never commit secrets. The site has none: it needs no API keys.
+10. **Never send test emails** (Akshay, 26 Dec 2026). Every form on staging and on rokkun.io sends real email through Deskmate and Resend, so never submit
+   one to test it: no test enquiries, job applications or white paper requests, and no test email from Deskmate. Use the browser tests, which mock `/api/*`.
+   Only a genuine enquiry sends email. If a change truly cannot be checked without one, ask Akshay first.
 
 ## Where things are
 
@@ -62,6 +65,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `tools/checks/` | Link, SEO, design-rules and Stylelint checks with their baselines |
 | `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
 | `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |
+| `.claude/skills/homepage-audit/`, `.claude/skills/copy-editing/` | Two copy reviewers from GitHub (MIT), added 26 Dec 2026 at Akshay's request. For reviewing words only. Never invent facts to fill a gap they find, and keep the design rules in docs/STYLE.md |
 | `source/approved-pages/` | Snapshots of the pages as they were on 21 Dec 2026, in the design before this one. A record only: never design from them |
 
 ## How a page works
@@ -142,5 +146,5 @@ The only server code is in `worker/`, run for `/api/*` only. It passes enquiries
 - [ ] Cloudflare for rokkun.io: AI crawler rules as Akshay chose; www sent to the main address
 - [ ] Google Search Console and Bing Webmaster Tools: site added, sitemap submitted
 - [ ] Production project with `SITE_ENV=production` and the rokkun.io domain
-- [ ] Contact form connected and tested with a real message (`docs/CONTACT-FORM.md`)
+- [x] Contact form connected and tested with a real message (`docs/CONTACT-FORM.md`); do not test it again, see rule 10
 - [ ] `npm run check:seo` with `SITE_ENV=production` passes

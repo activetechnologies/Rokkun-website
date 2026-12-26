@@ -14,7 +14,6 @@ html body section .ox-p3 .ox-o3.ox-lit :is(b,span:not(.ox-t3)){color:#fff!import
 html body section .ox-p3 .ox-o3 .ox-pf3{font:500 13px/1.4 Inter,Arial,sans-serif!important}
 html body .oxs-o{border-color:var(--ln)}
 html body .oxs-o li{font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-html body .oxs-o em{border-radius:0;background:#EAF0FF;font:500 13px/1.5 Inter,Arial,sans-serif;color:#143DB2}
 html body section .cl-note{margin:32px 0 0!important;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 /* every switch: a near-white group, the chosen part white with one blue line */
 html body section .sw,html body section .po-rv{border:1px solid var(--ln);background:var(--ds-w)}

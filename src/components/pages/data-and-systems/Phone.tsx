@@ -1,8 +1,9 @@
 /* data-and-systems: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/data-and-systems.ts. */
-import { content, logLines, signCounts } from '@/content/pages/data-and-systems';
-import { Deck, Dock, Go, Head, Hero, Offer, Onicx, Rows, Section, Sheets, Swap, Tick, Why } from '@/components/phone/kit';
+import { content, logLines, signCounts, movePlace } from '@/content/pages/data-and-systems';
+import { Deck, Dock, Go, Head, Hero, MoveCard, Offer, Onicx, Rows, Section, Sheets, Swap, Tick, Why } from '@/components/phone/kit';
 import Faq from './Faq';
 import PaperFeature from '@/components/shared/PaperFeature';
+import { moveWords } from '@/content/site/move-steps';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
@@ -99,21 +100,6 @@ function OfferSection() {
   );
 }
 
-function BuiltForAI() {
-  const a = c.ai;
-  const rows = [
-    [c.offer.freshness, a.updatedOvernight, a.updatedAsTheWork], [a.access, a.checkedWhenADashboard, a.checkedOnEveryRecord], [c.top.documents, a.leftInSharedDrives, a.indexedWithAccessRules],
-    [a.definitions, a.writtenIntoEachReport, a.oneLayerThatAI], [a.direction, a.readOnly, a.aIWritesBackValidated],
-  ];
-  return (
-    <Section id="ai">
-      <Head eyebrow={a.builtForAI} title={a.reportsCanWaitFor} lead={a.aIReadsAndActs} />
-      <Deck look="seg" className="cmp ph-ai2" next={false} label={a.showAPlatform} items={[a.builtForReports, a.builtForAI].map((name) => ({ name, tab: name, body: null }))}
-        top={<dl className="ph-cm">{rows.map(([k, x, y], i) => <div key={k} style={{ '--i': i }}><dt>{k}</dt><dd><Swap of={[x, <><Tick />{y}</>]} /></dd></div>)}</dl>} />
-    </Section>
-  );
-}
-
 function Scope() {
   const s = c.scope;
   const parts = [s.pipelines, s.metricDefinitions, s.accessRules, s.eRPIntegration, s.qualityChecks];
@@ -174,7 +160,7 @@ function Run() {
 
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
-  ['signs', c.signs.theReadinessGap], ['ready', c.ready.whatReadyMeans], ['offer', c.offer.whatWeDo], ['ai', c.ai.builtForAI], ['scope', c.scope.howWeScopeIt], ['run', c.run.howItRuns], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+  ['signs', c.signs.theReadinessGap], ['move', moveWords.eyebrow], ['ready', c.ready.whatReadyMeans], ['offer', c.offer.whatWeDo], ['scope', c.scope.howWeScopeIt], ['run', c.run.howItRuns], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
 ] as const;
 
 export function PhonePage() {
@@ -183,9 +169,9 @@ export function PhonePage() {
     <main className="pk-m ph-ds" id="m">
       <Hero eyebrow={t.prepareYourDataAnd} title={`${t.getYourDataReady} ${t.beforeAIGoesLive}`} lead={t.weMakeSureAI} button={t.discussYourAIInitiative} />
       <Signs />
+      <MoveCard place={movePlace} />
       <Ready />
       <OfferSection />
-      <BuiltForAI />
       <Scope />
       <Run />
       <Section id="paper"><PaperFeature page="data-and-systems" /></Section>

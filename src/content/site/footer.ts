@@ -12,7 +12,7 @@ const menu = (key: 'stages' | 'sov' | 'twins' | 'soft' | 'eng' | 'ways' | 'ins' 
 };
 
 export const footer = {
-  tagline: 'Global AI engineering, built in Bengaluru.',
+  tagline: 'Global engineering, built in Bengaluru.',
   social: {
     whatsapp: { href: company.whatsapp, label: 'WhatsApp Rokkun' },
     linkedin: { href: company.linkedin, label: 'Rokkun on LinkedIn' },

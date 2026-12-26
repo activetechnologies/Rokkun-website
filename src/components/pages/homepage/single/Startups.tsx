@@ -16,7 +16,7 @@ export default function Startups() {
           </h2>
         </div>
         <div className="st-side">
-          <p className="lead st-lead">{c.startups.trustedByBayArea}
+          <p className="lead st-lead">{c.startups.aIFirstEngineering}
           </p>
         </div>
       </div>{" "}
@@ -97,8 +97,6 @@ export default function Startups() {
             </h3>
             <p className="trs">
               <span>{c.startups.theDealIsSigned}
-              </span>{" "}
-              <span>{c.startups.nowItHasTo}
               </span>
             </p>
           </div>
@@ -126,6 +124,8 @@ export default function Startups() {
           </span>
         </div>
       </div>
+      <p className="st-trust">{c.startups.trustedByBayArea}
+      </p>
     </section>
   );
 }

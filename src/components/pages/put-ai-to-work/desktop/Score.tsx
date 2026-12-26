@@ -1,5 +1,6 @@
 /* put-ai-to-work · desktop · section "score". Words live in src/content/pages/put-ai-to-work.ts. */
 import { content } from '@/content/pages/put-ai-to-work';
+import Decide from './Decide';
 
 const c = content.sections;
 
@@ -10,7 +11,7 @@ export default function Score() {
       <div className="wrap">{" "}
         <div className="head st-head">
           <div>
-            <p className="eb" data-rv="">{c.score.prove}
+            <p className="eb" data-rv="">{c.prove.proveAndDecide}
             </p>
             <h2 className="h2" data-rv="">{c.score.judgedOnCostPer}
             </h2>
@@ -165,6 +166,7 @@ export default function Score() {
             </span>{" "}
           </div>{" "}
         </div>{" "}
+        <Decide />{" "}
       </div>{" "}
     </section>
   );

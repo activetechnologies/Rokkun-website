@@ -166,7 +166,11 @@ export default function Enterprise() {
                 <b>{c.enterprise.e}
                 </b>{c.enterprise.volve}
               </p>
-              <h3>{c.enterprise.scaleWhatWorks}
+              <h3>
+                <span>{c.enterprise.scaleWhatWorks}
+                </span>{" "}
+                <span>{c.enterprise.theImpact}
+                </span>
               </h3>
               <div className="mwf">
                 <p className="mwt">{c.enterprise.youGet}

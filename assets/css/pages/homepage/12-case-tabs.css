@@ -38,6 +38,8 @@ html .B .cs .pin .fr,html .B .cs .pin.pin .fr,html .B .cs .cfm.pin .fr{box-shado
 .is ul{gap:12px}
 .pb{margin-top:16px}
 .ig ol{margin-top:20px}}
+/* a phone on its side: the picture is only 240px high */
+@container pic (max-height:260px) and (min-width:560px){.sc{padding-block:16px}}
 /* the words around the match chart grow as it gets smaller, so they never fall below 12px */
 .rd{container-name:rad}
 @container rad (max-height:400px) and (min-width:240px){.rd text{font-size:16px}}

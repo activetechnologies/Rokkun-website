@@ -42,12 +42,10 @@ export default function Layer() {
             </ul>
             <ul className="oxs-o">
               <li>
-                <em>{c.layer.s41}
-                </em>{c.layer.governAndAssureSecurity}
+                {c.layer.governAndAssureSecurity}
               </li>
               <li>
-                <em>{c.layer.s43}
-                </em>{c.layer.runAndAssureObservability}
+                {c.layer.runAndAssureObservability}
               </li>
             </ul>
           </div>

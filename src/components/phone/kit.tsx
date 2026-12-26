@@ -6,6 +6,7 @@ import { Up } from '@/components/shared/Up';
 import type { ReactNode } from 'react';
 import { NextButton } from '@/components/shared/NextButton';
 import { fold } from '@/content/site/fold';
+import { moveWords, stepsFor, type MovePlace } from '@/content/site/move-steps';
 import { phoneWords as w } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
@@ -64,31 +65,51 @@ export type DeckItem = {
  * One card with the choices on top, one open at a time, and a button under it that names the next one. All bodies share one place, so
  * a choice never changes the height of the page. Parts with the class `in` arrive one after another.
  */
-export function Deck({ label, items, look, tone = 'white', next = true, last, top, children, className = '', id }: {
+export function Deck({ label, items, look, tone = 'white', next = true, start = 0, last, top, children, className = '', id }: {
   label: string; items: readonly DeckItem[];
   /** letters: MOVE. figures: large numbers. names: short words. nums: 01, 02. seg: a switch. scroll: a row of names that moves sideways. rows: a list. side: names down the left, the body beside them (3 to 5 names of one to three words). */
   look: 'letters' | 'figures' | 'names' | 'nums' | 'seg' | 'scroll' | 'rows' | 'side';
-  tone?: 'white' | 'tint' | 'bare'; next?: boolean;
+  tone?: 'white' | 'tint' | 'bare'; next?: boolean; /** The choice that is open at first. */ start?: number;
   /** Replaces "Back to" at the end with a way on. */ last?: { label: string; href: string };
   /** Between the choices and the bodies: a graphic that follows the choice through `data-step`. */ top?: ReactNode;
   children?: ReactNode; className?: string; id?: string;
 }) {
   return (
-    <div className={`pk-dk ${look} ${tone} ${className}`} id={id} data-deck="" data-step="0" style={{ '--n': items.length }}>
+    <div className={`pk-dk ${look} ${tone} ${className}`} id={id} data-deck="" data-step={start} style={{ '--n': items.length, '--k': start }}>
       <div className="pk-ts" role="group" aria-label={label}>
         {items.map((it, i) => (
-          <button type="button" className="pk-t" key={i} aria-current={i === 0}>{it.tab}{look === 'nums' && <em className="pk-vh">{it.name}</em>}</button>
+          <button type="button" className={i < start ? 'pk-t done' : 'pk-t'} key={i} aria-current={i === start}>{it.tab}{look === 'nums' && <em className="pk-vh">{it.name}</em>}</button>
         ))}
       </div>
       {top}
       <div className="pk-ps">
-        {items.map((it, i) => <div className={i ? 'pk-p' : 'pk-p on'} key={i}>{it.body}</div>)}
+        {items.map((it, i) => <div className={i === start ? 'pk-p on' : 'pk-p'} key={i}>{it.body}</div>)}
       </div>
       {children}
       {next && (
-        <div className="pk-nb"><NextButton className="pk-nx" words={w.next} name={items[1].name} data-next={w.next} data-back={w.backTo} data-names={JSON.stringify(items.map((x) => x.name))} data-last={last && JSON.stringify(last)} /></div>
+        <div className="pk-nb"><NextButton className={start === items.length - 1 ? 'pk-nx back' : 'pk-nx'} words={start === items.length - 1 ? w.backTo : w.next} name={items[(start + 1) % items.length].name} data-next={w.next} data-back={w.backTo} data-names={JSON.stringify(items.map((x) => x.name))} data-last={last && JSON.stringify(last)} /></div>
       )}
     </div>
+  );
+}
+
+/** The homepage's MOVE card with the page's own step open first: the section "Where this fits" of the four MOVE pages. */
+export function MoveCard({ place }: { place: MovePlace }) {
+  return (
+    <Section id="move">
+      <Head eyebrow={moveWords.eyebrow} title={place.title} lead={place.lead} />
+      <Deck look="letters" tone="tint" label={w.move} start={place.here} items={stepsFor(place).map((s, i) => ({
+        name: s.name,
+        tab: <><i className="pk-lt" data-l={w.stages[i].letter} aria-hidden="true">{w.stages[i].letter}</i>{s.name}</>,
+        body: (
+          <>
+            <p className="pk-lb in">{s.when}</p>
+            <h3 className="in ph-h">{s.text}</h3>
+            <p className="pk-out in"><Go to={s.to ?? href(s.route)}>{s.link}</Go></p>
+          </>
+        ),
+      }))} />
+    </Section>
   );
 }
 

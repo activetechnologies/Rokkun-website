@@ -1,8 +1,9 @@
 /* run-and-scale: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/run-and-scale.ts. */
-import { connectedSystems, content, reviews, traceSteps, traceWords } from '@/content/pages/run-and-scale';
-import { Deck, Dock, Drawers, Go, Head, Hero, Named, Offer, Onicx, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import { connectedSystems, content, reviews, traceSteps, traceWords, movePlace } from '@/content/pages/run-and-scale';
+import { Deck, Dock, Drawers, Go, Head, Hero, MoveCard, Named, Offer, Onicx, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
 import Faq from './Faq';
 import PaperFeature from '@/components/shared/PaperFeature';
+import { moveWords } from '@/content/site/move-steps';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
@@ -77,7 +78,7 @@ function Layer() {
           { name: l.foundation, stage: l.getAIReady, plates: [[l.contextAndKnowledge, l.documentsAndRules, 'before'], [l.dataAndOntology, l.oneGovernedPlatform, 'before'], [l.integrations, l.cRMERPFilesAPIs, 'before']] },
         ]}
         rails={{ name: l.threeRails, plates: [[l.govern, l.whatAIMayDo, 'built'], [l.assure, l.proofItWorks, 'built'], [l.run, l.liveAndAffordable, 'built']] }} />
-      <ul className="pk-ul ph-41">{[[l.s41, l.governAndAssureSecurity], [l.s43, l.runAndAssureObservability]].map(([n, t]) => <li key={n}><b>{n}</b><span>{t}</span></li>)}</ul>
+      <ul className="pk-ul ph-41">{[l.governAndAssureSecurity, l.runAndAssureObservability].map((t) => <li key={t}><span>{t}</span></li>)}</ul>
       <p className="pk-tx">{l.theGovernRailCovers}</p>
     </Section>
   );
@@ -212,7 +213,7 @@ function Run() {
 
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
-  ['gap', c.gap.whyScalingStalls], ['layer', c.layer.theApproach], ['offer', c.build.whatWeDo], ['portfolio', c.portfolio.prove], ['trace', c.build.continuousImprovement], ['run', c.run.runItTogether], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+  ['gap', c.gap.whyScalingStalls], ['move', moveWords.eyebrow], ['layer', c.layer.theApproach], ['offer', c.build.whatWeDo], ['portfolio', c.portfolio.prove], ['trace', c.build.continuousImprovement], ['run', c.run.runItTogether], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
 ] as const;
 
 export function PhonePage() {
@@ -221,6 +222,7 @@ export function PhonePage() {
     <main className="pk-m ph-rs" id="m">
       <Hero eyebrow={t.runAndScale} title={`${t.moreTeamsMoreAI} ${t.rOIThatKeepsRising}`} lead={t.weRollAIOut} button={t.discussYourAIInitiative} />
       <Gap />
+      <MoveCard place={movePlace} />
       <Layer />
       <OfferSection />
       <Portfolio />
