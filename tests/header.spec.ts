@@ -24,3 +24,18 @@ for (const { path } of pages) test(`${path}: the scrolled header is solid, so no
     await context.close();
   }
 });
+
+test('light and dark are set up alike: page, body and the browser bar share one plain colour', async ({ browser }) => {
+  for (const colorScheme of ['light', 'dark'] as const) for (const path of ['/', '/ai-transformation/ai-strategy', '/tech-startups/ai-engineering', '/digital-twins/operations', '/about/our-story']) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto(path);
+    await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }));
+    await expect(page.locator('#rk-hd')).toHaveClass(/\brk-sc\b/);
+    const plain = colorScheme === 'dark' ? 'rgb(11, 17, 32)' : 'rgb(255, 255, 255)';
+    await expect(page.locator('html')).toHaveCSS('background-color', plain);
+    await expect(page.locator('body')).toHaveCSS('background-color', plain);
+    await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', colorScheme === 'dark' ? '#0B1120' : '#ffffff');
+    await context.close();
+  }
+});
