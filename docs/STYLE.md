@@ -112,12 +112,12 @@ White is the default.
 | Inside a white section | 1px navy at 12%: `rgba(23,44,80,.12)` |
 | On a tinted blue panel | 1px brand blue at 40%: `rgba(20,61,178,.4)`; the line for white is too faint there |
 | Between rows of a list | under each row, the full width of the list, 10 to 12px above and below the words |
-| Active item | 2px gradient line: on top of a cell, under an open tab, on the left of a list row |
+| Active item | 2px gradient line: on top of a cell, under an open tab, on the left of a list row. It starts and ends exactly with the cell, and an open tab has one straight edge with the panel under it (Akshay, 26 Dec 2026). A mark that glides under several tabs is as wide as the whole row and is cut to the open one with `clip-path`; a narrow mark that is moved steps out by part of a pixel (`tests/edges.spec.ts`) |
 | Page frame | two faint upright lines at the edges of a 1152px frame; content sits 36px inside (1080px) and never touches them |
 
 - **Never two lines under each other with nothing between them.** One line closes a list, a row or a card. When a list stands last in a row that opens, or right above a row, a table, a set of facts or the edge of its card, one of the two lines goes. `tests/lines.spec.ts` looks for pairs on every page, also with every row, tab and drawer open.
 - **Between sections:** above every section, also where the background changes colour. None above the first section after the banner and none above the closing one. `ds/st-sep.css` draws it on
-  every page, so a new section needs nothing; the homepage draws the same line in `homepage/02-home.css`.
+  every page and every screen, so a new section needs nothing; the homepage draws the same line in `homepage/02-home.css`.
 - **Upright:** without a break from the first section below the banner to the last one before the closing section, and again through the footer. None in the banner or behind the closing card.
 - **Under a link:** always `var(--st-line)`, never a colour of its own. It is blue; on a strong blue surface it is white, in both themes. Give that surface the class `st-on-blue`.
 
@@ -186,7 +186,7 @@ On inner pages the lead line gives way first: phones and laptop windows up to 86
 - The tint can be seen: pale sky, never white on white or near-white grey. It leaves at least 16px of room left and right of the words, pictures and arrows in it, also in the first cell of a row.
 - **Small rows inside a graphic, a sample or a panel** ("We deliver", a bill, a check list) and chips have no hover: they are read, not chosen. Sentences, figures and headlines stay still.
 - Only a link is clickable, not the block around it. The white paper panel and the cards of the case studies are the exceptions. Links open in the same window.
-- **Choosing never moves the page:** everything that opens in one place has the height of the tallest. Tabs, phases and choices change on a click or the arrow keys, never by scrolling and never by themselves.
+- **Choosing never moves the page:** on a computer everything that opens in one place has the height of the tallest. On phones and tablets a choice takes only the room it needs, see "Every other page on phones". Tabs, phases and choices change on a click or the arrow keys, never by scrolling and never by themselves.
 - Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row.
 - Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Accordions have a softer curve of their own, see "Accordions, drawers and taps". Movement starts after the page has loaded, and everything that moves has a still version for people who ask for less motion.
 - Up, Down, Page Up, Page Down, Space, Home and End always scroll the page, also after a click on a tab or the menu.
@@ -205,7 +205,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
   tab marked by a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to
   edge, or a list of names on near-white `#F7F8FB`, one open at a time. On phones and tablets the tabs become rows that open; on the MOVE pages three sheets.
 - **Case studies on phones and tablets:** the industries are tabs on top of the card, one story at a time. On inner pages a button below names the
-  next one on tablets; on phones a tab or a swipe turns to it, and the result stands beside the picture, which runs off its right and bottom edge. Never cards that scroll sideways.
+  next one on tablets; on phones a tab or a swipe turns to it, and the result stands on one line under the picture. The picture has the full width of the card and runs off its bottom edge only, where it fades out, so no word in it is cut. Never cards that scroll sideways.
 - **MOVE panels:** four tinted panels, each stronger than the last, one large letter each. On the homepage, one sentence and the link to outcome-based pricing stand after them (`.obl`): on desktop under the step names, level with the panels' bottom edge.
 - **MOVE steps (stage pages, `MoveSteps.tsx`):** the four letters in one row, before The engagement. The page's own step is in brand blue and says "You are here"; the other three say when they start and link to their pages. It replaces any other section on the stages that follow. When the row is first seen the letters fill with blue from the bottom up, one after another, and only the page's own stays filled; pointing at another fills it (`ds/st-move.js`). Only the link at the foot of a step is clickable.
 - **Phases (`Phases.tsx`, `ds/st-phases.css`, `ds/st-phases.js`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on the right, with the thin line and soft shadow of every graphic and no blue behind it. All phases share one height, so choosing one never moves the page. The sample slides in and plays once. The same on phones, with the sample below the words. A link with `data-ph="2"` opens the third phase.
@@ -343,7 +343,7 @@ page's other styles or scripts. The words come from the same content file as on 
   Words say where a tap leads: names, never a slogan or a guess about the reader. There is no way to the previous page: the phone's back gesture does that. Order: `src/config/next-page.ts`; tested in `tests/next-page.spec.ts`.
 - **Hand gestures (`ds/st-swipe.js`):** a swipe on a card goes to the next or previous choice; the words and the line over the choices follow the finger. A swipe along the chapter bar goes to the next or previous chapter; a pull on a drawer's bar closes it. Every gesture is a shortcut: a button always does the same. Left to the phone: up and down (scroll), two fingers (zoom), the 24px at each edge (back). A card inside a card, and a zoomed page, answer to taps only.
 - **List of chapters:** one look on every page: the title "On this page", a number and a name per row, and the tag "You’re here" at the end of the row you are in.
-- **The page holds still:** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
+- **The page holds still (these four pages only):** a choice never changes the height of the page, and no scene holds the scroll. Only an accordion row that opens makes room.
 - **Motion:** only position, opacity and clipping. Headlines come word by word, cards rise once, figures count up; the banner follows the finger. With reduced motion nothing moves.
 
 ## Accordions, drawers and taps
@@ -381,7 +381,8 @@ The script moves the page's own parts, never copies them. A new section is added
 - **What we build:** names in one row, one box, a button that names the next one (`ds/st-bento.js`, "pick").
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. The homepage has only its quiet Get in touch, and Contact has neither, because it is the next step itself.
   Every other page keeps its bar. White papers, the Guides overview and the Case studies overview have none today; Akshay has not decided about these three, so ask before changing them.
-- **A choice never changes the height of the page:** the script makes every panel as tall as the tallest.
+- **A choice takes the room it needs** (Akshay, 26 Dec 2026: panels as tall as the tallest left big empty gaps). No space is kept free under a short one. What was tapped stays under the finger, what stands above the panel
+  stays where it is, and what follows glides to its new place with the curve of the accordions (`st-fold.js`). Where a sample stands above the words it may take the room that is left. `tests/room.spec.ts` measures it.
 - **One accordion row open at a time,** on every page, the homepage, the footer and inside drawers. Opening one closes the others. See "Accordions, drawers and taps".
 - **Hand gestures,** on every page and the homepage. A sideways swipe on a block with tabs, steps or boxes opens the next or the previous one, and stops at the first and the last. It takes 48px
   and more than twice the way up or down. One element has one swipe: a page's own handler on a block that has the shared one moves two steps at once. It never starts on something that moves sideways itself, on a slider or a form field, within 24px of the edge (there it means "go back"), or while the page is zoomed. A drawer closes with a pull on its top bar.

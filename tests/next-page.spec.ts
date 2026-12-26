@@ -113,7 +113,7 @@ test.describe('on a long page', () => {
   test('MOVE read to the end: the drawer has the other sections, enterprises first', async ({ page }) => {
     for (const p of ['ai-strategy', 'prepare-your-data-and-systems', 'put-ai-to-work', 'run-and-scale']) { await page.goto(`/ai-transformation/${p}`); await page.waitForTimeout(200); await nearEnd(page); await expect(page.locator(ROW)).toBeVisible(); }
     await page.locator(ROW).tap();
-    await expect(page.locator('.nxp-pop.on b:visible')).toHaveText(['Private and sovereign AI', 'Digital twins', 'AI-first software', 'Engineering', 'Ways to work with us']);
+    await expect(page.locator('.nxp-pop.on b:visible')).toHaveText(['Private and sovereign AI', 'Digital twins', 'AI-first software', 'Engineering', 'Teams and deployment']);
     await expect(page.locator('.nxp-pop.on .nxp-g > p')).toHaveText(['For enterprises', 'For tech startups']);
     await page.locator('.nxp-pop .rk-pop-x').tap();
     await expect(page.locator('.nxp-pop.on')).toHaveCount(0);

@@ -11,9 +11,7 @@ html body section:is(#rokkun,.st-quiet){background:#F1F6FF!important}
 html body section .sep{border-top:1.5px dashed #D3DAE6!important}
 html.v-m body main section.s{border-top:0!important;background-image:none}
 html.v-m body main section.s::after{display:none!important}
-html.v-m body main section.s+section.s:not(.st-core,#rokkun)::before{content:"";position:absolute;z-index:1;top:-.75px;left:var(--g);right:var(--g);height:0;border-top:1.5px dashed #D3DAE6!important}
 html.v-m body main section.s{position:relative}
-html.v-m body main :is(.st-core,#rokkun)+section.s::before{display:none!important}
 /* type */
 html.v-d body section:not(#contact):not(#x):not(#y) .h2{font-size:52px!important;line-height:1.06!important;letter-spacing:-.04em!important}
 html.v-d body section:not(#top):not(#x):not(#y):not(#z) :is(.rk-lead,.rk-lead *,.head>p,.head>p *,.fq-intro){font:500 20px/1.4 'Space Grotesk',Arial,sans-serif!important;letter-spacing:-.02em;color:#172C50!important}

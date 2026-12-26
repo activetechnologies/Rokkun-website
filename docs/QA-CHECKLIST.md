@@ -30,7 +30,8 @@ Every rule a page is tested against, in one place. The rules themselves live in 
 |---|---|
 | Every box, logo and row a visitor can point at reacts: pale sky and a 2px blue line, 16px of room beside the words | Eye |
 | Small rows inside a sample stay still; chips are for reading, not clicking | Eye |
-| Choosing a tab never moves the page: everything opened in one place has the height of the tallest | Auto: `tests/steady.spec.ts` (desktop); eye (phone) |
+| Computer: choosing a tab never moves the page, everything opened in one place has the height of the tallest | Auto: `tests/steady.spec.ts` |
+| Phone and tablet: a choice leaves no empty space under it, and what was tapped stays under the finger | Auto: `tests/room.spec.ts` |
 | A step on a line has no tinted box on hover: its square turns pale blue with a blue edge and its name turns blue | Eye |
 | Tabs open on a click only; the open one has the blue line, never a fill; names in a list are 20px | Auto: `test:standards`; eye |
 | The FAQ headline stays in view beside the questions | Eye |

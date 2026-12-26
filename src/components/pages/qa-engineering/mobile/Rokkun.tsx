@@ -132,12 +132,6 @@ export default function Rokkun() {
                   </span>
                 </div>{" "}
               </div>{" "}
-              <div className="rcp-t">
-                <span>{c.rokkun.checkedAgainst}
-                </span>
-                <b>{c.rokkun.yourNextRelease}
-                </b>
-              </div>{" "}
             </div>
             <i className="rcp-z" aria-hidden="true" />
           </div>{" "}

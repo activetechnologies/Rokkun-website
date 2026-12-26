@@ -76,9 +76,8 @@ html .sf-pop .rk-pop-x::before,html .sf-pop .rk-pop-x::after{background:#143DB2}
 html .sf-ft button{position:relative;min-height:48px;margin:0;padding:6px 8px;border:0;border-radius:0;background:none;color:#56627A;font:400 15px/1.3 Inter,Arial,sans-serif;text-align:center;cursor:pointer}
 html .sf-ft [aria-selected=true]{color:#172C50;font-weight:500}
 .sf-ft button:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
-.sf-fp{display:grid;padding:8px 24px 16px}
-.sf-fp>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
-.sf-fp>.on{visibility:visible;opacity:1;transition:opacity .3s .1s,visibility 0s}
+.sf-fp{padding:8px 24px 16px}
+.sf-fp>div:not(.on){display:none}
 html .sf-fp ul{display:block;list-style:none;margin:0;padding:0}
 html .sf-fp:not(#_) li{position:relative;display:block;margin:0;padding:12px 0 12px 32px;border:0;border-bottom:1px solid rgba(23,44,80,.12);background:none;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html .sf-fp:not(#_) li:last-child{border:0}
