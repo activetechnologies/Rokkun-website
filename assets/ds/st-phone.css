@@ -212,8 +212,7 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-dr>div{position:relative;border-bottom:1px solid var(--ln)}
 .pk-m .pk-do{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:14px 0;font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:var(--ink)}
 .pk-do small{display:block;margin-top:2px;font:400 13px/1.45 Inter,Arial,sans-serif;letter-spacing:0;color:var(--mut)}
-.pk-do>i,.pk-om button>i:last-child{flex:none;display:grid;place-items:center;width:32px;height:32px;background:var(--t1);color:#2456DE;transition:background-color .3s,transform .3s var(--E)}
-.pk-pale .pk-do>i{background:var(--card)}
+.pk-do>i,.pk-om button>i:last-child{transition:background-color .3s,transform .3s var(--E)}
 :is(.pk-do,.pk-om button):active>i:last-child{transform:translateY(-4px)}
 :is(.pk-do,.pk-om) svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pk-pop .rk-pop-p{max-height:calc(100dvh - 72px);border-radius:0;background:var(--card);color:var(--body)}

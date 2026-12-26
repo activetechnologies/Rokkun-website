@@ -1570,11 +1570,8 @@ i.uh-f,.uh-lg2 i.uh-f{border-radius:0}
 .pb-t{flex:1;min-width:0}
 .pb-t b{display:block;font:500 16px/1.3 var(--in);color:var(--ink);transition:transform .25s var(--ease)}
 .pb-t small{display:block;margin-top:2px;font:400 13px/1.35 var(--in);color:#3D4C68}
-.pb-go{flex:none;width:28px;height:28px;border-radius:4px;background:#F7F8FB;display:grid;place-items:center;transition:background .25s var(--ease)}
-.pb-go svg{width:12px;height:12px;color:#386AF8}
 .pb-row:hover,.pb-row:focus-visible{background:#F7F8FB}
 .pb-row:hover .pb-t b{transform:translateX(4px)}
-.pb-row:hover .pb-go,.pb-row:active .pb-go{background:#1D4CD0}.pb-row:hover .pb-go svg,.pb-row:active .pb-go svg{color:#fff}
 .pb-also{margin:24px 0 0;font:400 16px/1.55 var(--in);color:#4A5872}
 /* drawer content */
 .pb-dh{display:flex;gap:12px;align-items:flex-start}

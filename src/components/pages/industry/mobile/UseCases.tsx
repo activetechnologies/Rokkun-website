@@ -1,5 +1,6 @@
 /* What we can build for you, phone and tablet: a player. The screen on top plays the sample of the use case picked in the
    list below; "See how it works" opens the whole use case in a drawer. The samples live in the drawer, the script copies them up. */
+import { Up } from '@/components/shared/Up';
 import { caseAnchor } from '@/content/industries';
 import { shared } from '@/content/industries/shared';
 import type { IndustryContent } from '@/content/industries/types';
@@ -30,7 +31,7 @@ export default function UseCases({ c }: { c: IndustryContent['useCases'] }) {
                 <p />
               </div>
               <div className="pl-a">
-                <button type="button" className="pl-o" aria-haspopup="dialog"><span>{t.open}</span> <b aria-hidden="true">→</b></button>
+                <button type="button" className="pl-o" aria-haspopup="dialog"><span>{t.open}</span> <Up /></button>
                 <button type="button" className="pl-p" aria-label={t.pause} data-play={t.play} data-pause={t.pause}><i /></button>
               </div>
             </div>

@@ -1,4 +1,5 @@
 /* devops-cloud-engineering · mobile · section "bill". Words live in src/content/pages/devops-cloud-engineering.ts. */
+import { Up } from '@/components/shared/Up';
 import { content } from '@/content/pages/devops-cloud-engineering';
 
 const c = content.sections;
@@ -36,11 +37,7 @@ export default function Bill() {
                   </small>
                   <span>{c.bill.testEnvironmentsRunningAll}
                   </span>
-                  <i aria-hidden="true">
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
               </li>
               <li>
@@ -49,11 +46,7 @@ export default function Bill() {
                   </small>
                   <span>{c.bill.oversizedServersAndDatabases}
                   </span>
-                  <i aria-hidden="true">
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
               </li>
               <li>
@@ -62,11 +55,7 @@ export default function Bill() {
                   </small>
                   <span>{c.bill.gPUsAndLLMCalls}
                   </span>
-                  <i aria-hidden="true">
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
               </li>
               <li>
@@ -75,11 +64,7 @@ export default function Bill() {
                   </small>
                   <span>{c.bill.dataTransferNobodyPlanned}
                   </span>
-                  <i aria-hidden="true">
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
               </li>
               <li>
@@ -88,11 +73,7 @@ export default function Bill() {
                   </small>
                   <span>{c.bill.logsAndBackupsKept}
                   </span>
-                  <i aria-hidden="true">
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
               </li>
               <li>
@@ -101,11 +82,7 @@ export default function Bill() {
                   </small>
                   <span>{c.bill.fullPriceForSteady}
                   </span>
-                  <i aria-hidden="true">
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
               </li>
             </ul>

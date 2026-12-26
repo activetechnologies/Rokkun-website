@@ -1,4 +1,5 @@
 /* digital-twin-physical-assets · mobile · section "uses". Words live in src/content/pages/digital-twin-physical-assets.ts. */
+import { Up } from '@/components/shared/Up';
 import { content } from '@/content/pages/digital-twin-physical-assets';
 
 const c = content.sections;
@@ -40,11 +41,7 @@ export default function Uses() {
                     <small>{c.uses.leaksFoundHoursAfter}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">
@@ -129,11 +126,7 @@ export default function Uses() {
                     <small>{c.uses.badBatchesFoundOnly}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">
@@ -217,11 +210,7 @@ export default function Uses() {
                     <small>{c.uses.failuresPileUpAt2}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">
@@ -307,11 +296,7 @@ export default function Uses() {
                     <small>{c.uses.offSizeCableFound}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">
@@ -414,11 +399,7 @@ export default function Uses() {
                     <small>{c.uses.oneCrackedDieHolds}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">
@@ -504,11 +485,7 @@ export default function Uses() {
                     <small>{c.uses.scrapRisesBeforeIt}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">
@@ -594,11 +571,7 @@ export default function Uses() {
                     <small>{c.uses.rejectsCreepUpAs}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">
@@ -700,11 +673,7 @@ export default function Uses() {
                     <small>{c.uses.whenAirStopsEvery}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">
@@ -789,11 +758,7 @@ export default function Uses() {
                     <small>{c.uses.extraFuelBurntFor}
                     </small>
                   </span>
-                  <i className="pb-go" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
+                  <Up />
                 </button>
                 <template>
                   <div className="pb-d">

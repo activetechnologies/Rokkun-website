@@ -9,7 +9,7 @@ import { findPage as f } from '@/content/site/find-page';
 import { fold } from '@/content/site/fold';
 import { nextPage as w } from '@/content/site/next-page';
 
-const Arrow = ({ up }: { up?: boolean }) => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d={up ? 'M4 10l4-4 4 4' : 'M3 8h10M9 4l4 4-4 4'} /></svg></i>;
+const Arrow = ({ up }: { up?: boolean }) => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d={up ? 'M2.5 10.75l5.5-5.5 5.5 5.5' : 'M3 8h10M9 4l4 4-4 4'} /></svg></i>;
 
 export default function NextPage({ id, phone }: { id: string; /** A MOVE page: its drawers have the look of ds/st-phone.css. */ phone: boolean }) {
   const next = nextOf(id);

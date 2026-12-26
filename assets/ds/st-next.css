@@ -42,3 +42,11 @@ html body .nxp-g b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial
 .nxp-pop:not(#_) .rk-pop-b{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 }
 @media (max-width:980px) and (prefers-reduced-motion:reduce){.nxp,.nxp>div{transition:none}.nxp-f.wait button svg{animation:none}}
+/* The arrow of everything that opens a drawer (components/shared/Up.tsx; docs/STYLE.md, "Accordions, drawers and taps"): up, in its pale square */
+html body .rk-up:not(#_){flex:none;position:relative;display:grid;place-items:center;align-self:center;justify-self:end;width:36px;height:36px;margin:0;border-radius:0;background:#EAF0FF;box-shadow:none;rotate:none}
+html body .rk-up:not(#_) svg{display:block;width:16px;height:16px;fill:none;stroke:#143DB2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;rotate:none}
+/* on a pale card the square is white; in the chapter bar it is smaller */
+html body .pk-pale .rk-up:not(#_){background:#fff}
+html body .pk-dc .rk-up:not(#_){width:28px;height:28px}
+@media (max-width:980px){html body :is(.pl-o,.ab-lk):not(#_):has(.rk-up){display:inline-flex;align-items:center;gap:12px}html body .ab-lk:has(.rk-up)>b{display:none}
+html body .cr-cb .cr-arr:not(#_){background:#EAF0FF}html body .cr-cb .cr-arr:not(#_) svg{stroke:#143DB2;transform:none}}
