@@ -79,7 +79,7 @@
   "/about/life-at-rokkun phone": {
     "top": [88,92,273,293],
     "studio": [64,64,62,80],
-    "habits": [64,64,62,66],
+    "habits": [64,64,62,89],
     "week": [64,64,62,66],
     "grow": [64,64,62,88],
     "moments": [64,64,62,79],
@@ -1008,7 +1008,7 @@
   },
   "/insights/case-studies/ai-property-manager desktop": {
     "top": [72,0,234,157],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
@@ -1076,7 +1076,7 @@
   },
   "/insights/case-studies/ai-supply-chain-planner desktop": {
     "top": [72,0,234,157],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
@@ -1144,7 +1144,7 @@
   },
   "/insights/case-studies/audit-platform-team desktop": {
     "top": [72,0,245,167],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
@@ -1518,7 +1518,7 @@
   },
   "/insights/case-studies/demand-forecasting-team desktop": {
     "top": [72,0,282,205],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
@@ -1589,7 +1589,7 @@
   },
   "/insights/case-studies/digital-rent-payments desktop": {
     "top": [72,0,197,119],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
@@ -1725,7 +1725,7 @@
   },
   "/insights/case-studies/hotel-operations desktop": {
     "top": [72,0,245,168],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
@@ -1861,7 +1861,7 @@
   },
   "/insights/case-studies/nurse-shift-booking desktop": {
     "top": [72,0,302,224],
-    "project": [96,96,96,102],
+    "project": [96,96,96,124],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
@@ -1929,7 +1929,7 @@
   },
   "/insights/case-studies/patient-app desktop": {
     "top": [72,0,234,157],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
@@ -2102,7 +2102,7 @@
   },
   "/insights/case-studies/repeat-orders desktop": {
     "top": [72,0,276,198],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
@@ -2170,7 +2170,7 @@
   },
   "/insights/case-studies/smart-parking desktop": {
     "top": [72,0,245,168],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
@@ -2272,7 +2272,7 @@
   },
   "/insights/case-studies/university-analytics desktop": {
     "top": [72,0,234,157],
-    "project": [96,96,96,124],
+    "project": [96,96,96,102],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
