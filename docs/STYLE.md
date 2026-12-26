@@ -350,10 +350,12 @@ page's other styles or scripts. The words come from the same content file as on 
 Each of these has one file, for every page.
 
 - **Accordions: `ds/st-rows.js` moves every one,** on computers, tablets and phones, on the MOVE pages, the homepage, the footer and inside drawers too. A row is a button with `aria-expanded` or a `<summary>`. A page's own script only says open or closed; it never sets a height, scrolls or closes the other rows.
-  - **They open and close smoothly, never fast:** curve `cubic-bezier(.36,0,.12,1)`, .52s for a short text up to .76s for a long one. The row starts softly, the text fades in while it is uncovered, and everything below follows at the same pace. The three sheets of What we do on phones use the same curve, .68s.
+  - **The tapped row stays under the finger,** also when a row above it closes: what is above comes down, what is below goes up. Only if its text would end up below the screen or behind the chapter bar, everything goes up together, just as far as the text needs, and never so far that the row is behind the header. The same with a mouse.
+  - **They open and close smoothly, never fast:** curve `cubic-bezier(.25,.2,.15,1)`, .48s for a short text up to .64s for a long one. It answers at once and lands softly. The text fades in while it is uncovered; its parts never come in one after another. The three sheets of What we do on phones move the same way.
+  - **The phone moves it, not the page:** only `translate`, `transform` and `opacity` are animated, never a height or `clip-path`. An iPhone stops every other movement while the page is busy, and that is a jerk.
   - On a computer, a new accordion is added to the list `WIDE` in that file; tabs and steps beside a picture are not accordions.
   - One row is open at a time in a list.
-  - The new places are set at once, then everything glides there. The page does not scroll, unless the tapped row would end up under the header.
+  - The new places are set at once, then everything glides there as one movement.
   - Short texts of one card (the reasons in Why Rokkun) take the same room, so nothing below the list moves.
   - A plain plus or minus: it opens here. **An arrow up in its square: a drawer comes up.** Never a plus on something that opens a drawer.
 - **Taps: `ds/st-tap.css`.** A phone has no hover.

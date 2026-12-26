@@ -32,6 +32,12 @@ for (const s of screens) {
           const look = (window as unknown as { doubleLines: (root?: string) => string[] }).doubleLines;
           const got = new Map<string, string>(), drawer = '.rk-pop.on .rk-pop-b';
           const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+          /** What counts is what stands there when the movement is over (it takes about half a second), so end it at once. */
+          const still = async (ms: number) => {
+            await wait(ms);
+            for (const m of document.getAnimations()) if (Number.isFinite(Number(m.effect?.getComputedTiming().endTime))) m.finish();
+            await wait(10);
+          };
           const seen = (e: Element) => e.checkVisibility({ visibilityProperty: true });
           const note = (when: string, root?: string) => look(root).forEach((x) => { const pair = x.replace(/, at -?\d+$/, ''); if (!got.has(pair)) got.set(pair, `${x} (${when})`); });
           const words = (e: Element) => (e.textContent ?? '').trim().slice(0, 40);
@@ -40,13 +46,13 @@ for (const s of screens) {
           const controls = [...document.querySelectorAll<HTMLElement>('[aria-expanded],summary,[role=tab],[aria-haspopup=dialog],[aria-pressed],.sf-row>button')];
           for (const c of controls) {
             if (c.closest('header') || !c.isConnected || !seen(c)) continue;
-            c.click(); await wait(30);
+            c.click(); await still(30);
             const open = document.querySelector(drawer);
             if (!open) { note(`after "${words(c)}"`); continue; }
             note(`drawer "${words(c)}"`, drawer);
             for (const row of open.querySelectorAll<HTMLElement>('[aria-expanded],summary,[role=tab]')) {
               if (!seen(row)) continue;
-              row.click(); await wait(30); note(`drawer "${words(c)}", "${words(row)}"`, drawer);
+              row.click(); await still(30); note(`drawer "${words(c)}", "${words(row)}"`, drawer);
             }
             document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait(40);
           }
