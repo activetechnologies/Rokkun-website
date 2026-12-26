@@ -12,6 +12,7 @@
     names.forEach((t, i) => { t.setAttribute('aria-current', i === k); t.classList.toggle('near', i > 0 && i <= k); });
     sheets.forEach((s, i) => { s.classList.toggle('now', i === k); s.classList.toggle('near', i > 0 && i <= k); s.inert = i !== k; });
   };
+  const label = on => sheets.forEach((s, i) => s.toggleAttribute('data-name', on) && (s.dataset.name = [...names[i].childNodes].filter(n => n.nodeName !== 'I').map(n => n.textContent).join('')));
   names.forEach((t, k) => t.addEventListener('click', () => { if (low.matches && k !== open) show(k); }));
   /* the upright page has a swipe of its own on the same card, which presses the next name: never two steps for one swipe */
   RK.swipe(ent.querySelector('.mst'), { move() {}, end: step => { if (low.matches && step && performance.now() - last > 80 && sheets[open + step]) show(open + step); } });
@@ -96,7 +97,7 @@
   addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon);
 
   const turn = () => {
-    draw(low.matches);
+    draw(low.matches); label(low.matches);
     if (low.matches) { show(Math.max(0, names.findIndex(t => t.getAttribute('aria-current') === 'true'))); soon(); return; }
     html.style.backgroundColor = ''; sheets.forEach(s => { s.inert = false; });
   };

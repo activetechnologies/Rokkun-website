@@ -58,6 +58,7 @@ test('a swipe opens the next sheet, trades the startup sheets and brings the nex
     await at('touchStart', 420); for (let x = 400; x >= 180; x -= 20) await at('touchMove', x); await at('touchEnd'); await page.waitForTimeout(1200);
   };
   await swipe('.mwc'); await expect(page.locator('.mwc>li').nth(1)).toHaveClass(/now/); await expect(page.locator('.mwn button[aria-current=true]')).toHaveText(/Organise/);
+  expect(await page.locator('.mwc>li').evaluateAll((l) => l.map((x) => getComputedStyle(x, '::after').content)), 'every sheet carries its name').toEqual(['"Measure"', '"Organise"', '"Validate"', '"Evolve"']);
   await swipe('main .tr >> nth=0'); await expect(page.locator('.tr>.trt').nth(1)).toHaveClass(/on/);
   await swipe('.wyl'); await expect(page.locator('.wyl li').nth(1)).toHaveClass(/play/);
   await context.close();

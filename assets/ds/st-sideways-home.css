@@ -46,24 +46,26 @@ html .B .say .fc b{font-size:32px;line-height:1.1}
 html .B .say .fc em{margin-top:4px;font-size:13px}
 
 /* ---------------- For enterprises: M, O, V and E stand side by side as four sheets. The open one is wide; choosing another slides the sheets sideways over each other.
-   The names are the buttons of the upright page, laid over their sheets: as wide as a sheet, cut to the part that shows, so that both move alike. --i: which sheet, --sh: what is seen of a closed one ---------------- */
+   The buttons of the upright page lie over the sheets, unseen. The name that is seen belongs to the sheet itself, so the two can never drift apart (the script copies it). --i: which sheet, --sh: what is seen of a closed one ---------------- */
 html .B .ent .mst{display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:0;padding-block:var(--s)}
 .B .ent .mh.mh{display:contents}
 html .B .ent h2>span{display:block}
 .B .ent :is(.mwn,.mwc){--sh:88px}
 .B .ent .mwn.mwn,.B .ent .mwc.mwc{grid-area:4/1;width:100%;height:236px;margin:32px 0 0}
 .B .ent .mwn.mwn{position:relative;z-index:2;display:block;pointer-events:none}
-.B .ent .mwn.mwn button{position:absolute;inset:0 auto 0 0;display:flex;align-items:flex-end;width:calc(100% - 3*var(--sh));clip-path:inset(0 calc(100% - var(--sh)) 0 0);margin:0;padding:0 0 20px 16px;border:0;background:none;font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.01em;color:var(--sw-ink);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translate3d(calc(100% + (var(--i) - 1)*var(--sh)),0,0);transition:transform .7s var(--sw-e)}
+.B .ent .mwn.mwn button{position:absolute;inset:0 auto 0 0;display:flex;align-items:flex-end;width:calc(100% - 3*var(--sh));clip-path:inset(0 calc(100% - var(--sh)) 0 0);margin:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translate3d(calc(100% + (var(--i) - 1)*var(--sh)),0,0);transition:transform .7s var(--sw-e)}
 .B .ent .mwn.mwn button:is(:first-child,.near){transform:translate3d(calc(var(--i)*var(--sh)),0,0)}
 .B .ent .mwn.mwn button[aria-current=true]{pointer-events:none}
 .B .ent .mwn.mwn button::before,.B .ent .mwn i{display:none}
-.B .ent .mwn.mwn b{font:inherit;letter-spacing:inherit;color:inherit}
+.B .ent .mwn.mwn :is(button,b){color:transparent}
+.B .ent .mwc.mwc>li::after{content:attr(data-name);position:absolute;bottom:20px;left:16px;font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.01em;color:var(--sw-ink)}
 .B .ent :is(.mwn button,.mwc>li):nth-child(1){--i:0}.B .ent :is(.mwn button,.mwc>li):nth-child(2){--i:1}.B .ent :is(.mwn button,.mwc>li):nth-child(3){--i:2}.B .ent :is(.mwn button,.mwc>li):nth-child(4){--i:3}
 .B .ent .mwc.mwc{position:relative;display:block;overflow:hidden;touch-action:pan-y pinch-zoom}
 .B .ent .mwc.mwc>li{position:absolute;inset:0 auto 0 0;width:calc(100% - 3*var(--sh));height:100%;min-height:0;transform:translate3d(calc(100% + (var(--i) - 1)*var(--sh)),0,0);transition:transform .7s var(--sw-e)}
 .B .ent .mwc.mwc>li:is(:first-child,.near){transform:translate3d(calc(var(--i)*var(--sh)),0,0)}
-.B .ent .mwc.mwc svg{position:absolute;top:24px;right:auto;bottom:auto;left:16px;width:auto;height:44px;margin:0;transform-origin:0 0;translate:none;transform:none;transition:transform .7s var(--sw-e)}
-.B .ent .mwc.mwc>li:is(.now) svg,.B .ent .mwc.mwc:not(:has(.now))>li:first-child svg{transform:scale(2.5)}
+/* drawn large and made smaller, so that the open letter is always sharp */
+.B .ent .mwc.mwc svg{position:absolute;top:24px;right:auto;bottom:auto;left:16px;width:auto;height:110px;margin:0;transform-origin:0 0;translate:none;transform:scale(.4);transition:transform .7s var(--sw-e)}
+.B .ent .mwc.mwc>li:is(.now) svg,.B .ent .mwc.mwc:not(:has(.now))>li:first-child svg{transform:none}
 .B .ent .mwb,.B .ent .mwk{display:none}
 html .B .ent.ent .mwi{position:absolute;inset:0;display:flex;flex-direction:column;height:auto;padding:22px 20px 18px 164px;opacity:0;transform:translate3d(32px,0,0);transition:opacity .2s,transform 0s .2s}
 html .B .ent.ent .mwc>li.now .mwi,html .B .ent.ent .mwc:not(:has(.now))>li:first-child .mwi{opacity:1;transform:none;transition:opacity .45s .22s,transform .7s var(--sw-e) .18s}
@@ -219,9 +221,9 @@ html body footer.fz:not(#_) .rf-legal{order:-1;gap:0 24px;width:100%}
 @container (max-width:670px){
 .B .ent .mwn.mwn,.B .ent .mwc.mwc{--sh:72px}
 html .B .ent.ent .mwi{padding:22px 16px 18px 128px}
-.B .ent .mwn.mwn button{padding-left:12px;font-size:13px}
+.B .ent .mwc.mwc>li::after{left:12px;font-size:13px}
 .B .ent .mwc.mwc svg{left:12px}
-.B .ent .mwc.mwc>li:is(.now) svg,.B .ent .mwc.mwc:not(:has(.now))>li:first-child svg{transform:scale(2.2)}
+.B .ent .mwc.mwc>li:is(.now) svg,.B .ent .mwc.mwc:not(:has(.now))>li:first-child svg{transform:scale(.88)}
 html .B .ent .mwc.mwc h3{font-size:20px}
 html .B .tr .trn :is(h3,h3 button){font-size:16px!important}
 html .B .tr .trs.trs{font-size:14px!important}
