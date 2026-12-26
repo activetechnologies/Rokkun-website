@@ -9,7 +9,7 @@
 (() => {
   'use strict';
   const ROW = 'button[aria-expanded]:not([aria-haspopup]),[role=button][aria-expanded]:not([aria-haspopup]),summary', EASE = 'cubic-bezier(.36,0,.12,1)', AIR = 40;
-  const WIDE = '.fq-b,.ks-rows button,.bd-i>button,.tq li>button,.sx-b,.uhd-h,.lk[aria-controls=cmp]';
+  const WIDE = '.st-b,.fq-b,.ks-rows button,.bd-i>button,.tq li>button,.sx-b,.uhd-h,.lk[aria-controls=cmp]';
   /* how long it takes to open or close by so many pixels */
   const pace = way => Math.round(Math.min(760, 520 + way * .4));
   const phone = matchMedia('(max-width:980px)'), calm = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;
