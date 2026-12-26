@@ -115,6 +115,7 @@ White is the default.
 | Active item | 2px gradient line: on top of a cell, under an open tab, on the left of a list row |
 | Page frame | two faint upright lines at the edges of a 1152px frame; content sits 36px inside (1080px) and never touches them |
 
+- **Never two lines under each other with nothing between them.** One line closes a list, a row or a card. When a list stands last in a row that opens, or right above a row, a table, a set of facts or the edge of its card, one of the two lines goes. `tests/lines.spec.ts` looks for pairs on every page, also with every row, tab and drawer open.
 - **Between sections:** above every section, also where the background changes colour. None above the first section after the banner and none above the closing one. `ds/st-sep.css` draws it on
   every page, so a new section needs nothing; the homepage draws the same line in `homepage/02-home.css`.
 - **Upright:** without a break from the first section below the banner to the last one before the closing section, and again through the footer. None in the banner or behind the closing card.
@@ -239,7 +240,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Enquiry form (`AskForm.tsx`, `ds/st-ask.css`, `ds/st-ask.js`):** one question written for the page, in 16px Inter 500, and one large field with an example; then what our AI understood, one question back with answers to tap, and name, work email and phone (optional). Never a longer form: place and time come from the connection
   ([CONTACT-FORM.md](CONTACT-FORM.md)). It stands at the end of a guide, in the next step of the For enterprises and For tech startups pages, and on phones in a drawer.
   *The drawer* opens from Get in touch beside Chapters, on every page where that button is about contact: title "Get in touch", one sentence, the form, and its button across the full width. What is typed stays when it is closed.
-  While the keyboard is open the drawer fills the part of the screen above it: title, question, field and button. The sentence and the WhatsApp link step aside, and the button stays in view under every field (Akshay, 26 Dec 2026).
+  While a field is being filled in, the drawer fills the screen from the top: title, question, field and button, all above the keyboard. The sentence and the WhatsApp link step aside, and the button stays in view under every field (Akshay, 26 Dec 2026). It moves up before the keyboard opens; following the keyboard does not work on an iPhone.
   Under the first question stands one text link, "Message us on WhatsApp" (Akshay, 26 Dec 2026). It goes once someone gives their details, and it is only in this drawer, never in the card on a computer.
 - **Menu (`ds/st-menu.js`):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
   Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of

@@ -138,6 +138,7 @@ html.v-m body #value .rk-ct-d{font-size:16px;line-height:1.5}
 html.v-m body #value .rk-ct-ol{font-size:13px;line-height:1.4;color:#3D4C68}
 html.v-m body #value .rk-ct-o{gap:8px}
 html.v-m body #value .rk-ct-o li{padding:6px 10px;border-color:var(--ln);background:var(--ds-w)}
+html.v-m body #value .rk-row:last-child{border-bottom:0}
 html.v-m body #value .dst{max-width:none;margin-top:40px;border:solid var(--ln);border-width:1px 0;background:none}
 html.v-m body #value .dst>div{padding:20px 16px 20px 0;border-color:var(--ln)}
 html.v-m body #value .dst>div:nth-child(2){padding:20px 0 20px 16px}

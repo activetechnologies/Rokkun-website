@@ -17,7 +17,7 @@
     "check:rules": "tsx tools/checks/check-rules.ts",
     "check:links": "tsx tools/checks/check-links.ts",
     "check:seo": "tsx tools/checks/check-seo.ts",
-    "test:standards": "playwright test tests/standards.spec.ts tests/steady.spec.ts tests/spacing.spec.ts",
+    "test:standards": "playwright test tests/standards.spec.ts tests/steady.spec.ts tests/spacing.spec.ts tests/lines.spec.ts",
     "test:spacing": "playwright test tests/spacing.spec.ts",
     "test:spacing:baseline": "UPDATE_SPACING=1 playwright test tests/spacing.spec.ts && tsx tools/checks/merge-spacing-baseline.ts",
     "test:a11y": "playwright test tests/a11y.spec.ts",
