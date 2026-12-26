@@ -136,7 +136,7 @@ export const content = {
       aDataAndSystems: "A data and systems readiness assessment,",
       withWhatToFix: "with what to fix first.",
       baselineMetrics: "Baseline metrics,",
-      soROICanBe: "so ROI can be proven against a baseline.",
+      soROICanBe: "so you can prove the ROI later.",
       aValidatedDesignAnd: "A validated design and target architecture,",
       builtToScale: "built to scale, with user journeys and a model benchmark.",
       aBoardReadyInvestment: "A board-ready investment case,",
