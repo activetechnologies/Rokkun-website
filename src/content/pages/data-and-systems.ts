@@ -4,6 +4,7 @@
  * Imported from the published claude.ai artifact 048bfa9d-22f9-46d7-a626-6a2f4cff21f4.
  */
 import type { PageContent } from '@/content/types';
+import type { MovePlace } from '@/content/site/move-steps';
 
 export const content = {
   meta: {
@@ -117,7 +118,7 @@ export const content = {
       builtWith: "Built with",
       snowflakeDatabricksBigQueryDbt: "Snowflake · Databricks · BigQuery · dbt",
       batchAndStreamingPipelines: "Batch and streaming pipelines from your CRM, ERP, databases, files and APIs",
-      warehousesAndLakehousesWith: "Warehouses and lakehouses, with models in dbt",
+      warehousesAndLakehousesWith: "One trusted place for all your data, in a warehouse or lakehouse",
       qualityChecksLineageAnd: "Quality checks, lineage and freshness monitoring on every pipeline",
       documentsIndexedForAI: "Documents indexed for AI, with each source's access rules kept",
       youGet: "You get",
@@ -140,7 +141,7 @@ export const content = {
       handlingTime: "Handling time",
       baseline: "Baseline",
       tableauPowerBIApache: "Tableau · Power BI · Apache Superset · Grafana",
-      kPIDefinitionsAgreedWith: "KPI definitions agreed with your leaders, built once in a governed semantic layer",
+      kPIDefinitionsAgreedWith: "Each KPI agreed with your leaders and defined once, so reports and AI use the same number",
       dashboardsAndOperationalAlerts: "Dashboards and operational alerts for the teams that act on them",
       aBaselineReportBefore: "A baseline report before any AI goes live, so the return can be proven",
       kPIDefinitionsAGoverned: "KPI definitions, a governed semantic layer, dashboards, and a baseline report.",
@@ -181,27 +182,6 @@ export const content = {
       kafka: "Kafka",
       askAboutSystemsIntegration: "Ask about systems integration",
     },
-    ai: {
-      builtForAI: "Built for AI",
-      reportsCanWaitFor: "Reports can wait for tomorrow. AI can't.",
-      aIReadsAndActs: "AI reads and acts on data while the work is happening. A platform built only for reporting falls short in five places.",
-      dataBuiltForReports: "Data built for reports compared with data built for AI",
-      builtForReports: "Built for reports",
-      updatedOvernight: "Updated overnight",
-      updatedAsTheWork: "Updated as the work happens",
-      access: "Access",
-      checkedWhenADashboard: "Checked when a dashboard opens",
-      checkedOnEveryRecord: "Checked on every record AI retrieves",
-      leftInSharedDrives: "Left in shared drives",
-      indexedWithAccessRules: "Indexed, rules kept",
-      definitions: "Definitions",
-      writtenIntoEachReport: "Written into each report",
-      oneLayerThatAI: "One layer that AI and BI both use",
-      direction: "Direction",
-      readOnly: "Read-only",
-      aIWritesBackValidated: "AI writes back, validated and logged",
-      showAPlatform: "Show a platform",
-    },
     scope: {
       howWeScopeIt: "How we scope it",
       scopedToOneUse: "Scoped to one use case. Built for the next.",
@@ -222,8 +202,8 @@ export const content = {
       newForUseCase: "New for use case 2",
       illustration: "Illustration",
       rokkunONICX: "Rokkun ONICX™",
-      theFoundationEveryAgent: "The layers that every agent will use.",
-      whatWeBuildHere: "What we build here becomes the bottom three layers of Rokkun ONICX™, our AI engineering stack. Put AI to work builds on top of it.",
+      theFoundationEveryAgent: "An agent is only as good as the layers under it.",
+      whatWeBuildHere: "This step builds the first three layers of Rokkun ONICX™, our AI engineering stack. The agents come in the next step and stand on them.",
       builtHere: "Built here",
       integrationsDataAndOntology: "Integrations, data and ontology, and context and knowledge.",
       comesInPutAI: "Comes in Put AI to work",
@@ -331,9 +311,8 @@ export const content = {
       seeAIStrategy: "See AI strategy",
       canYouConnectAI: "Can you connect AI to our ERP or CRM?",
       yesWeIntegrateThrough: "Yes. We integrate through the system's APIs, webhooks or queues, and agree the access and permissions before any build starts. Every write back is validated and logged, so a retry updates the existing record instead of creating a duplicate. Older systems are connected in stages, each tested on live traffic, with every cutover planned to avoid downtime.",
-      seeHowItIs: "See how it is built for AI",
       willOurSensitiveData: "Will our sensitive data be exposed to AI models?",
-      sensitiveFieldsAreMasked: "Sensitive fields are masked before any model sees them, and access is checked on every record. Where data can't leave your environment, AI runs in your cloud or on-premises. We take only the access the agreed scope needs, in a test environment first, and remove it at the end. We're ISO 27001 certified.",
+      sensitiveFieldsAreMasked: "Sensitive fields are masked before any model sees them, and access is checked on every record. Where data can't leave, we run private AI in your own cloud, or sovereign AI on your own premises. We take only the access the agreed scope needs, in a test environment first, and remove it at the end. We're ISO 27001 certified.",
       seeWhatReadyMeans: "See what ready means",
       doWeNeedPerfect: "Do we need perfect data before we start?",
       noDataNeedsTo: "No. Data needs to be good enough, and checked, for the use case. We fix what that use case depends on first.",
@@ -347,7 +326,7 @@ export const content = {
       whoOwnsTheCode: "Who owns the code, pipelines and documentation?",
       youDoEverythingIs: "You do. Everything is handed over, and you can run it with your team or keep us on for support.",
       howIsTheWork: "How is the work priced?",
-      afterTheMapWith: "After the map, with a fixed fee for an agreed scope. Ranges are confirmed for each deal.",
+      afterTheMapWith: "After the map, with a fixed fee for an agreed scope, so you know the cost before the work starts.",
       talkToASpecialist: "Talk to a specialist",
     },
     contact: {
@@ -378,3 +357,11 @@ export const requestSteps = {
 
 /** Phones (src/components/pages/data-and-systems/Phone.tsx): the title of the signs card, by how many are ticked. */
 export const signCounts = ['Signs your data needs work', 'One to sort out first', 'Two to sort out first', 'Three to sort out first', 'Four to sort out first', 'All five. A clear place to start'] as const;
+
+/** Where this page sits in Rokkun MOVE™: the headline and lead line over the four steps (src/content/site/move-steps.ts) */
+export const movePlace: MovePlace = {
+  here: 1,
+  title: "Preparing your data is the second of four steps in Rokkun MOVE™.",
+  lead: "You arrive with a use case worth funding. You leave with data and systems that AI can rely on.",
+  link: { label: "See what ready means", to: "#ready" },
+};

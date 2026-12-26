@@ -196,15 +196,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "js",
-      "src": "js/pages/put-ai-to-work/27-rk-decide3-js.js",
-      "gate": "d",
-      "id": "rk-decide3-js"
-    },
-    {
-      "kind": "run"
-    },
-    {
-      "kind": "js",
       "src": "ds/rk-hero.js",
       "gate": "d",
       "id": "rk-hero-js"
@@ -227,6 +218,10 @@ export const plan: PagePlan = {
     {
       "kind": "css",
       "src": "ds/st-tabs.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-move.css"
     },
     {
       "kind": "css",
@@ -259,6 +254,10 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/st-tabs.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-move.js"
     },
     {
       "kind": "js",

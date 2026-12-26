@@ -19,7 +19,7 @@ const single = {
     ['/about/trust-and-security', '#data', '#tsJ'], ['/about/trust-and-security', '#certs', '#tsBoard'], ['/about/life-at-rokkun', '#habits', '.la-hb-r'], ['/about/life-at-rokkun', '#moments', ''], ['/about/life-at-rokkun', '#care', ''],
     ['/contact', '#offices', '.ct-map'], ['/contact', '#offices', '.ct-ofs'], ['/industries', '#industries', '.ig'],
     ['/digital-twins/physical-assets', '#signs', '#dqb'], ['/digital-twins/physical-assets', '#twin', '#t3'], ['/digital-twins/physical-assets', '#uses', '#pbd'], ['/digital-twins/operations', '#see', '.se'],
-    ['/ai-transformation/private-and-sovereign-ai', '#value', '.vg'], ['/ai-transformation/put-ai-to-work', '#flow', '.bmd-w'], ['/ai-transformation/put-ai-to-work', '#loop', '#sx'], ['/ai-transformation/put-ai-to-work', '#decide', '.dfork'],
+    ['/ai-transformation/private-and-sovereign-ai', '#value', '.vg'], ['/ai-transformation/put-ai-to-work', '#flow', '.bmd-w'], ['/ai-transformation/put-ai-to-work', '#loop', '#sx'], ['/ai-transformation/put-ai-to-work', '#decide', '.df-o'],
     ['/ai-transformation/run-and-scale', '#gap', '#mx'], ['/ai-transformation/run-and-scale', '#build', '.stb'], ['/ai-transformation/run-and-scale', '#portfolio', '#po'], ['/ai-transformation/run-and-scale', '#run', '#rm'],
     ['/tech-startups/product-and-software-engineering', '#design', ''], ['/tech-startups/product-and-software-engineering', '#reeng', '#rgx'], ['/tech-startups/product-and-software-engineering', '#build', '#pwr'],
     ['/tech-startups/devops-and-cloud-engineering', '#bill', '#rv'], ['/tech-startups/remote-engineering-teams', '#team', '#tmx'], ['/tech-startups/cybersecurity-and-ai-security', '#trust', '#tm'],

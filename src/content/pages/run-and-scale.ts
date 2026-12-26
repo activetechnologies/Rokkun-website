@@ -4,6 +4,7 @@
  * Imported from the published claude.ai artifact d03aa121-e28f-48dd-a18e-e30dc2608bd0.
  */
 import type { PageContent } from '@/content/types';
+import type { MovePlace } from '@/content/site/move-steps';
 
 export const content = {
   meta: {
@@ -27,9 +28,9 @@ export const content = {
     top: {
       runAndScale: "Run and scale",
       stepOfMove: "Step 4 of Rokkun MOVE™",
-      moreTeamsMoreAI: "More teams. More AI.",
-      rOIThatKeepsRising: "ROI that keeps rising.",
-      weRollAIOut: "We roll AI out team by team: governed, traced and improving after launch.",
+      moreTeamsMoreAI: "Take what works",
+      rOIThatKeepsRising: "to every team.",
+      weRollAIOut: "We roll AI out team by team, keep it within your rules, and show you the return at every review.",
       discussYourAIInitiative: "Discuss your AI initiative",
       costPerCorrectOutcome: "Cost per correct outcome",
       customerOnboarding: "Customer onboarding",
@@ -95,16 +96,14 @@ export const content = {
       s7: "7%",
     },
     layer: {
-      theApproach: "The approach",
-      everyAgentWeBuild: "Every agent that we build for you runs on Rokkun ONICX™.",
-      theSixLayersYou: "These are the six layers you built in Get AI-ready and Put AI to work. Now they run at scale on three rails, shared by every agent, so each new one starts from there.",
+      theApproach: "Rokkun ONICX™",
+      everyAgentWeBuild: "Every layer works together, so you can measure every agent.",
+      theSixLayersYou: "The six layers from the earlier steps now serve every agent. This step adds the Outcome layer, which shows the return, and completes three rails: Govern sets what AI may do, Assure proves that it works, and Run keeps it live.",
       builtEarlier: "Built earlier",
-      theSixLayersFrom: "The six layers, from Get AI-ready and Put AI to work.",
+      theSixLayersFrom: "The six layers, from Prepare your data and Put AI to work.",
       addedHere: "Added here",
       theOutcomeLayerAnd: "The Outcome layer and all three rails. Govern is new.",
-      s41: "4.1",
       governAndAssureSecurity: "Govern and Assure: security, assurance and governance",
-      s43: "4.3",
       runAndAssureObservability: "Run and Assure: observability, orchestration and continuous improvement",
       outcomeLayer: "Outcome layer",
       everyAgentAgainstIts: "Every agent against its baseline",
@@ -118,7 +117,7 @@ export const content = {
       applications: "Applications",
       wherePeopleUseAI: "Where people use AI",
       foundation: "Foundation",
-      getAIReady: "Get AI-ready",
+      getAIReady: "Prepare your data",
       contextAndKnowledge: "Context and knowledge",
       documentsAndRules: "Documents and rules",
       dataAndOntology: "Data and ontology",
@@ -196,9 +195,8 @@ export const content = {
       eachNewUseCase: "Each new use case goes live faster and cheaper than the last, and people actually use it.",
       timeAndCostTo: "Time and cost to launch the next use case, against the first · Adoption by each team",
       sharedPlatform: "Shared platform",
-      connectorsMCPServersRetrieval: "Connectors, MCP servers, retrieval, test sets and deployment templates, built once and reused.",
+      connectorsMCPServersRetrieval: "What each new team needs, built once and reused: connections to your systems, search over your documents, test sets and release templates.",
       connectors: "Connectors",
-      mCPServers: "MCP servers",
       retrieval: "Retrieval",
       testSets: "Test sets",
       deploymentTemplates: "Deployment templates",
@@ -235,7 +233,7 @@ export const content = {
       theLongerItRuns: "The longer it runs, the more accurate it gets and the lower the cost per correct outcome, and you can see both.",
       costPerCorrectOutcome: "Cost per correct outcome · Correction rate · Time to find the cause of a wrong answer",
       tracingAndObservability: "Tracing and observability",
-      everyRunRecordedStep: "Every run recorded step by step on OpenTelemetry: inputs, sources, model and tool calls, approvals, cost, time and outcome.",
+      everyRunRecordedStep: "Every run recorded step by step: inputs, sources, model and tool calls, approvals, cost, time and outcome.",
       inputs: "Inputs",
       sources: "Sources",
       modelAndToolCalls: "Model and tool calls",
@@ -353,7 +351,7 @@ export const content = {
       theCaseJoinsThe: "The case joins the test set. Version 1.4 must pass it, and every past case.",
       released: "Released",
       aFinanceLeadSigns: "A finance lead signs off. The next laptop invoice goes straight through.",
-      everyRunRecordedEvery: "Every run is recorded, and each correction becomes a new test.",
+      everyRunRecordedEvery: "Your AI gets better with each correction your people make.",
       tracingStartsInThe2: "Tracing starts in the pilot. At scale every system reports its traces in one place, so each problem can be followed back to its cause, fixed, and tested from then on.",
       exampleTrace: "Example trace",
       theImprovementLoop: "The improvement loop",
@@ -430,13 +428,13 @@ export const content = {
     rokkun: {
       whyRokkun: "Why Rokkun",
       weStayAccountableAfter: "We stay accountable for your AI long after the launch day.",
-      runningAIIsWhere: "Running AI is where most of the return is won or lost. We build the whole system, so when something goes wrong we can trace the problem to its source and fix it there.",
+      runningAIIsWhere: "Anyone can deploy an agent. The return comes from the strategy, data, integrations, governance and assurance behind it. We are experts in each, and one team stays accountable for all of it.",
       onePartnerTracedTo: "One partner, traced to source",
       whenSomethingBreaksWe: "When something breaks, we find where: data, retrieval, model, integration or workflow. No handoffs between firms.",
       engineeringUnderTheHood: "Engineering under the hood",
-      fineTuningDistillationAnd: "Fine-tuning, distillation and reinforcement learning in-house, with 40+ AI and ML engineers.",
+      fineTuningDistillationAnd: "Our 40+ AI and ML engineers train and tune models in-house, so your AI can keep improving after launch.",
       secureByDefault: "Secure by default",
-      iSO27001CertifiedWith: "ISO 27001 certified, with private and sovereign deployment when data can't leave.",
+      iSO27001CertifiedWith: "ISO 27001 certified. Your AI gets the same safeguards in the cloud, in your private cloud and on your own premises.",
       inItForThe: "In it for the long run",
       a37MonthAverage: "A 37-month average engagement. We stay long enough to see the return grow.",
       s19: "19",
@@ -477,13 +475,13 @@ export const content = {
       atEveryReviewYou: "At every review, you see each system against its AI strategy baseline: cost per correct outcome, accuracy and how much it does alone.",
       seeHowWeProve: "See how we prove it",
       howIsItPriced: "How is it priced?",
-      outcomeDrivenWeAgree: "Outcome driven: we agree the metric and its baseline first, then scope the work to move it. Managed operations are priced on scope and SLA.",
+      outcomeDrivenWeAgree: "Every AI use case starts with a metric, a baseline measured on your real cases and a target, and we price the work to reach that target. For AI agents you can pay by the value they deliver, checked at month three; if an agent shows no value by then, what you paid comes back as credit for another agent. Managed operations are priced on scope and SLA.",
       talkToASpecialist: "Talk to a specialist",
       isSupportRoundThe: "Is support round the clock?",
       ifYouNeedIt: "If you need it, with SLAs agreed for each use case, covering system performance and output quality.",
       seeHowWeRun: "See how we run it together",
       doWeNeedA: "Do we need a new platform licence?",
-      noWeBuildIn: "No. We build in your cloud on Rokkun ONICX™, our AI engineering stack, using open standards such as OpenTelemetry and MCP.",
+      noWeBuildIn: "No. We build in your own cloud account or on your own premises, on Rokkun ONICX™, our AI engineering stack. Everything lives in your own repositories, and releases are versioned and can be rolled back, so there is no platform licence to renew.",
       seeTheApproach: "See the approach",
       canWeTakeIt: "Can we take it in-house later?",
       yesHandoverIncludesThe: "Yes. You get the code, infrastructure, runbooks, tests and training.",
@@ -494,8 +492,6 @@ export const content = {
       seeHowWeImprove: "See how we improve it",
       willTracesStoreSensitive: "Will traces store sensitive data?",
       sensitiveFieldsAreMasked: "Sensitive fields are masked before storage, with retention rules and access controls you approve.",
-      whatDoesReinforcementLearning: "What does reinforcement learning mean here?",
-      correctionsAndOutcomesBecome: "Corrections and outcomes become signals that train a model toward better decisions. We use it where there is enough feedback and tests show a gain. Simpler fixes come first, and a person signs off every release.",
       s10: "10",
       howManyUseCases: "How many use cases can we scale to?",
       itIsBuiltTo: "It is built to grow: each new use case registers, gets its permissions and reports its traces. Capacity is planned with you as volumes grow.",
@@ -506,13 +502,13 @@ export const content = {
     contact: {
       yourNextStep: "Your next step",
       whereWillAIPay: "Where will AI pay back next?",
-      everyScaledUseCase: "Every scaled use case points to the next one. Bring us the next process, and we'll measure it against the same baseline.",
+      everyScaledUseCase: "Every scaled use case points to the next one. Bring us the next process, and we'll set its baseline and measure the return the same way.",
       a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
     },
     offer: {
       takeAIFromOne: "Take AI from one team to many, and keep it safe as it grows.",
       scalingAIBreaksIn: "Scaling AI breaks in three places: trust in the answers, reach across teams, and running it well every day. Each of these three offerings is built to fix one of them.",
-      everyAISystemGets: "Every AI system gets an identity, an owner and limits, with rules enforced and evidence kept on every request.",
+      everyAISystemGets: "Governance sets what each AI system may do and who owns it. Assurance proves that it keeps to those rules, with evidence for every request.",
       youGet: "You get",
       riskRegister: "Risk register",
       assuranceReports: "Assurance reports",
@@ -523,7 +519,7 @@ export const content = {
       trainingMaterials: "Training materials",
       handoverDocuments: "Handover documents",
       askAboutRollout: "Ask about rollout",
-      everyStepOfEvery: "Every step of every run traced, agents and models behind one gateway, and corrections turned into tested fixes.",
+      everyStepOfEvery: "You see what each agent did, what it cost and whether it was right. Every correction becomes a tested fix.",
       liveDashboardsPerUse: "Live dashboards per use case",
       aIGatewayInYour: "AI gateway in your cloud",
       improvementBacklog: "Improvement backlog",
@@ -560,3 +556,11 @@ export const traceSteps = [
   { start: 86, end: 95, came: 'Coded invoice and its approval.', left: 'Invoice posted, payment scheduled', why: 'A write to your ERP, logged against the agent and its permissions.' },
 ] as const;
 export const traceWords = { in: 'In', out: 'Out' } as const;
+
+/** Where this page sits in Rokkun MOVE™: the headline and lead line over the four steps (src/content/site/move-steps.ts) */
+export const movePlace: MovePlace = {
+  here: 3,
+  title: "Run and scale is the last of four steps in Rokkun MOVE™.",
+  lead: "One use case has proved its return. Now it reaches more teams, on the same foundation.",
+  link: { label: "See what this step adds", to: "#layer" },
+};

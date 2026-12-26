@@ -64,6 +64,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `tools/checks/` | Link, SEO, design-rules and Stylelint checks with their baselines |
 | `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
 | `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |
+| `.claude/skills/homepage-audit/`, `.claude/skills/copy-editing/` | Two copy reviewers from GitHub (MIT), added 26 Dec 2026 at Akshay's request. For reviewing words only. Never invent facts to fill a gap they find, and keep the design rules in docs/STYLE.md |
 | `source/approved-pages/` | Snapshots of the pages as they were on 21 Dec 2026, in the design before this one. A record only: never design from them |
 
 ## How a page works

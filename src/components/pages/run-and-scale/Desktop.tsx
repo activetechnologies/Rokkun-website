@@ -4,6 +4,8 @@ import Menu from './desktop/Menu';
 import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Gap from './desktop/Gap';
+import MoveSection from '@/components/shared/MoveSection';
+import { movePlace } from '@/content/pages/run-and-scale';
 import Layer from './desktop/Layer';
 import Offer from './sections/Offer';
 import Portfolio from './desktop/Portfolio';
@@ -23,6 +25,7 @@ export function DesktopPart0() {
         <Top />
         <Pnav />
         <Gap />
+        <MoveSection place={movePlace} />
         <Layer />
         <Offer v="d" />
         <Portfolio />

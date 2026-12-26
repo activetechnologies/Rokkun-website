@@ -8,7 +8,7 @@ import type { PageContent } from '@/content/types';
 export const content = {
   meta: {
     title: "Build AI-first software · Rokkun",
-    description: "AI has made custom software faster and more affordable. We build AI-first web apps, mobile apps, portals and enterprise systems, and you own the code and IP.",
+    description: "AI has made custom software faster and more affordable. We build AI-first web apps, mobile apps, portals and enterprise systems, and you own the code.",
   },
   sections: {
     hdr: {
@@ -220,7 +220,7 @@ export const content = {
       launchAndHandOver: "Launch and hand over",
       dataMovedAndChecked: "Data moved and checked record by record, monitoring set up, your team trained.",
       liveAndFullyYours: "Live, and fully yours",
-      allCodeAndIP: "All code and IP, documentation and runbooks",
+      allCodeAndIP: "All code, documentation and runbooks",
       newIdeasMidProject: "New ideas mid-project go on a list for later, not on your invoice.",
     },
     scope: {
@@ -303,7 +303,7 @@ export const content = {
       aIEngineersOnThe: "AI engineers on the same team",
       s40AIAndML: "40+ AI and ML engineers work alongside our product engineers, so AI is designed into your software from day one.",
       yoursToKeep: "Yours to keep",
-      allCodeIPAnd: "All code, IP and documentation handed over. We work alongside your engineers.",
+      allCodeIPAnd: "All code and documentation handed over. We work alongside your engineers.",
       s19: "19",
       yrs: "yrs",
       softwareAndDataEngineering: "of client success",
@@ -324,7 +324,7 @@ export const content = {
       s10: "/10",
       iSO900127001: "ISO 9001 · 27001",
       certifiedForQualityAnd: "Certified for quality and information security",
-      allCodeIPAnd2: "All code, IP and documentation",
+      allCodeIPAnd2: "All code and documentation",
     },
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
@@ -360,8 +360,8 @@ export const content = {
       seeTheFoundations: "See the foundations",
       canYouMoveOur: "Can you move our data from the old system?",
       yesWeMapIt: "Yes. We map it, move it, and check it record by record before you switch over, with a plan to roll back if needed.",
-      whoOwnsTheCode: "Who owns the code and IP, and what happens after launch?",
-      youOwnAllThe: "You own all the code, IP and documentation. After launch, your team can run it, or we support it under agreed SLAs.",
+      whoOwnsTheCode: "Who owns the code, and what happens after launch?",
+      youOwnAllThe: "You own all the code and documentation. After launch, your team can run it, or we support it under agreed SLAs.",
     },
     contact: {
       yourNextStep: "Your next step",

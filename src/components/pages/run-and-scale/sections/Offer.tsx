@@ -24,7 +24,7 @@ const offerings: { name: string; title: string; text: string; gets: readonly str
     name: b.rollout, title: b.howDoesTheNext, text: o.aIRolledOutTeam,
     gets: [o.rolloutPlan, o.trainingMaterials, o.handoverDocuments],
     items: [
-      { name: b.sharedPlatform, text: b.connectorsMCPServersRetrieval, parts: [b.connectors, b.mCPServers, b.retrieval, b.testSets, b.deploymentTemplates] },
+      { name: b.sharedPlatform, text: b.connectorsMCPServersRetrieval, parts: [b.connectors, b.retrieval, b.testSets, b.deploymentTemplates] },
       { name: b.stagedRollout, text: b.shadowThenAssistThen, parts: [b.shadow, b.assist, b.liveWithinLimits, b.featureFlags, b.oneSwitchRollback] },
       { name: b.adoptionAndTraining, text: b.roleBasedTrainingOn, parts: [b.reviewing, b.correcting, b.escalating, b.internalChampions, b.feedbackChannel] },
       { name: b.operatingModelAndOwnership, text: b.whoOwnsEachSystem, parts: [b.systemOwners, b.changeApproval, b.incidentResponse, b.useCaseIntake] },
