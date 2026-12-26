@@ -139,7 +139,7 @@ test('on phones the bar at the bottom leads to the form, and steps aside there',
   await page.goto(PAGE);
   await page.locator('#parts').scrollIntoViewIfNeeded();
   await expect(page.locator('#abD')).toHaveClass(/\bon\b/);
-  await page.locator('#abD a').click();
+  await page.locator('#abD a.btn').click();
   await expect(page.locator('#gdMsg')).toBeInViewport();
   await expect(page.locator('#abD')).not.toHaveClass(/\bon\b/);
 });
