@@ -11,7 +11,9 @@ export const findPage = {
   found: 'Our AI suggests',
   foundPlain: 'This may fit',
   tooShort: 'Please write a few words.',
-  none: 'We found no page for this. Ask us with “Get in touch” and a specialist will answer.',
+  none: 'We found no page for this, but our specialists can help.',
+  contactSmall: 'Ask a specialist',
+  contact: 'Get in touch',
   slow: 'That was a lot of questions. Please wait a minute and try again.',
 } as const;
 

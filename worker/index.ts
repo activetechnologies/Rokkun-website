@@ -76,9 +76,10 @@ async function guide(body: Record<string, unknown>, env: Env) {
   if (text.length < 3) return reply({ error: 'too_short' }, 400);
   const r = await deskmate(env, 'read', { message: `I am looking for this: ${text}`, needs: findPages.map((p) => p.need), industries: INDUSTRIES }, 8000);
   const o = r?.ok ? r.body : null;
-  const hit = o ? findPages.find((p) => p.need === o.need) ?? (o.kind === 'job' ? findPages.find((p) => p.id === 'careers') : undefined) : findPages.find((p) => new RegExp(`\\b(?:${p.match})\\b`, 'i').test(text));
+  const chosen = o && (findPages.find((p) => p.need === o.need) ?? (o.kind === 'job' ? findPages.find((p) => p.id === 'careers') : undefined));
+  const hit = chosen ?? findPages.find((p) => new RegExp(`\\b(?:${p.match})\\b`, 'i').test(text)); // simple words also help when Claude names no page
   const page = hit && routeById(hit.id);
-  return reply({ ai: !!o, summary: o ? line(o.summary, 240) : '', page: page ? { path: page.path, title: page.title } : null });
+  return reply({ ai: !!chosen, summary: o ? line(o.summary, 240) : '', page: page ? { path: page.path, title: page.title } : null });
 }
 
 /** Whether a domain accepts mail, from public DNS. Only the domain is looked up, never the address. null when DNS does not answer in time. */

@@ -104,7 +104,7 @@ test.describe('on a long page', () => {
     await start(page);
     await scroll(page, 664 * 3, 12);
     await page.locator(ROW).tap();
-    const rows = page.locator('.nxp-pop.on li a');
+    const rows = page.locator('.nxp-pop.on li a:visible');
     await expect(rows).toHaveCount(6);
     await expect(rows.first()).toHaveAttribute('href', '/ai-transformation/prepare-your-data-and-systems');
     await rows.nth(2).tap();
@@ -113,7 +113,7 @@ test.describe('on a long page', () => {
   test('MOVE read to the end: the drawer has the other sections, enterprises first', async ({ page }) => {
     for (const p of ['ai-strategy', 'prepare-your-data-and-systems', 'put-ai-to-work', 'run-and-scale']) { await page.goto(`/ai-transformation/${p}`); await page.waitForTimeout(200); await nearEnd(page); await expect(page.locator(ROW)).toBeVisible(); }
     await page.locator(ROW).tap();
-    await expect(page.locator('.nxp-pop.on b')).toHaveText(['Private and sovereign AI', 'Digital twins', 'AI-first software', 'Engineering', 'Ways to work with us']);
+    await expect(page.locator('.nxp-pop.on b:visible')).toHaveText(['Private and sovereign AI', 'Digital twins', 'AI-first software', 'Engineering', 'Ways to work with us']);
     await expect(page.locator('.nxp-pop.on .nxp-g > p')).toHaveText(['For enterprises', 'For tech startups']);
     await page.locator('.nxp-pop .rk-pop-x').tap();
     await expect(page.locator('.nxp-pop.on')).toHaveCount(0);
@@ -121,8 +121,8 @@ test.describe('on a long page', () => {
   test('someone who lands on the last page of a section is offered its first one, and startups come first there', async ({ page }) => {
     await page.goto('/tech-startups/cybersecurity-and-ai-security'); await page.waitForTimeout(200); await nearEnd(page);
     await page.locator(ROW).tap();
-    await expect(page.locator('.nxp-pop.on li a').first()).toHaveAttribute('href', '/tech-startups/ai-engineering');
-    await expect(page.locator('.nxp-pop.on .nxp-g > p').first()).toHaveText('For tech startups');
+    await expect(page.locator('.nxp-pop.on li a:visible').first()).toHaveAttribute('href', '/tech-startups/ai-engineering');
+    await expect(page.locator('.nxp-pop.on .nxp-g > p:visible').first()).toHaveText('For tech startups');
   });
   test('our AI finds the page for what someone types', async ({ page }) => {
     await start(page); await scroll(page, 664 * 3, 12); await page.locator(ROW).tap();
@@ -133,6 +133,37 @@ test.describe('on a long page', () => {
     await expect(page.locator('.nxp-r')).toContainText('Our AI suggests');
     await page.locator('.nxp-r a').tap();
     await page.waitForURL('**/digital-twins/physical-assets');
+  });
+  test('no page fits, or the server is away: the way to a person, never a dead end', async ({ page }) => {
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(ROW).tap();
+    for (const answer of [{ json: { ai: true, summary: '', page: null } }, { status: 503, json: {} }]) {
+      await page.route('**/api/guide', (r) => r.fulfill(answer));
+      await page.locator('#nxpQ').fill('pizza recipes'); await page.locator('#nxpQ').press('Enter');
+      await expect(page.locator('.nxp-r a')).toHaveAttribute('href', '/contact');
+      await expect(page.locator('.nxp-r')).toContainText('our specialists can help');
+      await page.unroute('**/api/guide');
+    }
+  });
+  /* An iPhone moves the page, and the drawer with it, for a field that its keyboard would cover. Chrome cannot show that, so this asks for what makes it needless */
+  for (const [width, height] of [[402, 714], [375, 553], [320, 480]]) test(`the keyboard, ${width}×${height}: the field already stands above it, and nothing jumps`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await start(page); await scroll(page, height * 3, 12); await page.locator(ROW).tap();
+    const field = page.locator('#nxpQ'), top = async () => (await field.boundingBox())!.y, y = await page.evaluate(() => scrollY);
+    await expect(page.locator('.nxp-pop .rk-pop-x')).toBeFocused();
+    expect((await page.locator('.nxp-pop .rk-pop-p').boundingBox())!.y).toBe(0);
+    const before = await top();
+    expect(before + 52, 'in the upper half').toBeLessThan(height / 2);
+    await field.tap(); await expect(field).toBeFocused();
+    expect(await top()).toBe(before); expect(await page.evaluate(() => scrollY)).toBe(y);
+    // a finger on the list puts the keyboard away
+    await page.evaluate(() => { const at = document.querySelector('.nxp-pop li a')!; for (const [type, clientY] of [['touchstart', 300], ['touchmove', 260]] as const) at.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: [new Touch({ identifier: 1, target: at, clientX: 100, clientY })] })); });
+    await expect(field).not.toBeFocused();
+  });
+  test('back on a page: what has been read since is no longer offered', async ({ page }) => {
+    await start(page); await nearEnd(page);
+    await expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/prepare-your-data-and-systems');
+    await page.evaluate(() => { sessionStorage.setItem('rk-read', JSON.stringify(['/ai-transformation/prepare-your-data-and-systems'])); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    await expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/put-ai-to-work');
   });
 });
 
@@ -158,6 +189,8 @@ test.describe('the server behind it', () => {
     expect(r.body).toEqual({ ai: true, summary: 'You have a machine that stops.', page: { path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets' } });
     answer = () => Response.json({ kind: 'enquiry', need: 'https://elsewhere.test', summary: '' });
     expect((await guide('something else')).body.page).toBeNull();
+    answer = () => Response.json({ kind: 'enquiry', need: '', summary: '' });
+    expect((await guide('a penetration test')).body, 'simple words help when Claude names no page').toMatchObject({ ai: false, page: { path: '/tech-startups/cybersecurity-and-ai-security' } });
   });
   test('without Claude simple words find it, and it is not called AI', async () => {
     answer = () => Response.json({ error: 'unavailable' }, { status: 503 });
