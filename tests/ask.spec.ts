@@ -163,3 +163,39 @@ for (const [name, size, seen, shrinks] of [['iPhone', { width: 402, height: 714 
     });
   });
 }
+
+test('the drawer glides to its place for the keyboard and back, without a jump', async ({ browser }) => {
+  const page = await (await browser.newContext({ viewport: { width: 402, height: 714 }, hasTouch: true, isMobile: true, reducedMotion: 'no-preference' })).newPage();
+  await api(page);
+  await page.goto('/tech-startups/ai-engineering');
+  await open(page);
+  await expect(page.locator('.ask-pop .rk-pop-x')).toBeFocused();
+  const tops = () => page.evaluate(() => ['.ask-pop .rk-pop-p', '#gdMsg', '.ask-pop form[data-step="1"] .btn'].map((q) => document.querySelector(q)!.getBoundingClientRect().top));
+  const settled = () => page.waitForFunction(() => !document.getAnimations().some((a) => (a.effect as KeyframeEffect).target?.closest('.ask-pop')));
+  await settled();
+  // the first moment of a movement, held still: everything stands where it was seen before
+  const start = async (act: () => Promise<unknown>) => {
+    const before = await tops();
+    await page.evaluate(() => {
+      const w = window as unknown as { held?: number[] }, animate = Element.prototype.animate; w.held = undefined;
+      Element.prototype.animate = function (...x) {
+        const a = animate.apply(this, x);
+        queueMicrotask(() => { w.held ??= ['.ask-pop .rk-pop-p', '#gdMsg', '.ask-pop form[data-step="1"] .btn'].map((q) => document.querySelector(q)!.getBoundingClientRect().top); });
+        return a;
+      };
+    });
+    await act();
+    const held = await (await page.waitForFunction(() => (window as unknown as { held?: number[] }).held)).jsonValue();
+    held!.forEach((y, i) => expect(Math.abs(y - before[i]!), `part ${i} starts where it stood`).toBeLessThan(8));
+    await settled();
+  };
+  const rest = await tops();
+  await start(() => page.tap('#gdMsg'));
+  expect((await tops())[0]).toBe(0);
+  await start(() => page.locator('#gdMsg').blur());
+  expect(await tops()).toEqual(rest);
+  // closing: it slides out of the screen, it is not gone at once
+  const [top] = await page.evaluate(async () => { (document.querySelector('.ask-pop .rk-pop-x') as HTMLElement).click(); await new Promise((r) => { setTimeout(r, 120); }); const b = document.querySelector('.ask-pop .rk-pop-p')!.getBoundingClientRect(); return [b.top, b.height]; });
+  expect(top).toBeGreaterThan(rest[0]!);
+  await expect(page.locator('.ask-pop')).toBeHidden();
+});

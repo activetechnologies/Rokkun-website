@@ -103,15 +103,54 @@ function form(box, roll) {
        drawer fills the screen from the top (.keys), with that field in its upper part: then there is nothing to move. The one thing measured is
        how much the keyboard covers (--ask-k): the form ends above it. Until a keyboard has been seen, st-ask.css takes 45% of the screen. */
     const roll = root.querySelector('.rk-pop-b'), text = n => n instanceof Element && n.matches('input,textarea') && root.contains(n);
-    let leave = 0, touch = null, tall = 0;
+    let leave = 0, touch = null, tall = 0, was = null, runs = [];
+    /* The change itself is made at once, because the iPhone looks at the moment of the focus where the field stands. Only then, before the next picture
+       is drawn, everything is put back to where it was seen and glides to its new place */
+    const panel = root.querySelector('.rk-pop-p'), inner = root.querySelector('.gd-enq-f'), msg = root.querySelector('#gdMsg');
+    const spots = high => {
+      const top = n => n ? n.getBoundingClientRect().top : 0, go = [...root.querySelectorAll('.gd-go')].find(n => n.offsetParent), high0 = msg.offsetHeight;
+      if (high) msg.style.height = msg.style.minHeight = high + 'px'; /* the button as it stands below the text box in its old height */
+      const o = { panel: top(panel), inner: top(inner), go: top(go && go.querySelector('.btn')), high: high0, on: go };
+      msg.style.height = msg.style.minHeight = '';
+      return o;
+    };
+    const glide = change => {
+      if (calm) { change(); return; }
+      const first = !was;
+      if (first) { was = spots(); for (const a of runs) a.cancel(); runs = []; }
+      change();
+      if (first) requestAnimationFrame(() => {
+        const a = was, b = spots(a.high), by = a.panel - b.panel, on = a.inner - b.inner - by, go = a.on === b.on ? a.go - b.go - on - by : 0; was = null;
+        const run = (n, from, to) => runs.push(n.animate([from, to], { duration: 460, easing: 'cubic-bezier(.32,.72,0,1)' })); /* the drawer's own movement, ds/rk-pop.css */
+        const move = (n, y) => { if (n && Math.abs(y) > 1) run(n, { transform: `translateY(${y}px)` }, { transform: 'none' }); };
+        if (by < -1) { /* on the way down the drawer is shorter already: its colour goes on below it */
+          const fill = `0 ${-by}px 0 ${getComputedStyle(panel).backgroundColor}`; run(panel, { transform: `translateY(${by}px)`, boxShadow: fill }, { transform: 'none', boxShadow: fill });
+        } else move(panel, by);
+        move(inner, on); move(b.on, go);
+        if (by > 1 && !roll.scrollTop) { /* on the way up the button is still where the keyboard is about to be: do not cut it off */
+          const cut = parseFloat(getComputedStyle(roll).marginBottom); run(roll, { marginBottom: Math.max(0, cut - 1.5 * by) + 'px' }, { marginBottom: cut + 'px' });
+        }
+        if (a.high && b.high && a.high !== b.high) run(msg, { height: a.high + 'px', minHeight: 0 }, { height: b.high + 'px', minHeight: 0 });
+      });
+    };
+    const rest = ms => { clearTimeout(leave); leave = setTimeout(() => {
+      if (!root.classList.contains('keys') || pop.isOpen() && text(document.activeElement)) return;
+      const off = () => root.classList.remove('keys');
+      if (pop.isOpen()) glide(off); else off();
+    }, ms); };
     const covered = () => {
       const high = root.offsetHeight, k = Math.round(high - view.height);
-      if (k > 120) root.style.setProperty('--ask-k', k + 'px'); else if (root.classList.contains('keys') && high < tall - 120) root.style.setProperty('--ask-k', '0px'); /* a browser that makes the page smaller instead */
+      const v = k > 120 ? k + 'px' : root.classList.contains('keys') && high < tall - 120 ? '0px' : ''; /* 0: a browser that makes the page smaller instead */
+      if (!v || v === root.style.getPropertyValue('--ask-k')) return;
+      const set = () => root.style.setProperty('--ask-k', v);
+      if (root.classList.contains('keys')) glide(set); else set();
     };
     const type = f => {
       clearTimeout(leave); if (!root.classList.contains('keys')) tall = root.offsetHeight;
-      root.classList.add('keys');
-      roll.scrollTop += f.getBoundingClientRect().top - roll.getBoundingClientRect().top - 44; /* 44: the field's label */
+      glide(() => {
+        root.classList.add('keys');
+        roll.scrollTop += f.getBoundingClientRect().top - roll.getBoundingClientRect().top - 44; /* 44: the field's label */
+      });
     };
     if (matchMedia('(pointer:coarse)').matches) {
       root.addEventListener('touchstart', e => { const t = e.touches[0]; touch = { x: t.clientX, y: t.clientY }; }, { passive: true });
@@ -121,7 +160,7 @@ function form(box, roll) {
         e.preventDefault(); type(f); f.focus({ preventScroll: true });
       });
       root.addEventListener('focusin', e => { if (text(e.target)) type(e.target); });
-      root.addEventListener('focusout', () => { clearTimeout(leave); leave = setTimeout(() => { if (!text(document.activeElement)) root.classList.remove('keys'); }, 200); });
+      root.addEventListener('focusout', () => rest(200));
       /* with the keyboard open a finger could pull the page, and the drawer with it */
       root.addEventListener('touchmove', e => {
         const c = root.classList, own = e.target.closest('textarea');
@@ -129,7 +168,7 @@ function form(box, roll) {
       }, { passive: false });
       if (view) view.addEventListener('resize', covered);
     }
-    pop = RK.pop(root, { onClose: () => { if (text(document.activeElement)) document.activeElement.blur(); root.classList.remove('keys'); } });
+    pop = RK.pop(root, { onClose: () => { if (text(document.activeElement)) document.activeElement.blur(); rest(320); } }); /* 320: it slides away first */
     root.getBoundingClientRect(); /* drawn once below the screen, so that it slides up the first time too */
   };
   document.addEventListener('click', e => {
