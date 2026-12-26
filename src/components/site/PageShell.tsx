@@ -197,7 +197,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       <script src={asset('ds/st-faq.js')} />
       <script src={asset('ds/st-list.js')} />
       <script src={asset('ds/st-rows.js')} />
-      <script src={asset('js/site/site.js')} />
+      <script src={asset('js/site/site.js')} data-turned={asset('js/site/turned.js')} />
       <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>
