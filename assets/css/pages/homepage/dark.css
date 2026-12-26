@@ -4,7 +4,7 @@ html[data-theme=dark] .B>section:is(.wall,.say,.ent,.why,.cs,.nx),html[data-them
 html[data-theme=dark] .B .ins.ins{background:#0F182C!important}
 html[data-theme=dark] .cf .fld{background:none}
 /* MOVE: four panels, each stronger than the last */
-html[data-theme=dark] .mwc>li:nth-child(1){--c:#121D3A}
+html[data-theme=dark] .mwc>li:nth-child(1){--c:#121D3A}html[data-theme=dark] .ent.one:not([data-step="1"],[data-step="2"],[data-step="3"]){--p:#121D3A}
 html[data-theme=dark] .mwc>li:nth-child(2){--c:#172750}
 html[data-theme=dark] .mwc>li:nth-child(3){--c:#1C3166}
 html[data-theme=dark] .mwc>li:nth-child(4){--c:#233E80;--st-line:linear-gradient(90deg,#fff,#C9D9FF)}

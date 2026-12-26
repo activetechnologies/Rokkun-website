@@ -160,9 +160,7 @@ html.v-m body .rkh .rkh-c{border:0;background:#fff;box-shadow:var(--ds-c)}
 html.v-m body .rkh :is(p:not(.rkh-n),.rkh-t,.rkh-own,.rkh-f,.rkh-ft button){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
 html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
 html.v-m body .rkh .rkh-own{background:var(--ds-w)}
-html.v-m body .rkh .rkh-ft button{background:#EAF0FF}
-html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
-html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}
+html.v-m body .rkh .rkh-ft .rkh-bk{background:#EAF0FF}
 html.v-m body section .rkc-b h3{font-size:24px}
 html.v-m body #faq :is(p,li):not(.st-lead),html.v-m body #signs .w>:not(.hd) p:not([class]),html.v-m body #ready .op8-n{font-size:16px;line-height:1.5}
 /* the phone's sheet: square, its line straight, a pale close button */

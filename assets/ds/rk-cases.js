@@ -18,8 +18,8 @@
       stories.forEach(function (s, i) { s.classList.toggle('on', i === k); s.setAttribute('aria-hidden', String(i !== k)); });
       var last = k === tabs.length - 1;
       next.classList.toggle('back', last);
-      next.querySelector('span').textContent = last ? next.dataset.back : next.dataset.next;
-      next.querySelector('b').textContent = tabs[last ? 0 : k + 1].textContent;
+      next.querySelector('.btn-lb span').textContent = last ? next.dataset.back : next.dataset.next;
+      next.querySelector('em').textContent = tabs[last ? 0 : k + 1].textContent;
       if (!calm) stories[k].animate([{ opacity: 0, transform: 'translate3d(' + side + 'px,0,0)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
     }
     tabs.forEach(function (tab, i) {

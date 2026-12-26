@@ -26,7 +26,7 @@ export default function Check({ c }: { c: Block }) {
             <div className="gd-meter" aria-hidden="true">{c.items.map((x) => <i key={x.text} />)}</div>
             <p className="gd-l gd-gl">{c.missing}</p>
             <ul className="gd-gaps" data-o="gaps">{c.items.slice(0, 3).map((x) => <li key={x.gap}>{x.gap}</li>)}</ul>
-            <a className="gd-send" href="#enquiry" data-send-numbers={c.chip}>{c.send} <b aria-hidden="true">→</b></a>
+            <a className="btn lt gd-send" href="#enquiry" data-send-numbers={c.chip}><span className="btn-lb">{c.send}</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></i></a>
             <p className="gd-n">{c.caveat}</p>
           </div></div>
         </div>

@@ -1,5 +1,6 @@
 /* homepage · single · section "enterprise". Words live in src/content/pages/homepage.ts. */
 import { href } from '@/lib/href';
+import { NextButton } from '@/components/shared/NextButton';
 import { content } from '@/content/pages/homepage';
 
 const c = content.sections;
@@ -187,13 +188,7 @@ export default function Enterprise() {
           </li>
         </ol>
         {/* phones: one step at a time; the script writes the name of the next step after "Next:" */}
-        <button type="button" className="mwx" data-last={c.enterprise.backTo} hidden>
-          <span>{c.enterprise.next}
-          </span>{" "}
-          <b />
-          <i aria-hidden="true">{"→"}
-          </i>
-        </button>
+        <div className="mwb"><NextButton className="mwx" words={c.enterprise.next} data-last={c.enterprise.backTo} hidden /></div>
         <div className="obl">
           <p>{c.enterprise.payForValue}
           </p>

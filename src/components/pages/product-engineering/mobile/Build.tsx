@@ -1,4 +1,5 @@
 /* product-engineering · mobile · section "build". Words live in src/content/pages/product-engineering.ts. */
+import { NextButton } from '@/components/shared/NextButton';
 import { content } from '@/content/pages/product-engineering';
 
 const c = content.sections;
@@ -733,19 +734,7 @@ export default function Build() {
                     </a>
                   </p>
                 </div>{" "}
-                <button type="button" className="pwm-nx" id="mX">
-                  <span>
-                    <small>{c.offer.next}
-                    </small>
-                    <b id="mXn">{c.build.mobileApp}
-                    </b>
-                  </span>
-                  <i aria-hidden="true">
-                    <svg viewBox="0 0 16 16">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </i>
-                </button>
+                <NextButton className="pwm-nx" id="mX" words={`${c.offer.next}:`} name={c.build.mobileApp} nameId="mXn" />
               </div>
             </div>
             <div className="pw">

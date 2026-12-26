@@ -17,7 +17,7 @@ html body footer.fz.ga .rf-top .ga-social{gap:8px;margin:0}html body footer.fz.g
 html body footer.fz .rf-map{padding:32px 0 32px}html body footer.fz .rf-end{padding:20px 0}
 .fmk{position:relative;z-index:1;width:min(1080px,100% - 2*var(--px,20px));margin:8px auto 0;overflow:hidden;line-height:0;aspect-ratio:91.2/11.4}.fmk svg{display:block;width:100%;height:auto}.fmk path{fill:#fff;fill-opacity:.9}.fmk{-webkit-mask-image:linear-gradient(#000 25%,rgba(0,0,0,.18));mask-image:linear-gradient(#000 25%,rgba(0,0,0,.18))}
 /* on the blue hero the button is white */
-html body .fld a.btn.lt:not(:hover):not(:focus-visible){background:#fff!important}html body .fld a.btn.lt .btn-lb{color:#143DB2}html body .fld a.btn.lt i{background:#2456DE!important;color:#fff!important}
+html body :is(.fld,.gd-out) a.btn.lt:not(:hover):not(:focus-visible){background:#fff!important}html body :is(.fld,.gd-out) a.btn.lt .btn-lb{color:#143DB2}html body :is(.fld,.gd-out) a.btn.lt i{background:#2456DE!important;color:#fff!important}
 /* desktop: one ruled frame. Logo, tagline and icons share the top row; a hairline separates the four groups, from rule to rule */
 @media (min-width:981px){html body footer.fz .rf-top{padding:40px 0 32px}html body footer.fz .rf-brand{display:flex;align-items:center;justify-content:space-between;flex:1}html body footer.fz.ga .ga-tag{margin:0}
 html body footer.fz .rf-map{--rf-gap:clamp(18px,2.4vw,32px);gap:0;padding:0;justify-content:stretch}html body footer.fz .rf-g,html body footer.fz .rf-g:nth-child(n+3){flex:auto;padding:36px 0 40px var(--rf-gap);margin-right:0}html body footer.fz .rf-g:first-child{padding-left:0}html body footer.fz .rf-g:last-child{min-width:max-content}html body footer.fz .rf-g+.rf-g{border-left:1px solid var(--ln)!important}html body footer.fz .rf-g:not(:last-child){padding-right:var(--rf-gap)}
@@ -37,4 +37,11 @@ html body footer.fz.ga .ga-tag{font-size:18px}html body footer.fz .rf-top{paddin
 @media (min-width:981px){main{text-wrap:pretty}html body :is(.stb-c li,.fq-ul li,.sy-f p,.nxc-n,.mwg){text-wrap:balance}}
 /* one blue line under the label. On the blue hero the button is white and turns blue on hover */
 html body :is(.btn,.rk-gt,.nx-btn) .btn-lb::after{background:linear-gradient(90deg,#1D4CD0,#386AF8)}
-html body :is(.btn,.nx-btn) .btn-lb.btn-lb{transition:color .3s .1s}html body .fld a.btn.lt.lt:is(:hover,:focus-visible){background:#fff!important}html body .fld a.btn.lt.lt::before{background:linear-gradient(112deg,#1D4CD0,#3565F2)}html body .fld a.btn.lt.lt:is(:hover,:focus-visible) .btn-lb{color:#fff!important}html body .fld a.btn.lt.lt .btn-lb::after{background:#fff}html body .fld a.btn.lt.lt:is(:hover,:focus-visible) i{background:#fff!important;color:#2456DE!important}
+html body :is(.btn,.nx-btn) .btn-lb.btn-lb{transition:color .3s .1s}html body :is(.fld,.gd-out) a.btn.lt.lt:is(:hover,:focus-visible){background:#fff!important}html body :is(.fld,.gd-out) a.btn.lt.lt::before{background:linear-gradient(112deg,#1D4CD0,#3565F2)}html body :is(.fld,.gd-out) a.btn.lt.lt:is(:hover,:focus-visible) .btn-lb{color:#fff!important}html body :is(.fld,.gd-out) a.btn.lt.lt .btn-lb::after{background:#fff}html body :is(.fld,.gd-out) a.btn.lt.lt:is(:hover,:focus-visible) i{background:#fff!important;color:#2456DE!important}
+/* "Next: ..." under one card with steps, stories or boxes: the same button, as wide as its card (Akshay, 26 Dec 2026; markup: NextButton.tsx). A page sets only --nx-m and --nx-w */
+html body:not(#_) .btn.st-nx{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:var(--nx-f,none);align-self:start;width:var(--nx-w,100%);min-width:0;height:auto;min-height:48px;margin:var(--nx-m,0);padding:6px 6px 6px 20px;border:0;font:500 16px/1.2 Inter,Arial,sans-serif;text-align:left;white-space:normal;cursor:pointer}
+html body:not(#_) .btn.st-nx[hidden]{display:none}
+/* a long name takes two lines without a taller button, so nothing below it moves */
+html body:not(#_) .btn.st-nx .btn-lb{line-height:18px!important}html body:not(#_) .btn.st-nx .btn-lb em{font-style:normal}html body:not(#_) .btn.st-nx .btn-lb span:empty{display:none}
+html body:not(#_) .btn.st-nx i{flex:none;width:36px;height:36px}
+html body:not(#_) .btn.st-nx.back i svg{rotate:180deg}

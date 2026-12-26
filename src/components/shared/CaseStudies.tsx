@@ -7,6 +7,7 @@
  */
 import type { ComponentType } from 'react';
 import { phoneWords } from '@/content/site/phone';
+import { NextButton } from './NextButton';
 import LinkedText from './LinkedText';
 import CaseArt, { type CaseArtName } from './CaseArt';
 import Shot from '@/components/pages/case-studies/Shot';
@@ -235,9 +236,7 @@ export function CaseStudiesMobile(p: CaseStudiesProps) {
               ))}
             </div>
             {many && (
-              <button type="button" className="rkc-nx" data-next={phoneWords.next} data-back={phoneWords.backTo}>
-                <span>{phoneWords.next}</span> <b>{p.cases[1].name}</b><i aria-hidden="true">→</i>
-              </button>
+              <NextButton className="rkc-nx" words={phoneWords.next} name={p.cases[1].name} data-next={phoneWords.next} data-back={phoneWords.backTo} />
             )}
           </div>
         </div>
