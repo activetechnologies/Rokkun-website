@@ -8,7 +8,7 @@ export default function MoveSection({ place }: { place: MovePlace }) {
     <section className="sec" id="move">
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
-        <div className="head st-head">
+        <div className="head st-head" data-short="">
           <div>
             <p className="eb" data-rv="">{moveWords.eyebrow}</p>
             <h2 className="h2" data-rv="">{place.title}</h2>

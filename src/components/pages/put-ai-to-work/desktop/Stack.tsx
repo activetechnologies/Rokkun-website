@@ -8,7 +8,7 @@ export default function Stack() {
     <section className="sec" id="stack">{" "}
       <span className="sep" aria-hidden="true" />{" "}
       <div className="wrap">{" "}
-        <div className="head st-head">
+        <div className="head st-head" data-short="">
           <div>
             <p className="eb" data-rv="">{c.stack.rokkunONICX}
             </p>
