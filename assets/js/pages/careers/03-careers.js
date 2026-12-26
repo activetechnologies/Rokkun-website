@@ -338,8 +338,6 @@ var ST=[
  rg.addEventListener('input',function(){set(rg.value)});set(rg.value||0);
 })();
 
-/* ---------------- FAQ (design-system RK.faq) ---------------- */
-if(window.RK&&RK.faq)RK.faq(document.getElementById('faqList'));
 
 
 /* ---------------- closing band: many paths, one team (unique to this page) ---------------- */

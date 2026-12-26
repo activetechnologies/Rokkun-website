@@ -184,9 +184,6 @@
 .aq-l{list-style:none;margin:0;padding:0}
 .aq-it{position:relative;padding:14px 18px 14px 20px;border-top:1px solid rgba(23,44,80,.08);transition:background .4s,padding .4s cubic-bezier(.22,1,.36,1)}
 .aq-it:first-child{border-top:0}
-.aq-it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#FFC44D;transition:background .4s}
-.aq-it[data-s="1"]::before,.aq-it[data-s="2"]::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
-.aq-it[data-s="3"]::before{background:#386AF8}
 .aq-it.on{background:#FBFCFE}
 .aq-r{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .aq-id{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}

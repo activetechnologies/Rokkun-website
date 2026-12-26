@@ -96,7 +96,7 @@ html.v-m body #hood .uh-v3 b i{font-size:12px}
 html.v-m body #hood .uh-sm{box-shadow:0 0 0 1px var(--ln)}
 html.v-m body #size .tg2-s{box-shadow:inset 0 0 0 1px var(--ln)}
 html.v-m body #size .szm-n{margin-top:32px}
-html.v-m body #uses .pb-go{background:#EAF0FF}}
+}
 @media (min-width:981px) and (max-width:1180px){html.v-d body #hood .uhd-h{grid-template-columns:40px minmax(0,1fr) auto 36px}
 html.v-d body #value .xp3-b,html.v-d body #value .xp3-tz{padding-inline:24px}}
 @media (min-width:1181px){html.v-d body #hood .uhd-g{min-height:202px}}

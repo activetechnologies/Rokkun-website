@@ -25,7 +25,6 @@ if (cs.length && !matchMedia('(min-width:981px)').matches) {
   new IntersectionObserver(es => { if (es[0].isIntersecting && last.getBoundingClientRect().bottom < innerHeight * .45) setCh(cs.length - 1) }, { rootMargin: '99999px 0px -45% 0px' }).observe(last) }
 
 /* FAQ: the design-system list (white, no right-fit card) */
-if(window.RK&&RK.faq)RK.faq(document.getElementById('faqList'));
 
 /* closing band: rows of chain links drift slowly; one row is forged link by link in the brand gradient (every link, since 2008) */
 (function (c) { if (!c) return; const x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1); let W, H, on = false, raf = 0, R = [], last = 0, acc = 0, F = null;

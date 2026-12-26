@@ -1,5 +1,6 @@
 /* trust-and-security · mobile · section "data": the record's route. The record moves down the line as you scroll; a stop opens in a drawer.
    The stops' words come from the same list as the desktop journey (window.TS, 02-body-script.js); the rest live in src/content/pages/trust-and-security.ts. */
+import { Up } from '@/components/shared/Up';
 import { Drawer } from '@/components/shared/AboutDock';
 import { content } from '@/content/pages/trust-and-security';
 import { aboutPhone as t } from '@/content/site/about-phone';
@@ -27,7 +28,7 @@ export default function Data() {
               <button type="button" aria-haspopup="dialog">
                 <i aria-hidden="true" />
                 <span><small>{`0${i + 1}`}</small><b>{name}</b><em /></span>
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" /></svg>
+                <Up />
               </button>
             </li>
           ))}

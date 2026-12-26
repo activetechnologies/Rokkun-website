@@ -1,6 +1,7 @@
 /* data-and-systems: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/data-and-systems.ts. */
 import { content, logLines, signCounts } from '@/content/pages/data-and-systems';
-import { Deck, Dock, Faq, Go, Head, Hero, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Tick, Why } from '@/components/phone/kit';
+import { Deck, Dock, Go, Head, Hero, Offer, Onicx, Rows, Section, Sheets, Swap, Tick, Why } from '@/components/phone/kit';
+import Faq from './Faq';
 import PaperFeature from '@/components/shared/PaperFeature';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
@@ -171,18 +172,6 @@ function Run() {
   );
 }
 
-function Questions() {
-  const f = c.faq;
-  const rows: readonly (readonly [string, string, string?, string?])[] = [
-    [f.canYouConnectAI, f.yesWeIntegrateThrough, f.seeHowItIs, '#ai'], [f.willOurSensitiveData, f.sensitiveFieldsAreMasked, f.seeWhatReadyMeans, '#ready'], [f.doWeNeedPerfect, f.noDataNeedsTo, f.seeTheScope, '#scope'],
-    [f.doWeNeedTo, f.notNecessarilyWeWork, f.seeTheOfferings, '#offer'], [f.howLongDoesIt, f.aFocusedScopeTypically, f.seeHowItRuns, '#run'], [f.whoOwnsTheCode, f.youDoEverythingIs], [f.howIsTheWork, f.afterTheMapWith, f.talkToASpecialist, href('contact')],
-  ];
-  return (
-    <Faq c={f} title={f.beforeYouStart} items={rows.map(([q, a, label, to]) => ({ q, a: <Paragraph text={a} link={label && to ? [label, to] : undefined} /> }))}
-      fit={[[f.theRightFitWhen, [f.aFirstAIUse, f.dataOwnersCanGive, f.someoneCanDecideOn]], [f.startWithAIStrategy, [f.theFirstAIUse, f.youWantAData], <Go key="g" to={href('ai-strategy')}>{f.seeAIStrategy}</Go>]]} />
-  );
-}
-
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
   ['signs', c.signs.theReadinessGap], ['ready', c.ready.whatReadyMeans], ['offer', c.offer.whatWeDo], ['ai', c.ai.builtForAI], ['scope', c.scope.howWeScopeIt], ['run', c.run.howItRuns], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
@@ -202,7 +191,7 @@ export function PhonePage() {
       <Section id="paper"><PaperFeature page="data-and-systems" /></Section>
       <Why c={r} title={r.wePrepareDataFor} lead={r.dataWorkAndAI} end={[r.shapedFor, r.howAIReadsAnd]}
         reasons={[[r.preparedForLiveAI, r.weBuildTheAgents], [r.governedFromDayOne, r.accessControlsAuditTrails], [r.seniorEngineersLeadIt, r.theWorkIsLed], [r.builtToHandOver, r.documentedPipelinesRunbooksAnd]]} />
-      <Questions />
+      <Faq />
       <Dock chapters={chapters} />
     </main>
   );

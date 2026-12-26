@@ -10,7 +10,6 @@ button{font:inherit}
 :focus-visible{outline:2px solid #386AF8;outline-offset:3px}
 /* column guides, as on every inner page: after the hero, not in the closing band */
 @media (min-width:1240px){main .sec::before,main .sec::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(23,44,80,.06);pointer-events:none}main .sec::before{left:calc(50% - 576px)}main .sec::after{left:calc(50% + 576px)}}
-.rk-faq .fq-ul.n li::before{background:#F2F4F7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.6 4.6l4.8 4.8M9.4 4.6l-4.8 4.8' fill='none' stroke='%236B7790' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .hero .btn{flex:none}
 html body .hero>.wrap{width:100%}
 .hero h1.rk-hl i.hl:last-child{display:block}
@@ -44,15 +43,12 @@ html body .hero>.wrap{width:100%}
 .uc-gs{display:grid}
 .uc-g.on{display:grid}
 .uc-i{display:contents}
-/* pick list: faint line on the left, gradient beside the selected name, pale names (site choice, 23 Dec) */
+/* pick list: the selected name is blue, the others are pale */
 .uc-b{grid-column:1;display:flex;align-items:baseline;gap:12px;position:relative;padding:16px 16px 16px 20px;border:0;border-bottom:1px solid rgba(23,44,80,.08);border-radius:0;background:none;text-align:left;font:500 20px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:#6B7790;cursor:pointer;transition:background .25s var(--E),color .25s var(--E)}
 .uc-b small{flex:none;width:20px;font:500 13px/1.3 Inter,Arial,sans-serif;letter-spacing:0;color:var(--acc)}
-.uc-b::before,.uc-b::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(23,44,80,.08)}
-.uc-b::after{background:linear-gradient(180deg,#143DB2,#386AF8);border-radius:0;transform:scaleY(0);transform-origin:top;transition:transform .4s var(--E)}
-.uc-i.on .uc-b::after{transform:none}
 .uc-b span{display:block;transition:transform .25s var(--E)}
 .uc-b:hover{background:var(--hov)}
-.uc-b:hover,.uc-i.on .uc-b{color:var(--ink)}
+.uc-b:hover{color:var(--ink)}.uc-i.on .uc-b{color:#143DB2}
 .uc-b:hover span{transform:translateX(6px)}
 .uc-p{grid-column:2;grid-row:1/-1;display:none;padding-left:40px}
 .uc-i.on .uc-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-content:start}
@@ -236,7 +232,7 @@ html body .hero>.wrap{width:100%}
  .rk-sh{margin-bottom:32px}
  .ucx .rk-jt{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)}
  .ucx .rk-jt>button{padding:12px;font-size:16px}
- .sw-f .lk,.rk-faq .fq-ask{min-height:36px;align-items:center}
+ .sw-f .lk{min-height:36px;align-items:center}
 }
 @media (max-width:760px){
  .ucx{border-radius:0;overflow:visible;background:none;box-shadow:none}

@@ -9,7 +9,6 @@
 /* calm bands: white, one dashed separator between sections */
 .os-band{background:#fff}
 .os-band+.os-band::before{content:"";position:absolute;top:0;left:50%;width:min(1080px,calc(100% - 80px));transform:translateX(-50%);border-top:1px solid rgba(23,44,80,.12)}
-.rk-faq.os-band{position:relative}
 .os-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:40px;font:400 16px/1.4 Inter,Arial,sans-serif;color:#4A5872}
 .os .ab-lk{min-height:36px;align-items:center}
 
@@ -123,9 +122,6 @@
 .os-pr h3{font:500 24px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.4px;color:var(--ink);transition:transform .25s var(--E)}
 .os-pr li:hover h3{transform:translateX(4px)}
 .os-pr p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--body)}
-.os-cl{display:flex;flex-direction:column;gap:6px;margin-top:40px;padding:4px 0 4px 18px;border-left:2px solid transparent;border-image:linear-gradient(180deg,#143DB2,#386AF8) 1}
-.os-cl em{font:500 13px/1.3 Inter,Arial,sans-serif;font-style:normal;color:var(--blue)}
-.os-cl span{font:500 24px/1.35 'Space Grotesk',Arial,sans-serif;color:var(--ink)}
 
 /* ---------- 7 · who we work with: one split card, two tracks, names in hairline cells ---------- */
 .ac-sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.1),0 12px 32px rgba(23,44,80,.05);overflow:hidden}
@@ -228,7 +224,6 @@
  .os-pr li{grid-template-columns:56px minmax(0,1fr);padding:28px 0}
  .pr-n{font-size:40px;letter-spacing:-2px}
  .os-pr h3{font-size:20px}.os-pr p{font-size:16px}
- .os-cl span{font-size:20px}
  .ac-t{padding:32px 20px 28px}
  .ac-t h3{font-size:24px}
  .ac-n li{min-height:56px;font-size:16px;padding-right:10px}

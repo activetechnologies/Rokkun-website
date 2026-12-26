@@ -7,15 +7,7 @@ if(h){var d=false;var f=function(){if(d)return;d=true;requestAnimationFrame(func
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('run');io.unobserve(e.target)}})},{threshold:.4});
 document.querySelectorAll('[data-call]').forEach(function(c){io.observe(c)})})();
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.5});document.querySelectorAll('.qpull').forEach(function(q){io.observe(q)})})();
-/* FAQ: RK.faq(listElement, [[question, answer],...], [[linkLabel, href] or null,...]). Without questions it opens and closes those already in the page (FaqList.tsx). */
 window.RK=window.RK||{};
-RK.faq=function(list,Q,L){L=L||[];var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(Q)list.innerHTML=Q.map(function(f,i){var l=L[i];return '<div class="fq-i" id="faq-'+(i+1)+'"><button class="fq-b" aria-expanded="false" aria-controls="fqa'+i+'" id="fqb'+i+'"><span class="fq-q">'+f[0]+'</span><span class="fq-c" aria-hidden="true"></span></button><div class="fq-a" id="fqa'+i+'" role="region" aria-labelledby="fqb'+i+'"><div><p>'+f[1]+'</p>'+(l?'<a class="lk" href="'+l[1]+'"><span>'+l[0]+'</span> <b aria-hidden="true">\u2192</b></a>':'<span class="fq-sp"></span>')+'</div></div></div>'}).join('');
- function set(it,o){it.classList.toggle('open',o);it.querySelector('.fq-b').setAttribute('aria-expanded',o)}
- /* each row listens for itself: on a phone the later ones move into a drawer (st-fold.js), out of the list */
- list.querySelectorAll('.fq-b').forEach(function(b){b.addEventListener('click',function(){var it=b.parentElement,o=!it.classList.contains('open');it.parentElement.querySelectorAll('.fq-i').forEach(function(x){set(x,false)});if(o){set(it,true);history.replaceState(null,'','#'+it.id)}})});
- var h=location.hash.match(/^#faq-(\d+)$/);if(h){var it=document.getElementById('faq-'+h[1]);if(it){set(it,true);setTimeout(function(){it.scrollIntoView({block:'center'})},300)}}
- if(!RM){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.disconnect();[].slice.call(list.children).forEach(function(el,i){el.animate([{opacity:0,transform:'translateX(-24px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})})})},{root:document,rootMargin:'0px 0px 120px 0px'});io.observe(list)}}; /* starts just below the screen, so no row shows and then blinks off */
 /* selectable list: first item selected on load */
 document.querySelectorAll('.rk-sel').forEach(function(s){var bs=[].slice.call(s.querySelectorAll('button'));function sel(b){bs.forEach(function(x){x.setAttribute('aria-selected',x===b)})}bs.forEach(function(b){b.addEventListener('click',function(){sel(b)})});if(bs[0])sel(bs[0])});
 /* expand control demo toggles */

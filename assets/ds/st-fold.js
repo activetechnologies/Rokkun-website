@@ -3,7 +3,6 @@
      keep(list, n)    the first n stay, the rest stand in a drawer
      drawer(nodes)    parts that back a section up stand in a drawer behind one row
      rows(items)      names stay, their text opens in place (how rows move, on every page: st-rows.js)
-     fit(host)        "the right fit when" and "not the right fit when": one card with a switch, as on the MOVE pages (kit.tsx, Faq)
      swipe(list)      cards of equal weight stand side by side, the next one always shows at the edge
    Nodes are moved, never copied, so every script of the page keeps working on them. */
 (() => {
@@ -73,18 +72,6 @@
     if (even) evens.push(texts);
   }
 
-  /* ---- two lists, one switch ---- */
-  function fit(host, sides) {
-    const box = el('div', 'sf-fit'), bar = el('div', 'sf-ft'), all = el('div', 'sf-fp'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', sides[0][0]);
-    const tabs = sides.map(([name, list], k) => {
-      const t = el('button', '', name), p = el('div'), id = 'sf-' + (++ids); t.type = 'button'; t.id = id + 't'; t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', id);
-      p.id = id; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id); list.classList.toggle('no', k > 0); p.append(list); bar.append(t); all.append(p); return t;
-    });
-    const pick = (k, focus) => { tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === k); t.tabIndex = i === k ? 0 : -1; all.children[i].inert = i !== k; all.children[i].classList.toggle('on', i === k); }); bar.style.setProperty('--k', k); if (focus) tabs[k].focus(); };
-    tabs.forEach((t, k) => { t.addEventListener('click', () => pick(k)); t.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); pick(1 - k, true); } }); });
-    pick(0); box.append(bar, all); host.replaceWith(box);
-  }
-
   /* ---- cards to swipe ---- */
   function swipe(list) {
     if (!list) return; const items = [...list.children].filter(x => x.matches('article,li,button')); if (items.length < 2) return;
@@ -105,11 +92,6 @@
 
   /* ---- where each one stands ---- */
   // every page
-  // questions: the same on every page as on the MOVE pages. Up to seven stand there, of a longer list five and a drawer
-  $$('#faq .fc').forEach(f => fit(f, $$('.fc-x', f).map(x => [x.querySelector('button').textContent.trim(), x.querySelector('ul')])));
-  $$('#faq .ft').forEach(f => fit(f, $$('details', f).map(x => [x.querySelector('summary').textContent.trim(), x.querySelector('ul')])));
-  $$('#faq .fq-b').forEach(b => { if (!b.querySelector('small')) b.prepend(el('small', 'n', String([...b.parentElement.parentElement.children].indexOf(b.parentElement) + 1).padStart(2, '0'))); });
-  $$('#faq .fq2, #faqList, #hmF').forEach(l => { l.classList.add('sf-q'); if (l.children.length > 7) keep(l, 5, W.moreQuestions); });
   const small = matchMedia('(max-width:640px)').matches;
   if (small) { /* one screen per section (docs/STYLE.md) */
     $$('#decides .dn').forEach(d => drawer([...d.children], W.unsure));

@@ -148,7 +148,6 @@ html.v-m body #value .dst>div>span{margin-top:8px;line-height:1.5;color:#4A5872}
 html.v-m body #value .src{display:flex;flex-wrap:wrap;gap:0 24px}
 html.v-m body #value .src a{background-image:var(--ds-a);color:#3D4C68}
 html.v-m body #value .dcl{margin-top:40px;padding:0;font-size:24px;letter-spacing:-.03em;text-wrap:pretty}
-html.v-m body #value .dcl::before{display:none}
 html.v-m body #levels .ucm-w{margin-bottom:32px}
 html.v-m body #levels .ucm-l{font:500 16px/1.5 var(--sv-i);color:#172C50}
 html.v-m body #levels .ucm{min-height:44px;font-size:13px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,61,178,.28);color:#143DB2}
@@ -196,12 +195,11 @@ html.v-m body #lyzr .lzm-c li{padding:12px 0;border-color:var(--ln)}
 html.v-m body #lyzr .lzm-c li span{margin-top:4px;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-m body #lyzr .lzm-n{max-width:none;margin-top:32px;padding:20px 0;border:solid var(--ln);border-width:1px 0;font-size:16px;line-height:1.5;color:#4A5872}
 html.v-m body #cases .rkc-b h3{font-size:24px;letter-spacing:-.03em}
-html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
+html.v-m body :is(#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}
 html.v-m body #rokkun .rcp-t b{background-image:var(--ds-a)}
 html.v-m body #rokkun :is(.rcp,.rcp-clip,.rcp-p){box-shadow:none;filter:none}
-html.v-m #faq .fc{box-shadow:none;border:1px solid var(--ln)}
 /* the sheet of chapters: square, one blue line, a pale close button */
-html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
+html.v-m body #sh :is(.sh-p,.sh-x){border-radius:0}
 html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}}
 @media (max-width:359px){html.v-m body #levels .lvs-seg button+button{border-left:0;border-top:1px solid var(--ln)}

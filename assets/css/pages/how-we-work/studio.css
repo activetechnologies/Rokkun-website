@@ -16,8 +16,7 @@ html.v-d body #contact.close{background:#fff!important}
 html.v-d body #rokkun .hwy-st{margin-top:40px}}
 @media (max-width:980px){
 html.v-m body .hm-wd b{color:#C9D9FF}html.v-m body .hm-wd b::after{color:#143DB2}
-html.v-m body .hm-say{padding-left:0;letter-spacing:-.02em}html.v-m body .hm-say::before{display:none}
+html.v-m body .hm-say{padding-left:0;letter-spacing:-.02em}
 html.v-m body .hm-wl button>i,html.v-m body .hm-wl .on button>i{background:#EAF0FF;box-shadow:none}
 html.v-m body .hm-wl .on button>i::before,html.v-m body .hm-wl .on button>i::after{background:#143DB2}
-html.v-m body .hm-is>div+div{border-left-style:solid;border-color:var(--ln)}
-html.v-m body .hm #faq::before{left:50%;right:auto;height:0}}
+html.v-m body .hm-is>div+div{border-left-style:solid;border-color:var(--ln)}}

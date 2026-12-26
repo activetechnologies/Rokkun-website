@@ -49,7 +49,6 @@ html.v-d #gap .pb-f{justify-content:flex-start;border-color:var(--ln)}
 html.v-d #gap .pb-f b{font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2}
 html.v-d #gap .pb-f i{margin-left:6px;color:#143DB2;transition:transform .3s var(--E)}
 html.v-d #gap .rk-call{margin-top:48px!important;padding-left:0;max-width:760px;font-size:28px;line-height:1.25;letter-spacing:-.03em}
-html.v-d #gap .rk-call::before{display:none}
 html.v-d #gap .rk-call small{margin-top:14px;color:#4A5872}
 /* the engagement: the homepage's panel, tinted, with its own lines */
 html.v-d #engagement .card{padding:32px!important;background:#DAE5FF;box-shadow:none!important}

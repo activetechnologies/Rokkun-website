@@ -1,7 +1,7 @@
 /* A guide or an overview service page: draws the blocks of its content file in their order, then questions, sources and the enquiry form.
    Shapes: src/content/guides/types.ts. The digital twin cost guide has a page of its own (DigitalTwinCost.tsx) and shares these sections. */
 import type { ReactNode } from 'react';
-import FaqList from '@/components/shared/FaqList';
+import Questions from '@/components/shared/Faq';
 import Arrow from '@/components/pages/contact/single/Arrow';
 import type { Ask as AskBlock, Bars as BarsBlock, Block, Flow, GuideContent, Links, Stats, Table } from '@/content/guides/types';
 import type { Question } from '@/content/types';
@@ -104,17 +104,7 @@ function Next({ c, sep }: { c: Links; sep?: boolean }) {
   );
 }
 
-export function Faq({ c, items }: { c: Heading; items: readonly Question[] }) {
-  return (
-    <section className="sec rk-faq" id="faq">
-      <div className="sep" />
-      <div className="ab-w fq-grid">
-        <div className="fq-left"><p className="eb">{c.eyebrow}</p><h2 className="h2">{c.title}</h2></div>
-        <FaqList items={items} />
-      </div>
-    </section>
-  );
-}
+export const Faq = ({ c, items }: { c: Heading; items: readonly Question[] }) => <Questions eyebrow={c.eyebrow} title={c.title} items={items} />;
 
 export function Sources({ c }: { c: NonNullable<GuideContent['sources']> }) {
   return (

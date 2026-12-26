@@ -8,7 +8,7 @@ import Offer from './sections/Offer';
 import Lyzr from './desktop/Lyzr';
 import Cases from './desktop/Cases';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {

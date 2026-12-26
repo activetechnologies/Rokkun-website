@@ -2,6 +2,7 @@
  * The phone layout of the MOVE pages (640px and below), designed for phones on 24 Dec 2026: docs/STYLE.md, "The MOVE pages on phones".
  * Pure markup. Styles: assets/ds/st-phone.css. Behaviour: assets/ds/st-phone.js. Words come from the page or src/content/site/phone.ts.
  */
+import { Up } from '@/components/shared/Up';
 import type { ReactNode } from 'react';
 import { NextButton } from '@/components/shared/NextButton';
 import { fold } from '@/content/site/fold';
@@ -170,7 +171,6 @@ export function Drawers({ items, className = '' }: { items: readonly { q: string
     </div>
   );
 }
-const Up = () => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 9.5L8 5.5l4 4" /></svg></i>;
 
 /** The drawer itself. The button straight before it opens it, when it carries `data-drawer`. */
 export const Sheet = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -212,18 +212,6 @@ export function Why({ c, title, lead, reasons, end, children }: { c: WhyWords; t
       </ul>
       <p className="pk-en"><span>{end[0]}</span><b>{end[1]}</b></p>
       {children}
-    </Section>
-  );
-}
-
-type FaqWords = Readonly<Record<'questionsLeadersAsk' | 'stillHaveAQuestion', string>>;
-export function Faq({ c, title, fit, items }: { c: FaqWords; title: string; fit: readonly (readonly [string, readonly ReactNode[], ReactNode?])[]; items: readonly { q: string; a: ReactNode }[] }) {
-  return (
-    <Section id="faq">
-      <Head eyebrow={c.questionsLeadersAsk} title={title} />
-      <Deck className="fit" look="seg" label={fit[0][0]} next={false} items={fit.map(([name, list, more], i) => ({ tab: name, name, body: <><ul className="pk-ul">{list.map((x, k) => <li className="in" key={k}>{i ? <Cross /> : <Tick />}<span>{x}</span></li>)}</ul>{more}</> }))} />
-      <Rows numbers items={items} />
-      <Go to={href('contact')} className="up">{c.stillHaveAQuestion}</Go>
     </Section>
   );
 }

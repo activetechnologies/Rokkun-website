@@ -160,6 +160,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         {!phone && <link rel="stylesheet" href={asset('ds/st-fold.css')} />}
         {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
         {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
+        <link rel="stylesheet" href={asset('ds/st-faq.css')} />
         {ask && !own && <link rel="stylesheet" href={asset('ds/st-ask.css')} />}
         <link rel="stylesheet" href={asset('ds/st-next.css')} media="(max-width:980px)" />
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
@@ -193,6 +194,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {studio && <script src={asset('ds/st-menu.js')} />}
       {plan.dark && <script src={asset('ds/st-dark-map.js')} />}
       {plan.dark && <script src={asset('ds/st-dark.js')} />}
+      <script src={asset('ds/st-faq.js')} />
       <script src={asset('ds/st-list.js')} />
       <script src={asset('ds/st-rows.js')} />
       <script src={asset('js/site/site.js')} />

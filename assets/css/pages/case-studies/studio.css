@@ -49,7 +49,7 @@ html body .ks .st-head:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g)>h
 .ks .ks-pick-p p{padding:16px 12px 6px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
 .ks .ks-pick-p button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:44px;padding:8px 12px;transition:background .2s}
 .ks-pick-p b{font:400 16px/1.4 Inter,Arial,sans-serif;color:#172C50}
-.ks-pick-p [aria-pressed=true]{box-shadow:inset 2px 0 #386AF8}.ks-pick-p [aria-pressed=true] b{font-weight:500;color:#143DB2}
+.ks-pick-p [aria-pressed=true] b{font-weight:500;color:#143DB2}
 .ks-pick:has([aria-expanded=true]){z-index:2}.ks-pick-p li[hidden],.ks-pick-p>div[hidden]{display:none}
 @media (hover:hover){.ks .ks-pick-p button:hover{background:#EAF0FF}}
 @media (prefers-reduced-motion:no-preference){.ks-pick-p{animation:ks-drop-in .3s var(--E)}@keyframes ks-drop-in{from{opacity:0;transform:translateY(-8px)}}}

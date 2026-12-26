@@ -49,7 +49,6 @@ html.v-d body #gap .mx-k{font:500 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 html.v-d body #gap .gstats .stat b{font-size:40px;line-height:1.15;letter-spacing:-.04em;color:#172C50}
 html.v-d body #gap:not(#a):not(#b) .gstats .stat p{font-size:16px!important;line-height:1.5;color:#4A5872}
 html.v-d body #gap .rk-call{max-width:none;padding:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em;color:#172C50;text-wrap:pretty}
-html.v-d body #gap .rk-call::before{display:none}
 /* what we do: the five things we build, one open at a time */
 .stb .bd{height:100%;padding:32px;background:var(--ds-w)}
 .stb .bd-k{margin:0 0 12px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
@@ -136,14 +135,13 @@ html.v-d body #trace .cs8-sp small{display:block;font:500 13px/1.4 Inter,Arial,s
 html.v-d body #trace .cs8-sp b{display:block;margin-top:8px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
 html.v-d body #trace .cs8-sp li span{display:block;margin-top:12px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 /* run it together: words and choice on the left, who does what on the right */
-html.v-d body #run .rm-m{margin-top:32px;border-left:2px solid var(--ln)}
+html.v-d body #run .rm-m{margin-top:32px}
 html.v-d body #run .rm-m button{gap:16px;padding:16px 0 16px 24px!important;border-color:var(--ln)}
 html.v-d body #run .rm-m button:last-child{border-bottom:0}
 html.v-d body #run .rm-m button:hover{background:none}
-html.v-d body #run .rm-m button::before{background:linear-gradient(180deg,#143DB2,#386AF8)!important}
 html.v-d body #run .rm-m .n{padding-top:4px;font:500 13px/1.5 Inter,Arial,sans-serif}
 html.v-d body #run .rm-m b{letter-spacing:-.02em;color:#4A5872}
-html.v-d body #run .rm-m button[aria-selected=true] b{color:#172C50}
+html.v-d body #run .rm-m button[aria-selected=true] b{color:#143DB2}
 /* every answer has the height of the longest (--h, studio.js), so one closes as fast as the next opens and nothing beside or below moves */
 html.v-d body #run .rm-m small{height:0;max-height:none;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872;transition:height .4s var(--ds-e),margin .4s var(--ds-e),opacity .3s}
 html.v-d body #run .rm-m button[aria-selected=true] small{height:var(--h,48px)}
@@ -189,7 +187,7 @@ html.v-m body .nt4{border-color:var(--ln);padding-top:24px}
 html.v-m body .nd4{border-top:1px solid var(--ln)}
 /* the two sheets: example trace and the improvement loop */
 html.v-m #offer .stb-c dl{margin-bottom:0}
-html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}}
+html.v-m body :is(#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}}
 @media (min-width:600px) and (max-width:980px){
 html.v-m body :is(.st4,.yo4,.nd4,.nt4,.ci4){max-width:none}}
 /* small laptops: the picture is drawn smaller, so its words are set larger */

@@ -23,12 +23,11 @@ figure{margin:0}
 /* ---------- habits: sticky index on the left, panels scroll on the right ---------- */
 .la-hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:80px;align-items:start}
 .la-hb-l{position:sticky;top:120px}
-.la-hb-idx{list-style:none;margin:40px 0 0;padding:0;border-left:2px solid rgba(23,44,80,.08)}
-.la-hb-idx a{position:relative;display:flex;gap:14px;align-items:baseline;padding:12px 0 12px 20px;text-decoration:none;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;color:#8590A4;transition:color .3s var(--E),transform .3s var(--E)}
+.la-hb-idx{list-style:none;margin:40px 0 0;padding:0}
+.la-hb-idx a{position:relative;display:flex;gap:14px;align-items:baseline;padding:12px 0;text-decoration:none;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;color:#8590A4;transition:color .3s var(--E),transform .3s var(--E)}
 .la-hb-idx a span{font:500 13px Inter,Arial,sans-serif;color:#4A5872}
-.la-hb-idx a::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#143DB2,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--E)}
 .la-hb-idx a:hover{color:#172C50;transform:translateX(4px)}
-.la-hb-idx a.on{color:#172C50}.la-hb-idx a.on span{color:#143DB2}.la-hb-idx a.on::before{transform:none}
+.la-hb-idx a.on{color:#143DB2}.la-hb-idx a.on span{color:#143DB2}
 .la-hb-r{display:grid;gap:20px}
 .la-hp{scroll-margin-top:120px;background:#fff;border-radius:0;padding:36px 36px 32px;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06);transition:opacity .4s var(--E)}
 .la-hp-n{font:500 64px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-2px;background:linear-gradient(90deg,#143DB2,#386AF8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -164,7 +163,7 @@ figure{margin:0}
 
 /* ---------- closing band: strings of festival lights (frame from the kit) ---------- */
 
-@media (prefers-reduced-motion:reduce){.la-hp,.la-hb-idx a,.la-hb-idx a::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.la-hp,.la-hb-idx a{transition:none}}
 
 /* ================= tablet (980 and below) ================= */
 @media (max-width:980px){

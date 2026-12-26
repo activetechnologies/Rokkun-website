@@ -11,7 +11,7 @@ import Trace from './desktop/Trace';
 import Run from './desktop/Run';
 import Paper from './sections/Paper';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {

@@ -42,11 +42,10 @@ html body main .ks-two .rk-sh.st-head{margin-bottom:32px!important}
 .ks-steps{display:grid;border-right:1px solid var(--ln)}
 .ks .ks-steps button{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);align-content:center;gap:6px 0;padding:20px 24px;border-top:1px solid var(--ln);transition:background .3s}
 .ks .ks-steps button:first-child{border-top:0}
-.ks-steps button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#143DB2,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--E)}
 .ks-steps small{padding-top:4px}
 .ks-steps b{font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:#172C50;transition:color .3s,transform .4s var(--E)}
 .ks-steps span{grid-column:2;font:400 16px/1.45 Inter,Arial,sans-serif;color:#4A5872;text-wrap:pretty}
-.ks .ks-steps [aria-selected=true]{background:#F1F6FF}.ks-steps [aria-selected=true]::before{transform:none}.ks-steps [aria-selected=true] :is(b,small){color:#143DB2}
+.ks .ks-steps [aria-selected=true]{background:#F1F6FF}.ks-steps [aria-selected=true] :is(b,small){color:#143DB2}
 @media (hover:hover){.ks .ks-steps button:hover{background:#EAF0FF}.ks-steps button:hover b{color:#143DB2;transform:translateX(6px)}}
 /* the monitoring screen */
 #ks-view{min-width:0}.ks-scr,.ks-scr>div{height:100%}
@@ -238,7 +237,7 @@ html body main .ks-nums-e{margin:0 0 16px!important}
 /* the project in short: the start and the idea on the left, the rest in rows that open, one at a time */
 .ks-txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:32px 72px;align-items:start}
 .ks .ks-txt-o{font:500 24px/1.4 var(--sg);letter-spacing:-.025em;color:#172C50;text-wrap:pretty}
-.ks .ks-txt-i{grid-area:2/1;padding:4px 0 4px 20px;border-left:2px solid #386AF8;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-wrap:pretty}
+.ks .ks-txt-i{grid-area:2/1;padding:4px 0;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-wrap:pretty}
 .ks-txt-i small{display:block;margin-bottom:4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
 .ks-rows{grid-area:1/2/3/3;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--ln)}
 .ks-rows li{border-top:1px solid var(--ln)}
