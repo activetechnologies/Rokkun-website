@@ -13,7 +13,7 @@ export const privacy: LegalDoc = {
   },
   title: 'Privacy policy',
   lead: 'What we collect when you use this website, what we do with it, and the choices you have.',
-  updated: '2026-12-25',
+  updated: '2026-12-26',
   short: [
     'We collect what you choose to send us, such as an enquiry, a white paper request or a job application.',
     'We use it to reply to you, to discuss your project or to consider you for a role.',
@@ -74,7 +74,7 @@ export const privacy: LegalDoc = {
           '**You can change your answer at any time** with “Cookie settings” at the foot of every page. If you decline there, counting stops and its cookies are removed. The note is deleted from your browser too.',
         ] },
         'Your answer is kept in your browser for 12 months, so that we do not ask on every page. Our hosting provider may set a cookie that is strictly needed for security.',
-        'Some pages keep a small note in your browser, for example that you have already seen a tip or which service you asked about. It stays on your device and is cleared when you close the tab.',
+        'Some pages keep a small note in your browser, for example that you have already seen a tip, which service you asked about, or which pages you have read, so that we can suggest one you have not. It stays on your device and is cleared when you close the tab.',
         'If you choose the light or the dark theme with the switch in the header, your browser keeps that choice so the next page opens in the same one. It stays on your device until you clear your browser data, and is not sent to us.',
       ],
     },

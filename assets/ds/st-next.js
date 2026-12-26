@@ -1,20 +1,53 @@
-/* The next page, on phones and upright tablets (docs/STYLE.md, "Next page"; components/shared/NextPage.tsx).
-   The row rises out of the chapter bar once 60% of the page has been seen, or when a finger races down the page. It goes when the reader turns back up.
-   Chapters and Get in touch keep their place, so nothing changes under a thumb. */
+/* The way on, on phones and upright tablets (docs/STYLE.md, "Next page"; components/shared/NextPage.tsx).
+   A row rises out of the chapter bar once 60% of the page has been seen, or when a finger races down the page. It goes when the reader turns back up.
+     Read on:   it names the next page of the section that this visitor has not read yet.
+     Section over, or a race down (this page is not what they need): it asks where to go, and a drawer shows the other sections.
+   Chapters and Get in touch keep their place, and the row never changes while it stands, so nothing moves under a thumb.
+   Pages count as read once the row has come up by reading. The list is kept in this tab only (sessionStorage) and never sent. */
 (() => {
   'use strict';
   const wait = document.getElementById('nxpT'), bar = document.querySelector('#dk,#abD,.pk-dock');
   if (!wait || !bar || !matchMedia('(max-width:980px)').matches) return;
-  const row = wait.content.firstElementChild.cloneNode(true), links = [...row.querySelectorAll('a')], foot = document.querySelector('footer');
-  /* one name only: the first page, or the one after it for a reader who has just come from there */
-  let from = ''; try { const u = new URL(document.referrer); if (u.origin === location.origin) from = u.pathname.replace(/\.html$|\/$/, ''); } catch { /* no page before this one */ }
-  const pick = links.find(a => a.getAttribute('href') !== from) || links[0];
-  links.forEach(a => { if (a !== pick) a.remove(); });
+  const parts = wait.content.cloneNode(true), row = parts.querySelector('.nxp'), ask = row.querySelector('button'), links = [...row.querySelectorAll('a')], root = parts.querySelector('.nxp-pop');
+  const foot = document.querySelector('footer'), KEY = 'rk-read', clean = p => p.replace(/\.html$|\/$/, '');
+  const here = clean(location.pathname);
+  let read = []; try { read = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { /* storage is off: nothing is left out */ }
+  const done = new Set([...read, here]);
+  /* who has just come from a page does not want it as the next one */
+  try { const u = new URL(document.referrer); if (u.origin === location.origin) done.add(clean(u.pathname)); } catch { /* no page before this one */ }
+  const finish = () => { if (read.includes(here)) return; read.push(here); try { sessionStorage.setItem(KEY, JSON.stringify(read)); } catch { /* storage is off */ } };
+
+  const next = links.find(a => !done.has(a.getAttribute('href'))) || (ask ? null : links[0]);
+  const say = what => { for (const x of [...links, ask]) if (x) x.hidden = x !== what; };
   bar.prepend(row);
+
+  if (ask) {
+    /* a section leads to its first page that is still unread; one that has been read through is left out. Of the reader's own section only the next unread page is shown, by its own name */
+    const items = [...root.querySelectorAll('li')], left = items.filter(li => {
+      const page = JSON.parse(li.dataset.pages).filter(p => !done.has(p.path)), a = li.querySelector('a');
+      const to = 'own' in li.dataset && next ? page.find(p => p.path === next.getAttribute('href')) : page[0];
+      if (!to) return false;
+      a.href = to.path;
+      if ('own' in li.dataset) { const b = li.querySelector('b'), s = li.querySelector('small'); s.textContent = next ? next.querySelector('small').textContent : li.dataset.own; b.textContent = to.name; }
+      return true;
+    });
+    if (left.length) for (const li of items) if (!left.includes(li)) li.remove();
+    root.querySelectorAll('.nxp-g').forEach(g => { if (!g.querySelector('li')) g.remove(); });
+    (document.querySelector('main.pk-m') || document.body).append(root);
+    const pop = RK.pop(root);
+    root.getBoundingClientRect(); /* drawn once below the screen, so that it slides up the first time too */
+    ask.addEventListener('click', () => pop.open(ask));
+    /* back from the next page: the drawer is closed */
+    addEventListener('pagehide', () => pop.close());
+  }
 
   const FAST = 2.5, WITHIN = 1000, SEEN = .6, BACK = 48, ON = 16; /* screens passed within this many ms; how much of the page, footer left out; px up until the row goes, px down until it is back */
   let on = false, due = 0, last = scrollY, turn = last, down = false, raced = false, free = false, trail = [];
-  const set = v => { if (v !== on) { on = v; row.classList.toggle('on', on); row.inert = !on; } };
+  const set = v => {
+    if (v === on) return;
+    if (v) say(raced && ask || next || ask);
+    on = v; row.classList.toggle('on', on); row.inert = !on;
+  };
   const sync = () => {
     due = 0;
     /* an iPhone's page springs past its ends: that is no turn */
@@ -26,6 +59,7 @@
     trail.push([now, y]); while (now - trail[0][0] > WITHIN) trail.shift();
     if (free && y - trail[0][1] > innerHeight * FAST) raced = true;
     const past = !!foot && y + innerHeight >= (foot.getBoundingClientRect().top + scrollY) * SEEN;
+    if (past && !raced) finish();
     if (raced || !past || y - turn > ON) set(raced || past);
   };
   /* only the reader's own scrolling can race: a jump to a chapter does not */

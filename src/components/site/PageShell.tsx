@@ -183,7 +183,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {chapters && <script src={asset('ds/rk-about-m.js')} />}
       {quiet && <QuietTouch />}
       {!phone && <script src={asset('ds/st-fold.js')} />}
-      <NextPage id={routeId} />
+      <NextPage id={routeId} phone={!!phone} />
       <script src={asset('ds/st-next.js')} />
       {ask && <AskDrawer route={route} ask={ask} phone={!!phone} />}
       {ask && <script src={asset('ds/st-ask.js')} />}
