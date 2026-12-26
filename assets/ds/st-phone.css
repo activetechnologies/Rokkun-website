@@ -721,5 +721,4 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 
 /* case studies: the same pale blue band as on every other page (st-inner.css) */
 #proof.pk{--bg:#E4EDFF;--mut:var(--lead)}
-#proof.pk::before,#proof.pk+.pk::before{content:none!important}
 #faq .pk-t[aria-current=true]:not(#_){font-weight:500!important}
