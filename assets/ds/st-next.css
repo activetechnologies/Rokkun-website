@@ -49,6 +49,8 @@ html body :is(.rk-up,.cr-cb .cr-arr):not(#_)::before{content:"";position:absolut
 html body .pk-pale .rk-up:not(#_){background:#fff}
 html body :is(.pk-dc,.nxp) .rk-up:not(#_){width:28px;height:28px}
 html body :is(.pk-dc,.nxp) .rk-up:not(#_)::before{left:9px;top:11px}
+/* the smallest phones: the bar has no room for it */
+@media (max-width:359px){html body .pk-dc .rk-up:not(#_){display:none}}
 @media (max-width:980px){html body :is(.pl-o,.ab-lk):not(#_):has(.rk-up){display:inline-flex;align-items:center;gap:12px}html body .ab-lk:has(.rk-up)>b{display:none}
 html body .cr-cb .cr-arr:not(#_){background:#EAF0FF}html body .cr-cb .cr-arr svg{display:none}}
 /* The top edge of every drawer: one thin line in the site's blue (Akshay, 26 Dec 2026: it looks better with it) */
