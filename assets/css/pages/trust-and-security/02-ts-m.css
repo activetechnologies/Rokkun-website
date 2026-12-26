@@ -62,6 +62,7 @@
 .tm-cp #tmCp0 li:last-child{padding-bottom:0}
 .tm-ct{margin-top:12px;font-size:13px;line-height:1.45;color:#4A5872}
 .abm .ts-foot{margin-top:24px;padding-top:20px}
+.abm .tm-q+.ts-foot{padding-top:0;border-top:0}
 .abm .ts-foot .ab-lk{min-height:36px;align-items:center}
 
 /* questionnaire */
@@ -75,6 +76,7 @@
 .tm-q .bar i{position:absolute;inset:0;border-radius:0;background:var(--G);transform:scaleX(var(--p,0));transform-origin:left;transition:transform 1.3s cubic-bezier(.22,1,.36,1)}
 .tm-q .rk-row{padding:0 20px}
 .tm-q .rk-row:last-child{border-bottom:0}
+.tm-q .rk-row:first-child::before{content:none}
 .tm-q .rk-row li{padding:14px 0;border-top:1px solid rgba(23,44,80,.08)}
 .tm-q .rk-row li:last-child{padding-bottom:0}
 .tm-q h4{font:500 16px/1.35 "Space Grotesk",Arial,sans-serif}

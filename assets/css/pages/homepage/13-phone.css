@@ -14,7 +14,7 @@ html .B .say.say .a{flex:1;display:flex;flex-direction:column;justify-content:ce
 .say.wait .gr>ul>li{opacity:0;transform:translateY(20px)}
 /* facts: three in one row, the same in Who we are and Why Rokkun */
 html .B .say .gr>ul,html .B .why .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;margin:0 20px;border-block:1px solid var(--ln)}
-html .B .why .fx{margin-top:32px}
+html .B .why .fx{margin-top:32px;border-top:0}
 html .B :is(.say .gr>ul,.why .fx)>li{display:block;padding:16px 8px 16px 12px;border:0}
 html .B :is(.say .gr>ul,.why .fx)>li:first-child{padding-left:0}
 html .B :is(.say .gr>ul,.why .fx)>li+li{border-left:1px solid var(--ln)}
