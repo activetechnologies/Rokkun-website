@@ -98,13 +98,33 @@ function form(box, roll) {
     const root = wait.content.firstElementChild.cloneNode(true), view = window.visualViewport;
     (document.querySelector('main.pk-m') || document.body).append(root);
     fresh = form(root.querySelector('#gdEnq'), root.querySelector('.rk-pop-b'));
-    /* the keyboard of a phone covers the page without making it smaller: the drawer stands on top of the keyboard */
+    /* The keyboard of a phone covers the page without making it smaller, and an iPhone also moves the page up under it. So the drawer is measured
+       against what can be seen: it fills that part, gets shorter (.keys), and the field being filled in stands above the button. Measured, not
+       taken from innerHeight: iPhone browsers disagree on what that says while the keyboard is open. */
+    const roll = root.querySelector('.rk-pop-b'), field = () => { const a = document.activeElement; return root.contains(a) && a.matches('input,textarea') ? a : null; };
+    let was = '', until = 0, running = false, tall = 0, wide = 0; /* tall: the screen without a keyboard */
     const fit = () => {
-      const keys = pop.isOpen() && view.scale < 1.05 && innerHeight - view.height > 120;
-      root.style.top = keys ? view.offsetTop + 'px' : ''; root.style.bottom = keys ? innerHeight - view.offsetTop - view.height + 'px' : ''; root.classList.toggle('keys', keys);
+      root.style.top = root.style.bottom = '';
+      const all = root.getBoundingClientRect(), top = view.offsetTop - all.top, under = all.bottom - view.offsetTop - view.height;
+      if (wide !== all.width) { wide = all.width; tall = 0; }
+      tall = Math.max(tall, all.height, view.height);
+      const keys = pop.isOpen() && view.scale < 1.05 && (field() ? tall : all.height) - view.height > 120;
+      if (keys) { root.style.top = top + 'px'; root.style.bottom = under + 'px'; }
+      root.classList.toggle('keys', keys); root.classList.toggle('low', keys && view.height < 270);
+      root.style.setProperty('--ask-h', Math.round(view.height) + 'px');
+      const now = keys ? [Math.round(top), Math.round(view.height), (field() || {}).id].join() : '';
+      if (now !== was) { was = now; if (keys) reveal(); }
     };
+    const reveal = () => {
+      const f = field(); if (!f) return;
+      const box = roll.getBoundingClientRect(), r = f.getBoundingClientRect(), go = f.form.querySelector('.gd-go');
+      const over = r.bottom + 12 - (box.bottom - go.offsetHeight), above = r.top - 36 - box.top; /* 36: the field's label */
+      if (above < 0) roll.scrollTop += above; else if (over > 0) roll.scrollTop += Math.min(over, above);
+    };
+    /* the keyboard slides, and not every browser reports each step of the way */
+    const follow = () => { until = performance.now() + 900; if (running) return; running = true; (function step() { fit(); if (performance.now() < until) requestAnimationFrame(step); else running = false; })(); };
     pop = RK.pop(root, { onClose: () => { if (view) setTimeout(fit, 420); } });
-    if (view) { view.addEventListener('resize', fit); view.addEventListener('scroll', fit); }
+    if (view) { view.addEventListener('resize', fit); view.addEventListener('scroll', fit); root.addEventListener('focusin', follow); root.addEventListener('focusout', follow); fit(); }
     root.getBoundingClientRect(); /* drawn once below the screen, so that it slides up the first time too */
   };
   document.addEventListener('click', e => {
