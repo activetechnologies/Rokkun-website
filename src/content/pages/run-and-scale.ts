@@ -278,7 +278,7 @@ export const content = {
     portfolio: {
       prove: "Prove",
       isTheReturnGrowing: "See the return on your AI investment, one use case at a time.",
-      everySystemOnThe: "Every system on the layer is measured against the baseline set in AI Strategy. At each review we look at cost per correct outcome, accuracy and how much each system is trusted to do on its own.",
+      everySystemOnThe: "Every system on the layer is measured against the baseline set in AI strategy. At each review we look at cost per correct outcome, accuracy and how much each system is trusted to do on its own.",
       baselineSet: "Baseline set",
       aIStrategy: "AI strategy",
       returnProved: "Return proved",

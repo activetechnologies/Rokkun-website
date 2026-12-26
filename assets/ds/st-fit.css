@@ -312,7 +312,6 @@ html body #rokkun .rcp:not(#_),html body #rokkun .rcp:not(#_) .rcp-clip{overflow
 html body #rokkun .rcp-i:not(#_)>li{flex-direction:row;padding:20px;border:0}
 html body #rokkun .rcp-i:not(#_)>li>:first-child{margin-top:4px}
 html body #rokkun .trk:not(#_){margin:16px 0 0;padding:16px 20px 12px}
-html body #rokkun .trk:not(#_)::before{left:0;right:0}
 html body #rokkun .trk-g:not(#_){margin-top:0;border-top:0}
 html body #rokkun .trk-g:not(#_)>div{padding-block:12px 10px}
 html body #rokkun .trk-g:not(#_)>div>span{margin-top:4px}
@@ -371,7 +370,7 @@ html body #software .sw-f:not(#_){padding-top:16px}
 html body #problem .dcl:not(#_){margin-top:16px}
 html body #offer .stb:not(#_) .stb-t button{min-height:64px;padding-block:12px}
 html body #offer .stb:not(#_) .stb-c{padding-block:20px}
-html body #offer .stb-n:not(#_){gap:4px;margin-top:16px}
+html body #offer .stb-n:not(#_){gap:16px;margin-top:20px}
 html body .rkh .rkh-c:not(#_){margin-top:24px;padding-block:16px}
 html body .rkh .rkh-c:not(#_) .rkh-pg{margin-bottom:12px}
 html body .rkh .rkh-c:not(#_) .rkh-two{margin-top:12px}

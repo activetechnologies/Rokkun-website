@@ -25,7 +25,7 @@ export const content = {
       helloRokkunIo91: "+91 98868 73001",
     },
     top: {
-      aIStrategy: "AI Strategy",
+      aIStrategy: "AI strategy",
       knowWhereAI: "Know where AI",
       movesYourPL: "moves your P&L.",
       findWhereAIPays: "Find where AI pays back, and leave with an investment case your board can approve.",

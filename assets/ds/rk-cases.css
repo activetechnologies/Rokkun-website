@@ -56,7 +56,7 @@ html body section .rkc-cv.rkc-sh::after{display:none}
 .rkc .rkc-a{margin-top:32px}
 .rkc .rkc-i{background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
 .rkc .rkc-ts{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-bottom:1px solid rgba(23,44,80,.1)}
-.rkc .rkc-ts::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(100%/var(--n));background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/100% 2px no-repeat;transform:translate3d(calc(var(--k,0)*100%),0,0);transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.rkc .rkc-ts::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/calc(100%/var(--n)) 2px repeat-x;clip-path:inset(0 calc(100% - (var(--k,0) + 1)*100%/var(--n)) 0 calc(var(--k,0)*100%/var(--n)));transition:clip-path .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .rkc .rkc-ts button{min-height:56px;margin:0;padding:8px 4px;border:0;background:none;font:500 15px/1.25 Inter,Arial,sans-serif;text-align:center;text-wrap:balance;color:#56627A;cursor:pointer;transition:color .3s}
 .rkc .rkc-ts [aria-selected=true]{color:#172C50}
 .rkc .rkc-ps{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
@@ -122,19 +122,22 @@ html.v-m body section.rkc .rkc-ps{flex:1}
 html.v-m body section.rkc:not(#_) .rkc-a .rkc-cv{flex:1 1 200px;height:auto;min-height:200px}
 html.v-m body section.rkc .rkc-a .rkc-b{flex:none}
 .rkc .rkc-v{min-height:0;margin:0 32px!important;padding:20px 0 12px}}
-/* phones: the result beside the picture, then the story. A sideways swipe or a tab turns to the next one */
+/* phones: the picture, the result on one line under it, then the story. A sideways swipe or a tab turns to the next one */
 @media (max-width:640px){html.v-m body section.rkc .hd>.ld,.rkc .rkc-e,html.v-m body:not(#_) section.rkc .rkc-a .rkc-nx.btn{display:none}
 .rkc .rkc-ts button{min-height:48px;padding-block:4px}
-.rkc .rkc-tp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:104px;border-bottom:1px solid rgba(23,44,80,.1)}
-html.v-m body section.rkc:not(#_) .rkc-a .rkc-cv{flex-basis:104px;min-height:104px;border:0}
-/* the screen keeps its size and runs off the right and the bottom of its small picture */
-.rkc .rkc-tp .shot{zoom:.7;justify-content:flex-start}
-.rkc .rkc-tp .shot>*{flex:none;width:264px;margin:20px 0 0 20px}
-.rkc .rkc-tp .shot-h span{display:none}
-.rkc .rkc-v{align-self:center;margin:0!important;padding:8px 16px;line-height:1.4}
-.rkc .rkc-v{border:0}
-.rkc .rkc-v b{margin-bottom:4px;font-size:28px}
+html.v-m body section.rkc:not(#_) .rkc-a .rkc-cv{flex-basis:120px;min-height:120px}
+/* the screen has the full width, so no word in it is cut; it runs off the bottom only */
+/* it fades out over its last 24px: a line of the screen just above the cut would read as a double line */
+.rkc .rkc-tp .shot{zoom:.75;align-items:flex-start;-webkit-mask:linear-gradient(#000 calc(100% - 32px),transparent);mask:linear-gradient(#000 calc(100% - 32px),transparent)}
+.rkc .rkc-tp .shot>*{flex:none;width:min(100% - 48px,400px);margin:28px auto 0}
+.rkc .rkc-v{display:flex;align-items:center;gap:16px;margin:0!important;padding:10px 24px;border:0;border-bottom:1px solid rgba(23,44,80,.1);line-height:1.4}
+.rkc .rkc-v b{flex:none;margin:0;font-size:28px}
 html.v-m body section.rkc .rkc-a .rkc-b{padding:16px 24px 4px}
 html.v-m body section.rkc .rkc-a .rkc-tp+.rkc-b h3{margin-top:0}
 .rkc .rkc-t{margin-top:8px}
 .rkc .rkc-go{align-items:center;padding-top:0}}
+/* a small phone with the bars of the browser showing: the picture gives way, so the section still fits the screen */
+@media (max-width:640px) and (max-height:700px){html.v-m body section.rkc:not(#_) .rkc-a .rkc-cv{flex-basis:90px;min-height:90px}
+.rkc .rkc-v{padding-block:6px}
+html.v-m body section.rkc .rkc-a .rkc-b{padding-top:12px}
+.rkc .rkc-t{margin-top:4px}}

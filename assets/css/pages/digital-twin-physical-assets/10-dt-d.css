@@ -229,7 +229,7 @@
 .tg2-s button[aria-pressed=true]{color:var(--ink)}
 .tg2-s button:focus-visible{outline:2px solid #386AF8;outline-offset:2px}
 .tg2-s i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(23,44,80,.1);transform:translateX(calc(var(--k,1) * 100%));transition:transform .45s var(--E)}
-.tg2-s i::before{content:"";position:absolute;top:0;left:2px;right:2px;height:2px;border-radius:2px;background:var(--G)}
+.tg2-s i::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;background:var(--G)}
 .tg2-l{list-style:none;margin:10px 0 0;padding:0}
 .tg2-l li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid rgba(23,44,80,.08)}
 .tg2-l li:first-child{border-top:0}
@@ -807,7 +807,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .t3-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#F7F8FB;border-radius:8px}
 .t3-seg .t3-v{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:6px;cursor:pointer;font:500 16px/1 Inter,Arial,sans-serif;color:#3D4C68;transition:background .25s cubic-bezier(.22,1,.36,1),color .25s}
 .t3-seg .t3-v small{font:500 13px/1 Inter,Arial,sans-serif;color:#4A5872}
-.t3-seg .t3-v::before{content:"";position:absolute;left:3px;right:3px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.t3-seg .t3-v::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .t3-seg .t3-v:hover{color:#172C50}
 .t3-seg .t3-v.on{background:#fff;color:#172C50;box-shadow:0 1px 2px rgba(23,44,80,.06)}
 .t3-seg .t3-v.on small{color:#143DB2}

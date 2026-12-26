@@ -1,5 +1,6 @@
 import PageShell from '@/components/site/PageShell';
 import Guide, { chaptersOf } from '@/components/pages/guides/Guide';
+import { enquiryOf } from '@/components/pages/guides/Enquiry';
 import { plan } from '@/components/pages/guides/plan';
 import { guide as c } from '@/content/guides/digital-twin-company-india';
 import { aboutPhone } from '@/content/site/about-phone';
@@ -8,5 +9,5 @@ import { aboutPhone } from '@/content/site/about-phone';
 export const config = { unstable_runtimeJS: false };
 
 export default function Page() {
-  return <PageShell routeId="digital-twin-india" meta={c.meta} plan={plan} single={[() => <Guide c={c} service />]} chapters={chaptersOf(c)} dock={{ href: '#enquiry', label: aboutPhone.getInTouch }} />;
+  return <PageShell routeId="digital-twin-india" meta={c.meta} plan={plan} single={[() => <Guide c={c} service />]} chapters={chaptersOf(c)} dock={{ href: '#enquiry', label: aboutPhone.getInTouch }} enquiry={enquiryOf(c.enquiry, c.hero.title, c.need, true)} />;
 }
