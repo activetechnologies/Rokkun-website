@@ -1,4 +1,4 @@
-/* The section "Where this fits" of the four MOVE pages on computers: the page's place in Rokkun MOVE™. On phones: `MoveCard` in src/components/phone/kit.tsx. */
+/* The section "Rokkun MOVE™" of the four MOVE pages on computers: the page's place in Rokkun MOVE™. On phones: `MoveCard` in src/components/phone/kit.tsx. */
 import MoveSteps from './MoveSteps';
 import { moveWords, stepsFor, type MovePlace } from '@/content/site/move-steps';
 import { href } from '@/lib/href';

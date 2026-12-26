@@ -6,7 +6,7 @@ export const moveSteps = [
   { name: 'Evolve', route: 'run-and-scale', when: 'Once the return is proven', text: 'Roll it out team by team, then start the next use case.', link: 'Run and scale' },
 ] as const;
 
-export const moveWords = { eyebrow: 'Where this fits', here: 'You are here' } as const;
+export const moveWords = { eyebrow: 'Rokkun MOVE™', here: 'You are here' } as const;
 
 /** One page's place in the journey: `here` counts from 0, `link` leads down the page. */
 export type MovePlace = { here: number; title: string; lead: string; link: { label: string; to: string } };
