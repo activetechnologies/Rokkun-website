@@ -5,6 +5,7 @@
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
  *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md)
+ *   POST /api/visit         has Deskmate add a later visit to the lead of someone who enquired and allows the visit note, or forget them
  *   POST /api/paper         has Deskmate email a white paper to a work address
  *   GET  /api/jobs          the open jobs for Careers, kept in Deskmate (worker/jobs.ts)
  * An enquiry also carries the visitor's approximate place and local time, which Cloudflare derives from the connection (docs/CONTACT-FORM.md).
@@ -112,11 +113,12 @@ const PAGES = new Map(routes.filter((r) => r.status !== 'system').map((r) => [r.
 /** Pages of our own by name; anything else a browser sends is dropped. */
 const pagesOf = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, 40).map((p) => (typeof p === 'string' && p.length > 1 ? p.replace(/\/$/, '') : p)).filter((p): p is string => PAGES.has(p)).slice(0, 20).map((path) => ({ path, title: PAGES.get(path)! }));
 const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(v) ? v : '');
-/** The visit note of someone who allows it (assets/js/site/visits.js), checked. undefined when there is none. */
+const NOTE_ID = /^[0-9a-f]{32}$/;
+/** The visit note of someone who allows it (assets/js/site/visits.js), checked. undefined when there is none. Without a number their later visits stay unknown. */
 function visitNote(v: unknown) {
   if (!v || typeof v !== 'object') return undefined;
   const o = v as Record<string, unknown>;
-  return { since: day(o.since), visits: Math.max(1, Math.min(999, Math.trunc(Number(o.visits)) || 1)), found: line(o.found, 120), first: pagesOf([o.first])[0], pages: pagesOf(o.pages) };
+  return { id: NOTE_ID.test(String(o.id)) ? o.id : undefined, at: day(o.at), since: day(o.since), visits: Math.max(1, Math.min(999, Math.trunc(Number(o.visits)) || 1)), found: line(o.found, 120), first: pagesOf([o.first])[0], pages: pagesOf(o.pages) };
 }
 /** What an application adds to its message, for Jobs in Deskmate: the job, and what the applicant filled in. */
 function application(v: unknown) {
@@ -126,6 +128,12 @@ function application(v: unknown) {
   const fit = typeof a.fit === 'number' && a.fit >= 0 && a.fit <= 100 ? Math.round(a.fit) : null;
   const other = link ? '' : line(a.link, 300), note = block(a.note, 2500); // a link that cannot be opened still reaches HR, as words
   return { job, link, note: other ? `Link: ${other}\n\n${note}`.trim().slice(0, 2500) : note, fit, keep: a.keep === true };
+}
+/** A later visit of someone who enquired, or their wish to be forgotten. Deskmate knows them by the note's random number. */
+async function visited(body: Record<string, unknown>, env: Env) {
+  if (!NOTE_ID.test(String(body.id))) return reply({ error: 'invalid' }, 400);
+  const r = await deskmate(env, 'visit', body.forget === true ? { id: body.id, forget: true } : { id: body.id, at: day(body.at), pages: pagesOf(body.pages) }, 8000);
+  return r?.ok ? reply({ known: r.body.known === true }) : reply({ error: 'unavailable' }, 502);
 }
 
 async function send(body: Record<string, unknown>, env: Env, request: Request) {
@@ -191,8 +199,8 @@ const worker = {
       const { jobs, known } = await openJobs(env);
       return reply(known ? { jobs } : { jobs, known });
     }
-    if (url.pathname === '/api/visit') return request.method === 'GET' ? visit(request) : reply({ error: 'method' }, 405);
-    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper, '/api/guide': guide }[url.pathname];
+    if (url.pathname === '/api/visit' && request.method === 'GET') return visit(request);
+    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper, '/api/guide': guide, '/api/visit': visited }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);
