@@ -30,6 +30,9 @@
 :is(.faq,.faq-d):not(#_) .faq-go{display:inline-flex;align-items:center;gap:8px;min-height:24px;font:500 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2;text-decoration:none}
 :is(.faq,.faq-d):not(#_) :is(.faq-go>span,.faq-in){background:linear-gradient(90deg,#143DB2,#386AF8) 0 100%/0 1.5px no-repeat;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
 :is(.faq,.faq-d):not(#_) .faq-go>b{font-weight:400;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+/* phones: the arrow is part of the text, so it follows the last word when the link takes two lines */
+@media (max-width:480px){:is(.faq,.faq-d):not(#_) .faq-go{display:block;width:fit-content;text-wrap:balance}
+:is(.faq,.faq-d):not(#_) .faq-go>b{margin-left:8px}}
 :is(.faq,.faq-d):not(#_) .faq-in{padding-bottom:2px;color:#143DB2;text-decoration:none}
 :is(.faq,.faq-d):not(#_) :is(.faq-go:hover>span,.faq-in:hover){background-size:100% 1.5px}
 :is(.faq,.faq-d):not(#_) .faq-go:hover>b{transform:translateX(4px)}

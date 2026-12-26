@@ -280,3 +280,5 @@ html #rk-hd.rk-hd{position:fixed;left:0;right:0}
  .hm-sd,.hm-ob{max-width:640px;margin:0 auto}
 }
 @media (prefers-reduced-motion:reduce){.hm *,.hm *::before,.hm *::after,.hm-ob *{transition:none!important;animation:none!important}}
+/* narrow phones: the arrow follows the last word when a link takes two lines */
+@media (max-width:374px){html body .ab-band .ab-lk:not(:has(.rk-up)){display:block;width:fit-content;min-height:0;padding-block:12px;line-height:20px;text-wrap:balance}}

@@ -176,7 +176,7 @@ On inner pages the lead line gives way first: phones and laptop windows up to 86
 | Element | On hover |
 |---|---|
 | Button | the arrow's square grows until it fills the button, the words change colour once, a line draws under them |
-| Text link | a blue line draws under the words from the left, the arrow moves 4px |
+| Text link | a blue line draws under the words from the left, the arrow moves 4px. When the link takes two lines, the arrow follows the last word, never alone at the right (Akshay, 26 Dec 2026) |
 | Fact, logo, table cell, box | pale sky `#F1F6FF` and a 2px blue line drawn along the top, over the full width |
 | White card | the shadow deepens; the card stays where it is |
 | Name in a list, row or cell | turns `#143DB2` and slides 6px to the right |
