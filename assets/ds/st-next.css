@@ -1,0 +1,44 @@
+/* The way on: a row that rises out of the chapter bar on phones and upright tablets, and its drawer of sections (docs/STYLE.md, "Next page"; st-next.js).
+   The clip cuts the row off at the bar's upper edge, so it comes from behind the bar; the shadow above and beside it stays. */
+@media (max-width:980px){
+.nxp{position:absolute;left:0;right:0;bottom:100%;visibility:hidden;pointer-events:none;clip-path:inset(-40px -40px 0);transition:visibility 0s .4s}
+.nxp.on{visibility:inherit;pointer-events:auto;transition-delay:0s}
+.nxp>div{background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.12),0 -8px 24px rgba(23,44,80,.1);transform:translate3d(0,calc(100% + 2px),0);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.nxp.on>div{transform:none}
+html body .nxp :is(a,button):not(#_){display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0;padding:8px 12px;box-sizing:border-box;border:0;border-bottom:1px solid rgba(23,44,80,.12);border-radius:0;background:none;color:#143DB2;text-decoration:none;text-align:left}
+html body .nxp :is(a,button)[hidden]:not(#_){display:none}
+html body :is(.nxp,.nxp-pop) :is(a,button)>span:not(#_){flex:1;min-width:0}
+html body .nxp-g[hidden]:not(#_),html body .nxp-g li[hidden]:not(#_){display:none}
+html body :is(.nxp,.nxp-pop) small:not(#_){display:block;width:auto;font:400 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
+html body .nxp b:not(#_){display:block;font:500 16px/1.3 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2;text-wrap:balance}
+html body :is(.nxp,.nxp-pop li) i:not(#_){flex:none;display:grid;place-items:center;width:28px;height:28px;background:#EAF0FF;color:#143DB2}
+:is(.nxp,.nxp-pop li) svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nxp-f{margin:8px 0 24px}
+html body .nxp-f label:not(#_){display:block;margin:0 0 8px;font:500 16px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#172C50}
+.nxp-f>div:first-of-type{display:flex}
+html body .nxp-f input:not(#_){flex:1;min-width:0;height:52px;margin:0;padding:0 16px;box-sizing:border-box;border:1px solid #8590A4;border-right:0;border-radius:0;background:#fff;font:400 16px/1.5 Inter,Arial,sans-serif;color:#172C50;-webkit-appearance:none;appearance:none}
+.nxp-f input:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
+html body .nxp-f button:not(#_){flex:none;display:grid;place-items:center;width:52px;height:52px;margin:0;padding:0;border:0;border-radius:0;background:linear-gradient(112deg,#1D4CD0,#3565F2);color:#fff}
+.nxp-f button i{display:grid}
+.nxp-f svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nxp-f.wait button svg{animation:nxp-w .9s ease-in-out infinite alternate}
+@keyframes nxp-w{to{transform:translateX(6px)}}
+html body .nxp-r p:not(#_){margin:12px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
+html body .nxp-r a:not(#_){display:flex;align-items:center;gap:12px;min-height:60px;margin-top:12px;padding:10px 12px 10px 16px;box-sizing:border-box;background:#EAF0FF;text-decoration:none}
+html body .nxp-r b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
+html body .nxp-r i:not(#_){flex:none;display:grid;place-items:center;width:28px;height:28px;background:#fff;color:#143DB2}
+.nxp-g+.nxp-g{margin-top:24px}
+html body .nxp-g>p:not(#_){margin:0;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
+html body .nxp-g ul:not(#_){margin:0;padding:0;list-style:none}
+html body .nxp-g li:not(#_){margin:0;padding:0;border:0;border-bottom:1px solid rgba(23,44,80,.12)}
+html body .nxp-g li:last-child:not(#_){border:0}
+html body .nxp-g a:not(#_){display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 0;box-sizing:border-box;text-decoration:none}
+html body .nxp-g b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
+}
+/* a phone: the drawer fills the screen, so that the field stands above the keyboard from the start (st-next.js) */
+@media (max-width:640px){
+.nxp-pop:not(#_) .rk-pop-p{height:100%;max-height:none;border-radius:0}
+.nxp-pop:not(#_) .rk-pop-h{padding-top:calc(20px + env(safe-area-inset-top))}
+.nxp-pop:not(#_) .rk-pop-b{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+}
+@media (max-width:980px) and (prefers-reduced-motion:reduce){.nxp,.nxp>div{transition:none}.nxp-f.wait button svg{animation:none}}

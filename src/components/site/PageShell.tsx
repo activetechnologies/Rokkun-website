@@ -20,6 +20,7 @@ import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import JsonLd from './JsonLd';
 import Visits from './Visits';
+import NextPage from '@/components/shared/NextPage';
 import AskDrawer from '@/components/shared/AskDrawer';
 import { isGoogleFonts, webFonts } from './web-fonts';
 import { asset } from '@/lib/assets';
@@ -159,6 +160,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
         {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
         {ask && <link rel="stylesheet" href={asset('ds/st-ask.css')} />}
+        <link rel="stylesheet" href={asset('ds/st-next.css')} media="(max-width:980px)" />
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
         <link rel="stylesheet" href={asset('ds/st-sep.css')} media="(min-width:981px)" />
         <link rel="stylesheet" href={asset('ds/st-fit.css')} />
@@ -181,6 +183,8 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {chapters && <script src={asset('ds/rk-about-m.js')} />}
       {quiet && <QuietTouch />}
       {!phone && <script src={asset('ds/st-fold.js')} />}
+      <NextPage id={routeId} phone={!!phone} />
+      <script src={asset('ds/st-next.js')} />
       {ask && <AskDrawer route={route} ask={ask} phone={!!phone} />}
       {ask && <script src={asset('ds/st-ask.js')} />}
       {studio && <script src={asset('ds/st-nav.js')} />}

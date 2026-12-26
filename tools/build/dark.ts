@@ -146,16 +146,16 @@ export async function darkSheets(): Promise<Record<string, string>> {
     // a page with a layout of its own on phones and upright tablets: there the page's other styles are not loaded, so neither are their dark ones (PageShell)
     const phone = parts !== '' && fs.existsSync(path.join(parts, 'Phone.tsx'));
     // PageShell adds these to every page without a phone layout of its own; the chapter bar's file does nothing on a page without one
-    const folds = [{ src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/rk-about-m.css', media: '(max-width:980px)' }, { src: 'ds/st-fold.css', media: undefined }, { src: 'ds/st-ask.css', media: undefined }];
+    const folds = [{ src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/rk-about-m.css', media: '(max-width:980px)' }, { src: 'ds/st-fold.css', media: undefined }, { src: 'ds/st-ask.css', media: undefined }, { src: 'ds/st-next.css', media: undefined }];
     const page = [
-      write(phone ? [...css, { src: 'ds/st-ask.css', media: undefined }] : [...css.filter(({ src }) => !folds.some((f) => f.src === src)), ...folds]),
+      write(phone ? [...css, { src: 'ds/st-ask.css', media: undefined }, { src: 'ds/st-next.css', media: undefined }] : [...css.filter(({ src }) => !folds.some((f) => f.src === src)), ...folds]),
       inline([...pictures, ...(parts ? tsx(parts) : []), ...[...plan.head, ...plan.body].flatMap((it) => (it.kind === 'js' ? [read(it.src)] : []))]),
       read('ds/st-dark.css'),
       fs.existsSync(path.join(ASSETS, own)) ? read(own) : '',
     ].filter(Boolean).join('\n');
     sheets[`css/dark/${plan.dark}.css`] = !phone ? page : [
       `@media (min-width:981px){${page}}`,
-      `@media (max-width:980px){${[write([...css.filter(({ src }) => PHONE_KEEPS.test(src) || /rk-foot-map|st-theme/.test(src)), { src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/st-phone.css', media: undefined }, { src: 'ds/st-ask.css', media: undefined }]), read('ds/st-dark.css'), read('ds/st-phone-dark.css')].join('\n')}}`,
+      `@media (max-width:980px){${[write([...css.filter(({ src }) => PHONE_KEEPS.test(src) || /rk-foot-map|st-theme/.test(src)), { src: 'ds/rk-pop.css', media: undefined }, { src: 'ds/st-phone.css', media: undefined }, { src: 'ds/st-ask.css', media: undefined }, { src: 'ds/st-next.css', media: undefined }]), read('ds/st-dark.css'), read('ds/st-phone-dark.css')].join('\n')}}`,
     ].join('\n');
   }
   return sheets;
