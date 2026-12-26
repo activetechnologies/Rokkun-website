@@ -7,9 +7,10 @@
 import { nextOf } from '@/config/next-page';
 import { findPage as f } from '@/content/site/find-page';
 import { fold } from '@/content/site/fold';
+import { Up } from './Up';
 import { nextPage as w } from '@/content/site/next-page';
 
-const Arrow = ({ up }: { up?: boolean }) => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d={up ? 'M4 10l4-4 4 4' : 'M3 8h10M9 4l4 4-4 4'} /></svg></i>;
+const Arrow = () => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></i>;
 
 export default function NextPage({ id, phone }: { id: string; /** A MOVE page: its drawers have the look of ds/st-phone.css. */ phone: boolean }) {
   const next = nextOf(id);
@@ -19,7 +20,7 @@ export default function NextPage({ id, phone }: { id: string; /** A MOVE page: i
       <div className="nxp" inert>
         <div>
           {next.links.map(({ path, label, name }) => <a key={path} href={path}><span><small>{label}</small> <b>{name}</b></span><Arrow /></a>)}
-          {next.ask && <button type="button" aria-haspopup="dialog"><span><small>{w.askSmall}</small> <b>{w.ask}</b></span><Arrow up /></button>}
+          {next.ask && <button type="button" aria-haspopup="dialog"><span><small>{w.askSmall}</small> <b>{w.ask}</b></span><Up /></button>}
         </div>
       </div>
       {next.ask && (
