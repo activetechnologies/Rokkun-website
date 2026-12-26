@@ -1,14 +1,16 @@
-import { execSync, spawn } from 'node:child_process';
+import { execFileSync, execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
-const URL0 = JSON.parse(fs.readFileSync(new URL('./plan.json', import.meta.url)));
+const URL0 = JSON.parse(fs.readFileSync(new URL('./plan.json', import.meta.url))).filter(t => !t.part || t.part === +process.argv[2]);
 fs.mkdirSync('shots', { recursive: true });
 const sh = c => execSync(c, { encoding: 'utf8' }).trim(), sleep = t => new Promise(r => setTimeout(r, t));
 const devs = JSON.parse(sh('xcrun simctl list devices available -j')).devices;
 const rt = Object.keys(devs).filter(k => /iOS/.test(k) && devs[k].some(d => /^iPhone/.test(d.name))).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).pop();
 const dev = devs[rt].find(d => /^iPhone 1\d( Pro)?$/.test(d.name)) || devs[rt].find(d => /^iPhone/.test(d.name));
 console.log('DEVICE', rt, dev.name); sh(`xcrun simctl boot ${dev.udid} || true`); sh(`xcrun simctl bootstatus ${dev.udid} -b`);
-spawn('safaridriver', ['-p', '4555'], { stdio: 'inherit' }); await sleep(3000);
-const call = async (m, p, b) => { const r = await fetch('http://localhost:4555' + p, { method: m, body: b && JSON.stringify(b), headers: { 'content-type': 'application/json' } }); const j = await r.json(); if (j.value?.error) throw Error(JSON.stringify(j.value).slice(0, 500)); return j.value; };
+sh('open -a Simulator || true'); sh(`xcrun simctl openurl ${dev.udid} https://example.com || true`); await sleep(5000);
+const drv = spawn('/usr/bin/safaridriver', ['-p', '4567', '--diagnose'], { stdio: 'inherit' }); drv.on('exit', (c, g) => console.log('DRIVER EXIT', c, g)); await sleep(4000);
+console.log('DEBUG listen', sh('lsof -nP -iTCP -sTCP:LISTEN | grep -i safari || true'), 'curl', sh('curl -sS -m 5 http://127.0.0.1:4567/status 2>&1 || true'), sh('curl -sS -m 5 http://localhost:4567/status 2>&1 || true'));
+const call = async (m, p, b) => { const j = JSON.parse(execFileSync('curl', ['-sS', '-m', '90', '-X', m, '-H', 'content-type: application/json', ...(b ? ['-d', JSON.stringify(b)] : []), 'http://localhost:4567' + p], { encoding: 'utf8', maxBuffer: 5e7 })); if (j.value?.error) throw Error(JSON.stringify(j.value).slice(0, 500)); return j.value; };
 let s; for (let i = 0; i < 4 && !s; i++) try { s = await call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'Safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceUDID': dev.udid } } }); } catch (e) { console.log('session', e.message); await sleep(8000); }
 console.log('BROWSER', s.capabilities.browserVersion, s.capabilities['safari:platformVersion'] || '');
 const S = '/session/' + s.sessionId, js = (script, ...args) => call('POST', S + '/execute/sync', { script, args });
