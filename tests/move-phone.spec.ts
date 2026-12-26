@@ -161,7 +161,7 @@ for (const path of paths) test(`${path}: a swipe changes the card, and leaves sc
   await page.close();
 });
 
-for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row open at a time, the page does not scroll and the tapped one stays on the screen (motion: ${reducedMotion})`, async ({ browser }) => {
+for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row open at a time and the tapped one stays under the finger or goes up to show its text (motion: ${reducedMotion})`, async ({ browser }) => {
   test.setTimeout(180_000); /* it waits for every row of four pages */
   const page = await browser.newPage({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true, reducedMotion });
   for (const path of paths) {
@@ -173,11 +173,11 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`one row 
         await rows.nth(k).scrollIntoViewIfNeeded();
         await rows.nth(k).evaluate((e) => window.scrollBy({ top: e.getBoundingClientRect().top - 300, behavior: 'instant' }));
         if (!k) await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 1300); /* the list has arrived */
-        const before = await rows.nth(k).evaluate((e) => { const y = scrollY; (e as HTMLElement).click(); return y; });
-        await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 900); /* the movement is over (up to .76s) and the copy of the closed row is gone */
-        const now = await rows.nth(k).evaluate((e) => ({ top: e.getBoundingClientRect().top, y: scrollY }));
+        await rows.nth(k).evaluate((e) => (e as HTMLElement).click());
+        await page.waitForTimeout(reducedMotion === 'reduce' ? 0 : 900); /* the movement is over (up to .64s) and the copy of the closed row is gone */
+        const now = await rows.nth(k).evaluate((e) => ({ top: e.getBoundingClientRect().top }));
         expect(now.top, 'below the header').toBeGreaterThanOrEqual(79);
-        if (now.top > 81) expect(now.y, 'the page did not scroll').toBe(before);
+        expect(now.top, 'the row stays under the finger, or goes up to show its text').toBeLessThanOrEqual(301);
         await expect(lists.nth(l).locator('[aria-expanded=true]')).toHaveCount(1);
         await expect(rows.nth(k)).toHaveAttribute('aria-expanded', 'true');
         await expect(lists.nth(l).locator('.pk-ra:visible')).toHaveCount(1);

@@ -150,7 +150,7 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-s{position:relative;background:var(--card)}
 .pk-sh.set{overflow:clip}
 .set .pk-s{position:absolute;inset:0 0 auto;transform:translate3d(0,var(--y,0),0)}
-.ready .pk-s{transition:transform .68s cubic-bezier(.36,0,.12,1)}
+.ready .pk-s{transition:transform .6s cubic-bezier(.25,.2,.15,1)}
 /* the colour of a closed sheet lies over the white and fades as it opens */
 .pk-s::before{content:"";position:absolute;inset:0;background:var(--t2);opacity:1;transition:opacity .4s;pointer-events:none}
 .pk-s:nth-child(1)::before{background:var(--t1)}
