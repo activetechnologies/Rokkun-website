@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import type { Question } from '@/content/types';
 import { fold } from '@/content/site/fold';
 import { href } from '@/lib/href';
+import { Up } from './Up';
 
 /** "The right fit when" or "Not the right fit when", with its reasons. `end` is a link under them. */
 export interface Fit { name: ReactNode; tab?: string; list: readonly ReactNode[]; end?: { label: string; to: string } }
@@ -42,7 +43,7 @@ export default function Faq({ eyebrow, title, items, ask, fit, after }: FaqProps
               <div className="faq-a" id={`faq-a${i + 1}`}><p>{f.a}</p>{f.link && <p><More {...f.link} /></p>}</div>
             </div>
           ))}
-          {rest > 0 && <div className="faq-m"><button type="button" aria-haspopup="dialog"><span>{fold.moreQuestions.replace('{n}', String(rest))}</span><i aria-hidden="true" /></button></div>}
+          {rest > 0 && <div className="faq-m"><button type="button" aria-haspopup="dialog"><span>{fold.moreQuestions.replace('{n}', String(rest))}</span><Up /></button></div>}
         </div>
         {fit && (
           <div className="faq-f">

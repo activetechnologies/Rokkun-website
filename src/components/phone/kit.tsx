@@ -2,6 +2,7 @@
  * The phone layout of the MOVE pages (640px and below), designed for phones on 24 Dec 2026: docs/STYLE.md, "The MOVE pages on phones".
  * Pure markup. Styles: assets/ds/st-phone.css. Behaviour: assets/ds/st-phone.js. Words come from the page or src/content/site/phone.ts.
  */
+import { Up } from '@/components/shared/Up';
 import type { ReactNode } from 'react';
 import { NextButton } from '@/components/shared/NextButton';
 import { fold } from '@/content/site/fold';
@@ -170,7 +171,6 @@ export function Drawers({ items, className = '' }: { items: readonly { q: string
     </div>
   );
 }
-const Up = () => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 9.5L8 5.5l4 4" /></svg></i>;
 
 /** The drawer itself. The button straight before it opens it, when it carries `data-drawer`. */
 export const Sheet = ({ title, children }: { title: string; children: ReactNode }) => (

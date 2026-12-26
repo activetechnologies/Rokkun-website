@@ -1,4 +1,5 @@
 /* The stand: every paper face out, newest first, with the latest one in front. Each cover is a link to #<paper id>, which opens that paper (assets/js/pages/white-papers/01-stand.js). */
+import { Up } from '@/components/shared/Up';
 import { content, newestFirst } from '@/content/pages/white-papers';
 import Cover from './Cover';
 
@@ -32,7 +33,7 @@ export default function Stand() {
                     <p className="eb">{c.latest}</p>
                     <p className="wp-say st-lead">{p.short}</p>
                     <div className="wp-fig"><b>{p.figure}</b><p>{p.figureText}</p></div>
-                    <a className="ab-lk" href={`#${p.id}`} aria-haspopup="dialog"><span>{c.openLatest}</span> <b aria-hidden="true">→</b></a>
+                    <a className="ab-lk" href={`#${p.id}`} aria-haspopup="dialog"><span>{c.openLatest}</span> <b aria-hidden="true">→</b><Up /></a>
                   </div>
                 )}
               </li>

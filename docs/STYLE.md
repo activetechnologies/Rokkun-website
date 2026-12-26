@@ -362,6 +362,9 @@ Each of these has one file, for every page.
   - The new places are set at once, then everything glides there as one movement.
   - Short texts of one card (the reasons in Why Rokkun) take the same room, so nothing below the list moves.
   - A plain plus or minus: it opens here. **An arrow up in its square: a drawer comes up.** Never a plus on something that opens a drawer.
+  - That arrow is one component, `components/shared/Up.tsx`, styled in `ds/st-next.css` (Akshay, 26 Dec 2026): a 9px corner turned to point up, line 1.6px, `#143DB2`, in a square of 36px, `#EAF0FF`, white on a pale card, 28px in the chapter bar and on small tiles.
+    Never a bare arrow, an arrow to the side or a round button. Get in touch keeps the arrow of a button. `tests/drawer-arrows.spec.ts` checks it on every page.
+  - **Every drawer has the same top edge** (Akshay, 26 Dec 2026): a 2px line from `#143DB2` to `#386AF8` across its whole width, then the small grey bar to pull it down, the title and the close button. One rule in `ds/st-next.css`; a page never draws its own. The same test checks it.
 - **Taps: `ds/st-tap.css`.** A phone has no hover.
   - *Answers a tap:* a link, a button, a tab, a row that opens, a card that leads somewhere. It dims to 60% for as long as the finger is on it. Nothing moves, grows or changes colour. One exception: the quiet Get in touch on the homepage turns blue.
   - *Does not answer:* figures and stats, cards that only hold words, lists, pictures. If it does nothing, it shows nothing.

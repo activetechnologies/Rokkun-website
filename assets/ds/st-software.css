@@ -164,8 +164,7 @@ html.v-m body .rkh .rkh-ft .rkh-bk{background:#EAF0FF}
 html.v-m body section .rkc-b h3{font-size:24px}
 html.v-m body #signs .w>:not(.hd) p:not([class]),html.v-m body #ready .op8-n{font-size:16px;line-height:1.5}
 /* the phone's sheet: square, its line straight, a pale close button */
-html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
-html.v-m body #sh .sh-p::after{height:2px;-webkit-mask:none;mask:none}
+html.v-m body #sh :is(.sh-p,.sh-x){border-radius:0}
 html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}}
 @media (max-width:599px){.stb-v:has(>:is(.g1,.g2,.g3,.m1,.m2,.m3)){padding:24px 16px}}

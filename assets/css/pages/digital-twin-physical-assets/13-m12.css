@@ -746,7 +746,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 /* ---------- 10. Drawer gradient edge (Akshay, 19 Dec 2026), every bottom sheet on every page ----------
    One thin brand-gradient edge (1.5px) follows the drawer's rounded top, as first built on page 4. */
-#sh .sh-p::after{content:"";position:absolute;top:0;left:0;right:0;height:21.5px;box-sizing:border-box;padding-top:1.5px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#143DB2,#386AF8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:2}
 
 /* ---------- 11. Hero under the taller tablet header (19 Dec 2026) ----------
    From 768px the header is 72px tall, but the engine pulls the hero up by only 64px, which left an 8px white strip above it. */
@@ -1512,11 +1511,8 @@ i.uh-f,.uh-lg2 i.uh-f{border-radius:0}
 .pb-t{flex:1;min-width:0}
 .pb-t b{display:block;font:500 16px/1.3 var(--in);color:var(--ink);transition:transform .25s var(--ease)}
 .pb-t small{display:block;margin-top:2px;font:400 13px/1.35 var(--in);color:#3D4C68}
-.pb-go{flex:none;width:28px;height:28px;border-radius:4px;background:#F7F8FB;display:grid;place-items:center;transition:background .25s var(--ease)}
-.pb-go svg{width:12px;height:12px;color:#386AF8}
 .pb-row:hover,.pb-row:focus-visible{background:#F7F8FB}
 .pb-row:hover .pb-t b{transform:translateX(4px)}
-.pb-row:hover .pb-go,.pb-row:active .pb-go{background:#1D4CD0}.pb-row:hover .pb-go svg,.pb-row:active .pb-go svg{color:#fff}
 .pb-also{margin:24px 0 0;font:400 16px/1.55 var(--in);color:#4A5872}
 /* drawer content */
 .pb-dh{display:flex;gap:12px;align-items:flex-start}
