@@ -11,7 +11,7 @@ export const nextPage = {
   industry: 'Next industry',
   page: 'Next',
   /** At the end of a section, and for someone who races down the page. */
-  askSmall: 'Our other services',
+  askSmall: 'Choose a service or ask our AI',
   ask: 'Where to next?',
   /** In the drawer, under a page of the reader's own section that comes before this one and is still unread. */
   earlier: 'Earlier in this section',

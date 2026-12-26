@@ -35,10 +35,33 @@
     root.querySelectorAll('.nxp-g').forEach(g => { if (!g.querySelector('li')) g.remove(); });
     (document.querySelector('main.pk-m') || document.body).append(root);
     const pop = RK.pop(root);
+    guide(root.querySelector('.nxp-f'));
     root.getBoundingClientRect(); /* drawn once below the screen, so that it slides up the first time too */
     ask.addEventListener('click', () => pop.open(ask));
     /* back from the next page: the drawer is closed */
     addEventListener('pagehide', () => pop.close());
+  }
+
+  /* "Tell our AI what you need": /api/guide has Claude name the page that fits (worker/index.ts). Its answer is one of our own pages or none */
+  function guide(form) {
+    const W = JSON.parse(form.dataset.words), field = form.elements.text, out = form.querySelector('.nxp-r'); let busy = false;
+    const line = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); if (busy) return;
+      const text = field.value.trim();
+      if (text.length < 3) { out.replaceChildren(line('p', W.tooShort)); field.focus(); return; }
+      busy = true; form.classList.add('wait'); out.replaceChildren(line('p', W.reading)); field.blur(); /* the keyboard makes room for the answer */
+      try {
+        const r = await fetch('/api/guide', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(10000) });
+        if (r.status === 429) { out.replaceChildren(line('p', W.slow)); return; }
+        const j = await r.json();
+        if (!r.ok || !j.page) { out.replaceChildren(line('p', W.none)); return; }
+        const a = root.querySelector('li a').cloneNode(true); a.href = j.page.path;
+        a.querySelector('small').textContent = j.ai ? W.found : W.foundPlain; a.querySelector('b').textContent = j.page.title;
+        const s = a.querySelector('span'); s.prepend(s.querySelector('small'));
+        out.replaceChildren(...(j.summary ? [line('p', j.summary)] : []), a);
+      } catch { out.replaceChildren(line('p', W.none)); } finally { busy = false; form.classList.remove('wait'); }
+    });
   }
 
   const FAST = 2.5, WITHIN = 1000, SEEN = .6, BACK = 48, ON = 16; /* screens passed within this many ms; how much of the page, footer left out; px up until the row goes, px down until it is back */

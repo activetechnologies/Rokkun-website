@@ -1,6 +1,7 @@
 /**
  * The server side of the contact form, the white paper forms and the jobs on Careers. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
+ *   POST /api/guide         finds the page for what a visitor types into the drawer of the next page row on phones: Claude through Deskmate, else simple words
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
  *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md)
@@ -12,7 +13,8 @@
  */
 import { form } from '../src/content/pages/contact';
 import { papers } from '../src/content/pages/white-papers';
-import { routes } from '../src/config/routes';
+import { findPages } from '../src/content/site/find-page';
+import { routeById, routes } from '../src/config/routes';
 import { deskmate, type Env } from './deskmate';
 import { openJobs } from './jobs';
 
@@ -66,6 +68,17 @@ async function read(body: Record<string, unknown>, env: Env) {
     question,
     answers: question && Array.isArray(o.answers) ? o.answers.map((a) => line(a, 40)).filter(Boolean).slice(0, 4) : [],
   });
+}
+
+/** The page that answers what a visitor typed. Deskmate reads it as it reads an enquiry, with our pages in place of the topics, so it needs nothing new there. Nothing is stored. */
+async function guide(body: Record<string, unknown>, env: Env) {
+  const text = line(body.text, 300);
+  if (text.length < 3) return reply({ error: 'too_short' }, 400);
+  const r = await deskmate(env, 'read', { message: `I am looking for this: ${text}`, needs: findPages.map((p) => p.need), industries: INDUSTRIES }, 8000);
+  const o = r?.ok ? r.body : null;
+  const hit = o ? findPages.find((p) => p.need === o.need) ?? (o.kind === 'job' ? findPages.find((p) => p.id === 'careers') : undefined) : findPages.find((p) => new RegExp(`\\b(?:${p.match})\\b`, 'i').test(text));
+  const page = hit && routeById(hit.id);
+  return reply({ ai: !!o, summary: o ? line(o.summary, 240) : '', page: page ? { path: page.path, title: page.title } : null });
 }
 
 /** Whether a domain accepts mail, from public DNS. Only the domain is looked up, never the address. null when DNS does not answer in time. */
@@ -178,7 +191,7 @@ const worker = {
       return reply(known ? { jobs } : { jobs, known });
     }
     if (url.pathname === '/api/visit') return request.method === 'GET' ? visit(request) : reply({ error: 'method' }, 405);
-    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper }[url.pathname];
+    const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper, '/api/guide': guide }[url.pathname];
     if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);

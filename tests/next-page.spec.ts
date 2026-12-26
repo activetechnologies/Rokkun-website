@@ -1,5 +1,8 @@
 /** Phones and upright tablets: the next page rises out of the chapter bar once 60% of the page has been seen or on a race down, and goes when the reader turns back up (docs/STYLE.md, "Next page"). */
 import { expect, test, type Page } from '@playwright/test';
+import { routeById } from '../src/config/routes';
+import { findPages } from '../src/content/site/find-page';
+import worker, { type Env } from '../worker/index';
 import { nextOf } from '../src/config/next-page';
 import { pages } from './pages';
 
@@ -120,5 +123,48 @@ test.describe('on a long page', () => {
     await page.locator(ROW).tap();
     await expect(page.locator('.nxp-pop.on li a').first()).toHaveAttribute('href', '/tech-startups/ai-engineering');
     await expect(page.locator('.nxp-pop.on .nxp-g > p').first()).toHaveText('For tech startups');
+  });
+  test('our AI finds the page for what someone types', async ({ page }) => {
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(ROW).tap();
+    await page.locator('#nxpQ').press('Enter');
+    await expect(page.locator('.nxp-r')).toHaveText('Please write a few words.');
+    await page.locator('#nxpQ').fill('our machines keep stopping');
+    await page.locator('.nxp-f button').tap();
+    await expect(page.locator('.nxp-r')).toContainText('Our AI suggests');
+    await page.locator('.nxp-r a').tap();
+    await page.waitForURL('**/digital-twins/physical-assets');
+  });
+});
+
+test.describe('the server behind it', () => {
+  test.describe.configure({ mode: 'serial' }); // one stand-in for the network
+  const real = globalThis.fetch;
+  let asked: Record<string, unknown> = {}, answer: () => Response;
+  test.beforeAll(() => { globalThis.fetch = async (_, init) => { asked = JSON.parse(String(init?.body)); return answer(); }; });
+  test.afterAll(() => { globalThis.fetch = real; });
+  const guide = async (text: unknown, key = 'shared-key') => {
+    const body = JSON.stringify({ text });
+    const r = await worker.fetch(new Request('https://site.test/api/guide', { method: 'POST', body, headers: { Origin: 'https://site.test', 'Content-Type': 'application/json', 'Content-Length': String(body.length) } }), { DESKMATE_URL: 'https://deskmate.test', DESKMATE_KEY: key, SITE_ENV: 'staging' } as Env);
+    return { status: r.status, body: (await r.json()) as { ai: boolean; summary: string; page: { path: string } | null } };
+  };
+  test('every page exists, and its words fit what Deskmate takes', () => {
+    expect(findPages.length).toBeLessThanOrEqual(40);
+    for (const p of findPages) { expect(routeById(p.id).status).toBe('live'); expect(p.need.length, p.need).toBeLessThanOrEqual(60); }
+  });
+  test('Claude chooses from our pages only', async () => {
+    answer = () => Response.json({ kind: 'enquiry', need: findPages[0].need, summary: 'You have a machine that stops.' });
+    const r = await guide('the press stops every week');
+    expect(asked.needs).toEqual(findPages.map((p) => p.need));
+    expect(r.body).toEqual({ ai: true, summary: 'You have a machine that stops.', page: { path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets' } });
+    answer = () => Response.json({ kind: 'enquiry', need: 'https://elsewhere.test', summary: '' });
+    expect((await guide('something else')).body.page).toBeNull();
+  });
+  test('without Claude simple words find it, and it is not called AI', async () => {
+    answer = () => Response.json({ error: 'unavailable' }, { status: 503 });
+    for (const [text, path] of [['our machines keep stopping', '/digital-twins/physical-assets'], ['automate invoices', '/ai-transformation/put-ai-to-work'], ['we want to hire developers', '/tech-startups/remote-engineering-teams'], ['where do we start with AI', '/ai-transformation/ai-strategy'], ['our old system is slow, legacy code', '/ai-first-software/modernise'], ['our data must not leave the building', '/ai-transformation/private-and-sovereign-ai']]) {
+      const r = await guide(text); expect(r.body.ai).toBe(false); expect(r.body.page?.path, text).toBe(path);
+    }
+    expect((await guide('pizza recipes')).body.page).toBeNull();
+    expect((await guide('a')).status).toBe(400);
   });
 });

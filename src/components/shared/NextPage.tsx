@@ -5,6 +5,7 @@
  * Which page leads where: src/config/next-page.ts.
  */
 import { nextOf } from '@/config/next-page';
+import { findPage as f } from '@/content/site/find-page';
 import { fold } from '@/content/site/fold';
 import { nextPage as w } from '@/content/site/next-page';
 
@@ -27,6 +28,11 @@ export default function NextPage({ id, phone }: { id: string; /** A MOVE page: i
           <div className="rk-pop-p" role="dialog" aria-modal="true" aria-labelledby="nxpD">
             <div className="rk-pop-h"><p className="sf-t" id="nxpD">{w.ask}</p><button type="button" className="rk-pop-x" aria-label={fold.close} /></div>
             <div className="rk-pop-b">
+              <form className="nxp-f" noValidate data-words={JSON.stringify(f)}>
+                <label htmlFor="nxpQ">{f.label}</label>
+                <div><input id="nxpQ" name="text" type="text" maxLength={300} placeholder={f.placeholder} autoComplete="off" enterKeyHint="go" /><button type="submit" aria-label={f.go}><Arrow /></button></div>
+                <div className="nxp-r" aria-live="polite" />
+              </form>
               {next.ask.map((a) => (
                 <div className="nxp-g" key={a.name}>
                   <p>{a.name}</p>

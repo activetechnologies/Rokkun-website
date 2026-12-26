@@ -55,6 +55,7 @@ export const privacy: LegalDoc = {
           '**When you press Send,** your enquiry goes to our internal customer system and by email to our team, with your approximate location and local time. We do not ask your browser for your exact position. You get an automatic confirmation, and we check whether it was delivered.',
         ] },
         '**After you send it,** the same AI model may search the web for public information about you and your company, starting from your name and work email. One of us checks each result before it is added to your contact details. You can object to this at any time, and we will stop and delete what we found.',
+        'If you type what you need into “Where to next?” on a phone, the same AI model reads your words to suggest a page of this website. We do not keep what you typed.',
         'The AI does not decide whether we work with you. A person reads every enquiry.',
       ],
     },

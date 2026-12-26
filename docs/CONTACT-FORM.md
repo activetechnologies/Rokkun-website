@@ -5,6 +5,7 @@
 | Step | Address | What it does | Without it |
 |---|---|---|---|
 | Read | `POST /api/enquiry/read` | Deskmate has Claude read the message and returns the need, industry, timing, a one-line summary and one question with answers to tap. Nothing is stored by the site. | The page uses its own rules (`form` in `src/content/pages/contact.ts`). Visitors see no error. |
+| Find a page | `POST /api/guide` | On phones, "Tell our AI what you need" in the drawer "Where to next?". Deskmate's reading above, with our service pages (`src/content/site/find-page.ts`) in place of the needs, so Claude names one page. Nothing is stored. | Simple words (`match` in the same file) find the page, and the answer does not claim to be from the AI. |
 | Check | `POST /api/enquiry/check` | Asks public DNS (Cloudflare) whether the email address's domain can receive mail. Only the domain is looked up. It cannot tell whether the person's own mailbox exists. Also returns the visitor's country when the browser cannot tell. | The address is accepted on its spelling alone. |
 | Send | `POST /api/enquiry` | Checks the form and hands it to Deskmate, which emails it to Rokkun with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
 
