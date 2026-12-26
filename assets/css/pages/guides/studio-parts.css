@@ -143,8 +143,7 @@ main>section:not(#contact,#enquiry,.gd-hero)::before{left:calc(50% - 576px)}
 main>section:not(#contact,#enquiry,.gd-hero)::after{left:calc(50% + 576px)}}
 
 .gd-hero .btn{margin-top:32px}
-.gd-send{align-self:flex-start;margin-top:24px;padding:12px 16px;background:#fff;color:#143DB2;font-weight:500;text-decoration:none}
-.gd-send:hover{background:#EAF0FF}
+.gd-send{align-self:flex-start;margin-top:24px}
 .gd-send:focus-visible{outline-color:#fff}
 
 /* the enquiry form: headline left, form right. The form itself: ds/st-ask.css */
@@ -192,7 +191,6 @@ html body main #enquiry .gd-enq h2{margin-top:16px;font:500 52px/1.1 "Space Grot
 .gd-ticks input:checked::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .gd-ticks b{display:block;font-weight:500;color:#172C50}
 .gd-ticks small{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:#4A5872}
-.gd-check .gd-send{display:inline-block}
 .gd-check .gd-big{font-size:36px;line-height:1.1}
 .gd-meter{display:flex;gap:4px;margin-top:32px}
 .gd-meter i{flex:1;height:12px;background:rgba(255,255,255,.25);transition:background-color .3s}

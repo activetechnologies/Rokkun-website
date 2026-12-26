@@ -17,7 +17,7 @@
       d.style.setProperty('--k', k); d.dataset.step = k;
       tabs.forEach((t, i) => { t.setAttribute('aria-current', i === k); t.classList.toggle('done', i < k); });
       if (row.scrollWidth > row.clientWidth) { const t = tabs[k]; row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: move ? 'smooth' : 'instant' }); }
-      if (next) { const [a, b] = next.children; a.textContent = last ? (end ? '' : next.dataset.back) : next.dataset.next; b.textContent = last ? (end ? end.label : names[0]) : names[k + 1]; next.classList.toggle('back', last && !end); }
+      if (next) { const [a, b] = next.querySelector('.btn-lb').children; a.textContent = last ? (end ? '' : next.dataset.back) : next.dataset.next; b.textContent = last ? (end ? end.label : names[0]) : names[k + 1]; next.classList.toggle('back', last && !end); }
       if (old === el) return;
       panels.forEach(p => { p.classList.toggle('on', p === el); p.classList.remove('old'); });
       if (!move) return;

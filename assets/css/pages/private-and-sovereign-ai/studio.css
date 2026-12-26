@@ -181,9 +181,7 @@ html.v-m body .rkh .rkh-c{border:0;background:#fff;box-shadow:var(--ds-c)}
 html.v-m body .rkh :is(p:not(.rkh-n),.rkh-t,.rkh-own,.rkh-f,.rkh-ft button){font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.5}
 html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
 html.v-m body .rkh .rkh-own{background:var(--ds-w)}
-html.v-m body .rkh .rkh-ft button{background:#EAF0FF}
-html.v-m body .rkh .rkh-ft .rkh-nx{background:var(--ds-d);color:#fff}
-html.v-m body .rkh .rkh-ft .rkh-nx svg{stroke:#fff}
+html.v-m body .rkh .rkh-ft .rkh-bk{background:#EAF0FF}
 html.v-m body .st-core .stb-n{gap:20px}
 html.v-m body .stb-n>span{flex:0 0 100%}
 /* the partnership: one card, two parts */

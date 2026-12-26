@@ -245,8 +245,12 @@ svg.wire path.fl{stroke:#7FA6FB;stroke-dasharray:4 10;animation:fl 1.6s linear i
 .pick .bg>.t.sel{visibility:visible;z-index:1}
 .pick .bg>.t .t-v{flex:1 1 auto!important}
 .pick .t-s{display:block!important;grid-column:2/-1!important;grid-row:2!important;margin:0!important;font-size:16px;line-height:1.5;color:var(--body)}
-.pick .nxb{display:flex;align-items:center;gap:6px;width:100%;min-height:60px;padding:8px 20px;border:0;background:#EAF0FF;color:var(--ink);font:500 16px/1.35 Inter,Arial,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:var(--sh)}
-.nxb span{color:#3D4C68}.nxb b{font-weight:500}.nxb i{margin-left:auto;font-style:normal;color:var(--blue)}
+.pick .nb{position:relative;z-index:2;margin-top:-1px;padding:1px 20px 20px;background:#fff;box-shadow:var(--sh);clip-path:inset(0 -60px -60px)}@media (min-width:600px){.pick .nb{padding-top:12px}}
+/* the site's one button (.btn.st-nx in st-theme.css), written again because the page's styles do not reach in here */
+.pick .nxb{position:relative;z-index:0;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:6px 6px 6px 20px;border:0;overflow:hidden;background:linear-gradient(112deg,#1D4CD0,#3565F2);font:500 16px/18px Inter,Arial,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nxb span{color:#fff;transition:color .3s .1s}.nxb i{flex:none;display:grid;place-items:center;width:36px;height:36px;background:#fff;color:#2456DE;transition:background .35s,color .35s}.nxb svg{width:16px;height:16px}
+@media (hover:hover){.nxb::before{content:"";position:absolute;z-index:-1;inset:6px 6px 6px auto;width:36px;background:#fff;opacity:0;transition:inset .5s var(--E),width .5s var(--E),opacity .2s}
+.nxb:hover::before{inset:1.5px 1.5px 1.5px auto;width:calc(100% - 3px);opacity:1}.nxb:hover span{color:#143DB2}.nxb:hover i{background:#2456DE;color:#fff}}
 @media (min-width:600px){.pick .bg{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}
 .pick .bg>.t:nth-child(n){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;min-height:380px}
 .pick .bg>.t:nth-child(n) .t-v{order:0!important;height:auto!important;margin:8px!important}
@@ -315,12 +319,12 @@ function sheet(i){if(!RK.foldBox)return;var d=drawers[i];if(!d){d=drawers[i]=RK.
  r.querySelectorAll('a[href="#contact"]').forEach(function(a){a.href='/contact'});dispatchEvent(new CustomEvent('rk-part',{detail:h}))}
  d.open(tiles[i].querySelector('.t-tx .pm'))}
 if(PICK){(function(){var box=document.createElement('div'),nm=document.createElement('div'),nx=document.createElement('button'),now=0;box.className='pick';nm.className='nm';nx.className='nxb';nx.type='button';
- nm.setAttribute('role','group');nm.setAttribute('aria-label',W.deliver);g.parentNode.insertBefore(box,g);box.appendChild(nm);box.appendChild(g);box.appendChild(nx);
+ nm.setAttribute('role','group');nm.setAttribute('aria-label',W.deliver);g.parentNode.insertBefore(box,g);box.appendChild(nm);box.appendChild(g);var nb=document.createElement('div');nb.className='nb';nb.appendChild(nx);box.appendChild(nb);
  var bs=D.map(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d[1];b.addEventListener('click',function(){show(i)});nm.appendChild(b);return b});
  tiles.forEach(function(t){t.querySelector('.t-tx .pm').setAttribute('aria-haspopup','dialog');t.querySelector('.t-tx .pm').removeAttribute('aria-expanded');t.querySelector('.t-tx .pm').removeAttribute('aria-controls')});
  function show(i,still){now=i;tiles.forEach(function(t,k){t.classList.toggle('sel',k===i)});bs.forEach(function(b,k){b.setAttribute('aria-current',k===i)});
   nm.scrollTo({left:bs[i].offsetLeft-(nm.clientWidth-bs[i].offsetWidth)/2,behavior:RM||still?'auto':'smooth'});
-  nx.innerHTML='<span>'+W.next+'</span> <b></b><i aria-hidden="true">\u2192</i>';nx.querySelector('b').textContent=D[(i+1)%D.length][1];
+  nx.innerHTML='<span></span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>';nx.firstChild.textContent=W.next+': '+D[(i+1)%D.length][1];
   if(!still&&!RM)tiles[i].animate([{opacity:0,transform:'translateX(20px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})}
  nx.addEventListener('click',function(){show((now+1)%D.length)});host.rkStep=function(d){var i=now+d;if(i<0||i>=D.length)return false;show(i);return true};show(0,true)})()}
 

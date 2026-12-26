@@ -6,7 +6,7 @@
   /* Rokkun MOVE: one card, one step at a time. The letters choose; the button under the card names the next step */
   const ent = document.querySelector('.ent'), list = ent && ent.querySelector('.mwc');
   if (list) {
-    const steps = [...list.children], tabs = [...ent.querySelectorAll('.mwn button')], next = ent.querySelector('.mwx'), words = next.querySelector('span'), name = next.querySelector('b');
+    const steps = [...list.children], tabs = [...ent.querySelectorAll('.mwn button')], next = ent.querySelector('.mwx'), words = next.querySelector('.btn-lb span'), name = next.querySelector('em');
     const ahead = words.textContent.trim(), back = next.dataset.last, names = tabs.map(t => t.querySelector('b').textContent.trim() + t.lastChild.textContent.trim());
     let now = 0;
     const show = (k, move) => {

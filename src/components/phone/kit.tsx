@@ -3,6 +3,7 @@
  * Pure markup. Styles: assets/ds/st-phone.css. Behaviour: assets/ds/st-phone.js. Words come from the page or src/content/site/phone.ts.
  */
 import type { ReactNode } from 'react';
+import { NextButton } from '@/components/shared/NextButton';
 import { fold } from '@/content/site/fold';
 import { phoneWords as w } from '@/content/site/phone';
 import { href } from '@/lib/href';
@@ -84,9 +85,7 @@ export function Deck({ label, items, look, tone = 'white', next = true, last, to
       </div>
       {children}
       {next && (
-        <button type="button" className="pk-nx" data-next={w.next} data-back={w.backTo} data-names={JSON.stringify(items.map((x) => x.name))} data-last={last && JSON.stringify(last)}>
-          <span>{w.next}</span> <b>{items[1].name}</b><i aria-hidden="true">→</i>
-        </button>
+        <div className="pk-nb"><NextButton className="pk-nx" words={w.next} name={items[1].name} data-next={w.next} data-back={w.backTo} data-names={JSON.stringify(items.map((x) => x.name))} data-last={last && JSON.stringify(last)} /></div>
       )}
     </div>
   );
