@@ -37,6 +37,7 @@ export function doubleLines(root = 'body'): string[] {
     // a bar or a drawer that floats over the page has its lines elsewhere
     if (n === top || n.nodeType === 3) return NodeFilter.FILTER_ACCEPT;
     const e = n as Element;
+    if (scrollY > 0 && e.matches('.pnav')) return NodeFilter.FILTER_REJECT; // the section bar floats as soon as the page has moved
     return e.matches('.rk-pop,script,style,template,noscript') || getComputedStyle(e).position === 'fixed' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
   });
   for (let n: Node | null = top; n; n = walk.nextNode()) {

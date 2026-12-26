@@ -62,7 +62,7 @@ for (const [why, list] of [
 /** Names of retired designs and rule sources. Nothing that a designer or an agent reads here may point to them. */
 const RETIRED = /horizon sky|rk-hero-sky|rk-hero-ribs|rokkun-website-ui-rules|rokkun-website-stage-page-template|rokkun-website-illustration-style|rokkun-site-navigation|rokkun-why-rokkun-block|rokkun-what-we-build-block|rokkun-onicx-stack-graphic|\/mnt\/project-files\/(?:hero-sky|design-system|component-library|emphasis)/gi;
 const FONTS = /^(inter|space grotesk|sans-serif|serif|monospace|ui-monospace|sfmono-regular|menlo|consolas|monaco|courier new|system-ui|-apple-system|blinkmacsystemfont|segoe ui|roboto|helvetica|helvetica neue|arial|inherit|initial|unset)$/;
-const EASINGS = new Set(['.36,0,.12,1', '0.22,1,0.36,1', '.22,1,.36,1', '.32,.72,0,1', '0.32,0.72,0,1', '.4,0,.6,1', '0.4,0,0.6,1']); // the first is the accordions'
+const EASINGS = new Set(['.25,.2,.15,1', '0.22,1,0.36,1', '.22,1,.36,1', '.32,.72,0,1', '0.32,0.72,0,1', '.4,0,.6,1', '0.4,0,0.6,1']); // the first is the accordions'
 
 type Hit = { rule: string; line: number; text: string };
 

@@ -116,17 +116,19 @@ for (const [name, path, rows, size] of [
     const seen = await row.evaluate(async (b, sel) => {
       const all = [...document.querySelectorAll<HTMLElement>(sel)], next = all[all.indexOf(b as HTMLElement) + 1], top = () => next.getBoundingClientRect().top;
       const from = top(), start = performance.now(); (b as HTMLElement).click();
-      const clipped = document.getAnimations().some((a) => (a.effect as KeyframeEffect).getKeyframes().some((k) => k.clipPath) && (a.effect as KeyframeEffect).target!.contains(b) && !(a.effect as KeyframeEffect).target!.contains(next));
+      const clipped = document.getAnimations().some((a) => (a.effect as KeyframeEffect).getKeyframes().some((k) => k.clipPath || k.height));
       const times = document.getAnimations().filter((a) => (a.effect as KeyframeEffect).getKeyframes().some((k) => k.translate && k.translate !== 'none')).map((a) => Number(a.effect!.getComputedTiming().duration));
-      const out: [number, number][] = [];
-      while (performance.now() - start < 1000) { await new Promise((r) => { requestAnimationFrame(r); }); out.push([performance.now() - start, top() - from]); }
-      return { out, clipped, times };
+      const out: [number, number][] = [], over: number[] = [0];
+      const part = (document.getElementById(b.getAttribute('aria-controls') ?? '') ?? b.closest('.rf-g')!.querySelector('.rf-ls'))!; // the frame that uncovers the text
+      while (performance.now() - start < 1000) { await new Promise((r) => { requestAnimationFrame(r); }); out.push([performance.now() - start, top() - from]); over.push(part.getBoundingClientRect().bottom - top()); }
+      return { out, clipped, times, over: Math.max(...over) };
     }, rows);
     const way = seen.out[seen.out.length - 1][1];
     expect(way).toBeGreaterThan(40);
-    expect(seen.clipped, 'the text is uncovered, not laid over the next row').toBe(true);
-    expect(Math.min(...seen.times)).toBeGreaterThanOrEqual(520);
-    expect(seen.out.find((x) => x[1] >= way / 2)![0], 'half open').toBeGreaterThan(120);
+    expect(seen.clipped, 'only what a phone moves by itself: no clip-path, no height').toBe(false);
+    expect(seen.over, 'the text is uncovered, never laid over the next row').toBeLessThan(2);
+    expect(Math.min(...seen.times)).toBeGreaterThanOrEqual(480);
+    expect(seen.out.find((x) => x[1] >= way / 2)![0], 'half open').toBeGreaterThan(90);
     await context.close();
   });
 }
@@ -155,3 +157,31 @@ test('the footer on a phone: nothing flashes when the movement starts late', asy
   expect(Math.abs(tops[1] - tops[0]), `the row before and after the tap: ${tops.join(', ')}`).toBeLessThan(2);
   await context.close();
 });
+
+/* Akshay, 26 Dec 2026: the row ran away from the finger, or its text opened behind the chapter bar */
+for (const [name, path, rows] of [
+  ['questions', '/ai-transformation/ai-strategy', '#faq h3>button'], ['questions of a service page', '/about/how-we-work', '#faq .fq-b'], ['What we do', '/ai-first-software/build', '#offer .stb-t button'],
+  ['the sheets', '/ai-transformation/ai-strategy', '#offer .pk-sn button'], ['the homepage sheets', '/', '#startups .trn button'], ['the legal pages', '/privacy', 'main .sf-h>button'],
+] as const) {
+  test(`${name}: the row stays under the finger and its text can be read`, async ({ browser }) => {
+    const context = await browser.newContext(phone), page = await context.newPage();
+    await ready(page, path);
+    const list = page.locator(rows), count = Math.min(3, await list.count());
+    for (const from of [200, 560]) for (let k = 0; k < count; k++) {
+      const row = list.nth(k); if (await row.getAttribute('aria-expanded') === 'true') continue;
+      await row.evaluate((b, y) => { b.scrollIntoView({ block: 'center', behavior: 'instant' }); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); }, from); await page.waitForTimeout(700);
+      const at = await row.evaluate((b) => { const y = b.getBoundingClientRect().top; (b as HTMLElement).click(); return y; }); await page.waitForTimeout(900);
+      const now = await row.evaluate((b) => {
+        let text: Element | null | undefined = document.getElementById(b.getAttribute('aria-controls') ?? '') ?? b.closest('.pk-s')?.querySelector('.pk-sb');
+        for (let e: Element | null = b; !text && e; e = e.parentElement) text = e.nextElementSibling;
+        const bar = [...document.querySelectorAll('.pk-dock,.qt,.abd,.dk')].filter((e) => { const s = getComputedStyle(e); return s.position === 'fixed' && s.visibility !== 'hidden'; }).map((e) => e.getBoundingClientRect().top);
+        return { top: b.getBoundingClientRect().top, end: text!.getBoundingClientRect().bottom, free: Math.min(innerHeight, ...bar) };
+      });
+      expect(now.top, `row ${k + 1}, tapped at ${Math.round(at)}: it never goes down`).toBeLessThan(at + 2);
+      expect(now.top, `row ${k + 1}: below the header`).toBeGreaterThanOrEqual(79);
+      if (now.top > 82) expect(now.end, `row ${k + 1}: its text ends above the chapter bar`).toBeLessThanOrEqual(now.free + 1);
+      if (now.top < at - 2 && now.top > 82) expect(now.end, `row ${k + 1}: it went up no further than its text needs`).toBeGreaterThan(now.free - 30);
+    }
+    await context.close();
+  });
+}

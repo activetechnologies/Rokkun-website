@@ -15,11 +15,12 @@
 .stb-c{display:flex;flex-direction:column;align-items:flex-start;padding:40px 40px 32px 32px}
 .stb-c h4{font:500 24px/1.2 var(--sg);letter-spacing:-.03em;text-wrap:balance}
 .stb-c>p{margin-top:16px;color:#4A5872}
-.stb-c ul{width:100%;margin:24px 0 28px;border-top:1px solid var(--ln)}
+/* its own lists, not those of the sample that stands under them in the phone drawer */
+.stb-c ul:where(:not(.stb-v *)){width:100%;margin:24px 0 28px;border-top:1px solid var(--ln)}
 .stb-c>.stb-pl{margin-top:24px;font:500 13px/1.4 Inter,Arial,sans-serif}
 .stb-c>.stb-pl+ul{margin-top:8px}
-.stb-c li{transition:color .3s;position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--ln)}
-.stb-c li::before{content:"";position:absolute;left:0;top:16px;width:16px;height:16px;background:#E9EFFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 18 18' fill='none' stroke='%23143DB2' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M2.6 6.2l2.2 2.2 4.6-4.9'/%3E%3C/svg%3E")}
+.stb-c li:where(:not(.stb-v *)){transition:color .3s;position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--ln)}
+.stb-c li:where(:not(.stb-v *))::before{content:"";position:absolute;left:0;top:16px;width:16px;height:16px;background:#E9EFFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 18 18' fill='none' stroke='%23143DB2' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M2.6 6.2l2.2 2.2 4.6-4.9'/%3E%3C/svg%3E")}
 .stb-c dl{display:grid;gap:12px;margin:-4px 0 28px}
 .stb-c dt{font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
 .stb-c dd{margin:0;font-weight:500}
@@ -60,7 +61,7 @@
 .stb-t:hover::after{transform:none}
 .stv li:hover{background:#DAE5FF}
 .stv-s li.on:hover{background:#B7CCFF}
-.stb-c li:hover{color:#143DB2}
+.stb-c li:where(:not(.stb-v *)):hover{color:#143DB2}
 .stb-l:hover>span{background-size:100% 1.5px}
 .stb-l:hover b{transform:translateX(4px)}}
 @media (prefers-reduced-motion:no-preference){
@@ -88,7 +89,7 @@
 .stb-t:last-of-type:not(.on){border-bottom:0}
 .stb-c{padding:28px 24px}
 .stb-c h4{font-size:26px}
-.stb-c ul{margin:20px 0 20px}
+.stb-c ul:where(:not(.stb-v *)){margin:20px 0 20px}
 .stv{min-height:0}
 .stv ul{grid-auto-rows:minmax(60px,auto)}
 .stv figcaption,.stv-r li,.stv-s li{padding-inline:24px}
@@ -102,3 +103,5 @@
 .stv-r li:first-child{padding-top:16px}
 .stv-s li{grid-template-columns:76px minmax(0,1fr)}
 .stv-b li{min-height:76px;padding:12px;font-size:16px;letter-spacing:-.01em}}
+/* phones and upright tablets: the row opens as one movement (st-rows.js), so its parts do not come in one after another */
+@media (max-width:980px){.stb .stb-p.on :is(.stb-c>*,.stv li,.stv-b div){animation:none}}
