@@ -317,6 +317,8 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Motion while scrolling (the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
 - **Footer:** the large wordmark runs off the lower edge as on desktop; "All rights reserved." has its own line, with the office directly after it; 20px under the links, 12px between the lines, 40px above the wordmark.
+- **The end of the page, at every size** (Akshay, 26 Dec 2026: pulled further, the page showed empty white space under the footer): the footer and its wordmark settle into the footer's base colour over the last 96px, `#EDF3FF`, dark `#0D1529`,
+  and while the footer is in view the page behind it has that colour too, so the bounce continues the footer. At the top the page keeps its own colour.
 - **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
   window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
 
@@ -380,6 +382,8 @@ The script moves the page's own parts, never copies them. A new section is added
 - **Rows that open:** the reasons on tablets, use cases, beliefs, design steps, the sections of Privacy and Terms.
 - **Drawers:** what a service delivers with its sample screen, comparisons, lists for the IT team, and everything a box of What we build says after its first line.
 - **Swipe cards:** the four situations, the reasons in Why Rokkun on phones, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
+  That row stands on one plain background, 28px below the cards (Akshay, 26 Dec 2026: the cut shadow of the cards looked like the edge of two sections). The cards' shadow here is short, `0 12px 20px -10px`, so it ends above the row.
+  Both arrows are solid squares, `#EAF0FF`, white on a pale blue section; at the first and the last card only the arrow itself fades.
 - **What we build:** names in one row, one box, a button that names the next one (`ds/st-bento.js`, "pick").
 - **Chapter bar:** on every page with a closing next step section, which it replaces on phones. It steps aside for the last lines of the footer. The homepage has only its quiet Get in touch, and Contact has neither, because it is the next step itself.
   Every other page keeps its bar. White papers, the Guides overview and the Case studies overview have none today; Akshay has not decided about these three, so ask before changing them.
