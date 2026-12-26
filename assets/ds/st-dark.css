@@ -16,7 +16,7 @@ html[data-theme=dark] body .st-on-blue{--st-line:linear-gradient(90deg,#fff,#C9D
 html[data-theme=dark] body footer.fz.ga .fz-logo path[fill="#ffffff"]{fill:#fff!important}
 /* footer: the evening version of the pale sky. No yellow corner: on dark blue it turns brown */
 html[data-theme=dark] .sfon #care .sf-nav button,html[data-theme=dark].sfon #care .sf-nav button{background:#1C3166}
-html[data-theme=dark] body #rk-hd.rk-hd.rk-sc{background:#0B1120!important;box-shadow:0 -120px 0 #0B1120}
+html[data-theme=dark] body #rk-hd.rk-hd.rk-sc{background:#0B1120!important}
 html[data-theme=dark].at-end:root{background:#0D1529!important}
 html[data-theme=dark].at-end:root body{background:#0D1529 linear-gradient(#0B1120,#0B1120) no-repeat 0 0/100% calc(100% - 300px)!important}
 html[data-theme=dark] body footer.fz.ga{--ln:rgba(143,176,255,.18);background:linear-gradient(0deg,#0D1529 0,rgba(13,21,41,0) 96px),radial-gradient(48% 60% at 100% 0,rgba(47,84,170,.5) 0,rgba(47,84,170,0) 100%),radial-gradient(60% 60% at 0 100%,rgba(40,72,150,.55) 0,rgba(40,72,150,0) 100%),#0D1529!important}
