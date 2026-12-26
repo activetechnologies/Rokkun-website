@@ -2,6 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { routes } from '../src/config/routes';
 import { askOn, drawer } from '../src/content/site/ask';
+import { company } from '../src/content/site/company';
 import { form } from '../src/content/pages/contact';
 
 const services = routes.filter((r) => ['enterprise', 'twins', 'software', 'startups'].includes(r.group) && askOn(r));
@@ -17,6 +18,7 @@ async function api(page: Page) {
 async function fill(page: Page) {
   await page.fill('#gdMsg', TEXT);
   await page.click('#gdEnq form[data-step="1"] .btn');
+  await expect(page.locator('.ask-w'), 'nothing leads away from the details').toBeHidden();
   await page.getByRole('button', { name: 'Zendesk', exact: true }).click();
   await page.fill('#gdName', 'Asha Rao');
   await page.fill('#gdMail', 'asha@plant.example');
@@ -44,6 +46,7 @@ for (const r of services) {
     await page.goto(r.path);
     await expect(page.locator('#contact #gdEnq')).toHaveCount(1);
     await expect(page.locator('#gdEnq')).toHaveCount(1);
+    await expect(page.locator('.ask-w'), 'only in the drawer').toHaveCount(0);
     await expect(page.locator('#contact label[for=gdMsg]')).toHaveText(askOn(r)!.question);
     const [words, ask, card] = await page.evaluate(() => ['.gd-enq-h .eb', 'label[for=gdMsg]', '#gdEnq'].map((q) => { const b = document.querySelector(`#contact ${q}`)!.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }));
     expect(ask.x, 'the form stands on the right').toBeGreaterThan(words.x + 400);
@@ -78,6 +81,8 @@ for (const path of ['/ai-transformation/ai-strategy', '/tech-startups/ai-enginee
     await expect(pop.locator('#gdEnqT')).toHaveText(drawer.title);
     await expect(pop.locator('form[data-step="1"] .btn')).toBeInViewport({ ratio: 1 });
     expect(await pop.locator('form[data-step="1"] .btn').evaluate((b) => getComputedStyle(b).padding), 'the button of every drawer').toBe('0px 6px 0px 20px');
+    await expect(pop.locator('.ask-w')).toHaveAttribute('href', company.whatsapp);
+    await expect(pop.locator('.ask-w')).toBeInViewport({ ratio: 1 });
     expect(await pop.locator('.rk-pop-b').evaluate((b) => b.scrollWidth <= b.clientWidth)).toBe(true);
     await page.fill('#gdMsg', 'Half a sentence');
     await page.keyboard.press('Escape');

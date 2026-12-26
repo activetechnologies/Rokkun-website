@@ -11,6 +11,7 @@ export interface Ask { question: string; example: string; need: string }
 export const drawer = {
   title: 'Get in touch',
   text: 'A few words are enough. Our AI sums them up, asks one question back, and a specialist replies.',
+  whatsapp: 'Message us on WhatsApp',
 };
 
 const services: Record<string, Ask> = {
