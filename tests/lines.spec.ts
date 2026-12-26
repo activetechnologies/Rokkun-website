@@ -16,6 +16,8 @@ const fine = [
   /\.rt-sw\.st-sw \(bottom\) \+ /, // the switch in the bar of the sample
   /\(top\) \+ .*button[^ ]*::before, 0px/, // the blue line on top of the open cell
   /button[^ ]*::before \+ .*\.rk-jt \(bottom\), 0px/, // the blue line under the open tab
+  /\.rkc-ts \(bottom\) \+ .*\.shot-phone[^ ]* \(top\)/, // the tabs of the case studies and the frame of a drawn phone under them
+  /\.shot-[^ ]* \(bottom\) \+ .*\.rkc-cv\.rkc-sh \(bottom\)/, // phones: the screen of a case study runs off its frame and has faded out there (rk-cases.css)
   /button[^ ]* \(bottom\) \+ .*button[^ ]*::before, 1\dpx/, // two cards, the lower one open
 ];
 

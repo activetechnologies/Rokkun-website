@@ -60,7 +60,6 @@ html body :is(.hb,.sz-tab,.mvx-t,.sg-s):not(#_):not(#_):hover{background:#F7F8FB
 html body .hb:not(#_):not(#_)::after{top:auto;bottom:0;left:0;right:0}
 html body .ts-q-tabs button.on:not(#_):not(#_)::after{top:auto;bottom:0}
 html body :is(.rkc-tb i,.cv-pg):not(#_):not(#_){top:auto;bottom:0}
-html body .rkc-tb button:not(#_):first-child i{left:12px}html body .rkc-tb button:not(#_):last-child i{right:12px}
 html body :is(.ts-q-tabs,.ts-q-tabs button,.rkc-tb button,.cv-t):not(#_):not(#_){background:#fff}
 html body :is(.ts-q-tabs button,.rkc-tb button,.cv-t):not(#_):not(#_):hover{background:#F7F8FB}
 html body .se-ind:not(#_):not(#_){background:none;box-shadow:none}html body .se-ind:not(#_):not(#_)::before{top:auto;bottom:-1px;left:0;right:0}

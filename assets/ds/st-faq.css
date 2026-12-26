@@ -82,6 +82,8 @@
 .faq:not(#_) .faq-p{grid-template-columns:minmax(0,1fr);padding:8px 24px 16px}
 .faq:not(#_) .faq-p>div{grid-area:1/1;padding:0;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
 .faq:not(#_) .faq-p>.no{border:0;background:none}
+/* a choice takes the room it needs and the rest glides (st-fold.js); on the four MOVE pages the page holds still */
+.sfon .faq:not(#_) .faq-p>div:not(.on){display:none}
 .faq:not(#_) .faq-p>.on{visibility:visible;opacity:1;transition:opacity .3s .1s,visibility 0s}
 .faq:not(#_) .faq-n{display:none}
 .faq:not(#_) .faq-p li{padding:12px 0 12px 32px;border-bottom:1px solid rgba(23,44,80,.12);line-height:1.5;text-wrap:wrap}

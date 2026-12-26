@@ -54,7 +54,7 @@ $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',fun
 
 /* receipt prints as you scroll (Why Rokkun) */
 (function(){var r=$('#rcp');if(!r)return;var cl=$('.rcp-clip',r),it=$$('.rcp-i li,.trk-g>div',r),cur=RM?1:0,tg=0,run=false;
- function set(v){cl.style.setProperty('--pp',v.toFixed(4));$('.rcp-p',r).style.setProperty('--pp',v.toFixed(4));$('.rcp-z',r).style.setProperty('--pp',v.toFixed(4));$('.rcp-t b',r).style.setProperty('--pp',CL((v-.85)/.15).toFixed(3));
+ function set(v){cl.style.setProperty('--pp',v.toFixed(4));$('.rcp-p',r).style.setProperty('--pp',v.toFixed(4));$('.rcp-z',r).style.setProperty('--pp',v.toFixed(4));
   var H=cl.offsetHeight,cr=cl.getBoundingClientRect().top;it.forEach(function(li){var ot=li.getBoundingClientRect().top-cr,p=CL(((v*H)-ot-li.offsetHeight*.2)/(li.offsetHeight*.8));li.style.setProperty('--on',p.toFixed(3))})}
  if(RM){set(1);return}
  function tgt(){var b=r.getBoundingClientRect();return CL((VH*.9-b.top)/(b.height*.95))}
@@ -104,13 +104,12 @@ function seen(el,on,off){if(!el)return;new IntersectionObserver(function(es){es.
   document.getElementById('sgB').innerHTML=x.b.map(function(y){return '<li>'+TK+'<span>'+esc(y)+'</span></li>'}).join('');
   document.getElementById('sgT').innerHTML=x.t.split(' · ').map(function(y){return '<li>'+esc(y)+'</li>'}).join('')}
  function layers(k){var x=D.s[k];ls.forEach(function(l,j){var st=x.l[j];l.classList.remove('z-on','z-lite','z-off');l.classList.add('z-'+st);l.querySelector('.sg-st').textContent=D.L[st]})}
- function fit(){w.style.minHeight='';var h=0;for(var i=0;i<D.s.length;i++){put(i);h=Math.max(h,w.offsetHeight)}put(cur);w.style.minHeight=h+'px'}
  function go(k,focus){bs.forEach(function(b,i){var on=i===k;b.classList.toggle('on',on);b.classList.toggle('done',i<k);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
   if(focus)bs[k].focus();r.setAttribute('data-s',k);document.getElementById('sgp').setAttribute('aria-labelledby','sgt'+k);if(rl)rl.style.setProperty('--p',((k+1)/bs.length).toFixed(3));
   if(k===cur)return;cur=k;layers(k);if(RM){put(k);return}clearTimeout(t);w.classList.add('sw');t=setTimeout(function(){put(k);w.classList.remove('sw')},200)}
  bs.forEach(function(b,i){b.addEventListener('click',function(){go(i)});
   b.addEventListener('keydown',function(e){var n={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!n)return;e.preventDefault();go((i+n+bs.length)%bs.length,true)})});
- go(0);var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,150)});if(document.fonts)document.fonts.ready.then(fit);fit();
+ go(0);
 })();
 /* technologies (phone): tile opens the shared bottom sheet; the filter choice is kept between areas */
 (function(){var g=document.getElementById('txg');if(!g||typeof openSheet!=='function')return;

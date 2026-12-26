@@ -175,7 +175,7 @@
     "ready": [64,64,62,-408],
     "offer": [64,64,62,76],
     "scope": [64,64,62,71],
-    "ai": [64,64,62,83],
+    "ai": [64,64,62,66],
     "run": [64,64,62,66],
     "proof": [64,64,62,80],
     "paper": [64,64,87,270],
@@ -227,7 +227,7 @@
     "signs": [64,64,62,66],
     "ready": [64,64,62,66],
     "offer": [64,64,62,76],
-    "scope": [64,64,62,78],
+    "scope": [64,64,62,77],
     "ai": [64,64,62,66],
     "run": [64,64,62,66],
     "proof": [64,64,62,110],
@@ -361,10 +361,10 @@
     "value": [64,64,62,65],
     "levels": [64,64,62,109],
     "journey": [64,64,62,66],
-    "offer": [64,64,62,66],
+    "offer": [64,64,62,70],
     "lyzr": [64,64,62,77],
     "cases": [64,64,62,70],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/ai-transformation/private-and-sovereign-ai tablet": {
@@ -372,10 +372,10 @@
     "value": [64,64,62,65],
     "levels": [64,64,62,109],
     "journey": [64,64,62,66],
-    "offer": [64,64,62,66],
+    "offer": [64,64,62,70],
     "lyzr": [64,64,62,77],
     "cases": [64,64,62,98],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/ai-transformation/put-ai-to-work desktop": {
@@ -549,10 +549,10 @@
     "what": [64,64,62,86],
     "see": [64,64,62,67],
     "act": [64,64,62,77],
-    "offer": [64,64,62,66],
-    "hood": [64,64,62,127],
+    "offer": [64,64,62,70],
+    "hood": [64,64,62,85],
     "run": [64,64,62,66],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/digital-twins/operations tablet": {
@@ -561,10 +561,10 @@
     "what": [64,64,62,98],
     "see": [64,64,62,67],
     "act": [64,64,62,77],
-    "offer": [64,64,62,66],
+    "offer": [64,64,62,70],
     "hood": [64,64,62,85],
     "run": [64,64,62,66],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/digital-twins/physical-assets desktop": {
@@ -586,12 +586,12 @@
     "signs": [64,64,62,65],
     "twin": [64,64,62,82],
     "value": [64,64,62,67],
-    "offer": [64,64,62,66],
+    "offer": [64,64,62,70],
     "hood": [64,64,62,95],
     "size": [64,64,62,67],
     "uses": [64,64,62,67],
     "run": [64,64,62,66],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/digital-twins/physical-assets tablet": {
@@ -599,12 +599,12 @@
     "signs": [64,64,62,65],
     "twin": [64,64,62,82],
     "value": [64,64,62,67],
-    "offer": [64,64,62,66],
+    "offer": [64,64,62,70],
     "hood": [64,64,62,95],
     "size": [64,64,62,67],
     "uses": [64,64,62,67],
     "run": [64,64,62,66],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/industries desktop": {
@@ -642,7 +642,7 @@
   "/industries/education phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,80],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -658,7 +658,7 @@
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
-    "start": [64,64,64,102],
+    "start": [64,64,64,77],
     "founders": [64,64,64,68],
     "rokkun": [64,64,64,97],
     "faq": [64,64,62,72]
@@ -679,7 +679,7 @@
   "/industries/fintech phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,80],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -695,7 +695,7 @@
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
-    "start": [64,64,64,127],
+    "start": [64,64,64,77],
     "founders": [64,64,64,68],
     "rokkun": [64,64,64,97],
     "faq": [64,64,62,72]
@@ -716,7 +716,7 @@
   "/industries/healthcare phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,80],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -753,7 +753,7 @@
   "/industries/hospitality phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,80],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -790,7 +790,7 @@
   "/industries/legal phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,80],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -826,7 +826,7 @@
   "/industries/manufacturing phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,80],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,85],
@@ -861,7 +861,7 @@
   "/industries/real-estate phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,80],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -898,7 +898,7 @@
   "/industries/recruitment phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,80],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -2863,7 +2863,7 @@
     "feature": [64,64,62,66],
     "cases": [64,64,62,80],
     "paper": [64,64,87,270],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/tech-startups/ai-engineering tablet": {
@@ -2875,7 +2875,7 @@
     "feature": [64,64,62,66],
     "cases": [64,64,62,110],
     "paper": [64,64,95,98],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/tech-startups/cybersecurity-and-ai-security desktop": {
@@ -2906,7 +2906,7 @@
     "feature": [64,64,62,66],
     "cases": [64,64,62,80],
     "paper": [64,64,87,270],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/tech-startups/cybersecurity-and-ai-security tablet": {
@@ -2921,7 +2921,7 @@
     "feature": [64,64,62,66],
     "cases": [64,64,62,110],
     "paper": [64,64,95,98],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/tech-startups/data-engineering desktop": {
@@ -2943,12 +2943,12 @@
     "problem": [64,64,62,65],
     "offer": [64,64,62,76],
     "build": [64,64,62,517],
-    "stage": [64,64,62,111],
+    "stage": [64,64,62,70],
     "tech": [64,64,62,82],
     "feature": [64,64,62,66],
     "cases": [64,64,62,80],
     "paper": [64,64,87,270],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/tech-startups/data-engineering tablet": {
@@ -2956,12 +2956,12 @@
     "problem": [64,64,62,65],
     "offer": [64,64,62,76],
     "build": [64,64,62,624],
-    "stage": [64,64,62,111],
+    "stage": [64,64,62,70],
     "tech": [64,64,62,103],
     "feature": [64,64,62,66],
     "cases": [64,64,62,110],
     "paper": [64,64,95,98],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/tech-startups/devops-and-cloud-engineering desktop": {
@@ -2986,7 +2986,7 @@
     "tech": [64,64,62,82],
     "feature": [64,64,62,66],
     "cases": [64,64,62,80],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/tech-startups/devops-and-cloud-engineering tablet": {
@@ -2998,7 +2998,7 @@
     "tech": [64,64,62,103],
     "feature": [64,64,62,66],
     "cases": [64,64,62,110],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/tech-startups/forward-deployment-engineering desktop": {
@@ -3021,7 +3021,7 @@
     "fit": [64,64,62,67],
     "loop": [64,64,62,75],
     "feature": [64,64,62,66],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/tech-startups/forward-deployment-engineering tablet": {
@@ -3032,7 +3032,7 @@
     "fit": [64,64,62,77],
     "loop": [64,64,62,81],
     "feature": [64,64,62,66],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/tech-startups/product-and-software-engineering desktop": {
@@ -3061,7 +3061,7 @@
     "feature": [64,64,62,66],
     "cases": [64,64,62,80],
     "paper": [64,64,87,270],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/tech-startups/product-and-software-engineering tablet": {
@@ -3075,7 +3075,7 @@
     "feature": [64,64,62,66],
     "cases": [64,64,62,110],
     "paper": [64,64,95,98],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/tech-startups/qa-engineering desktop": {
@@ -3100,7 +3100,7 @@
     "covlant": [64,64,62,77],
     "feature": [64,64,62,66],
     "cases": [64,64,62,80],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/tech-startups/qa-engineering tablet": {
@@ -3112,7 +3112,7 @@
     "covlant": [64,64,62,97],
     "feature": [64,64,62,66],
     "cases": [64,64,62,110],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/tech-startups/remote-engineering-teams desktop": {
@@ -3137,7 +3137,7 @@
     "hours": [64,64,62,77],
     "feature": [64,64,62,66],
     "cases": [64,64,62,80],
-    "rokkun": [64,64,62,73],
+    "rokkun": [64,64,62,78],
     "faq": [64,64,62,66]
   },
   "/tech-startups/remote-engineering-teams tablet": {
@@ -3149,7 +3149,7 @@
     "hours": [64,64,62,77],
     "feature": [64,64,62,66],
     "cases": [64,64,62,110],
-    "rokkun": [64,64,62,97],
+    "rokkun": [64,64,62,114],
     "faq": [64,64,62,66]
   },
   "/terms desktop": {

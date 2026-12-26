@@ -54,7 +54,7 @@ $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',fun
 
 /* receipt prints as you scroll (Why Rokkun) */
 (function(){var r=$('#rcp');if(!r)return;var cl=$('.rcp-clip',r),it=$$('.rcp-i li,.trk-g>div',r),cur=RM?1:0,tg=0,run=false;
- function set(v){cl.style.setProperty('--pp',v.toFixed(4));$('.rcp-p',r).style.setProperty('--pp',v.toFixed(4));$('.rcp-z',r).style.setProperty('--pp',v.toFixed(4));$('.rcp-t b',r).style.setProperty('--pp',CL((v-.85)/.15).toFixed(3));
+ function set(v){cl.style.setProperty('--pp',v.toFixed(4));$('.rcp-p',r).style.setProperty('--pp',v.toFixed(4));$('.rcp-z',r).style.setProperty('--pp',v.toFixed(4));
   var H=cl.offsetHeight,cr=cl.getBoundingClientRect().top;it.forEach(function(li){var ot=li.getBoundingClientRect().top-cr,p=CL(((v*H)-ot-li.offsetHeight*.2)/(li.offsetHeight*.8));li.style.setProperty('--on',p.toFixed(3))})}
  if(RM){set(1);return}
  function tgt(){var b=r.getBoundingClientRect();return CL((VH*.9-b.top)/(b.height*.95))}
@@ -148,12 +148,10 @@ function pc(h){return (h/24*100).toFixed(3)+'%'}
   you.style.left=pc(x.c[0]);you.style.width=pc(x.c[1]-x.c[0]);us.style.left=pc(x.u[0]);us.style.width=pc(x.u[1]-x.u[0]);ov.style.left=pc(o0);ov.style.width=pc(o1-o0)}
  function text(k){var x=D[k];$('#hrmN').textContent=x.n;$('#hrmB').textContent=US+' in Bengaluru: '+x.b;$('#hrmT').textContent=x.t;
   ev.forEach(function(li,j){$('.hrm-tm',li).textContent=x.e[j][0];$('b',li).textContent=x.e[j][1];$('span',li).textContent=x.e[j][2]})}
- function fit(){card.style.minHeight='';var h=0;for(var i=0;i<D.length;i++){text(i);h=Math.max(h,card.offsetHeight)}text(cur);card.style.minHeight=h+'px'}
  function go(k){cs.forEach(function(c,i){var on=i===k;c.classList.toggle('on',on);c.setAttribute('aria-selected',on?'true':'false')});
   var c=cs[k],p=c.parentNode;p.scrollTo({left:Math.max(0,c.offsetLeft-p.clientWidth/2+c.offsetWidth/2),behavior:RM?'auto':'smooth'});
   if(k===cur)return;cur=k;bars(k);if(RM){text(k);return}clearTimeout(t);card.classList.add('sw');t=setTimeout(function(){text(k);card.classList.remove('sw')},220)}
  cs.forEach(function(c,i){c.addEventListener('click',function(){go(i)})});
- var rz=0;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(fit,150)});if(document.fonts)document.fonts.ready.then(fit);fit();
 })();
 
 })();

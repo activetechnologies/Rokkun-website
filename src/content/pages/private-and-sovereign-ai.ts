@@ -155,7 +155,7 @@ export const content = {
       whenWeChooseWhere: "When we choose where AI pays back first, we also check what data each use case touches and which rules apply. The right setup and its running cost go into the business case.",
       youOwn: "You own",
       aRecommendedSetupPer: "A recommended setup per use case, costed",
-      aIStrategy: "AI Strategy",
+      aIStrategy: "AI strategy",
       prepareYourDataSafely: "Prepare your data safely",
       beforeAnyAISees: "Before any AI sees your data, we label what is sensitive, hide personal details, keep each document’s access rules, and set up encryption keys and regions.",
       labelledDataAccessRules: "Labelled data, access rules, keys you hold",
@@ -319,8 +319,6 @@ export const content = {
       s10: "/10",
       iSO900127001: "ISO 9001 · 27001",
       certifiedForQualityAnd: "Certified for quality and information security",
-      checkedAgainst: "Checked against",
-      yourOwnRules: "Your own rules",
     },
     faq: {
       questionsLeadersAsk: "Questions leaders ask",

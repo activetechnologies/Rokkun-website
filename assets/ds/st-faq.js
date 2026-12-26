@@ -30,7 +30,7 @@
     };
     /* a finger on the card goes to the other list; the switch follows it */
     const now = () => +card.dataset.step; pick(0);
-    if (window.RK && RK.swipe) RK.swipe(card, { move: dx => bar.style.setProperty('--k', Math.max(0, Math.min(1, now() - dx / card.offsetWidth))), end: step => pick(Math.max(0, Math.min(1, now() + step))) });
+    if (window.RK && RK.swipe) RK.swipe(card, { move: dx => bar.style.setProperty('--k', Math.max(0, Math.min(1, now() - dx / card.offsetWidth))), end: step => tabs[Math.max(0, Math.min(1, now() + step))].click() });
     panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); });
     tabs.forEach((t, k) => { t.addEventListener('click', () => pick(k)); t.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); pick(1 - k, true); } }); });
   }

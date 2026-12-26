@@ -9,10 +9,8 @@ html body .ab-hero h1{font-weight:500;letter-spacing:-.04em}
 html body .ab-hero h1 span::after{display:none}
 html body .ab-hero h1{margin-top:16px}
 html body .ab-hb{margin-top:32px}
-/* sections: white, one hairline across the content between two white ones, never the old dashes or greys */
+/* sections: white; the line between them: st-sep.css */
 html body section.ab-band{position:relative;padding:96px 0;background-color:#fff}
-html body section.ab-band::before{content:"";position:absolute;top:0;left:50%;width:min(1080px,100% - 80px);height:0;margin:0;border:0;border-top:1.5px dashed #D3DAE6!important;background:none;transform:translateX(-50%)}
-html body .ab-hero+section:not(.sec)::before,html body section:is(.st-core,.st-quiet):not(.sec)::before,html body section:is(.st-core,.st-quiet)+section:not(.sec):not(#faq)::before{display:none}
 html body section.ab-band.st-core{background:radial-gradient(60% 75% at 100% 0,#A9CBFF 0,rgba(169,203,255,0) 100%),radial-gradient(55% 70% at 0 100%,#A8E6F2 0,rgba(168,230,242,0) 100%),radial-gradient(55% 65% at 100% 100%,#FFE7AE 0,rgba(255,231,174,0) 100%),radial-gradient(60% 60% at 0 0,#DCE9FF 0,rgba(220,233,255,0) 100%),#E6F1FF!important}
 html body section.ab-band.st-quiet{background:#F1F6FF!important}
 /* headings: small title, headline, lead line, all on one left edge */

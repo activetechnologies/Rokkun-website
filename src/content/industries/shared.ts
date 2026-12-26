@@ -55,7 +55,7 @@ export const shared = {
     fit: 'The right fit when',
     notFit: 'Not the right fit when',
     noTask: 'No task has been chosen yet (see ',
-    noTaskLink: 'AI Strategy',
+    noTaskLink: 'AI strategy',
     ask: 'Still have a question? Ask a senior engineer',
     others: 'Working in more than one industry?',
     othersLink: 'See all industries',

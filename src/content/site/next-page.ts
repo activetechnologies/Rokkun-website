@@ -24,7 +24,7 @@ export const sections = {
   twins: { name: 'Digital twins', line: 'See breakdowns coming and test decisions first' },
   soft: { name: 'AI-first software', line: 'Build a new product or modernise an old system' },
   eng: { name: 'Engineering', line: 'AI, product, data, cloud, testing and security' },
-  ways: { name: 'Ways to work with us', line: 'Our engineers in your team or at your customers' },
+  ways: { name: 'Teams and deployment', line: 'Our engineers in your team or at your customers' },
 } as const;
 export type SectionId = keyof typeof sections;
 export const audiences: { name: string; sections: SectionId[] }[] = [
