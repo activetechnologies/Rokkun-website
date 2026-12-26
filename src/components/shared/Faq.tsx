@@ -42,7 +42,7 @@ export default function Faq({ eyebrow, title, items, ask, fit, after }: FaqProps
               <div className="faq-a" id={`faq-a${i + 1}`}><p>{f.a}</p>{f.link && <p><More {...f.link} /></p>}</div>
             </div>
           ))}
-          {rest > 0 && <div className="faq-m"><button type="button" aria-haspopup="dialog"><span>{fold.moreQuestions.replace('{n}', String(rest))}</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 10.75l5.5-5.5 5.5 5.5" /></svg></i></button></div>}
+          {rest > 0 && <div className="faq-m"><button type="button" aria-haspopup="dialog"><span>{fold.moreQuestions.replace('{n}', String(rest))}</span><i aria-hidden="true" /></button></div>}
         </div>
         {fit && (
           <div className="faq-f">
