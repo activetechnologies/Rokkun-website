@@ -39,7 +39,7 @@ export default function Payback({ c }: { c: Pick<Calc, 'eyebrow' | 'title' | 'le
               <div><dt>{r.net}</dt><dd data-o="net">{c.example.net}</dd></div>
               <div><dt>{r.need}</dt><dd data-o="need">{c.example.need}</dd></div>
             </dl>
-            <a className="gd-send" href="#enquiry" data-send-numbers={enquiry.numbers}>{r.send} <b aria-hidden="true">→</b></a>
+            <a className="btn lt gd-send" href="#enquiry" data-send-numbers={enquiry.numbers}><span className="btn-lb">{r.send}</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></i></a>
             <p className="gd-n">{r.caveat}</p>
           </div>
         </div>

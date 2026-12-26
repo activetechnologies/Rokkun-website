@@ -5,6 +5,7 @@
  * Styles and behaviour: assets/ds/rk-how.css and rk-how.js. A page passes its own words from its content file.
  */
 import type { CSSProperties, ReactNode } from 'react';
+import { NextButton } from './NextButton';
 
 export interface HowStep {
   title: string;
@@ -151,7 +152,7 @@ export function HowWeWorkMobile({ children, ...p }: HowWeWorkProps & { children?
           </ol>
           <div className="rkh-ft">
             <button type="button" className="rkh-bk" aria-label="Previous step"><Arrow to="back" /></button>
-            <button type="button" className="rkh-nx"><span>{`Next: ${p.steps[1].title}`}</span><Arrow to="next" /></button>
+            <NextButton className="rkh-nx" words="Next:" name={p.steps[1].title} />
           </div>
         </div>
         {p.note && <p className="rkh-f rv">{p.note}</p>}

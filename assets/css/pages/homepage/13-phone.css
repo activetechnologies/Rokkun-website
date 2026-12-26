@@ -61,11 +61,7 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 .one .mwd{max-width:none;margin-bottom:20px}
 .one .mwd li:last-child{border-bottom:0}
 .one .mwg{margin-top:auto}
-.one .mwx{display:flex;align-items:center;gap:4px;width:100%;height:56px;padding:0 24px;background:var(--q1);color:var(--ink);font:500 16px/1.5 Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .35s}
-.one .mwx span{color:#3D4C68}
-.one .mwx b{font-weight:500}
-.one .mwx i{margin-left:auto;font-style:normal;color:#143DB2;transition:transform .3s var(--E)}
-.one .mwx:active i{transform:translateX(4px)}
+.one .mwb{display:block;padding:0 24px 24px;background:var(--p);transition:background-color .35s}
 
 /* the way to outcome-based pricing: only the link, close under the card (Akshay, 24 Dec 2026) */
 .B .ent .obl{margin-top:24px;padding-top:0;border-top:0}
@@ -148,7 +144,7 @@ html .B .ins .inp>a:active{background:#F1F6FF}
 @keyframes mw-fill{0%{clip-path:inset(100% 0 0)}45%,60%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
 @keyframes mw-stay{0%{clip-path:inset(100% 0 0)}45%,100%{clip-path:inset(0)}}
 @media (max-width:640px){
-.ent.one[data-step="3"] .mwx i{transform:rotate(180deg)}
+.ent.one[data-step="3"] .mwx i svg{rotate:180deg}
 html .B .sta .stk .tr2 li{border-color:rgba(255,255,255,.4)}
 }
 /* narrow phones: a little less room beside the words, so a headline keeps its two lines */

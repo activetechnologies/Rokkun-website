@@ -294,6 +294,9 @@ var ST=[
   var nx=el('button','ab-lk');nx.type='button';
   nx.appendChild(el('span',null,i<ST.length-1?'Next: '+ST[i+1].n:'Start with step 1: see open roles'));var ar=el('b',null,'\u2192');ar.setAttribute('aria-hidden','true');nx.appendChild(document.createTextNode(' '));nx.appendChild(ar);
   nx.addEventListener('click',function(){if(i<ST.length-1){set(i+1,true);tabs[i+1].focus({preventScroll:true})}else{var r=$('#roles');if(r)r.scrollIntoView({behavior:RM?'auto':'smooth'})}});
+  /* phones and tablets: the site's one button; on a computer it is a text link, like every "Next" beside a list of steps */
+  if(document.documentElement.classList.contains('v-m')){nx.className='btn st-nx';ar.remove();nx.firstChild.className='btn-lb';var sq=el('i');sq.setAttribute('aria-hidden','true');
+   sq.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';nx.appendChild(sq)}
   l.appendChild(nx);p.appendChild(l);
   var q=el('div','cr-hp-q'),a=el('div'),c=el('div');a.appendChild(el('h4',null,'What we look at'));a.appendChild(el('p',null,s.look));
   c.appendChild(el('h4',null,'How to prepare'));c.appendChild(el('p',null,s.prep));q.appendChild(a);q.appendChild(c);p.appendChild(q);
