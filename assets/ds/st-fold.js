@@ -96,6 +96,12 @@
   if (small) { /* one screen per section (docs/STYLE.md) */
     $$('#decides .dn').forEach(d => drawer([...d.children], W.unsure));
     rows($$('#mvp li'), 'h3', { open: 0, even: true });
+    swipe($('#care .la-care'));
+    swipe($('#signs .msg'));
+    swipe($('#trust .tm-st'));
+    $$('#trust .tm-rt').forEach(r => { const b = $$('.tm-top b', r).find(x => /[a-z]/i.test(x.textContent)); if (b) drawer([r], b.textContent.trim()); });
+    $$('#data .tm-in').forEach(d => { const h = d.querySelector('h3'); drawer([d.querySelector('ol')], h.textContent.trim(), { parent: d, before: h }); h.remove(); });
+    const who = $$('#clients .sm-cl'); if (who.length) { const l = el('div', 'sf-cl'); who[0].before(l); l.append(...who); swipe(l); }
   }
   // the technologies stand in a drawer
   $$('.txg-b').forEach(b => b.setAttribute('aria-haspopup', 'dialog'));
@@ -126,7 +132,7 @@
   $$('#offerings .ks-offers>ul').forEach(l => keep(l, 4, W.moreEngineered));
   // About
   rows($$('#believe .sm-bl>li'), 'h3', { open: 0 });
-  $$('#people .hm-pr').forEach(l => keep(l, 3, W.morePairs));
+  $$('#people .hm-pr').forEach(l => keep(l, small ? 2 : 3, W.morePairs));
   // privacy and terms
   rows($$('.lg-sec'), 'h2');
 

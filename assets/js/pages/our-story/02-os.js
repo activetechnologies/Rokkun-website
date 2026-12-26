@@ -9,14 +9,15 @@ once($('.rc-y'), x => x.classList.add('on'), .35);
 once($('.aw-ch'), x => x.classList.add('on'), .4);
 once($('.os-st'), x => x.classList.add('on'), .6);
 
-/* our story: the chapter in the middle of the screen sets the stack */
+/* our story: the open chapter sets the stack (ds/st-list.js); below 981px it is the one in the middle of the screen */
 const cs = $$('.as-c'), ly = $$('.as-ls li'), now = $('#asNow'), pg = $('#asPg');
 const NAMES = cs.map(c => c.querySelector('.ab-lbl').textContent.replace(/^Added /, ''));
 let cur = -1;
 function setCh(k) { if (k === cur) return; cur = k; cs.forEach((c, i) => c.classList.toggle('act', i === k));
   ly.forEach(l => { const i = +l.dataset.k; l.classList.toggle('on', i <= k); l.classList.toggle('cur', i === k) });
   if (now) now.textContent = NAMES[k]; if (pg) pg.style.width = ((k + 1) / cs.length * 100) + '%' }
-if (cs.length) { setCh(0);
+if (cs.length) { setCh(0); $('#story').addEventListener('st-list', e => setCh(e.detail)) }
+if (cs.length && !matchMedia('(min-width:981px)').matches) {
   const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setCh(cs.indexOf(e.target)) }) }, { rootMargin: '-45% 0px -45% 0px' });
   cs.forEach(c => io.observe(c));
   // a quick scroll can jump over the last chapter: once it is above the middle of the screen, the whole stack is lit
