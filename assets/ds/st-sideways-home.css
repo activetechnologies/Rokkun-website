@@ -46,14 +46,14 @@ html .B .say .fc b{font-size:32px;line-height:1.1}
 html .B .say .fc em{margin-top:4px;font-size:13px}
 
 /* ---------------- For enterprises: M, O, V and E stand side by side as four sheets. The open one is wide; choosing another slides the sheets sideways over each other.
-   The names are the buttons of the upright page, laid over their sheets. --i: which sheet, --sh: what is seen of a closed one ---------------- */
+   The names are the buttons of the upright page, laid over their sheets: as wide as a sheet, cut to the part that shows, so that both move alike. --i: which sheet, --sh: what is seen of a closed one ---------------- */
 html .B .ent .mst{display:grid;grid-template-columns:minmax(0,1fr);height:auto;min-height:0;padding-block:var(--s)}
 .B .ent .mh.mh{display:contents}
 html .B .ent h2>span{display:block}
 .B .ent :is(.mwn,.mwc){--sh:88px}
 .B .ent .mwn.mwn,.B .ent .mwc.mwc{grid-area:4/1;width:100%;height:236px;margin:32px 0 0}
-.B .ent .mwn.mwn{container-type:inline-size;position:relative;z-index:2;display:block;pointer-events:none}
-.B .ent .mwn.mwn button{position:absolute;inset:0 auto 0 0;display:flex;align-items:flex-end;width:var(--sh);margin:0;padding:0 0 20px 16px;border:0;background:none;font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.01em;color:var(--sw-ink);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translate3d(calc(100cqw - (4 - var(--i))*var(--sh)),0,0);transition:transform .7s var(--sw-e)}
+.B .ent .mwn.mwn{position:relative;z-index:2;display:block;pointer-events:none}
+.B .ent .mwn.mwn button{position:absolute;inset:0 auto 0 0;display:flex;align-items:flex-end;width:calc(100% - 3*var(--sh));clip-path:inset(0 calc(100% - var(--sh)) 0 0);margin:0;padding:0 0 20px 16px;border:0;background:none;font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.01em;color:var(--sw-ink);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translate3d(calc(100% + (var(--i) - 1)*var(--sh)),0,0);transition:transform .7s var(--sw-e)}
 .B .ent .mwn.mwn button:is(:first-child,.near){transform:translate3d(calc(var(--i)*var(--sh)),0,0)}
 .B .ent .mwn.mwn button[aria-current=true]{pointer-events:none}
 .B .ent .mwn.mwn button::before,.B .ent .mwn i{display:none}
