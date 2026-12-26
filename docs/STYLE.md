@@ -320,7 +320,7 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **The scrolled header is solid,** white or `#0B1120`, never see-through glass (Akshay, 26 Dec 2026: on an iPhone the page's text showed above it, behind the clock and the battery). iOS continues a fixed header up there only if it
   has a plain background colour and no `backdrop-filter`. The same holds for any other bar that touches the top of the screen. `tests/header.spec.ts` measures it.
 - **The end of the page, at every size** (Akshay, 26 Dec 2026: pulled further, the page showed empty white space under the footer): the footer and its wordmark settle into the footer's base colour over the last 96px, `#EDF3FF`, dark `#0D1529`,
-  and while the footer is in view the page behind it has that colour too, so the bounce continues the footer. At the top the page keeps its own colour.
+  and while the footer is in view `html` and `body` have that colour too, so the bounce continues the footer. Safari takes the body's plain colour first, Chrome the one of `html`. At the top the page keeps its own colour.
 - **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
   window's height while the visitor scrolls: the browser's address bar changes it and the page would jump.
 

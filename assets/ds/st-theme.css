@@ -13,6 +13,8 @@ html body #rk-hd.rk-hd.rk-sc{background:#fff!important;box-shadow:0 -120px 0 #ff
 /* the end of the page: a browser that bounces shows the page's own colour below the footer, in one flat tone. The footer's colours therefore
    settle into its base colour over the last 96px, and js/site/site.js gives the page that colour while the footer is in view (Akshay, 26 Dec 2026) */
 html.at-end:root{background:#EDF3FF!important}
+/* Safari takes the plain colour of the body first. The layer of white over it keeps every part of the page above the footer as it was; the last 300px are the footer's own */
+html.at-end:root body{background:#EDF3FF linear-gradient(#fff,#fff) no-repeat 0 0/100% calc(100% - 300px)!important}
 html body footer.fz.ga{--ln:rgba(20,61,178,.16);border-top:0!important;background:linear-gradient(0deg,#EDF3FF 0,rgba(237,243,255,0) 96px),radial-gradient(48% 60% at 100% 0,rgba(169,203,255,.65) 0,rgba(169,203,255,0) 100%),radial-gradient(38% 46% at 100% 100%,rgba(255,230,174,.7) 0,rgba(255,226,160,0) 100%),radial-gradient(60% 60% at 0 100%,rgba(160,192,255,.62) 0,rgba(143,180,255,0) 100%),#EDF3FF!important}
 html body footer.fz.ga .fz-pat{display:none}
 html body footer.fz.ga :is(.rf-map,.rf-end,.rf-g){border-color:var(--ln)!important}
