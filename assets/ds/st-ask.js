@@ -4,6 +4,7 @@
 (() => {
   'use strict';
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const touch = matchMedia('(pointer:coarse)').matches; /* a phone opens no keyboard for a field that nobody tapped: the next step is shown whole, and no field looks chosen */
 
 /* `roll`: the part of a drawer that scrolls. In the page there is none. Returns `again`, which makes a sent form ready for another message, and `send`, which brings the result of a calculator along */
 function form(box, roll) {
@@ -42,7 +43,7 @@ function form(box, roll) {
     e.preventDefault(); if (busy) return;
     const t = whole();
     if (t.length < 12) { err1.textContent = W.tooShort; msg.focus(); return; }
-    err1.textContent = '';
+    err1.textContent = ''; if (touch) msg.blur(); /* the keyboard makes room for the next step */
     const done = wait(s1, W.reading);
     try { ai = await post('/api/enquiry/read', { message: t }, 9000); } catch { ai = {}; }
     done();
@@ -54,7 +55,7 @@ function form(box, roll) {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', () => { ans.value = ans.value === x ? '' : x; mark(); }); taps.append(b);
     });
-    err2.textContent = ''; show(s2); (taps.firstElementChild || $('#gdName')).focus({ preventScroll: true });
+    err2.textContent = ''; show(s2); (touch ? s2 : taps.firstElementChild || $('#gdName')).focus({ preventScroll: true });
   });
   const mark = () => { for (const b of taps.children) b.setAttribute('aria-pressed', String(b.textContent === ans.value)); };
   ans.addEventListener('input', mark);

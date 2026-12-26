@@ -30,7 +30,7 @@
 .gd-hp{position:absolute;left:-9999px;width:1px;height:1px}
 .gd-enq .gd-n{margin-top:16px}
 .gd-enq .gd-n a{color:#143DB2}
-.gd-enq [data-step="3"]{outline:0}
+.gd-enq :is([data-step="2"],[data-step="3"]){outline:0}
 .gd-enq [data-step="3"] h3{font-size:24px}
 .gd-enq [data-step="3"] p{margin-top:12px}
 /* next step of a service page: the card of st-inner.css with two equal columns, the words level with the form's question */
@@ -42,10 +42,10 @@ html.v-d body #contact .gd-enq:not(#_) .gd-err{font-weight:500}}
 .ask-pop:not(.on):not(#_){display:grid} /* st-fold.css takes a closed drawer away at once; this one slides out, and in */
 .ask-pop .rk-pop-b:not(#_){padding-top:16px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
 /* while a field is being filled in (ds/st-type.js; the drawer itself: ds/rk-pop.css) */
-.ask-pop .ask-t{transition:opacity .25s .45s,visibility 0s .45s}
-.ask-pop.keys:not(#_) .ask-t{position:absolute;left:20px;right:20px;opacity:0;visibility:hidden;transition:opacity .08s,visibility 0s .08s}
-.ask-pop.keys:not(#_) .ask-w{display:none}
-:is(.ask-pop.keys,.typing .gd-enq):not(#_) textarea:not(.gd-hp){height:clamp(72px,100vh - var(--rk-kb,45vh) - 210px,172px);height:clamp(72px,100dvh - var(--rk-kb,45vh) - 210px,172px);min-height:0}
+.ask-pop.keys .ask-w{visibility:hidden}
+.ask-pop .gd-enq:has([data-step="1"][hidden]) .ask-t{display:none}
+.typing .gd-enq:not(#_) textarea:not(.gd-hp){height:clamp(72px,var(--rk-see,55vh) - 210px,172px);min-height:0}
+.ask-pop.keys:not(#_) textarea:not(.gd-hp){height:clamp(72px,var(--rk-area,172px),172px);min-height:0}
 .ask-pop .gd-enq :is(p,h3){margin:0}
 .ask-pop .gd-enq .gd-n{margin-top:16px;font-size:13px}
 .ask-pop .gd-enq :is(.gd-err:not(:empty),.gd-chip){margin-top:12px}
