@@ -49,7 +49,7 @@ export const content = {
     },
     attack: {
       howAttacksWorkNow: "How attacks work now",
-      aIMadeEveryStep: "AI has made every single step of an attack much cheaper.",
+      aIMadeEveryStep: "How AI makes each step of an attack cheaper for attackers.",
       attackersNoLongerNeed: "Attackers no longer need a reason to pick you, because trying costs them so little.",
       anAttackStepBy: "An attack, step by step",
       findAWayIn: "Find a way in",

@@ -40,7 +40,7 @@ export const content = {
     move: {
       rokkunMOVE: "Rokkun MOVE™",
       oneMethodFromThe: "One method, from your first question to a growing return.",
-      ourMethodForEnterprises: "Each of its four steps ends at a gate that you sign off, so a weak case is stopped early, long before you pay for the full build of it.",
+      ourMethodForEnterprises: "Each of its four steps ends at a gate that you sign off, so a weak case is stopped early, before you pay for the full build.",
       theFourStepsOf: "The four steps of Rokkun MOVE™",
       m: "M",
       stage01AIStrategy: "Stage 01 · AI strategy",
@@ -108,7 +108,7 @@ export const content = {
     ways: {
       waysToWorkWith: "Ways to work with us",
       fourWaysToWork: "Four ways to work with us, with one for every stage you reach.",
-      fourWaysToWork2: "Every one of them keeps you in control of the work, and every one of them gives you all of the IP that we create for you.",
+      fourWaysToWork2: "In each of them you stay in control of the work and own all the IP we create for you.",
       forAITransformation: "For AI transformation",
       growingEnterprises: "Growing enterprises",
       outcomeBased: "Outcome-based",
@@ -168,7 +168,7 @@ export const content = {
     },
     rhythm: {
       theRhythm: "The rhythm",
-      youSeeWorkingSoftware: "You see working software from our team every single week.",
+      youSeeWorkingSoftware: "You see working software from our engineers every week.",
       aSteadyRhythmSet: "We work to a steady rhythm that is set in your own time zone.",
       meetings: "Meetings",
       demoAndWeeklyReport: "Demo and weekly report",
@@ -269,7 +269,7 @@ export const content = {
     checks: {
       qualityAndSecurity: "Quality and security",
       everyChangePassesThe: "Every change that we make passes through the same checks.",
-      aIWritesFasterThan: "AI writes code faster than anyone can read it. These checks keep that speed from turning into risk, and we run them on every change that we make, all the way through a project.",
+      aIWritesFasterThan: "AI writes code faster than anyone can read it. These checks keep that speed from turning into risk.",
       oneChangeChecked: "One change, checked",
       addInvoiceMatchingTo: "Add invoice matching to the approvals queue",
       passed: "Passed",
@@ -343,7 +343,7 @@ export const content = {
       s9001And27001: "9001 and 27001",
       whatYouCanHold: "What you can hold us to",
       seniorEngineersLeadIt: "Senior engineers lead it",
-      notHandedDownFrom: "Not handed down from a sales team. You meet the people who lead your work before you sign.",
+      notHandedDownFrom: "You meet the people who lead your work before you sign.",
       measuredAgainstYourBaseline: "Measured against your baseline",
       everyUseCaseHas: "Every use case has a metric and a target. If it isn’t there yet, we keep optimising until it is.",
       onePartnerForThe: "One partner for the whole chain",

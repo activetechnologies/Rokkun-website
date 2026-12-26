@@ -169,7 +169,7 @@ export const content = {
     feature: {
       howWeWork: "How we work",
       fourStepsFromFirst: "From the first test set to a feature your customers rely on.",
-      aIToolsSpeedUp: "AI tools speed up every step, and a senior engineer signs off each one. Nothing moves on to the next step until you have seen the result and are happy with what it shows.",
+      aIToolsSpeedUp: "AI tools speed up every step, and a senior engineer signs off each one. Nothing moves on to the next step until you have seen the result.",
       startHere: "Start here",
       setTheBar: "Set the bar",
       weAgreeWhatGood: "We agree what good looks like on 20–50 real cases, then test the simplest build against it.",

@@ -69,7 +69,7 @@ export const realEstate: IndustryContent = {
           },
           {
             name: 'Lead follow-up',
-            headline: 'Call the buyer who is ready, not the next name on the list',
+            headline: 'Call the buyers who are ready first',
             today: 'A broker has 400 leads from portals, adverts and open houses. Each one gets a single call, then the list is forgotten. The buyer who said “after the summer” signs with the broker who called in September.',
             build: 'AI that ranks every lead and keeps in touch until they are ready.',
             steps: [
@@ -231,7 +231,7 @@ export const realEstate: IndustryContent = {
           },
           {
             name: 'Drawings and clashes',
-            headline: 'Find the clash on paper, not in concrete',
+            headline: 'Find the clash while it is still on paper',
             today: 'The architect moves a door. The electrician still has last month’s drawing and puts the switch behind it. Opening the wall again costs more than the wall.',
             build: 'AI that compares drawings, contracts and changes, and finds what doesn’t fit.',
             steps: [
@@ -284,7 +284,7 @@ export const realEstate: IndustryContent = {
           },
           {
             name: 'Tenant questions',
-            headline: 'Answer the parking question once, not two hundred times',
+            headline: 'Answer the parking question once for everyone',
             today: 'Can I paint the wall? When is the bin day? How do I get a second key? Your manager answers the same things every day, while a leaking roof waits in the same inbox.',
             build: 'an AI assistant that knows each building and each contract.',
             steps: [
@@ -350,7 +350,7 @@ export const realEstate: IndustryContent = {
             build: 'AI that sees which tenants may not renew, and why.',
             steps: [
               'Looks at repairs, complaints, payments and the end of the contract',
-              'Shows the likely reason in plain words, not only a score',
+              'Shows a score, with the likely reason in plain words',
               'Suggests a next step, such as a visit or an early offer. Your manager decides',
             ],
             sample: {
@@ -454,7 +454,7 @@ export const realEstate: IndustryContent = {
           },
           {
             name: 'Due diligence',
-            headline: 'Read the whole data room, not a sample',
+            headline: 'Read every file in the data room',
             today: 'Three weeks to buy a building, and the data room has 4,000 files. Someone opens a folder called “Misc 2”. The missing fire certificate is found after the signature.',
             build: 'AI that reads every file and lists what is missing or risky.',
             steps: [

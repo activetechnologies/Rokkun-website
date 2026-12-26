@@ -177,7 +177,7 @@ export const content = {
     feature: {
       howWeWork: "How we work",
       fourStepsFromScattered: "From scattered sources to a data platform you can build on.",
-      aIToolsSpeedUp: "AI tools speed up every step, and a senior data engineer signs off each one. You see live data in a working dashboard or feature every two weeks, from the start to the end.",
+      aIToolsSpeedUp: "AI tools speed up every step, and a senior data engineer signs off each one. You see live data in a working dashboard or feature every two weeks.",
       startHere: "Start here",
       auditAndAgree: "Audit and agree",
       weMapYourSources: "We map your sources, the questions the business asks and the AI you plan, then agree each metric’s definition.",

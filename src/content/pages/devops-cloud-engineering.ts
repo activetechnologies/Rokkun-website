@@ -73,7 +73,7 @@ export const content = {
       howWeFixIt: "How we fix it",
       environmentsThatShutDown: "Environments that shut down outside working hours",
       previewEnvironmentsRemovedWhen: "Preview environments removed when the pull request closes",
-      stagingSizedForTesting: "Staging sized for testing, not for production traffic",
+      stagingSizedForTesting: "Staging sized for test traffic",
       howItStaysFixed: "How it stays fixed",
       schedulesKeptInCode: "Schedules kept in code",
       anOwnerTagOn: "An owner tag on every environment",
@@ -168,7 +168,7 @@ export const content = {
     feature: {
       howWeWork: "How we work",
       fourStepsFromA: "From a setup that you worry about to one you can grow on.",
-      aIToolsSpeedUp: "AI tools speed up every step, and a senior cloud engineer signs off each one. You see a working change in production every two weeks, without a long wait for the big move.",
+      aIToolsSpeedUp: "AI tools speed up every step, and a senior cloud engineer signs off each one. You see a working change in production every two weeks.",
       startHere: "Start here",
       reviewAndPlan: "Review and plan",
       weMapWhatRuns: "We map what runs today, how releases happen and where the money goes, then agree what to fix first.",

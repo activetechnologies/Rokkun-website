@@ -25,3 +25,8 @@ html body .ks-tab tbody tr:hover :is(th,td){background:none}
 html body .sc-f{padding-inline:16px 20px}
 html body .pb-row:not(#_):not(#_):hover .pb-go{background:#1D4CD0}
 }
+/* Typing in a page on a phone (st-type.js): no bar floats above the keyboard, and the list of countries on Contact fills the screen above it */
+.typing :is(.abd,.dk,.pk-dock,.nxp){visibility:hidden}
+@media (max-width:640px){.ct-pick.keys:not(#_){top:0!important;height:100%!important;box-sizing:border-box;padding-bottom:var(--rk-kb,45vh)}}
+.typing #ctMsg{max-height:120px;overflow-y:auto}
+@media (max-height:640px){.typing :is(.ct-got,.ct-fw){display:none}}
