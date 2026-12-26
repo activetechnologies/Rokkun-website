@@ -25,7 +25,7 @@ button{font:inherit;color:inherit}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .cols>*{padding:0 24px;border-left:1.5px dashed var(--dash)}
 .cols>*:first-child{border-left:0;padding-left:0}
-.tick{display:block;font:500 18px/1.3 'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:0 0 8px;padding-left:12px;border-left:2px solid var(--blue)}
+.tick{display:block;font:500 18px/1.3 'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:0 0 8px}
 .card{background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
 /* buttons + links (homepage) */
 .btn{display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 6px 0 20px;background:#143DB2;color:#fff;border-radius:4px;font:500 15px Inter,Arial,sans-serif;border:0;cursor:pointer;transition:background .25s var(--E);white-space:nowrap}
@@ -135,12 +135,6 @@ header.on{background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-ba
 .pc b{display:block;font:500 32px/1 'Space Grotesk',Arial,sans-serif;letter-spacing:-1px;color:#4A5872;transition:color .25s}
 .pc span{display:block;margin-top:10px;font-size:13px;line-height:1.4;color:var(--mut);transition:color .25s}
 .pc:hover b,.pc:hover span{color:var(--ink)}
-/* faq */
-.acc{border-bottom:1px solid rgba(23,44,80,.12)}
-.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;background:none;border:0;padding:20px 0;cursor:pointer;text-align:left;font:500 19px/1.3 'Space Grotesk',Arial,sans-serif;color:var(--ink)}
-.acc button i{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:#fff;font:500 20px Inter,Arial,sans-serif;font-style:normal;color:var(--ink);transition:background .25s,color .25s,transform .3s var(--E)}
-.acc button:hover i,.acc.open button i{background:#143DB2;color:#fff}.acc.open button i{transform:rotate(45deg)}
-.fit p{margin:0;padding:7px 0;font-size:14px;line-height:1.45;display:flex;gap:10px}
 /* close + footer */
 .close{position:relative;padding:104px 40px 0;background:#fff;overflow:hidden}
 .bars{position:absolute;left:0;right:0;bottom:0;height:72%;display:flex;align-items:flex-end;gap:10px;padding:0 10px}

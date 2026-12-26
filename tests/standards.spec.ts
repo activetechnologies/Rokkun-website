@@ -242,14 +242,14 @@ for (const w of widths) {
           const c = getComputedStyle(e);
           if (shown(e) && c.textTransform === 'uppercase' && (c.fontWeight !== '600' || c.fontSize !== '12px')) add('eyebrow', e, `${c.fontWeight} ${c.fontSize}, should be 600 12px`);
         }
-        for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .fq-intro, .ld')) {
+        for (const t of document.querySelectorAll('.rk-lead, .ab-intro, .ld')) {
           if (!shown(t) || t.closest('#contact, #top') || t.matches('.st-lead')) continue;
           if (px(t) !== size.intro) add('intro-size', t, `${px(t)}px, should be ${size.intro}px`);
         }
 
         // lead lines (docs/STYLE.md, assets/ds/st-lead.css): on a page that uses the shared style, every lead has it and looks the same
         const leads = [...document.querySelectorAll('.st-lead')].filter(shown);
-        for (const t of leads.length ? document.querySelectorAll('.lead, .rk-lead, .fq-intro, .ld, .nxc-t, .head > p') : []) if (shown(t) && !t.matches('.st-lead')) add('lead-class', t, 'a lead line without st-lead');
+        for (const t of leads.length ? document.querySelectorAll('.lead, .rk-lead, .ld, .nxc-t, .head > p') : []) if (shown(t) && !t.matches('.st-lead')) add('lead-class', t, 'a lead line without st-lead');
         for (const t of leads) {
           // a lead line that only fills space (docs/STYLE.md, "Only where it says something")
           if (/straight answers|\b(pick|choose|open)\b[^.]*\bbelow\b|without (the )?client/i.test(t.textContent!)) add('lead-filler', t, 'says nothing the headline does not: remove it');
@@ -301,21 +301,6 @@ for (const w of widths) {
           if (joined && gap !== (phone ? 16 : 24)) add('lead-gap', t, `${gap}px below the headline, should be ${phone ? 16 : 24}px`);
         }
 
-        // the FAQ moves on scroll: the headline column stays in place while the longer column of questions passes it
-        for (const l of studio && !phone ? document.querySelectorAll<HTMLElement>('#faq .fq-left') : []) {
-          if (!shown(l)) continue;
-          const list = l.closest('section')!.querySelector<HTMLElement>('.fq-list')!;
-          if (getComputedStyle(l).position !== 'sticky') add('faq-still', l, 'the headline column does not stay in place');
-          if (list.offsetHeight - l.offsetHeight < 200) add('faq-still', l, `only ${list.offsetHeight - l.offsetHeight}px of movement, should be 200px or more`);
-          if (l.parentElement!.querySelector('.fq-card')) add('faq-still', l, 'the card stands in the same block, so the headline slides over it');
-        }
-
-        // the questions: weight 400 on a computer (Akshay, 24 Dec 2026), 500 and 17px on phones (25 Dec 2026)
-        for (const q of studio ? document.querySelectorAll('#faq .fq-q, #faq .fa > button > span') : []) {
-          if (shown(q) && innerWidth <= 980 && getComputedStyle(q).fontSize !== '17px') add('question-size', q, getComputedStyle(q).fontSize);
-          if (shown(q) && getComputedStyle(q).fontWeight !== (innerWidth > 980 ? '400' : '500')) add('question-weight', q, getComputedStyle(q).fontWeight);
-        }
-
         // banner: the button never sits right under the lead line
         const lead = document.querySelector('#top .st-lead'), cta = document.querySelector('#top .btn');
         if (studio && lead && cta && shown(lead) && shown(cta)) {
@@ -362,15 +347,15 @@ for (const w of widths) {
           if (other && !e.matches(':hover') && getComputedStyle(other).backgroundColor !== getComputedStyle(e).backgroundColor) add('tab-fill', e, `${getComputedStyle(e).backgroundColor}, the other tabs are ${getComputedStyle(other).backgroundColor}`);
         }
 
-        // lists you pick from: a line on the left of the picked row, no fill, names 20px in the studio theme (Akshay, 24 Dec 2026), 18px before it
+        // lists you pick from: the picked name is blue, no line beside it (Akshay, 26 Dec 2026), no fill, names 20px in the studio theme, 18px before it
         for (const e of phone ? [] : document.querySelectorAll('.rk-pick [aria-selected="true"]')) {
           if (!shown(e)) continue;
           const row = e.parentElement!.matches('li') ? e.parentElement! : e;
-          const line = getComputedStyle(row, '::before');
-          if (line.width !== '2px' || line.left !== '-2px' || line.transform !== 'none') add('list-line', e, `width ${line.width}, left ${line.left}, ${line.transform}`);
+          for (const x of [row, e]) for (const q of ['::before', '::after'] as const) { const c = getComputedStyle(x, q); if (c.content !== 'none' && c.display !== 'none' && c.width === '2px') add('list-line', x, `an upright line (${q})`); }
           if (!row.matches(':hover') && [row, e].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)')) add('list-fill', e, 'the picked row has a background');
           const b = e.querySelector('b, .t');
           const name = studio ? 20 : 18;
+          if (b && getComputedStyle(b).color !== 'rgb(20, 61, 178)') add('list-name', e, `${getComputedStyle(b).color}, should be blue`);
           if (b && px(b) !== name) add('list-name', e, `${px(b)}px, should be ${name}px`);
         }
 

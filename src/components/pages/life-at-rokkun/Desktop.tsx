@@ -6,7 +6,7 @@ import Week from './single/Week';
 import Grow from './single/Grow';
 import Moments from './single/Moments';
 import Care from './single/Care';
-import Faq from './single/Faq';
+import Faq from './Faq';
 import Contact from './single/Contact';
 
 export function DesktopPart0() {

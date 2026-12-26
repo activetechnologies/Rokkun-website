@@ -12,8 +12,6 @@
 .tv-list::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(23,44,80,.08)}
 .tv-list button{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);width:100%;padding:16px 16px 16px 22px;border:0;background:none;text-align:left;cursor:pointer;font:inherit;border-radius:0 8px 8px 0;transition:background .25s var(--E)}
 .tv-list button:hover{background:#F7F8FB}
-.tv-list button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#143DB2,#386AF8);transform:scaleY(0);transform-origin:top}
-.tv-list button[aria-selected=true]::before{transform:scaleY(var(--p,1))}
 .tv-list small{font:500 13px/1.5 Inter,Arial,sans-serif;color:#3D4C68;padding-top:3px}
 .tv-list button[aria-selected=true] small{color:#143DB2}
 .tv-list b{display:block;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;color:#4A5872;transition:color .25s,transform .25s var(--E)}
@@ -440,14 +438,12 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .pbd{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:start}
 .pbd-l{margin:0 0 8px;font:500 13px Inter,Arial,sans-serif;color:#3D4C68}
 
-/* left: the three goals, one selectable list (faint rail, gradient segment on the selected goal) */
+/* left: the three goals, one selectable list (the selected goal is blue) */
 .pbd-lc{position:sticky;top:150px}
 .pbd-lc>.pbd-l{margin:0 0 14px}
-.pbd-gs{list-style:none;margin:0;padding:0;border-left:2px solid rgba(23,44,80,.08)}
+.pbd-gs{list-style:none;margin:0;padding:0}
 .pbd-gs li+li{border-top:1px solid rgba(23,44,80,.08)}
 .pbd-gb{position:relative;display:block;width:100%;text-align:left;background:none;border:0;margin:0;padding:22px 16px 22px 24px;cursor:pointer;font:inherit;color:inherit;transition:background .25s var(--E)}
-.pbd-gb::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#143DB2,#386AF8);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--E)}
-.pbd-gb.on::before{transform:none}
 .pbd-gb:hover{background:#F7F8FB}
 .pbd-gb:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
 .pbd-gb small{display:block;margin-bottom:6px;font:500 13px Inter,Arial,sans-serif;color:#3D4C68}
@@ -504,7 +500,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 #uses .us-also{margin-top:56px;max-width:820px}
 @media (max-width:1180px){.pbd{grid-template-columns:280px minmax(0,1fr);gap:40px}.pbd-t .mi{display:none}.pbd-d{padding:28px 24px 24px}.pbd-r li{padding:14px 14px 16px}.pbd-g{gap:24px}}
 @media (max-width:1040px){.pbd-r{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.pbd-d,.pbd-gp:not([hidden]) .pbd-st{animation:none}.pbd-gb::before,.pbd-t::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.pbd-d,.pbd-gp:not([hidden]) .pbd-st{animation:none}.pbd-t::before{transition:none}}
 
 /* v71 type scale: titles 20/24/28 only */
 .pbd-q{font-size:24px}

@@ -7,7 +7,7 @@ import People from './single/People';
 import Believe from './single/Believe';
 import Clients from './single/Clients';
 import Trust from './single/Trust';
-import Faq from './single/Faq';
+import Faq from './Faq';
 import Contact from './single/Contact';
 
 export function DesktopPart0() {

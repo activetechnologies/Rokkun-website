@@ -53,9 +53,6 @@ html body .abd-l a{font-size:16px}
 html body :is(.abd-k,.abd-t span){font-size:13px}
 /* questions */
 html body main :is(.ft-f,.la-f) .lk{display:inline-block;padding-block:10px}
-html body #faq .fq-q{font-size:20px!important;letter-spacing:-.02em}
-html body #faq .fq-a p{font-size:16px;color:#4A5872}
-html body #faq .fq-ul li{font-size:16px}
 }
 /* the picture on an industry's card fills its own frame, so it stands on the pale sky */
 .ic-p{background:#F7F8FB}
@@ -69,15 +66,14 @@ html body section .qc:not(#_):not(#_):not(#_){background-image:linear-gradient(9
 .ic::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .ic{transition:background-color .3s}
 @media (hover:hover){.ic:hover{background-color:#F1F6FF}.ic:hover::after{transform:scaleX(1)}}
-.sp-p li a,.sg ul li,.ic-n,.st-p li,html body #faq .fq-card>div{background-image:linear-gradient(90deg,#143DB2,#386AF8)!important;background-repeat:no-repeat!important;background-size:0 2px!important;transition:background-size .5s cubic-bezier(.22,1,.36,1),background-color .3s}
+.sp-p li a,.sg ul li,.ic-n,.st-p li{background-image:linear-gradient(90deg,#143DB2,#386AF8)!important;background-repeat:no-repeat!important;background-size:0 2px!important;transition:background-size .5s cubic-bezier(.22,1,.36,1),background-color .3s}
 .sg h3,.st-p h3{transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .sg-c{transition:box-shadow .3s}
 .st-p li{margin-inline:-16px;padding-inline:16px}
 @media (min-width:981px){.sp-p li a{margin-inline:-16px;padding-inline:16px 20px}}
 .dt tbody tr{position:relative}
 .dt tbody th::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
-@media (hover:hover){:is(.sp-p li a,.sg ul li,.ic-n,.st-p li):hover,html body #faq .fq-card>div:hover{background-color:#F1F6FF;background-size:100% 2px!important}
-html body #faq .fq-card>.fq-n:hover{background-color:#E4EDFF!important}
+@media (hover:hover){:is(.sp-p li a,.sg ul li,.ic-n,.st-p li):hover{background-color:#F1F6FF;background-size:100% 2px!important}
 :is(.sg,.st-p) li:hover h3{transform:translateX(6px)}
 .sg-c:hover{box-shadow:0 24px 48px rgba(56,106,248,.26)}
 .dt tbody tr:hover th::after{transform:scaleX(1)}

@@ -117,18 +117,17 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .scroll>.pk-ts::-webkit-scrollbar{display:none}
 .scroll>.pk-ts::before{display:none}
 .scroll>.pk-ts .pk-t{flex:none;min-height:48px;white-space:nowrap}
-.scroll>.pk-ts .pk-t::after,.rows>.pk-ts .pk-t::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--G);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
-.scroll>.pk-ts .pk-t[aria-current=true]::after,.rows>.pk-ts .pk-t[aria-current=true]::after{transform:none}
+.scroll>.pk-ts .pk-t::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--G);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
+.scroll>.pk-ts .pk-t[aria-current=true]::after{transform:none}
 .rows>.pk-ts{display:block;border:0}
 .rows>.pk-ts::before{display:none}
 .rows>.pk-ts .pk-t{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 24px;border-bottom:1px solid var(--ln)}
-.rows>.pk-ts .pk-t::after{inset:0 auto 0 0;width:2px;height:auto;transform:scaleY(0);transform-origin:50% 0;background:linear-gradient(180deg,#386AF8,#143DB2)}
-.rows>.pk-ts .pk-t[aria-current=true]{background:var(--pale)}
+.rows>.pk-ts .pk-t[aria-current=true]{background:var(--pale);color:var(--acc)}
 
 /* names down the left */
 .pk-dk.side{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
 .side>.pk-ts{grid-template-columns:none;grid-template-rows:repeat(var(--n),1fr);border:0;border-right:1px solid var(--ln);background:var(--t1)}
-.side>.pk-ts::before{inset:0 0 auto;width:auto;height:calc(100%/var(--n));background:linear-gradient(180deg,#386AF8,#143DB2) 0 0/2px 100% no-repeat,var(--card);transform:translate3d(0,calc(var(--k,0)*100%),0)}
+.side>.pk-ts::before{inset:0 0 auto;width:auto;height:calc(100%/var(--n));background:var(--card);transform:translate3d(0,calc(var(--k,0)*100%),0)}
 .side>.pk-ts .pk-t{min-height:72px;padding:12px 8px 12px 16px;font-size:16px;line-height:1.3}
 .side>.pk-ps>.pk-p{padding:20px 18px}
 .side>.pk-nb{grid-column:1/-1;padding:16px 18px 18px;border-top:1px solid var(--ln)}
@@ -190,7 +189,6 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-w>*+.pk-rs{margin-top:32px}
 .pk-r{position:relative;background:var(--bg);border-bottom:1px solid var(--ln)}
 .pk-m .pk-r h3 button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:16px 0;font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:var(--ink);transition:color .3s}
-.pk-m #faq .pk-r h3 button{min-height:56px;padding:14px 0;font-size:17px;line-height:1.4;letter-spacing:-.01em}
 .pk-m .pk-r.open h3 button{color:var(--acc)}
 .pk-r h3 small{flex:none;width:22px;font:500 13px/1 Inter,Arial,sans-serif;letter-spacing:0;color:var(--mut)}
 .pk-r h3 i{margin-left:auto;width:16px;height:16px;color:#2456DE}
@@ -267,10 +265,6 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-en{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:16px;font-size:13px}
 .pk-en b{font:500 16px/1.4 var(--sg);color:var(--ink);text-align:right}
 .pk-w>.pk-dk.cmp{margin-top:32px}
-
-/* the questions */
-.fit .pk-p{padding:8px 24px 16px}
-.fit .pk-ul li:last-child{border:0}
 
 /* white paper: the picture first, like a cover */
 #paper .stp{grid-template-columns:minmax(0,1fr);min-height:0;box-shadow:var(--lift)}
@@ -364,7 +358,6 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-cs li{flex-basis:44%}
 .pk-fx:has(.wide){grid-template-columns:repeat(4,minmax(0,1fr))}
 .pk-fx:has(.wide) li:nth-child(odd):not(.wide,:first-child){padding-left:16px}
-.fit .pk-p{padding-inline:32px}
 .pk-pop{--px:40px;place-items:end center}
 .pk-pop .rk-pop-p{width:min(720px,100%)}
 .pk-m .pk-om button{gap:32px;padding:32px;font-size:24px}
@@ -722,4 +715,3 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 /* case studies: the same pale blue band as on every other page (st-inner.css) */
 #proof.pk{--bg:#E4EDFF;--mut:var(--lead)}
 #proof.pk::before,#proof.pk+.pk::before{content:none!important}
-#faq .pk-t[aria-current=true]:not(#_){font-weight:500!important}

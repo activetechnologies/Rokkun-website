@@ -12,7 +12,7 @@ import Scope from './desktop/Scope';
 import Ai from './desktop/Ai';
 import Proof from './desktop/Proof';
 import Rokkun from './desktop/Rokkun';
-import Faq from './desktop/Faq';
+import Faq from './Faq';
 import Contact from './desktop/Contact';
 
 export function DesktopPart0() {

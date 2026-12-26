@@ -17,8 +17,7 @@ html.v-d body #problem .qc .mfit span{margin-bottom:4px;font:500 13px/1.4 Inter,
 html.v-d body #problem .qc .mfit b{font:500 16px/1.5 Inter,Arial,sans-serif}
 html.v-d body #problem .qc .mfit :is(b,i){color:#143DB2}
 html.v-d body #problem .qc .mfit i{margin-left:8px}
-html.v-d body #problem .rk-call:not(#_){max-width:32em;margin-top:48px;padding:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em;color:#172C50}
-html.v-d body #problem .rk-call:not(#_)::before{display:none}}
+html.v-d body #problem .rk-call:not(#_){max-width:32em;margin-top:48px;padding:0;font:500 24px/1.35 var(--ds-s);letter-spacing:-.03em;color:#172C50}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body #problem .qc:not(#_):not(#_){padding:24px 16px!important}
 html.v-d body #problem .qc h3{font-size:20px}}
 /* What we do: one line and two ways on, under the tabs */
@@ -88,7 +87,6 @@ html body section.rkc [id$="-cg"] stop{stop-color:#143DB2}
 html body section.rkc [id$="-cg"] stop:first-child{stop-color:#386AF8}
 html body section .rkc-cv::after{background:linear-gradient(180deg,rgba(20,61,178,0),rgba(20,61,178,.4))}
 html body section :is(.rkc-st,.rkc-i){border:0;box-shadow:var(--ds-c)}
-html body section.rkc blockquote::before{background:var(--gradv,linear-gradient(180deg,#143DB2,#386AF8))}
 html.v-d body section .rkc-b h3{font-size:24px;letter-spacing:-.03em}
 html body section.rkc :is(.rkc-t,.rkc-ch li){font-size:16px;line-height:1.5;color:#4A5872}
 html body section .st-lead a:not(#_){color:#143DB2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background-image:none!important}
@@ -101,9 +99,8 @@ html body section :is(.mfit i,.tmx-f>p,.fx-f>p,.hrx-f>p,.rkc-lg,.rk-ct-d,.rk-ct-
 html.v-d body #contact.close .nxc-n{margin:14px 0 0}
 html.v-d body #contact.close .btn .btn-lb{font-size:16px}}
 /* pointing at a row or a graphic: questions tint, white cards get a deeper shadow; the small rows inside a graphic stay still */
-@media (hover:hover) and (min-width:981px){html.v-d body section :is(.fq-b,.fq-card>div,.ak-c,.dsn-w,.rgx-c,.rt-card,.ct-card,.cv-card,.fx-card,.hrx-card){transition:background-color .3s,box-shadow .3s}
-html.v-d body section:not(#_):not(#_) :is(.fq-b,.fq-card>div,.ak-c):hover{background-color:#F1F6FF}
-html.v-d body #faq:not(#_) .fq-b:hover{background-color:#F1F6FF!important}
+@media (hover:hover) and (min-width:981px){html.v-d body section :is(.ak-c,.dsn-w,.rgx-c,.rt-card,.ct-card,.cv-card,.fx-card,.hrx-card){transition:background-color .3s,box-shadow .3s}
+html.v-d body section:not(#_):not(#_) .ak-c:hover{background-color:#F1F6FF}
 html.v-d body #rokkun:not(#_):not(#_) .rkw-cols>li:hover{background-color:#fff!important}
 html.v-d body section:not(#_):not(#_) :is(.dsn-w,.rgx-c,.rt-card,.ct-card,.cv-card,.fx-card,.hrx-card):hover{box-shadow:0 0 0 1px rgba(23,44,80,.1),0 28px 56px -16px rgba(23,44,80,.26)}}
 /* pointing at a box: the pale sky tint, and the blue line over its full width; white cards get a deeper shadow, names turn blue */
@@ -115,8 +112,7 @@ html.v-d body section .rkc-st{transition:box-shadow .3s cubic-bezier(.22,1,.36,1
 html.v-d body section .rkc-st:hover{box-shadow:0 1px 2px rgba(23,44,80,.06),0 28px 64px rgba(23,44,80,.16)!important}}
 /* words on one side, the graphic on the other: what follows the lead line starts 32px below it */
 @media (min-width:981px){html.v-d body section :is(.rt-lf,.fx-lf,.hrx-lf,.dsn>div)>.st-lead:not(#_)+div{margin-top:32px!important}}
-/* a list you pick from (stages, attacks, customers, cities, bugs): one thin line, the chosen row marked in blue on its left edge */
-html body section .rk-pick:not(#_):not(#_):not(#_)>:is(li,button)::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
+/* a list you pick from (stages, attacks, customers, cities, bugs): thin lines between the names, the chosen name is blue */
 html body section .rk-pick :is(li,li>button){transition:background-color .3s}
 /* a picture of a phone: a white frame with a thin line */
 html body section .st-ph:not(#_):not(#_):not(#_){box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(23,44,80,.16),0 24px 48px -12px rgba(23,44,80,.24)}
@@ -137,9 +133,8 @@ html.v-m body .rkh .rkh-pg i::after{background:var(--ds-a)}
 html.v-m body .rkh .rkh-own{background:var(--ds-w)}
 html.v-m body .rkh .rkh-ft .rkh-bk{background:#EAF0FF}
 html.v-m body #problem .dcl:not(#_){padding:0}
-html.v-m body #problem .dcl:not(#_)::before,html.v-m body #problem .dcl:not(#_) span::before{display:none}
+html.v-m body #problem .dcl:not(#_) span::before{display:none}
 html.v-m body section .rkc-b h3:not(#_){font-size:24px}
-html.v-m body #faq :is(p,li):not(.st-lead){font-size:16px;line-height:1.5}
 /* the phone's sheet: square, its line straight, a pale close button */
 html.v-m body #sh :is(.sh-p,.sh-x),html.v-m body #sh .sh-p::after{border-radius:0}
 html.v-m body #sh .sh-p::after{height:2px;-webkit-mask:none;mask:none}

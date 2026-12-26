@@ -1,7 +1,8 @@
 /* put-ai-to-work: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/put-ai-to-work.ts. */
 import type { ReactNode } from 'react';
 import { agentRun, content, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows } from '@/content/pages/put-ai-to-work';
-import { Deck, Dock, Drawers, Faq, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
+import { Deck, Dock, Drawers, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
+import Faq from './Faq';
 import Shot from '@/components/pages/case-studies/Shot';
 import { storiesFor } from '@/components/shared/caseStories';
 import LinkedText from '@/components/shared/LinkedText';
@@ -221,19 +222,6 @@ function Proof() {
   );
 }
 
-function Questions() {
-  const f = c.faq;
-  const rows: readonly (readonly [string, string, string?, string?])[] = [
-    [f.howLongDoesA, f.fromAFewWeeks, f.seeHowWeDesign, '#flow'], [f.howIsAPilot, f.eitherAFixedFee, f.talkToASpecialist, href('contact')], [f.whatIfThePilot, f.youSeeWhyThe, f.seeHowWeDecide, '#prove'],
-    [f.whichModelDoYou, f.theOneThatDoes, f.seeTheOfferings, '#offer'], [f.howDoYouStop, f.answersComeFromYour, f.seeHowWeProve, '#prove'], [f.isOurDataUsed, f.noWeUseProvider], [f.canWeRollBack, f.yesEveryReleaseIs],
-  ];
-  return (
-    <Faq c={f} title={f.beforeYouStart} items={rows.map(([q, a, label, to]) => ({ q, a: <Paragraph text={a} link={label && to ? [label, to] : undefined} /> }))}
-      fit={[[f.theRightFitWhen, [f.theDataAndSystems, f.aBusinessOwnerAnd, f.someoneCanSetApproval]],
-        [f.notTheRightFit, [f.youWantADemo, <>{f.theDataIsntReady} <a className="rk-il" href={href('data-and-systems')}>{f.prepareYourDataAnd}</a>)</>, <>{f.theresNoUseCase} <a className="rk-il" href={href('ai-strategy')}>{f.aIStrategy}</a>)</>]]]} />
-  );
-}
-
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
   ['gap', c.gap.whyPilotsStall], ['offer', c.build.whatWeDo], ['flow', c.flow.design], ['stack', c.stack.rokkunONICX], ['loop', c.loop.goLive], ['prove', c.prove.proveAndDecide], ['proof', c.proof.caseStudies], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
@@ -254,7 +242,7 @@ export function PhonePage() {
       <Section id="paper"><PaperFeature page="put-ai-to-work" /></Section>
       <Why c={r} title={r.weEngineerWhatSits} lead={r.mostAIWorkStops} end={[r.judgedOn, c.score.costPerCorrectOutcome]}
         reasons={[[r.theRightTechniqueFor, r.rulesMachineLearningLanguage], [r.testedOnYourReal, r.everyReleaseIsScored], [r.judgedOnCostPer, r.weReportCostSpeed], [r.onePartnerFromData, r.theDataTheAI]]} />
-      <Questions />
+      <Faq />
       <Dock chapters={chapters} />
     </main>
   );

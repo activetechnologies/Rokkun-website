@@ -10,7 +10,7 @@
 (() => {
   'use strict';
   const ROW = 'button[aria-expanded]:not([aria-haspopup]),[role=button][aria-expanded]:not([aria-haspopup]),summary', EASE = 'cubic-bezier(.25,.2,.15,1)', AIR = 40;
-  const WIDE = '.fq-b,.ks-rows button,.bd-i>button,.tq li>button,.sx-b,.uhd-h,.lk[aria-controls=cmp]';
+  const WIDE = '.faq-i button,.ks-rows button,.bd-i>button,.tq li>button,.sx-b,.uhd-h,.lk[aria-controls=cmp]';
   /* how long it takes to open or close by so many pixels */
   const pace = way => Math.round(Math.min(640, 480 + way * .3));
   const phone = matchMedia('(max-width:980px)'), calm = matchMedia('(prefers-reduced-motion:reduce)'), root = document.documentElement;
@@ -137,7 +137,6 @@
         const rides = apart ? stepOf(item) : 0; /* beside its row, it goes along with it */
         if (slides(text)) uncover(text, grow, false, rides); else { const x = apart ? text : item; run(x, [{ clipPath: cut(-AIR, grow), ...(rides && { translate: `0 ${rides}px` }) }, { clipPath: cut(-AIR, -air(x)), ...(rides && { translate: '0 0' }) }]); }
         if (text) run(text, [{ opacity: 0 }, { opacity: 1 }]);
-        if (item.matches('.fq-i')) run(item, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { pseudoElement: '::before' }); /* the line beside an open question */
       }
     }
     /* a closed row: a copy of its text is covered at the same pace */

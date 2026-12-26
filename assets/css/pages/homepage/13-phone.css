@@ -89,7 +89,7 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 html .B .why .wy{gap:0}
 html .B .why .wyl{display:flex;gap:8px;margin:32px -20px 0;padding:0 20px 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
 .wyl::-webkit-scrollbar{display:none}
-.wyl::before,.wyl::after,.wyl li+li::after{display:none}
+.wyl li+li::after{display:none}
 html .B .why .wyl li{flex:0 0 82%;scroll-snap-align:start;padding:24px;background:#fff;outline:1px solid var(--ln);outline-offset:-1px}
 html .B .why .wyl .now h3{color:var(--ink)}html .B .why .wyl .now p{color:#4A5872}
 .wyl:focus-visible{outline:2px solid #386AF8;outline-offset:2px}

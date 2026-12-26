@@ -8,7 +8,7 @@ import Roles, { RoleDrawers } from './mobile/Roles';
 import Join from './single/Join';
 import Hire from './single/Hire';
 import Grow from './single/Grow';
-import Faq from './single/Faq';
+import Faq from './Faq';
 import Contact from './single/Contact';
 import CrDw from './single/CrDw';
 

@@ -20,7 +20,9 @@ Every rule a page is tested against, in one place. The rules themselves live in 
 | Footer: pale sky, square icons, WhatsApp and LinkedIn, no crowded lines on phones | Auto: `test:site`; eye |
 | Graphics are original, say something about the section and are not oversized; no icons on boxes | Eye |
 | Words with a list beside a graphic: two equal columns, 64px apart, the shorter one centred on the other | Eye |
-| The banner button stands 32px under the lead line; FAQ questions are Space Grotesk 400, 20px | Eye |
+| The banner button stands 32px under the lead line | Eye |
+| The FAQ is one component and looks and moves the same on every page | Auto: `check:rules`, `tests/faq.spec.ts` |
+| No upright blue line beside a row, a list or a text | Auto: `check:rules`, `tests/faq.spec.ts` |
 | A filter row (question, choices, result) has one size: 16px Inter | Eye |
 | No empty column, no uneven columns, nothing crowded; content starts close under its heading | Eye |
 
@@ -33,7 +35,7 @@ Every rule a page is tested against, in one place. The rules themselves live in 
 | Choosing a tab never moves the page: everything opened in one place has the height of the tallest | Auto: `tests/steady.spec.ts` (desktop); eye (phone) |
 | A step on a line has no tinted box on hover: its square turns pale blue with a blue edge and its name turns blue | Eye |
 | Tabs open on a click only; the open one has the blue line, never a fill; names in a list are 20px | Auto: `test:standards`; eye |
-| The FAQ headline stays in view beside the questions | Eye |
+| The FAQ headline stays in view beside the questions | Auto: `tests/faq.spec.ts` |
 | Nothing moves for visitors who ask for less motion | Eye |
 
 ## 3. Phone and tablet

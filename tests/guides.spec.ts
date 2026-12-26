@@ -78,10 +78,10 @@ test('the guide has no link to another website', async ({ page }) => {
 
 test('a question opens and closes', async ({ page }) => {
   await page.goto(PAGE);
-  const first = page.locator('.fq-b').first();
+  const first = page.locator('.faq-i button').first();
   await first.click();
   await expect(first).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.fq-a p').first()).toBeInViewport();
+  await expect(page.locator('.faq-a p').first()).toBeInViewport();
   await first.click();
   await expect(first).toHaveAttribute('aria-expanded', 'false');
 });

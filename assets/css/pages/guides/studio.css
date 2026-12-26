@@ -1,10 +1,5 @@
 /* Guides in the studio theme (docs/STYLE.md): what must win over the shared st- files. */
-html body main #faq .fq-q{font-size:20px;letter-spacing:-.02em}
-@media (max-width:767px){html body main #faq .fq-q{font-size:17px;font-weight:500;letter-spacing:-.01em}}
-html body main #faq .fq-a p{font-size:16px;line-height:1.55}
 html body main .gd-out :is(p,dt,dd){color:#fff}
 /* the number of a source keeps its size inside a lead line */
 html body main .st-lead .gd-src:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){font:500 12px/1 Inter,Arial,sans-serif!important}
 html body main .st-lead .gd-src a:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g){color:#143DB2!important}
-
-@media (min-width:981px){html body main #faq.rk-faq.sec{padding-block:96px}}

@@ -34,7 +34,7 @@ html body footer.fz .rf-c{width:100%}
 html body footer.fz.ga .ga-tag{font-size:18px}html body footer.fz .rf-top{padding:40px 0 28px}}
 @media (max-width:599px){html body footer.fz .rf-b::before,html body footer.fz .rf-b::after{background:#143DB2}html body footer.fz .rf-map{padding:0}html body footer.fz.ga .rf-top .ga-social{margin:20px 0 0}}
 /* desktop: no text ends in a single word on its own line. Headlines and lead lines set their own balance */
-@media (min-width:981px){main{text-wrap:pretty}html body :is(.stb-c li,.fq-ul li,.sy-f p,.nxc-n,.mwg){text-wrap:balance}}
+@media (min-width:981px){main{text-wrap:pretty}html body :is(.stb-c li,.sy-f p,.nxc-n,.mwg){text-wrap:balance}}
 /* one blue line under the label. On the blue hero the button is white and turns blue on hover */
 html body :is(.btn,.rk-gt,.nx-btn) .btn-lb::after{background:linear-gradient(90deg,#1D4CD0,#386AF8)}
 html body :is(.btn,.nx-btn) .btn-lb.btn-lb{transition:color .3s .1s}html body :is(.fld,.gd-out) a.btn.lt.lt:is(:hover,:focus-visible){background:#fff!important}html body :is(.fld,.gd-out) a.btn.lt.lt::before{background:linear-gradient(112deg,#1D4CD0,#3565F2)}html body :is(.fld,.gd-out) a.btn.lt.lt:is(:hover,:focus-visible) .btn-lb{color:#fff!important}html body :is(.fld,.gd-out) a.btn.lt.lt .btn-lb::after{background:#fff}html body :is(.fld,.gd-out) a.btn.lt.lt:is(:hover,:focus-visible) i{background:#fff!important;color:#2456DE!important}

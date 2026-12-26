@@ -50,7 +50,6 @@ html body section .ox-p3 .ox-r3 :is(span){background:#fff}
 html body section .rkc-cv [id$="-cg"] stop{stop-color:#143DB2}
 html body section .rkc-cv [id$="-cg"] stop:first-child{stop-color:#386AF8}
 html body section .rkc-cv::after{background:linear-gradient(180deg,rgba(20,61,178,0),rgba(20,61,178,.4))}
-html body section .rkc blockquote::before,html body section.rkc blockquote::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
 html body section .rkc-st{border:0;box-shadow:var(--ds-c)}
 @media (min-width:981px){
 /* why pilots stall: the demo beside the first week, then two figures */
@@ -89,7 +88,6 @@ html.v-d body #flow .rk-pk .pk-b{font:500 16px/1.5 var(--pw-i);color:#143DB2}
 html.v-d body #flow .rk-pk .pk-b::after{background:var(--ds-a)}
 html.v-d body #flow .rk-pk .pk-m{left:32px;margin-top:-12px;border:0;box-shadow:var(--ds-c)}
 html.v-d body #flow .rk-pk .pk-m li{font-size:16px}
-html.v-d body #flow .rk-pk .pk-m li::before{background:linear-gradient(180deg,#143DB2,#386AF8)}
 html.v-d body #flow .bmd-h{padding:24px 32px 0;font:400 13px/1.4 var(--pw-i);color:#3D4C68}
 html.v-d body #flow .bmd-h b{font:500 13px/1.4 var(--pw-i)}
 html.v-d body #flow .bmd-g{gap:48px;margin:0;padding:16px 32px 32px}
@@ -262,7 +260,7 @@ html.v-m body .cb:active{background:#1D4CD0;color:#fff}
 /* the two outcomes: one white card with a line between */
 html.v-m body section .rkc-t{font-size:16px;line-height:1.5}
 html.v-m body section .rkc-b h3{font-size:24px}
-html.v-m body :is(#faq li,#faq p:not(.ld),#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}}
+html.v-m body :is(#rokkun .rcp-i div>span){font-size:16px;line-height:1.5}}
 @media (max-width:599px){.stb .tq{padding:20px 0 0}
 .tq .tq-h{padding-inline:20px}
 .tq-b>div{padding-left:20px}}

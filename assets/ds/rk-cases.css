@@ -17,8 +17,7 @@
 .rkc .rkc-mt span{padding-left:10px;border-left:1px solid rgba(23,44,80,.15)}
 .rkc .rkc-b h3{margin-top:20px;font:500 28px/1.22 "Space Grotesk",Inter,sans-serif;letter-spacing:-.6px;color:#172C50;text-wrap:balance}
 .rkc .rkc-t{margin-top:12px;font:400 15px/1.55 Inter,Arial,sans-serif;color:#4A5872}
-.rkc blockquote{position:relative;margin-top:auto;padding:0 0 0 20px}
-.rkc blockquote::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(180deg,#F2C894,#7FD0D8,#386AF8)}
+.rkc blockquote{position:relative;margin-top:auto;padding:0}
 .rkc blockquote p{font:500 16px/1.45 "Space Grotesk",Inter,sans-serif;color:#172C50}
 .rkc cite{display:block;margin-top:10px;font:400 13px/1.4 Inter,Arial,sans-serif;font-style:normal;color:#56627A}
 /* a case study: its product screen, what we engineered for this page, the result and the way to the full story */

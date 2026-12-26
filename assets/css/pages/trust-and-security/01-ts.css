@@ -2,8 +2,7 @@
    Company page: calm and polished. Paper colour on the hero only; every other band is white, split by a hairline.
    Components (unique to this page): record journey (stop list + detail card), standards board with region filter,
    answered security questionnaire, security pack request, padlock closing pattern. */
-.ab-band+.ab-band::before,.ab-band+.rk-faq::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1080px,calc(100% - 80px));height:1px;background:rgba(23,44,80,.1)}
-.rk-faq{position:relative}
+.ab-band+.ab-band::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1080px,calc(100% - 80px));height:1px;background:rgba(23,44,80,.1)}
 .ab-close{border-top:1px solid rgba(23,44,80,.08)}
 .ts-lbl{font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
 .ts-tk{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:0;background:#E9EFFE}
@@ -14,9 +13,7 @@
 /* ---- 1 · record journey ---- */
 .ts-j{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:start}
 .ts-j-l .ts-lbl{margin-bottom:16px}
-.ts-j-list{position:relative;list-style:none;margin:0;padding:0 0 0 20px}
-.ts-j-list::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(23,44,80,.08);border-radius:0}
-.ts-j-list::after{content:"";position:absolute;left:0;top:0;width:2px;height:var(--jp,16.6%);background:linear-gradient(180deg,#143DB2,#386AF8);border-radius:0;transition:height .5s var(--E)}
+.ts-j-list{position:relative;list-style:none;margin:0;padding:0}
 .ts-j-s{display:flex;align-items:baseline;gap:16px;width:100%;padding:16px 12px;border:0;border-radius:0;background:none;text-align:left;cursor:pointer;transition:background .25s var(--E)}
 .ts-j-s .n{font:500 13px Inter,Arial,sans-serif;color:#4A5872;min-width:20px}
 .ts-j-s .t{font:500 24px/1.2 "Space Grotesk",Arial,sans-serif;letter-spacing:-.4px;color:#8590A4;transition:color .25s var(--E),transform .25s var(--E)}
@@ -135,10 +132,9 @@
 
 /* ---- tablet and phone ---- */
 @media (max-width:980px){
- .ab-band+.ab-band::before,.ab-band+.rk-faq::before{width:calc(100% - 80px)}
+ .ab-band+.ab-band::before{width:calc(100% - 80px)}
  .ts-j,.ts-inc{grid-template-columns:1fr;gap:24px}
  .ts-j-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}
- .ts-j-list::before,.ts-j-list::after{display:none}
  .ts-j-s{flex-direction:column;gap:4px;height:100%;padding:12px 14px;background:#F7F8FB;border-radius:0;position:relative;overflow:hidden}
  .ts-j-s .t{font-size:16px;letter-spacing:0}
  .ts-j-s:hover .t{transform:none}
@@ -157,7 +153,7 @@
  .ts-board .ts-col.ts-cert .ts-col-l{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
- .ab-band+.ab-band::before,.ab-band+.rk-faq::before{width:calc(100% - 40px)}
+ .ab-band+.ab-band::before{width:calc(100% - 40px)}
  .ts-j-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ts-j-p{padding:24px 20px 28px}
  .ts-j-h{font-size:24px;letter-spacing:-.6px}
@@ -183,12 +179,12 @@
  .ts-foot{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:359px){.ts-j-list{grid-template-columns:1fr 1fr}.ts-j-s .t{font-size:16px}.ts-rg-b button{font-size:13px;padding:0 10px}}
-@media (prefers-reduced-motion:reduce){.ts-j-anim,.ts-pk-s li{animation:none}.ts-j-list::after,.ts-j-bar i,.ts-q-bar i,.ts-it{transition:none}.ts-rg-b button.on::after,.ts-q-tabs button.on::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.ts-j-anim,.ts-pk-s li{animation:none}.ts-j-bar i,.ts-q-bar i,.ts-it{transition:none}.ts-rg-b button.on::after,.ts-q-tabs button.on::after{animation:none}}
 /* Company page (21 Dec 2026): plain site eyebrow instead of the kit's pill kicker */
 .ab-k{display:inline-block;padding:0;border-radius:0;background:none;box-shadow:none;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
 .ab-k::before{content:none;display:none}
 /* Company page bands (21 Dec 2026): below the hero, white alternating with the site's light grey, like the enterprise and startup pages. No warm tints. */
-.ab-band+.ab-band::before,.ab-band+.rk-faq::before{height:0;background:none;border-top:1px solid rgba(23,44,80,.12)}
+.ab-band+.ab-band::before{height:0;background:none;border-top:1px solid rgba(23,44,80,.12)}
 .ab-band.ts-grey{background:#F7F8FB}
 .ts-grey .ts-col{background:#fff}
 .ts-grey .ts-it{background:#F7F8FB;box-shadow:none}
@@ -203,8 +199,6 @@
 .ts-grey .ts-foot{border-top-color:rgba(23,44,80,.12)}
 .ts-grey .ts-foot p{color:#4A5872}
 .ab-close{background:#F7F8FB;border-top:0}
-.rk-faq.ab-faq:not(.grey) .fq-b:hover,.rk-faq.ab-faq:not(.grey) .fq-i.open .fq-b,.rk-faq.ab-faq:not(.grey) .fq-a>div{background:#F7F8FB}
-.rk-faq.ab-faq:not(.grey) .fq-c{background:#F7F8FB}
 .ts-it.big::before{content:none}
 /* Hero text standard (21 Dec 2026): text only, background unchanged */
 .ab-hero h1{font-weight:450;letter-spacing:-.05em;color:#172C50}

@@ -75,11 +75,6 @@ function deck(el,onActive){if(!el)return;var cs=$$(':scope>article',el),N=cs.len
 /* collapsible rows */
 $$('.xp').forEach(function(x){var b=$('button',x);b.addEventListener('click',function(){var on=!x.classList.contains('on');x.classList.toggle('on',on);b.setAttribute('aria-expanded',on)})});
 
-/* FAQ accordion: one open at a time, all closed at first (as page 1) */
-(function(){var fa=$$('.fa');if(!fa.length)return;function open(a){fa.forEach(function(x){var on=x===a&&!x.classList.contains('on');x.classList.toggle('on',on);$('button',x).setAttribute('aria-expanded',on)});}
- fa.forEach(function(a){$('button',a).addEventListener('click',function(){open(a);if(a.classList.contains('on'))history.replaceState(null,'','#'+a.id)})});
- var h=location.hash.match(/^#faq-(\d)$/),a=h&&$('#faq-'+h[1]);if(a)setTimeout(function(){open(a);a.scrollIntoView()},300)})();
-
 /* receipt prints as you scroll (Why Rokkun) */
 (function(){var r=$('#rcp');if(!r)return;var cl=$('.rcp-clip',r),it=$$('.rcp-i li,.trk-g>div',r),cur=RM?1:0,tg=0,run=false;
  function set(v){cl.style.setProperty('--pp',v.toFixed(4));$('.rcp-p',r).style.setProperty('--pp',v.toFixed(4));$('.rcp-z',r).style.setProperty('--pp',v.toFixed(4));$('.rcp-t b',r).style.setProperty('--pp',CL((v-.85)/.15).toFixed(3));

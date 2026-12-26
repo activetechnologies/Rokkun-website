@@ -9,7 +9,7 @@ import Scope from './mobile/Scope';
 import Ai from './mobile/Ai';
 import Proof from './mobile/Proof';
 import Rokkun from './mobile/Rokkun';
-import Faq from './mobile/Faq';
+import Faq from './Faq';
 import Contact from './mobile/Contact';
 import Dk from './mobile/Dk';
 import Sh from './mobile/Sh';
