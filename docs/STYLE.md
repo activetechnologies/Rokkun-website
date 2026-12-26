@@ -408,15 +408,20 @@ A double tap and a tap into a form field no longer zoom the page: form fields ar
 A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The other pages follow once Akshay has approved it.
 
 - **Files of its own, never the main ones.** `ds/st-sideways-home.css` and `ds/st-sideways-home.js`, loaded by `Sideways.tsx`. The stylesheet applies to that screen only, the script is fetched only when the phone is held that way. No other file gets a rule for this screen, and these two never change another one.
-- **A headline across the page, then one working part** under it: whole parts beside each other, never a headline in a narrow column and never boxes one below the other. The working part fits one screen.
-- **Choices are tabs in one row on top of their panel:** the four MOVE steps with their large letter, the three startup offers. The three cases keep their choices under the story.
-- **Nothing is cut at the edge:** the reasons stand two and two, the papers three in a row.
-- **A case shows one picture, whole, beside its story;** the list beside the picture is left out, because its words would touch.
+- **The upright phone page is the model,** with its pictures, swipes and movement (Akshay, 26 Dec 2026, on the first version made of rows of tabs: "your ui components are repetitive and basic"). What a section can do upright, it can do sideways.
+- **A headline across the page, then one working part** under it that fits one screen. **Every section has a form of its own;** no two sections use the same one:
+  - For enterprises: M, O, V and E are four sheets side by side. The open one is wide, with its letter large; a tap or a swipe slides the sheets over each other.
+  - For tech startups: three coloured sheets, one large and two small. The chosen one trades places with the large one.
+  - Why Rokkun: four wide cards to swipe, the next one always at the edge, with the line that follows. Each reason has a small moving scene beside its words. It plays once, when its card arrives.
+  - Case studies: one picture, whole, beside its story, the choices under both. Never cards that scroll sideways.
+  - Insights: three papers beside each other.
+- **A headline never stands in a narrow column.** It takes two lines at most.
+- **Without movement** (the phone's own setting) every scene stands finished.
 - **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
 - **The side is 20px,** or the camera's edge when the page runs under it. Chrome on an iPhone keeps that strip free itself; the strip takes the colour of the section in view.
 - The dark theme does not read this stylesheet: its colours stand at the top of the file, light and dark.
 
-`tests/sideways.spec.ts` measures this at the sizes of real phones, also after a turn, and checks that no other screen uses the two files.
+`tests/sideways.spec.ts` measures this at the sizes of real phones, with movement on, also after a turn, and checks that no other screen uses the two files.
 
 ## The inner page, section by section
 
