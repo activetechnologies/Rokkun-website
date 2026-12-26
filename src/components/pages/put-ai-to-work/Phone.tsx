@@ -179,13 +179,17 @@ function Prove() {
           <p className="ph-ro"><Tick />{s.rOIProven}</p>
         </div>
       </figure>
-      <p className="pk-lb ph-ev">{p.atTheEndOf}</p>
-      <Deck look="seg" tone="white" className="ph-dc" next={false} label={p.atTheEndOf} items={[
-        { name: d.targetsMet, tab: d.targetsMet, body: <><h3 className="in">{d.scaleIt}</h3><p className="in">{d.takeTheUseCase}</p><p className="pk-out in"><Go to={href('run-and-scale')}>{d.runAndScale}</Go></p></> },
-        { name: d.targetsMissed, tab: d.targetsMissed, body: <><h3 className="in">{d.seeExactlyWhy}</h3><p className="in">{d.theDataTheModel}</p></> },
-      ]} />
-      <p className="pk-tx">{d.onceTargetsAreMet}</p>
       <Drawers items={[
+        { q: p.atTheEndOf, a: (
+          <>
+            <ul className="pk-nm">
+              <li><p className="pk-lb">{d.targetsMet}</p><h3>{d.scaleIt}</h3><p>{d.takeTheUseCase}</p></li>
+              <li><p className="pk-lb">{d.targetsMissed}</p><h3>{d.seeExactlyWhy}</h3><p>{d.theDataTheModel}</p></li>
+            </ul>
+            <p>{d.onceTargetsAreMet}</p>
+            <Go to={href('run-and-scale')}>{d.runAndScale}</Go>
+          </>
+        ) },
         { q: c.top.whatYouOwn, a: <Ticks items={[d.testSetFromYour, d.testResults, d.shadowComparisonAIAnd, d.codeAndVersionedPrompts, d.deploymentPipeline, d.pilotDashboard, d.runbooks, d.pilotReport]} /> },
       ]} />
       <Rows items={[
