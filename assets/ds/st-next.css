@@ -42,3 +42,17 @@ html body .nxp-g b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial
 .nxp-pop:not(#_) .rk-pop-b{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 }
 @media (max-width:980px) and (prefers-reduced-motion:reduce){.nxp,.nxp>div{transition:none}.nxp-f.wait button svg{animation:none}}
+/* The arrow of everything that opens a drawer (components/shared/Up.tsx; docs/STYLE.md, "Accordions, drawers and taps"): up, in its pale square */
+html body .rk-up:not(#_){flex:none;position:relative;display:grid;place-items:center;align-self:center;justify-self:end;width:36px;height:36px;margin:0;border-radius:0;background:#EAF0FF;box-shadow:none;rotate:none}
+html body :is(.rk-up,.cr-cb .cr-arr):not(#_)::before{content:"";position:absolute;left:13px;top:15px;width:9px;height:9px;border:solid #143DB2;border-width:1.6px 0 0 1.6px;transform:rotate(45deg)}
+/* on a pale card the square is white; in the chapter bar it is smaller */
+html body .pk-pale .rk-up:not(#_){background:#fff}
+html body :is(.pk-dc,.nxp) .rk-up:not(#_){width:28px;height:28px}
+html body :is(.pk-dc,.nxp) .rk-up:not(#_)::before{left:9px;top:11px}
+/* the smallest phones: the bar has no room for it */
+@media (max-width:359px){html body .pk-dc .rk-up:not(#_){display:none}}
+@media (max-width:980px){html body :is(.pl-o,.ab-lk):not(#_):has(.rk-up){display:inline-flex;align-items:center;gap:12px}html body .ab-lk:has(.rk-up)>b{display:none}
+html body .cr-cb .cr-arr:not(#_){background:#EAF0FF}html body .cr-cb .cr-arr svg{display:none}}
+/* The top edge of every drawer: one thin line in the site's blue (Akshay, 26 Dec 2026: it looks better with it) */
+@media (max-width:980px){html body :is(.rk-pop-p,.sh-p):not(#_)::after{content:"";position:absolute;z-index:3;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);pointer-events:none}}
+@media (max-width:640px){html body .ct-pick:not(#_)::after{content:"";position:absolute;z-index:3;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);pointer-events:none}}

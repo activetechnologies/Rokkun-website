@@ -872,7 +872,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 
 /* ---------- 10. Drawer gradient edge (Akshay, 19 Dec 2026), every bottom sheet on every page ----------
    One thin brand-gradient edge (1.5px) follows the drawer's rounded top, as first built on page 4. */
-#sh .sh-p::after{content:"";position:absolute;top:0;left:0;right:0;height:21.5px;box-sizing:border-box;padding-top:1.5px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#143DB2,#386AF8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:2}
 
 /* ---------- 11. Hero under the taller tablet header (19 Dec 2026) ----------
    From 768px the header is 72px tall, but the engine pulls the hero up by only 64px, which left an 8px white strip above it. */
