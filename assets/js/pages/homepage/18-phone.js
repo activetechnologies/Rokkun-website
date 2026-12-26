@@ -90,6 +90,17 @@
     const reach = () => { why.tabIndex = phone.matches ? 0 : -1; }; reach(); phone.addEventListener('change', reach);
   }
 
+  /* The banner's words sink and fade as it leaves, and come back with it. By script, not animation-timeline: on an iPhone that effect
+     could stay at its end, so the words were still faded at the top of the page (Akshay, 26 Dec 2026). The same in ds/st-phone.js */
+  const hero = document.querySelector('.hero'), said = hero && hero.querySelector('.w');
+  if (said && !calm) {
+    const leave = () => { // 0 until the foot of the banner is in view (or, if it is shorter than the screen, until it moves), 1 when it is gone
+      const b = hero.getBoundingClientRect(), k = phone.matches ? Math.min(1, Math.max(0, (-b.top - Math.max(0, b.height - innerHeight)) / Math.min(b.height, innerHeight))) : 0;
+      said.style.opacity = k ? 1 - .9 * k : ''; said.style.transform = k ? `translate3d(0,${120 * k}px,0)` : '';
+    };
+    ['scroll', 'resize', 'pageshow'].forEach(e => addEventListener(e, leave, { passive: true })); leave();
+  }
+
   /* Entrances. Every headline comes up word by word, then its lead line and link; rows and cards follow as they are reached.
      Each plays once. What follows the scroll itself is in the CSS (animation-timeline), so the browser can run it on its own */
   if (phone.matches && !calm && 'IntersectionObserver' in window) {
