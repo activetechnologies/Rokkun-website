@@ -135,7 +135,7 @@ export const content = {
     },
     feature: {
       fromFirstCallTo: "From our first call to your first team standup in one week.",
-      youChooseThePeople: "You choose the people on your team and you lead the work from the first day. We look after everything that goes on around them, and AI speeds up every step along the way.",
+      youChooseThePeople: "You choose the people on your team and you lead the work from the first day. We look after everything around them, and AI speeds up every step.",
       shapeTheTeam: "Shape the team",
       weLearnYourProduct: "We learn your product, your stack and how your team works, then agree the roles, seniority and hours.",
       days2To4: "Days 2 to 4",
@@ -210,7 +210,7 @@ export const content = {
       theRightFitWhen: "The right fit when",
       yourRoadmapNeedsMore: "Your roadmap needs more senior engineers than you can hire in time",
       youWantEngineersInside: "You want engineers inside your team, not a project handed over",
-      youWantAIFirst: "You want AI-first habits in your engineering, not just AI tools",
+      youWantAIFirst: "You want AI-first habits across your engineering",
       notTheRightFit: "Not the right fit when",
       youWantAFixed: "You want a fixed-scope project delivered for you (see",
       youNeedEngineersAt: "You need engineers at your customers, not on your product (see",

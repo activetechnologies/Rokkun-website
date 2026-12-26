@@ -2,6 +2,7 @@
 import type { GetStaticPaths, GetStaticProps } from 'next';
 import PageShell from '@/components/site/PageShell';
 import Guide, { chaptersOf } from '@/components/pages/guides/Guide';
+import { enquiryOf } from '@/components/pages/guides/Enquiry';
 import { plan } from '@/components/pages/guides/plan';
 import { guides } from '@/content/guides';
 import { authorOf } from '@/content/guides/authors';
@@ -15,5 +16,5 @@ export const getStaticProps: GetStaticProps<{ slug: string }> = ({ params }) => 
 
 export default function Page({ slug }: { slug: string }) {
   const c = guides[slug]!;
-  return <PageShell routeId={`guide-${slug}`} meta={c.meta} plan={plan} single={[() => <Guide c={c} author={authorOf[`guide-${slug}`]} />]} chapters={chaptersOf(c)} dock={{ href: '#enquiry', label: aboutPhone.getInTouch }} />;
+  return <PageShell routeId={`guide-${slug}`} meta={c.meta} plan={plan} single={[() => <Guide c={c} author={authorOf[`guide-${slug}`]} />]} chapters={chaptersOf(c)} dock={{ href: '#enquiry', label: aboutPhone.getInTouch }} enquiry={enquiryOf(c.enquiry, c.hero.title, c.need)} />;
 }

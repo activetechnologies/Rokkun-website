@@ -134,14 +134,23 @@ test('without the AI the visitor sees their own words and can still send; a fail
   expect(seen.sent[0].need).toBe('Digital twin');
 });
 
-test('on phones the bar at the bottom leads to the form, and steps aside there', async ({ page }) => {
+test('on phones the form at the end makes way for the drawer, which asks the same question and takes the numbers along', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(PAGE);
+  await expect(page.locator('#enquiry')).toHaveCount(0);
   await page.locator('#parts').scrollIntoViewIfNeeded();
   await expect(page.locator('#abD')).toHaveClass(/\bon\b/);
   await page.locator('#abD a.btn').click();
-  await expect(page.locator('#gdMsg')).toBeInViewport();
-  await expect(page.locator('#abD')).not.toHaveClass(/\bon\b/);
+  await expect(page.locator('.ask-pop label[for=gdMsg]')).toHaveText(content.enquiry.question);
+  await expect(page.locator('.gd-chip')).toBeHidden();
+  await page.locator('.ask-pop .rk-pop-x').click();
+  await page.locator('a[data-send-numbers]').click();
+  await expect(page.locator('.ask-pop .gd-chip')).toBeVisible();
+  const words = await page.locator('#gdEnq').getAttribute('data-words');
+  expect(words).toContain(`Sent from the guide: ${content.hero.title}`);
+  // a link to the form from elsewhere opens the drawer too
+  await page.goto('/digital-twins/company-in-india#enquiry');
+  await expect(page.locator('.ask-pop.on #gdMsg')).toBeVisible();
 });
 
 /* The guides built from blocks (src/content/guides) and the two overview service pages. */

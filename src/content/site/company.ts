@@ -15,6 +15,8 @@ export const facts = {
 export const company = {
   name: 'Rokkun',
   legalName: 'Rokkun Systems Private Limited',
+  /** The name before Rokkun. Older listings still carry it, so search engines and AI assistants need to know that it is the same company. */
+  formerName: 'Tech Active',
   url: 'https://rokkun.io',
   phone: '+919886873001',
   phoneDisplay: '+91 98868 73001',

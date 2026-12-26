@@ -60,7 +60,7 @@ export const content = {
       ownTheOutcome: "Own the outcome",
       weAgreeOnThe: "We agree on the real problem before anyone writes code.",
       whatYoullSee: "What you’ll see",
-      engineersOnTheFirst: "Engineers on the first client call, not only the build",
+      engineersOnTheFirst: "Engineers join from the first client call",
       aShortProblemNote: "A short problem note before every build starts",
       howWillWeMeasure: "“How will we measure this?” asked on day one",
       timeToTryNew: "Time to try new models and techniques is built into the week.",
@@ -73,7 +73,7 @@ export const content = {
       aIDraftsTheCode: "AI drafts the code, and an engineer owns the review",
       weMeasureTheNumber: "We measure the number that matters to the client until it moves.",
       aMetricAndA: "A metric and a baseline agreed before any AI is built",
-      engineersSeeTheClients: "Engineers see the client’s results, not only the tickets",
+      engineersSeeTheClients: "Engineers see the client’s results",
       problemsRaisedEarlyWith: "Problems raised early, with a fix already proposed",
     },
     week: {

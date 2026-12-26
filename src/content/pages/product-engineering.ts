@@ -436,7 +436,7 @@ export const content = {
       shapeTheRelease: "Shape the release",
       weAgreeTheUsers: "We agree the users, the outcome and the smallest release that proves it, then cost it.",
       buildInSprints: "Build in sprints",
-      twoWeekSprintsEach: "Two-week sprints, each ending with a demo of working software, never slides.",
+      twoWeekSprintsEach: "Two-week sprints, each ending with a demo of working software.",
       testAndRelease: "Test and release",
       everyChangeIsTested: "Every change is tested automatically, then released behind flags to a few users first.",
       runAndGrow: "Run and grow",
