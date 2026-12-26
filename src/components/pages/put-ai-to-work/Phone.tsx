@@ -1,12 +1,13 @@
 /* put-ai-to-work: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/put-ai-to-work.ts. */
 import type { ReactNode } from 'react';
-import { agentRun, content, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows } from '@/content/pages/put-ai-to-work';
-import { Deck, Dock, Drawers, Go, Head, Hero, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
+import { agentRun, content, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows, movePlace } from '@/content/pages/put-ai-to-work';
+import { Deck, Dock, Drawers, Go, Head, Hero, MoveCard, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
 import Faq from './Faq';
 import Shot from '@/components/pages/case-studies/Shot';
 import { storiesFor } from '@/components/shared/caseStories';
 import LinkedText from '@/components/shared/LinkedText';
 import PaperFeature from '@/components/shared/PaperFeature';
+import { moveWords } from '@/content/site/move-steps';
 import { phoneWords } from '@/content/site/phone';
 import { href } from '@/lib/href';
 
@@ -228,7 +229,7 @@ function Proof() {
 
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
-  ['gap', c.gap.whyPilotsStall], ['offer', c.build.whatWeDo], ['flow', c.flow.design], ['stack', c.stack.rokkunONICX], ['loop', c.loop.goLive], ['prove', c.prove.proveAndDecide], ['proof', c.proof.caseStudies], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+  ['gap', c.gap.whyPilotsStall], ['move', moveWords.eyebrow], ['offer', c.build.whatWeDo], ['flow', c.flow.design], ['stack', c.stack.rokkunONICX], ['loop', c.loop.goLive], ['prove', c.prove.proveAndDecide], ['proof', c.proof.caseStudies], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
 ] as const;
 
 export function PhonePage() {
@@ -237,6 +238,7 @@ export function PhonePage() {
     <main className="pk-m ph-pw" id="m">
       <Hero eyebrow={t.putAIToWork} title={`${t.proveAIOnReal} ${t.beforeYouScaleIt}`} lead={t.weTakeOneUse} button={t.discussYourAIInitiative} />
       <Gap />
+      <MoveCard place={movePlace} />
       <OfferSection />
       <Flow />
       <Stack />

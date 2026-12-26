@@ -4,6 +4,7 @@
  * Redesigned in the studio theme (docs/STYLE.md) on 24 Dec 2026; the page before that is gone, here and in source/approved-pages.
  */
 import type { PageContent } from '@/content/types';
+import type { MovePlace } from '@/content/site/move-steps';
 
 export const content = {
   meta: {
@@ -74,9 +75,6 @@ export const content = {
     situations: {
       whereLeadersStart: "Where leaders start",
       mostEngagementsBeginIn: "Most of our engagements begin in one of three situations.",
-      eachStartsTheSame: "Each of these starts with the same first step,",
-      scopedToWhereYou: ", scoped to where your company is today.",
-      seeTheThreeWays: "See the three ways to start",
     },
     engagement: {
       theEngagement: "The engagement",
@@ -90,7 +88,7 @@ export const content = {
     },
     method: {
       ourMethod: "Inside Measure",
-      headline: "Four phases that lead you to one clear funding decision.",
+      headline: "Four phases that show you the evidence before you fund anything.",
       mostAIStrategiesStop: "We test your top use cases on your own real data before you put any funding behind them. By the end you know which ones are worth building, and which ones can wait.",
     },
     offer: {
@@ -111,15 +109,13 @@ export const content = {
       nextStage: "Next: Prepare your data and systems",
     },
     ways: {
-      whereToStart: "Where to start",
-      threeWaysToStart: "Three ways to start, depending on how far along you are.",
       notSureWhichApplies: "Not sure which applies?",
       takeThe2Minute: "Take the 2-minute self-check",
     },
     outcomes: {
       definedOutcomes: "Defined outcomes",
-      youLeaveWithA: "You leave with a funding decision.",
-      everyOutputIsYours: "Every output is yours. When we build, the code and IP are yours too.",
+      youLeaveWithA: "What you can take to your board.",
+      everyOutputIsYours: "Every output is yours. When we build, the code is yours too.",
       sampleBoardInvestmentCase: "Sample board investment case",
       boardInvestmentCase: "Board investment case",
       sample: "Sample",
@@ -149,11 +145,11 @@ export const content = {
       seniorEngineersFromDay: "Senior engineers from day one",
       ledByASenior: "Led by a senior AI engineer with a business analyst. You meet them before you sign.",
       provenWhereTheBar: "Proven where the bar is highest",
-      bayAreaStartupsWhose: "Bay Area startups whose product is AI trust us to build and run it. That is the standard we bring to your enterprise.",
+      bayAreaStartupsWhose: "Bay Area startups whose product is AI trust us to build and run it. At a manufacturer, our AI cut defective parts from 15% to 11% within six months.",
       evidenceBeforeCommitment: "Evidence before commitment",
       aIOptionsAreTested: "AI options are tested on your own cases during the strategy, so the investment case rests on evidence.",
       independentAndYours: "Independent, and yours",
-      notVendorLedEvery: "Not vendor-led. Every output, and the code and IP when we build, is yours. TrustModel and Lyzr where independence matters.",
+      notVendorLedEvery: "Not vendor-led. We recommend what fits the problem, and every output is yours, along with the code when we build.",
       s19: "19",
       yrs: "yrs",
       softwareAndDataEngineering: "of client success",
@@ -199,13 +195,13 @@ export const content = {
       whoOwnsTheResult: "Who owns the result",
       oftenTiedToTheir2: "Often tied to a next phase",
       oftenALicenceYou: "Often a licence you rent",
-      youEveryOutputAnd: "You: every output, and the code and IP when we build",
+      youEveryOutputAnd: "You: every output, and the code when we build",
       whyLeadersChooseUs: "Why leaders choose us",
       itemised: "Itemised",
       ledByASenior2: "Led by a senior AI engineer with a business analyst. You meet them before you sign.",
-      bayAreaStartupsWhose2: "Bay Area startups whose product is AI trust us to build and run it.",
+      bayAreaStartupsWhose2: "Bay Area startups whose product is AI trust us to build and run it. At a manufacturer, our AI cut defective parts from 15% to 11% within six months.",
       aIOptionsAreTested2: "AI options are tested on your own cases during the strategy.",
-      everyOutputAndThe: "Every output, and the code and IP when we build. TrustModel and Lyzr where independence matters.",
+      everyOutputAndThe: "Not vendor-led. We recommend what fits the problem, and every output is yours, along with the code when we build.",
       trackRecord: "Track record",
       theRecordBehindIt: "The record behind it",
       s92: "9.2",
@@ -274,7 +270,7 @@ export const content = {
       aStrategyDeck: "Not a strategy deck",
       everyRecommendationIsCosted: "Every recommendation is costed and tested on your own cases.",
       vendorLedAdvice: "Not vendor-led",
-      weRecommendWhatFits: "We recommend what fits the problem, and design most of it as IP you own.",
+      weRecommendWhatFits: "We recommend what fits the problem, and the code we build for you is yours.",
       aBuildInDisguise: "Not a build in disguise",
       engineeringStartsOnlyWhen: "Engineering starts only when the business case supports it.",
     },
@@ -301,7 +297,7 @@ export const offerTabs = {
     {
       name: "Architecture",
       title: "How do we scale past one agent?",
-      text: "The fiftieth agent is where most enterprises struggle. We design the foundation once, on Rokkun ONICX™, our AI engineering stack, so every new agent plugs in.",
+      text: "An agent is only one layer. It also needs your data, integrations, software, governance and assurance. We design all of them once, on Rokkun ONICX™, our AI engineering stack, so every new agent plugs in.",
       points: ["One shared foundation for every agent", "The hundredth as easy to govern as the second", "And as easy to afford"],
       link: "Ask about architecture",
     },
@@ -312,19 +308,13 @@ export const offerTabs = {
   foundation: ["Integrations", "Data and ontology", "Context and knowledge", "Govern, assure, run"],
 } as const;
 
-/** Where this page sits in Rokkun MOVE™ (src/components/shared/MoveSteps.tsx), on every screen size */
-export const movePath = {
-  chapter: "Rokkun MOVE™",
-  eyebrow: "Where this fits",
+/** Where this page sits in Rokkun MOVE™: the headline and lead line over the four steps (src/content/site/move-steps.ts) */
+export const movePlace: MovePlace = {
+  here: 0,
   title: "AI strategy is the first of four steps in Rokkun MOVE™.",
-  lead: "You only move on to a step once the one before it has worked.",
-  steps: [
-    { name: "Measure", when: "You are here", text: "Find where AI pays back, and agree the number it has to move.", link: "See how it runs" },
-    { name: "Organise", when: "Once the investment is approved", text: "Get the data and systems behind that use case ready.", link: "Prepare your data" },
-    { name: "Validate", when: "Once your data is ready", text: "Put AI into live work and prove it against your baseline.", link: "Put AI to work" },
-    { name: "Evolve", when: "Once the return is proven", text: "Roll it out team by team, then start the next use case.", link: "Run and scale" },
-  ],
-} as const;
+  lead: "Rokkun MOVE™ is our method. Rokkun ONICX™ is the stack we build on. You move on to a step only once the one before it has worked.",
+  link: { label: "See how it runs", to: "#method" },
+};
 
 /** Inside Measure: the four phases and their samples (src/components/pages/ai-strategy/MeasurePhases.tsx) */
 export const measurePhases = {
@@ -335,9 +325,9 @@ export const measurePhases = {
   tag: 'Sample',
   phases: [
     { name: 'Frame', title: 'Define what success means.', text: 'Agree the outcomes that matter, map how the work runs today, and measure its time, cost and errors.', output: 'Objectives, baseline metrics and a readiness assessment' },
-    { name: 'Find', title: 'Find where value is at stake.', text: 'Score every opportunity on value, feasibility, risk and time to ROI, then rank them in a workshop with your team.', output: 'A ranked use-case portfolio, including what not to build' },
-    { name: 'Test', title: 'Validate before you commit.', text: 'Run AI options on a sample of your real cases to compare accuracy, speed, privacy and cost.', output: 'Results on your own data, a tested design and architecture' },
-    { name: 'Fund', title: 'Build the investment case.', text: 'Bring the evidence into one business case with a staged, costed roadmap, and present it to your leadership.', output: 'A board-ready case, a rollout plan and a pilot-ready brief' },
+    { name: 'Find', title: 'Find where value is at stake.', text: 'Score every opportunity on value, feasibility, risk and time to ROI, and settle where its AI may run: in the cloud, in your private cloud or on your own premises.', output: 'A ranked use-case portfolio, including what not to build' },
+    { name: 'Test', title: 'Test before you commit.', text: 'Run AI options on a sample of your real cases to compare accuracy, speed, privacy and cost.', output: 'Results on your own data, a tested design and architecture' },
+    { name: 'Fund', title: 'Build the investment case.', text: 'Bring the evidence into one business case, with a staged, costed roadmap and the rules AI must follow, and present it to your leadership.', output: 'A board-ready case, a rollout plan and a pilot-ready brief' },
   ],
   samples: [
     { title: 'Baseline: invoice processing', rows: [['Average handling time', '14 min'], ['Error rate', '6.2%'], ['Cases needing rework', '1 in 9'], ['Invoices per month', '12,400']], note: 'Measured today, so the return can be proven later.' },

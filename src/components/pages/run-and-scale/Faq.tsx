@@ -22,7 +22,6 @@ export default function Faq() {
         { q: f.doYouOnlyRun, a: f.noAgentsWeBuild, link: { label: f.seeTheApproach, to: '#layer' } },
         { q: f.whenDoesAnAgent, a: f.whenItsTracesShow, link: { label: f.seeHowWeImprove, to: '#trace' } },
         { q: f.willTracesStoreSensitive, a: f.sensitiveFieldsAreMasked, link: { label: f.seeHowWeImprove, to: '#trace' } },
-        { q: f.whatDoesReinforcementLearning, a: f.correctionsAndOutcomesBecome, link: { label: f.seeHowWeImprove, to: '#trace' } },
         { q: f.howManyUseCases, a: f.itIsBuiltTo, link: { label: f.seeTheApproach, to: '#layer' } },
         { q: f.whatHappensWhenA, a: f.wePinModelVersions, link: { label: f.seeTheApproach, to: '#layer' } },
       ]}

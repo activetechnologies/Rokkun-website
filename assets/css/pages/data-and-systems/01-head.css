@@ -369,29 +369,6 @@ html body .logo sup{right:auto;left:178px;top:7px;font-size:11px}
 @keyframes hub{0%{opacity:.10;transform:scale(.8)}70%{opacity:0;transform:scale(1.6)}100%{opacity:0;transform:scale(1.6)}}
 
 
-/* built for AI compact comparison */
-.cmp2{padding:8px 8px 10px;overflow:hidden}
-.c2h,.c2r{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,1.15fr);align-items:center}
-.c2h span{padding:14px 16px 12px;font:500 12px Inter,Arial,sans-serif;color:var(--mut2)}
-.c2h .ai{color:var(--acc);font-weight:600}
-.c2r{border-top:1px solid rgba(23,44,80,.07);transition:background .25s}
-.c2r:hover{background:#FAFBFE}
-.c2r>span{padding:14px 16px;font-size:15px;line-height:1.4}
-.c2r>span:first-child{font:500 13px Inter,Arial,sans-serif;color:var(--mut2)}
-.c2r .rp{color:#8590A4}
-.c2r .ai{position:relative;display:flex;align-items:center;gap:10px;font:500 15px/1.35 'Space Grotesk',Arial,sans-serif;color:var(--ink);background:#F3F6FE}
-.c2h .ai{background:#F3F6FE;border-radius:12px 12px 0 0;position:relative}
-.c2h .ai::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:var(--G)}
-.c2r:last-child .ai{border-radius:0 0 12px 12px}
-.c2r .ai i{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--blue);transform:scale(0);transition:transform .45s var(--E) var(--d)}
-.c2r .ai i svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.c2r .rp{transition:opacity .5s var(--d)}
-.in .c2r .ai i{transform:none}
-.c2r .ai{clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--E) var(--d)}
-.in .c2r .ai{clip-path:inset(0 0 0 0)}
-/* bento next strip (unused) */
-@media (max-width:560px){.c2h{display:none}.c2r{grid-template-columns:1fr 1fr;padding:6px 0}.c2r>span:first-child{grid-column:1/-1;padding:10px 12px 2px}.c2r>span{padding:8px 12px}.c2r .ai{border-radius:8px}.c2r:last-child .ai{border-radius:8px}}
-@media (prefers-reduced-motion:reduce){.c2r .ai{clip-path:none;transition:none}.c2r .ai i{transform:none;transition:none}}
 /* path band */
 @media (max-width:1060px){.hgrid{grid-template-columns:1fr}}
 @media (max-width:1100px){.tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}}

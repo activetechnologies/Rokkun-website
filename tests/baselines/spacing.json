@@ -4,7 +4,7 @@
     "clients": [96,96,94,548],
     "who": [0,0,96,467],
     "enterprise": [0,96,96,100],
-    "startups": [96,96,96,100],
+    "startups": [96,96,96,98],
     "why": [0,96,95,128],
     "work": [96,96,96,126],
     "insights": [96,0,96,-146],
@@ -15,7 +15,7 @@
     "clients": [64,64,65,230],
     "who": [0,0,149,616],
     "enterprise": [0,0,64,66],
-    "startups": [0,64,64,68],
+    "startups": [0,64,64,66],
     "why": [0,64,64,82],
     "work": [64,64,62,88],
     "insights": [64,64,64,82]
@@ -25,7 +25,7 @@
     "clients": [64,64,65,230],
     "who": [0,0,64,379],
     "enterprise": [0,0,64,68],
-    "startups": [0,64,64,68],
+    "startups": [0,64,64,66],
     "why": [0,64,64,96],
     "work": [64,64,64,90],
     "insights": [64,0,64,-144]
@@ -238,12 +238,11 @@
   "/ai-transformation/ai-strategy desktop": {
     "top": [72,0,308,253],
     "gap": [96,96,94,99],
-    "situations": [96,96,94,100],
+    "ways": [96,96,94,139],
     "move": [96,96,94,127],
     "engagement": [96,96,94,111],
     "method": [96,96,94,180],
     "offer": [96,96,94,98],
-    "ways": [96,96,94,139],
     "outcomes": [96,96,94,117],
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,-392],
@@ -310,9 +309,9 @@
   "/ai-transformation/prepare-your-data-and-systems desktop": {
     "top": [72,0,296,241],
     "signs": [96,96,94,123],
+    "move": [96,96,94,127],
     "ready": [96,96,125,117],
     "offer": [96,96,94,98],
-    "ai": [96,96,113,109],
     "scope": [96,96,123,133],
     "run": [96,96,94,98],
     "paper": [96,96,135,138],
@@ -323,9 +322,9 @@
   "/ai-transformation/prepare-your-data-and-systems phone": {
     "top": [0,0,265,234],
     "signs": [0,0,64,87],
+    "move": [0,0,64,102],
     "ready": [0,0,64,102],
     "offer": [0,0,64,74],
-    "ai": [0,0,64,88],
     "scope": [0,0,64,126],
     "run": [0,0,64,84],
     "paper": [0,0,287,90],
@@ -335,9 +334,9 @@
   "/ai-transformation/prepare-your-data-and-systems tablet": {
     "top": [0,0,401,370],
     "signs": [0,0,88,102],
+    "move": [0,0,88,134],
     "ready": [0,0,88,134],
     "offer": [0,0,88,98],
-    "ai": [0,0,88,112],
     "scope": [0,0,88,173],
     "run": [0,0,88,108],
     "paper": [0,0,399,122],
@@ -381,12 +380,12 @@
   "/ai-transformation/put-ai-to-work desktop": {
     "top": [72,0,296,241],
     "gap": [96,96,94,127],
+    "move": [96,96,94,127],
     "offer": [96,96,94,98],
     "flow": [96,96,94,98],
     "stack": [96,96,94,133],
     "loop": [96,96,94,98],
-    "score": [96,96,94,131],
-    "decide": [96,96,94,115],
+    "score": [96,96,94,121],
     "proof": [96,96,94,113],
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,115],
@@ -396,6 +395,7 @@
   "/ai-transformation/put-ai-to-work phone": {
     "top": [0,0,265,234],
     "gap": [0,0,64,71],
+    "move": [0,0,64,102],
     "offer": [0,0,64,74],
     "flow": [0,0,64,66],
     "stack": [0,0,64,126],
@@ -409,6 +409,7 @@
   "/ai-transformation/put-ai-to-work tablet": {
     "top": [0,0,401,370],
     "gap": [0,0,88,95],
+    "move": [0,0,88,134],
     "offer": [0,0,88,98],
     "flow": [0,0,88,90],
     "stack": [0,0,88,173],
@@ -420,8 +421,9 @@
     "faq": [64,64,62,66]
   },
   "/ai-transformation/run-and-scale desktop": {
-    "top": [72,0,310,255],
+    "top": [72,0,296,241],
     "gap": [96,96,94,97],
+    "move": [96,96,94,127],
     "layer": [96,96,94,98],
     "build": [96,96,94,98],
     "portfolio": [96,96,94,98],
@@ -433,8 +435,9 @@
     "contact": [96,96,184,201]
   },
   "/ai-transformation/run-and-scale phone": {
-    "top": [0,0,279,248],
+    "top": [0,0,288,257],
     "gap": [0,0,64,66],
+    "move": [0,0,64,102],
     "layer": [0,0,64,66],
     "offer": [0,0,64,74],
     "portfolio": [0,0,64,81],
@@ -445,8 +448,9 @@
     "faq": [64,64,62,66]
   },
   "/ai-transformation/run-and-scale tablet": {
-    "top": [0,0,415,384],
+    "top": [0,0,439,407],
     "gap": [0,0,88,90],
+    "move": [0,0,88,134],
     "layer": [0,0,88,90],
     "offer": [0,0,88,98],
     "portfolio": [0,0,88,108],
@@ -654,7 +658,7 @@
   "/industries/education tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,89],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -691,7 +695,7 @@
   "/industries/fintech tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,89],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -728,7 +732,7 @@
   "/industries/healthcare tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,89],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -765,7 +769,7 @@
   "/industries/hospitality tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,89],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -802,7 +806,7 @@
   "/industries/legal tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,89],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -837,7 +841,7 @@
   "/industries/manufacturing tablet": {
     "top": [72,118,430,491],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,89],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -873,7 +877,7 @@
   "/industries/real-estate tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,89],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -910,7 +914,7 @@
   "/industries/recruitment tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,88],
+    "use-cases": [64,64,64,89],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],

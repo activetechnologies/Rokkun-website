@@ -183,6 +183,10 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/st-move.css"
+    },
+    {
+      "kind": "css",
       "src": "ds/st-drift.css"
     },
     {
@@ -212,6 +216,10 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/st-tabs.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-move.js"
     },
     {
       "kind": "js",

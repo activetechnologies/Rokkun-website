@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const once=(el,fn,th=.35)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();fn()}}),{threshold:th});o.observe(el)};
-const NAV=[['signs','Signs'],['ready','What ready means'],['offer','What we do'],['ai','Built for AI'],['scope','Scope'],['run','How it runs'],['rokkun','Why Rokkun'],['faq','FAQ']];
+const NAV=[['signs','Signs'],['move','Rokkun MOVE™'],['ready','What ready means'],['offer','What we do'],['scope','Scope'],['run','How it runs'],['rokkun','Why Rokkun'],['faq','FAQ']];
 
 if($('#hdr')&&$('#menu')){/* pre-v2 header retired: the site header replaces it */
 $('#pnav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-sec="${n[0]}">${n[1]}</a>`).join('');

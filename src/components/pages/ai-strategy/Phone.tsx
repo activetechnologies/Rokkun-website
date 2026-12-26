@@ -1,10 +1,10 @@
 /* ai-strategy: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/ai-strategy.ts. */
-import { content, leaders, measurePhases as mp, movePath, offerTabs, startingPoints } from '@/content/pages/ai-strategy';
-import { Cross, Deck, Dock, Go, Head, Hero, Offer, Drawers, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
+import { content, leaders, measurePhases as mp, movePlace, offerTabs, startingPoints } from '@/content/pages/ai-strategy';
+import { Cross, Deck, Dock, Go, Head, Hero, MoveCard, Offer, Drawers, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
 import Faq from './Faq';
 import PaperFeature from '@/components/shared/PaperFeature';
+import { moveWords } from '@/content/site/move-steps';
 import { phoneWords } from '@/content/site/phone';
-import { href } from '@/lib/href';
 
 const c = content.sections;
 
@@ -64,26 +64,6 @@ function Start() {
           ),
         };
       })} />
-    </Section>
-  );
-}
-
-/** The homepage's MOVE card, with this page's words. */
-function Move() {
-  return (
-    <Section id="move">
-      <Head eyebrow={movePath.eyebrow} title={movePath.title} lead={movePath.lead} />
-      <Deck look="letters" tone="tint" label={phoneWords.move} items={movePath.steps.map((s, i) => ({
-        name: s.name,
-        tab: <><i className="pk-lt" data-l={phoneWords.stages[i].letter} aria-hidden="true">{phoneWords.stages[i].letter}</i>{s.name}</>,
-        body: (
-          <>
-            <p className="pk-lb in">{s.when}</p>
-            <h3 className="in ph-h">{s.text}</h3>
-            <p className="pk-out in"><Go to={i ? href(phoneWords.stages[i].route) : '#method'}>{s.link}</Go></p>
-          </>
-        ),
-      }))} />
     </Section>
   );
 }
@@ -209,7 +189,7 @@ function Rokkun() {
 
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
-  ['gap', c.gap.theExecutionGap], ['start', c.situations.whereLeadersStart], ['move', movePath.eyebrow], ['engagement', c.engagement.theEngagement], ['method', c.method.ourMethod], ['offer', c.offer.whatWeDo], ['outcomes', c.outcomes.definedOutcomes], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+  ['gap', c.gap.theExecutionGap], ['start', c.situations.whereLeadersStart], ['move', moveWords.eyebrow], ['engagement', c.engagement.theEngagement], ['method', c.method.ourMethod], ['offer', c.offer.whatWeDo], ['outcomes', c.outcomes.definedOutcomes], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
 ] as const;
 
 export function PhonePage() {
@@ -218,7 +198,7 @@ export function PhonePage() {
       <Hero eyebrow={c.top.aIStrategy} title={`${c.top.knowWhereAI} ${c.top.movesYourPL}`} lead={c.top.findWhereAIPays} button={c.top.discussYourAIInitiative} />
       <Gap />
       <Start />
-      <Move />
+      <MoveCard place={movePlace} />
       <Engagement />
       <Method />
       <OfferSection />

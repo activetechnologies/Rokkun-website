@@ -124,7 +124,7 @@ export default function Startups() {
           </span>
         </div>
       </div>
-      <p className="lead st-lead st-trust">{c.startups.trustedByBayArea}
+      <p className="st-trust">{c.startups.trustedByBayArea}
       </p>
     </section>
   );

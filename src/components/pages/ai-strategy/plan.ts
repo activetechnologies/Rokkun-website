@@ -170,10 +170,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "css/pages/ai-strategy/16-rk-sit-rows.css"
-    },
-    {
-      "kind": "css",
       "src": "css/pages/ai-strategy/17-body.css"
     },
     {

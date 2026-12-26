@@ -1,22 +1,6 @@
 @media (min-width:981px){
 
 /* Decide v3: live fork. Results card checks four targets, a packet travels to the outcome, the outcome row flashes */
-#decide .dfork{grid-template-columns:300px 96px minmax(0,1fr)!important}
-#decide .df-n{padding-left:0!important}
-#decide .df-card{background:#fff;border:1px solid rgba(23,44,80,.1);border-radius:12px;padding:18px 18px 14px;box-shadow:0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
-#decide .df-card b{font-size:17px!important;margin-bottom:12px}
-#decide .df-t{list-style:none;margin:0;padding:0}
-#decide .df-t li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(23,44,80,.06);font:400 13px Inter,Arial,sans-serif;color:#4A5872}
-#decide .df-t i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #D3DAE6;background:#fff;transition:background .3s,border-color .3s,transform .3s cubic-bezier(.22,1,.36,1)}
-#decide .df-t i.ok{border-color:#3F8F46;background:#3F8F46 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.2l2.2 2.2 4.6-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;transform:scale(1.08)}
-#decide .df-t i.miss{border-color:#E8B04B;background:#E8B04B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 4l4 4M8 4l-4 4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/10px no-repeat;transform:scale(1.08)}
-#decide .df-s{margin:10px 0 0;font:500 13px Inter,Arial,sans-serif;color:#6B7790;min-height:20px}
-#decide .df-s em{font-style:normal}
-#decide .df-s.met{color:#2F6B33}#decide .df-s.no{color:#8A5A12}
-#decide .df-l path.b1,#decide .df-l path.b2{stroke:#D3DAE6!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;opacity:1!important;transition:none!important}
-#decide .df-l path.p1,#decide .df-l path.p2{stroke:url(#dfg)!important;stroke-dasharray:var(--len)!important;stroke-dashoffset:var(--len);opacity:1!important;transition:none}
-#decide .df-l path.p2{stroke:#E8B04B!important}
-#decide .df-l .pk{fill:#386AF8;opacity:0}
 #decide .df-o li{grid-template-columns:32px 150px minmax(0,1fr) auto!important;align-items:start!important;border-radius:0;position:relative}
 #decide .df-o li .oc-k{margin-top:5px}
 #decide .df-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#E9EFFE;color:#143DB2}

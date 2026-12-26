@@ -4,8 +4,8 @@ import Menu from './desktop/Menu';
 import Top from './desktop/Top';
 import Pnav from './desktop/Pnav';
 import Gap from './desktop/Gap';
-import Situations from './desktop/Situations';
-import Move from './desktop/Move';
+import MoveSection from '@/components/shared/MoveSection';
+import { movePlace } from '@/content/pages/ai-strategy';
 import Engagement from './desktop/Engagement';
 import Method from './desktop/Method';
 import Offer from './desktop/Offer';
@@ -26,12 +26,11 @@ export function DesktopPart0() {
         <Top />
         <Pnav />
         <Gap />
-        <Situations />
-        <Move />
+        <Ways />
+        <MoveSection place={{ ...movePlace, link: { ...movePlace.link, to: '#engagement' } }} />
         <Engagement />
         <Method />
         <Offer />
-        <Ways />
         <Outcomes />
         <Paper />
         <Rokkun />

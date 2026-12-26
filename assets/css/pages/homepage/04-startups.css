@@ -58,4 +58,4 @@
 @keyframes tr-in{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.tr *,.trt{transition:none!important;animation:none!important}}
 /* the trust line closes the section, once, under all three tiles (Akshay, 26 Dec 2026). --tl above is its room (32px and one line), so the tiles keep their height */
-html .B .sta .st-trust{flex:none;width:min(1080px,100% - 2*var(--px));max-width:none;margin:32px auto 0}
+html .B .sta .st-trust{flex:none;width:min(1080px,100% - 2*var(--px));max-width:none;margin:24px auto 0;font:400 16px/1.5 Inter,Arial,sans-serif;color:#3D4C68}
