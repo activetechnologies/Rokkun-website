@@ -98,33 +98,38 @@ function form(box, roll) {
     const root = wait.content.firstElementChild.cloneNode(true), view = window.visualViewport;
     (document.querySelector('main.pk-m') || document.body).append(root);
     fresh = form(root.querySelector('#gdEnq'), root.querySelector('.rk-pop-b'));
-    /* The keyboard of a phone covers the page without making it smaller, and an iPhone also moves the page up under it. So the drawer is measured
-       against what can be seen: it fills that part, gets shorter (.keys), and the field being filled in stands above the button. Measured, not
-       taken from innerHeight: iPhone browsers disagree on what that says while the keyboard is open. */
-    const roll = root.querySelector('.rk-pop-b'), field = () => { const a = document.activeElement; return root.contains(a) && a.matches('input,textarea') ? a : null; };
-    let was = '', until = 0, running = false, tall = 0, wide = 0; /* tall: the screen without a keyboard */
-    const fit = () => {
-      root.style.top = root.style.bottom = '';
-      const all = root.getBoundingClientRect(), top = view.offsetTop - all.top, under = all.bottom - view.offsetTop - view.height;
-      if (wide !== all.width) { wide = all.width; tall = 0; }
-      tall = Math.max(tall, all.height, view.height);
-      const keys = pop.isOpen() && view.scale < 1.05 && (field() ? tall : all.height) - view.height > 120;
-      if (keys) { root.style.top = top + 'px'; root.style.bottom = under + 'px'; }
-      root.classList.toggle('keys', keys); root.classList.toggle('low', keys && view.height < 270);
-      root.style.setProperty('--ask-h', Math.round(view.height) + 'px');
-      const now = keys ? [Math.round(top), Math.round(view.height), (field() || {}).id].join() : '';
-      if (now !== was) { was = now; if (keys) reveal(); }
+    /* The keyboard of a phone. An iPhone moves the whole page up to show a field that the keyboard would cover, a fixed drawer goes along, and what
+       its browsers then report about the move is wrong (WebKit bug 311821). So nothing here follows the page. Before a field gets the focus the
+       drawer fills the screen from the top (.keys), with that field in its upper part: then there is nothing to move. The one thing measured is
+       how much the keyboard covers (--ask-k): the form ends above it. Until a keyboard has been seen, st-ask.css takes 45% of the screen. */
+    const roll = root.querySelector('.rk-pop-b'), text = n => n instanceof Element && n.matches('input,textarea') && root.contains(n);
+    let leave = 0, touch = null, tall = 0;
+    const covered = () => {
+      const high = root.offsetHeight, k = Math.round(high - view.height);
+      if (k > 120) root.style.setProperty('--ask-k', k + 'px'); else if (root.classList.contains('keys') && high < tall - 120) root.style.setProperty('--ask-k', '0px'); /* a browser that makes the page smaller instead */
     };
-    const reveal = () => {
-      const f = field(); if (!f) return;
-      const box = roll.getBoundingClientRect(), r = f.getBoundingClientRect(), go = f.form.querySelector('.gd-go');
-      const over = r.bottom + 12 - (box.bottom - go.offsetHeight), above = r.top - 36 - box.top; /* 36: the field's label */
-      if (above < 0) roll.scrollTop += above; else if (over > 0) roll.scrollTop += Math.min(over, above);
+    const type = f => {
+      clearTimeout(leave); if (!root.classList.contains('keys')) tall = root.offsetHeight;
+      root.classList.add('keys');
+      roll.scrollTop += f.getBoundingClientRect().top - roll.getBoundingClientRect().top - 44; /* 44: the field's label */
     };
-    /* the keyboard slides, and not every browser reports each step of the way */
-    const follow = () => { until = performance.now() + 900; if (running) return; running = true; (function step() { fit(); if (performance.now() < until) requestAnimationFrame(step); else running = false; })(); };
-    pop = RK.pop(root, { onClose: () => { if (view) setTimeout(fit, 420); } });
-    if (view) { view.addEventListener('resize', fit); view.addEventListener('scroll', fit); root.addEventListener('focusin', follow); root.addEventListener('focusout', follow); fit(); }
+    if (matchMedia('(pointer:coarse)').matches) {
+      root.addEventListener('touchstart', e => { const t = e.touches[0]; touch = { x: t.clientX, y: t.clientY }; }, { passive: true });
+      root.addEventListener('touchend', e => {
+        const f = e.target, t = e.changedTouches[0];
+        if (!text(f) || f === document.activeElement || !touch || Math.hypot(t.clientX - touch.x, t.clientY - touch.y) > 10) return;
+        e.preventDefault(); type(f); f.focus({ preventScroll: true });
+      });
+      root.addEventListener('focusin', e => { if (text(e.target)) type(e.target); });
+      root.addEventListener('focusout', () => { clearTimeout(leave); leave = setTimeout(() => { if (!text(document.activeElement)) root.classList.remove('keys'); }, 200); });
+      /* with the keyboard open a finger could pull the page, and the drawer with it */
+      root.addEventListener('touchmove', e => {
+        const c = root.classList, own = e.target.closest('textarea');
+        if (c.contains('keys') && e.cancelable && !(own && own.scrollHeight > own.clientHeight) && !(roll.contains(e.target) && roll.scrollHeight > roll.clientHeight)) e.preventDefault();
+      }, { passive: false });
+      if (view) view.addEventListener('resize', covered);
+    }
+    pop = RK.pop(root, { onClose: () => { if (text(document.activeElement)) document.activeElement.blur(); root.classList.remove('keys'); } });
     root.getBoundingClientRect(); /* drawn once below the screen, so that it slides up the first time too */
   };
   document.addEventListener('click', e => {
