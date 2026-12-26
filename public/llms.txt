@@ -4,6 +4,14 @@
 
 Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 98868 73001.
 
+## Company facts
+
+- Founded: 2008
+- Team: 100+ engineers and project managers
+- Offices: Bengaluru, India (headquarters), London, United Kingdom, and Fremont, California, United States
+- Legal name: Rokkun Systems Private Limited
+- Former name: Tech Active
+
 ## Start here
 
 - [Home](https://rokkun.io/): Rokkun: AI transformation and applied AI engineering for enterprises and startups.

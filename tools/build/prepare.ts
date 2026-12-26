@@ -80,7 +80,10 @@ const group = (g: string, title: string) => {
 };
 for (const r of guideRoutes) W(path.join(ROOT, 'public', mdPath(r.path)), guideMarkdown(r.id, SITE_URL));
 const guideList = `\n## Guides, as markdown\n\n${guideRoutes.map((r) => `- [${r.title}](${SITE_URL}${mdPath(r.path)}): ${r.summary}`).join('\n')}\n`;
+// the facts that older listings of the company get wrong, in one place for AI assistants
+const companyFacts = `\n## Company facts\n\n- Founded: ${facts.foundedYear.value}\n- Team: ${facts.teamSize.value} engineers and project managers\n- Offices: Bengaluru, India (headquarters), London, United Kingdom, and Fremont, California, United States\n- Legal name: ${company.legalName}\n- Former name: ${company.formerName}\n`;
 W(path.join(ROOT, 'public/llms.txt'), `# ${company.name}\n\n> ${company.description}\n\nRokkun is based in ${company.city}, India. Contact: ${SITE_URL}${routeById('contact').path} or ${company.phoneDisplay}.\n` +
+  companyFacts +
   group('home', 'Start here') + group('enterprise', 'For enterprises: AI transformation') + group('twins', 'For enterprises: digital twins') +
   group('software', 'For enterprises: AI-first software') + group('startups', 'For tech startups') + group('industries', 'Industries') + guideList + group('insights', 'Case studies and white papers') + group('about', 'About Rokkun'));
 
