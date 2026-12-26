@@ -1,5 +1,5 @@
 /* The homepage on a phone held sideways: what CSS alone cannot do. Sideways.tsx fetches this file the first time the phone is held that way, never on another screen.
-   Styles: st-sideways-home.css. What it adds to the page (.now, .near, inert, the scenes) it takes away again when the phone is turned upright. */
+   Styles: st-sideways-home.css. What it adds to the page (.now, .near, .pick, inert, the names) it takes away again when the phone is turned upright. */
 (() => {
   const low = matchMedia('(min-width:641px) and (max-width:980px) and (max-height:500px) and (hover:none)'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, ease = 'cubic-bezier(.22,1,.36,1)';
   const main = document.querySelector('main'), $ = q => main.querySelector(q), $$ = q => [...main.querySelectorAll(q)];
@@ -28,33 +28,19 @@
   team.addEventListener('click', e => { if (!low.matches || e.target.closest('a')) return; const x = e.target.closest('.trt'); if (x) { e.stopPropagation(); trade(x); } }, true);
   RK.swipe(team, { move() {}, end: step => { const to = tiles[tiles.findIndex(t => t.classList.contains('on')) + step]; if (low.matches && step && to) trade(to); } });
 
-  /* Why Rokkun: a scene for each reason. w: when a part starts, in milliseconds */
-  const part = (tag, cls, at, w = 0, more = '') => `<${tag} class="${cls}" ${at} style="--w:${w};${more}"/>`, box = (x, y, w = 20, h = w) => `x="${x}" y="${y}" width="${w}" height="${h}"`;
-  const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-  const scenes = [
-    /* R&D: five prototypes stand above the project; the one that works drops into its place */
-    () => each(5, i => part('rect', i === 3 ? 'b v-in' : 'c v-in', box(36 + i * 32, 40, 28), i * 90, i === 3 ? 'opacity:.4' : '')) + part('path', 'ds', 'd="M146 76V140"')
-      + each(12, i => i === 3 ? '' : part('rect', i % 5 === 1 ? 'b v-in' : 'c v-in', box(36 + (i % 6) * 32, i < 6 ? 144 : 176, 28), 250 + i * 45))
-      + part('rect', 'a v-drop', box(132, 144, 28), 1100, '--fx:0px;--fy:-104px') + part('rect', 'y v-in', box(142, 154, 8), 2100),
-    /* a systems discipline: every one of your own cases is tested; the one that fails is seen and put right */
-    () => each(40, i => { const x = i % 8, y = i / 8 | 0; return part('rect', 'c', box(28 + x * 26, 52 + y * 26)) + part('rect', 'a v-in', box(28 + x * 26, 52 + y * 26), 200 + (x + y) * 110) + (i === 21 ? part('rect', 'y v-in', box(28 + x * 26, 52 + y * 26), 700) + part('rect', 'a v-in', box(28 + x * 26, 52 + y * 26), 2100) : ''); }) + part('path', 'tk v-draw', 'pathLength="1" d="M163 114l4 4 7-8"', 2500),
-    /* velocity: lines are written fast; then a review passes over every one of them */
-    () => each(6, i => part('rect', i % 3 === 1 ? 'b v-wide' : 'c v-wide', box(32 + (i % 3 ? 16 : 0), 42 + i * 26, [120, 96, 132, 146, 84, 118][i], 10), i * 110) + part('path', 'ln v-draw', `pathLength="1" d="M206 ${47 + i * 26}l5 5 9-10"`, 1050 + i * 190))
-      + part('rect', 'a v-scan', box(24, 186, 204, 2), 900),
-    /* enterprise-ready: releases inside your own frame; the newest goes back one step */
-    () => part('rect', 'ds', box(20, 36, 220, 160)) + part('path', 'ln v-draw', 'pathLength="1" d="M44 124H216"', 100) + each(4, i => part('rect', 'c v-in', box(36 + i * 52, 108, 32), 250 + i * 160))
-      + part('path', 'ds v-in', 'd="M208 96C202 60 162 60 156 88"', 1900) + part('rect', 'a v-back', box(140, 108, 32), 700) + part('rect', 'y v-in', box(152, 120, 8), 2900),
-  ];
-  const why = $('.wyl'), cards = [...why.children], tab = why.tabIndex;
-  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('play'); }), { threshold: .75 });
-  const draw = on => {
-    cards.forEach((c, i) => {
-      const old = c.querySelector('.sws');
-      if (on && !old) { const d = document.createElement('div'); d.className = 'sws'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = `<svg viewBox="0 0 260 232" preserveAspectRatio="xMidYMid meet">${scenes[i]()}</svg>`; c.append(d); seen.observe(c); }
-      if (!on && old) { old.remove(); seen.unobserve(c); c.classList.remove('play'); }
-    });
-    why.scrollLeft = 0; why.tabIndex = on ? 0 : tab;
+  /* Why Rokkun: a tap on a point, or a swipe, slides the blue shape to it and brings its sentence */
+  const why = $('.wyl'), points = [...why.children], heads = points.map(p => p.querySelector('h3 span'));
+  const pick = k => { why.style.setProperty('--k', k); points.forEach((p, i) => { p.classList.toggle('pick', i === k); heads[i].setAttribute('aria-pressed', i === k); }); };
+  const choose = on => {
+    why.scrollLeft = 0;
+    if (on) { heads.forEach(h => { h.setAttribute('role', 'button'); h.tabIndex = 0; }); pick(Math.max(0, points.findIndex(p => p.matches('.pick')))); return; }
+    why.style.removeProperty('--k'); points.forEach(p => p.classList.remove('pick')); heads.forEach(h => ['role', 'tabindex', 'aria-pressed'].forEach(a => h.removeAttribute(a)));
   };
+  heads.forEach((h, k) => {
+    h.addEventListener('click', () => { if (low.matches) pick(k); });
+    h.addEventListener('keydown', e => { if (low.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(k); } });
+  });
+  RK.swipe(why, { move() {}, end: step => { const to = points.findIndex(p => p.matches('.pick')) + step; if (low.matches && step && points[to]) pick(to); } });
 
   /* headlines come up word by word, as on the upright page (18-phone.js does it when the page was opened upright) */
   if (!calm && low.matches && !main.querySelector('.wd')) {
@@ -97,7 +83,7 @@
   addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon);
 
   const turn = () => {
-    draw(low.matches); label(low.matches);
+    choose(low.matches); label(low.matches);
     if (low.matches) { show(Math.max(0, names.findIndex(t => t.getAttribute('aria-current') === 'true'))); soon(); return; }
     html.style.backgroundColor = ''; sheets.forEach(s => { s.inert = false; });
   };

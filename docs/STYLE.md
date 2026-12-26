@@ -412,11 +412,10 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
 - **A headline across the page, then one working part** under it that fits one screen. **Every section has a form of its own;** no two sections use the same one:
   - For enterprises: M, O, V and E are four sheets side by side. The open one is wide, with its letter large; a tap or a swipe slides the sheets over each other.
   - For tech startups: three coloured sheets, one large and two small. The chosen one trades places with the large one.
-  - Why Rokkun: four wide cards to swipe, the next one always at the edge, with the line that follows. Each reason has a small moving scene beside its words. It plays once, when its card arrives.
+  - Why Rokkun: words only, no graphics (Akshay, 26 Dec 2026). All four points stand on the left, the sentence of the chosen one large on the right. One blue shape holds both; a tap or a swipe slides its arm to another point.
   - Case studies: one picture, whole, beside its story, the choices under both. Never cards that scroll sideways.
   - Insights: three papers beside each other.
 - **A headline never stands in a narrow column.** It takes two lines at most.
-- **Without movement** (the phone's own setting) every scene stands finished.
 - **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
 - **The side is 20px,** or the camera's edge when the page runs under it. Chrome on an iPhone keeps that strip free itself; the strip takes the colour of the section in view.
 - The dark theme does not read this stylesheet: its colours stand at the top of the file, light and dark.

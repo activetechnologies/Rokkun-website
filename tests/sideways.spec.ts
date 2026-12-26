@@ -18,10 +18,10 @@ test('no other screen uses the sideways files, and the script comes only when th
       const page402 = () => page.evaluate(() => [...document.querySelectorAll('main>section,footer.fz')].map((s) => Math.round(s.getBoundingClientRect().height)));
       const first = await page402();
       await page.setViewportSize({ width: 744, height: 340 }); await expect.poll(() => asked.length).toBe(1);
-      await expect(page.locator('.sws')).toHaveCount(4);
+      await expect(page.locator('.wyl .pick')).toHaveCount(1);
       await page.setViewportSize({ width, height }); await page.waitForTimeout(500);
       expect(await page402(), 'turned back, every section is as high as before').toEqual(first);
-      await expect(page.locator('.sws')).toHaveCount(0); await expect(page.locator('main [inert]')).toHaveCount(0);
+      await expect(page.locator('.wyl :is(.pick,[role=button])')).toHaveCount(0); await expect(page.locator('main [inert]')).toHaveCount(0);
     }
     await context.close();
   }
@@ -35,7 +35,7 @@ for (const [width, height] of [[744, 340], [874, 334], [874, 402], [932, 380]]) 
   expect(button.y + button.height).toBeLessThanOrEqual(height);
   await page.locator('#enterprise').evaluate((s) => scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }));
   await expect.poll(async () => { const b = (await page.locator('.qt').boundingBox())!; return b.y + b.height; }).toBeLessThanOrEqual(52);
-  for (const [tabs, part, count] of [['.mwn button', '.mwc', 4], ['.tr>.trt', 'main .tr >> nth=0', 3], ['.cfm .pg button', '.cfm .fr', 3]] as const) for (let k = 0; k < count; k++) {
+  for (const [tabs, part, count] of [['.mwn button', '.mwc', 4], ['.tr>.trt', 'main .tr >> nth=0', 3], ['.cfm .pg button', '.cfm .fr', 3], ['.wyl h3 span', '.wyl', 4]] as const) for (let k = 0; k < count; k++) {
     /* the first one is open already, and an open sheet is a link to its page */
     if (k) { await page.locator(tabs).nth(k).tap({ position: { x: 30, y: tabs.includes('.trt') ? 24 : 12 } }); await page.waitForTimeout(1100); }
     const box = (await page.locator(part).boundingBox())!;
@@ -46,11 +46,11 @@ for (const [width, height] of [[744, 340], [874, 334], [874, 402], [932, 380]]) 
   await context.close();
 });
 
-test('a swipe opens the next sheet, trades the startup sheets and brings the next reason, whose scene plays', async ({ browser }) => {
+test('a swipe opens the next sheet, trades the startup sheets and brings the next reason', async ({ browser }) => {
   const context = await browser.newContext({ ...low, viewport: { width: 402, height: 714 } });
   const page = await context.newPage();
   await ready(page, '/');
-  await page.setViewportSize(low.viewport); await expect(page.locator('.sws')).toHaveCount(4);
+  await page.setViewportSize(low.viewport); await expect(page.locator('.wyl .pick')).toHaveCount(1);
   const finger = await context.newCDPSession(page);
   const swipe = async (part: string) => {
     await page.locator(part).evaluate((p) => scrollTo({ top: p.getBoundingClientRect().top + scrollY - 70, behavior: 'instant' })); await page.waitForTimeout(200);
@@ -60,7 +60,8 @@ test('a swipe opens the next sheet, trades the startup sheets and brings the nex
   await swipe('.mwc'); await expect(page.locator('.mwc>li').nth(1)).toHaveClass(/now/); await expect(page.locator('.mwn button[aria-current=true]')).toHaveText(/Organise/);
   expect(await page.locator('.mwc>li').evaluateAll((l) => l.map((x) => getComputedStyle(x, '::after').content)), 'every sheet carries its name').toEqual(['"Measure"', '"Organise"', '"Validate"', '"Evolve"']);
   await swipe('main .tr >> nth=0'); await expect(page.locator('.tr>.trt').nth(1)).toHaveClass(/on/);
-  await swipe('.wyl'); await expect(page.locator('.wyl li').nth(1)).toHaveClass(/play/);
+  await swipe('.wyl'); await expect(page.locator('.wyl li').nth(1)).toHaveClass(/pick/);
+  await page.locator('.wyl h3 span').nth(3).tap(); await expect(page.locator('.wyl li').nth(3).locator('p')).toBeVisible(); await expect(page.locator('.wyl li').nth(1).locator('p')).toBeHidden();
   await context.close();
 });
 
@@ -82,7 +83,7 @@ for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [
       const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
         const parent = node.parentElement!;
-        if (!node.textContent!.trim() || parent.closest('.vh,[hidden],[inert],[aria-hidden=true],.pc,.wyl,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (!node.textContent!.trim() || parent.closest('.vh,[hidden],[inert],[aria-hidden=true],.pc,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
         const range = document.createRange(); range.selectNodeContents(node);
         for (const box of range.getClientRects()) if (box.width > 2) words.push({ text: node.textContent!.trim().slice(0, 30), box, from: parent });
       }
@@ -93,7 +94,7 @@ for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [
       for (const b of words.slice(k + 1)) if (Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left) > 2 && Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top) > .3 * Math.min(a.box.height, b.box.height)) out.push(`${a.text} / ${b.text}`);
     }
     for (const h of document.querySelectorAll<HTMLElement>('main h2')) if (h.offsetHeight > 80) out.push(`headline of ${h.offsetHeight}px: ${h.textContent!.slice(0, 30)}`);
-    for (const word of document.querySelectorAll('.wyl :is(h3,p)')) { const li = word.closest('li')!.getBoundingClientRect(), box = word.getBoundingClientRect(); if (box.bottom > li.bottom + 1 || word.nextElementSibling?.matches('p') && box.bottom > word.nextElementSibling.getBoundingClientRect().top + 1) out.push(`cut in its card: ${word.textContent!.slice(0, 30)}`); }
+    for (const p of document.querySelectorAll('.wyl p')) { const range = document.createRange(); range.selectNodeContents(p); const box = range.getBoundingClientRect(), room = document.querySelector('.wyl')!.getBoundingClientRect(); if (box.height > room.height - 32 || box.right > room.right - 16) out.push(`too long for its panel: ${p.textContent!.slice(0, 30)}`); }
     for (const card of document.querySelectorAll('.inp>a,.ent .now,.tr')) { const box = card.getBoundingClientRect(); if (box.right > innerWidth || box.left < 0 || card.scrollWidth > card.clientWidth + 1) out.push(`cut: ${card.textContent!.slice(0, 30)}`); }
     return [...new Set(out)];
   });
