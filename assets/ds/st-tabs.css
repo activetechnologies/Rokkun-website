@@ -105,3 +105,5 @@
 .stv-b li{min-height:76px;padding:12px;font-size:16px;letter-spacing:-.01em}}
 /* phones and upright tablets: the row opens as one movement (st-rows.js), so its parts do not come in one after another */
 @media (max-width:980px){.stb .stb-p.on :is(.stb-c>*,.stv li,.stv-b div){animation:none}}
+/* phones: a link that is a flex row keeps its arrow on the line of its words */
+@media (max-width:980px){html.v-m body .st-core a.stb-l>b{margin-bottom:4px}}

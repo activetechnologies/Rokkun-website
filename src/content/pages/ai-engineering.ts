@@ -232,8 +232,6 @@ export const content = {
       s10: "/10",
       iSO900127001: "ISO 9001 · 27001",
       certifiedForQualityAnd: "Certified for quality and information security",
-      checkedAgainst: "Checked against",
-      yourReleaseBar: "Your release bar",
     },
     faq: {
       questionsLeadersAsk: "Questions leaders ask",
@@ -379,6 +377,6 @@ export const offer = {
   note: { strong: "Model-neutral.", text: "We work with OpenAI, Anthropic, Gemini and open-weight models such as Llama, on AWS, Azure or Google Cloud." },
   links: [
     { lead: "Is data the blocker?", name: "Data engineering", to: "data-engineering" },
-    { lead: "Need the product around it?", name: "Product engineering", to: "product-engineering" },
+    { lead: "Need the product around it?", name: "Product and software engineering", to: "product-engineering" },
   ],
 } as const satisfies StartupOfferContent;

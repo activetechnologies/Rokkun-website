@@ -84,13 +84,14 @@ async function wrongSeparators(page: Page): Promise<string[]> {
   });
 }
 
-/** Phone: a line between two sections is dashed and can be seen, wherever a page draws one. */
+/** Phone: a dashed line above every section, also where the background changes colour. None is needed above the first one after the banner. */
 async function undashedLines(page: Page): Promise<string[]> {
-  return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main section')].filter((s) => !s.parentElement!.closest('section') && s.checkVisibility() && s.offsetHeight > 60).flatMap((s) => {
+  return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main > section')].filter((s) => s.checkVisibility() && s.offsetHeight > 60).flatMap((s, i) => {
     const lines = (['::before', '::after'] as const).map((at) => getComputedStyle(s, at)).filter((c) => c.content !== 'none' && c.display !== 'none' && c.position === 'absolute'
       && parseFloat(c.height) <= 2 && parseFloat(c.width) > 200 && Math.abs(parseFloat(c.top)) <= 1);
     const own = [...s.querySelectorAll(':scope > .sep')].map((e) => getComputedStyle(e)).filter((c) => c.display !== 'none');
     const drawn = [...lines, ...own].filter((c) => parseFloat(c.height) + parseFloat(c.borderTopWidth) > 0);
+    if (i > 1 && !drawn.length && !['contact', 'enquiry'].includes(s.id)) return [`separator: #${s.id || s.className} (no line above it)`];
     return drawn.filter((c) => c.borderTopStyle !== 'dashed' || parseFloat(c.borderTopWidth) < 1).map(() => `separator: #${s.id || s.className} (the line above it is not dashed)`);
   }));
 }

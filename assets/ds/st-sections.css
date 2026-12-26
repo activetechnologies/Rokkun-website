@@ -29,5 +29,3 @@ html.v-d body #rokkun .rkw-head .eb{grid-column:1/-1}
 html.v-d body #rokkun .rkw-head .rk-lead{margin:0!important}}
 /* the tabs inside StudioSection already stand on the page's side space */
 html.v-m .w>.stb{margin-inline:0}
-/* phone and tablet: one hairline between sections, never the old dashes */
-html.v-m body main section.s+section.s::before{border-top:0!important}
