@@ -13,7 +13,7 @@ var co=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIn
  if(RM){e2.textContent=to+suf;return}var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/1300);e2.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.4});
 $$('[data-to]').forEach(function(x){co.observe(x)});
 $$('footer .ga-col h4').forEach(function(h){h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
- function t(){if(!matchMedia('(max-width:599px),(min-width:641px) and (max-width:980px) and (max-height:500px)').matches)return;var c=h.parentElement;c.classList.toggle('open');h.setAttribute('aria-expanded',c.classList.contains('open'))}
+ function t(){if(!matchMedia('(max-width:599px)').matches)return;var c=h.parentElement;c.classList.toggle('open');h.setAttribute('aria-expanded',c.classList.contains('open'))}
  h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 
 })();

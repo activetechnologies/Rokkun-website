@@ -28,9 +28,6 @@ html .B .why .fx b small{font-size:13px;line-height:1;letter-spacing:0;font-fami
 /* the first cell reaches 12px further out, so its words stand clear of the tint; the words themselves stay on the page's edge */
 html .B :is(.say .gr>ul,.why .fx)>li:first-child{margin-left:-12px;padding-left:12px}
 
-}
-/* also on a phone held sideways (its sizes: 14-low.css) */
-@media (max-width:640px),(min-width:641px) and (max-width:980px) and (max-height:500px){
 /* For enterprises: one card with the four letters on top, one step at a time */
 .ent.one .mh{margin-bottom:0}
 .B .ent.one .mh{margin-bottom:0}
@@ -70,8 +67,6 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 .B .ent .obl{margin-top:24px;padding-top:0;border-top:0}
 .ent .obl p{display:none}
 
-}
-@media (max-width:640px){
 /* For tech startups: three sheets on top of each other */
 .tr.stk{display:block;overflow:clip}
 .stk .trt{position:absolute;inset:0 0 auto;padding:0;transform:translate3d(0,var(--y,0),0);-webkit-tap-highlight-color:transparent}
@@ -89,8 +84,6 @@ html .B .one .mwi,html .B .ent.one .mwi{padding:24px}
 .stk .tra::after{transform:rotate(90deg)}
 .stk .trt.on .tra{transform:rotate(90deg)}
 
-}
-@media (max-width:640px),(min-width:641px) and (max-width:980px) and (max-height:500px){
 /* Why Rokkun: each reason has its own marker, so nothing changes size while the page scrolls */
 /* the reasons: cards to swipe, the next one always shows at the edge (st-phone.css, .pk-cs) */
 html .B .why .wy{gap:0}
@@ -106,8 +99,6 @@ html .B .why .wyl .now h3{color:var(--ink)}html .B .why .wyl .now p{color:#4A587
 .mwc{touch-action:pan-y pinch-zoom}
 .ent.drag .mwn::before{transition:none}
 
-}
-@media (max-width:640px){
 /* Case studies: the names first, then the picture, then the story. The section fits one screen (Akshay, 25 Dec 2026): the link to all
    case studies stands beside the small title, the result stands in the picture beside the drawing, and the picture takes the height that is left. Measured with
    Safari's bars showing (svh), so the card ends inside the screen before anyone scrolls */
@@ -152,8 +143,8 @@ html .B .ins .inp>a:active{background:#F1F6FF}
 }
 @keyframes mw-fill{0%{clip-path:inset(100% 0 0)}45%,60%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
 @keyframes mw-stay{0%{clip-path:inset(100% 0 0)}45%,100%{clip-path:inset(0)}}
-@media (max-width:640px),(min-width:641px) and (max-width:980px) and (max-height:500px){.ent.one[data-step="3"] .mwx i svg{rotate:180deg}}
 @media (max-width:640px){
+.ent.one[data-step="3"] .mwx i svg{rotate:180deg}
 html .B .sta .stk .tr2 li{border-color:rgba(255,255,255,.4)}
 }
 /* narrow phones: a little less room beside the words, so a headline keeps its two lines */

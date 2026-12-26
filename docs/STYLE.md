@@ -317,8 +317,6 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Motion while scrolling (the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.
 - **Footer:** the large wordmark runs off the lower edge as on desktop; "All rights reserved." has its own line, with the office directly after it; 20px under the links, 12px between the lines, 40px above the wordmark.
-- **The scrolled header is solid,** white or `#0B1120`, never see-through glass (Akshay, 26 Dec 2026: on an iPhone the page's text showed above it, behind the clock and the battery). iOS continues a fixed header up there only if it
-  has a plain background colour and no `backdrop-filter`. The same holds for any other bar that touches the top of the screen. `tests/header.spec.ts` measures it.
 - **The end of the page, at every size** (Akshay, 26 Dec 2026: pulled further, the page showed empty white space under the footer): the footer and its wordmark settle into the footer's base colour over the last 96px, `#EDF3FF`, dark `#0D1529`,
   and while the footer is in view `html` and `body` have that colour too, so the bounce continues the footer. Safari takes the body's plain colour first, Chrome the one of `html`. At the top the page keeps its own colour.
 - **How to move things:** animate only position and opacity (`transform`, `opacity`); the thin fill of a letter is the one exception. A choice never changes the height of the page. Never size anything from the
@@ -401,20 +399,6 @@ The script moves the page's own parts, never copies them. A new section is added
 
 `ds/st-lock.css` loads on every page. The page never moves sideways. Two-finger zoom stays on, because people with weak eyesight need it, and the layout holds while zoomed.
 A double tap and a tap into a form field no longer zoom the page: form fields are 16px or larger at 980px and below. Bars that float over the page hide while it is zoomed (`html.zoomed`, `js/site/site.js`).
-
-## Phones held sideways and foldables
-
-A phone held sideways is wide and low (641 to 980px wide, at most 500px high). It gets a layout of its own, also when the phone is turned while the page is open (Akshay, 26 Dec 2026: "It is like text one below the other and boxes one below the other"). `ds/st-low.css` loads on every page; the homepage's part is `css/pages/homepage/14-low.css`.
-
-- **Side by side, never a stack.** The headline stands on the left, and what belongs to it on the right: the card, the swipe cards, the papers, the picture beside its story.
-- **Parts of the same kind are tabs in one row** or cards to swipe: the four MOVE steps, the three startup offers. When all names can be seen, no button names the next one.
-- **The banner fits the screen, with its button,** also at 667 by 325.
-- **The header is 52px high.** Chapters and Get in touch stand in it, so nothing floats over the page. Only the way to the next page comes up from below.
-- **Nothing stands under the camera.** The page's side is `--side`: 40px, or the camera's edge when that is wider. The background runs to both edges of the screen.
-- **The space around a section stays the same** as on every other screen.
-- **An opened foldable** (nearly square) has the tablet layout. Who we are takes the height of its words, and the button to the next page stands beside the Chapters bar, never on top of it.
-
-`tests/sideways.spec.ts` measures this on every page.
 
 ## The inner page, section by section
 

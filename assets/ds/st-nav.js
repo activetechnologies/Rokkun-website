@@ -7,8 +7,6 @@ const T=(h.classList.contains('rk-deep')?'':'.none ')+'.hd:not(.sc):not(.op)',s=
 (()=>{const T='.rk-gt.rk-gt.rk-gt.rk-gt,.btn.btn.btn.btn',O=(document.getElementById('rk-hd')?.classList.contains('rk-deep')?'':'.none ')+'.hd:not(.sc):not(.op) .rk-gt.rk-gt.rk-gt.rk-gt:not(:hover):not(:focus-visible)',add=()=>{const h=document.getElementById('rk-hd'),r=h&&h.shadowRoot;if(!r)return false;const s=document.createElement('style');s.textContent=`:is(${T}),:is(${T}):is(:hover,:focus-visible){background:linear-gradient(112deg,#1D4CD0,#3565F2)!important}:is(${T}) :is(i,b){background:#fff!important;color:#2456DE!important}:is(${T}):is(:hover,:focus-visible) .btn-lb.btn-lb.btn-lb{color:#143DB2!important}:is(${T}):is(:hover,:focus-visible) :is(i,b){background:#2456DE!important;color:#fff!important}${O}{background:#fff!important}${O} .btn-lb.btn-lb.btn-lb{color:#143DB2!important}${O} :is(i,b){background:#2456DE!important;color:#fff!important}.mb.mb.mb[aria-expanded=true]{background:#2456DE!important;border-color:#2456DE!important}`;r.append(s);return true};let n=0;const go=()=>{if(!add()&&n++<120)requestAnimationFrame(go)};go()})();
 /* the menu's finish: added inside the shared menu, which keeps its styles apart from the page */(()=>{const CSS=`
 :host{--sky:#F1F6FF;--sky2:#E6EFFF;--mut:#56627A;--B:linear-gradient(90deg,#1D4CD0,#386AF8)}
-/* the scrolled header is solid: glass lets the page show above it, behind the clock of an iPhone (st-theme.css) */
-.hd.hd.sc{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* header: a blue line under the open item */
 .pill{display:none}.mk{height:3px;bottom:-15px;background:var(--B)}.tr{transition:color .25s!important}.hd.op .tr:is(:hover,[aria-expanded=true]){color:#143DB2}.hd.op .tr:is(:hover,[aria-expanded=true]) svg{color:#143DB2}
 /* panel */
@@ -70,6 +68,3 @@ s.textContent=`${B} .btn-lb.btn-lb::after{background:linear-gradient(90deg,#1D4C
 r.querySelectorAll('.tr').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()))};go();
 /* shown inside a frame, the page takes the arrow keys as soon as the pointer is on it */
 if(window!==window.top)document.addEventListener('pointerover',()=>{if(!document.hasFocus())window.focus()},{once:true})})();
-/* a phone held sideways: a slimmer header, clear of the camera (its height on the page: st-low.css). Every other screen: clear of the camera only */
-(()=>{let n=0;const go=()=>{const h=document.getElementById('rk-hd'),r=h&&h.shadowRoot;if(!r||!r.querySelector('.hd')){if(n++<120)requestAnimationFrame(go);return}
-const s=document.createElement('style');s.textContent=`@media (min-width:641px) and (max-width:980px) and (max-height:500px){:host{--hd:52px}.hi.hi.hi{padding-inline:max(40px,env(safe-area-inset-left),env(safe-area-inset-right))}.logo.logo svg{width:124px}.mb.mb{width:40px;height:40px}}`;r.append(s)};go()})();
