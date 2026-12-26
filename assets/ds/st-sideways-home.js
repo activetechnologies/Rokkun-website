@@ -1,12 +1,12 @@
 /* The homepage on a phone held sideways: what CSS alone cannot do. Sideways.tsx fetches this file the first time the phone is held that way, never on another screen.
-   Styles: sideways-home.css. It adds its own names (.now, data-side) and never touches those of the upright page. */
+   Styles: st-sideways-home.css. It adds its own names (.now, --k) and never touches those of the upright page. */
 (() => {
   const low = matchMedia('(min-width:641px) and (max-width:980px) and (max-height:500px) and (hover:none)'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* For enterprises: the four steps are tabs */
   const ent = document.querySelector('.ent'), steps = [...ent.querySelectorAll('.mwc>li')], tabs = [...ent.querySelectorAll('.mwn button')];
   const show = k => {
-    ent.style.setProperty('--k', k); ent.dataset.side = k;
+    ent.style.setProperty('--k', k);
     tabs.forEach((t, i) => t.setAttribute('aria-current', i === k)); steps.forEach((s, i) => s.classList.toggle('now', i === k));
   };
   tabs.forEach((t, k) => t.addEventListener('click', () => {

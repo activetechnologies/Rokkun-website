@@ -10,8 +10,8 @@ const FETCH = (src: string) => `(function(){var q=matchMedia('${LOW}'),h=documen
 export default function Sideways() {
   return (
     <>
-      <Head><link rel="stylesheet" href={asset('ds/sideways-home.css')} media={LOW} /></Head>
-      <script dangerouslySetInnerHTML={{ __html: FETCH(asset('ds/sideways-home.js')) }} />
+      <Head><link rel="stylesheet" href={asset('ds/st-sideways-home.css')} media={LOW} /></Head>
+      <script dangerouslySetInnerHTML={{ __html: FETCH(asset('ds/st-sideways-home.js')) }} />
     </>
   );
 }

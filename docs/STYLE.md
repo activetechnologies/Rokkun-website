@@ -407,7 +407,7 @@ A double tap and a tap into a form field no longer zoom the page: form fields ar
 
 A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The other pages follow once Akshay has approved it.
 
-- **Files of its own, never the main ones.** `ds/sideways-home.css` and `ds/sideways-home.js`, loaded by `Sideways.tsx`. The stylesheet applies to that screen only, the script is fetched only when the phone is held that way. No other file gets a rule for this screen, and these two never change another one.
+- **Files of its own, never the main ones.** `ds/st-sideways-home.css` and `ds/st-sideways-home.js`, loaded by `Sideways.tsx`. The stylesheet applies to that screen only, the script is fetched only when the phone is held that way. No other file gets a rule for this screen, and these two never change another one.
 - **A headline across the page, then one working part** under it: whole parts beside each other, never a headline in a narrow column and never boxes one below the other. The working part fits one screen.
 - **Choices are tabs in one row on top of their panel:** the four MOVE steps with their large letter, the three startup offers. The three cases keep their choices under the story.
 - **Nothing is cut at the edge:** the reasons stand two and two, the papers three in a row.
