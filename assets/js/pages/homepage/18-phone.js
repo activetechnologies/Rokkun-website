@@ -102,7 +102,7 @@
   }
 
   /* Entrances. Every headline comes up word by word, then its lead line and link; rows and cards follow as they are reached.
-     Each plays once. What follows the scroll itself is in the CSS (animation-timeline), so the browser can run it on its own */
+     Each plays once. Except for the banner, what follows the scroll itself is in the CSS (animation-timeline), so the browser can run it on its own */
   if (phone.matches && !calm && 'IntersectionObserver' in window) {
     const main = document.querySelector('main'), all = q => [...main.querySelectorAll(q)];
     const words = h => { const out = [], walk = n => [...n.childNodes].forEach(c => {
