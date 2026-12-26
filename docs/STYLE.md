@@ -239,6 +239,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Enquiry form (`AskForm.tsx`, `ds/st-ask.css`, `ds/st-ask.js`):** one question written for the page, in 16px Inter 500, and one large field with an example; then what our AI understood, one question back with answers to tap, and name, work email and phone (optional). Never a longer form: place and time come from the connection
   ([CONTACT-FORM.md](CONTACT-FORM.md)). It stands at the end of a guide, in the next step of the For enterprises and For tech startups pages, and on phones in a drawer.
   *The drawer* opens from Get in touch beside Chapters, on every page where that button is about contact: title "Get in touch", one sentence, the form, and its button across the full width. It stands on top of the keyboard, and what is typed stays when it is closed.
+  Under the first question stands one text link, "Message us on WhatsApp" (Akshay, 26 Dec 2026). It goes once someone gives their details, and it is only in this drawer, never in the card on a computer.
 - **Menu (`ds/st-menu.js`):** the same words in every menu, with one small picture per box. For enterprises: the four letters of
   Rokkun MOVE, 44px so they stay quiet, light to strong; they fill from the bottom when the menu opens and up to the step you point at. The box of
   each menu carries a picture of flat blocks in blues with one yellow part, which builds itself on opening and on hover. Links stand in cells between
