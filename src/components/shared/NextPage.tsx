@@ -1,5 +1,5 @@
 /**
- * The next page, on phones and upright tablets: a row that rises out of the chapter bar near the end of a page, or when someone races down
+ * The next page, on phones and upright tablets: a row that rises out of the chapter bar once 60% of the page has been seen, or when someone races down
  * (docs/STYLE.md, "Next page"). It waits in a <template>; assets/ds/st-next.js puts it into the page's bar. A page without a bar has none.
  * Which page comes next: src/config/next-page.ts.
  */

@@ -1,4 +1,4 @@
-/** Phones and upright tablets: the next page rises out of the chapter bar near the end of a page or on a race down, and goes when the reader turns back up (docs/STYLE.md, "Next page"). */
+/** Phones and upright tablets: the next page rises out of the chapter bar once 60% of the page has been seen or on a race down, and goes when the reader turns back up (docs/STYLE.md, "Next page"). */
 import { expect, test, type Page } from '@playwright/test';
 import { pages } from './pages';
 
@@ -66,6 +66,14 @@ test.describe('on a long page', () => {
     expect(await places()).toEqual(before);
     await scroll(page, -120, 6);
     await expect(page.locator(ROW)).toHaveCount(0);
+  });
+  test('it comes when 60% of the page has been seen, not before', async ({ page }) => {
+    await start(page);
+    const to = (part: number) => page.evaluate(async (p) => { scrollTo({ top: (document.querySelector('footer')!.getBoundingClientRect().top + scrollY) * p - innerHeight, behavior: 'instant' }); await new Promise((r) => { setTimeout(r, 100); }); }, part);
+    await to(0.57);
+    await expect(page.locator(ROW)).toHaveCount(0);
+    await to(0.62);
+    await expect(page.locator(ROW)).toBeVisible();
   });
   test('reading speed does not', async ({ page }) => {
     await start(page);

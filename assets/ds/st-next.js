@@ -1,5 +1,5 @@
 /* The next page, on phones and upright tablets (docs/STYLE.md, "Next page"; components/shared/NextPage.tsx).
-   The row rises out of the chapter bar when the end of the page is near, or when a finger races down the page. It goes when the reader turns back up.
+   The row rises out of the chapter bar once 60% of the page has been seen, or when a finger races down the page. It goes when the reader turns back up.
    Chapters and Get in touch keep their place, so nothing changes under a thumb. */
 (() => {
   'use strict';
@@ -12,7 +12,7 @@
   links.forEach(a => { if (a !== pick) a.remove(); });
   bar.prepend(row);
 
-  const FAST = 2.5, WITHIN = 1000, BACK = 48; /* screens passed within this many ms; px up until the row goes */
+  const FAST = 2.5, WITHIN = 1000, SEEN = .6, BACK = 48, ON = 16; /* screens passed within this many ms; how much of the page, footer left out; px up until the row goes, px down until it is back */
   let on = false, due = 0, last = scrollY, turn = last, down = false, raced = false, free = false, trail = [];
   const set = v => { if (v !== on) { on = v; row.classList.toggle('on', on); row.inert = !on; } };
   const sync = () => {
@@ -25,7 +25,8 @@
     if (!down) { if (turn - y > BACK) { raced = false; set(false); } return; }
     trail.push([now, y]); while (now - trail[0][0] > WITHIN) trail.shift();
     if (free && y - trail[0][1] > innerHeight * FAST) raced = true;
-    set(raced || (!!foot && foot.getBoundingClientRect().top < innerHeight * 1.5));
+    const past = !!foot && y + innerHeight >= (foot.getBoundingClientRect().top + scrollY) * SEEN;
+    if (raced || !past || y - turn > ON) set(raced || past);
   };
   /* only the reader's own scrolling can race: a jump to a chapter does not */
   const hand = e => { free = !e.target.closest('.rk-pop,.sh,.dk,.abd,.pk-dock'); trail = []; };
