@@ -45,7 +45,10 @@ html.v-d body #contact .gd-enq:not(#_) .gd-err{font-weight:500}}
 .ask-pop .ask-t{transition:opacity .25s .45s,visibility 0s .45s}
 .ask-pop.keys:not(#_) .ask-t{position:absolute;left:20px;right:20px;opacity:0;visibility:hidden;transition:opacity .08s,visibility 0s .08s}
 .ask-pop.keys:not(#_) .ask-w{display:none}
-:is(.ask-pop.keys,.typing .gd-enq):not(#_) textarea:not(.gd-hp){height:clamp(72px,100vh - var(--rk-kb,45vh) - 210px,172px);height:clamp(72px,100dvh - var(--rk-kb,45vh) - 210px,172px);min-height:0}
+:is(.ask-pop.keys,.typing .gd-enq):not(#_) textarea:not(.gd-hp){height:clamp(72px,var(--rk-see,44vh) - 210px,172px);min-height:0}
+/* a little closer together: name, email, phone and the button all stand above the keyboard of an iPhone */
+.ask-pop.keys:not(#_) .gd-fs{gap:8px}
+.ask-pop.keys:not(#_) .gd-fs label{margin-bottom:4px}
 .ask-pop .gd-enq :is(p,h3){margin:0}
 .ask-pop .gd-enq .gd-n{margin-top:16px;font-size:13px}
 .ask-pop .gd-enq :is(.gd-err:not(:empty),.gd-chip){margin-top:12px}

@@ -34,11 +34,12 @@
  .rk-pop-f .btn{order:0;flex:1 1 100%;margin:0;justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){.rk-pop-p,.rk-pop.on .rk-pop-p,.rk-pop-s{transition:none}}
-/* A field is being filled in (st-type.js): the drawer fills the screen from the top, so that field and button stand above the keyboard, which covers --rk-kb */
+/* A field is being filled in (st-type.js): the drawer fills the screen from the top. What scrolls is as high as the part that can be seen above the keyboard (--rk-see),
+   less the bar (--rk-bar). It is measured from the top: a browser's own bars come and go with the keyboard and change where the screen ends */
 .rk-pop.keys:not(#_) .rk-pop-p{height:100%;max-height:none;border-radius:0}
 .rk-pop.keys:not(#_) .rk-pop-h{min-height:0;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:8px}
 .rk-pop.keys:not(#_) .rk-pop-x{margin-top:0;margin-bottom:0}
-.rk-pop.keys:not(#_) .rk-pop-b{margin-bottom:var(--rk-kb,45vh);padding-top:12px;padding-bottom:0}
-.rk-pop.keys:not(#_) [data-go]{position:sticky;bottom:0;z-index:1;margin-top:6px;padding:6px 0 12px;background:#fff}
+.rk-pop.keys:not(#_) .rk-pop-b{flex:none;height:calc(var(--rk-see,44vh) - var(--rk-bar,60px));max-height:calc(100% - var(--rk-bar,60px));box-sizing:border-box;padding-top:8px;padding-bottom:0}
+.rk-pop.keys:not(#_) [data-go]{position:sticky;bottom:0;z-index:1;margin-top:4px;padding:4px 0 8px;background:#fff}
 .rk-pop.keys:not(#_) [data-go] .btn:not(#_){margin:0}
 .rk-pop.keys:not(#_) :is([data-nokeys],.rk-pop-f){display:none}
