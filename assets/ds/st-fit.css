@@ -145,7 +145,7 @@ html body #software .sw-f:not(#_){padding-top:16px}
 html body #problem .dcl:not(#_){margin-top:16px}
 html body #offer .stb:not(#_) .stb-t button{min-height:64px;padding-block:12px}
 html body #offer .stb:not(#_) .stb-c{padding-block:20px}
-html body #offer .stb-n:not(#_){gap:4px;margin-top:16px}
+html body #offer .stb-n:not(#_){gap:16px;margin-top:20px}
 html body .rkh .rkh-c:not(#_){margin-top:24px;padding-block:16px}
 html body .rkh .rkh-c:not(#_) .rkh-pg{margin-bottom:12px}
 html body .rkh .rkh-c:not(#_) .rkh-two{margin-top:12px}

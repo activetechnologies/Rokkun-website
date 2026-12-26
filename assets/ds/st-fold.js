@@ -209,35 +209,70 @@
   });
 
   /* the arrow of a link never stands alone on a line */
-  $$('main a>[aria-hidden]:last-child').forEach(b => { const t = b.previousSibling; if (t && t.nodeType === 3 && !t.data.trim()) t.data = '\u00a0'; });
+  $$('main a>[aria-hidden]:last-child').forEach(b => { const t = b.previousSibling; if (t && t.nodeType === 3 && !t.data.trim() && !/flex/.test(getComputedStyle(b.parentElement).display)) t.data = '\u00a0'; });
 
-  /* ---- a choice never changes the height of the page: every panel is as tall as the tallest ---- */
+  /* ---- a choice takes the room it needs: no empty space under a short one, and no jump ----
+     What was tapped stays under the finger, what stands above the panel stays where it is, and what follows glides to its new place (Akshay, 26 Dec 2026).
+     The page's own script only changes the panel, at once or a moment later. Rows that open have their own file, st-rows.js. */
+  const GLIDE = 'cubic-bezier(.25,.2,.15,1)';
+  let tap = null, moving = [];
+  const rest = () => { moving.forEach(f => f()); moving = []; };
+  const spot = x => { const r = x.getBoundingClientRect(); return { y: r.top + scrollY, h: r.height }; };
+  const look = sec => {
+    const after = []; for (let e = sec; e && e !== document.body; e = e.parentElement) for (let n = e.nextElementSibling; n; n = n.nextElementSibling) if (n.getClientRects().length && !/fixed|sticky/.test(getComputedStyle(n).position)) after.push(n);
+    return new Map([sec, ...$$('*', sec).filter(x => !x.closest('svg *,.rk-pop,.sf-sw *')), ...after].map(x => [x, spot(x)]));
+  };
+  function glide(was, d, gone) {
+    const time = { duration: Math.round(Math.min(640, 480 + Math.abs(gone) * .3)), easing: GLIDE, fill: 'backwards' }, now = new Map(), runs = [], undo = [];
+    was.forEach((z, x) => { if (x.isConnected) now.set(x, spot(x)); });
+    /* how far a part has moved on the screen: what was tapped has not */
+    const far = x => { const z = was.get(x), n = now.get(x); return z && n && z.h && n.h ? z.y - n.y + d : null; };
+    const base = x => { for (let p = x.parentElement; p; p = p.parentElement) if (now.has(p)) { const f = far(p); if (f !== null) return f; } return 0; };
+    const plan = []; /* everything is read first, then moved */
+    now.forEach((n, x) => {
+      const f = far(x); if (f === null || n.y - scrollY > innerHeight * 2) return;
+      const step = f - base(x), grown = n.h - was.get(x).h; if (Math.abs(step) <= .5 && Math.abs(grown) <= 1) return;
+      const s = getComputedStyle(x); if (s.display === 'inline') return;
+      const sheet = grown < -1 && x.children.length && s.overflow === 'visible' && (s.boxShadow !== 'none' || s.backgroundImage !== 'none' || !/, 0\)$/.test(s.backgroundColor));
+      plan.push({ x, step, grown, add: s.translate !== 'none', fixed: s.position === 'static', ratio: was.get(x).h / n.h,
+        paint: sheet && ['background-color', 'background-image', 'background-size', 'background-position', 'background-repeat', 'box-shadow'].map(k => `${k}:${s.getPropertyValue(k)}`).join(';') });
+    });
+    plan.forEach(({ x, step, grown, add, fixed, ratio, paint }) => {
+      const from = {}, to = {};
+      if (Math.abs(step) > .5) { from.translate = `0 ${step}px`; to.translate = '0 0'; }
+      if (grown > 1) { from.clipPath = `inset(-40px -40px ${grown}px)`; to.clipPath = 'inset(-40px -40px -40px)'; }
+      if (to.translate || to.clipPath) runs.push(x.animate([from, to], { ...time, composite: add ? 'add' : 'replace' }));
+      if (!paint) return;
+      /* a card or a coloured section that gets shorter: its colour stands on a sheet that shrinks with it */
+      const sheet = el('row-sheet'), had = x.getAttribute('style'); sheet.setAttribute('aria-hidden', 'true');
+      sheet.style.cssText = 'position:absolute!important;display:block;inset:0;z-index:-1;width:auto;height:auto;margin:0;pointer-events:none;transform-origin:50% 0;' + paint;
+      if (fixed) x.style.position = 'relative';
+      x.style.isolation = 'isolate'; ['background', 'box-shadow'].forEach(k => x.style.setProperty(k, 'none', 'important')); x.append(sheet);
+      undo.push(() => { sheet.remove(); if (had === null) x.removeAttribute('style'); else x.setAttribute('style', had); });
+      runs.push(sheet.animate([{ transform: `scaleY(${ratio})` }, { transform: 'none' }], time));
+    });
+    const mine = moving = [() => { runs.forEach(a => a.cancel()); undo.forEach(f => f()); }];
+    setTimeout(() => { if (moving === mine) rest(); }, time.duration + 20);
+  }
+  const watch = new ResizeObserver(() => {
+    if (!tap || performance.now() > tap.until) return;
+    const { sec, by, was } = tap, gone = was.get(sec).h - sec.offsetHeight; if (Math.abs(gone) < 1) return;
+    rest();
+    const d = by.getClientRects().length ? spot(by).y - was.get(by).y : 0;
+    if (Math.abs(d) > .5) scrollBy({ top: d, behavior: 'instant' });
+    tap.was = look(sec); if (!calm) glide(was, d, gone);
+  });
+  $$('main section').filter(s => !s.parentElement.closest('section')).forEach(s => watch.observe(s));
+  document.addEventListener('click', e => {
+    const by = e.target.closest && e.target.closest('main button'); tap = null;
+    if (!by || by.closest('.rk-pop') || by.matches('[aria-expanded],[aria-haspopup]')) return;
+    let sec = by.closest('section'); while (sec && sec.parentElement.closest('section')) sec = sec.parentElement.closest('section');
+    if (sec) { rest(); tap = { sec, by, was: look(sec), until: performance.now() + 700 }; }
+  }, true);
+
+  /* the short texts of a list of rows take the same room */
   function level() {
     evens.forEach(ts => { ts.forEach(t => t.style.removeProperty('--even')); const h = Math.max(...ts.map(t => t.scrollHeight)); ts.forEach(t => t.style.setProperty('--even', h + 'px')); });
-    // tabs that name their panels
-    const sets = new Map();
-    $$('main [role=tab][aria-controls]').forEach(t => {
-      const p = document.getElementById(t.getAttribute('aria-controls')); if (!p || p.closest('.rk-pop')) return;
-      if (!sets.has(p.parentElement)) sets.set(p.parentElement, new Set()); sets.get(p.parentElement).add(p);
-    });
-    sets.forEach(set => {
-      const ps = [...set]; if (ps.length < 2) return; ps.forEach(p => { p.style.minHeight = ''; });
-      const on = ps.find(p => p.offsetHeight); if (!on) return; const look = getComputedStyle(on).display;
-      const put = (p, d) => p.style.setProperty('display', d, 'important');
-      ps.forEach(p => put(p, 'none')); let top = 0;
-      ps.forEach(p => { put(p, look); top = Math.max(top, p.offsetHeight); put(p, 'none'); });
-      ps.forEach(p => { p.style.removeProperty('display'); p.style.minHeight = top + 'px'; });
-    });
-    // one panel whose words change: each choice is tried once, before anyone reaches the section
-    ['#start .rk-sw', '#stage .sg-tr', '#people .rk-sw', '#scope .rc8-tb', '#ai .vs5-sg', '#offices .ct-tabs', '#grow .cr-fy-tk', '#hood .uh2-box'].forEach(q => {
-      const box = $(q), sec = box && box.closest('section'); if (!sec) return; sec.style.minHeight = '';
-      const bs = $$('button', box).filter(b => b.offsetWidth), y = scrollY; if (bs.length < 2 || sec.getBoundingClientRect().top < innerHeight) return;
-      const now = Math.max(0, bs.findIndex(b => b.matches('[aria-selected=true],[aria-checked=true],[aria-pressed=true],.on'))); let top = 0;
-      [...bs, bs[now]].forEach(b => { b.click(); top = Math.max(top, sec.offsetHeight); });
-      sec.style.minHeight = top + 'px'; if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
-    });
-    // the rehearsal of Modernise plays its runs: the first one is the tallest
-    const run = $('#scope .rc8'); if (run) { run.style.minHeight = ''; run.style.minHeight = run.offsetHeight + 'px'; }
   }
   let wide = innerWidth; const settle = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(level);
   if (document.readyState === 'complete') settle(); else addEventListener('load', settle);

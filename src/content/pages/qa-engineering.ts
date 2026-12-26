@@ -225,8 +225,6 @@ export const content = {
       s10: "/10",
       iSO900127001: "ISO 9001 · 27001",
       certifiedForQualityAnd: "Certified for quality and information security",
-      checkedAgainst: "Checked against",
-      yourNextRelease: "Your next release",
     },
     faq: {
       questionsLeadersAsk: "Questions leaders ask",

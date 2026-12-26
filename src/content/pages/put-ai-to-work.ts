@@ -361,7 +361,7 @@ export const content = {
       theDataIsntReady: "The data isn't ready yet (start with",
       prepareYourDataAnd: "Prepare your data and systems",
       theresNoUseCase: "There's no use case or baseline yet (start with",
-      aIStrategy: "AI Strategy",
+      aIStrategy: "AI strategy",
       stillHaveAQuestion: "Still have a question? Ask a specialist",
       howLongDoesA: "How long does a pilot take?",
       fromAFewWeeks: "From a few weeks to a few months, depending on the scope: the use case, how many systems it touches and how many cases it handles. We agree the length, with the targets, before the build starts. A small group who do the work today take part; more teams join in Run and scale.",

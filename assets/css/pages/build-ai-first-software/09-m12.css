@@ -1001,7 +1001,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .vs5-sg button{position:relative;z-index:1;min-height:40px;padding:0 4px;border-radius:6px;font:500 13px/1.2 var(--in);color:var(--mu2);transition:color .3s var(--ease)}
 .vs5-sg button[aria-selected=true]{color:var(--ink)}
 .vs5-sg>i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:6px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.08);transform:translateX(calc(var(--k,0)*100%));transition:transform .45s var(--ease)}
-.vs5-sg>i::after{content:"";position:absolute;left:2px;right:2px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}
+.vs5-sg>i::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}
 .vs5-hd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;padding-bottom:8px;border-bottom:1px solid var(--hl)}
 .vs5-hd span{font:500 13px/1.3 var(--in);color:var(--mu2)}
 .vs5-hd span+span{color:#143DB2}

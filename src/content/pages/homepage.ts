@@ -62,7 +62,7 @@ export const content = {
       youGet: "You get",
       aBoardReadyInvestment: "A board-ready business case",
       aCostedStagedRoadmap: "A costed, staged roadmap",
-      seeAIStrategy: "See AI Strategy",
+      seeAIStrategy: "See AI strategy",
       getYourDataAnd: "Get your data and systems ready.",
       aGovernedDataPlatform: "A governed data platform",
       aBaselineReportBefore: "A baseline before AI is live",
