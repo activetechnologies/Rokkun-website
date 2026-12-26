@@ -114,6 +114,37 @@ test('cards to swipe say where you are', async ({ browser }) => {
   await context.close();
 });
 
+/* Akshay, 26 Dec 2026: the shadow of the cards ended in a straight line behind "1 of 4" and the arrows, as if two sections met there */
+const swipes = ['/tech-startups/ai-engineering', '/tech-startups/cybersecurity-and-ai-security', '/ai-first-software/build', '/ai-first-software/modernise', '/digital-twins/physical-assets', '/digital-twins/operations', '/industries/education', '/about/our-story', '/about/life-at-rokkun'];
+for (const path of swipes) for (const colorScheme of ['light', 'dark'] as const) {
+  test(`${path}, ${colorScheme}: the row under the swipe cards stands on one plain background`, async ({ browser }) => {
+    for (const width of [390, 820]) {
+      const context = await browser.newContext({ ...phone, viewport: { width, height: 844 }, colorScheme, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await ready(page, path);
+      const rows = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.sf-nav')].filter((n) => n.offsetHeight).map((n) => {
+        const list = n.previousElementSibling as HTMLElement, end = list.getBoundingClientRect().bottom, top = n.getBoundingClientRect().top;
+        let shadow = 0;
+        for (const e of list.querySelectorAll('*')) for (const one of getComputedStyle(e).boxShadow.split(/,(?![^(]*\))/)) {
+          if (one === 'none' || one.includes('inset')) continue;
+          const [, y, blur, spread] = one.replace(/rgba?\([^)]*\)/, '').match(/-?[\d.]+px/g)!.map(parseFloat);
+          shadow = Math.max(shadow, e.getBoundingClientRect().bottom + y + blur + spread - end);
+        }
+        const cards = Math.max(...[...list.children].map((c) => c.getBoundingClientRect().bottom));
+        return { row: list.className, shadow: Math.round(shadow), overlap: Math.round(end - top), room: Math.round(top - cards), solid: [...n.querySelectorAll('button')].every((b) => getComputedStyle(b).opacity === '1') };
+      }));
+      if (width === 390) expect(rows.length).toBeGreaterThan(0); // on tablets some of these rows stand side by side
+      for (const r of rows) {
+        expect(r.shadow, `${r.row} at ${width}px: the shadow is cut off`).toBeLessThanOrEqual(0);
+        expect(r.overlap, `${r.row} at ${width}px: the arrows stand on the row of cards`).toBeLessThanOrEqual(0);
+        expect(r.room, `${r.row} at ${width}px: room between the cards and the arrows`).toBeGreaterThanOrEqual(24);
+        expect(r.solid, `${r.row} at ${width}px: an arrow lets the background through`).toBe(true);
+      }
+      await context.close();
+    }
+  });
+}
+
 test('a sideways swipe turns tabs, steps and boxes, and stops at the ends; an up or down swipe does not', async ({ browser }) => {
   const context = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
   const page = await context.newPage(), cdp = await context.newCDPSession(page);

@@ -79,11 +79,17 @@ html .sf-pop .rk-pop-x::before,html .sf-pop .rk-pop-x::after{background:#143DB2}
 .sfon .sf-sw:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
 .sfon .sf-sw>*{position:relative!important;top:auto!important;flex:0 0 min(calc(100% - 28px),340px)!important;width:auto;min-width:0;min-height:0!important;margin:0!important;transform:none!important;opacity:1!important;scroll-snap-align:start}
 .sfon .sf-sw>*::after{opacity:0!important}
-.sfon .sf-nav{display:flex;align-items:center;gap:8px;margin-top:-8px}
+/* the shadow of a card ends inside the row: 12 + 20 - 10 is less than the 28px under the cards. A longer one is cut in a straight line behind "1 of 4" */
+.sfon .sf-sw:is(.stk,.wg-stk,.ms6-stk,.tn5,.hv,.la-care)>*{box-shadow:0 0 0 1px rgba(23,44,80,.08),0 12px 20px -10px rgba(23,44,80,.16)!important}
+.sfon .sf-nav{display:flex;align-items:center;gap:8px;margin-top:0}
 .sfon .sf-nav span{flex:1;font:500 13px/1 Inter,Arial,sans-serif;color:#56627A;font-variant-numeric:tabular-nums}
-.sfon .sf-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:#EAF0FF;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .3s}
-.sfon .sf-nav button:disabled{opacity:.4}
-.sfon .sf-nav svg{width:16px;height:16px;fill:none;stroke:#143DB2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sfon .sf-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:#EAF0FF;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* the square stays solid, so nothing behind it shows through; only its arrow fades */
+.sfon .sf-nav button:disabled{opacity:1;cursor:default}
+.sfon .sf-nav button:disabled svg{opacity:.35}
+.sfon #care .sf-nav button{background:#fff}
+.sfon .sf-cl+.sf-nav{margin-bottom:24px}
+.sfon .sf-nav svg{transition:opacity .3s;width:16px;height:16px;fill:none;stroke:#143DB2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* the chapter bar of a page with one layout is for phones only */
 .sf-dock{display:none}
