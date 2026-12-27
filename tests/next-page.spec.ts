@@ -328,6 +328,8 @@ test.describe('the server behind it', () => {
     expect((await guide('law firm')).ids[0]).toBe('industry-legal');
     claude({ need: needOf('run-and-scale') });
     expect((await guide('we lose hours typing invoices into SAP')).ids[0], 'nothing bears it out').toBe('put-ai-to-work');
+    claude({ need: needOf('run-and-scale') });
+    expect((await guide('our AI bill grows every month')).ids[0], '"AI" alone says too little to overrule Claude').toBe('run-and-scale');
     claude({ need: 'New custom software for a company' });
     expect((await guide('website development')).ids[0]).toBe('product-engineering');
     claude({ need: needOf('digital-twin-physical-assets'), industry: 'Manufacturing' });
@@ -335,12 +337,14 @@ test.describe('the server behind it', () => {
   });
   test('one word is a topic, also when Claude calls it a question that nothing answers, or not for us', async () => {
     for (const o of [{ asks: 'question', gap: true }, { kind: 'other' }]) for (const [word, id] of [['contact', 'contact'], ['white papers', 'white-papers'], ['data engineering', 'data-engineering']]) { claude(o); expect((await guide(word)).ids[0], word).toBe(id); }
+    claude({ asks: 'question', gap: true }); expect((await guide('who are you')).ids[0]).toBe('our-story');
     claude({ kind: 'other', answer: 'Hello.' }); expect((await guide('asdfgh')).body).toMatchObject({ answer: '', pages: [] });
   });
   test('who are you, where is your office: Claude gets the page that says it, and the company facts as a section', async () => {
     from('founded in 2008', 'In Bengaluru, London and Fremont.');
     expect((await guide('who are you')).ids).toEqual(['our-story']);
     expect((asked.sections as Sent[]).some((x) => x.heading === 'Company facts')).toBe(true);
+    from('Phone', 'Call +91 98868 73001.'); expect((await guide('what is your phone number')).ids).toEqual(['contact']);
     claude({ asks: 'topic', gap: true }); expect((await guide('ONICX')).ids).toContain('ai-strategy');
   });
   test('a guide for one market comes after the general page, and higher for a visitor who is there', async () => {
@@ -377,6 +381,7 @@ test.describe('the server behind it', () => {
       const all = (asked.sections as Sent[]).map((s) => s.text).join('\n').replace(/AED /g, 'AED\u00a0');
       expect(all, country).toContain(own); expect(all).not.toContain('₹'); expect(asked.note, 'nothing was converted').toBe('');
       expect((await guide(COST, { country, api: 'find' })).ids[0]).toBe(id);
+      expect((await guide(COST, { country })).ids[0], 'also when Claude has no answer').toBe(id);
     }
   });
   test('while typing: our own search, no AI, and half a word is enough', async () => {
