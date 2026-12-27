@@ -7,7 +7,7 @@ const GULF = new Set('AE SA OM QA KW BH'.split(' '));
 export const ofCountry = (c: string): Currency => (!c || c === 'IN' ? 'INR' : c === 'AU' ? 'AUD' : c === 'GB' ? 'GBP' : GULF.has(c) ? 'AED' : EURO.has(c) ? 'EUR' : 'USD');
 /** A currency or a country that the question names says more than where the visitor is. */
 const NAMED: [RegExp, Currency][] = [
-  [/a\$|\baud\b|australia|sydney|melbourne|brisbane/i, 'AUD'], [/£|\bgbp\b|\bpounds?\b|\b(uk|britain|england)\b/i, 'GBP'], [/€|\beuros?\b|\beur\b/i, 'EUR'],
+  [/a\$|\baud\b|australia|sydney|melbourne|brisbane/i, 'AUD'], [/£|\bgbp\b|\bpounds?\b|\b(uk|britain|england|london)\b/i, 'GBP'], [/€|\beuros?\b|\beur\b/i, 'EUR'],
   [/\baed\b|dirhams?|dubai|abu dhabi|\buae\b|emirates|saudi|riyadh|oman|muscat|\bgulf\b/i, 'AED'], [/\$|\busd\b|dollars?|\b(usa|united states)\b/i, 'USD'], [/₹|\binr\b|rupees?|lakhs?|crores?|\bindia\b/i, 'INR'],
 ];
 export const currencyFor = (text: string, country: string): Currency => NAMED.find(([re]) => re.test(text))?.[1] ?? ofCountry(country);
