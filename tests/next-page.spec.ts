@@ -254,8 +254,8 @@ test.describe('the server behind it', () => {
   type Answer = { ai: boolean; answer: string; pages: { path: string; title: string; kind: string }[] };
   /** The files of the last build, as the site's own server reads them. */
   const ASSETS = { fetch: async (r: Request) => new Response(readFileSync(new URL(`../out${new URL(r.url).pathname}`, import.meta.url))) };
-  const guide = async (text: unknown, { key = 'shared-key', country = 'IN', api = 'guide', check = undefined as unknown } = {}) => {
-    const body = JSON.stringify({ text, check });
+  const guide = async (text: unknown, { key = 'shared-key', country = 'IN', api = 'guide', check = undefined as unknown, answers = true } = {}) => {
+    const body = JSON.stringify({ text, check, answers });
     const r = await worker.fetch(new Request(`https://site.test/api/${api}`, { method: 'POST', body, headers: { Origin: 'https://site.test', 'Content-Type': 'application/json', 'Content-Length': String(body.length), 'X-Visitor-Place': encodeURIComponent(JSON.stringify({ country })) } }), { ASSETS, DESKMATE_URL: 'https://deskmate.test', DESKMATE_KEY: key, SITE_ENV: 'staging' } as Env);
     const b = (await r.json()) as Answer;
     return { status: r.status, body: b, ids: (b.pages ?? []).map((p) => pages.find((x) => x.path === p.path.split('#')[0])?.id) };
@@ -313,6 +313,13 @@ test.describe('the server behind it', () => {
     // no page of its own: the page the question is about, and never an address that is not ours
     for (const page of ['', '/gone', 'https://elsewhere.test']) { saved('We answer within a day.', page); const b = (await guide('digital twins, how fast do you answer?')).body; expect(b.answer).toBe('We answer within a day.'); expect(b.pages).toHaveLength(1); expect(b.pages[0].path).toMatch(/^\//); }
     for (const odd of [{ says: '' }, { says: 5 }, 'x', null]) { claude({ asks: 'question', saved: odd }); expect((await guide('do you build satellites')).body.answer).toBe(''); }
+  });
+  test('the drawer that rokkun.io has until the release still gets its one page, as before', async () => {
+    claude({ need: 'Machines and equipment: breakdowns, wear, maintenance' });
+    const old = await guide('the press stops every week', { answers: false });
+    expect(asked.message).toBe('I am looking for this: the press stops every week');
+    expect(old.body).toEqual({ ai: true, summary: '', page: { path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets' } });
+    away(); expect((await guide('we need penetration testing', { answers: false })).body).toMatchObject({ ai: false, page: { path: '/tech-startups/cybersecurity-and-ai-security' } });
   });
   test('nothing answers it: no guess and no half-fitting page, so the visitor gets Get in touch', async () => {
     claude({ asks: 'question', need: needOf('digital-twin-physical-assets'), gap: true, answer: 'Certainly.' });

@@ -18,6 +18,7 @@ import { papers } from '../src/content/pages/white-papers';
 import { routes } from '../src/config/routes';
 import { deskmate, type Env } from './deskmate';
 import { answer, pagesFor } from './guide';
+import { pageFor } from './guide-before';
 import { openJobs } from './jobs';
 import { ofCountry } from './prices';
 
@@ -84,12 +85,12 @@ async function pagesWhileTyping(request: Request, env: Env) {
   const text = line((body as Record<string, unknown> | null)?.text, 300);
   return reply({ pages: text.length < 2 ? [] : await pagesFor(text, env, countryOf(request)) });
 }
-/** What a visitor asked in "Ask our AI anything". `page` is for a page that was open before 27 Dec 2026. */
+/** What a visitor asked in "Ask our AI anything". The drawer that rokkun.io had before it does not send `answers`. */
 async function guide(body: Record<string, unknown>, env: Env, request: Request) {
   const text = line(body.text, 300);
   if (text.length < 2) return reply({ error: 'too_short' }, 400);
-  const r = await answer(text, env, countryOf(request), body.check === true);
-  return reply({ ...r, page: r.pages[0] ?? null });
+  if (body.answers !== true) return reply(await pageFor(text, env));
+  return reply(await answer(text, env, countryOf(request), body.check === true));
 }
 
 /** Whether a domain accepts mail, from public DNS. Only the domain is looked up, never the address. null when DNS does not answer in time. */

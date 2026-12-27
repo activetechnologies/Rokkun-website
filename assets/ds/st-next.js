@@ -75,7 +75,7 @@
     };
     const show = (...x) => { out.replaceChildren(...x); root.classList.toggle('found', !!out.querySelector('a')); };
     const others = pages => (pages || []).filter(p => p.path !== here).map(p => way(p.path, p.kind, p.title));
-    const post = async (url, text, ms) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(ms) }); return { r, j: await r.json() }; };
+    const post = async (url, text, ms) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, answers: true }), signal: AbortSignal.timeout(ms) }); return { r, j: await r.json() }; };
     field.addEventListener('input', () => {
       const text = field.value.trim(), mine = ++asked; clearTimeout(due);
       if (!text) { show(); return; }
