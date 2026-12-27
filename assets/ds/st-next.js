@@ -78,7 +78,7 @@
     };
     const show = (...x) => { out.replaceChildren(...x); root.classList.toggle('found', !!out.querySelector('a,.nxp-c')); };
     const others = pages => (pages || []).filter(p => p.path !== here).map(p => way(p.path, p.kind, p.title));
-    const post = async (url, text, ms) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, answers: true }), signal: AbortSignal.timeout(ms) }); return { r, j: await r.json() }; };
+    const post = async (url, text, ms) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(ms) }); return { r, j: await r.json() }; };
 
     /* the newest question stands first, on the edge of the field; the earlier ones follow to its right, as in the site's other swipe cards */
     const row = make('div', 'nxp-cs'), bar = line('', 'nxp-n'), mark = make('i'), all = make('button', 'nxp-all', W.all), cards = []; let at = 0;
