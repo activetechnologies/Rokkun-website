@@ -202,7 +202,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       <script src={asset('ds/st-rows.js')} />
       <script src={asset('js/site/site.js')} data-turned={asset('js/site/turned.js')} />
       {routeId === 'home' && <Sideways page="home" />}
-      {routeId === 'ai-strategy' && <Sideways page="move" />}
+      {phone && <Sideways page="move" />}
       <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>

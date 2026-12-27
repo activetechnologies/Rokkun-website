@@ -271,8 +271,8 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 Approved by Akshay on 27 December 2026. They hold for every new page, and for a page when it is changed.
 
 1. **Easy to tap.** On phones and tablets, everything you tap answers on at least 44 by 44px, and two areas never overlap. The look can stay smaller: `ds/st-tap.css` adds an empty layer around it. A link inside a sentence keeps the height of its line, and source numbers in guides end where the next one starts. `tests/tap-size.spec.ts` measures it.
-2. **Seven choices at most** in one group seen at once. A longer list is split into named groups, or the rest goes in a drawer. The technologies of a page stand in named groups of three areas at most (`ToolStack.tsx`). Lists people look through, such as the questions and the guides, are exempt.
-3. **Ten sections at most** between the banner and the next step. A new section replaces or joins an old one. Guides and legal pages are exempt. `tests/tap-size.spec.ts` counts them.
+2. **Seven choices at most** in one group seen at once. A longer list is split into named groups, or the rest goes in a drawer. On a new page the technologies stand in named groups of three areas at most (`ToolStack.tsx`, as on Cybersecurity). Product and software, AI, data and DevOps engineering keep their own Technologies section (Akshay, 27 December 2026). Lists people look through, such as the questions and the guides, are exempt.
+3. **Ten sections at most** between the banner and the next step. This holds for new pages (Akshay, 27 December 2026): Put AI to work and Product and software engineering keep their eleven sections. A new section replaces or joins an old one. Guides and legal pages are exempt. `tests/tap-size.spec.ts` counts them.
 4. **The strongest point first, the second strongest last,** in every list, row of cards and set of reasons. Steps keep their own order.
 5. **An answer within 0.4 seconds.** Every tap shows something at once. If our server needs longer, the button says what is happening.
 6. **Forms forgive.** They accept spaces and any way of writing a phone number, say how to fix a mistake, and keep what was typed until it is sent, in the visitor's own tab only.
@@ -447,6 +447,11 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - MOVE steps: the four sheets of the homepage. What we do: the large sheet and two small ones that trade places. Why Rokkun: the blue shape of the homepage.
   - The engagement: four questions side by side, standing on the one thing they lead to.
   - Phases: the names as a headline, the sample beside the words on one card.
+  - Signs to tick: the count on the left, the five signs on the right. What ready means: five large numbers, the evidence beside the words.
+  - A switch with a picture or a board (next use case, who runs it): the switch stands at the left, what it changes beside it. The demo and the first week live stand open beside each other, because both fit.
+  - Workflow steps and the trace: rows on the left, what the chosen row does on the right.
+  - Go live: the forty cases beside the words. The scorecard: five measures beside what must be true. The reviews: the map beside its list.
+  - The ONICX stack: each group is one band with its name on the left, so the whole stack is seen at once.
   - What each leader gets: one large answer over the row of people. Questions: the two lists of who we fit stand open beside each other.
   - No button names the next choice, because all choices are in view and a swipe goes on.
   - Chapters and Get in touch stand in the header. The next page comes out under the header as one thin row.
