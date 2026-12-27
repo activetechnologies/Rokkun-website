@@ -1,0 +1,352 @@
+/* About, Careers and Contact on a phone held sideways (docs/STYLE.md, "Phones held sideways"). Only Sideways.tsx links it, for a low, wide phone screen.
+   What they share with the industry pages and the guides: st-sideways-inner.css. The upright layout: css/pages/<page>/. */
+
+/* ---------------- a line with a link under a part ---------------- */
+#main#main#main :is(.hm-on,.os-more,.ts-foot,.la-ca-f){display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 24px;margin:16px 0 0!important;padding:0!important;border:0!important}
+#main#main#main :is(.hm-on>span,.ts-foot>p){max-width:none;margin:0}
+#main#main#main :is(.hm-on,.os-more,.ts-foot,.la-ca-f) .ab-lk{min-height:36px;margin:0}
+#main#main#main .hm-nt{margin-top:12px}
+#main#main#main .hm-say{margin-top:24px!important;font-size:20px}
+
+/* ================ How we work ================ */
+/* the habits: a stack of wide cards, the drawing beside the words */
+#main#main#main .hm-dk{margin-bottom:36px!important}
+#main#main#main .hm-dk>li{flex-direction:row;height:184px;min-height:0;padding:12px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .hm-dk .p{flex:0 0 38%;height:auto}
+#main#main#main .hm-dk svg{width:120px;height:120px}
+#main#main#main .hm-dk .t{padding:8px 12px 0 20px}
+#main#main#main .hm-dk h3{font-size:24px;line-height:1.15}
+#main#main#main .hm-dk .t>p{line-height:1.4}
+#main#main#main .hm-kc{margin-top:4px}
+/* Rokkun MOVE: the word on the left, the chosen letter's step on the right */
+#main#main#main .hm-sg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;height:236px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .hm-wd{align-items:start;padding:24px 16px 0 20px;border-right:1px solid var(--sw-line)}
+#main#main#main .hm-wd b{font-size:clamp(56px,9.4vw,84px)}
+#main#main#main .hm-wd button{padding-block:16px 0}
+#main#main#main .hm-wd span{margin-top:16px;padding-top:8px;font-size:13px;line-height:1.2}
+#main#main#main .hm-st article{display:flex;flex-direction:column;align-items:flex-start;max-width:none;height:236px;box-sizing:border-box;padding:16px 20px}
+#main#main#main .hm-st h3{margin-top:4px;font-size:22px;line-height:1.15;letter-spacing:-.03em}
+#main#main#main .hm-st .d{margin-top:8px;font-size:15px;line-height:1.4}
+#main#main#main .hm-st .btn{height:40px;min-height:0;margin-top:auto;padding:0 4px 0 16px}
+#main#main#main .hm-st .btn i{width:32px;height:32px}
+/* the ways to work: four names side by side; the open one is blue and answers under all of them */
+#main#main#main .hm-wl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;height:270px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .hm-wl article{position:static;margin:0;padding:0;background:none!important;box-shadow:none}
+#main#main#main .hm-wl article+article button{border-left:1px solid var(--sw-line)}
+#main#main#main .hm-wl article::before{display:none}
+#main#main#main .hm-wl h3{margin:0}
+#main#main#main .hm-wl h3>button{display:flex;align-items:flex-start;box-sizing:border-box;width:100%;height:76px;min-height:0;padding:10px 8px 4px 16px;border:0;border-bottom:1px solid var(--sw-line);font-size:17px;line-height:1.15;transition:background-color .3s}
+#main#main#main .hm-wl button>i{display:none}
+#main#main#main .hm-wl article.on button{background:var(--G)}
+#main#main#main .hm-wl article.on button :is(span,small){color:#fff}
+#main#main#main .hm-wl article.on button span{color:#fff}
+#main#main#main .hm-wl article>div{position:absolute;inset:76px 0 0;display:none}
+#main#main#main .hm-wl article.on>div{display:block;animation:sw-in .5s var(--E) backwards}
+#main#main#main .hm-wl article>div>div{display:flex;flex-direction:column;box-sizing:border-box;height:100%;padding:12px 20px 4px;opacity:1;transform:none}
+#main#main#main .hm-wl .b>div>p{font:500 17px/1.3 var(--sg);letter-spacing:-.02em}
+#main#main#main .hm-wl dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px;margin:10px 0 0}
+#main#main#main .hm-wl dl>div{padding:8px 0 0}
+#main#main#main .hm-wl dl>div dd,#main#main#main .hm-wl dl>div:first-child dd{margin-top:2px;font:400 14px/1.35 Inter,Arial,sans-serif;letter-spacing:0}
+#main#main#main .hm-wl .ab-lk{min-height:32px;margin:auto 0 0}
+/* the rhythm: the dial beside the chosen meeting */
+#main#main#main .hm-dl{grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 28px;height:264px;box-sizing:border-box;padding:16px 20px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .hm-dl .cp{grid-area:1/2;margin:0}
+#main#main#main .hm-dl .dl{grid-area:1/1/4/2;align-self:center;width:220px;margin:0}
+#main#main#main .hm-dl .nv{grid-area:2/2;align-self:center;margin-top:4px}
+#main#main#main .hm-dl .tx{grid-area:3/2;margin-top:4px}
+#main#main#main .hm-dl .tx p{font-size:15px;line-height:1.4}
+#main#main#main .hm-dl dl{margin-top:8px}
+#main#main#main .hm-dl dl>div{padding:6px 0;font-size:15px;line-height:1.35}
+#main#main#main .hm-dl dt{line-height:1.55}
+#main#main#main .hm-qt{display:flex;align-items:baseline;gap:8px 32px;margin-top:20px;padding-top:16px}
+#main#main#main .hm-qt p:first-child{flex:none;margin:0}
+/* the people: each pair in one row, what they do together beside it */
+#main#main#main .hm-cl{width:60%;margin:12px 0 4px}
+#main#main#main .hm-pr li:not(.sf-row){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;gap:0 20px;padding-bottom:8px}
+#main#main#main .hm-pr li>div b{box-sizing:border-box;height:52px;min-height:0;padding-block:4px;font-size:16px}
+#main#main#main .hm-pr li:not(.sf-row)>p{margin:0;font-size:14px;line-height:1.35}
+#main#main#main .hm-pr li.sf-row{margin-top:4px!important}
+#main#main#main .hm-pr .sf-row i{position:relative;inset:auto;margin:0}
+#main#main#main .hm-pn{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:12px;padding-top:16px;line-height:1.45}
+/* the checks: the change runs down the left, the open check on the right */
+#main#main#main .hm-ck{--l:44%;position:relative;height:266px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .hm-ck .hd{margin-left:var(--l);padding:14px 20px 12px;border-left:1px solid var(--sw-line)}
+#main#main#main .hm-ck .hd h3{margin-top:4px;font-size:18px}
+#main#main#main .hm-ck ol{position:absolute;inset:0 auto 0 0;width:var(--l);min-height:0!important;margin:0;padding:0}
+#main#main#main .hm-ck li{position:static;padding:0}
+#main#main#main .hm-ck li::before{display:none}
+#main#main#main .hm-ck li>button{box-sizing:border-box;height:38px;min-height:0;padding:0 16px;border-bottom:1px solid var(--sw-line)}
+#main#main#main .hm-ck li.on{background:none}
+#main#main#main .hm-ck li.on>button{background:var(--sw-tab)}
+#main#main#main .hm-ck li>.b{position:absolute;inset:83px auto 52px 100%;display:none;box-sizing:border-box;width:calc(100%*56/44);padding:16px 20px;border-left:1px solid var(--sw-line)}
+#main#main#main .hm-ck li.on>.b{display:block;animation:sw-in .4s var(--E) backwards}
+#main#main#main .hm-ck .b>div{padding:0}
+#main#main#main .hm-ck .b p{line-height:1.4}
+#main#main#main .hm-ck .b small{padding:8px 0 0}
+#main#main#main .hm-ck .ft{position:absolute;inset:auto 0 0 var(--l);box-sizing:border-box;height:52px;min-height:0;padding:4px 20px;border-left:1px solid var(--sw-line)}
+#main#main#main .hm-is{margin-top:16px}
+#main#main#main .hm-is>div{padding-block:12px}
+/* the handover: the rising steps beside the words of the chosen one */
+#main#main#main .hm-ow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto 1fr;gap:0 28px;height:248px}
+#main#main#main .hm-ow .k{grid-column:1/-1}
+#main#main#main .hm-ow .up{gap:4px;margin-top:8px}
+#main#main#main .hm-ow .up i{height:180px}
+#main#main#main .hm-ow .up span{margin-top:6px;font-size:13px;line-height:1.2}
+#main#main#main .hm-ow .pn{align-self:center;margin:0}
+#main#main#main .hm-ow .pn>div{align-self:center}
+#main#main#main .hm-ow .pn p{line-height:1.45}
+
+/* ================ Our story ================ */
+/* in numbers: the years large on blue, the other figures beside them */
+#main#main#main .sm-num{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px;height:268px}
+#main#main#main #numbers .rc-y{box-sizing:border-box;height:268px;padding:14px 20px 10px}
+#main#main#main #numbers .rc-top{padding-bottom:6px}
+#main#main#main #numbers .rc-big{margin-top:8px}
+#main#main#main #numbers .rc-big>span{font-size:60px;line-height:1}
+#main#main#main #numbers .rc-big em{font-size:18px;line-height:1.15}
+#main#main#main #numbers .rc-ru{margin-top:4px}
+#main#main#main #numbers .rc-ends span{font-size:12px}
+#main#main#main #numbers .rc-yl{margin-top:8px;padding-top:8px;font-size:14px;line-height:1.35}
+#main#main#main #numbers .abm-st{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:268px;box-sizing:border-box}
+#main#main#main #numbers .abm-st>li{grid-column:span 3;display:block;padding:12px 8px 8px 12px}
+#main#main#main #numbers .abm-st>li:nth-child(n+3){grid-column:span 2}
+#main#main#main #numbers .abm-st>li>span{display:block;margin-top:8px;font-size:14px;line-height:1.25}
+#main#main#main #numbers .abm-st small{margin-top:2px;font-size:12px;line-height:1.3}
+/* why we exist: the chart to drag, its answer beside it */
+#main#main#main .sm-why{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto 1fr auto auto;gap:0 24px;height:264px;box-sizing:border-box;padding:16px 20px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .sm-lg{grid-area:1/1;gap:4px 16px;font-size:12px;letter-spacing:-.01em}
+#main#main#main .sm-ch{grid-area:2/1;height:auto;margin-top:12px}
+#main#main#main .sm-why input{grid-area:3/1}
+#main#main#main .sm-ax{grid-area:4/1}
+#main#main#main .sm-ps{grid-area:1/2/4/3;align-content:center;margin:0!important;padding:0!important;background:none}
+#main#main#main .sm-ps b{font-size:22px;line-height:1.2}
+#main#main#main .sm-ps span{line-height:1.45}
+#main#main#main .sm-hint{grid-area:4/2;margin:0;text-align:left}
+/* how we got here: the layers pile up on the left, the chapter stands on the right */
+#main#main#main .sm-tr{height:auto}
+#main#main#main .sm-sg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr auto;gap:0 28px;max-width:none;height:248px;padding:0}
+#main#main#main .sm-k{grid-area:1/1}
+#main#main#main .sm-ly{grid-area:2/1/4/2;margin-top:8px!important}
+#main#main#main .sm-ly li{flex:1 1 0;height:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#main#main#main .sm-ly li>span{font-size:15px}
+#main#main#main .sm-ly li>*{white-space:nowrap;opacity:.75;transform:none}
+#main#main#main .sm-ly li.in>*{opacity:1}
+#main#main#main .sm-cs{grid-area:1/2/3/3;margin:0}
+#main#main#main .sm-cs h3{margin-top:4px;font-size:24px;letter-spacing:-.03em}
+#main#main#main .sm-cs .sm-d{margin-top:8px;line-height:1.45}
+#main#main#main .sm-cs .sm-tg{margin-top:12px}
+#main#main#main .sm-pg{grid-area:3/2;margin:0}
+/* the people: all of them in one row */
+#main#main#main .sm-pp{margin-top:12px}
+#main#main#main .sm-pp ul{gap:12px}
+#main#main#main .sm-pp .ap-ph{aspect-ratio:auto;height:140px}
+#main#main#main .sm-pp .ap-ph img{width:100%;height:100%;object-fit:cover}
+#main#main#main .sm-pp b{margin-top:8px}
+#main#main#main .sm-pp .r{line-height:1.3}
+#main#main#main .sm-pp .cc{box-sizing:border-box;height:200px;padding:12px}
+#main#main#main .sm-pp .cc svg{display:none}
+/* what we believe: all six stand open */
+#main#main#main .sm-bl{align-items:stretch!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:24px!important;background:var(--sw-line);box-shadow:var(--lift)}
+#main#main#main .sm-bl>li{height:auto!important;padding:12px 14px 10px!important;background:var(--sw-card);box-shadow:none}
+#main#main#main .sm-bl>li>h3{display:block;min-height:0;margin:0}
+#main#main#main .sm-bl .sf-b{display:flex;align-items:baseline;gap:8px;min-height:0!important;padding:0!important;font:500 16px/1.2 var(--sg)!important;letter-spacing:-.02em;pointer-events:none}
+#main#main#main .sm-bl .sf-b>i{display:none}
+#main#main#main .sm-bl .sf-x{display:block;height:auto!important;opacity:1;visibility:visible}
+#main#main#main .sm-bl .sf-x>div{padding:0;overflow:visible}
+#main#main#main .sm-bl p{margin:4px 0 0!important;padding:0!important;font-size:14px!important;line-height:1.35!important}
+/* who we work with: both kinds of client side by side, their logos under each */
+#main#main#main .sf-cl{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;width:auto;height:auto!important;margin:0!important;padding:0!important;overflow:visible;transform:none}
+#main#main#main .sf-cl>.sm-cl{display:flex;flex-direction:column;box-sizing:border-box;width:auto;height:256px;padding:16px 20px 0;overflow:hidden;border:0;background:var(--sw-card);box-shadow:var(--lift);transform:none;opacity:1}
+#main#main#main .sm-cl h3{margin-top:4px;font-size:22px;line-height:1.15}
+#main#main#main .sm-cl .d{margin-top:6px;font-size:14px;line-height:1.4}
+#main#main#main .sm-cl .ab-lk{min-height:32px;margin-top:4px}
+#main#main#main .sm-cl .sm-mq{flex:none;width:max-content;height:44px;margin:auto -20px 0;border-top:1px solid var(--sw-line);overflow:hidden}
+#main#main#main .sm-cl .sm-mq ul{flex-wrap:nowrap}
+#main#main#main .sm-cl .sm-mq li{height:44px;padding:0 12px}
+#main#main#main .sm-cl .sm-mq li>*{zoom:.7}
+#main#main#main .cw-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin-top:16px;padding:0;border:0}
+#main#main#main .cw-in ul{flex:1 1 440px;margin:0}
+/* certified and compliant: the two seals beside the laws */
+#main#main#main .sm-ce{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;gap:0 24px;height:244px;box-sizing:border-box;padding:16px 20px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .sm-se{grid-row:1/3;align-content:center}
+#main#main#main .sm-se .s{width:112px}
+#main#main#main .sm-cp{margin:0}
+#main#main#main .sm-ru{align-content:space-evenly}
+#main#main#main .sm-ru li{padding:6px 0}
+
+/* ================ Life at Rokkun ================ */
+#main#main#main .la-say{max-width:none;font-size:32px!important;line-height:1.2!important}
+#main#main#main .la-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px;border:0;background:var(--sw-card);box-shadow:0 0 0 1px var(--sw-line)}
+#main#main#main .la-spec>div{display:block;padding:12px 16px;border:0}
+#main#main#main .la-spec>div+div{border-left:1px solid var(--sw-line)}
+#main#main#main .la-spec p{margin-top:2px;line-height:1.35}
+/* the habits: the wheel of names on the left, what you will see on the right */
+#main#main#main .lm-hw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 32px;min-height:220px}
+#main#main#main .lm-hw .wh{--s:72px}
+#main#main#main .lm-hw button{font-size:26px;letter-spacing:-.03em}
+#main#main#main .lm-hp>div.on{display:block}
+#main#main#main .lm-hp .d{line-height:1.45}
+#main#main#main .lm-hp .k{margin-top:12px;padding-top:12px;border-top:1px solid var(--sw-line)}
+#main#main#main .lm-hp ul{gap:8px;margin-top:8px}
+#main#main#main .lm-hp li{font-size:15px;line-height:1.35}
+/* the week: the days on top, the chosen day under them */
+#main#main#main .lm-dy{padding:6px}
+#main#main#main .lm-dy button{min-height:44px}
+#main#main#main .lm-dp{padding:12px 20px 20px}
+#main#main#main .lm-dp h3{font-size:34px}
+#main#main#main .lm-dp dl{margin-top:12px}
+#main#main#main .lm-dp dl>div{padding:12px 14px}
+#main#main#main .lm-dp dl>div:nth-child(n){margin-left:0}
+/* learning: the four figures in one row */
+#main#main#main #grow .abm-st{grid-template-columns:repeat(4,minmax(0,1fr))}
+#main#main#main #grow .abm-st>li{padding:12px 16px;border-top:0}
+#main#main#main .lm-ro{--n:3!important;--h:168px!important;--l:200px!important;margin-top:16px!important}
+#main#main#main .lm-ro .rk-row-p{display:flex;align-items:center}
+#main#main#main .lm-ro .rk-row-p p{margin:0;font:500 20px/1.35 var(--sg);letter-spacing:-.02em;color:var(--sw-ink)}
+/* outside the sprint: a wall of all six photos */
+#main#main#main .lm-ph{display:grid!important;grid-auto-flow:row!important;grid-template-columns:2fr 1fr 1fr 1fr!important;grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;width:auto;height:264px!important;margin:0!important;padding:0!important;overflow:hidden;transform:none}
+#main#main#main .lm-ph>button{grid-column:auto!important;width:auto;height:auto;min-width:0;aspect-ratio:auto!important;margin:0;transform:none;opacity:1}
+#main#main#main .lm-ph>button:first-child{grid-row:1/3}
+#main#main#main .lm-ph>button:last-child{grid-column:3/5!important}
+/* what we look after: every benefit with its picture, in one view */
+#main#main#main .la-care{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:128px!important;gap:8px;width:auto;height:264px!important;margin:0!important;padding:0!important;overflow:visible;transform:none}
+#main#main#main .la-care>li{position:relative;display:block!important;grid-column:auto;width:auto;height:128px;min-height:0;margin:0;overflow:hidden;box-shadow:0 0 0 1px var(--sw-line)!important;transform:none;opacity:1}
+#main#main#main .la-care .la-g{position:absolute;top:0;right:0;width:300px;height:170px;min-height:0;padding:0;zoom:.3}
+#main#main#main .la-care .la-care-t{box-sizing:border-box;padding:12px 14px}
+#main#main#main .la-care h3{padding-right:72px;font-size:17px;line-height:1.2}
+#main#main#main .la-care .la-care-t p{margin-top:28px;font-size:14px;line-height:1.35}
+
+/* ================ Trust and security ================ */
+/* follow your data: the stops stand on one line, left to right */
+#main#main#main .ts-lbl{margin:0}
+#main#main#main .tm-rt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 12px;margin-top:12px!important}
+#main#main#main .tm-rt li:not(.ln)>button{display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:212px;padding:0!important;border:0!important}
+#main#main#main .tm-rt button>i:first-child{position:relative;z-index:1;flex:none;align-self:flex-start;width:12px;height:12px;margin:6px 0 6px 6px}
+#main#main#main .tm-rt small{display:block;margin:0}
+#main#main#main .tm-rt span b{display:block;margin-top:2px;font-size:17px;line-height:1.15}
+#main#main#main .tm-rt em{font-size:13px;line-height:1.35}
+#main#main#main .tm-rt .rk-up{align-self:flex-start;width:28px;height:28px;margin:auto 0 0}
+#main#main#main .tm-rt .ln{top:11px;bottom:auto;left:6px;right:0;width:auto;height:2px}
+#main#main#main .tm-rt .ln i{background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .8s var(--E)}
+#main#main#main .tm-rt .ln b{display:none}
+#main#main#main .tm-in{margin-top:16px;padding:0;background:none}
+/* the promises: the tabs and the region on one line, every standard in view */
+#main#main#main #certs .ab-w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 244px;align-items:start}
+#main#main#main #certs .ab-w>*{grid-column:1/-1}
+#main#main#main #certs .tm-rg{grid-area:2/2;height:49px;min-height:0;margin:0;padding:4px 12px;border:0;border-left:1px solid var(--sw-line);background:var(--sw-card)}
+#main#main#main #certs .tm-rg :is(em,small){font-size:13px;white-space:nowrap}
+#main#main#main #certs .tm-jt{grid-area:2/1;height:49px;margin:0;box-sizing:border-box}
+#main#main#main #certs .tm-jt>button{height:47px;min-height:0;padding:4px 8px;font-size:16px}
+#main#main#main #certs .tm-cp{height:216px;margin:0}
+#main#main#main #certs .tm-cp>div{padding:12px 20px 0}
+#main#main#main #certs .tm-cp .d{padding-bottom:10px;font-size:15px;line-height:1.35}
+#main#main#main #certs .tm-cp ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px}
+#main#main#main #certs .tm-cp li{display:block;padding:8px 0!important;border:0}
+#main#main#main #certs .tm-cp li[hidden]{display:none}
+#main#main#main #certs .tm-cp li b{display:block;font-size:15px;line-height:1.2}
+#main#main#main #certs .tm-cp li span{display:block;font-size:12px;line-height:1.3}
+#main#main#main #certs .tm-cp li em{display:block;max-width:none;font-size:12px;text-align:left}
+#main#main#main #certs .tm-cp #tmCp0 ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+#main#main#main #certs .tm-cp #tmCp0 li b{font-size:18px}
+/* the questionnaire: the subjects on the left, their four answers on the right */
+#main#main#main .tm-q{display:block;height:264px;background:var(--sw-card);box-shadow:var(--lift);border:0}
+#main#main#main .tm-q .hd{position:relative;display:flex;align-items:center;gap:20px;box-sizing:border-box;height:44px;padding:0 20px}
+#main#main#main .tm-q .hd>*{margin:0!important}
+#main#main#main .tm-q .hd h3{font-size:17px}
+#main#main#main .tm-q .hd p:not(.n){display:none}
+#main#main#main .tm-q .hd .n{margin-left:auto!important}
+#main#main#main .tm-q .bar{position:absolute;inset:auto 0 0}
+#main#main#main .tm-q .bd{--l:156px;--n:5;--h:220px;position:relative;height:220px}
+#main#main#main .tm-q .bd .rk-row{padding:0}
+#main#main#main .tm-q .rk-row-p{padding:6px 20px 0}
+#main#main#main .tm-q .rk-row-p ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin:0;padding:0}
+#main#main#main .tm-q .rk-row-p li{padding:4px 0 0!important;border:0}
+#main#main#main .tm-q .rk-row-p h4{font-size:14px;line-height:1.25}
+#main#main#main .tm-q .rk-row-p li p{margin-top:2px;font-size:13px;line-height:1.3}
+#main#main#main .tm-q .rk-row-p li p.e{gap:4px 8px;margin-top:4px;font-size:12px}
+#main#main#main .tm-q .rk-row-p .ts-yes{display:none}
+/* the security pack: every document in one view, the request under them */
+#main#main#main .tm-pk{display:grid;grid-template-columns:minmax(0,1fr) 232px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .tm-pk ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-content:space-evenly;height:264px;box-sizing:border-box;padding:8px 16px 8px 20px!important}
+#main#main#main .tm-pk li{border:0!important}
+#main#main#main .tm-pk label{gap:10px;padding:4px 0}
+#main#main#main .tm-pk .tx b{font-size:15px;line-height:1.2}
+#main#main#main .tm-pk .tx small{margin-top:0;font-size:12px;line-height:1.3}
+#main#main#main .tm-pk .go{position:static;flex-direction:column;align-items:stretch;justify-content:space-between;padding:20px 12px 12px;border:0;background:var(--sw-pale)}
+#main#main#main .tm-pk .go p{padding:0 8px;font:500 24px/1.3 var(--sg);letter-spacing:-.03em}
+
+/* ================ Careers ================ */
+#main#main#main .cm-fit{display:flex;justify-content:space-between;margin-bottom:12px;padding:12px 16px}
+#main#main#main .cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;border:0}
+#main#main#main .cr-grid .cr-card{border:0;background:var(--sw-card);box-shadow:0 0 0 1px var(--sw-line)}
+#main#main#main .cr-grid .cr-cb{display:flex;flex-direction:column;box-sizing:border-box;height:100%;min-height:104px;margin:0;padding:12px 52px 10px 16px}
+#main#main#main .cr-grid .cr-cb>p{display:none}
+#main#main#main .cr-grid .cr-cb h3{margin-top:4px;font-size:17px;line-height:1.25}
+#main#main#main .cr-grid .cr-cf{margin-top:auto}
+#main#main#main .cr-grid .cr-arr{right:12px}
+#main#main#main .cr-grid .cr-morew{padding:0}
+#main#main#main .cr-grid:not(.all) .cr-morew{display:grid}
+#main#main#main .cr-grid .cr-moreb{height:100%}
+#main#main#main .sf-ask{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}
+#main#main#main .sf-ask>p{margin:0}
+#main#main#main .sf-ask .btn{flex:none;margin:0}
+/* the benefits: three panels, the open one is wide */
+#main#main#main .cr-pn{flex-direction:row;gap:8px;height:264px}
+#main#main#main .cr-pn button{flex:1 1 0!important;box-sizing:border-box;height:264px;padding:16px;transition:flex-grow .55s var(--E)}
+#main#main#main .cr-pn button[aria-expanded=true]{flex-grow:4.6!important;padding:16px 20px}
+#main#main#main .cr-pn .cr-pn-t{font-size:20px;line-height:1.15;max-width:none!important}
+#main#main#main .cr-pn button[aria-expanded=true] .cr-pn-t{font-size:24px;white-space:nowrap}
+#main#main#main .cr-pn .cr-pn-s{margin-top:4px;font-size:15px;line-height:1.35}
+#main#main#main .cr-pn .cr-pn-more{margin-top:auto;padding-bottom:44px}
+#main#main#main .cr-pn .cr-pn-more::after{top:auto;right:auto;bottom:16px;left:16px;margin:0}
+#main#main#main .cr-pn button[aria-expanded=true] .cr-pn-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:12px;animation:sw-in .5s var(--E) .15s backwards}
+#main#main#main .cr-pn .cr-pn-c{padding:8px 0}
+#main#main#main .cr-pn .cr-pn-c b{font-size:17px;line-height:1.2}
+#main#main#main .cr-pn .cr-pn-c span{margin-top:2px;font-size:14px;line-height:1.35}
+/* how we hire: the steps on a line, the chosen one under it */
+#main#main#main .cr-hp-map{padding-top:32px}
+#main#main#main .cr-hp-map .cr-hp-s{gap:0;padding-bottom:12px}
+#main#main#main .cr-hp-map .cr-hp-s i{width:40px;height:40px;font-size:18px}
+#main#main#main .cr-hp-map .cr-hp-s b{margin-top:6px;font-size:15px;line-height:1.15}
+#main#main#main .cr-hp-map .cr-hp-s small{display:none}
+#main#main#main .cr-hp-card{margin-top:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .cr-hp-p.on{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto 1fr;gap:0 20px;height:148px;box-sizing:border-box;padding:8px 8px 8px 20px}
+#main#main#main .cr-hp-p>div:first-child>*{grid-column:1;margin:0!important}
+#main#main#main .cr-hp-p .cr-hp-st{padding:0;background:none;font-size:13px;color:var(--sw-link)}
+#main#main#main .cr-hp-p h3{font-size:20px;line-height:1.2}
+#main#main#main .cr-hp-p h3+p{margin-top:4px!important;font-size:14px;line-height:1.35}
+#main#main#main .cr-hp-p .st-nx{display:none}
+#main#main#main .cr-hp-q{grid-area:1/2/4/3;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0;background:var(--sw-pale)}
+#main#main#main .cr-hp-q>div{display:block;padding:12px}
+#main#main#main .cr-hp-q svg{display:none}
+#main#main#main .cr-hp-q p{margin-top:4px;font-size:14px;line-height:1.35}
+#main#main#main .cr-hp-foot{margin-top:16px}
+/* your first year: the slider beside what you will have done */
+#main#main#main .cr-fy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:260px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .cr-fy-l,#main#main#main .cr-fy-r{box-sizing:border-box;height:260px;padding:16px 20px}
+#main#main#main .cr-fy-l{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+#main#main#main .cr-fy-r{border-left:1px solid var(--sw-line)}
+#main#main#main .cr-fy-now .cr-fy-when{font-size:32px}
+#main#main#main .cr-fy-now h3{margin-top:4px;font-size:18px}
+#main#main#main .cr-fy-now .cr-fy-d{font-size:15px;line-height:1.35}
+#main#main#main .cr-fy-li li{font-size:15px}
+#main#main#main .cr-yfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:16px}
+
+/* ================ Contact ================ */
+#main#main#main .ct-hero{display:block!important;min-height:0!important;padding-bottom:40px!important}
+#main#main#main .ct-hero .ct-card{margin-top:24px}
+#main#main#main .ct-top{padding:16px 20px 0}
+#main#main#main #ctS1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding:12px 20px 16px}
+#main#main#main #ctS1[hidden]{display:none}
+#main#main#main #ctS1>*{margin:0}
+#main#main#main #ctS1 .ct-needs{grid-template-columns:minmax(0,1fr);gap:4px}
+#main#main#main #ctS1 .ct-needs label{min-height:40px}
+#main#main#main #ctS1>:is(.ct-err,.ct-bar,.ct-alt){grid-column:1/-1}
+#main#main#main #offices .ab-w{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0}
+#main#main#main #offices .ab-w>:is(.ab-head,.ct-tabs){grid-column:1/-1}
+#main#main#main #offices .ct-map{height:252px;min-height:0;margin:8px 0 0}
+#main#main#main #offices .ct-ofs{position:static;width:auto;height:252px;margin:8px 0 0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main #offices .ct-of{box-sizing:border-box;height:252px;padding:16px 20px;box-shadow:none}
+#main#main#main #offices .ct-df{margin:4px 0 0;padding-bottom:8px;font-size:14px}
+#main#main#main #offices .ct-ad{margin:8px 0 0;font-size:14px;line-height:1.4}
+#main#main#main #offices .ct-ad span{line-height:inherit}

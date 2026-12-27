@@ -1,0 +1,97 @@
+/* The industry pages, About and the guides on a phone held sideways (docs/STYLE.md, "Phones held sideways"): what these pages share. Only Sideways.tsx links it, for a low, wide phone screen, so no rule here reaches another screen.
+   The side, the colours, the header and the footer: st-sideways.css. Each group's own parts: st-sideways-industry.css, -about.css, -guide.css. Script: st-sideways-inner.js, which marks the chosen entry with .pick.
+   A section is a headline across the page and one working part under it, which fits the 273px under the header of the smallest phone.
+   `#main` stands three times because the upright styles of these pages use ids and !important themselves. */
+#main#main#main{--E:var(--sw-e);--G:linear-gradient(112deg,#143DB2,#386AF8);--sg:"Space Grotesk",Arial,sans-serif;--lift:0 0 0 1px var(--sw-line),0 16px 32px -12px rgba(23,44,80,.2)}
+#main#main#main section:not(.hero,.ab-hero,.gd-hero,.faq,[hidden]){padding-block:64px!important}
+#main#main#main :is(.wrap,.ab-w){max-width:none!important;padding-inline:var(--side)!important}
+#main#main#main :is(.st-head,.ab-head){display:block!important;max-width:none;margin:0 0 32px!important}
+#main#main#main :is(.h2,.ab-h2,.st-head h2){max-width:none!important;font-size:32px!important;line-height:1.1!important;text-wrap:balance}
+#main#main#main :is(.st-head .st-lead,.ab-intro){max-width:none!important;margin-top:12px!important;font-size:18px!important;line-height:1.45!important}
+#main#main#main .sf-nav{display:none!important}
+#main#main#main .sep{display:none}
+@keyframes sw-in{from{opacity:0;transform:translate3d(24px,0,0)}}
+@keyframes sw-up{from{opacity:0}}
+
+/* ---------------- the banner: one screen, with its button ---------------- */
+#main#main#main :is(.hero,.ab-hero,.gd-hero){display:flex!important;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:100vh!important;min-height:100svh!important;padding-block:56px 12px!important}
+#main#main#main :is(.hero,.ab-hero,.gd-hero) :is(h1,.st-lead,.lead,.ab-lead){max-width:none!important}
+#main#main#main :is(.hero,.ab-hero,.gd-hero) h1{margin-top:clamp(8px,calc(20vh - 56px),24px)!important;font-size:clamp(44px,14.5vh,60px)!important;line-height:1.02!important}
+#main#main#main :is(.hero,.ab-hero,.gd-hero) :is(.st-lead,.lead,.ab-lead){margin:12px 0 0!important;font-size:18px!important;line-height:1.4!important}
+#main#main#main :is(.ab-hb,.hbtns){margin:0!important}
+#main#main#main :is(.hero,.ab-hero,.gd-hero) .btn{margin-top:clamp(12px,5vh,24px)!important}
+
+/* ---------------- Chapters and Get in touch stand in the header; the next page comes out under it ---------------- */
+html body :is(#dk#dk#dk,.abd){-webkit-backdrop-filter:none;backdrop-filter:none;will-change:auto;top:6px;bottom:auto;left:auto;right:calc(var(--side) + 100px);z-index:1001;width:auto;height:40px;margin:0;padding:0;gap:20px;background:none!important;box-shadow:none!important;border:0;transform:none!important;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+html body :is(#dk#dk#dk,.abd)::before,html body :is(#dk#dk#dk,.abd)::after{display:none}
+html body :is(#dk#dk#dk,.abd).on{opacity:1;visibility:visible;transition-delay:0s}
+html body :is(#dk#dk#dk,.abd) :is(.dk-c,.abd-c){min-height:40px;height:40px;gap:8px;padding:0;background:none}
+html body :is(#dk#dk#dk,.abd) :is(.rg,.rg svg,.abd-r,.abd-r svg){width:36px!important;height:36px!important;margin:0}
+html body :is(#dk#dk#dk,.abd)>.btn{height:40px!important;min-height:0!important;margin:0;gap:12px;padding:0 4px 0 16px}
+html body :is(#dk#dk#dk,.abd)>.btn i{width:32px;height:32px}
+html body :is(#dk#dk#dk,.abd) .nxp{position:fixed;inset:52px 0 auto;width:auto;height:auto;clip-path:inset(0 0 -40px)}
+html body :is(#dk#dk#dk,.abd) .nxp>div{padding-inline:var(--side);box-shadow:0 1px var(--sw-line),0 12px 24px rgba(23,44,80,.08);transform:translate3d(0,calc(-100% - 2px),0)}
+html body :is(#dk#dk#dk,.abd) .nxp.on>div{transform:none}
+html body :is(#dk#dk#dk,.abd) .nxp :is(a,button){min-height:36px;padding:0;border-bottom:0}
+html body :is(#dk#dk#dk,.abd) .nxp .nxp-w>span{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+html body :is(#dk#dk#dk,.abd) .nxp i{width:24px;height:24px}
+html body :is(#dk#dk#dk,.abd) .nxp .nxp-m{margin-left:16px;padding-left:16px}
+
+/* ---------------- Why Rokkun: words only, the same part as on the homepage. One blue shape holds the chosen point and its sentence ---------------- */
+#main#main#main :is(.rkw-head,.faq-h){margin-bottom:32px!important}
+#main#main#main .rcp.rcp{margin:0!important}
+#main#main#main .rcp .rcp-clip{padding:0;overflow:visible;background:none;box-shadow:none}
+#main#main#main .rcp .rcp-p{display:block;padding:0;background:none}
+#main#main#main .rcp .rcp-h{display:none}
+#main#main#main .rcp .rcp-i{--k:0;--l:46%;position:relative;display:block;height:240px;margin:0;padding:0!important;overflow:hidden;background:var(--sw-card);box-shadow:var(--lift);touch-action:pan-y pinch-zoom}
+#main#main#main .rcp-i::before{content:"";position:absolute;inset:0;background:var(--G);clip-path:polygon(0 calc(var(--k)*25%),var(--l) calc(var(--k)*25%),var(--l) 0,100% 0,100% 100%,var(--l) 100%,var(--l) calc(var(--k)*25% + 25%),0 calc(var(--k)*25% + 25%));transition:clip-path .6s var(--E)}
+#main#main#main .rcp-i>li{position:static;display:block;width:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;transform:none;opacity:1}
+#main#main#main .rcp-i>li>:is(.ck,.rk-tick),#main#main#main .rcp-i>li .sf-b>i{display:none}
+#main#main#main .rcp-i>li:nth-child(2){--i:1}#main#main#main .rcp-i>li:nth-child(3){--i:2}#main#main#main .rcp-i>li:nth-child(4){--i:3}
+#main#main#main .rcp-i>li::before{display:none}
+#main#main#main .rcp-i>li+li::after{content:"";position:absolute;top:calc(var(--i)*25%);left:0;width:var(--l);height:1px;background:var(--sw-line);transition:opacity .3s}
+#main#main#main .rcp-i>li:is(.pick,.pick+li)::after{opacity:0}
+#main#main#main .rcp-i>li>div>b{position:absolute;top:calc(var(--i,0)*25%);left:0;display:flex;align-items:center;box-sizing:border-box;width:var(--l);height:25%;margin:0;padding:0 20px;font:500 18px/1.2 var(--sg)!important;letter-spacing:-.02em;color:var(--sw-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
+#main#main#main .rcp-i .sf-b{width:100%;min-height:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;pointer-events:none}
+#main#main#main .rcp-i :is(.sf-x,.sf-x>div){display:contents}
+#main#main#main .rcp-i>li>div>b:focus-visible{outline:2px solid #FFC44D;outline-offset:-4px}
+#main#main#main .rcp-i>li.pick>div>b{color:#fff}
+#main#main#main .rcp-i>li :is(div>b+span,.sf-x span){position:absolute;inset:0 0 0 var(--l);display:flex;align-items:center;margin:0;padding:16px 28px;font:500 20px/1.35 var(--sg);letter-spacing:-.02em;color:#fff;visibility:hidden;opacity:0;transform:translate3d(0,20px,0);transition:opacity .15s,visibility 0s .15s,transform 0s .15s}
+#main#main#main .rcp-i>li.pick :is(div>b+span,.sf-x span){visibility:visible;opacity:1;transform:none;transition:opacity .45s .18s,visibility 0s .15s,transform .7s var(--E) .15s}
+#main#main#main .rcp .trk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1.5fr);margin:24px 0 0;padding:12px 20px}
+#main#main#main .rcp .trk-h,#main#main#main .rcp .trk::before,#main#main#main .rcp .trk::after{display:none}
+#main#main#main .rcp .trk-g{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border:0}
+#main#main#main .rcp .trk-g>div{padding:4px 12px 4px 0;border:0}
+#main#main#main .rcp .trk-iso{align-self:center;margin:0;padding:0 0 0 16px;border:0;border-left:1px solid}
+
+/* ---------------- Questions: both lists stand open beside each other ---------------- */
+#main#main#main .faq .faq-w{padding-inline:var(--side)}
+#main#main#main .faq .faq-h h2{font-size:32px}
+#main#main#main .faq .faq-t{padding:0;background:none}
+#main#main#main .faq .faq-t::before{display:none}
+#main#main#main .faq .faq-t button{min-height:0;padding:20px 24px 0;font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:var(--sw-ink);background:none;box-shadow:none;text-align:left;pointer-events:none}
+#main#main#main .faq .faq-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:4px 0 12px}
+#main#main#main .faq .faq-p>div{display:block;grid-area:auto;padding:0 24px;visibility:inherit;opacity:1}
+
+
+/* ---------------- one line under a part: a row that opens a sheet, or words with links ---------------- */
+#main#main#main .sf-row{margin-top:16px!important;padding:0!important;border:0!important}
+#main#main#main .sf-row>button{min-height:44px;padding:0!important;border:0!important;font:500 16px/1.4 Inter,Arial,sans-serif!important;letter-spacing:0!important;color:var(--sw-link)!important}
+#main#main#main .sf-row>button span{flex:none}
+#main#main#main .sw-f{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 32px;margin-top:20px!important;padding:0!important;border:0!important}
+#main#main#main .sw-f>p{flex:1 1 280px;max-width:none;margin:0;font-size:16px;line-height:1.45}
+#main#main#main .sw-f>div{display:flex;flex-wrap:wrap;gap:0 24px;margin:0}
+
+/* ---------------- lists of rows (details): the names down the left, the chosen one opens beside them. --l: the width of the names, --n: how many ---------------- */
+#main#main#main :is(.rk-rows,.tm-q .bd){--l:150px;--n:4;--h:264px;position:relative;box-sizing:border-box;height:var(--h);margin:0;border:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .rk-row{position:static;border:0}
+#main#main#main .rk-row::before{display:none}
+#main#main#main .rk-row>summary{display:flex;align-items:center;box-sizing:border-box;width:var(--l);height:calc(var(--h)/var(--n));min-height:0;padding:0 14px 0 20px;border-bottom:1px solid var(--sw-line);transition:background-color .3s;-webkit-tap-highlight-color:transparent}
+#main#main#main .rk-row:last-child>summary{border-bottom:0}
+#main#main#main .rk-row>summary>:is(small,.rk-row-x){display:none}
+#main#main#main .rk-row>summary h3{font-size:18px;line-height:1.2;letter-spacing:-.02em}
+#main#main#main .rk-row>summary em{display:none}
+#main#main#main .rk-row[open]>summary{background:var(--G)}
+#main#main#main .rk-row[open]>summary :is(h3,h3 span,em){color:#fff!important}
+#main#main#main .rk-row-p{position:absolute;inset:0 0 0 var(--l);box-sizing:border-box;margin:0;padding:16px 20px;border-left:1px solid var(--sw-line);overflow:hidden}
+#main#main#main .rk-row[open]>.rk-row-p{animation:sw-in .5s var(--E) backwards}
