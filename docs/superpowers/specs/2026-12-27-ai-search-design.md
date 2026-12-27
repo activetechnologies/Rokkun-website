@@ -15,6 +15,7 @@
 - `POST /api/guide {text}`: Deskmate's new `answer` gives Claude the eight best sections. It returns the need, the industry, an answer of one short line (12 words) and the sections it used.
 - **A question** gets its line and one link, to the section that answers it. **A topic** gets every page that fits, four at most. No page: the line if there is one, and Get in touch, which opens the drawer with the form (Akshay, 27 Dec 2026).
 - **Checks in code, not in the prompt:** a source must be one we sent; every number in the answer must stand in a section it names; otherwise the answer is dropped and the pages stay.
+- **What Rokkun itself charges** stands in `src/content/site/prices.ts`, in US dollars. A question about money brings it to Claude, converted (Akshay, 27 Dec 2026).
 - **Prices** in the visitor's currency: the country from Cloudflare, or the currency named in the question. Australia, and the UAE, Saudi Arabia and Oman, get the prices of their own guides. Elsewhere our rupee ranges are converted in code before Claude sees them. A question about India keeps rupees.
 - No AI, a slow AI or a used-up budget: the pages still come, without an answer. Nothing found: Get in touch.
 - Nothing typed is stored. A question that no page answers is kept in Deskmate, reworded (Website CMS, AI search; `docs/superpowers/specs/2026-12-27-website-cms-design.md` in the signdesk repository). The answers given there come first and are said word for word.

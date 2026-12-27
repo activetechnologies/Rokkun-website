@@ -16,10 +16,19 @@ export const currencyFor = (text: string, country: string): Currency => NAMED.fi
 export const localGuide: Partial<Record<Currency, string>> = { AUD: 'guide-ai-consulting-australia', AED: 'guide-ai-consulting-uae-saudi-arabia-oman' };
 
 /** ₹3 lakh becomes US$3,200: two figures are enough for a range. */
+function inCurrency(rupees: number, to: Currency) {
+  const n = Number((rupees / currencies[to].rupees).toPrecision(2)), [by, unit] = to !== 'INR' || n < 1e5 ? [1, ''] : n < 1e7 ? [1e5, ' lakh'] : [1e7, ' crore'];
+  return currencies[to].sign + (n / by).toLocaleString('en-GB') + unit;
+}
 export function convert(text: string, to: Currency): string {
   if (to === 'INR') return text;
-  return text.replace(/₹\s?([\d,]*\d(?:\.\d+)?)(\s(?:lakh|crore))?/g, (_, n: string, unit = '') => {
-    const rupees = Number(n.replace(/,/g, '')) * (/crore/.test(unit) ? 1e7 : /lakh/.test(unit) ? 1e5 : 1);
-    return currencies[to].sign + Number((rupees / currencies[to].rupees).toPrecision(2)).toLocaleString('en-GB');
-  });
+  return text.replace(/₹\s?([\d,]*\d(?:\.\d+)?)(\s(?:lakh|crore))?/g, (_, n: string, unit = '') =>
+    inCurrency(Number(n.replace(/,/g, '')) * (/crore/.test(unit) ? 1e7 : /lakh/.test(unit) ? 1e5 : 1), to));
+}
+/** A line of our own, or an answer that a person saved in Deskmate, with a price in rupees or in US dollars. "About" says that it was converted. */
+export function convertSaved(text: string, to: Currency): string {
+  const dollar = /(?:US|(?<![A-Z]))\$\s?(\d[\d,]*(?:\.\d+)?)/g;
+  const about = (from: RegExp, said: string) => (/\babout\s+(?:₹|US\$|\$)/i.test(said) ? said : said.replace(from, 'about $&'));
+  const rupees = to === 'INR' ? text : convert(about(/₹/, text), to);
+  return to === 'USD' ? rupees.replace(dollar, 'US$$$1') : about(/(?:US|(?<![A-Z]))\$(?=\s?\d)/, rupees).replace(dollar, (_, n: string) => inCurrency(Number(n.replace(/,/g, '')) * currencies.USD.rupees, to));
 }
