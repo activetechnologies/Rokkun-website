@@ -14,7 +14,7 @@ const FORMS: [string, string, ((page: Page) => Promise<unknown>) | null, string[
   ['the search on Careers', '/careers', null, ['#crQ'], null],
   ['Contact', '/contact', null, ['#ctMsg'], '#ctNext'],
   ['the calculator of a guide', '/insights/guides/digital-twin-cost', null, ['#gd-hours', '#gd-share', '#gd-run'], null],
-  ['the Guides page', '/insights/guides', null, ['#gdMsg'], '#gdEnq form[data-step="1"] .btn'],
+  ['the Guides page', '/insights/guides', async (page) => { await page.evaluate(() => scrollTo({ top: 1400, behavior: 'instant' })); await page.locator('.abd.on .btn').tap(); }, ['#gdMsg'], '#gdEnq form[data-step="1"] .btn'],
 ];
 
 /* A stand-in for the keyboard, as in ask.spec.ts: it covers the lower part of the screen and the page keeps its size */

@@ -227,6 +227,22 @@ test('the Guides page filters its guides, shows six at a time and keeps the choi
   await expect(page.locator('.gl-now p')).toHaveText(`${total} guides`);
 });
 
+test('a calculator in rupees starts in the currency of the country, and a guide for one market keeps its own', async ({ page }) => {
+  let currency = 'AED';
+  await page.route('**/api/visit', (r) => r.fulfill({ json: { ask: false, currency } }));
+  const chosen = () => page.locator('#gdCalc input[name=currency]:checked').getAttribute('value');
+  await page.goto('/insights/guides/ai-agents-for-business');
+  await expect.poll(chosen).toBe('AED');
+  await expect(page.locator('#gdCalc [data-cur]').first()).toHaveText(/AED/);
+  expect(await page.locator('#gdCalc .gd-cur label').allTextContents()).toEqual(['INR', 'USD', 'AED', 'EUR']);
+  await page.locator('#gdCalc .gd-cur label', { hasText: 'INR' }).click(); // and back, to the numbers of the page
+  expect(await page.locator('#gdCalc input[data-money]').first().inputValue()).toBe(await page.locator('#gdCalc input[data-money]').first().getAttribute('value'));
+  currency = 'USD';
+  await page.goto('/insights/guides/ai-consulting-australia');
+  await page.waitForTimeout(400);
+  expect(await chosen()).toBe('AUD');
+});
+
 test('the pictures of the guides show the sign of a currency, never its placeholder', async ({ page }) => {
   await page.goto('/insights/guides');
   await expect(page.locator('main .gp-calc').first()).toContainText('₹');

@@ -4,14 +4,29 @@
 (() => {
   'use strict';
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const TEL = document.currentScript.dataset.tel;
   const touch = matchMedia('(pointer:coarse)').matches; /* a phone opens no keyboard for a field that nobody tapped: the next step is shown whole, and no field looks chosen */
 
 /* `roll`: the part of a drawer that scrolls. In the page there is none. Returns `again`, which makes a sent form ready for another message, and `send`, which brings the result of a calculator along */
 function form(box, roll) {
   const W = JSON.parse(box.dataset.words), $ = q => box.querySelector(q), fill = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => o[k]);
   const s1 = $('[data-step="1"]'), s2 = $('[data-step="2"]'), s3 = $('[data-step="3"]'), msg = $('#gdMsg'), chip = $('[data-numbers]'), err1 = $('#gdErr1'), err2 = $('#gdErr2');
+  const tel = $('#gdTel');
   const ask = $('[data-e=ask]'), sum = $('[data-e=summary]'), ans = $('#gdAns'), taps = $('.gd-ans');
-  let numbers = '', ai = {}, busy = false;
+  let numbers = '', ai = {}, busy = false, phone = null;
+
+  /* the code of the visitor's own country stands before the phone number (ds/st-tel.js). It is loaded when someone starts the form */
+  const country = () => {
+    if (box.dataset.tel) return;
+    box.dataset.tel = 'on';
+    const s = document.createElement('script'); s.src = TEL;
+    s.onload = () => {
+      let own = false; phone = rkTel.field({ id: 'gd', input: tel, changed: () => { own = true; } });
+      phone.home = () => { own = false; rkTel.find(id => { if (!own && !tel.value.trim()) phone.set(id); }); }; phone.home();
+    };
+    document.head.append(s);
+  };
+  box.addEventListener('focusin', country);
 
   const post = async (url, body, ms) => {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) });
@@ -43,7 +58,7 @@ function form(box, roll) {
     e.preventDefault(); if (busy) return;
     const t = whole();
     if (t.length < 12) { err1.textContent = W.tooShort; msg.focus(); return; }
-    err1.textContent = ''; if (touch) msg.blur(); /* the keyboard makes room for the next step */
+    country(); err1.textContent = ''; if (touch) msg.blur(); /* the keyboard makes room for the next step */
     const done = wait(s1, W.reading);
     try { ai = await post('/api/enquiry/read', { message: t }, 9000); } catch { ai = {}; }
     done();
@@ -67,18 +82,20 @@ function form(box, roll) {
     const noName = !who.name, noMail = !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(who.email);
     flag(name, noName); flag(mail, noMail);
     if (noName || noMail) { err2.textContent = noName ? W.missing.name : W.missing.email; (noName ? name : mail).focus(); return; }
+    const wrong = phone ? phone.problem() : ''; flag(tel, wrong);
+    if (wrong) { err2.textContent = wrong; tel.focus(); return; }
     err2.textContent = '';
     const done = wait(s2, W.sending);
     try {
       const r = await post('/api/enquiry', {
-        message: `${whole()}\n\n${W.from}`, name: name.value.trim(), email: who.email, phone: $('#gdTel').value.trim(), need: ai.need || box.dataset.need,
+        message: `${whole()}\n\n${W.from}`, name: name.value.trim(), email: who.email, phone: phone ? phone.value() : tel.value.trim(), need: ai.need || box.dataset.need,
         industry: ai.industry || '', timing: ai.timing || '', question: ai.question || '', answer: ai.question ? ans.value.trim() : '', website: s2.elements.website.value, visit: window.rkVisit ? window.rkVisit() : null,
       }, 30000);
       s3.textContent = '';
       const h = document.createElement('h3'), p = document.createElement('p');
       h.textContent = fill(r.preview ? W.preview : W.sent, who); p.textContent = fill(r.preview ? W.previewText : W.sentText, who);
       s3.append(h, p); show(s3); s3.focus({ preventScroll: true });
-      s1.reset(); s2.reset(); carry('');
+      s1.reset(); s2.reset(); carry(''); if (phone) phone.home();
     } catch (x) {
       const dead = x.code === 'email_domain';
       flag(mail, dead);
@@ -88,7 +105,7 @@ function form(box, roll) {
   return { again: () => { if (!s3.hidden) show(s1); }, send };
 }
 
-  /* In the page: on a computer, and on phones where no bar with Get in touch stands in for it (the Guides page) */
+  /* In the page: on a computer */
   const here = document.getElementById('gdEnq'), wait = document.getElementById('askD');
   const drawer = wait && matchMedia('(max-width:980px)').matches && window.RK && RK.pop;
   if (here && !drawer) {
@@ -96,7 +113,7 @@ function form(box, roll) {
     document.querySelectorAll('a[data-send-numbers]').forEach(a => a.addEventListener('click', () => f.send(a)));
     return;
   }
-  /* phones and upright tablets: Get in touch beside Chapters opens the form in a drawer. What is typed stays when it is closed */
+  /* phones and upright tablets: every Get in touch opens the form in a drawer. What is typed stays when it is closed */
   if (!drawer) return;
   if (here) here.closest('section').remove(); /* the same form at the end of a guide */
   let pop = null, f = null;
@@ -112,12 +129,17 @@ function form(box, roll) {
     f.again(); if (a && a.dataset.sendNumbers) f.send(a);
     pop.open(a);
   };
-  document.querySelectorAll('a[href$="#enquiry"]').forEach(a => a.setAttribute('aria-haspopup', 'dialog'));
+  /* Every link to the contact page counts: in the bar, in a section, under the questions and in the menu. Only "Contact us" in the menus and the footer
+     and a link in the text of the privacy policy lead to the page itself */
+  const LINK = 'a[href$="#enquiry"],:is(main,.sf-dock,.abd,.dk,.pk-dock,.rk-pop) a[href="/contact"],a.rk-gt[href="/contact"]';
   document.addEventListener('click', e => {
-    const a = e.target.closest(':is(.dk,.abd,.pk-dock) a.btn[href="/contact"],a[href$="#enquiry"]');
-    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const n = e.composedPath()[0], a = n instanceof Element && n.closest(LINK); /* the menu is in a shadow root */
+    if (!a || a.closest('.lg-sec') || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    a.setAttribute('aria-haspopup', 'dialog'); open(a);
+    const menu = a.getRootNode() !== document, over = a.closest('.rk-pop.on');
+    if (over) over.querySelector('.rk-pop-x').click(); /* one drawer at a time */
+    if (menu) setTimeout(() => open(document.getElementById('rk-hd').shadowRoot.getElementById('mb'))); /* the menu closes itself first (rk-nav.js) */
+    else { a.setAttribute('aria-haspopup', 'dialog'); open(a); }
   }, true);
   if (location.hash === '#enquiry') open(null);
 })();

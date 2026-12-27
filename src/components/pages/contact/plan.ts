@@ -11,6 +11,7 @@ export const plan: PagePlan = {
     { kind: 'css', src: 'ds/rk-nav-css.css', id: 'rk-nav-css' },
     { kind: 'css', src: 'ds/rk-foot.css', id: 'rk-foot' },
     { kind: 'css', src: 'ds/rk-about.v-8ee84523.css', id: 'rk-about' },
+    { kind: 'css', src: 'ds/st-tel.css' },
     { kind: 'css', src: 'css/pages/contact/01-contact.css', id: 'contact-css' },
   ],
   body: [
@@ -19,7 +20,7 @@ export const plan: PagePlan = {
     { kind: 'footer' },
     { kind: 'css', src: 'ds/rk-std.css', id: 'rk-std' },
     { kind: 'js', src: 'ds/rokkun-ds.js' },
-    { kind: 'js', src: 'js/pages/contact/01-picker.js' },
+    { kind: 'js', src: 'ds/st-tel.js' },
     { kind: 'js', src: 'js/pages/contact/02-details.js' },
     { kind: 'js', src: 'js/pages/contact/03-form.js' },
     { kind: 'js', src: 'js/pages/contact/04-page.js' },

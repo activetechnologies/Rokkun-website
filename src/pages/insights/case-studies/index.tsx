@@ -7,5 +7,5 @@ import Story from '@/components/pages/case-studies/Overview';
 export const config = { unstable_runtimeJS: false };
 
 export default function Page() {
-  return <PageShell routeId="case-studies" meta={content.meta} plan={plan} single={[Story]} />;
+  return <PageShell routeId="case-studies" meta={content.meta} plan={plan} single={[Story]} touch />;
 }

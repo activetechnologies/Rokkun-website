@@ -50,6 +50,15 @@
   form.addEventListener('input', e => { if (e.target.name === 'currency') change(e.target.value); else if (typed.has(e.target)) keep(e.target); work(); });
   form.addEventListener('change', e => { if (e.target.name === 'currency') return; const n = num(e.target); if (!Number.isNaN(n)) e.target.value = text(n); });
   work();
+  /* It starts in the currency of the visitor's country, unless the guide is for one market or the reader has begun. A pound or a dirham takes the place of the Australian dollar, so that four stay in the row. */
+  let begun = false;
+  form.addEventListener('input', () => { begun = true; }, { once: true });
+  if (cur === 'INR') fetch('/api/visit').then(r => (r.ok ? r.json() : {})).then(({ currency: to }) => {
+    if (begun || !R[to] || to === cur) return;
+    const of = k => [...form.elements.currency].find(i => i.value === k), i = of(to) || of('AUD');
+    if (i.value !== to) { i.value = to; i.setAttribute('aria-label', R[to].name); i.nextElementSibling.textContent = to; }
+    i.checked = true; change(to); work();
+  }).catch(() => {});
 })();
 (() => {
   'use strict';
