@@ -1,7 +1,7 @@
 # Checks, sized to save GitHub Actions minutes (private repos: 2,000 free minutes a month).
 #   Every push to main and every pull request: the quick checks (about 2 minutes).
 #   Pull requests, and on demand (Actions > CI > Run workflow): also the browser tests (about 10 minutes, in parallel).
-# Changes to docs or Markdown only do not run anything. Cloudflare builds and hosts the site itself.
+# A pull request that changes only docs or Markdown skips them all; "All checks passed" still answers, because GitHub lets nothing into main without it. Cloudflare builds and hosts the site itself.
 name: CI
 
 on:
@@ -9,7 +9,6 @@ on:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**']
   pull_request:
-    paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
 
 concurrency:
@@ -17,8 +16,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: What changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.look.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # a pull request is checked out as a merge: its first parent is the branch it goes into
+      - id: look
+        run: |
+          code=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only HEAD^1 HEAD)
+            if [ -n "$files" ] && ! grep -qvE '(\.md$|^docs/)' <<< "$files"; then code=false; fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
   checks:
     name: Build and checks
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -47,7 +67,8 @@ jobs:
   # The browser tests run side by side, each part on its own machine, so a pull request has its answer in about 10 minutes.
   browser:
     name: ${{ matrix.name }}
-    if: github.event_name != 'push'
+    needs: changes
+    if: github.event_name != 'push' && needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -84,3 +105,22 @@ jobs:
             test-results
             .lighthouseci
           retention-days: 14
+
+  # The one check that the protection of main asks for: red when any part above failed, was stopped or never ran.
+  all:
+    name: All checks passed
+    needs: [changes, checks, browser]
+    if: always() && github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CHANGES: ${{ needs.changes.result }}
+      CODE: ${{ needs.changes.outputs.code }}
+      CHECKS: ${{ needs.checks.result }}
+      BROWSER: ${{ needs.browser.result }}
+    steps:
+      - run: |
+          echo "what changed: $CHANGES (code: $CODE), quick checks: $CHECKS, browser tests: $BROWSER"
+          [ "$CHANGES" = success ] || exit 1
+          [ "$CODE" = false ] && exit 0
+          [ "$CHECKS" = success ] && [ "$BROWSER" = success ]
