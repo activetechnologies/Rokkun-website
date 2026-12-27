@@ -33,18 +33,17 @@ html body .rkh .rkh-l:not(#_) .rkh-n{margin-bottom:8px}
 html body .rkh .rkh-l:not(#_) .rkh-t{margin-bottom:8px}
 html body .rkh .rkh-l:not(#_) .rkh-r{padding-block:6px}
 html body .rkh .rkh-f:not(#_){margin-top:20px}
-/* what we do with a sample screen: "You get" and "Built with" stand under the sample, so the panel is as tall as its points */
+/* what we do with a sample screen: "You get" and "Built with" stand under the points they belong to (Akshay, 27 December 2026), the sample is centred beside them */
 html body .stb:not(#_) .stb-t button{min-height:64px;padding-block:16px}
-html body #offer .stb-p:not(#_):has(.sts){position:relative}
 html body #offer .stb-p:not(#_):has(.sts) .stb-c{padding-block:28px 20px}
 html body #offer .stb-p:not(#_):has(.sts) .stb-c>p{margin-top:12px}
 html body #offer .stb-p:not(#_):has(.sts) .stb-c>.stb-pl{margin-top:16px}
 html body #offer .stb-p:not(#_):has(.sts) .stb-c>.stb-pl+ul{margin-bottom:0}
 html body #offer .stb-p:not(#_):has(.sts) .stb-c li{padding-block:8px}
 html body #offer .stb-p:not(#_):has(.sts) .stb-c li::before{top:13px}
-html body #offer .stb-p:not(#_):has(.sts) .stb-c dl{position:absolute;left:calc(100%*5/11 + 32px);right:32px;bottom:20px;gap:8px;margin:0}
+html body #offer .stb-p:not(#_):has(.sts) .stb-c dl{gap:12px;margin:20px 0 0}
 html body #offer .stb-p:not(#_):has(.sts) .stb-k{margin:6px 6px 0 0;padding-block:4px}
-html body #offer .stb-p:not(#_):has(.sts) .stb-v{align-content:start;padding-block:24px 172px}
+html body #offer .stb-p:not(#_):has(.sts) .stb-v{padding-block:28px}
 html body #offer .stb-p:not(#_) .sts{padding-block:16px 4px}
 html body #offer .stb-p:not(#_) .sts li{min-height:48px;padding-block:4px}
 /* the same without a sample screen: tighter points, "You get" and "Built with" side by side */
@@ -72,6 +71,7 @@ html body #tech .tch-t:not(#_) li:not(#_){padding:4px 8px}
 /* the headline stands closer to a tall block */
 html body section:not(#_):has(.as-g,.ap-gr,.cw,.mvx,.wcx,.ts-j,.ts-rg,.la-phs,.la-care,.ct-map,.ig,.dqb,.t3,.xp3s,.pbd,.se,.vg,.sv-card,.bmd-w,.sx,.dfork,.mx,.po,.rgx,.rvw,.tmx,.tm) .st-head{margin-bottom:0!important}
 html body section:not(#_) .st-head+:is(.as-g,.ap-gr,.cw,.mvx,.wcx,.ts-j,.ts-rg,.la-phs,.la-care,.ct-map,.ig,.dqb,.t3,.xp3s,.xp3-hint,.pbd,.se,.vg,.sv-card,.bmd-w,.sx,.dfork,.mx,.th,.rgx,.tmx,.tm,.rvw,div:has(>.dqb,>.rvw)){margin-top:32px}
+html body :is(#catch .st-head+.ct,#value .st-head+.xp3-hint):not(#_){margin-top:32px}
 
 /* a list beside a picture: the names stay, one part is open (st-list.js) */
 html body .st-list:not(#_) .st-b{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
@@ -116,7 +116,7 @@ html body #ways .wcx-r:not(#_){padding-block:8px}
 html body #ways .obp:not(#_){padding-block:24px}
 html body #ways .obp-s:not(#_){margin-top:8px}
 html body #ways .obp-s:not(#_) li{padding-block:8px}
-html body #ways .obp-tw:not(#_){margin-top:28px}
+html body #ways .obp-tw:not(#_){margin-top:36px}
 html body #ways .qfoot:not(#_){margin-top:20px;padding-top:20px}
 html body #data .ts-j-p:not(#_){padding-block:28px 24px}
 html body #data .ts-j-h:not(#_){margin-top:8px}
