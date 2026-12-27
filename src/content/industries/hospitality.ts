@@ -389,6 +389,29 @@ export const hospitality: IndustryContent = {
             },
           },
           {
+            name: 'Table service',
+            headline: 'See which table is waiting before the guest has to wave',
+            today: 'On a full Friday, two guests sit down in the corner and nobody notices. By the door, a table stays uncleared while people queue for it. The manager can’t see every table at once.',
+            build: 'AI that follows each table through the cameras you already have.',
+            steps: [
+              'Sees when guests sit down, when a server comes and when they leave',
+              'Messages the nearest server when a table waits longer than the time you set',
+              'Shows where service slows down, by hour and area. It follows tables and doesn’t recognise faces',
+            ],
+            sample: {
+              kind: 'grid',
+              title: 'Dining room, 20:10',
+              count: 20,
+              marked: [6, 13],
+              alt: 'Twenty tables, two that need someone',
+              rows: [{ label: 'Table 7, just seated', value: 'Waiting 3 minutes', state: 'check' }, { label: 'Table 14, guests left', value: 'Clear next', state: 'check' }],
+            },
+            fact: {
+              label: 'Why it matters',
+              text: 'At a US restaurant chain, meals took about 10% less time once guests could reorder drinks and pay on a tablet at the table, and spending per bill rose by about 1% ([INFORMS, 2019](https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/Tired-of-waiting-on-a-waiter-New-research-shows-adding-a-tabletop-device-can-improve-restaurant-service-and-revenue)).',
+            },
+          },
+          {
             name: 'Allergies and menu questions',
             headline: 'Give a safe answer about what is in the dish',
             today: 'A guest asks if the sauce contains nuts. The server goes to the kitchen, waits for the chef and comes back. On a busy night, someone may answer from memory.',
