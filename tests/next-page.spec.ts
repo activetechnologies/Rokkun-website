@@ -362,6 +362,11 @@ test.describe('the server behind it', () => {
     expect((await guide(COST, { check: true })).body).toMatchObject({ answer: '', why: 'a number that stands in no section: ₹77lakh' });
     expect((await guide(COST)).body).not.toHaveProperty('why');
   });
+  test('a price stands right before a time in our tables, and a range may name its currency once', async () => {
+    from('A$300,000', 'About A$50,000 to A$300,000.'); expect((await guide('how much does AI consulting cost in Australia', { country: 'AU' })).body.answer).toBe('About A$50,000 to A$300,000.');
+    from('One task, one system', '₹3 to 8 lakh for one task.'); expect((await guide(COST)).body.answer).toBe('₹3 to 8 lakh for one task.');
+    from('One task, one system', '₹3 to 4 lakh for one task.'); expect((await guide(COST)).body.answer).toBe('');
+  });
   test('a source that was never sent is dropped', async () => {
     claude({ asks: 'question', answer: 'Yes.', sources: [99, 'x'] });
     expect((await guide('do you build satellites')).ids).toEqual([]);
