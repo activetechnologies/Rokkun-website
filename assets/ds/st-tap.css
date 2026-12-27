@@ -24,7 +24,7 @@ html body .ks-tab tbody tr:hover :is(th,td){background:none}
 @media (hover:hover){
 html body .sc-f{padding-inline:16px 20px}
 }
-/* The arrow of a drawer (st-next.css) is for phones and upright tablets: a link that opens a window on a computer keeps its own arrow there */
+/* The arrow of a drawer (st-drawer.css) is for phones and upright tablets: a link that opens a window on a computer keeps its own arrow there */
 @media (min-width:981px){html body .rk-up:not(#_){display:none}}
 /* Typing in a page on a phone (st-type.js): no bar floats above the keyboard, and the list of countries on Contact fills the screen above it */
 .typing :is(.abd,.dk,.pk-dock,.nxp){visibility:hidden}

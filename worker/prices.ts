@@ -1,5 +1,6 @@
 /** Prices in the visitor's own currency, for the answers of worker/guide.ts. Converted in code, so the AI never calculates. */
 import { currencies, type Currency } from '../src/content/guides/currencies';
+import { prices } from '../src/content/site/prices';
 export type { Currency };
 
 const EURO = new Set('AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK'.split(' '));
@@ -22,13 +23,15 @@ function inCurrency(rupees: number, to: Currency) {
 }
 export function convert(text: string, to: Currency): string {
   if (to === 'INR') return text;
-  return text.replace(/₹\s?([\d,]*\d(?:\.\d+)?)(\s(?:lakh|crore))?/g, (_, n: string, unit = '') =>
-    inCurrency(Number(n.replace(/,/g, '')) * (/crore/.test(unit) ? 1e7 : /lakh/.test(unit) ? 1e5 : 1), to));
+  // our smallest project is ₹10 lakh in India and a price of its own elsewhere, so the guides' "₹10 lakh in India" stays as it is
+  return text.replace(/₹10 lakh in India|₹\s?([\d,]*\d(?:\.\d+)?)(\s(?:lakh|crore))?/g, (all, n: string | undefined, unit = '') =>
+    n === undefined ? all : inCurrency(Number(n.replace(/,/g, '')) * (/crore/.test(unit) ? 1e7 : /lakh/.test(unit) ? 1e5 : 1), to));
 }
 /** A line of our own, or an answer that a person saved in Deskmate, with a price in rupees or in US dollars. "About" says that it was converted. */
-export function convertSaved(text: string, to: Currency): string {
-  const dollar = /(?:US|(?<![A-Z]))\$\s?(\d[\d,]*(?:\.\d+)?)/g;
-  const about = (from: RegExp, said: string) => (/\babout\s+(?:₹|US\$|\$)/i.test(said) ? said : said.replace(from, 'about $&'));
-  const rupees = to === 'INR' ? text : convert(about(/₹/, text), to);
+export function convertSaved(said: string, to: Currency): string {
+  const text = said.replace(/(?:US)?\$10,000(?!,?\d)/g, (usd) => prices.smallest[to] ?? usd);
+  const dollar = /(?:US|(?<![A-Z]))\$\s?(\d+(?:,\d+)*(?:\.\d+)?)/g;
+  const about = (from: RegExp, t: string) => (/\babout\s+(?:₹|US\$|\$)/i.test(t) ? t : t.replace(from, 'about $&'));
+  const rupees = to === 'INR' ? text : convert(about(/₹(?!10 lakh in India)/, text), to);
   return to === 'USD' ? rupees.replace(dollar, 'US$$$1') : about(/(?:US|(?<![A-Z]))\$(?=\s?\d)/, rupees).replace(dollar, (_, n: string) => inCurrency(Number(n.replace(/,/g, '')) * currencies.USD.rupees, to));
 }

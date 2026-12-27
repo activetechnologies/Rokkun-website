@@ -2,7 +2,7 @@
  * The server side of the contact form, the white paper forms and the jobs on Careers. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
  *   POST /api/guide         answers what a visitor types into the drawer of the next page row on phones, from our own pages, and names up to four of them (worker/guide.ts)
- *   POST /api/find          the pages for what someone is still typing there, without AI
+ *   POST /api/find          the pages for what someone is still typing there, without AI (worker/pages.ts)
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
  *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md), and the currency a calculator starts in
@@ -17,8 +17,8 @@ import { form } from '../src/content/pages/contact';
 import { papers } from '../src/content/pages/white-papers';
 import { routes } from '../src/config/routes';
 import { deskmate, type Env } from './deskmate';
-import { answer, pagesFor } from './guide';
-import { pageFor } from './guide-before';
+import { answer } from './guide';
+import { pagesFor } from './pages';
 import { openJobs } from './jobs';
 import { ofCountry } from './prices';
 
@@ -85,11 +85,10 @@ async function pagesWhileTyping(request: Request, env: Env) {
   const text = line((body as Record<string, unknown> | null)?.text, 300);
   return reply({ pages: text.length < 2 ? [] : await pagesFor(text, env, countryOf(request)) });
 }
-/** What a visitor asked in "Ask our AI anything". The drawer that rokkun.io had before it does not send `answers`. */
+/** What a visitor asked in "Ask our AI anything". */
 async function guide(body: Record<string, unknown>, env: Env, request: Request) {
   const text = line(body.text, 300);
   if (text.length < 2) return reply({ error: 'too_short' }, 400);
-  if (body.answers !== true) return reply(await pageFor(text, env));
   return reply(await answer(text, env, countryOf(request), body.check === true));
 }
 

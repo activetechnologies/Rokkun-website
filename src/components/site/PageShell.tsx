@@ -165,7 +165,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <link rel="stylesheet" href={asset('ds/st-faq.css')} />
         {ask && !own && <link rel="stylesheet" href={asset('ds/st-tel.css')} />}
         {ask && !own && <link rel="stylesheet" href={asset('ds/st-ask.css')} />}
-        <link rel="stylesheet" href={asset('ds/st-next.css')} media="(max-width:980px)" />
+        {['ds/st-next.css', 'ds/st-next-ai.css', 'ds/st-drawer.css'].map((css) => <link key={css} rel="stylesheet" href={asset(css)} media="(max-width:980px)" />)}
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
         <link rel="stylesheet" href={asset('ds/st-sep.css')} />
         <link rel="stylesheet" href={asset('ds/st-fit.css')} />
