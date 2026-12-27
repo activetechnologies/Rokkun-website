@@ -12,6 +12,11 @@ export const findPage = {
   label: 'Ask our AI anything',
   placeholder: 'What does an AI agent cost?',
   go: 'Ask',
+  /** Once something was asked: the field is empty again, and each question stands on a card with its answer. */
+  next: 'Ask the next question',
+  swipe: 'Question {n} of {m}, swipe for the others',
+  swipeTwo: 'Question {n} of 2, swipe for the other one',
+  all: 'Show all sections',
   reading: 'Our AI is reading our pages',
   answers: 'Our AI answers',
   found: 'Our AI suggests',
