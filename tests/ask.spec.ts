@@ -133,6 +133,22 @@ test('the Guides page keeps its form on a computer', async ({ page }) => {
   await expect(page.locator('#enquiry #gdEnq')).toBeVisible();
 });
 
+test('the country code looks the same on every page: a pale box with an arrow, and a list with a close button', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: phone, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), page = await context.newPage(), looks: string[] = [];
+  await page.route('**/api/**', (r) => r.abort());
+  for (const path of ['/tech-startups/ai-engineering', '/ai-transformation/ai-strategy']) { // the second has a phone layout of its own (.pk-m), with plain buttons
+    await page.goto(path); await open(page);
+    await page.fill('#gdMsg', TEXT); await page.tap('#gdEnq form[data-step="1"] .btn');
+    const code = page.locator('#gdCodeB'), look = (sel: string) => page.locator(sel).evaluate((e) => { const c = getComputedStyle(e); return [c.borderLeftWidth, c.backgroundColor, c.backgroundImage, c.padding, c.width, c.height].join(' '); });
+    await expect(code).toHaveCSS('border-left-width', '1px'); await expect(code).toHaveCSS('background-color', 'rgb(247, 248, 251)'); await expect(code).toHaveCSS('background-image', /svg/);
+    const box = await look('#gdCodeB');
+    await code.tap(); await expect(page.locator('#ctPick .ct-pt button')).toHaveCSS('background-color', 'rgb(234, 240, 255)');
+    looks.push(`${box.replace(/ [\d.]+px [\d.]+px$/, '')} | ${await look('#ctPick .ct-pt button')}`);
+  }
+  expect(looks[1]).toBe(looks[0]);
+  await context.close();
+});
+
 for (const [zone, code, other] of [['Asia/Kolkata', '+91', '+971'], ['Europe/Berlin', '+49', '+971'], ['Etc/GMT+3', '+61', '+971']] as const) {
   test(`${zone}: the phone number starts with ${code}, and another country can be chosen`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: phone, isMobile: true, hasTouch: true, reducedMotion: 'reduce', timezoneId: zone }), page = await context.newPage();

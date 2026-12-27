@@ -67,11 +67,14 @@ function market(text: string, country: string) {
   const currency = currencyFor(text, country), local = has(COST, text) && !has('twins?', text) ? localGuide[currency] : undefined;
   return { currency, local };
 }
+/** One agent for a recruitment agency has a price of its own, £300 a month. Nobody else may take it for theirs, so its pages answer a question about price only when it names that business. */
+const otherTrade = (page: string, text: string) => /recruitment/.test(page) && has(COST, text) && !has('recruit\\p{L}*|staffing|hir(?:e|es|ing)|agency|agencies|candidates?|cvs?', text);
 async function look(text: string, env: Env, country: string, typing: boolean) {
   const { local, currency } = market(text, country), list = listed(text);
   let found: Found[] = [];
   try { found = search(await openIndex(env.ASSETS), local ? `${text} ${routeById(local).title}` : text, typing)
     .map((f) => ({ ...f, score: f.score * (MARKET[f.page] && MARKET[f.page] !== currency && !(f.page === 'guide-ai-implementation-cost-india' && has(COST, text)) ? 0.6 : 1) })).sort((a, b) => b.score - a.score); } catch (e) { console.error('search index', (e as Error).message); }
+  found = found.filter((f) => !otherTrade(f.page, text));
   if (local) { list.unshift(local); found = found.filter((f) => f.page !== 'guide-ai-implementation-cost-india'); }
   return { found, currency, local, list: list.filter((id) => !local || id !== 'guide-ai-implementation-cost-india') };
 }
@@ -87,6 +90,9 @@ const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.t
 /** What we charge, in the visitor's currency. A question about money brings it to Claude, as a section of the page that explains it. */
 const MONEY = `${COST}|pay|paid|billing|billed|bills?|invoices?|retainers?|hourly|per hour|an hour|minimum|smallest|small project|day rate`;
 const ourPrices = (currency: Currency) => prices.lines.map((l) => convertSaved(l, currency)).join(' ');
+/** The hourly rate was asked for, and the saved answer is a price for a month: another question's answer, or one saved with the wrong unit. */
+const HOURLY = 'hour|hourly|hours|rates?|day|daily', MONTHLY = 'months?|monthly';
+const wrongUnit = (text: string, says: string) => has(HOURLY, text) && !has(MONTHLY, text) && /[₹$£€]|AED/.test(says) && has(MONTHLY, says) && !has('hour|day', says);
 /** Every number with its currency and unit, so that ₹4 lakh is not taken for the 4 of "four steps". 25,000 and 25000 are one, and "₹3 to 8 lakh" is ₹3 lakh to ₹8 lakh. */
 const RANGE = /(₹|US\$|A\$|€|£|AED)\s?(\d[\d,]*(?:\.\d+)?)(\s(?:lakh|crore|million))?(\s?(?:to|–|-)\s?)(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)(\s(?:lakh|crore|million))?/g;
 const numbers = (t: string) => [...t.replace(RANGE, (_, c: string, a: string, u = '', to: string, d = c, b: string, v = '') => `${c}${a}${u || v} to ${d}${b}${v}`).matchAll(/(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)\s?(lakh|crore|million|%)?/g)].map((m) => `${m[1] ?? ''}${Number(m[2].replace(/,/g, ''))}${m[3] ?? ''}`);
@@ -145,6 +151,10 @@ export async function answer(text: string, env: Env, country: string, check = fa
   // one or two words name a topic, also when Claude takes them for a question or for nothing of ours ("contact")
   const short = !QUESTION.test(text) && words(text).length <= 2, question = o.asks === 'question' && !short, away = o.kind === 'other' && !(short && picked.length);
   const saved = away ? null : savedAnswer(o.saved, currency);
+  if (saved && wrongUnit(text, saved.says)) {
+    console.error('guide: a saved price for a month was matched with a question about the hourly rate');
+    return { ai: true, answer: convertSaved(prices.hourly, currency), pages: cards([{ id: routes.find((r) => r.path === priced)!.id, at: part }], 1) };
+  }
   if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id, at: saved.at }] : []), ...from, ...picked], 1) };
   // nothing answers it, and Deskmate has kept it for a person: only a page that is about it, else Get in touch. "Who are you" has no word of its own to doubt our list by
   if (o.gap === true) return { ai: true, ...told, answer: '', pages: cards(question && words(text).length ? from : [...picked, ...from], question ? 1 : 4) };
