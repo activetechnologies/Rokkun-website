@@ -1,1 +1,176 @@
-/* the guides */
+/* The guides on a phone held sideways (docs/STYLE.md, "Phones held sideways"): the list and what stands only in a guide. Only Sideways.tsx links it. What it shares with the industry pages and About: st-sideways-inner.css.
+   A price list, a calculator, a checklist, steps and questions each fit one screen. A table is there to be read, so its rows are low, and the names of its columns stay in view while a longer one scrolls. */
+#main#main#main .gd-h{margin-bottom:24px!important}
+/* the banner: the headline across the screen, the answer under it, the button and who wrote it beside the answer. #main stands six times where the shared lead line does the same */
+#main#main#main .gd-hero .ab-w{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;gap:0 32px;box-sizing:border-box;width:100%}
+#main#main#main .gd-hero .ab-w>:is(.eb,h1){grid-column:1/-1}
+#main#main#main .gd-hero .eb{justify-self:start}
+#main#main#main .gd-hero h1{margin-top:clamp(4px,calc(20vh - 60px),20px)!important;font-size:clamp(34px,11.5vh,48px)!important}
+#main#main#main#main#main#main .gd-hero .st-lead{grid-row:3/5;margin-top:12px!important;font-size:16px!important;line-height:1.35!important}
+#main#main#main .gd-hero .btn{grid-area:3/2;margin-top:16px!important}
+#main#main#main .gd-hero ul{display:block;width:0;min-width:100%;grid-area:4/2;margin-top:12px;font-size:12px;line-height:1.4}
+#main#main#main .gd-hero li+li{margin-top:4px}
+#main#main#main .gd-note{max-width:none;margin-top:16px}
+#main#main#main .gd-two{gap:24px;margin-top:32px}
+#main#main#main .gd-two h3{font-size:18px}
+#main#main#main .gd-two p{margin-top:4px}
+
+/* prices: what you get, the bar and its price in one low row */
+#main#main#main .gd-sizes{background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .gd-sizes li:not(.gd-axis){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:8px 20px}
+#main#main#main .gd-sizes li:first-child{border-top:0}
+#main#main#main .gd-sizes h3{font-size:16px;line-height:1.2}
+#main#main#main .gd-sizes li>div>p{margin-top:0;font-size:13px;line-height:1.3}
+#main#main#main .gd-rng b{font-size:17px}
+#main#main#main .gd-rng span{font-size:12px}
+#main#main#main .gd-rng .gd-src{margin-top:0}
+#main#main#main .gd-bar{height:12px;margin-top:4px;overflow:hidden}
+#main#main#main .gd-bar i{animation:sw-bar .8s var(--E) backwards;animation-timeline:auto}
+@keyframes sw-bar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#main#main#main .gd-axis{padding:4px 20px 0}
+#main#main#main .gd-axis div{width:calc(50% - 12px)}
+#main#main#main .gd-axis div:has(small){height:36px}
+#main#main#main .gd-axis small{top:16px}
+
+/* tables */
+#main#main#main .gd-t{background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .gd-t thead th{position:sticky;top:52px;z-index:1;padding:8px 12px;background:var(--sw-pale);font-size:13px;line-height:1.3}
+#main#main#main .gd-t :is(thead,tbody) tr>:first-child{padding-left:20px}
+#main#main#main .gd-t :is(tbody th,td){padding:8px 12px}
+#main#main#main .gd-t tbody th{font-size:16px;line-height:1.2}
+#main#main#main .gd-t.gd-even tbody th{font-size:14px;line-height:1.35}
+#main#main#main .gd-t td{font-size:14px;line-height:1.35}
+#main#main#main .gd-t2 td strong{font-size:16px}
+#main#main#main .gd-t2 td p{margin-top:0}
+
+/* figures: four across */
+#main#main#main .gd-stats{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .gd-stats>div{padding:16px;border-top:2px solid var(--sw-link)}
+#main#main#main .gd-stats>div+div{border-left:1px solid var(--sw-line)}
+#main#main#main .gd-stats dt{font-size:28px}
+#main#main#main .gd-stats dd{margin-top:8px;font-size:14px;line-height:1.35}
+#main#main#main .gd-five{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;margin-top:32px}
+#main#main#main .gd-years{gap:8px;padding:16px}
+#main#main#main .gd-years i{height:24px}
+#main#main#main .gd-years i.b{height:100px}
+#main#main#main .gd-years em{padding:4px 8px;font-size:12px;line-height:16px}
+#main#main#main .gd-years small{margin-top:8px}
+
+/* the calculator and the checklist: what you fill in on the left, the blue answer beside it */
+#main#main#main .gd-calc{grid-template-columns:minmax(0,3fr) minmax(0,2fr);box-shadow:var(--lift)}
+#main#main#main .gd-calc.gd-check{grid-template-columns:minmax(0,9fr) minmax(0,11fr)}
+#main#main#main .gd-form{align-content:space-evenly;gap:0;padding:4px 16px 4px 20px}
+#main#main#main .gd-form>div{grid-template-columns:minmax(0,1fr) 108px;gap:0 12px;align-content:center;min-height:44px}
+#main#main#main .gd-form>.gd-cur{grid-template-columns:minmax(0,1fr) auto}
+#main#main#main .gd-form :is(label,.gd-cur>span){align-self:end;font-size:14px;line-height:1.25}
+#main#main#main .gd-form p{align-self:start;font-size:12px;line-height:1.2}
+#main#main#main .gd-form>div:not(.gd-cur) input{height:40px;padding:0 8px;font-size:16px;letter-spacing:-.02em}
+#main#main#main .gd-cur label span{padding:0 8px;font-size:14px;line-height:38px}
+#main#main#main .gd-out{justify-content:center;padding:10px 16px}
+#main#main#main .gd-out :is(.gd-l,.gd-why){font-size:14px;line-height:1.3}
+#main#main#main .gd-out .gd-big{margin-top:0;font-size:32px;line-height:1.1}
+#main#main#main .gd-out .gd-why{margin-top:4px}
+#main#main#main .gd-out dl{margin:8px 0 0;padding:0}
+#main#main#main .gd-out dl div{gap:12px;padding:4px 0}
+#main#main#main .gd-out :is(dt,dd){font-size:13px;line-height:1.25}
+#main#main#main .gd-out .gd-send{align-self:stretch;height:40px!important;min-height:0!important;margin-top:8px;padding-left:12px;gap:8px;justify-content:space-between}
+#main#main#main .gd-out .gd-send i{flex:none}
+#main#main#main .gd-out .gd-n{margin-top:6px;font-size:12px;line-height:1.25}
+#main#main#main .gd-ticks{display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 12px 4px 20px}
+#main#main#main .gd-ticks label{flex:1 1 auto;align-items:center;gap:12px;min-height:40px;padding:4px 0}
+#main#main#main .gd-ticks b{font-size:14px;line-height:1.2}
+#main#main#main .gd-ticks small{margin-top:0;font-size:12px;line-height:1.25}
+#main#main#main .gd-check .gd-big{font-size:22px}
+#main#main#main .gd-check .gd-out{padding-block:8px}
+#main#main#main .gd-check .gd-out :is(.gd-l,.gd-why){font-size:13px}
+#main#main#main .gd-out .gd-gl{margin-top:4px}
+#main#main#main .gd-meter{position:absolute;top:5px;right:0;width:50%;margin:0}
+#main#main#main .gd-meter i{height:8px}
+#main#main#main .gd-check .gd-out{justify-content:flex-start}
+#main#main#main .gd-check .gd-out>div{position:sticky;top:62px;display:flex;flex-direction:column}
+#main#main#main .gd-gaps{margin:0}
+#main#main#main .gd-gaps li{padding:4px 0;font-size:12px;line-height:1.2}
+
+/* steps: all on one line */
+#main#main#main .gd-flow:is([data-n="4"],[data-n="5"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+#main#main#main .gd-flow[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+#main#main#main .gd-flow[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+#main#main#main .gd-flow li{padding:32px 16px 0 0}
+#main#main#main .gd-flow li:last-child::after{right:16px}
+#main#main#main .gd-flow h3{font-size:17px;line-height:1.2}
+#main#main#main .gd-flow p{margin-top:4px;font-size:14px;line-height:1.35}
+#main#main#main .gd-flow p.gd-n{font-size:12px}
+
+/* questions to ask: two columns of low rows on one card */
+#main#main#main .gd-ask{gap:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .gd-ask li{padding:8px 16px 8px 44px}
+#main#main#main .gd-ask li:nth-child(-n+2){border-top:0}
+#main#main#main .gd-ask li:nth-child(even){border-left:1px solid var(--sw-line)}
+#main#main#main .gd-ask li::before{left:20px;top:8px;font-size:16px;line-height:1.2}
+#main#main#main .gd-ask h3{font-size:15px;line-height:1.2}
+#main#main#main .gd-ask p{margin-top:2px;font-size:13px;line-height:1.3}
+
+/* read next: cards side by side */
+#main#main#main .gd-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0}
+#main#main#main .gd-links:not(:has(li:nth-child(3))),#main#main#main .gd-links:has(li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+#main#main#main .gd-links a{display:flex;flex-direction:column;gap:4px;box-sizing:border-box;height:100%;padding:14px 16px 12px;border:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .gd-links h3{font-size:17px;line-height:1.2}
+#main#main#main .gd-links p{font-size:14px;line-height:1.35}
+#main#main#main .gd-links b{margin-top:auto;padding-top:4px;font-size:18px;line-height:1.2}
+
+/* the sources and who wrote the guide */
+#main#main#main .gd-sources ol{gap:12px 24px}
+#main#main#main .gd-sources li{padding-left:24px;scroll-margin-top:72px}
+#main#main#main .gd-sources li b{display:block;font-size:15px;line-height:1.3}
+#main#main#main .gd-sources li p{margin-top:2px;line-height:1.35}
+#main#main#main .gd-by{grid-template-columns:104px minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto;align-items:center;column-gap:20px;margin-top:32px}
+#main#main#main .gd-by img{grid-row:auto}
+#main#main#main .gd-by>div{align-self:center}
+#main#main#main .gd-by h3{margin-top:2px;font-size:20px}
+#main#main#main .gd-by>p{margin:0;padding-right:20px;font-size:15px;line-height:1.4}
+
+/* the list: the four filters in one row, the guides three across, each with a piece of itself on top */
+#main#main#main .gl-fil{grid-template-columns:repeat(4,minmax(0,1fr))}
+#main#main#main .gl-pick:nth-child(n){border-top:0}
+#main#main#main .gl-pick:nth-child(n+2){border-left:1px solid var(--sw-line)}
+#main#main#main .gl-pick .gl-pick-b{height:60px;padding:0 10px 0 14px}
+#main#main#main .gl-pick>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:calc(200% + 2px)}
+#main#main#main .gl-pick:nth-child(n+3)>ul{left:auto}
+#main#main#main .gl-pick:nth-child(2)>ul{left:-1px}
+#main#main#main .gl-now{margin-top:16px}
+#main#main#main .gl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px!important}
+#main#main#main .gl-i{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:0;margin:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .gl-i>div{display:flex;flex:1;flex-direction:column;padding:10px 14px 12px}
+#main#main#main .gl-i h3{margin-top:2px!important;font-size:17px!important;line-height:1.2!important}
+#main#main#main .gl-i .gl-t{margin-top:4px!important;font-size:13px!important;line-height:1.35!important}
+#main#main#main .gl-i .btn{height:40px!important;min-height:0!important;margin-top:auto!important}
+#main#main#main .gl-i .gl-t+.btn{align-self:stretch}
+#main#main#main .gl-pic{flex:none;height:76px;padding:8px 12px 0}
+#main#main#main .gp{padding:8px 12px}
+#main#main#main .gp .gp-k{padding-bottom:4px!important}
+#main#main#main .gp>div{padding:4px 0}
+#main#main#main .gp-check>div{padding-left:24px}
+#main#main#main .gp-check>div::before{top:5px;width:14px;height:14px}
+#main#main#main .gp-check .on::after{left:5px;top:7px}
+#main#main#main .gp :is(b,span){font-size:12px!important;line-height:1.35!important}
+#main#main#main .gp strong{font-size:15px}
+
+/* ---------------- The smallest phones ---------------- */
+@media (max-width:700px){
+#main#main#main .gd-sizes li:not(.gd-axis){gap:16px;padding-inline:16px}
+#main#main#main .gd-axis{padding-inline:16px}
+#main#main#main .gd-axis div{width:calc(50% - 8px)}
+#main#main#main .gd-sizes li>div>p{font-size:12px}
+#main#main#main .gd-form p{line-height:1.15}
+#main#main#main .gd-form :is(label,.gd-cur>span){font-size:13px;line-height:1.2}
+#main#main#main .gd-form>div{min-height:40px}
+#main#main#main .gd-form>div:not(.gd-cur) input{height:36px}
+#main#main#main .gd-gaps li{font-size:12px}
+#main#main#main .gd-out .gd-send .btn-lb{font-size:14px;letter-spacing:-.01em}
+#main#main#main .gd-out dl div{padding:2px 0}
+#main#main#main .gd-form{padding-left:16px}
+#main#main#main .gd-form>div{grid-template-columns:minmax(0,1fr) 96px}
+#main#main#main .gd-out{padding-inline:12px}
+#main#main#main .gd-t td{font-size:13px}
+#main#main#main .gd-t tbody th{font-size:15px}
+}
