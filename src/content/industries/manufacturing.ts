@@ -476,6 +476,23 @@ export const manufacturing: IndustryContent = {
             },
           },
           {
+            name: 'What holds up an order',
+            headline: 'Ask what blocks an order, in the chat you use every day',
+            today: 'A customer’s order is late. The drawing waits in one system, the part in a second and the approval in someone’s inbox. You call six people to find out who is waiting for whom.',
+            build: 'a private assistant on Rokkun ONICX™ that reads your systems and links what belongs together.',
+            steps: [
+              'Links each order with its drawings, parts, owner and dates, without a new tracker to fill in',
+              'Answers in Teams or Slack who is waiting for what, and shows the source',
+              'Sends the weekly report before the meeting. People see only what they may see',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Teams, Monday',
+              messages: ['What blocks order 4418?', 'Drawing C is not approved. It has been with Quality since Thursday.', 'Remind them, and tell me tomorrow'],
+            },
+            more: { label: 'How private AI works', route: 'private-and-sovereign-ai' },
+          },
+          {
             name: 'Answers from data',
             headline: 'Ask why output fell, and get the answer in a minute',
             today: 'Machine data, orders and costs sit in different systems. The report says OEE fell by 6%. It doesn’t say why.',

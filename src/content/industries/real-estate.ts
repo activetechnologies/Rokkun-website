@@ -347,7 +347,7 @@ export const realEstate: IndustryContent = {
       },
       {
         name: 'Paperwork',
-        text: 'Leases, bids, contracts and bills',
+        text: 'Leases, contracts, checks and bills',
         items: [
           {
             name: 'Reading leases',
@@ -367,50 +367,6 @@ export const realEstate: IndustryContent = {
                 { label: 'Right to leave', value: 'In 5 months', state: 'check' },
                 { label: 'Roof repairs', value: 'Two versions differ', state: 'check' },
               ],
-            },
-          },
-          {
-            name: 'Estimates and tenders',
-            headline: 'Compare five bids without building five spreadsheets',
-            today: 'An estimator spends two weeks measuring quantities from drawings. Then five contractors send bids, each in its own layout. One has left out the waterproofing, and you find out when the work starts.',
-            build: 'AI that drafts the bill of quantities (BOQ) and compares the bids.',
-            steps: [
-              'Measures quantities from the drawings, for your estimator to check',
-              'Puts every bid into the same layout, line by line',
-              'Flags missing items and prices far from your past projects. You choose the contractor',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Bids, concrete works',
-              rows: [
-                { label: 'Contractor A', value: 'All 84 items', state: 'ok' },
-                { label: 'Contractor B', value: 'Waterproofing missing', state: 'check' },
-                { label: 'Contractor C', value: 'Steel 30% above past jobs', state: 'check' },
-              ],
-            },
-          },
-          {
-            name: 'Drawings and clashes',
-            headline: 'Find the clash while it is still on paper',
-            today: 'The architect moves a door. The electrician still has last month’s drawing and puts the switch behind it. Opening the wall again costs more than the wall.',
-            build: 'AI that compares drawings, contracts and changes, and finds what doesn’t fit.',
-            steps: [
-              'Compares each new version and lists what changed, room by room',
-              'Finds clashes between drawings, and points that don’t match the building rules',
-              'Answers questions from the site with the current drawing attached. Your architect confirms',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Drawing A-104, version 7',
-              rows: [
-                { label: 'Changes found', value: '6', state: 'ok' },
-                { label: 'Door moved in room 12', value: 'Switch is behind it', state: 'check' },
-                { label: 'People told', value: 'Electrician, site lead', state: 'ok' },
-              ],
-            },
-            fact: {
-              label: 'Why it matters',
-              text: 'About 14% of the rework on building sites in 2020 came from decisions made on wrong or missing data ([Autodesk and FMI](https://www.autodesk.com/blogs/construction/autodesk-fmi-study-global-construction-industry-data-strategies/)).',
             },
           },
           {
@@ -472,6 +428,77 @@ export const realEstate: IndustryContent = {
                 { label: 'Account', value: 'Suggested, please confirm' },
               ],
             },
+          },
+        ],
+      },
+      {
+        name: 'Building projects',
+        text: 'Tenders, drawings and delays',
+        items: [
+          {
+            name: 'Estimates and tenders',
+            headline: 'Compare five bids without building five spreadsheets',
+            today: 'An estimator spends two weeks measuring quantities from drawings. Then five contractors send bids, each in its own layout. One has left out the waterproofing, and you find out when the work starts.',
+            build: 'AI that drafts the bill of quantities (BOQ) and compares the bids.',
+            steps: [
+              'Measures quantities from the drawings, for your estimator to check',
+              'Puts every bid into the same layout, line by line',
+              'Flags missing items and prices far from your past projects. You choose the contractor',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Bids, concrete works',
+              rows: [
+                { label: 'Contractor A', value: 'All 84 items', state: 'ok' },
+                { label: 'Contractor B', value: 'Waterproofing missing', state: 'check' },
+                { label: 'Contractor C', value: 'Steel 30% above past jobs', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Drawings and clashes',
+            headline: 'Find the clash while it is still on paper',
+            today: 'The architect moves a door. The electrician still has last month’s drawing and puts the switch behind it. Opening the wall again costs more than the wall.',
+            build: 'AI that compares drawings, contracts and changes, and finds what doesn’t fit.',
+            steps: [
+              'Compares each new version and lists what changed, room by room',
+              'Finds clashes between drawings, and points that don’t match the building rules',
+              'Answers questions from the site with the current drawing attached. Your architect confirms',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Drawing A-104, version 7',
+              rows: [
+                { label: 'Changes found', value: '6', state: 'ok' },
+                { label: 'Door moved in room 12', value: 'Switch is behind it', state: 'check' },
+                { label: 'People told', value: 'Electrician, site lead', state: 'ok' },
+              ],
+            },
+            fact: {
+              label: 'Why it matters',
+              text: 'About 14% of the rework on building sites in 2020 came from decisions made on wrong or missing data ([Autodesk and FMI](https://www.autodesk.com/blogs/construction/autodesk-fmi-study-global-construction-industry-data-strategies/)).',
+            },
+          },
+          {
+            name: 'What holds up a project',
+            headline: 'Ask what blocks a project, and who is waiting',
+            today: 'The facade drawing is late, so buying waits, so the site waits. Each team knows its own part. The project head finds out on Monday, from five spreadsheets.',
+            build: 'a private assistant on Rokkun ONICX™ that links drawings, schedules, purchases and approvals.',
+            steps: [
+              'Reads each source where it is, so nobody types the same update twice',
+              'Shows where the project is late, by how many days, and who is held up',
+              'Answers in Teams, and writes the weekly report. Drawings and loan papers stay on servers you control',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Tower B, this week',
+              rows: [
+                { label: 'Facade drawings', value: '3 days late', state: 'check' },
+                { label: 'Waiting for them', value: 'Purchasing' },
+                { label: 'Permit', value: 'Signed', state: 'ok' },
+              ],
+            },
+            more: { label: 'How private AI works', route: 'private-and-sovereign-ai' },
           },
         ],
       },

@@ -485,6 +485,27 @@ export const legal: IndustryContent = {
             },
           },
           {
+            name: 'Private AI for the firm',
+            headline: 'Let lawyers use AI on files that may not leave the firm',
+            today: 'Your lawyers would like to ask AI about a matter, but the client’s contract forbids sending files to an outside service. Some do it anyway.',
+            build: 'a private assistant on Rokkun ONICX™ that runs on servers you control.',
+            steps: [
+              'Reads the document system where it is, and respects the walls between matters',
+              'Answers with a link to the clause or the page',
+              'Records each question and each refusal, so you can show a client what happened',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Questions today',
+              rows: [
+                { label: 'Partner, own matter', value: 'Answered', state: 'ok' },
+                { label: 'Trainee, closed matter', value: 'Refused', state: 'check' },
+                { label: 'Sent outside the firm', value: 'Nothing', state: 'ok' },
+              ],
+            },
+            more: { label: 'How private AI works', route: 'private-and-sovereign-ai' },
+          },
+          {
             name: 'Answers from data',
             headline: 'Ask which work makes money',
             today: 'Finance knows the bills, partners know the clients and nobody knows why fixed-fee work loses money. The report arrives in the middle of the next month.',

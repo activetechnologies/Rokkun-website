@@ -410,11 +410,11 @@ test.describe('which page follows', () => {
     for (const [id, kind] of [['ai-strategy', 'Rokkun MOVE™ step 1'], ['run-and-scale', 'Rokkun MOVE™ step 4'], ['digital-twin-operations', 'Digital twins'], ['modernise-existing-systems', 'AI-first software'], ['private-and-sovereign-ai', 'For enterprises'], ['qa-engineering', 'Engineering'], ['remote-teams', 'Teams and deployment'], ['guide-rag-vs-fine-tuning', 'Guide'], ['case-press-monitoring', 'Case study'], ['industry-legal', 'Industry'], ['white-papers', 'Insights'], ['our-story', 'About Rokkun'], ['contact', 'Contact']]) expect(kindOf(id), id).toBe(kind);
   });
   test('a guide leads to one on the same topic first, then to any other', () => {
-    const topic = (path: string) => overview.items.find((g) => path.endsWith(`/${g.slug}`))!.topic;
+    const topic = (path: string) => overview.items.find((g) => path.endsWith(`/${g.slug}`))!.topic.split(' ');
     for (const g of overview.items) {
-      const links = nextOf(`guide-${g.slug}`)!.links, others = overview.items.filter((x) => x.topic === g.topic).length - 1;
+      const main = g.topic.split(' ')[0], links = nextOf(`guide-${g.slug}`)!.links, others = overview.items.filter((x) => x.topic.split(' ').includes(main)).length - 1;
       expect(links.length, g.slug).toBeGreaterThan(0);
-      if (others) expect(topic(links[0].path), g.slug).toBe(g.topic);
+      if (others) expect(topic(links[0].path), g.slug).toContain(main);
     }
   });
   test('a case study leads to one from the same industry when there is one, and says what it is', () => {

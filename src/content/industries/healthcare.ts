@@ -589,6 +589,23 @@ export const healthcare: IndustryContent = {
             },
           },
           {
+            name: 'Private AI for the hospital',
+            headline: 'Ask about rules and records without sending them away',
+            today: 'A nurse needs the current protocol at 2 a.m. The intranet has four versions. Someone pastes a patient’s notes into a public chatbot to get a quick summary.',
+            build: 'a private assistant on Rokkun ONICX™ that stays inside your own systems.',
+            steps: [
+              'Answers from the approved protocol, and shows its date and page',
+              'Opens patient records only for the people who care for that patient',
+              'Records each question, and says when it doesn’t know',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Night shift, 02:10',
+              messages: ['Which protocol applies for a fall on the ward?', 'Falls protocol, version 7, page 2. It starts with a call to the doctor on duty.'],
+            },
+            more: { label: 'How private AI works', route: 'private-and-sovereign-ai' },
+          },
+          {
             name: 'Data that AI can use',
             headline: 'Get your data ready, so the AI gives right answers',
             today: 'The same patient can be “M. Khan” in the lab and “Mohammed Khan” in the clinic, and years of history sit in scanned letters. AI built on this data gives wrong answers, however good the model is.',

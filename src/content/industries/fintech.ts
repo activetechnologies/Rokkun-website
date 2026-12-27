@@ -508,6 +508,27 @@ export const fintech: IndustryContent = {
             },
           },
           {
+            name: 'Private AI for your files',
+            headline: 'Use AI on loan files without sending them away',
+            today: 'The credit team has 40,000 pages of agreements and statements. A public AI service would read them in minutes, and your regulator would ask where they went.',
+            build: 'a private assistant on Rokkun ONICX™, with an open AI model on your own servers.',
+            steps: [
+              'Reads agreements, emails and core systems where they are',
+              'Gives each team only what its role allows',
+              'Keeps a record of every question, answer and refusal for the auditor',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Record for the auditor',
+              rows: [
+                { label: 'Which loans have a covenant?', value: 'Answered, 3 sources', state: 'ok' },
+                { label: 'Show staff salaries', value: 'Refused', state: 'check' },
+                { label: 'Model', value: 'On your servers', state: 'ok' },
+              ],
+            },
+            more: { label: 'How private AI works', route: 'private-and-sovereign-ai' },
+          },
+          {
             name: 'Answers from data',
             headline: 'Ask why costs rose, and get the answer in a minute',
             today: 'Marketing, risk and finance bring three different numbers for “active customers” to the same meeting. The first half hour goes on whose number is right.',

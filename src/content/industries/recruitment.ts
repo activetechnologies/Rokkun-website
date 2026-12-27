@@ -538,6 +538,127 @@ export const recruitment: IndustryContent = {
         ],
       },
       {
+        name: 'Growth and margin',
+        text: 'Rates, terms, referrals and control',
+        items: [
+          {
+            name: 'Margins by client',
+            headline: 'See which client earns you too little',
+            today: 'Pay rates went up in April. Two clients still pay last year’s rate, and nobody compares them until the accountant asks in autumn.',
+            build: 'AI that compares pay, charges and hours for each client every week.',
+            steps: [
+              'Adds up pay, taxes, insurance and holiday for each booking',
+              'Shows where the margin fell under your target, and since when',
+              'Drafts the message about a new rate. Your account manager decides whether to send it',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Margins this week',
+              rows: [
+                { label: 'Harbour Logistics', value: 'On target', state: 'ok' },
+                { label: 'Northside Foods, nights', value: 'Under target since April', state: 'check' },
+                { label: 'New rate', value: 'Draft ready' },
+              ],
+            },
+          },
+          {
+            name: 'Terms of business',
+            headline: 'Have the terms signed before the first CV goes out',
+            today: 'A client asks for CVs today and will “sign the terms later”. They hire your candidate in week three, and then argue about the fee.',
+            build: 'an AI agent that prepares the terms and reminds both sides.',
+            steps: [
+              'Fills your standard terms with the agreed fee and guarantee period',
+              'Points out changes the client made, in plain words',
+              'Tells your consultant which clients have CVs but no signature. A person agrees every change',
+            ],
+            sample: {
+              kind: 'route',
+              title: 'Terms for Harbour Logistics',
+              step: 2,
+              rows: [
+                { label: 'Sent', value: 'Monday', state: 'ok' },
+                { label: 'Changed by the client', value: 'Guarantee, 12 weeks', state: 'check' },
+                { label: 'Signature', value: 'Open' },
+              ],
+            },
+          },
+          {
+            name: 'Temps between bookings',
+            headline: 'Find the next booking before this one ends',
+            today: 'On Friday, 18 bookings end. By Monday, some of those people work for another agency, and you search for new ones with the same skills.',
+            build: 'an AI agent that looks two weeks ahead for each worker.',
+            steps: [
+              'Lists who becomes free, with skills, papers and how the last booking went',
+              'Matches them with open shifts and with clients who booked them before',
+              'Asks each person what they want next. Your coordinator confirms the booking',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Free from Friday',
+              rows: [
+                { label: 'Next booking found', value: '11 of 18', state: 'ok' },
+                { label: 'Asked, no reply yet', value: '5' },
+                { label: 'Call today', value: '2', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Referrals and reviews',
+            headline: 'Ask for a review when people are happy with you',
+            today: 'Someone starts a job they love and would tell their friends. Nobody asks. Your last review is nine months old.',
+            build: 'an AI agent that asks at a good moment and follows up once.',
+            steps: [
+              'Notices a good moment, such as the end of the first month',
+              'Asks for a review, or for a friend who is looking. It never offers money for a good review',
+              'Passes an unhappy answer to your consultant the same day',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Message after four weeks',
+              messages: ['Hi Priya, you have been at the clinic for a month. How is it going?', 'Really good, thank you!', 'Glad to hear it. Would you write two lines about us, or do you know a nurse who is looking?'],
+            },
+          },
+          {
+            name: 'Salary reports',
+            headline: 'Give clients pay figures they can’t look up',
+            today: 'A client offers too little and loses three candidates. You know what others pay, but the figures sit in 600 old placements.',
+            build: 'AI that turns your own placements into a clear pay report.',
+            steps: [
+              'Groups pay by job, town and experience, without naming a client or a person',
+              'Leaves out groups that are too small to stay private',
+              'Writes a page for one client, or a report for your website. Your team checks it first',
+            ],
+            sample: {
+              kind: 'bars',
+              title: 'Site managers, £ thousand a year',
+              values: [['Leeds', 52], ['Sheffield', 49], ['Manchester', 55]],
+              alt: 'Pay of site managers by city, highest in Manchester with 55 thousand pounds',
+              rows: [{ label: 'York', value: 'Too few to show', state: 'check' }],
+            },
+          },
+          {
+            name: 'All agents on one screen',
+            headline: 'See what every agent is doing, and what waits for you',
+            today: 'You use one tool for adverts, another for notes and a third for shifts. Nobody can say what AI sent to a client last Tuesday.',
+            build: 'one screen for all your agents, with an approval list and a record.',
+            steps: [
+              'Shows what is running, what is done and what waits for your approval',
+              'Keeps a record of each message, the source and who approved it',
+              'Lets you pause an agent, or change what it may do alone',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Your agents today',
+              rows: [
+                { label: 'Compliance', value: '22 checks done', state: 'ok' },
+                { label: 'Job adverts', value: '2 wait for approval', state: 'check' },
+                { label: 'Timesheets', value: '148 of 159 read', state: 'ok' },
+              ],
+            },
+          },
+        ],
+      },
+      {
         name: 'Planning and data',
         text: 'Call notes, skills, fairness and quick answers',
         items: [
