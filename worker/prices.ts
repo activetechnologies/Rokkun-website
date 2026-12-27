@@ -29,9 +29,9 @@ export function convert(text: string, to: Currency): string {
 }
 /** A line of our own, or an answer that a person saved in Deskmate, with a price in rupees or in US dollars. "About" says that it was converted. */
 export function convertSaved(said: string, to: Currency): string {
-  const text = said.replace(/(?:US)?\$10,000(?![\d,])/g, (usd) => prices.smallest[to] ?? usd);
-  const dollar = /(?:US|(?<![A-Z]))\$\s?(\d[\d,]*(?:\.\d+)?)/g;
+  const text = said.replace(/(?:US)?\$10,000(?!,?\d)/g, (usd) => prices.smallest[to] ?? usd);
+  const dollar = /(?:US|(?<![A-Z]))\$\s?(\d+(?:,\d+)*(?:\.\d+)?)/g;
   const about = (from: RegExp, t: string) => (/\babout\s+(?:₹|US\$|\$)/i.test(t) ? t : t.replace(from, 'about $&'));
-  const rupees = to === 'INR' ? text : convert(about(/₹/, text), to);
+  const rupees = to === 'INR' ? text : convert(about(/₹(?!10 lakh in India)/, text), to);
   return to === 'USD' ? rupees.replace(dollar, 'US$$$1') : about(/(?:US|(?<![A-Z]))\$(?=\s?\d)/, rupees).replace(dollar, (_, n: string) => inCurrency(Number(n.replace(/,/g, '')) * currencies.USD.rupees, to));
 }

@@ -411,6 +411,11 @@ test.describe('the server behind it', () => {
     expect((await guide('What does a senior engineer cost a month?', { country: 'IN' })).body.answer).toBe('A senior engineer costs ₹5 lakh to ₹7.5 lakh a month.');
     // the smallest project has a price of its own in four countries, as Akshay set it (27 Dec 2026); elsewhere it is converted
     for (const [country, price] of [['IN', '₹10 lakh'], ['US', 'US$10,000'], ['AU', 'A$15,000'], ['GB', '£8,000'], ['DE', 'about €9,300'], ['AE', 'about AED\u00a037,000']]) {
+      saved('Our projects start at $10,000, and we agree the scope first.');
+      expect((await guide('what is the smallest project you take', { country })).body.answer).toBe(`Our projects start at ${price}, and we agree the scope first.`);
+      // the guides name the four prices together: none of them is converted
+      saved('From ₹10 lakh in India, A$15,000 in Australia and £8,000 in the UK.');
+      expect((await guide('what is the smallest project you take', { country })).body.answer).toBe('From ₹10 lakh in India, A$15,000 in Australia and £8,000 in the UK.');
       saved('Our projects start at $10,000.');
       expect((await guide('what is the smallest project you take', { country })).body.answer).toBe(`Our projects start at ${price}.`);
     }
