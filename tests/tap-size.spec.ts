@@ -9,7 +9,7 @@ import { pages } from './pages';
 const later = [
   /\.fk-[px]\b/, /\.pl-p\b/, // industry pages: the arrows and Play of the use cases, redesigned in their own pull request
 ];
-/** Pages with more sections until their shorter version is approved. */
+/** Pages that keep their eleven sections (Akshay, 27 December 2026): the limit of ten is for new pages. */
 const LONG: Record<string, number> = { '/ai-transformation/put-ai-to-work': 11, '/tech-startups/product-and-software-engineering': 11 };
 
 test.describe('phone', () => {
