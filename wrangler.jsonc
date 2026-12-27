@@ -1,4 +1,4 @@
-// Cloudflare Workers: serves the exported site in out/, plus worker/index.ts for the forms and the jobs on Careers (/api/* only).
+// Cloudflare Workers: serves the exported site in out/, plus worker/index.ts for the forms and the jobs on Careers (/api/*) and for a page or file that is not there.
 // Build command: npm run build   Deploy command: npx wrangler deploy
 // _headers in out/ (staging noindex, security and cache headers) is applied by Cloudflare.
 // One secret is set in Cloudflare, never here: DESKMATE_KEY. See docs/CONTACT-FORM.md.
@@ -10,8 +10,7 @@
     "directory": "./out",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"],
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "html_handling": "auto-trailing-slash" // a missing file goes to worker/index.ts, which shows the 404 page
   },
   "vars": { "SITE_ENV": "staging", "DESKMATE_URL": "https://deskmate.rokkun.io", "CAREERS_INBOX": "hr@rokkun.io", "JOBS_SOURCE": "deskmate" },
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }],
