@@ -342,6 +342,9 @@ test.describe('the server behind it', () => {
     const us = await order('US'), gulf = await order('AE');
     const at = (list: string[]) => (list.includes(market) ? list.indexOf(market) : 99);
     expect(us.indexOf(general)).toBeLessThan(at(us)); expect(gulf).toContain(market); expect(at(gulf)).toBeLessThan(at(us));
+    const cost = routeById('guide-ai-implementation-cost-india').path;
+    await guide('what does an AI project cost', { country: 'US' });
+    expect((asked.sections as { path: string }[])[0].path, 'our prices, converted, for a visitor outside India').toBe(cost);
   });
   test('nothing answers it: no guess and no half-fitting page, so the visitor gets Get in touch', async () => {
     claude({ asks: 'question', need: needOf('digital-twin-physical-assets'), gap: true, answer: 'Certainly.' });

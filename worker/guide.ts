@@ -54,9 +54,9 @@ function best(text: string, found: Found[], list: string[]) {
   return [...seen.values()].sort((a, b) => b.score - a.score);
 }
 
-/** Pages for one market. Elsewhere the general page goes first, and they come up only when nothing else says it as well. */
+/** Pages for one market. Elsewhere the general page goes first, and they come up only when nothing else says it as well. The cost guide keeps its place when the question is about price: its prices are converted. */
 const MARKET: Record<string, Currency> = {
-  'ai-transformation-india': 'INR', 'digital-twin-india': 'INR', 'guide-digital-twin-uk-manufacturers': 'GBP', 'guide-ai-consulting-australia': 'AUD', 'guide-ai-consulting-uae-saudi-arabia-oman': 'AED',
+  'ai-transformation-india': 'INR', 'digital-twin-india': 'INR', 'guide-ai-implementation-cost-india': 'INR', 'guide-digital-twin-uk-manufacturers': 'GBP', 'guide-ai-consulting-australia': 'AUD', 'guide-ai-consulting-uae-saudi-arabia-oman': 'AED',
 };
 /** What a visitor in this country should be shown when they ask for a price. */
 function market(text: string, country: string) {
@@ -67,7 +67,7 @@ async function look(text: string, env: Env, country: string, typing: boolean) {
   const { local, currency } = market(text, country), list = listed(text);
   let found: Found[] = [];
   try { found = search(await openIndex(env.ASSETS), local ? `${text} ${routeById(local).title}` : text, typing)
-    .map((f) => ({ ...f, score: f.score * (MARKET[f.page] && MARKET[f.page] !== currency ? 0.6 : 1) })).sort((a, b) => b.score - a.score); } catch (e) { console.error('search index', (e as Error).message); }
+    .map((f) => ({ ...f, score: f.score * (MARKET[f.page] && MARKET[f.page] !== currency && !(f.page === 'guide-ai-implementation-cost-india' && has(COST, text)) ? 0.6 : 1) })).sort((a, b) => b.score - a.score); } catch (e) { console.error('search index', (e as Error).message); }
   if (local) { list.unshift(local); found = found.filter((f) => f.page !== 'guide-ai-implementation-cost-india'); }
   return { found, currency, local, list: list.filter((id) => !local || id !== 'guide-ai-implementation-cost-india') };
 }
