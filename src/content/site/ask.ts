@@ -10,7 +10,7 @@ export interface Ask { question: string; example: string; need: string }
 
 export const drawer = {
   title: 'Get in touch',
-  text: 'A few words are enough. Our AI sums them up, asks one question back, and a specialist replies.',
+  text: 'A few words are enough. Our AI asks one question back, then a specialist replies.',
   whatsapp: 'Message us on WhatsApp',
 };
 
@@ -29,7 +29,7 @@ const services: Record<string, Ask> = {
   'data-engineering': { need: 'Data', question: 'Which question can your data not answer yet?', example: 'For example: we cannot see which customers will leave, because usage and billing are in two systems.' },
   'devops-cloud-engineering': { need: 'DevOps and cloud', question: 'What does your setup look like, and what worries you?', example: 'For example: we run on AWS, every release takes a night, and the bill doubled this year.' },
   'qa-engineering': { need: 'Testing and QA', question: 'How do you test today, and what gets through?', example: 'For example: two people test by hand before each release, and customers still find bugs in checkout.' },
-  'cybersecurity-ai-security': { need: 'Security', question: 'What do you have to pass, and by when?', example: 'For example: a bank sent us a security questionnaire with 180 questions, due in three weeks.' },
+  'cybersecurity-ai-security': { need: 'Security', question: 'What do you have to pass, and by when?', example: 'For example: a bank sent us a security questionnaire, due in three weeks.' },
   'forward-deployment-engineering': { need: 'New software', question: 'Which customer is waiting, and for what?', example: 'For example: our first hospital wants the product on its own servers, and we have never done that.' },
   'remote-teams': { need: 'Engineers for your team', question: 'Who do you need, and what will they work on?', example: 'For example: two senior React engineers for our booking app, from February.' },
 };

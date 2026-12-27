@@ -298,9 +298,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsTheQuestionnaire: "Bring us the questionnaire, or the feature that worries you.",
-      aSecuritySpecialistWill: "A security specialist will tell you where you are exposed, what we'd fix first and what it would take to pass your next review. If you are in better shape than you think, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsTheQuestionnaire: "Let’s get you through the security review.",
+      aSecuritySpecialistWill: "A security specialist tells you where you are exposed and what to fix first.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",
