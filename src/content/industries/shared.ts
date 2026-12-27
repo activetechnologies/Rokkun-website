@@ -4,8 +4,14 @@ export const shared = {
   problem: { eyebrow: 'The problem', help: 'How we help' },
   useCases: {
     eyebrow: 'What we can build for you',
-    tabs: 'Your team',
+    tabs: 'Kinds of use case',
+    today: 'Today',
+    withAi: 'With AI',
     build: 'We would build',
+    previous: 'Previous',
+    next: 'Next',
+    ask: 'Talk to us about this',
+    own: { title: 'Your own idea', text: 'Tell us the problem, and an engineer will say what AI can do about it.', link: 'Ask an engineer' },
     sample: 'Sample',
   },
   software: {
@@ -63,9 +69,6 @@ export const shared = {
   /** Words only the phone and tablet layout needs. */
   phone: {
     today: 'Today',
-    open: 'See how it works',
-    pause: 'Pause',
-    play: 'Play',
     previous: 'Previous',
     next: 'Next',
     waits: 'Waits for your team',

@@ -39,9 +39,10 @@ export const education: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your education teams work.',
-    teams: [
+    groups: [
       {
-        team: 'Admissions',
+        name: 'Admissions',
+        text: 'From the first question to the first day',
         items: [
           {
             name: 'Student enquiries',
@@ -110,7 +111,8 @@ export const education: IndustryContent = {
         ],
       },
       {
-        team: 'Teaching and marking',
+        name: 'Teaching',
+        text: 'Lessons, marking, practice and exams',
         items: [
           {
             name: 'Lesson planning',
@@ -209,7 +211,8 @@ export const education: IndustryContent = {
         ],
       },
       {
-        team: 'Student support',
+        name: 'Student support',
+        text: 'Support, attendance and messages',
         items: [
           {
             name: 'Students at risk',
@@ -293,10 +296,27 @@ export const education: IndustryContent = {
               ],
             },
           },
+          {
+            name: 'Courses and careers',
+            headline: 'Show each student where a course can lead',
+            today: 'A student picks subjects from a list and hopes for the best. The careers adviser has 600 students and twenty minutes for each. Many find out too late that a course was missing.',
+            build: 'an AI guide that connects your courses with the jobs students want.',
+            steps: [
+              'Asks what the student likes, and looks at results so far',
+              'Shows two or three paths, with the courses and skills each one needs',
+              'Books time with the adviser, who gets a short summary first',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Course guide',
+              messages: ['I like biology, but I also want to work with computers.', 'Bioinformatics brings both together. You would need statistics next term.', 'Can I talk to someone?', 'Yes. Ms Rao has time on Tuesday at 14:00.'],
+            },
+          },
         ],
       },
       {
-        team: 'Campus operations',
+        name: 'Daily operations',
+        text: 'Timetables, cover, rooms and purchases',
         items: [
           {
             name: 'Timetables',
@@ -339,26 +359,6 @@ export const education: IndustryContent = {
             },
           },
           {
-            name: 'Invoices, purchases',
-            headline: 'Pay the right invoice without typing it in',
-            today: 'Invoices for books, meals, repairs and trips arrive by email and on paper. Someone types each one in, looks for the order it belongs to and asks a department to confirm. A wrong price or a double payment is easy to miss.',
-            build: 'AI that reads every invoice and compares it with what you ordered.',
-            steps: [
-              'Reads the invoice, in any layout, and fills in your finance system',
-              'Compares it with the order, the agreed price and earlier payments',
-              'Lists what doesn’t match and asks the right person. Finance approves every payment',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Invoices, this week',
-              rows: [
-                { label: 'Read and matched', value: '46 of 49', state: 'ok' },
-                { label: 'Science supplies', value: 'Price is 8% higher', state: 'check' },
-                { label: 'Bus company', value: 'Sent twice', state: 'check' },
-              ],
-            },
-          },
-          {
             name: 'Rooms and repairs',
             headline: 'Fix the projector before the lecture starts',
             today: 'A projector fails or a tap leaks. Someone mentions it in a corridor or sends an email that sits unread, and the next class walks into the same problem.',
@@ -380,25 +380,48 @@ export const education: IndustryContent = {
               ],
             },
           },
+          {
+            name: 'Invoices, purchases',
+            headline: 'Pay the right invoice without typing it in',
+            today: 'Invoices for books, meals, repairs and trips arrive by email and on paper. Someone types each one in, looks for the order it belongs to and asks a department to confirm. A wrong price or a double payment is easy to miss.',
+            build: 'AI that reads every invoice and compares it with what you ordered.',
+            steps: [
+              'Reads the invoice, in any layout, and fills in your finance system',
+              'Compares it with the order, the agreed price and earlier payments',
+              'Lists what doesn’t match and asks the right person. Finance approves every payment',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Invoices, this week',
+              rows: [
+                { label: 'Read and matched', value: '46 of 49', state: 'ok' },
+                { label: 'Science supplies', value: 'Price is 8% higher', state: 'check' },
+                { label: 'Bus company', value: 'Sent twice', state: 'check' },
+              ],
+            },
+          },
         ],
       },
       {
-        team: 'Reports and data',
+        name: 'Planning and data',
+        text: 'Forecasts, inspections and quick answers',
         items: [
           {
-            name: 'Answers from data',
-            headline: 'Ask why attendance fell, and get the answer in a minute',
-            today: 'Attendance sits in one system, grades in another and fees in a third. Someone joins them in a spreadsheet before each board meeting. The report shows that attendance fell, but not why, and finding out takes another week.',
-            build: 'an AI analyst that any leader can ask, in plain words.',
+            name: 'Planning next year',
+            headline: 'Know how many students to expect before you hire',
+            today: 'Class sizes, teachers and rooms are planned from last year’s numbers and a guess. If more or fewer students arrive, you hire in a hurry or run half-empty classes.',
+            build: 'AI that predicts student numbers for the year ahead.',
             steps: [
-              'Answers from your attendance, grades, enquiries and fees data, and shows where each number comes from',
-              'Looks for the reason when a number moves, by year, course or campus',
-              'Writes the weekly summary by itself. Your leaders decide what to do',
+              'Learns from past years, applications, offers and how many students stay',
+              'Predicts numbers for each year group or course, with a high and a low case',
+              'Shows what that means for teachers, rooms and income. Your leaders decide',
             ],
             sample: {
-              kind: 'chat',
-              title: 'Question from a principal',
-              messages: ['What would you like to know?', 'Why did attendance fall in October?', 'Mostly year 9 on Mondays. 14 students account for half of it.'],
+              kind: 'bars',
+              title: 'New students expected, by course',
+              values: [['Law', 118], ['Nursing', 164], ['Design', 72], ['History', 54]],
+              alt: 'Expected new students by course, highest for nursing at 164',
+              rows: [{ label: 'Nursing', value: 'One more group needed', state: 'check' }],
             },
           },
           {
@@ -422,6 +445,22 @@ export const education: IndustryContent = {
             },
           },
           {
+            name: 'Answers from data',
+            headline: 'Ask why attendance fell, and get the answer in a minute',
+            today: 'Attendance sits in one system, grades in another and fees in a third. Someone joins them in a spreadsheet before each board meeting. The report shows that attendance fell, but not why, and finding out takes another week.',
+            build: 'an AI analyst that any leader can ask, in plain words.',
+            steps: [
+              'Answers from your attendance, grades, enquiries and fees data, and shows where each number comes from',
+              'Looks for the reason when a number moves, by year, course or campus',
+              'Writes the weekly summary by itself. Your leaders decide what to do',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Question from a principal',
+              messages: ['What would you like to know?', 'Why did attendance fall in October?', 'Mostly year 9 on Mondays. 14 students account for half of it.'],
+            },
+          },
+          {
             name: 'Data that AI can use',
             headline: 'Get your data ready, so the AI gives right answers',
             today: 'A student can be “Li Wei” in admissions, “Wei Li” in the library and a number in the fees system, and old files are scans. AI built on this data gives wrong answers, however good the model is.',
@@ -440,24 +479,6 @@ export const education: IndustryContent = {
                 { label: 'Same birth date', value: 'Likely match', state: 'ok' },
                 { label: 'Merge', value: 'Staff to confirm', state: 'check' },
               ],
-            },
-          },
-          {
-            name: 'Planning next year',
-            headline: 'Know how many students to expect before you hire',
-            today: 'Class sizes, teachers and rooms are planned from last year’s numbers and a guess. If more or fewer students arrive, you hire in a hurry or run half-empty classes.',
-            build: 'AI that predicts student numbers for the year ahead.',
-            steps: [
-              'Learns from past years, applications, offers and how many students stay',
-              'Predicts numbers for each year group or course, with a high and a low case',
-              'Shows what that means for teachers, rooms and income. Your leaders decide',
-            ],
-            sample: {
-              kind: 'bars',
-              title: 'New students expected, by course',
-              values: [['Law', 118], ['Nursing', 164], ['Design', 72], ['History', 54]],
-              alt: 'Expected new students by course, highest for nursing at 164',
-              rows: [{ label: 'Nursing', value: 'One more group needed', state: 'check' }],
             },
           },
         ],

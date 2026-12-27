@@ -11,7 +11,7 @@ import { Arrow, Head, MoreLink, Sep } from '@/components/pages/industry/parts';
 import { href } from '@/lib/href';
 
 function caseOf(id: IndustryId, name: string): UseCase {
-  const u = industryContent[id].useCases.teams.flatMap((t) => t.items).find((x) => x.name === name);
+  const u = industryContent[id].useCases.groups.flatMap((t) => t.items).find((x) => x.name === name);
   if (!u) throw new Error(`${id}: the overview names a use case that is not on the page: ${name}`);
   return u;
 }

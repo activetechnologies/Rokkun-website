@@ -99,7 +99,7 @@ function Figures({ c, sep }: { c: Stats; sep?: boolean }) {
 function Next({ c, sep }: { c: Links; sep?: boolean }) {
   return (
     <Sec c={c} sep={sep}>
-      <ul className="gd-links">{c.items.map((x) => <li key={x.to}><a className="st-cell" href={href(x.to)}><h3>{x.name}</h3><p>{x.text}</p><b aria-hidden="true">→</b></a></li>)}</ul>
+      <ul className="gd-links">{c.items.map((x) => <li key={x.to}><a className="st-cell" href={href(...(x.to.split('#') as [string, string?]))}><h3>{x.name}</h3><p>{x.text}</p><b aria-hidden="true">→</b></a></li>)}</ul>
     </Sec>
   );
 }

@@ -170,13 +170,16 @@ for (const [path, c] of ALL) {
       await expect(page.locator('[data-o=big]')).not.toHaveText(calc.example.big);
       await page.fill(`#gd-${id}`, String(value));
       for (const k of ['big', 'saved', 'net', 'need'] as const) await expect(page.locator(`[data-o=${k}]`)).toHaveText(calc.example[k]);
+      // a guide with a calculator and a check sends the numbers of the one whose button is pressed
+      await page.click('#gdCalc a[data-send-numbers]');
+      await expect(page.locator('.gd-chip span')).toHaveAttribute('title', new RegExp(calc.example.big));
     }
     if (check) {
       const boxes = page.locator('#gdCheck input'), n = check.items.length;
       await expect(page.locator('[data-o=count]')).toHaveText(`0 of ${n}`);
       await boxes.first().check();
       await expect(page.locator('[data-o=gaps] li').first()).toHaveText(check.items[1]!.gap);
-      await page.click('a[data-send-numbers]');
+      await page.click('#gdCheck a[data-send-numbers]');
       await expect(page.locator('.gd-chip span')).toHaveText(check.chip);
       await expect(page.locator('.gd-chip span')).toHaveAttribute('title', new RegExp(`1 of ${n}`));
       for (let i = 1; i < n; i++) await boxes.nth(i).check();

@@ -58,7 +58,7 @@ function form(box, roll) {
   /* the button of the calculator or the check brings its result along; the visitor can take them out again */
   const carry = (t, name = '') => { numbers = t; chip.hidden = !t; chip.firstElementChild.textContent = name; chip.firstElementChild.title = t; };
   chip.querySelector('button').addEventListener('click', () => { carry(''); msg.focus(); });
-  const send = a => { carry(window.gdNumbers ? window.gdNumbers() : '', a.dataset.sendNumbers); err1.textContent = ''; show(s1); };
+  const send = a => { carry(a.closest('#gdCalc,#gdCheck')?.gdNumbers?.() ?? '', a.dataset.sendNumbers); err1.textContent = ''; show(s1); };
 
   s1.addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return;

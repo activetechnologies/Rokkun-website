@@ -33,8 +33,8 @@
     if (net <= 0) { out('label').hidden = true; out('big').textContent = W.never; why.textContent = W.neverText; why.hidden = false; return; }
     out('big').textContent = W.months.replace('{n}', short(v.build / net * 12));
   }
-  /* the numbers as one sentence, for the enquiry form */
-  window.gdNumbers = () => W.sentence.replace(/\{(\w+)\}/g, (m, k) => (k === 'cur' ? R[cur].sign : k === 'result' ? [out('label').hidden ? '' : W.label, out('big').textContent].join(' ').trim() : form.elements[k].value.trim()));
+  /* the numbers as one sentence, for the enquiry form; a guide can have a calculator and a check, so each keeps its own */
+  box.gdNumbers = () => W.sentence.replace(/\{(\w+)\}/g, (m, k) => (k === 'cur' ? R[cur].sign : k === 'result' ? [out('label').hidden ? '' : W.label, out('big').textContent].join(' ').trim() : form.elements[k].value.trim()));
   form.addEventListener('submit', e => e.preventDefault());
   /* Another currency: every amount is converted from what was last typed, so that changing back brings the same number back. Three figures are enough, such as 26,900. */
   const typed = new Map(), keep = i => typed.set(i, { n: num(i), cur });
@@ -74,7 +74,7 @@
     const gaps = open().slice(0, 3).map(t => t.dataset.gap);
     out('gaps').replaceChildren(...(gaps.length ? gaps : [W.none]).map(t => Object.assign(document.createElement('li'), { textContent: t })));
   }
-  window.gdNumbers = () => fill(W.sentence).replace('{gaps}', () => open().map(t => t.parentElement.querySelector('b').textContent).join('; ') || '–');
+  box.gdNumbers = () => fill(W.sentence).replace('{gaps}', () => open().map(t => t.parentElement.querySelector('b').textContent).join('; ') || '–');
   box.querySelector('form').addEventListener('submit', e => e.preventDefault());
   box.addEventListener('change', work);
   work();

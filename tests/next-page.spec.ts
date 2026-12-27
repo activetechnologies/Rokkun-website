@@ -5,6 +5,7 @@ import { routeById } from '../src/config/routes';
 import { cases } from '../src/content/pages/case-studies';
 import { overview } from '../src/content/guides';
 import { find, solutions } from '../src/content/site/find-page';
+import { prices } from '../src/content/site/prices';
 import { nextOf } from '../src/config/next-page';
 import { kindOf } from '../src/config/page-kind';
 import worker, { type Env } from '../worker/index';
@@ -155,8 +156,8 @@ test.describe('on a long page', () => {
     await expect(page.locator('.nxp-r a b')).toHaveText(['Digital twins for physical assets', 'Digital twins for operations']);
     await expect(page.locator('.nxp-r a small')).toHaveText(['Digital twins', 'Digital twins']);
     await expect(page.locator('.nxp-g:visible'), 'the answer stands alone').toHaveCount(0);
-    await page.locator('#nxpQ').fill('');
-    await expect(page.locator('.nxp-g:visible'), 'an empty field brings the sections back').toHaveCount(2);
+    await page.locator('.nxp-all').tap();
+    await expect(page.locator('.nxp-g:visible'), 'one tap brings the sections back').toHaveCount(2);
     await expect(page.locator('.nxp-r a')).toHaveCount(0);
     await page.locator('#nxpQ').fill('digital twins for my business'); await page.locator('#nxpQ').press('Enter');
     await page.locator('.nxp-r a').nth(1).tap();
@@ -187,6 +188,62 @@ test.describe('on a long page', () => {
     await page.locator('.nxp-r a').tap();
     await page.waitForURL('**/insights/guides/ai-agents-for-business#price');
     await expect(page.locator('#price h2')).toBeInViewport();
+  });
+  test('the next question: the field is empty at once, one question and its answer show at a time, and a swipe leads back', async ({ page }) => {
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    await page.route('**/api/find', (r) => r.fulfill({ json: { pages: [{ path: '/industries', title: 'Industries', kind: 'Industry' }] } }));
+    await page.route('**/api/guide', (r) => { const { text } = r.request().postDataJSON(); return r.fulfill({ json: { ai: true, answer: `Answer to ${text}.`, pages: [{ path: '/contact', title: 'Contact us', kind: 'Rokkun' }] } }); });
+    const field = page.locator('#nxpQ'), cards = page.locator('.nxp-c'), row = page.locator('.nxp-cs');
+    /** The one card that stands in the middle of the screen, and how much of its neighbours shows. */
+    const seen = () => cards.evaluateAll((all) => all.map((c) => { const r = c.getBoundingClientRect(); return Math.round(Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left)) / r.width * 100); }));
+    const asks = async (q: string) => { await field.fill(q); await field.press('Enter'); await expect(cards.last().locator('.nxp-a')).toHaveText(`Answer to ${q}.`); };
+    await asks('one');
+    await expect(field, 'nothing to select or delete').toHaveValue('');
+    await expect(field).toHaveAttribute('placeholder', 'Ask the next question');
+    await expect(cards.locator('.nxp-q')).toHaveText('one');
+    await expect(page.locator('.nxp-n'), 'one question needs no swipe').toBeHidden();
+    await asks('two'); await expect(page.locator('.nxp-n')).toHaveText('Question 2 of 2, swipe for the other one'); await asks('three');
+    await expect(page.locator('.nxp-n')).toHaveText('Question 3 of 3, swipe for the others');
+    await expect.poll(seen).toEqual([0, expect.any(Number), 100]);
+    expect((await seen())[1], 'the edge of the one before shows').toBeGreaterThan(2);
+    expect((await seen())[1]).toBeLessThan(15);
+    const top = (await field.boundingBox())!.y;
+    // a finger to the right, as the phone scrolls the row
+    await row.evaluate((e) => e.scrollBy({ left: -e.clientWidth, behavior: 'instant' }));
+    await expect(page.locator('.nxp-n')).toHaveText('Question 2 of 3, swipe for the others');
+    await expect.poll(async () => (await seen())[1]).toBe(100);
+    expect((await field.boundingBox())!.y).toBe(top);
+    // the edge of a neighbour takes a tap too
+    await page.touchscreen.tap(8, (await cards.nth(1).boundingBox())!.y + 20);
+    await expect(page.locator('.nxp-n')).toHaveText('Question 1 of 3, swipe for the others');
+    // while the next one is typed its pages take the place of the cards, and an emptied field brings back the card they left
+    await field.fill('four'); await expect(page.locator('.nxp-r a b')).toHaveText(['Industries']); await expect(cards).toHaveCount(0);
+    await field.fill(''); await expect(page.locator('.nxp-n')).toHaveText('Question 1 of 3, swipe for the others');
+    await expect.poll(async () => (await seen())[0]).toBe(100);
+    expect(await page.locator('.nxp-pop .rk-pop-b').evaluate((e) => e.scrollWidth - e.clientWidth), 'only the row moves sideways').toBe(0);
+  });
+  test('at the second question the cards move once, to show the swipe', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    await page.route('**/api/guide', (r) => r.fulfill({ json: { ai: true, answer: 'Yes.', pages: [] } }));
+    const cards = page.locator('.nxp-c'), nudge = page.locator('.nxp-cs.nudge');
+    for (const [i, moves] of [0, 1, 0].entries()) {
+      await page.locator('#nxpQ').fill(`question ${i}`); await page.locator('#nxpQ').press('Enter');
+      await expect(cards.last().locator('.nxp-a')).toHaveText('Yes.');
+      await expect(nudge).toHaveCount(moves);
+      if (!moves) continue;
+      const left = () => cards.last().evaluate((e) => e.getBoundingClientRect().left);
+      await expect.poll(left, { intervals: [30] }).toBeGreaterThan(60);
+      await expect(nudge, 'once').toHaveCount(0);
+      expect(Math.round(await left()), 'and back in the middle').toBe(28);
+    }
+  });
+  test('too many questions in a minute: the words go back into the field', async ({ page }) => {
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    await page.route('**/api/guide', (r) => r.fulfill({ status: 429, json: {} }));
+    await page.locator('#nxpQ').fill('what does it cost'); await page.locator('#nxpQ').press('Enter');
+    await expect(page.locator('.nxp-r')).toHaveText('That was a lot of questions. Please wait a minute and try again.');
+    await expect(page.locator('#nxpQ')).toHaveValue('what does it cost');
   });
   test('the answer stands further down on the page they are reading: the drawer closes and the page goes there', async ({ page }) => {
     await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
@@ -292,6 +349,19 @@ test.describe('the server behind it', () => {
   test('an invented number, or more than a short line, never reaches the visitor; the link does', async () => {
     for (const line of ['₹4 lakh for one task.', 'It costs ₹3 lakh. '.repeat(9)]) { from('One task, one system', line); const r = await guide(COST); expect(r.body.answer).toBe(''); expect(r.ids).toEqual(['guide-ai-agents-for-business']); }
   });
+  test('Claude names the wrong section for a price that stands in another one: the answer stays, and leads to that one', async () => {
+    answer = () => { const all = asked.sections as Sent[], n = all.find((s) => !s.text.includes('₹'))!.n; return Response.json({ kind: 'enquiry', asks: 'question', need: '', industry: '', answer: '₹3 lakh to ₹8 lakh for one task.', sources: [n] }); };
+    const r = await guide(COST);
+    expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.'); expect(['guide-ai-agents-for-business', 'guide-ai-implementation-cost-india']).toContain(r.ids[0]);
+  });
+  test('one line with the prices of two sections stays, and our own test questions hear why there is none', async () => {
+    from('One task, one system', '₹3 lakh to ₹8 lakh for one task; our fixed-cost projects start at ₹9.3 lakh.');
+    const both = await guide(COST);
+    expect(both.body.answer).toContain('₹9.3 lakh'); expect(both.ids).toEqual(['guide-ai-agents-for-business']);
+    from('One task, one system', '₹77 lakh for one task.');
+    expect((await guide(COST, { check: true })).body).toMatchObject({ answer: '', why: 'a number that stands in no section: ₹77lakh' });
+    expect((await guide(COST)).body).not.toHaveProperty('why');
+  });
   test('a source that was never sent is dropped', async () => {
     claude({ asks: 'question', answer: 'Yes.', sources: [99, 'x'] });
     expect((await guide('do you build satellites')).ids).toEqual([]);
@@ -308,11 +378,31 @@ test.describe('the server behind it', () => {
     expect((await guide('what is the smallest project you take', { country: 'US' })).body.answer).toBe('Our projects start at about US$2,700.');
     saved('A senior engineer costs about ₹1.5 lakh to ₹2.5 lakh a month.');
     expect((await guide('what does an engineer cost', { country: 'US' })).body.answer).toBe('A senior engineer costs about US$1,600 to US$2,700 a month.');
+    // Akshay's hourly rates are in dollars (27 Dec 2026)
+    const rates = async (country: string) => { saved('AI engineering costs $50 to $75 an hour, all other engineering $35 to $50.'); return (await guide('what is your hourly rate', { country })).body.answer; };
+    expect(await rates('US')).toBe('AI engineering costs US$50 to US$75 an hour, all other engineering US$35 to US$50.');
+    expect(await rates('IN')).toBe('AI engineering costs about ₹4,600 to ₹7,000 an hour, all other engineering ₹3,300 to ₹4,600.');
+    expect(await rates('GB')).toBe('AI engineering costs about £39 to £59 an hour, all other engineering £27 to £39.');
     saved('₹3 lakh to ₹8 lakh.', '/insights/guides/ai-agents-for-business#price');
     expect((await guide('and an agent')).body.pages[0].path).toBe('/insights/guides/ai-agents-for-business#price');
     // no page of its own: the page the question is about, and never an address that is not ours
     for (const page of ['', '/gone', 'https://elsewhere.test']) { saved('We answer within a day.', page); const b = (await guide('digital twins, how fast do you answer?')).body; expect(b.answer).toBe('We answer within a day.'); expect(b.pages).toHaveLength(1); expect(b.pages[0].path).toMatch(/^\//); }
     for (const odd of [{ says: '' }, { says: 5 }, 'x', null]) { claude({ asks: 'question', saved: odd }); expect((await guide('do you build satellites')).body.answer).toBe(''); }
+  });
+  test('Rokkun’s own prices: a question about money brings them to Claude, in the visitor’s currency, with the page that explains them', async () => {
+    const line = async (says: string, country: string) => { from('What Rokkun itself charges', says); return guide('what is your hourly rate', { country }); };
+    const own = () => (asked.sections as Sent[]).find((s) => s.text.includes('What Rokkun itself charges'))!.text;
+    const us = await line('AI engineering costs US$50 to US$75 an hour, other engineering US$35 to US$50.', 'US');
+    expect(us.body.answer).toContain('US$50 to US$75'); expect(us.body.pages[0].path).toBe(prices.page);
+    for (const part of ['US$50 to US$75 an hour', 'US$35 to US$50 an hour', '8 hours', 'US$10,000', 'US$1,500 a month']) expect(own()).toContain(part);
+    expect((await line('Fixed-cost projects start at about ₹9.3 lakh.', 'IN')).body.answer).toBe('Fixed-cost projects start at about ₹9.3 lakh.');
+    for (const part of ['₹4,600 to ₹7,000 an hour', '₹9.3 lakh', '₹1.4 lakh a month']) expect(own()).toContain(part);
+    // Australia gets the prices of its market, and ours
+    expect((await line('AI engineering costs about A$77 to A$120 an hour.', 'AU')).body.answer).toContain('A$77');
+    for (const q of ['what is the smallest project you take', 'do you work on a monthly retainer', 'how do we pay you']) { claude({}); await guide(q); expect(own(), q).toContain('What Rokkun itself charges'); }
+    claude({}); await guide('do you build digital twins'); expect((asked.sections as Sent[]).some((x) => x.text.includes('What Rokkun itself charges'))).toBe(false);
+    // never a number of its own
+    expect((await line('It costs US$51 an hour.', 'US')).body.answer).toBe('');
   });
   test('the drawer that rokkun.io has until the release still gets its one page, as before', async () => {
     claude({ need: 'Machines and equipment: breakdowns, wear, maintenance' });
@@ -328,6 +418,8 @@ test.describe('the server behind it', () => {
     expect((await guide('law firm')).ids[0]).toBe('industry-legal');
     claude({ need: needOf('run-and-scale') });
     expect((await guide('we lose hours typing invoices into SAP')).ids[0], 'nothing bears it out').toBe('put-ai-to-work');
+    claude({ need: needOf('run-and-scale') });
+    expect((await guide('our AI bill grows every month')).ids[0], '"AI" alone says too little to overrule Claude').toBe('run-and-scale');
     claude({ need: 'New custom software for a company' });
     expect((await guide('website development')).ids[0]).toBe('product-engineering');
     claude({ need: needOf('digital-twin-physical-assets'), industry: 'Manufacturing' });
@@ -335,12 +427,14 @@ test.describe('the server behind it', () => {
   });
   test('one word is a topic, also when Claude calls it a question that nothing answers, or not for us', async () => {
     for (const o of [{ asks: 'question', gap: true }, { kind: 'other' }]) for (const [word, id] of [['contact', 'contact'], ['white papers', 'white-papers'], ['data engineering', 'data-engineering']]) { claude(o); expect((await guide(word)).ids[0], word).toBe(id); }
+    claude({ asks: 'question', gap: true }); expect((await guide('who are you')).ids[0]).toBe('our-story');
     claude({ kind: 'other', answer: 'Hello.' }); expect((await guide('asdfgh')).body).toMatchObject({ answer: '', pages: [] });
   });
   test('who are you, where is your office: Claude gets the page that says it, and the company facts as a section', async () => {
     from('founded in 2008', 'In Bengaluru, London and Fremont.');
     expect((await guide('who are you')).ids).toEqual(['our-story']);
     expect((asked.sections as Sent[]).some((x) => x.heading === 'Company facts')).toBe(true);
+    from('Phone', 'Call +91 98868 73001.'); expect((await guide('what is your phone number')).ids).toEqual(['contact']);
     claude({ asks: 'topic', gap: true }); expect((await guide('ONICX')).ids).toContain('ai-strategy');
   });
   test('a guide for one market comes after the general page, and higher for a visitor who is there', async () => {
@@ -380,6 +474,7 @@ test.describe('the server behind it', () => {
       const all = (asked.sections as Sent[]).map((s) => s.text).join('\n').replace(/AED /g, 'AED\u00a0');
       expect(all, country).toContain(own); expect(all).not.toContain('₹'); expect(asked.note, 'nothing was converted').toBe('');
       expect((await guide(COST, { country, api: 'find' })).ids[0]).toBe(id);
+      expect((await guide(COST, { country })).ids[0], 'also when Claude has no answer').toBe(id);
     }
   });
   test('while typing: our own search, no AI, and half a word is enough', async () => {
@@ -443,11 +538,11 @@ test.describe('which page follows', () => {
     for (const [id, kind] of [['ai-strategy', 'Rokkun MOVE™ step 1'], ['run-and-scale', 'Rokkun MOVE™ step 4'], ['digital-twin-operations', 'Digital twins'], ['modernise-existing-systems', 'AI-first software'], ['private-and-sovereign-ai', 'For enterprises'], ['qa-engineering', 'Engineering'], ['remote-teams', 'Teams and deployment'], ['guide-rag-vs-fine-tuning', 'Guide'], ['case-press-monitoring', 'Case study'], ['industry-legal', 'Industry'], ['white-papers', 'Insights'], ['our-story', 'About Rokkun'], ['contact', 'Contact']]) expect(kindOf(id), id).toBe(kind);
   });
   test('a guide leads to one on the same topic first, then to any other', () => {
-    const topic = (path: string) => overview.items.find((g) => path.endsWith(`/${g.slug}`))!.topic;
+    const topic = (path: string) => overview.items.find((g) => path.endsWith(`/${g.slug}`))!.topic.split(' ');
     for (const g of overview.items) {
-      const links = nextOf(`guide-${g.slug}`)!.links, others = overview.items.filter((x) => x.topic === g.topic).length - 1;
+      const main = g.topic.split(' ')[0], links = nextOf(`guide-${g.slug}`)!.links, others = overview.items.filter((x) => x.topic.split(' ').includes(main)).length - 1;
       expect(links.length, g.slug).toBeGreaterThan(0);
-      if (others) expect(topic(links[0].path), g.slug).toBe(g.topic);
+      if (others) expect(topic(links[0].path), g.slug).toContain(main);
     }
   });
   test('a case study leads to one from the same industry when there is one, and says what it is', () => {

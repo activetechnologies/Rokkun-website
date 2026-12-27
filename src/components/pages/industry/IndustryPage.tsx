@@ -7,7 +7,7 @@ import { industryGraphics } from '@/components/graphics/industries';
 import { href } from '@/lib/href';
 import { Closing, Hero } from './HeroAndClosing';
 import Problem from './Problem';
-import UseCases from './UseCases';
+import UseCases, { CasePop } from './UseCases';
 import Software from './Software';
 import Control from './Control';
 import Systems from './Systems';
@@ -16,7 +16,6 @@ import Founders from './Founders';
 import Why from './Why';
 import Faq from './Faq';
 import MobileProblem from './mobile/Problem';
-import MobileUseCases, { CaseDrawer } from './mobile/UseCases';
 import MobileControl from './mobile/Control';
 import MobileSystems from './mobile/Systems';
 import MobileStart from './mobile/Start';
@@ -43,7 +42,7 @@ export function DesktopIndustry({ id }: { id: IndustryId }) {
       <main id="main">
         <Hero name={c.name} {...c.hero} />
         <Problem c={c.problem} />
-        <UseCases c={c.useCases} drawings={g.drawings} />
+        <UseCases c={c.useCases} ask="#contact" />
         <Software c={c.software} />
         <Control c={c.control} />
         <Systems c={c.systems} data={c.data} icons={g.systems} />
@@ -53,6 +52,7 @@ export function DesktopIndustry({ id }: { id: IndustryId }) {
         <Faq c={c.faq} />
         <Closing {...c.closing} />
       </main>
+      <CasePop c={c.useCases} drawings={g.drawings} ask="#contact" />
       <Data id={id} ask="#contact" />
     </>
   );
@@ -68,7 +68,7 @@ export function MobileIndustry({ id }: { id: IndustryId }) {
       <main id="main" className="im">
         <Hero name={c.name} {...c.hero} />
         <MobileProblem c={c.problem} />
-        <MobileUseCases c={c.useCases} />
+        <UseCases c={c.useCases} ask={href('contact')} />
         <Software c={c.software} />
         <MobileControl c={c.control} />
         <MobileSystems c={c.systems} data={c.data} icons={g.systems} />
@@ -78,7 +78,7 @@ export function MobileIndustry({ id }: { id: IndustryId }) {
         <Faq c={c.faq} />
         <Closing {...c.closing} />
       </main>
-      <CaseDrawer c={c.useCases} drawings={g.drawings} />
+      <CasePop c={c.useCases} drawings={g.drawings} ask={href('contact')} />
       <ChapterBar chapters={chapters.filter((x) => x.id !== 'founders' || c.founders)} />
       <Data id={id} ask={href('contact')} />
     </>
