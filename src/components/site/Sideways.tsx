@@ -8,7 +8,7 @@ import { asset } from '@/lib/assets';
 const LOW = '(min-width:641px) and (max-width:980px) and (max-height:500px) and (hover:none)';
 const FETCH = (src: string[]) => `(function(){var q=matchMedia('${LOW}'),h=document.documentElement,got;function go(){h.classList.toggle('beside',q.matches&&Math.max(screen.width,screen.height)-innerWidth>40);if(got||!q.matches)return;got=1;${JSON.stringify(src)}.forEach(function(u){var s=document.createElement('script');s.src=u;document.body.append(s)})}q.addEventListener('change',go);go()})()`;
 
-export default function Sideways({ page }: { page: 'home' | 'move' }) {
+export default function Sideways({ page }: { page: 'home' | 'move' | 'startup' }) {
   const files = ['ds/st-sideways', `ds/st-sideways-${page}`];
   return (
     <>
