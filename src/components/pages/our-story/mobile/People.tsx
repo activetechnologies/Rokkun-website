@@ -6,7 +6,7 @@ const p = content.sections.people;
 const groups = [
   { name: p.leadership, people: [
     ['akshay-agarwal', p.akshayAgarwal, p.founderAndChiefExecutive], ['satish-chandra', p.satishChandra, p.vPResearchAndSolutioning],
-    ['rakesh-n', p.rakeshN, p.vPDigitalPODTeams], ['sreeraj-r', p.sreerajR, p.technicalLead],
+    ['rakesh-n', p.rakeshN, p.vPDigitalPODTeams], ['sreeraj-r', p.sreerajR, p.headOfAIEngineering],
   ] },
   { name: p.partners, people: [
     ['jabir-sola', p.jabirSola, p.directorUnitedKingdom], ['barry-nguyen', p.barryNguyen, p.partnerAustralia], ['ritesh', p.ritesh, p.channelPartnerIndia],

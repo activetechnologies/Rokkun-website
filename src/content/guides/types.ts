@@ -1,4 +1,4 @@
-/** The shape of a guide (/insights/guides) and of the two overview service pages. A page is a list of blocks; src/components/pages/guides/Guide.tsx draws them in order. */
+/** The shape of a guide (/insights/guides) and of the two overview service pages. The leads and notes of blocks may hold links to other pages of this site, written as [words](route id). A page is a list of blocks; src/components/pages/guides/Guide.tsx draws them in order. */
 import type { PageMeta, Question } from '../types';
 import type { Currency } from './currencies';
 

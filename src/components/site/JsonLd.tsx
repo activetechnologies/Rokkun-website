@@ -40,7 +40,7 @@ export default function JsonLd({ route, title, description }: { route: RouteDef;
     { '@type': PAGE_TYPE[route.id] ?? 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${SITE_URL}/#website` }, about: service ? { '@id': `${url}#service` } : org },
   ];
   if (service) graph.push({ '@type': 'Service', '@id': `${url}#service`, name: route.title, description: route.summary, url, provider: org });
-  if (story) graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: route.title, description: route.summary, mainEntityOfPage: { '@id': `${url}#webpage` }, author: author ? { '@type': 'Person', name: author.name, jobTitle: author.role, worksFor: org, url: `${SITE_URL}${routeById('our-story').path}#people` } : org, publisher: org });
+  if (story) graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: route.title, description: route.summary, mainEntityOfPage: { '@id': `${url}#webpage` }, author: author ? { '@type': 'Person', name: author.name, jobTitle: author.role, description: author.about, image: `${SITE_URL}/images/pages/our-story/people/${author.photo}.jpg`, worksFor: org, url: `${SITE_URL}${routeById('our-story').path}#people` } : org, publisher: org });
   if (route.parent) {
     const trail = [route];
     while (trail[0].parent) trail.unshift(routeById(trail[0].parent));

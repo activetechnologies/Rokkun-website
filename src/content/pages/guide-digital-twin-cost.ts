@@ -9,7 +9,7 @@ export const content = {
   hero: {
     eyebrow: 'Guide',
     title: 'How much does a digital twin cost?',
-    lead: 'A digital twin of one machine costs ₹15 lakh to ₹35 lakh in India, and our own price is in the same range. Monitoring that machine without a twin costs ₹80,000 to ₹4.5 lakh. This guide shows what each line of a quote pays for and when the cheaper option is enough.',
+    lead: 'A digital twin of one machine costs ₹15 lakh to ₹35 lakh in India, and our own price is in the same range. Monitoring that machine without a twin costs ₹80,000 to ₹4.5 lakh. If you only need to know when it runs and why it stops, monitoring is enough.',
     button: 'Ask about your machine',
     facts: ['For plant, operations and finance heads', 'Prices checked on 25 December 2026'],
   },
@@ -80,7 +80,7 @@ export const content = {
       { q: 'Which part will fail, and in how many days?', a: 'A prediction model, sometimes a twin', text: 'It needs past failures to learn from. A twin helps when speed, load or product changes how the part wears.', twin: true },
       { q: 'What happens if we change the speed, the product or the service date?', a: 'A digital twin', text: 'Only a model of the machine can test a change before you make it.', twin: true },
     ],
-    note: 'If your answers are in the first two rows, start with monitoring. The gateway, wiring and data stay useful if you add a twin later.',
+    note: 'If your answers are in the first two rows, start with monitoring. The gateway, wiring and data stay useful if you add a twin later. See [which signals your PLC already gives you](guide-digital-twin-existing-plc-data).',
   },
   payback: {
     eyebrow: 'Payback calculator',
