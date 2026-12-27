@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { routeById } from '../src/config/routes';
 import { cases } from '../src/content/pages/case-studies';
 import { overview } from '../src/content/guides';
-import { find } from '../src/content/site/find-page';
+import { find, solutions } from '../src/content/site/find-page';
 import { nextOf } from '../src/config/next-page';
 import { kindOf } from '../src/config/page-kind';
 import worker, { type Env } from '../worker/index';
@@ -241,14 +241,29 @@ test.describe('the server behind it', () => {
   });
   test('an industry brings its own page', async () => {
     claude({ industry: 'Healthcare' });
-    expect((await guide('we run several wards')).body.pages.map((p) => p.kind)).toEqual(['Industry', 'Case study']);
+    expect((await guide('we run several wards')).body.pages.map((p) => p.kind)).toEqual(['Industry', 'Rokkun MOVE™ step 3', 'For enterprises', 'Case study']);
     claude({ need: needOf('put-ai-to-work'), industry: 'Healthcare' });
     expect((await guide('less paperwork on our wards')).ids.slice(0, 2)).toEqual(['put-ai-to-work', 'industry-healthcare']);
   });
-  test('never more than three, never one twice', async () => {
+  test('manufacturing solutions: the industry, both digital twins and a project, also without Claude and for a wide question', async () => {
+    const all = ['industry-manufacturing', 'digital-twin-physical-assets', 'digital-twin-operations', 'case-press-monitoring'];
+    away(); expect((await guide('Manufacturing solutions')).ids).toEqual(all);
+    claude({ industry: 'Manufacturing' }); expect((await guide('Manufacturing solutions')).ids).toEqual(all);
+    claude({ need: find.at(-1)!.need, industry: 'Manufacturing' }); expect((await guide('AI for manufacturing')).ids).toEqual(all);
+  });
+  test('every industry has its solutions, and a project does not say Case study twice', async () => {
+    away();
+    for (const [name, ids] of Object.entries(solutions)) {
+      expect(ids, name).toHaveLength(2);
+      const r = await guide(name.replace('-', ' '));
+      expect(r.ids.slice(0, 3), name).toEqual([`industry-${name}`, ...ids]);
+      for (const p of r.body.pages) expect(p.title).not.toMatch(/^case study/i);
+    }
+  });
+  test('never more than four, never one twice', async () => {
     claude({ need: needOf('digital-twin-physical-assets'), industry: 'Manufacturing' });
     const { ids } = await guide('digital twin cost, security, testing, cloud, private ai for our factory');
-    expect(ids).toHaveLength(3); expect(new Set(ids).size).toBe(3);
+    expect(ids).toHaveLength(4); expect(new Set(ids).size).toBe(4);
   });
   /** Also when Claude is away or names nothing, the words people type lead to the right page first. */
   const words: [string, string][] = [
@@ -258,7 +273,7 @@ test.describe('the server behind it', () => {
     ['pricing', 'contact'], ['How much does it cost?', 'contact'], ['how much does a digital twin cost', 'guide-digital-twin-cost'], ['case studies', 'case-studies'], ['who are your clients', 'case-studies'],
     ['white papers', 'white-papers'], ['guides', 'guides'], ['who are you', 'our-story'], ['what do you do', 'our-story'], ['how do you work', 'how-we-work'], ['Rokkun MOVE', 'ai-strategy'],
     ['website development', 'product-engineering'], ['mobile app', 'product-engineering'], ['chatbot', 'put-ai-to-work'], ['careers', 'careers'], ['penetration test', 'cybersecurity-ai-security'], ['ISO 27001', 'cybersecurity-ai-security'],
-    ['aws cost is too high', 'devops-cloud-engineering'], ['test automation', 'qa-engineering'], ['dashboards for our product', 'data-engineering'], ['AI', 'ai-strategy'], ['predictive maintenance', 'digital-twin-physical-assets'],
+    ['aws cost is too high', 'devops-cloud-engineering'], ['test automation', 'qa-engineering'], ['dashboards for our product', 'data-engineering'], ['AI', 'ai-strategy'], ['automate our back office', 'put-ai-to-work'], ['WhatsApp bot that answers customers', 'put-ai-to-work'], ['too many bugs after every release', 'qa-engineering'], ['how do you work with clients', 'how-we-work'], ['our system is twenty years old', 'modernise-existing-systems'], ['predictive maintenance', 'digital-twin-physical-assets'],
   ];
   test('simple words find the page when Claude does not, and it is not called AI', async () => {
     for (const [text, id] of words) { away(); const r = await guide(text); expect(r.body.ai).toBe(false); expect.soft(r.ids[0], text).toBe(id); claude({}); expect.soft((await guide(text)).ids[0], `${text}, Claude names nothing`).toBe(id); }

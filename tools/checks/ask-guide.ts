@@ -1,7 +1,7 @@
 /**
  * Asks a running site what "Tell our AI what you need" answers (POST /api/guide) and counts the right ones:
  *   npx tsx tools/checks/ask-guide.ts https://rokkun.io
- * Each question names the pages that may come first, and after `+` the pages that must also be among the three.
+ * Each question names the pages that may come first, and after `+` the pages that must also be among the four.
  * It costs one small Claude call per question, so it runs by hand after a change of src/content/site/find-page.ts, not on every commit.
  */
 import { routes } from '../../src/config/routes';
@@ -19,7 +19,7 @@ const questions: [text: string, first: string, also?: string][] = [
   ['data engineering', 'data-engineering'], ['dashboards from many sources', 'data-engineering|data-and-systems'], ['AWS cost is too high', 'devops-cloud-engineering'], ['kubernetes help', 'devops-cloud-engineering'], ['test automation', 'qa-engineering'], ['too many bugs after every release', 'qa-engineering'],
   ['SOC 2 certification', 'cybersecurity-ai-security'], ['pen test before our funding round', 'cybersecurity-ai-security'], ['is my data safe with you', 'trust-and-security|cybersecurity-ai-security|private-and-sovereign-ai'],
   ['I need three senior react people for six months', 'remote-teams'], ['remote developers from India', 'remote-teams'], ['outsourcing', 'remote-teams'], ['engineers who install our product at customer sites', 'forward-deployment-engineering'], ['forward deployed engineer', 'forward-deployment-engineering|guide-forward-deployed-engineer'],
-  ['healthcare', 'industry-healthcare'], ['AI for hospitals', 'industry-healthcare|ai-strategy|put-ai-to-work', 'industry-healthcare'], ['We are a bank', 'industry-fintech'], ['manufacturing', 'industry-manufacturing'], ['software for hotels', 'industry-hospitality|build-ai-first-software', 'industry-hospitality'], ['law firm', 'industry-legal'], ['we run a school', 'industry-education'], ['real estate CRM', 'industry-real-estate|build-ai-first-software', 'industry-real-estate'], ['staffing agency', 'industry-recruitment'],
+  ['Manufacturing solutions', 'industry-manufacturing', `${PA} ${OP} case-press-monitoring`], ['AI in manufacturing', 'industry-manufacturing', `${PA} ${OP}`], ['healthcare', 'industry-healthcare', 'put-ai-to-work'], ['AI for hospitals', 'industry-healthcare|ai-strategy|put-ai-to-work', 'industry-healthcare'], ['We are a bank', 'industry-fintech'], ['manufacturing', 'industry-manufacturing', `${PA} ${OP}`], ['software for hotels', 'industry-hospitality|build-ai-first-software', 'industry-hospitality'], ['law firm', 'industry-legal'], ['we run a school', 'industry-education'], ['real estate CRM', 'industry-real-estate|build-ai-first-software', 'industry-real-estate'], ['staffing agency', 'industry-recruitment'],
   ['contact', 'contact'], ['phone number', 'contact'], ['book a meeting', 'contact'], ['pricing', 'contact'], ['How much does it cost?', 'contact'], ['cost of an AI project in India', 'guide-ai-implementation-cost-india'],
   ['case studies', 'case-studies'], ['who are your clients', 'case-studies'], ['white papers', 'white-papers'], ['guides on AI', 'guides'], ['who are you', 'our-story'], ['what do you do', 'our-story'], ['how do you work with clients', 'how-we-work'], ['Rokkun MOVE', 'ai-strategy'], ['ONICX', 'ai-strategy'], ['is there a job for me', 'careers'], ['careers', 'careers'],
   ['हमारी मशीनें बार-बार बंद हो जाती हैं', PA], ['Wir brauchen Hilfe mit alter Software', 'modernise-existing-systems'], ['best pizza in Mumbai', ''], ['asdfgh', ''],

@@ -63,7 +63,7 @@
   }
   addEventListener('pageshow', e => { if (!e.persisted) return; plan(); if (on) say(next || ask); });
 
-  /* "Tell our AI what you need": /api/guide answers with up to three of our own pages (worker/index.ts), each with a marker of its kind.
+  /* "Tell our AI what you need": /api/guide answers with up to four of our own pages (worker/index.ts), each with a marker of its kind.
      The answer takes the place of the sections, so the drawer never gets crowded. An empty field brings them back. */
   function guide(form) {
     const W = JSON.parse(form.dataset.words), field = form.elements.text, out = form.querySelector('.nxp-r'); let busy = false, asked = 0;

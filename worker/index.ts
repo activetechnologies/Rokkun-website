@@ -1,7 +1,7 @@
 /**
  * The server side of the contact form, the white paper forms and the jobs on Careers. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
- *   POST /api/guide         finds up to three pages for what a visitor types into the drawer of the next page row on phones: Claude through Deskmate, else simple words
+ *   POST /api/guide         finds up to four pages for what a visitor types into the drawer of the next page row on phones: Claude through Deskmate, else simple words
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
  *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md)
@@ -15,7 +15,7 @@
 import { form } from '../src/content/pages/contact';
 import { papers } from '../src/content/pages/white-papers';
 import { cases } from '../src/content/pages/case-studies';
-import { find } from '../src/content/site/find-page';
+import { find, solutions } from '../src/content/site/find-page';
 import { industries, industryRoute } from '../src/content/site/industries';
 import { kindOf } from '../src/config/page-kind';
 import { routeById, routes } from '../src/config/routes';
@@ -74,16 +74,19 @@ async function read(body: Record<string, unknown>, env: Env) {
   });
 }
 
-const SHOWN = 3;
+const SHOWN = 4;
 /** Service pages first, then the industry, the company, and what there is to read. */
 const RANK = ['enterprise', 'twins', 'software', 'startups', 'industries', 'about', 'insights'];
 const has = (words: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${words})(?![\\p{L}\\p{N}])`, 'iu').test(text);
 const industryPages = (name: unknown) => {
   const i = industries.find((x) => x.name === name), story = i && cases.find((c) => c.route && (c.sectors as string[]).includes(i.id));
-  return i ? [industryRoute(i.id) as string, ...(story ? [story.route!] : [])] : [];
+  return i ? { page: industryRoute(i.id) as string, solutions: solutions[i.id], project: story ? [story.route!] : [] } : null;
 };
+const rank = (id: string) => (id.startsWith('case-') && id !== 'case-studies' ? 9 : RANK.indexOf(routeById(id).group));
+/** The marker says what kind of page it is, so the name does not say it again. */
+const nameOf = (id: string) => routeById(id).title.replace(/^Case study: (.)/, (_, c: string) => c.toUpperCase());
 /**
- * The pages that answer what a visitor typed, three at most. Deskmate has Claude read it as it reads an enquiry, with what people look for on this site in
+ * The pages that answer what a visitor typed, four at most. Deskmate has Claude read it as it reads an enquiry, with what people look for on this site in
  * place of the topics, so it needs nothing new there. Our own list turns Claude's choice into pages (content/site/find-page.ts); simple words and the industry add to it. Nothing is stored.
  */
 async function guide(body: Record<string, unknown>, env: Env) {
@@ -92,13 +95,17 @@ async function guide(body: Record<string, unknown>, env: Env) {
   const r = await deskmate(env, 'read', { message: `I am looking for the page of your website about this: ${text}`, needs: find.map((f) => f.need), industries: INDUSTRIES }, 8000);
   const o = r?.ok ? r.body : null;
   const chosen = o?.kind === 'job' ? find.find((f) => f.ids[0] === 'careers') : o ? find.find((f) => f.need === o.need) : undefined;
-  const hits = find.filter((f) => has(f.match, text)), trade = industryPages(o?.industry || industries.find((i) => has(i.match, text))?.name);
-  const lead = chosen?.ids ?? hits[0]?.ids ?? trade;
-  // the words may add the first page of each other thing they name; a wide word ("AI", "software") must not crowd a clear answer
-  const rest = [...lead, ...(chosen ? hits.slice(0, 1).flatMap((f) => f.ids) : hits.slice(0, 2).map((f) => f.ids[0])), ...trade];
-  const rank = (id: string) => (id.startsWith('case-') && id !== 'case-studies' ? 9 : RANK.indexOf(routeById(id).group));
-  const ids = [...new Set([lead[0], ...rest.sort((a, b) => rank(a) - rank(b))])].filter(Boolean).slice(0, SHOWN);
-  const pages = ids.map((id) => ({ path: routeById(id).path, title: routeById(id).title, kind: kindOf(id) }));
+  const hits = find.filter((f) => has(f.match, text)), trade = industryPages(o?.industry || industries.find((i) => has(`${i.name}|${i.match}`, text))?.name);
+  const about = chosen ?? hits[0];
+  let ids: string[];
+  if (trade && (!about || about.wide)) ids = [trade.page, ...trade.solutions, ...trade.project]; // the industry is all they named: its page, what we build for it, a project
+  else {
+    // the words may add the first page of another thing they name; a wide word ("AI", "software") must not crowd a clear answer
+    const lead = about?.ids ?? [], more = chosen ? hits.slice(0, 1).flatMap((f) => f.ids) : hits.slice(1, 2).map((f) => f.ids[0]);
+    ids = [lead[0], ...[...lead.slice(1), ...more, ...(trade ? [trade.page, ...trade.project] : [])].sort((a, b) => rank(a) - rank(b))];
+  }
+  ids = [...new Set(ids)].filter(Boolean).slice(0, SHOWN);
+  const pages = ids.map((id) => ({ path: routeById(id).path, title: nameOf(id), kind: kindOf(id) }));
   return reply({ ai: !!chosen || !!(o?.industry && pages.length), pages, page: pages[0] ?? null }); // `page`: for a page that was open before 27 Dec 2026
 }
 
