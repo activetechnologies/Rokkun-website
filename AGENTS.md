@@ -37,6 +37,9 @@ scripts, kept exactly as approved. Read this file before changing anything.
 10. **Never send test emails** (Akshay, 26 Dec 2026). Every form on staging and on rokkun.io sends real email through Deskmate and Resend, so never submit
    one to test it: no test enquiries, job applications or white paper requests, and no test email from Deskmate. Use the browser tests, which mock `/api/*`.
    Only a genuine enquiry sends email. If a change truly cannot be checked without one, ask Akshay first.
+11. **rokkun.io gets three pushes a day, at 2 PM, 6 PM and 10 PM India time** (Akshay, 27 Dec 2026). Never push to `live` yourself: once Akshay has approved a change and it is on
+   `main` with green checks, hand it to the release thread at least an hour before a push. Only an emergency fix goes live at another time. Staging and previews can change at any time.
+   See docs/GO-LIVE.md, "Releases".
 
 ## Where things are
 
