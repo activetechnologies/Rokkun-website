@@ -140,6 +140,16 @@
   const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)));
   all('.pk-hero,.pk-ox').forEach(x => rest.observe(x));
 
+  /* the banner's words sink and fade as it leaves, and come back with it: by script, for the reason in js/pages/homepage/18-phone.js */
+  const top = main.querySelector('.pk-hero'), said = top && top.querySelector('.pk-hx');
+  if (said && !calm) {
+    const leave = () => { // 0 until the foot of the banner is in view (or, if it is shorter than the screen, until it moves), 1 when it is gone
+      const b = top.getBoundingClientRect(), k = Math.min(1, Math.max(0, (-b.top - Math.max(0, b.height - innerHeight)) / Math.min(b.height, innerHeight)));
+      said.style.opacity = k ? 1 - .9 * k : ''; said.style.transform = k ? `translate3d(0,${90 * k}px,0)` : '';
+    };
+    ['scroll', 'resize', 'pageshow'].forEach(e => addEventListener(e, leave, { passive: true })); leave();
+  }
+
   /* headlines come up word by word, then the lead line; cards and rows rise as they are reached. Each plays once */
   const words = h => { const out = [], walk = n => [...n.childNodes].forEach(c => {
     if (c.nodeType !== 3) return walk(c);
