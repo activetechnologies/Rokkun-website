@@ -216,7 +216,8 @@ test.describe('on a long page', () => {
     await row.evaluate((e) => e.scrollBy({ left: e.clientWidth * 0.8, behavior: 'instant' }));
     await expect.poll(async () => (await from())[1]).toBe(0);
     expect((await field.boundingBox())!.y).toBe(top);
-    expect(await line.evaluate((e) => Math.round((e.firstElementChild!.getBoundingClientRect().left - e.getBoundingClientRect().left) / e.clientWidth * 10)), 'the line follows').toBeGreaterThanOrEqual(3);
+    // the row tells of its scroll a frame later, or more on a slow machine
+    await expect.poll(() => line.evaluate((e) => Math.round((e.firstElementChild!.getBoundingClientRect().left - e.getBoundingClientRect().left) / e.clientWidth * 10)), 'the line follows').toBeGreaterThanOrEqual(3);
     // while the next one is typed its pages take the place of the cards, and an emptied field brings back the card they left
     await field.fill('four'); await expect(page.locator('.nxp-r a b')).toHaveText(['Industries']); await expect(cards).toHaveCount(0);
     await field.fill(''); await expect.poll(async () => (await from())[1]).toBe(0);
@@ -349,6 +350,11 @@ test.describe('the server behind it', () => {
     expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.');
     expect(r.body.pages).toEqual([{ path: '/insights/guides/ai-agents-for-business#price', title: 'AI agents for business', kind: 'Guide' }]);
   });
+  test('the price of an agent for recruitment agencies goes only to somebody who names that business', async () => {
+    const trade = async (q: string) => { claude({}); await guide(q, { country: 'US' }); return (asked.sections as Sent[]).filter((x) => /recruitment/i.test(x.page)).length; };
+    for (const q of ['How much is one AI agent?', 'what does an ai agent cost a month']) expect(await trade(q), q).toBe(0);
+    for (const q of ['What does an AI agent cost for a recruitment agency?', 'ai for recruitment agencies']) expect(await trade(q), q).toBeGreaterThan(0);
+  });
   test('an invented number, or more than a short line, never reaches the visitor; the link does', async () => {
     for (const line of ['₹4 lakh for one task.', 'It costs ₹3 lakh. '.repeat(9)]) { from('One task, one system', line); const r = await guide(COST); expect(r.body.answer).toBe(''); expect(r.ids).toEqual(['guide-ai-agents-for-business']); }
   });
@@ -391,6 +397,14 @@ test.describe('the server behind it', () => {
     expect(await rates('US')).toBe('AI engineering costs US$50 to US$75 an hour, all other engineering US$35 to US$50.');
     expect(await rates('IN')).toBe('AI engineering costs about ₹4,600 to ₹7,000 an hour, all other engineering ₹3,300 to ₹4,600.');
     expect(await rates('GB')).toBe('AI engineering costs about £39 to £59 an hour, all other engineering £27 to £39.');
+    // a price for a month is never the answer to the hourly rate (rokkun.io, 27 Dec 2026)
+    for (const q of ['What do you charge per hour?', 'your hourly rates', 'what is your day rate']) {
+      saved('A senior engineer costs ₹3,500 to ₹7,000 a month.');
+      const r = await guide(q, { country: 'US' });
+      expect(r.body.answer, q).toBe('AI engineering costs US$50 to US$75 an hour, all other engineering US$35 to US$50.'); expect(r.body.pages[0].path).toBe(prices.page);
+    }
+    saved('A senior engineer costs ₹5 lakh to ₹7.5 lakh a month.');
+    expect((await guide('What does a senior engineer cost a month?', { country: 'IN' })).body.answer).toBe('A senior engineer costs ₹5 lakh to ₹7.5 lakh a month.');
     saved('₹3 lakh to ₹8 lakh.', '/insights/guides/ai-agents-for-business#price');
     expect((await guide('and an agent')).body.pages[0].path).toBe('/insights/guides/ai-agents-for-business#price');
     // no page of its own: the page the question is about, and never an address that is not ours
