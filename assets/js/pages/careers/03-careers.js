@@ -235,6 +235,12 @@ function sentView(name,email,preview){
 /* the frame (open, close, Escape, backdrop, Tab, pull to close) is the shared pop-up: ds/rk-pop.js */
 var pop=RK.pop(dw,{onClose:function(){if(/^#role-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#roles')}});
 $$('[data-apply]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openRole(null,b)})});
+/* Get in touch on this page, in the header, the menu and under the questions, is an application too: job seekers never reach the enquiry form from here.
+   "Contact us" still leads to the contact page */
+document.addEventListener('click',function(e){var n=e.composedPath()[0],a=n instanceof Element&&n.closest('a.rk-gt[href="/contact"],main a[href="/contact"]');
+ if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
+ /* the menu closes itself first (rk-nav.js); its button gets the focus back */
+ setTimeout(function(){openRole(null,a.getClientRects().length?a:document.getElementById('rk-hd').shadowRoot.getElementById('mb'))})},true);
 
 /* a link to a role opens it; when the role is gone, the page says so and shows what is open now */
 var gone=$('#crGone'),none=$('#crNone');
