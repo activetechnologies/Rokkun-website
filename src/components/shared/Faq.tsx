@@ -31,10 +31,13 @@ export default function Faq({ eyebrow, title, items, ask, fit, after }: FaqProps
   return (
     <section className="faq" id="faq" data-ch="Questions">
       <div className="faq-w">
-        <div className="faq-h">
-          <p className="faq-e">{eyebrow}</p>
-          <h2>{title}</h2>
-          {ask && <p className="faq-k"><More {...ask} /></p>}
+        {/* the headline stays in view beside the questions; this column ends with them, so it never runs over the "right fit" box below */}
+        <div className="faq-s">
+          <div className="faq-h">
+            <p className="faq-e">{eyebrow}</p>
+            <h2>{title}</h2>
+            {ask && <p className="faq-k"><More {...ask} /></p>}
+          </div>
         </div>
         <div className="faq-l" data-few={rest ? FEW : undefined}>
           {items.map((f, i) => (

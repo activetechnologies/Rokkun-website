@@ -3,8 +3,10 @@
  * (docs/STYLE.md, "Next page"). It names the next page, one tap away, with More beside it. At the end of a section it asks where to go. Both open a drawer with
  * the other sections and our AI.
  * It waits in a <template>; assets/ds/st-next.js puts it into the page's bar and leaves out what this visitor has read. A page without a bar has none.
+ * The AI in the drawer has files of its own: st-next-ai.js asks and shows the answers, st-next-light.js draws the light.
  * Which page leads where: src/config/next-page.ts.
  */
+import { asset } from '@/lib/assets';
 import { nextOf } from '@/config/next-page';
 import { findPage as f } from '@/content/site/find-page';
 import { fold } from '@/content/site/fold';
@@ -16,7 +18,7 @@ const Arrow = () => <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8
 export default function NextPage({ id, phone }: { id: string; /** A MOVE page: its drawers have the look of ds/st-phone.css. */ phone: boolean }) {
   const next = nextOf(id);
   if (!next) return null;
-  return (
+  return (<>
     <template id="nxpT">
       <div className="nxp" inert>
         <div>
@@ -33,7 +35,7 @@ export default function NextPage({ id, phone }: { id: string; /** A MOVE page: i
             <div className="rk-pop-b">
               <form className="nxp-f" noValidate data-words={JSON.stringify(f)}>
                 <label htmlFor="nxpQ">{f.label}</label>
-                <div><input id="nxpQ" name="text" type="text" maxLength={300} placeholder={f.placeholder} autoComplete="off" enterKeyHint="go" /><button type="submit" aria-label={f.go}><Arrow /></button></div>
+                <div className="nxp-i"><div><input id="nxpQ" name="text" type="text" maxLength={300} placeholder={f.placeholder} autoComplete="off" enterKeyHint="go" /><button type="submit" aria-label={f.go}><Arrow /></button></div></div>
                 <div className="nxp-r" aria-live="polite" />
               </form>
               {next.ask.map((a) => (
@@ -53,5 +55,7 @@ export default function NextPage({ id, phone }: { id: string; /** A MOVE page: i
         </div>
       )}
     </template>
-  );
+    {next.ask && <script src={asset('ds/st-next-light.js')} />}
+    {next.ask && <script src={asset('ds/st-next-ai.js')} />}
+  </>);
 }

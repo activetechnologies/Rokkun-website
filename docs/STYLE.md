@@ -40,7 +40,7 @@ Never bring these back, not even as an option to choose from.
 | Where | Not this |
 |---|---|
 | Banner | the sky gradient, drifting colour clouds, glass ribs, glass columns, bands, arrows or other patterns, a sample or product picture, a row of facts, a bright mustard, a line under the headline |
-| Backgrounds | grey bands, sections in alternating colours, panels that step up in blue, glows, blue or yellow behind a graphic (one exception: the pictures of the projects on the case studies overview, see "Behind a graphic") |
+| Backgrounds | grey bands, sections in alternating colours, panels that step up in blue, glows (one exception: the light around the field of our AI, see "Next page"), blue or yellow behind a graphic (one exception: the pictures of the projects on the case studies overview, see "Behind a graphic") |
 | Lines | the three-colour line in yellow, aqua and blue, plain lines between sections, plus signs where lines cross |
 | Shape | round corners, 3D, isometric or wireframe drawings, blocks with depth, flow charts, icons on boxes, tabs or buttons |
 | Colour | navy buttons, tabs, tags or cards; a chosen tab filled with blue (the Picker is the one exception); green or orange for a state |
@@ -123,23 +123,45 @@ White is the default.
 
 ## Type
 
-Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead lines, links and labels. Text is left aligned.
+Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500 for lead lines, links and labels. Text is left aligned.
 
-| Step | Desktop | Tablet | Phone |
+**The whole list of sizes (Akshay, 27 December 2026: "comprehensive font size rules, so it's not missed again").** Find the job of the text in the first column and take its size. Computer is 981px and wider, tablet 641 to 980, phone up to 640. A text without a row here takes the size of the job closest to it; a new row needs Akshay's yes.
+
+| The job of the text | Computer | Tablet | Phone |
 |---|---|---|---|
+| **Headlines** | | | |
+| Banner of a page | up to 92 | 48 to 72 | 35 to 44, so that the longest line fits |
+| Banner of a guide | 76 | 48 | 43 |
+| Banner of a case study story, Contact | 60 to 62 | 40 to 56 | 40 |
 | Section headline, two lines at most | 52 | 40 | 32 |
-| Large item (the open panel, white paper, next step) | 36 | 32 | 28 |
-| Medium item (a step, a case) on the homepage | 28 | 26 | 26 |
-| Small item (a name in a column or card) | 24 | 22 | 22 |
-| A tab, a question, a name in a list you pick from | 20 | 20 | a question 17, others 16 to 20 |
+| Large item: the open panel, the white paper, the next step, the next story, a figure or an answer with words in a guide | 36 | 32 | 28 |
+| Medium item: a step or a case on the homepage, the open step on the MOVE pages | 28 | 26 | 26 |
+| **Names** | | | |
+| A name in a row of three or four columns, on a card, in the steps of how we work; a closing line under a section | 24 | 22 | 22 |
+| A name in five narrow columns, or on a card with its own picture | 20 | 20 | 20 |
+| A tab, or a name in a list you pick from | 20 | 16 to 20 | 16 to 20 |
+| A question in the questions and answers | 20 | 17 | 17 |
+| **Reading** | | | |
 | Lead line | 18 | 18 | 18 |
 | Sentences, list points, links, the section links under the header | 16 | 16 | 16 |
-| Labels, notes, text in a graphic | 13 | 13 | 13 |
+| The label of a button, a choice in a form or a tray | 16 | 16 | 16 |
+| **Figures** | | | |
+| A key figure, also in a graphic | 40 | 40 | 26 to 32 in a row or list, 40 alone |
+| The figure of a case study beside its picture | 36 | 32 | 28 |
+| The result of a calculator | 52 | 40 | 40 |
+| The words under a figure | 16 | 16 | 13 |
+| **Small text** | | | |
+| A name inside a graphic | 16 | 16 | 16 |
+| Labels, notes, captions, numbers of a list, everything else inside a graphic, the four letters of MOVE | 13 | 13 | 13 |
 | Eyebrow, capitals, weight 600, 2px letter spacing | 12 | 12 | 12 |
-| Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 (32 in a list of facts) and 13 |
 
-- **Same job, same size.** Every headline with an eyebrow above it is a section headline, also a second one inside a section, such as Rokkun ONICX™. Names in a row of columns are all 24. Key figures are 40, also in a graphic.
-- **Nothing in between**, and nothing under 12px. A page has ten sizes at most on a computer and nine on a phone. The footer keeps its own 14px links.
+- **Only these sizes.** Computer: 12, 13, 16, 18, 20, 24, 28, 36, 40, 52. Tablet: 12, 13, 16, 17, 18, 20, 22, 26, 32, 40. Phone: 12, 13, 16, 17, 18, 20, 22, 26, 28, 32, 40. Nothing in between (never 14 or 15), nothing under 12, nothing that grows with the screen except the banner. A page has ten sizes at most on a computer and nine on a phone.
+- **Same job, same size.** Every headline with an eyebrow above it is a section headline, also a second one inside a section, such as Rokkun ONICX™. Two texts of the same kind in one section never differ, also when one of them is open or chosen: that shows in colour.
+- **A bigger text stands above a smaller one.** Headline, then name, then sentence, then label; a name is never larger than the headline of its section, and a sentence never larger than the lead line.
+- **When the words don't fit,** shorten the words or give them more room. Never make the text smaller.
+- **Five exceptions, and no others:** the footer (links and labels 14), Privacy and Terms (a document: headlines 28, names 20, text 17, side list and tables 14 and 15), the picture of a product's screen or of a white paper's cover (it is a picture), one figure or word that is itself the picture of a section ("19" on Our story, "Week 1" on Careers), and a phone held sideways, where a section may use 14, 15 and 21 because the screen is only 290px high.
+- **For a new section or page:** use the shared parts (Components); their sizes are right. Write a size only for a text that no shared part has, take it from the table, and look at it at 1440, 820 and 390px. Never copy a size from an older page.
+- **How it is checked:** `tests/sizes.spec.ts` opens every page, new ones too, at 1440, 820 and 390px, and measures every visible text against the list of sizes. For buttons, columns, tabs and figures it also checks the job. What it can't see is a listed size on the wrong job in a new kind of section: look that up in the table yourself. `ds/st-size.css` evens out the older pages.
 
 ## Spacing
 
@@ -237,7 +259,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
   - *Computer:* the headline and the link stay in place, 176px from the top, while the questions pass beside them. That column holds nothing else, because it must be at least 200px shorter than the questions or nothing moves. The "right fit" card stands under both, in two columns.
   - *Phone and upright tablet:* headline, the "right fit" card with its switch (it takes the room of the open list; on the MOVE pages that of the longer one), the rows, the link. Up to seven rows stand there; of a longer list five, and a drawer.
 - **Chips** are for short names in a row, such as the tools under "Built with": 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
-- **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. The key beside or above a graphic (what each colour means) belongs to the graphic: names 14px, text 13px.
+- **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. The key beside or above a graphic (what each colour means) belongs to the graphic: names 16px, text 13px.
 - **Steps (How it runs, `HowWeWork.tsx`):** one straight 2px line on top that draws from left to right, `#B7CCFF` to `#386AF8` to `#143DB2`, and white columns with hairlines between them. On phones one step at a time, with a button that names the next.
 - **Phones and tablets:** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
 - **Facts row:** three equal cells between two lines. The same on every page.
@@ -260,6 +282,8 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **What we build (`ds/st-bento.js`):** one bento for every engineering page. A page gives only its boxes and their samples. On phones the names stand in one row, with one box and a button that names the next.
 - **Case studies (`CaseStudies.tsx`):** one shared section for one to three stories, on the `#E4EDFF` band; on the homepage on white on a computer. No client is named.
 - **Rokkun ONICX™ graphic (`ds/st-graphic.css`):** flat, on the white card. Layers of an earlier step are light blue, layers this step starts are white with a blue edge.
+- **Words stay with the words they belong to (Akshay, 27 December 2026).** "You get", "Built with", a result or a link stands in the same column as its text, directly under it. The column of a graphic holds the graphic and its own caption, nothing else. When a section is too tall for one screen, tighten the space or shorten the words; never move words under the graphic to save height. On phones everything is one column, so the words come first and the graphic after them.
+- **Nothing runs over anything else, also while the page is scrolled.** A headline that stays in view stops where its own column ends. Between a headline and what follows it are at least 28px, and no part of a section may be missing or stand outside it. `tests/belongs.spec.ts` checks all of this on every page.
 - **You get:** what the client receives stands directly under the text it belongs to, not at the bottom of the column. Figures such as "60%" stand under the lead line.
 - **Pop-ups:** one frame, `RK.pop`: a pop-up on a computer, a drawer from the bottom at 980px and below.
 - **Cookie question** (`Visits.tsx`, `ds/st-visits.css`): one small white card in the lower right corner, clear of the words of a banner, 24px from the edges and 400px wide; on phones 12px from both sides, and the
@@ -360,12 +384,15 @@ page's other styles or scripts. The words come from the same content file as on 
   - *Row of names that scrolls (`Deck` "scroll")*: four or more choices with names too long for one row.
   - *Names down the left (`Deck` "side")*: three to five steps with short names.
 - **Chapter bar (`Dock`), on phones and upright tablets, on every page but Contact and the homepage, which has a small button instead:** a ring with the number of the section you are in, "Chapters" (opens the list in a drawer) and Get in touch, which opens the enquiry form in a drawer. It comes up when the banner leaves and steps aside for the last lines of the footer. It looks the same on every page and never changes its width or its words: 12px from both sides on a phone, 440px in the middle on a portrait tablet (`st-phone.css` for the MOVE pages, the end of `st-fold.css` for the others). A page without chapters has the same bar with Get in touch alone, across its whole width (`TouchBar.tsx`): the overviews of guides, case studies and white papers (Akshay, 27 Dec 2026: Chapters only where a page needs them, Get in touch everywhere). On Careers and Life at Rokkun the button says "See open roles". The chapters are the page's sections, named by their small titles. Because Get in touch is always in reach, **a phone page has no closing next step section**; the desktop layout keeps it.
-- **Next page (`NextPage.tsx`, `ds/st-next.js`), on every page with the chapter bar except Privacy, Terms and Careers:** it takes the visitor to the next page in one tap, without the menu (Akshay, 27 Dec 2026). A row rises out of the bar, as wide as the bar: a small line that says what it is, the name, an arrow.
+- **Next page (`NextPage.tsx`, `ds/st-next.js`; the AI in its drawer: `ds/st-next-ai.js`, its light: `ds/st-next-light.js`), on every page with the chapter bar except Privacy, Terms and Careers:** it takes the visitor to the next page in one tap, without the menu (Akshay, 27 Dec 2026). A row rises out of the bar, as wide as the bar: a small line that says what it is, the name, an arrow.
   It comes once 60% of the page has been seen, without the footer (Akshay, 26 Dec 2026: by then the main content is over, and not everyone reads Why Rokkun and the questions), or when a finger races down more than two and a half screens in a second, and goes when the reader turns back up. Chapters and Get in touch stay where they are, so nothing changes under a thumb.
   *One steady answer:* the row names one page and keeps to it while the page is open, slow or fast, up or down. A page read in this visit is passed over; after 30 minutes the visit is over.
   *On For enterprises and For tech startups* it names the next page of the section, with "More" beside it. When the section is over it says "Where to next?". Both open a drawer: the other sections under the menu's two headings, the reader's own heading first, each with its name and one line on what the client gets.
   On top of that drawer stands one field, "Ask our AI anything" (Akshay, 27 Dec 2026). Pages come while the visitor types. *A question* gets one short line and one link, to the section that answers it.
   *A topic* gets every page that fits, four at most. Never a chat. Each link has a small marker of its kind over the name: Rokkun MOVE™ step 2, Digital twins, Engineering, Industry, Guide, Case study. When no page fits, the link is Get in touch, which opens the drawer with the form and brings the question along.
+  *The field* (Akshay, 27 Dec 2026) is one box: its edge runs around all of it, and the blue square of the arrow stands inside with the same 6px above, below and beside it. The edge never stops where the button begins.
+  *The light* (Akshay, 27 Dec 2026) says what the AI is doing. A tap in the field: two lights leave its left edge, draw the line and meet at the arrow. While the AI reads: one light circles the question on its card. The answer: the light runs down and the card opens behind it, the pages one after another.
+  It is always a gradient of blues, from deep over bright to sky, in the line and in the soft glow around it, never plain blue and never several colours. The glow is made of shadows and gradients, never of a blur filter, which Safari cuts off at a hard edge. For people who ask for less motion only the line around the field is left, and a line of words says that the AI reads.
   *The next question* (Akshay, 27 Dec 2026): the field empties itself as soon as something is asked. Each question stands on a card with two parts that never look alike (Akshay, 27 Dec 2026): on top, on `#EAF0FF`, the question (Inter 400, 16px) and the answer (Inter 500, 16px, navy), to be read;
   under it, on white, "Related pages" in small capitals, as over the sections, and the pages as rows in link blue, each with its arrow, to be tapped.
   The cards are the site's swipe cards: the newest on the left edge of the field, all of one height, the edge of the next one on the right and a line that follows under them. At the second question the cards lean aside once and come back, so that the swipe is seen.
@@ -393,9 +420,9 @@ Each of these has one file, for every page.
   - The new places are set at once, then everything glides there as one movement.
   - Short texts of one card (the reasons in Why Rokkun) take the same room, so nothing below the list moves.
   - A plain plus or minus: it opens here. **An arrow up in its square: a drawer comes up.** Never a plus on something that opens a drawer.
-  - That arrow is one component, `components/shared/Up.tsx`, styled in `ds/st-next.css` (Akshay, 26 Dec 2026): a 9px corner turned to point up, line 1.6px, `#143DB2`, in a square of 36px, `#EAF0FF`, white on a pale card, 28px in the chapter bar and on small tiles.
+  - That arrow is one component, `components/shared/Up.tsx`, styled in `ds/st-drawer.css` (Akshay, 26 Dec 2026): a 9px corner turned to point up, line 1.6px, `#143DB2`, in a square of 36px, `#EAF0FF`, white on a pale card, 28px in the chapter bar and on small tiles.
     Never a bare arrow, an arrow to the side or a round button. Get in touch keeps the arrow of a button. `tests/drawer-arrows.spec.ts` checks it on every page.
-  - **Every drawer has the same top edge** (Akshay, 26 Dec 2026): a 2px line from `#143DB2` to `#386AF8` across its whole width, then the small grey bar to pull it down, the title and the close button. One rule in `ds/st-next.css`; a page never draws its own. The same test checks it.
+  - **Every drawer has the same top edge** (Akshay, 26 Dec 2026): a 2px line from `#143DB2` to `#386AF8` across its whole width, then the small grey bar to pull it down, the title and the close button. One rule in `ds/st-drawer.css`; a page never draws its own. The same test checks it.
 - **Taps: `ds/st-tap.css`.** A phone has no hover.
   - *Answers a tap:* a link, a button, a tab, a row that opens, a card that leads somewhere. It dims to 60% for as long as the finger is on it. Nothing moves, grows or changes colour. One exception: the quiet Get in touch on the homepage turns blue.
   - *Does not answer:* figures and stats, cards that only hold words, lists, pictures. If it does nothing, it shows nothing.
@@ -431,9 +458,9 @@ A double tap and a tap into a form field no longer zoom the page: form fields ar
 
 ## Phones held sideways
 
-A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The MOVE pages follow, AI strategy first; then the other pages.
+A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The MOVE pages follow, then the For tech startups pages; then the other pages.
 
-- **Files of its own, never the main ones.** `ds/st-sideways.css` and `.js` for the side, the header and the footer of every such page; `ds/st-sideways-home` and `ds/st-sideways-move` for the page's own parts. `Sideways.tsx` loads them. The stylesheets apply to that screen only, the scripts are fetched only when the phone is held that way. No other file gets a rule for this screen, and these never change another one.
+- **Files of its own, never the main ones.** `ds/st-sideways.css` and `.js` for the side, the header and the footer of every such page; `ds/st-sideways-home`, `ds/st-sideways-move` and `ds/st-sideways-startup` for the page's own parts. `Sideways.tsx` loads them. The stylesheets apply to that screen only, the scripts are fetched only when the phone is held that way. No other file gets a rule for this screen, and these never change another one.
 - **The upright phone page is the model,** with its pictures, swipes and movement (Akshay, 26 Dec 2026, on the first version made of rows of tabs: "your ui components are repetitive and basic"). What a section can do upright, it can do sideways.
 - **A headline across the page, then one working part** under it that fits one screen. **Every section has a form of its own;** no two sections use the same one:
   - For enterprises: M, O, V and E are four sheets side by side. The open one is wide, with its letter large; a tap or a swipe slides the sheets over each other.
@@ -455,6 +482,13 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - What each leader gets: one large answer over the row of people. Questions: the two lists of who we fit stand open beside each other.
   - No button names the next choice, because all choices are in view and a swipe goes on.
   - Chapters and Get in touch stand in the header. The next page comes out under the header as one thin row.
+- **The parts of the For tech startups pages** (the upright markup, arranged by the stylesheet):
+  - Where startups get stuck: four doors side by side. The open one is wide and blue, a tap or a swipe opens the next.
+  - What we do: the large sheet and two small ones that trade places. What we build: the sample beside its words, all eight names under them.
+  - How we work: a track of four steps, the open step's sentence beside who does what. Case studies, Why Rokkun and the questions: as on the homepage and the MOVE pages, with the record in one strip under the blue shape.
+  - Technologies: ten small tiles at most, five in a row; each opens its sheet.
+  - Rows that open upright (attacks, what breaks, requests, legacy work): the names on the left, the chosen answer on the right, one always open.
+  - A product in layers, the hours of a day, a cloud bill, a map of customers: the whole drawing is seen at once, its choices beside or above it.
 - **A headline never stands in a narrow column.** It takes two lines at most.
 - **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
 - **The side is 20px,** or the camera's edge when the page runs under it. Chrome on an iPhone keeps that strip free itself; the strip takes the colour of the section in view.

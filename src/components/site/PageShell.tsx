@@ -165,11 +165,12 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <link rel="stylesheet" href={asset('ds/st-faq.css')} />
         {ask && !own && <link rel="stylesheet" href={asset('ds/st-tel.css')} />}
         {ask && !own && <link rel="stylesheet" href={asset('ds/st-ask.css')} />}
-        <link rel="stylesheet" href={asset('ds/st-next.css')} media="(max-width:980px)" />
+        {['ds/st-next.css', 'ds/st-next-ai.css', 'ds/st-drawer.css'].map((css) => <link key={css} rel="stylesheet" href={asset(css)} media="(max-width:980px)" />)}
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
         <link rel="stylesheet" href={asset('ds/st-sep.css')} />
         <link rel="stylesheet" href={asset('ds/st-fit.css')} />
         <link rel="stylesheet" href={asset('ds/st-tap.css')} />
+        <link rel="stylesheet" href={asset('ds/st-size.css')} />
         <link rel="stylesheet" href={asset('ds/st-arrows.css')} />
         {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) + CANVAS }} />}
       </Head>
@@ -203,6 +204,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       <script src={asset('js/site/site.js')} data-turned={asset('js/site/turned.js')} />
       {routeId === 'home' && <Sideways page="home" />}
       {phone && <Sideways page="move" />}
+      {route.path.startsWith('/tech-startups/') && <Sideways page="startup" />}
       <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>

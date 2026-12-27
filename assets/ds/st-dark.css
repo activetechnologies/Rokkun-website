@@ -77,3 +77,5 @@ html[data-theme=dark] body section:has(>.st-arr,>.pk-w>.st-arr):not(#_):not(#_):
 html[data-theme=dark] body .st-arr::after{background:linear-gradient(180deg,rgba(143,176,255,.05),rgba(143,176,255,.06) 30%,rgba(143,176,255,.14))}
 html[data-theme=dark] body .ks-door .ks-door-p{background:linear-gradient(90deg,rgba(143,176,255,0) 42%,rgba(143,176,255,.13))}
 @media (max-width:980px){html[data-theme=dark] body .ks-door .ks-door-p{background:linear-gradient(180deg,rgba(143,176,255,0) 40%,rgba(143,176,255,.13) 75%)}}
+/* the light around the field of the AI (st-next-ai.css) */
+html[data-theme=dark] .nxp-pop{--l1:#386AF8;--l2:#8FB0FF;--l3:#B7CCFF;--g1:rgba(143,176,255,.75);--g2:rgba(56,106,248,.7);--g3:rgba(29,76,208,.42)}

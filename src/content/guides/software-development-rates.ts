@@ -1,4 +1,4 @@
-/** Guide "Software and AI development rates": what Rokkun charges. Our figures are Akshay's, 27 December 2026: AI engineering US$50 to US$75 an hour, all other engineering US$35 to US$50, one day of 8 hours at least, fixed-price projects from US$10,000, outcome-based work from a monthly retainer of US$1,500, agents for recruitment agencies from £300 a month. How each way works comes from How we work. To check the market figures again: raftlabs.com/blog/software-development-consulting-rates (bands by region) and index.dev/blog/remote-developer-rates (AI engineers by region, August 2026). */
+/** Guide "Software and AI development rates": what Rokkun charges. Our figures are Akshay's, 27 December 2026: AI engineering US$50 to US$75 an hour, all other engineering US$35 to US$50, one day of 8 hours at least, fixed-price projects from US$10,000, ₹10 lakh, A$15,000 or £8,000 (set by Akshay for each currency, not converted), outcome-based work from a monthly retainer of US$1,500, agents for recruitment agencies from £300 a month. How each way works comes from How we work. To check the market figures again: raftlabs.com/blog/software-development-consulting-rates (bands by region) and index.dev/blog/remote-developer-rates (AI engineers by region, August 2026). */
 import { checkWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
@@ -22,7 +22,7 @@ export const guide: GuideContent = {
       rows: [
         { cells: ['AI engineering, by the hour', 'US$50 to US$75 an hour', 'The hours worked, one day of 8 hours at least', 'You will learn what you need as you go'] },
         { cells: ['All other engineering, by the hour', 'US$35 to US$50 an hour', 'The hours worked, one day of 8 hours at least', 'You know the tasks, but not how long they take'] },
-        { cells: ['Fixed-price project', 'From US$10,000', 'An agreed scope, paid by milestone', 'You can describe what should be finished'] },
+        { cells: ['Fixed-price project', 'From US$10,000, or ₹10 lakh in India, A$15,000 in Australia and £8,000 in the UK', 'An agreed scope, paid by milestone', 'You can describe what should be finished'] },
         { cells: ['Outcome-based', 'From US$1,500 a month', 'AI agents, by the value they deliver', 'You want the cost tied to a result'] },
       ],
       note: 'AI agents for recruitment agencies have a price of their own. One agent starts at £300 a month, and most agencies would pay £1,500 to £2,000 for several. The guide to [AI for recruitment agencies](guide-ai-for-recruitment-agencies) shows what that includes.',
@@ -125,10 +125,10 @@ export const guide: GuideContent = {
     items: [
       { q: 'What is the hourly rate of an AI engineer?', a: 'At Rokkun it is US$50 to US$75. A marketplace for remote developers lists senior AI engineers at US$55 to US$90 in India, US$85 to US$135 in Eastern Europe and US$150 to US$220 in the United States.', link: { label: 'Compare rates by country', to: 'guide-software-development-rates#market' } },
       { q: 'Can we book you for just a few hours?', a: 'The smallest booking is one day of 8 hours. That is US$400 to US$600 for an AI engineer and US$280 to US$400 for any other engineer.' },
-      { q: 'What is the smallest fixed-price project?', a: 'US$10,000. If your task is smaller than that, book engineers by the day.' },
+      { q: 'What is the smallest fixed-price project?', a: 'US$10,000, or ₹10 lakh in India, A$15,000 in Australia and £8,000 in the UK. If your task is smaller than that, book engineers by the day.' },
       { q: 'What does an AI agent cost a month?', a: 'With outcome-based pricing, the monthly retainer starts at US$1,500. Recruitment agencies have their own offer, where one agent starts at £300 a month.', link: { label: 'See prices for recruitment agencies', to: 'guide-ai-for-recruitment-agencies#price' } },
       { q: 'What happens if an AI agent brings no value?', a: 'With outcome-based pricing we check at month three. If the agent has not delivered value by then, everything you paid for it goes into your wallet as credit, and you use it to build another agent with us.', link: { label: 'See how the credit works', to: 'how-we-work#obp' } },
-      { q: 'Can we change from hourly to a fixed price later?', a: 'Yes. Many projects are unclear at the start and easy to describe a few weeks later. Once the scope is agreed, we can give you a fixed price for it, from US$10,000.' },
+      { q: 'Can we change from hourly to a fixed price later?', a: 'Yes. Many projects are unclear at the start and easy to describe a few weeks later. Once the scope is agreed, we can give you a fixed price for it.' },
       { q: 'How soon can you start?', a: 'A project can start within two weeks of signing. An engineer for your own team can join your daily meeting five business days after you sign.', link: { label: 'See how a project runs', to: 'how-we-work' } },
     ],
   },
