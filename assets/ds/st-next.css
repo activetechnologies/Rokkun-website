@@ -41,7 +41,7 @@ html body .nxp-r a+a:not(#_){margin-top:8px}
 .nxp-cs{position:relative;display:flex;gap:8px;margin-top:16px}
 .nxp-cs.many{margin-inline:calc(var(--side)*-1);padding-inline:var(--side);scroll-padding-inline:var(--side);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .nxp-cs::-webkit-scrollbar{display:none}
-.nxp-c{flex:none;width:100%;box-sizing:border-box;padding:20px 20px 0;background:#fff;border:1px solid rgba(23,44,80,.12);scroll-snap-align:start;scroll-snap-stop:always}
+.nxp-c{flex:none;width:100%;box-sizing:border-box;background:#fff;border:1px solid rgba(23,44,80,.12);scroll-snap-align:start;scroll-snap-stop:always}
 .many .nxp-c{width:86%}
 .nxp-cs:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
 .nxp-cs.nudge .nxp-c{animation:nxp-n 1.2s cubic-bezier(.22,1,.36,1) .5s}
@@ -49,12 +49,18 @@ html body .nxp-r a+a:not(#_){margin-top:8px}
 html body .nxp-r .nxp-n:not(#_){height:2px;margin:16px 0 0;background:rgba(23,44,80,.12)}
 html body .nxp-r .nxp-n[hidden]:not(#_){display:none}
 html body .nxp-r .nxp-n i:not(#_){display:block;width:calc(100%/var(--n));height:100%;background:linear-gradient(90deg,#143DB2,#386AF8)}
-html body .nxp-c p:not(#_){margin:0 0 16px}
-html body .nxp-c .nxp-q:not(#_){margin:0 0 8px;color:#4A5872;overflow-wrap:anywhere}
-/* its pages are rows, as the sections of this drawer */
-html body .nxp-c a:not(#_),html body .nxp-c a+a:not(#_){margin:0;padding:10px 0;background:none;border-top:1px solid rgba(23,44,80,.12)}
+/* the answer on its own tint, to be read; under it the pages, in the blue of links, to be tapped */
+.nxp-t{padding:20px;background:#EAF0FF}
+.nxp-l{padding:16px 20px 0}
+html body .nxp-c p:not(#_){margin:0}
+html body .nxp-c .nxp-q:not(#_){color:#3D4C68;overflow-wrap:anywhere}
+html body .nxp-c .nxp-t .nxp-q+p:not(#_){margin-top:8px}
+html body .nxp-c .nxp-l>p:not(#_){font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
+html body .nxp-c a:not(#_),html body .nxp-c a+a:not(#_){margin:0;padding:10px 0;background:none}
+html body .nxp-c a+a:not(#_){border-top:1px solid rgba(23,44,80,.12)}
 html body .nxp-c a i:not(#_){background:#EAF0FF}
-html body .nxp-c a b:not(#_){font-size:16px;letter-spacing:-.01em}
+html body .nxp-c a b:not(#_){font:500 16px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
+html body .nxp-c a small:not(#_){font-weight:400;color:#4A5872}
 html body .nxp-f .nxp-all:not(#_){display:block;width:auto;height:auto;min-height:44px;margin-top:8px;background:none;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2}
 .nxp-g+.nxp-g{margin-top:24px}
 html body .nxp-g>p:not(#_){margin:0;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
