@@ -1,5 +1,5 @@
 /* What we can build for you: the kinds of use case beside the use cases of the chosen kind. Each one opens in full in the shared
-   pop-up, which is a drawer on phones and tablets. The same markup on every screen; behaviour: assets/js/pages/industries/use-cases.js, look: studio-use-cases.css. */
+   pop-up, which is a drawer on phones and tablets. There the kinds are one row of names and the use cases are cards to swipe. The same markup on every screen; behaviour: assets/js/pages/industries/use-cases.js, look: studio-use-cases.css. */
 import { Up } from '@/components/shared/Up';
 import LinkedText from '@/components/shared/LinkedText';
 import { Drawer } from '@/components/shared/AboutDock';
@@ -38,6 +38,7 @@ export default function UseCases({ c, ask }: { c: Words; ask: string }) {
                     <span className="ug-v" aria-hidden="true" />
                     <span className="ug-w"><b>{u.name}</b><span>{u.headline}</span><span className="ug-m">{s.build} {u.build}</span></span>
                     <Up />
+                    <span className="lk ug-o"><span>{s.open}</span> <Arrow /></span>
                   </button>
                 ))}
                 {open(x.items.length) && <a className="ug-c ug-a" href={ask}><span className="ug-w"><b>{s.own.title}</b><span>{s.own.text}</span></span><span className="lk"><span>{s.own.link}</span> <Arrow /></span></a>}

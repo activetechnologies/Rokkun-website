@@ -5,6 +5,7 @@ export const shared = {
   useCases: {
     eyebrow: 'What we can build for you',
     tabs: 'Kinds of use case',
+    open: 'See how it works',
     today: 'Today',
     withAi: 'With AI',
     build: 'We would build',

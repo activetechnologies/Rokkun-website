@@ -88,6 +88,7 @@
     const go = i => list.scrollTo({ left: at(i), behavior: calm ? 'instant' : 'smooth' });
     back.addEventListener('click', () => go(Math.max(0, k - 1))); next.addEventListener('click', () => go(Math.min(items.length - 1, k + 1)));
     list.addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(read); } }, { passive: true }); read();
+    new ResizeObserver(() => { if (list.offsetWidth) read(); }).observe(list); /* a row that was hidden at first */
   }
 
   /* ---- where each one stands ---- */
@@ -106,6 +107,7 @@
   // the technologies stand in a drawer
   $$('.txg-b').forEach(b => b.setAttribute('aria-haspopup', 'dialog'));
   $$('.stb-p>.stb-c').forEach(c => { const n = $$(':scope>.stb-pl,:scope>ul,:scope>dl', c), v = small && c.closest('#offer') && c.nextElementSibling; if (n.length) drawer(v ? [...n, v] : n, W.deliver); });
+  $$('#use-cases .ug-p').forEach(swipe);
   // Why Rokkun: on a phone the reasons are cards to swipe, so the section fits one screen (st-fit.css)
   $$('.rcp-i').forEach(l => (small ? swipe(l) : rows($$(':scope>li', l), 'div>b', { open: 0, even: true })));
   // cards of equal weight
