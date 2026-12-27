@@ -368,9 +368,9 @@ test.describe('the server behind it', () => {
     expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.'); expect(['guide-ai-agents-for-business', 'guide-ai-implementation-cost-india']).toContain(r.ids[0]);
   });
   test('one line with the prices of two sections stays, and our own test questions hear why there is none', async () => {
-    from('One task, one system', '₹3 lakh to ₹8 lakh for one task; our fixed-cost projects start at ₹9.3 lakh.');
+    from('One task, one system', '₹3 lakh to ₹8 lakh for one task; our fixed-cost projects start at ₹10 lakh.');
     const both = await guide(COST);
-    expect(both.body.answer).toContain('₹9.3 lakh'); expect(both.ids).toEqual(['guide-ai-agents-for-business']);
+    expect(both.body.answer).toContain('₹10 lakh'); expect(both.ids).toEqual(['guide-ai-agents-for-business']);
     from('One task, one system', '₹77 lakh for one task.');
     expect((await guide(COST, { check: true })).body).toMatchObject({ answer: '', why: 'a number that stands in no section: ₹77lakh' });
     expect((await guide(COST)).body).not.toHaveProperty('why');
@@ -409,6 +409,11 @@ test.describe('the server behind it', () => {
     }
     saved('A senior engineer costs ₹5 lakh to ₹7.5 lakh a month.');
     expect((await guide('What does a senior engineer cost a month?', { country: 'IN' })).body.answer).toBe('A senior engineer costs ₹5 lakh to ₹7.5 lakh a month.');
+    // the smallest project has a price of its own in four countries, as Akshay set it (27 Dec 2026); elsewhere it is converted
+    for (const [country, price] of [['IN', '₹10 lakh'], ['US', 'US$10,000'], ['AU', 'A$15,000'], ['GB', '£8,000'], ['DE', 'about €9,300'], ['AE', 'about AED\u00a037,000']]) {
+      saved('Our projects start at $10,000.');
+      expect((await guide('what is the smallest project you take', { country })).body.answer).toBe(`Our projects start at ${price}.`);
+    }
     saved('₹3 lakh to ₹8 lakh.', '/insights/guides/ai-agents-for-business#price');
     expect((await guide('and an agent')).body.pages[0].path).toBe('/insights/guides/ai-agents-for-business#price');
     // no page of its own: the page the question is about, and never an address that is not ours
@@ -421,8 +426,8 @@ test.describe('the server behind it', () => {
     const us = await line('AI engineering costs US$50 to US$75 an hour, other engineering US$35 to US$50.', 'US');
     expect(us.body.answer).toContain('US$50 to US$75'); expect(us.body.pages[0].path).toBe(prices.page);
     for (const part of ['US$50 to US$75 an hour', 'US$35 to US$50 an hour', '8 hours', 'US$10,000', 'US$1,500 a month']) expect(own()).toContain(part);
-    expect((await line('Fixed-cost projects start at about ₹9.3 lakh.', 'IN')).body.answer).toBe('Fixed-cost projects start at about ₹9.3 lakh.');
-    for (const part of ['₹4,600 to ₹7,000 an hour', '₹9.3 lakh', '₹1.4 lakh a month']) expect(own()).toContain(part);
+    expect((await line('Fixed-cost projects start at ₹10 lakh.', 'IN')).body.answer).toBe('Fixed-cost projects start at ₹10 lakh.');
+    for (const part of ['₹4,600 to ₹7,000 an hour', 'Fixed-cost projects start at ₹10 lakh', '₹1.4 lakh a month']) expect(own()).toContain(part);
     // Australia gets the prices of its market, and ours
     expect((await line('AI engineering costs about A$77 to A$120 an hour.', 'AU')).body.answer).toContain('A$77');
     for (const q of ['what is the smallest project you take', 'do you work on a monthly retainer', 'how do we pay you']) { claude({}); await guide(q); expect(own(), q).toContain('What Rokkun itself charges'); }
