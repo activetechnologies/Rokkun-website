@@ -39,9 +39,10 @@ export const realEstate: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your property teams work.',
-    teams: [
+    groups: [
       {
-        team: 'Sales and leasing',
+        name: 'Sales and marketing',
+        text: 'Enquiries, listings and launches',
         items: [
           {
             name: 'Enquiries answered',
@@ -145,11 +146,6 @@ export const realEstate: IndustryContent = {
               rows: [{ label: 'Suggested range', value: '$425–445 thousand' }],
             },
           },
-        ],
-      },
-      {
-        team: 'New projects',
-        items: [
           {
             name: 'Selling a new project',
             headline: 'Sell on launch day without promising a unit twice',
@@ -170,93 +166,11 @@ export const realEstate: IndustryContent = {
               ],
             },
           },
-          {
-            name: 'Buyers after booking',
-            headline: 'Keep buyers informed until they hold the keys',
-            today: 'A buyer pays in stages for two years, and calls every week to ask how far the building is. Payment requests go out late, because nobody told accounts that the fourth floor is finished.',
-            build: 'an AI agent that updates each buyer and prepares the payment requests.',
-            steps: [
-              'Sends progress with real site photos, and answers questions about papers and dates',
-              'Prepares the payment request once your engineer confirms a stage',
-              'Follows loan papers, changes and snags up to handover. Your team approves each request',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Unit 704, after booking',
-              rows: [
-                { label: 'Floor 7 finished', value: 'Photos sent', state: 'ok' },
-                { label: 'Payment request 5', value: 'Ready to approve', state: 'ok' },
-                { label: 'Bank loan letter', value: 'Missing', state: 'check' },
-              ],
-            },
-          },
-          {
-            name: 'Estimates and tenders',
-            headline: 'Compare five bids without building five spreadsheets',
-            today: 'An estimator spends two weeks measuring quantities from drawings. Then five contractors send bids, each in its own layout. One has left out the waterproofing, and you find out when the work starts.',
-            build: 'AI that drafts the bill of quantities (BOQ) and compares the bids.',
-            steps: [
-              'Measures quantities from the drawings, for your estimator to check',
-              'Puts every bid into the same layout, line by line',
-              'Flags missing items and prices far from your past projects. You choose the contractor',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Bids, concrete works',
-              rows: [
-                { label: 'Contractor A', value: 'All 84 items', state: 'ok' },
-                { label: 'Contractor B', value: 'Waterproofing missing', state: 'check' },
-                { label: 'Contractor C', value: 'Steel 30% above past jobs', state: 'check' },
-              ],
-            },
-          },
-          {
-            name: 'Site progress',
-            headline: 'See the delay in time to act',
-            today: 'The site report says 80% done. It said 80% last week too. The project manager walks the floors with a paper plan and finds that two bathrooms haven’t been started.',
-            build: 'AI that compares site photos with the plan and the schedule.',
-            steps: [
-              'Turns a walk with a phone or a 360° camera into a map of what is finished',
-              'Compares it with the plan, and shows what is late or in the wrong place',
-              'Predicts which delay will hold up others. Your project manager decides',
-            ],
-            sample: {
-              kind: 'grid',
-              title: 'Floor 3, bathrooms',
-              count: 40,
-              marked: [5, 6, 22],
-              alt: 'Forty rooms, three behind schedule',
-              rows: [{ label: 'Rooms 5 and 6', value: 'Pipes not started', state: 'check' }, { label: 'Other rooms', value: 'On schedule', state: 'ok' }],
-            },
-          },
-          {
-            name: 'Drawings and clashes',
-            headline: 'Find the clash while it is still on paper',
-            today: 'The architect moves a door. The electrician still has last month’s drawing and puts the switch behind it. Opening the wall again costs more than the wall.',
-            build: 'AI that compares drawings, contracts and changes, and finds what doesn’t fit.',
-            steps: [
-              'Compares each new version and lists what changed, room by room',
-              'Finds clashes between drawings, and points that don’t match the building rules',
-              'Answers questions from the site with the current drawing attached. Your architect confirms',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Drawing A-104, version 7',
-              rows: [
-                { label: 'Changes found', value: '6', state: 'ok' },
-                { label: 'Door moved in room 12', value: 'Switch is behind it', state: 'check' },
-                { label: 'People told', value: 'Electrician, site lead', state: 'ok' },
-              ],
-            },
-            fact: {
-              label: 'Why it matters',
-              text: 'About 14% of the rework on building sites in 2020 came from decisions made on wrong or missing data ([Autodesk and FMI](https://www.autodesk.com/blogs/construction/autodesk-fmi-study-global-construction-industry-data-strategies/)).',
-            },
-          },
         ],
       },
       {
-        team: 'Tenants and repairs',
+        name: 'Buyers and tenants',
+        text: 'Repairs, rent and everyday questions',
         items: [
           {
             name: 'Repair requests',
@@ -303,6 +217,26 @@ export const realEstate: IndustryContent = {
             },
           },
           {
+            name: 'Buyers after booking',
+            headline: 'Keep buyers informed until they hold the keys',
+            today: 'A buyer pays in stages for two years, and calls every week to ask how far the building is. Payment requests go out late, because nobody told accounts that the fourth floor is finished.',
+            build: 'an AI agent that updates each buyer and prepares the payment requests.',
+            steps: [
+              'Sends progress with real site photos, and answers questions about papers and dates',
+              'Prepares the payment request once your engineer confirms a stage',
+              'Follows loan papers, changes and snags up to handover. Your team approves each request',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Unit 704, after booking',
+              rows: [
+                { label: 'Floor 7 finished', value: 'Photos sent', state: 'ok' },
+                { label: 'Payment request 5', value: 'Ready to approve', state: 'ok' },
+                { label: 'Bank loan letter', value: 'Missing', state: 'check' },
+              ],
+            },
+          },
+          {
             name: 'Rent, late payments',
             headline: 'Notice the missed rent on day two, and ask kindly',
             today: 'Rent arrives with the wrong reference, from a parent’s account or in two parts. Accounts sort it out by hand. Rent that is truly late is noticed after weeks, when it is already hard to repay.',
@@ -320,27 +254,6 @@ export const realEstate: IndustryContent = {
                 { label: 'Paid by a parent', value: '3, please confirm', state: 'check' },
                 { label: 'Reminder', value: '9 drafts to approve' },
               ],
-            },
-          },
-          {
-            name: 'Moving in and out',
-            headline: 'End the argument about the scratch on the wall',
-            today: 'The move-in report has twelve photos and the word “good”. Two years later the tenant says that the mark was always there. Nobody can prove it, and the deposit becomes a dispute.',
-            build: 'AI that compares photos from the first day and the last.',
-            steps: [
-              'Guides the inspector or tenant through each room, so no photo is missing',
-              'Marks what is new, and separates damage from normal wear',
-              'Drafts the report. Your manager and the tenant agree on the result',
-            ],
-            sample: {
-              kind: 'drawing',
-              title: 'Apartment 4B, moving out',
-              rows: [
-                { label: 'Bedroom wall', value: 'New mark, 20 cm', state: 'check' },
-                { label: 'Kitchen floor', value: 'Was there at move-in', state: 'ok' },
-              ],
-              drawing: 'moving-in-and-out',
-              from: 3,
             },
           },
           {
@@ -366,7 +279,205 @@ export const realEstate: IndustryContent = {
         ],
       },
       {
-        team: 'Buildings, investment',
+        name: 'AI cameras',
+        text: 'Sites, homes and shared areas, watched for you',
+        items: [
+          {
+            name: 'Site progress',
+            headline: 'See the delay in time to act',
+            today: 'The site report says 80% done. It said 80% last week too. The project manager walks the floors with a paper plan and finds that two bathrooms haven’t been started.',
+            build: 'AI that compares site photos with the plan and the schedule.',
+            steps: [
+              'Turns a walk with a phone or a 360° camera into a map of what is finished',
+              'Compares it with the plan, and shows what is late or in the wrong place',
+              'Predicts which delay will hold up others. Your project manager decides',
+            ],
+            sample: {
+              kind: 'grid',
+              title: 'Floor 3, bathrooms',
+              count: 40,
+              marked: [5, 6, 22],
+              alt: 'Forty rooms, three behind schedule',
+              rows: [{ label: 'Rooms 5 and 6', value: 'Pipes not started', state: 'check' }, { label: 'Other rooms', value: 'On schedule', state: 'ok' }],
+            },
+          },
+          {
+            name: 'Shared areas',
+            headline: 'Clear the fire exit in minutes, on any day of the year',
+            today: 'A delivery blocks the fire exit, a van stands in the loading bay all morning, and visitors circle for a parking space. Security watches forty pictures on one screen and can’t follow them all.',
+            build: 'AI that watches exits, bays and parking through your cameras.',
+            steps: [
+              'Notices when an exit is blocked, a bay is taken too long or the parking is full',
+              'Messages the person on duty, with a picture and the place',
+              'Lists where it happens most, so you can change the layout or the rules',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Tower A, 11:20',
+              rows: [
+                { label: 'Fire exit, level 0', value: 'Blocked 6 minutes', state: 'check' },
+                { label: 'Loading bay 2', value: 'Van, 50 minutes', state: 'check' },
+                { label: 'Visitor parking', value: '14 spaces free', state: 'ok' },
+              ],
+            },
+            more: { label: 'Read the guide to AI CCTV', route: 'guide-ai-for-existing-cctv-cameras' },
+          },
+          {
+            name: 'Moving in and out',
+            headline: 'End the argument about the scratch on the wall',
+            today: 'The move-in report has twelve photos and the word “good”. Two years later the tenant says that the mark was always there. Nobody can prove it, and the deposit becomes a dispute.',
+            build: 'AI that compares photos from the first day and the last.',
+            steps: [
+              'Guides the inspector or tenant through each room, so no photo is missing',
+              'Marks what is new, and separates damage from normal wear',
+              'Drafts the report. Your manager and the tenant agree on the result',
+            ],
+            sample: {
+              kind: 'drawing',
+              title: 'Apartment 4B, moving out',
+              rows: [
+                { label: 'Bedroom wall', value: 'New mark, 20 cm', state: 'check' },
+                { label: 'Kitchen floor', value: 'Was there at move-in', state: 'ok' },
+              ],
+              drawing: 'moving-in-and-out',
+              from: 3,
+            },
+          },
+        ],
+      },
+      {
+        name: 'Paperwork',
+        text: 'Leases, bids, contracts and bills',
+        items: [
+          {
+            name: 'Reading leases',
+            headline: 'Never miss a break date again',
+            today: 'You own forty buildings with six hundred leases, some of them scanned and changed three times. A tenant’s right to leave was in the second change, and nobody saw it until the letter arrived.',
+            build: 'AI that reads every lease and keeps the important facts in one list.',
+            steps: [
+              'Finds rent, increases, break dates, repairs and special terms, with the page number',
+              'Follows changes across all later agreements',
+              'Reminds the right person months before each date. Your team confirms the reading',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Lease, unit 12',
+              rows: [
+                { label: 'Rent increase', value: 'April, by index', state: 'ok' },
+                { label: 'Right to leave', value: 'In 5 months', state: 'check' },
+                { label: 'Roof repairs', value: 'Two versions differ', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Estimates and tenders',
+            headline: 'Compare five bids without building five spreadsheets',
+            today: 'An estimator spends two weeks measuring quantities from drawings. Then five contractors send bids, each in its own layout. One has left out the waterproofing, and you find out when the work starts.',
+            build: 'AI that drafts the bill of quantities (BOQ) and compares the bids.',
+            steps: [
+              'Measures quantities from the drawings, for your estimator to check',
+              'Puts every bid into the same layout, line by line',
+              'Flags missing items and prices far from your past projects. You choose the contractor',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Bids, concrete works',
+              rows: [
+                { label: 'Contractor A', value: 'All 84 items', state: 'ok' },
+                { label: 'Contractor B', value: 'Waterproofing missing', state: 'check' },
+                { label: 'Contractor C', value: 'Steel 30% above past jobs', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Drawings and clashes',
+            headline: 'Find the clash while it is still on paper',
+            today: 'The architect moves a door. The electrician still has last month’s drawing and puts the switch behind it. Opening the wall again costs more than the wall.',
+            build: 'AI that compares drawings, contracts and changes, and finds what doesn’t fit.',
+            steps: [
+              'Compares each new version and lists what changed, room by room',
+              'Finds clashes between drawings, and points that don’t match the building rules',
+              'Answers questions from the site with the current drawing attached. Your architect confirms',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Drawing A-104, version 7',
+              rows: [
+                { label: 'Changes found', value: '6', state: 'ok' },
+                { label: 'Door moved in room 12', value: 'Switch is behind it', state: 'check' },
+                { label: 'People told', value: 'Electrician, site lead', state: 'ok' },
+              ],
+            },
+            fact: {
+              label: 'Why it matters',
+              text: 'About 14% of the rework on building sites in 2020 came from decisions made on wrong or missing data ([Autodesk and FMI](https://www.autodesk.com/blogs/construction/autodesk-fmi-study-global-construction-industry-data-strategies/)).',
+            },
+          },
+          {
+            name: 'Due diligence',
+            headline: 'Read every file in the data room',
+            today: 'Three weeks to buy a building, and the data room has 4,000 files. Someone opens a folder called “Misc 2”. The missing fire certificate is found after the signature.',
+            build: 'AI that reads every file and lists what is missing or risky.',
+            steps: [
+              'Sorts the files, and finds missing certificates, permits and contracts',
+              'Compares promises in one file with facts in another',
+              'Links each finding to its page, for your lawyers and engineers to judge',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Data room, 4,120 files',
+              rows: [
+                { label: 'Read and sorted', value: 'All', state: 'ok' },
+                { label: 'Fire certificate', value: 'Expired in 2024', state: 'check' },
+                { label: 'Lease unit 7', value: 'Not signed', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Checks and contracts',
+            headline: 'Get the papers right before the signing day',
+            today: 'Every sale needs identity papers, proof of where the money comes from, permits and signatures. The office chases them by email. On the day, one page is missing and everyone goes home.',
+            build: 'an AI agent that collects and checks the papers for each deal.',
+            steps: [
+              'Collects KYC papers from buyer, seller and tenant, and reads what they send',
+              'Fills in your contract from the agreed terms and shows what differs from your standard',
+              'Flags cases that need a closer look. Your compliance officer decides',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Sale, 14 Mill Road',
+              rows: [
+                { label: 'ID, buyer and seller', value: 'Checked', state: 'ok' },
+                { label: 'Source of money', value: 'One question open', state: 'check' },
+                { label: 'Contract', value: 'Draft, for your lawyer' },
+              ],
+            },
+          },
+          {
+            name: 'Bills and shared costs',
+            headline: 'Give every tenant a bill they can understand',
+            today: 'Invoices for cleaning, lifts and water arrive on paper and by email. Someone decides which building pays and how it is shared. In spring, half of the tenants ask why it went up.',
+            build: 'AI that reads each invoice, splits service charges (CAM) and explains the result.',
+            steps: [
+              'Reads the invoice and compares it with the contract and the order',
+              'Suggests the building, the account and each tenant’s share',
+              'Drafts an answer when a tenant asks about a cost. Your team approves it',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Lift service, invoice 3308',
+              rows: [
+                { label: 'Price in contract', value: '$420, billed $470', state: 'check' },
+                { label: 'Shared between', value: '24 tenants', state: 'ok' },
+                { label: 'Account', value: 'Suggested, please confirm' },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Planning and data',
+        text: 'Deals, energy, digital twins and quick answers',
         items: [
           {
             name: 'Digital twin of a building',
@@ -413,47 +524,6 @@ export const realEstate: IndustryContent = {
             },
           },
           {
-            name: 'Shared areas',
-            headline: 'Clear the fire exit in minutes, on any day of the year',
-            today: 'A delivery blocks the fire exit, a van stands in the loading bay all morning, and visitors circle for a parking space. Security watches forty pictures on one screen and can’t follow them all.',
-            build: 'AI that watches exits, bays and parking through your cameras.',
-            steps: [
-              'Notices when an exit is blocked, a bay is taken too long or the parking is full',
-              'Messages the person on duty, with a picture and the place',
-              'Lists where it happens most, so you can change the layout or the rules',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Tower A, 11:20',
-              rows: [
-                { label: 'Fire exit, level 0', value: 'Blocked 6 minutes', state: 'check' },
-                { label: 'Loading bay 2', value: 'Van, 50 minutes', state: 'check' },
-                { label: 'Visitor parking', value: '14 spaces free', state: 'ok' },
-              ],
-            },
-            more: { label: 'Read the guide: AI for the cameras you already have', route: 'guide-ai-for-existing-cctv-cameras' },
-          },
-          {
-            name: 'Reading leases',
-            headline: 'Never miss a break date again',
-            today: 'You own forty buildings with six hundred leases, some of them scanned and changed three times. A tenant’s right to leave was in the second change, and nobody saw it until the letter arrived.',
-            build: 'AI that reads every lease and keeps the important facts in one list.',
-            steps: [
-              'Finds rent, increases, break dates, repairs and special terms, with the page number',
-              'Follows changes across all later agreements',
-              'Reminds the right person months before each date. Your team confirms the reading',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Lease, unit 12',
-              rows: [
-                { label: 'Rent increase', value: 'April, by index', state: 'ok' },
-                { label: 'Right to leave', value: 'In 5 months', state: 'check' },
-                { label: 'Roof repairs', value: 'Two versions differ', state: 'check' },
-              ],
-            },
-          },
-          {
             name: 'New deals',
             headline: 'Say no to the wrong deal in an hour',
             today: 'Brokers send thirty offers a week, each a PDF in its own style. An analyst types rents and costs into a model. The good one gets the same slow treatment as the other twenty-nine.',
@@ -474,47 +544,22 @@ export const realEstate: IndustryContent = {
             },
           },
           {
-            name: 'Due diligence',
-            headline: 'Read every file in the data room',
-            today: 'Three weeks to buy a building, and the data room has 4,000 files. Someone opens a folder called “Misc 2”. The missing fire certificate is found after the signature.',
-            build: 'AI that reads every file and lists what is missing or risky.',
+            name: 'Finding land',
+            headline: 'See which plots fit before your competitors call',
+            today: 'Your team learns about a plot from a broker, along with everyone else. Zoning, access, flood risk and prices sit in five different places, so checking one plot takes two days.',
+            build: 'an AI agent that searches maps, planning rules and sales records every day.',
             steps: [
-              'Sorts the files, and finds missing certificates, permits and contracts',
-              'Compares promises in one file with facts in another',
-              'Links each finding to its page, for your lawyers and engineers to judge',
+              'Looks for plots that match your brief, also those that are not advertised',
+              'Checks zoning, access, flood risk and recent prices, with a link to each record',
+              'Sketches how many units could fit. Your architect and lawyer confirm',
             ],
             sample: {
               kind: 'rows',
-              title: 'Data room, 4,120 files',
+              title: 'New plots this week',
               rows: [
-                { label: 'Read and sorted', value: 'All', state: 'ok' },
-                { label: 'Fire certificate', value: 'Expired in 2024', state: 'check' },
-                { label: 'Lease unit 7', value: 'Not signed', state: 'check' },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        team: 'Finance, HR, data',
-        items: [
-          {
-            name: 'Bills and shared costs',
-            headline: 'Give every tenant a bill they can understand',
-            today: 'Invoices for cleaning, lifts and water arrive on paper and by email. Someone decides which building pays and how it is shared. In spring, half of the tenants ask why it went up.',
-            build: 'AI that reads each invoice, splits service charges (CAM) and explains the result.',
-            steps: [
-              'Reads the invoice and compares it with the contract and the order',
-              'Suggests the building, the account and each tenant’s share',
-              'Drafts an answer when a tenant asks about a cost. Your team approves it',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Lift service, invoice 3308',
-              rows: [
-                { label: 'Price in contract', value: '$420, billed $470', state: 'check' },
-                { label: 'Shared between', value: '24 tenants', state: 'ok' },
-                { label: 'Account', value: 'Suggested, please confirm' },
+                { label: 'Plot by the ring road', value: 'Fits, 48 units', state: 'ok' },
+                { label: 'Old mill site', value: 'Flood zone', state: 'check' },
+                { label: 'Checked', value: '1,120 records' },
               ],
             },
           },
@@ -535,26 +580,6 @@ export const realEstate: IndustryContent = {
                 'I like it, but it is far too expensive.',
                 'Two similar homes in Oak Street sold for more',
                 'Good, you used facts. Now ask what budget they had in mind.',
-              ],
-            },
-          },
-          {
-            name: 'Checks and contracts',
-            headline: 'Get the papers right before the signing day',
-            today: 'Every sale needs identity papers, proof of where the money comes from, permits and signatures. The office chases them by email. On the day, one page is missing and everyone goes home.',
-            build: 'an AI agent that collects and checks the papers for each deal.',
-            steps: [
-              'Collects KYC papers from buyer, seller and tenant, and reads what they send',
-              'Fills in your contract from the agreed terms and shows what differs from your standard',
-              'Flags cases that need a closer look. Your compliance officer decides',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Sale, 14 Mill Road',
-              rows: [
-                { label: 'ID, buyer and seller', value: 'Checked', state: 'ok' },
-                { label: 'Source of money', value: 'One question open', state: 'check' },
-                { label: 'Contract', value: 'Draft, for your lawyer' },
               ],
             },
           },

@@ -3,21 +3,21 @@ import { checkWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'AI for the CCTV cameras you already have: uses, cost | Rokkun',
-    description: 'AI for existing CCTV cameras in restaurants, factories, warehouses, shops and hospitals: what it can see, prices in India, privacy rules, and a camera check.',
+    title: 'AI CCTV and video analytics: uses, prices and rules | Rokkun',
+    description: 'AI CCTV with the cameras you already have: video analytics for restaurants, factories and shops, prices, rules in the Gulf, UK and Australia, and a check.',
   },
   need: 'AI for existing cameras',
   hero: {
     eyebrow: 'Guide',
-    title: 'AI for the CCTV cameras you already have',
-    lead: 'Most cameras only record, and someone looks at the video after something went wrong. AI can watch the same picture live and tell your team when a table, a truck or a patient has waited too long. This guide shows where that works, what your cameras must deliver and what it costs.',
+    title: 'AI CCTV with the cameras you already have',
+    lead: 'Most cameras only record, and someone looks at the video after something went wrong. Video analytics software, or AI CCTV, watches the same picture live and tells your team when a table, a truck or a patient has waited too long. This guide shows where that works, what your cameras must deliver and what it costs.',
     button: 'Ask about your cameras',
     facts: ['For owners, operations and IT heads', 'Checked on 27 December 2026'],
   },
   blocks: [
     {
-      type: 'table', id: 'uses', chapter: 'Uses by place', eyebrow: 'AI CCTV use cases', title: 'What AI can notice through ordinary cameras, place by place',
-      lead: 'Every use below works the same way. You mark an area in the picture, the AI measures what happens in it, and the nearest person gets a message. Ask what waits in your business, and who should know.',
+      type: 'table', id: 'uses', chapter: 'Uses by place', eyebrow: 'AI CCTV use cases', title: 'What video analytics can notice through ordinary CCTV cameras',
+      lead: 'Every use below works the same way. You mark an area in the picture, the AI measures what happens in it, and the nearest person gets a message. Find the place closest to yours, then check your cameras with the tables below.',
       head: ['Place', 'What the AI notices', 'Who gets the message'], strong: 0,
       rows: [
         { cells: ['Restaurant', 'Guests who sit without a server, tables that need clearing', 'The server for that area'] },
@@ -64,7 +64,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'AI CCTV cost', title: 'What it costs in India to add AI to the cameras you have today',
+      type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'Prices', title: 'AI CCTV price in India: ready-made software or a system of your own',
       lead: 'Ready-made software is the cheap way to count and to send common alerts. A system of your own makes sense when the job is special, or when the message has to reach your booking, order or ERP system.',
       unit: '₹ lakh', max: 80, ticks: [0, 20, 40, 60, 80],
       rows: [
@@ -75,7 +75,8 @@ export const guide: GuideContent = {
       ],
       notes: [
         { title: 'Old analogue cameras can stay', text: 'A recorder with a network connection, or a small converter, can pass their picture on. Check the picture first, because many old cameras deliver too few pixels.', source: 2 },
-        { title: 'Ask what an alert costs you', text: 'A system that sends forty wrong alerts a day is switched off within a week. Ask each supplier how many alerts a shift you will get, and how many of them were right in a test.' },
+        { title: 'In the Gulf, Australia and the UK', text: 'A British maker of video software names US$3 to US$15 per camera a month. For a system of your own, our guides to AI consulting have prices in dirhams and in Australian dollars.', source: 11 },
+        { title: 'Ask what an alert costs you', text: 'Staff stop reading the messages of a system that is often wrong. Ask each supplier how many alerts a shift you will get, and how many of them were right in a test.' },
       ],
     },
     {
@@ -103,8 +104,8 @@ export const guide: GuideContent = {
       type: 'ask', id: 'privacy', chapter: 'Privacy', eyebrow: 'Privacy and staff', title: 'How to use camera AI in a way that your staff can accept',
       lead: 'Measure tables, queues and machines, and leave names out. That is easier to explain to your team, and it means less personal data to protect. This is general information, so ask your lawyer about your own case.',
       items: [
-        { q: 'Tell people before you start', why: 'In India, the duty to give notice under the data protection act applies from 13 May 2027. In the UK, the regulator already expects you to tell workers what you monitor and why.' },
-        { q: 'Write down why you need it', why: 'The UK regulator asks for a data protection impact assessment before you monitor workers by video. It is a good habit everywhere.' },
+        { q: 'Tell people before you start', why: 'Say what the camera measures, what it leaves out and who sees the result. People accept a system sooner when nothing about it is a surprise.' },
+        { q: 'Write down why you need it', why: 'One page is enough for a start: the problem, the camera, the data you keep and for how long. The same page answers most questions your staff will ask.' },
         { q: 'Leave emotions alone', why: 'The EU has banned AI that reads the emotions of people at work since 2 February 2025, except for medical or safety reasons.' },
         { q: 'Keep faces out of it', why: 'Blur them, or store only counts and times. Face recognition is a different project with stricter rules.' },
         { q: 'Turn the sound off', why: 'Recording what people say goes much further than a picture, and none of the uses here needs it.' },
@@ -112,8 +113,20 @@ export const guide: GuideContent = {
       ],
     },
     {
+      type: 'table', id: 'rules', chapter: 'Rules by country', eyebrow: 'Rules by country', title: 'CCTV rules to check in the Gulf, India, Australia and the UK',
+      lead: 'The rules for cameras already apply to you today. AI adds a new purpose, so read them again before you switch it on, and let a local lawyer confirm what counts for your site.',
+      head: ['Country', 'Check this first', 'Who can help'], strong: 0,
+      rows: [
+        { cells: ['UAE', 'In Dubai, only a company licensed by SIRA may install security cameras. Showing or sending recordings to others needs a special licence.', 'Your SIRA-approved installer'], sources: [8] },
+        { cells: ['Saudi Arabia', 'Signs must say that there are cameras. Patient rooms, changing rooms and women’s salons are off limits. Publishing a recording can cost up to SAR 20,000.', 'A local lawyer'], sources: [9] },
+        { cells: ['India', 'The duty to give notice under the data protection act applies from 13 May 2027. Prepare the sign and the text now.', 'Your lawyer or data protection lead'], sources: [5] },
+        { cells: ['Australia', 'New South Wales asks for 14 days’ written notice to staff, cameras that can be seen, and a sign at the entrance. Other states differ.', 'An employment lawyer in your state'], sources: [10] },
+        { cells: ['United Kingdom', 'Assess the risks to people in writing before you monitor staff by video, tell them why you do it, and put up a sign.', 'Your data protection officer'], sources: [6] },
+      ],
+    },
+    {
       type: 'flow', id: 'plan', chapter: 'How to begin', eyebrow: 'A first test', title: 'From one camera to a decision in about eight weeks',
-      lead: 'This is our own plan for one job and one place. Use a real week with all its odd moments, because a demo in an empty room tells you very little about a full one.',
+      lead: 'This is our own plan for one job and one place. Use a real week with all its odd moments, because a demo in an empty room leaves out the crowd, the glare and the rush.',
       items: [
         { time: 'Week 1', name: 'Count', text: 'Choose the job and count the problem by hand.' },
         { time: 'Week 2', name: 'Look', text: 'Check the picture at the busiest and the darkest hour.' },
@@ -130,6 +143,8 @@ export const guide: GuideContent = {
         { name: 'Hospitals and clinics', text: 'Waiting rooms: open another desk before the queue grows.', to: 'industry-healthcare#use-waiting-rooms' },
         { name: 'Buildings', text: 'Shared areas: clear a blocked fire exit in minutes.', to: 'industry-real-estate#use-shared-areas' },
         { name: 'Factories', text: 'Inspection, assembly steps, loading and safety.', to: 'industry-manufacturing#use-cases' },
+        { name: 'AI consulting in the UAE, Saudi Arabia and Oman', text: 'Project prices in dirhams, and where your data may go.', to: 'guide-ai-consulting-uae-saudi-arabia-oman' },
+        { name: 'AI consulting in Australia', text: 'Project prices in Australian dollars.', to: 'guide-ai-consulting-australia' },
         { name: 'Case study: camera AI on moulding presses', text: 'Defective parts fell from 15% to 11% within six months.', to: 'case-press-monitoring' },
       ],
     },
@@ -137,6 +152,7 @@ export const guide: GuideContent = {
   faq: {
     eyebrow: 'Questions', title: 'Common camera questions',
     items: [
+      { q: 'What is AI CCTV?', a: 'A camera system whose video is read by software, called video analytics. It recognises people, vehicles and objects, counts them, measures how long they stay, and sends a message when something needs attention. The software can run inside the camera, on a computer in your building or in the cloud.' },
       { q: 'Can I add AI to my existing CCTV cameras?', a: 'Usually, if the cameras or their recorder are on a network and can share the picture through RTSP or ONVIF. Most IP cameras can. The AI then runs on a computer in your building or in the cloud, and the cameras stay as they are.' },
       { q: 'Do I need to buy AI cameras?', a: 'Only when no camera sees the area well, or when you open a new place anyway. AI cameras do simple jobs such as counting inside the camera. For a job that is special to your business, software that works with any camera is easier to change later.' },
       { q: 'How accurate is it?', a: 'It depends on your picture, so be careful with a figure from a brochure. Ask for a test on a week of your own video, and count two things: how many real events it missed, and how many alerts were wrong.' },
@@ -157,6 +173,10 @@ export const guide: GuideContent = {
       { by: 'Government of India, November 2025', what: 'Digital Personal Data Protection Rules, 2025, and the dates on which the parts of the act start to apply.' },
       { by: 'Information Commissioner’s Office, UK', what: 'Guidance on data protection and monitoring workers.' },
       { by: 'European Union', what: 'AI Act, Article 5, prohibited practices, in force since 2 February 2025.' },
+      { by: 'Government of Dubai, 2018', what: 'Resolution No. 1 of 2018 on the security industry, licences for installing cameras and for sharing recordings.' },
+      { by: 'Saudi Arabia', what: 'Law on the use of security surveillance cameras: signs, places without cameras, and fines, as summarised by Saudipedia.' },
+      { by: 'New South Wales, Australia', what: 'Workplace Surveillance Act 2005, as explained by an Australian law firm.' },
+      { by: 'A British maker of video software, 2026', what: 'Price range of video analytics per camera a month, in US dollars.' },
     ],
   },
   enquiry: {

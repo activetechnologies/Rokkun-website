@@ -39,54 +39,11 @@ export const fintech: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your finance teams work.',
-    teams: [
+    groups: [
       {
-        team: 'KYC and onboarding',
+        name: 'Customers',
+        text: 'Applications, questions and retention',
         items: [
-          {
-            name: 'KYC identity checks',
-            headline: 'Open the account while the customer is still interested',
-            today: 'A customer uploads a passport photo at night. In the morning someone finds that it is blurred and asks for another one. Two days later the customer has opened an account somewhere else.',
-            build: 'an AI agent that runs your KYC checks while the customer is still there.',
-            steps: [
-              'Reads the ID and the proof of address, and asks for a better photo at once',
-              'Compares names and addresses, does a selfie check and looks for signs of a fake',
-              'Opens clear cases within your rules, and passes doubtful ones to your team',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'In your app, 21:40',
-              messages: [
-                'The photo of your ID is blurred at the bottom. Can you take it again?',
-                'Done, is this better?',
-                'Yes, thank you. Everything matches and your account is ready.',
-              ],
-            },
-            fact: {
-              label: 'Why it matters',
-              text: '70% of banks, asset managers and fund administrators in a 2025 survey lost clients in the past year because onboarding was slow ([Fenergo, via Fintech Global](https://fintech.global/2025/10/08/70-of-banks-lose-clients-due-to-slow-onboarding/)).',
-            },
-          },
-          {
-            name: 'KYB for companies',
-            headline: 'Find out who owns the company without ten emails',
-            today: 'A company with three shareholders, one of them another company, wants an account. Your team searches registers, draws the ownership chart by hand and asks for papers one at a time. It takes weeks.',
-            build: 'AI that does the KYB work: reads registers and documents, and finds the beneficial owners.',
-            steps: [
-              'Collects company records and reads articles, shareholder lists and licences',
-              'Works out the ultimate beneficial owners (UBOs), with the source of each fact',
-              'Asks for everything missing in one message. Your analyst approves the file',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'New business customer',
-              rows: [
-                { label: 'Owners found', value: '3 of 3', state: 'ok' },
-                { label: 'Holding company', value: 'Document from 2021', state: 'check' },
-                { label: 'Missing papers', value: 'Asked in one email', state: 'ok' },
-              ],
-            },
-          },
           {
             name: 'Open applications',
             headline: 'Help the people who stop halfway',
@@ -105,72 +62,43 @@ export const fintech: IndustryContent = {
               rows: [{ label: 'Income step', value: 'Which document do I need?', state: 'check' }],
             },
           },
-        ],
-      },
-      {
-        team: 'Lending',
-        items: [
           {
-            name: 'Loan underwriting',
-            headline: 'Get through the loan file in minutes',
-            today: 'A small business sends bank statements, tax returns and accounts. An officer types the numbers into a spreadsheet, finds a page missing and writes back. The owner needed the money last week.',
-            build: 'AI that reads the documents and fills in the credit file.',
+            name: 'Customer questions',
+            headline: 'Solve it in the first message, any hour',
+            today: '“Where is my transfer?” is half of your inbox. Each time, someone opens the payment system, checks a code and types the same answer. The customer with a stolen card waits in the same queue.',
+            build: 'an AI agent that answers and finishes simple requests, safely.',
             steps: [
-              'Reads bank statements, tax papers and accounts, also as scans',
-              'Calculates income, debt-to-income ratio and cash flow, with the page behind each number',
-              'Lists what is missing or looks changed. Your officer checks the file',
+              'Confirms who is asking, then looks up the payment, card or limit',
+              'Finishes simple tasks, such as freezing a card or sending a statement',
+              'Passes fraud, complaints and worried customers to a person at once',
             ],
             sample: {
-              kind: 'rows',
-              title: 'Loan request, bakery',
-              rows: [
-                { label: 'Pages read', value: '148', state: 'ok' },
-                { label: 'Average income', value: '$41,200 a month', state: 'ok' },
-                { label: 'March statement', value: 'Page 3 missing', state: 'check' },
-              ],
-            },
-          },
-          {
-            name: 'Credit scoring',
-            headline: 'Say yes to good customers your old score turns away',
-            today: 'A young nurse with a steady salary has little credit history, so the score says no. Another customer has a fine score and is already borrowing to repay. Your rules see neither.',
-            build: 'a credit model that uses more facts, and can explain each result.',
-            steps: [
-              'Learns from repayments and account history that you may legally use',
-              'Gives the main reasons for each score in words a customer understands',
-              'Is tested for unfair results between groups before launch and every month after',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Applicant, first loan',
-              rows: [
-                { label: 'Rent paid on time', value: '24 of 24 months', state: 'ok' },
-                { label: 'Credit history', value: 'Short', state: 'check' },
-                { label: 'Suggestion', value: 'Approve a smaller amount' },
-              ],
+              kind: 'chat',
+              title: 'Chat, 22:15',
+              messages: ['Hi Tom, how can I help?', 'My transfer to Spain isn’t there', 'It left at 14:02. The other bank usually adds it by 9:00 tomorrow.'],
             },
             fact: {
               label: 'A published result',
-              text: 'In results one US lender reported to its regulator, a model like this approved 27% more applicants with 16% lower average rates than a traditional one ([CFPB](https://www.consumerfinance.gov/archive/blog/update-credit-access-and-no-action-letter/)).',
+              text: 'Commonwealth Bank of Australia says its call waiting times fell by up to 40% with AI ([CommBank](https://www.commbank.com.au/business/brighter-perspectives/commbank-ai-protect-customers-and-power-innovation.html)).',
             },
           },
           {
-            name: 'The credit memo',
-            headline: 'Spend the day on the risk while AI drafts the memo',
-            today: 'For every business loan, an analyst writes ten pages: the company, the numbers, the risks. Half of it is copied from the last memo. The committee asks one question and the memo goes back.',
-            build: 'AI that writes the first draft of the memo from the credit file.',
+            name: 'Customer churn',
+            headline: 'Notice when a customer goes quiet',
+            today: 'A customer moves their salary to another bank in March. In June they close the account. The survey you send asks why, and nobody answers.',
+            build: 'AI that sees who is drifting away and suggests a useful reason to stay.',
             steps: [
-              'Drafts each section in your format, with the source of every figure',
-              'Compares the company with others in your own portfolio',
-              'Lists the questions your committee usually asks. The analyst writes the opinion',
+              'Follows changes in use, such as fewer payments or a moved salary',
+              'Suggests something that fits, such as a lower fee they already qualify for',
+              'Messages only customers who agreed to it, with offers your team approved',
             ],
             sample: {
               kind: 'rows',
-              title: 'Memo, Harbour Foods Ltd',
+              title: 'Going quiet this month',
               rows: [
-                { label: 'Numbers and ratios', value: 'Filled in', state: 'ok' },
-                { label: 'One customer is 46% of sales', value: 'Explain', state: 'check' },
-                { label: 'Recommendation', value: 'Analyst to write' },
+                { label: 'Salary moved away', value: '214 customers', state: 'check' },
+                { label: 'Pays a fee they could avoid', value: '61', state: 'check' },
+                { label: 'Message', value: 'Waiting for approval' },
               ],
             },
           },
@@ -195,7 +123,8 @@ export const fintech: IndustryContent = {
         ],
       },
       {
-        team: 'Fraud, AML and risk',
+        name: 'Fraud and risk',
+        text: 'Identity, payments and money laundering',
         items: [
           {
             name: 'Payment fraud',
@@ -246,6 +175,50 @@ export const fintech: IndustryContent = {
             },
           },
           {
+            name: 'KYC identity checks',
+            headline: 'Open the account while the customer is still interested',
+            today: 'A customer uploads a passport photo at night. In the morning someone finds that it is blurred and asks for another one. Two days later the customer has opened an account somewhere else.',
+            build: 'an AI agent that runs your KYC checks while the customer is still there.',
+            steps: [
+              'Reads the ID and the proof of address, and asks for a better photo at once',
+              'Compares names and addresses, does a selfie check and looks for signs of a fake',
+              'Opens clear cases within your rules, and passes doubtful ones to your team',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'In your app, 21:40',
+              messages: [
+                'The photo of your ID is blurred at the bottom. Can you take it again?',
+                'Done, is this better?',
+                'Yes, thank you. Everything matches and your account is ready.',
+              ],
+            },
+            fact: {
+              label: 'Why it matters',
+              text: '70% of banks, asset managers and fund administrators in a 2025 survey lost clients in the past year because onboarding was slow ([Fenergo, via Fintech Global](https://fintech.global/2025/10/08/70-of-banks-lose-clients-due-to-slow-onboarding/)).',
+            },
+          },
+          {
+            name: 'KYB for companies',
+            headline: 'Find out who owns the company without ten emails',
+            today: 'A company with three shareholders, one of them another company, wants an account. Your team searches registers, draws the ownership chart by hand and asks for papers one at a time. It takes weeks.',
+            build: 'AI that does the KYB work: reads registers and documents, and finds the beneficial owners.',
+            steps: [
+              'Collects company records and reads articles, shareholder lists and licences',
+              'Works out the ultimate beneficial owners (UBOs), with the source of each fact',
+              'Asks for everything missing in one message. Your analyst approves the file',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'New business customer',
+              rows: [
+                { label: 'Owners found', value: '3 of 3', state: 'ok' },
+                { label: 'Holding company', value: 'Document from 2021', state: 'check' },
+                { label: 'Missing papers', value: 'Asked in one email', state: 'ok' },
+              ],
+            },
+          },
+          {
             name: 'AML alerts',
             headline: 'Give investigators the few alerts that matter',
             today: 'Your transaction monitoring raises a thousand alerts a week, and most are false positives. An investigator opens five systems for each one, writes “no concern” and moves on. The real case looks just like the others.',
@@ -290,6 +263,72 @@ export const fintech: IndustryContent = {
               ],
             },
           },
+        ],
+      },
+      {
+        name: 'Paperwork',
+        text: 'Loan files, memos and reports',
+        items: [
+          {
+            name: 'Loan underwriting',
+            headline: 'Get through the loan file in minutes',
+            today: 'A small business sends bank statements, tax returns and accounts. An officer types the numbers into a spreadsheet, finds a page missing and writes back. The owner needed the money last week.',
+            build: 'AI that reads the documents and fills in the credit file.',
+            steps: [
+              'Reads bank statements, tax papers and accounts, also as scans',
+              'Calculates income, debt-to-income ratio and cash flow, with the page behind each number',
+              'Lists what is missing or looks changed. Your officer checks the file',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Loan request, bakery',
+              rows: [
+                { label: 'Pages read', value: '148', state: 'ok' },
+                { label: 'Average income', value: '$41,200 a month', state: 'ok' },
+                { label: 'March statement', value: 'Page 3 missing', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'The credit memo',
+            headline: 'Spend the day on the risk while AI drafts the memo',
+            today: 'For every business loan, an analyst writes ten pages: the company, the numbers, the risks. Half of it is copied from the last memo. The committee asks one question and the memo goes back.',
+            build: 'AI that writes the first draft of the memo from the credit file.',
+            steps: [
+              'Drafts each section in your format, with the source of every figure',
+              'Compares the company with others in your own portfolio',
+              'Lists the questions your committee usually asks. The analyst writes the opinion',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Memo, Harbour Foods Ltd',
+              rows: [
+                { label: 'Numbers and ratios', value: 'Filled in', state: 'ok' },
+                { label: 'One customer is 46% of sales', value: 'Explain', state: 'check' },
+                { label: 'Recommendation', value: 'Analyst to write' },
+              ],
+            },
+          },
+          {
+            name: 'Regulatory reporting',
+            headline: 'Explain every number in the report',
+            today: 'The quarterly report comes from nine spreadsheets. The regulator asks how one figure was calculated, and the person who built the formula left last year.',
+            build: 'a central data platform, with AI checking and tracing every figure.',
+            steps: [
+              'Collects each figure from its source, with one agreed definition',
+              'Compares it with last quarter and asks about anything unusual',
+              'Shows the path from the report back to the payment. Your team signs it off',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Quarterly report',
+              rows: [
+                { label: 'Figures traced to source', value: '212 of 214', state: 'ok' },
+                { label: 'Late loans', value: 'Up 9%, please explain', state: 'check' },
+                { label: 'Sign-off', value: 'Finance director' },
+              ],
+            },
+          },
           {
             name: 'Regulatory change',
             headline: 'Know what a new rule changes, and for whom',
@@ -313,26 +352,27 @@ export const fintech: IndustryContent = {
         ],
       },
       {
-        team: 'Customer service',
+        name: 'Daily operations',
+        text: 'Disputes, reconciliation and old systems',
         items: [
           {
-            name: 'Customer questions',
-            headline: 'Solve it in the first message, any hour',
-            today: '“Where is my transfer?” is half of your inbox. Each time, someone opens the payment system, checks a code and types the same answer. The customer with a stolen card waits in the same queue.',
-            build: 'an AI agent that answers and finishes simple requests, safely.',
+            name: 'Reconciliation',
+            headline: 'Close the day without hunting for $12.40',
+            today: 'Card networks, banks and your own ledger each send a file, in its own format and at its own time. Someone matches them in a spreadsheet. The last fifty lines take longer than the first ten thousand.',
+            build: 'AI that matches the records and explains the differences.',
             steps: [
-              'Confirms who is asking, then looks up the payment, card or limit',
-              'Finishes simple tasks, such as freezing a card or sending a statement',
-              'Passes fraud, complaints and worried customers to a person at once',
+              'Matches payments, fees and refunds across all files, also when names or dates differ',
+              'Suggests the reason for each gap, such as a fee or a late refund',
+              'Leaves only the real exceptions, and keeps a record of every match',
             ],
             sample: {
-              kind: 'chat',
-              title: 'Chat, 22:15',
-              messages: ['Hi Tom, how can I help?', 'My transfer to Spain isn’t there', 'It left at 14:02. The other bank usually adds it by 9:00 tomorrow.'],
-            },
-            fact: {
-              label: 'A published result',
-              text: 'Commonwealth Bank of Australia says its call waiting times fell by up to 40% with AI ([CommBank](https://www.commbank.com.au/business/brighter-perspectives/commbank-ai-protect-customers-and-power-innovation.html)).',
+              kind: 'rows',
+              title: 'Closing, 14 March',
+              rows: [
+                { label: 'Matched', value: '18,204 of 18,219', state: 'ok' },
+                { label: 'Network fee', value: '11 explained', state: 'ok' },
+                { label: 'No match', value: '4, for your team', state: 'check' },
+              ],
             },
           },
           {
@@ -380,71 +420,6 @@ export const fintech: IndustryContent = {
             },
           },
           {
-            name: 'Customer churn',
-            headline: 'Notice when a customer goes quiet',
-            today: 'A customer moves their salary to another bank in March. In June they close the account. The survey you send asks why, and nobody answers.',
-            build: 'AI that sees who is drifting away and suggests a useful reason to stay.',
-            steps: [
-              'Follows changes in use, such as fewer payments or a moved salary',
-              'Suggests something that fits, such as a lower fee they already qualify for',
-              'Messages only customers who agreed to it, with offers your team approved',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Going quiet this month',
-              rows: [
-                { label: 'Salary moved away', value: '214 customers', state: 'check' },
-                { label: 'Pays a fee they could avoid', value: '61', state: 'check' },
-                { label: 'Message', value: 'Waiting for approval' },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        team: 'Finance, HR, data',
-        items: [
-          {
-            name: 'Reconciliation',
-            headline: 'Close the day without hunting for $12.40',
-            today: 'Card networks, banks and your own ledger each send a file, in its own format and at its own time. Someone matches them in a spreadsheet. The last fifty lines take longer than the first ten thousand.',
-            build: 'AI that matches the records and explains the differences.',
-            steps: [
-              'Matches payments, fees and refunds across all files, also when names or dates differ',
-              'Suggests the reason for each gap, such as a fee or a late refund',
-              'Leaves only the real exceptions, and keeps a record of every match',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Closing, 14 March',
-              rows: [
-                { label: 'Matched', value: '18,204 of 18,219', state: 'ok' },
-                { label: 'Network fee', value: '11 explained', state: 'ok' },
-                { label: 'No match', value: '4, for your team', state: 'check' },
-              ],
-            },
-          },
-          {
-            name: 'Regulatory reporting',
-            headline: 'Explain every number in the report',
-            today: 'The quarterly report comes from nine spreadsheets. The regulator asks how one figure was calculated, and the person who built the formula left last year.',
-            build: 'a central data platform, with AI checking and tracing every figure.',
-            steps: [
-              'Collects each figure from its source, with one agreed definition',
-              'Compares it with last quarter and asks about anything unusual',
-              'Shows the path from the report back to the payment. Your team signs it off',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Quarterly report',
-              rows: [
-                { label: 'Figures traced to source', value: '212 of 214', state: 'ok' },
-                { label: 'Late loans', value: 'Up 9%, please explain', state: 'check' },
-                { label: 'Sign-off', value: 'Finance director' },
-              ],
-            },
-          },
-          {
             name: 'Staff questions',
             headline: 'Give every colleague the right policy in seconds',
             today: 'A new colleague asks whether a gift from a client is allowed. The answer is in a 90-page policy, and there are two versions. They ask in a chat group and get three opinions.',
@@ -482,6 +457,54 @@ export const fintech: IndustryContent = {
                 { label: 'Rule nobody knew', value: 'Leap years', state: 'check' },
                 { label: 'Old and new agree', value: '100,000 test cases', state: 'ok' },
               ],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Planning and data',
+        text: 'Scores, forecasts and quick answers',
+        items: [
+          {
+            name: 'Credit scoring',
+            headline: 'Say yes to good customers your old score turns away',
+            today: 'A young nurse with a steady salary has little credit history, so the score says no. Another customer has a fine score and is already borrowing to repay. Your rules see neither.',
+            build: 'a credit model that uses more facts, and can explain each result.',
+            steps: [
+              'Learns from repayments and account history that you may legally use',
+              'Gives the main reasons for each score in words a customer understands',
+              'Is tested for unfair results between groups before launch and every month after',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Applicant, first loan',
+              rows: [
+                { label: 'Rent paid on time', value: '24 of 24 months', state: 'ok' },
+                { label: 'Credit history', value: 'Short', state: 'check' },
+                { label: 'Suggestion', value: 'Approve a smaller amount' },
+              ],
+            },
+            fact: {
+              label: 'A published result',
+              text: 'In results one US lender reported to its regulator, a model like this approved 27% more applicants with 16% lower average rates than a traditional one ([CFPB](https://www.consumerfinance.gov/archive/blog/update-credit-access-and-no-action-letter/)).',
+            },
+          },
+          {
+            name: 'Cash flow forecasts',
+            headline: 'Warn a business before its account runs dry',
+            today: 'A good company misses its payroll by two days, because one large invoice was paid late. The bank saw every payment, and still learns about it from the overdraft.',
+            build: 'AI that predicts the balance of each business customer for the weeks ahead.',
+            steps: [
+              'Learns the rhythm of wages, taxes, rent and customer payments from the account',
+              'Shows the customer the low point, and what would move it',
+              'Suggests a credit line early. Your credit team decides',
+            ],
+            sample: {
+              kind: 'trend',
+              title: 'Balance, next 30 days',
+              line: 'M0 40C60 34 110 48 170 62S260 80 300 104 360 126 400 112',
+              dot: [283, 94],
+              row: { label: 'Low point in 12 days', value: 'Offer a credit line', state: 'check' },
             },
           },
           {

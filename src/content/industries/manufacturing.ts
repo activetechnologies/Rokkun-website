@@ -39,10 +39,77 @@ export const manufacturing: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your factory teams work.',
-    intro: 'Choose an area, then a problem you recognise. You’ll see what happens today, what AI takes over, and which decisions your own people still make once the system is running.',
-    teams: [
+    intro: 'Choose a kind of work, then a problem you recognise. You’ll see what happens today, what AI takes over, and which decisions your own people still make once the system is running.',
+    groups: [
       {
-        team: 'Cameras',
+        name: 'Customers',
+        text: 'Quotes, orders and repeat business',
+        items: [
+          {
+            name: 'Quotes and RFQs',
+            headline: 'Send the quote while the customer is still comparing',
+            today: 'A customer sends a drawing and asks for a price. The answer goes out a week later, and another supplier already has the order.',
+            build: 'an AI assistant that reads the request and prepares the quote.',
+            steps: [
+              'Reads the drawing, quantities and terms from the customer’s email',
+              'Finds similar past parts and jobs, with what they cost and what went wrong',
+              'Drafts the price from your rules. Your estimator checks and sends it',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Request, 2,000 brackets',
+              rows: [
+                { label: 'Similar past jobs', value: '3 found', state: 'ok' },
+                { label: 'Steel price', value: 'Updated today', state: 'ok' },
+                { label: 'Tolerance on hole 4', value: 'Ask the customer', state: 'check' },
+              ],
+            },
+            fact: {
+              label: 'Why it matters',
+              text: 'In a 2025 survey of 200 US manufacturers, wholesalers and distributors, 88% said they had lost deals because quotes were slow or inefficient ([Digital Commerce 360](https://www.digitalcommerce360.com/2025/10/21/survey-manufacturers-lose-revenue-to-manual-quoting/amp/)).',
+            },
+          },
+          {
+            name: '“Where is my order?”',
+            headline: 'Answer customers from your desk',
+            today: 'A customer calls to ask if Thursday’s delivery is safe. Three people go looking, and the answer comes in the afternoon.',
+            build: 'an AI assistant that knows where every order stands.',
+            steps: [
+              'Reads orders, production and shipping data to see where each order is',
+              'Answers customers by email or in your portal, in their language',
+              'Warns your team first when an order is likely to be late',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Customer portal',
+              messages: ['How can I help with your order?', 'Will order 7731 ship on Thursday?', 'Yes. It passed final check this morning and is being packed.'],
+            },
+          },
+          {
+            name: 'Repeat orders',
+            headline: 'Ring the customer before they buy somewhere else',
+            today: 'A customer who ordered every six weeks has been quiet for nine. The orders are all in your ERP, but nobody has time to look for the gap, and by the time sales notices, a competitor has delivered.',
+            build: 'an AI agent that reads your order history and knows when each customer is due.',
+            steps: [
+              'Learns each customer’s buying rhythm from the ERP or billing software',
+              'Tells the salesperson who is late, what they usually buy, and what is in stock',
+              'Drafts the message and the quote. Your salesperson sends it',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Customers due this week',
+              rows: [
+                { label: 'Valve bodies, 9 weeks', value: 'Usually 6', state: 'check' },
+                { label: 'Brackets, 4 weeks', value: 'On time', state: 'ok' },
+                { label: 'Quote', value: 'Ready to send' },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        name: 'AI cameras',
+        text: 'Quality, stock and safety, seen as they happen',
         items: [
           {
             name: 'Visual inspection',
@@ -137,6 +204,7 @@ export const manufacturing: IndustryContent = {
               label: 'Reported by the supplier',
               text: 'Shaw Industries, a flooring maker, checks each pallet in six to eight seconds with cameras at one distribution centre ([Accella AI, 2026](https://www.accella.ai/ai-pallet-verification-shaw-industries/)).',
             },
+            more: { label: 'Read the guide to AI CCTV', route: 'guide-ai-for-existing-cctv-cameras' },
           },
           {
             name: 'Stock count',
@@ -180,188 +248,13 @@ export const manufacturing: IndustryContent = {
               alt: 'Forty floor areas, four with close calls',
               rows: [{ label: 'Corner by dock 2', value: '5 close calls', state: 'check' }, { label: 'Helmets worn', value: 'Two areas to improve' }],
             },
+            more: { label: 'Read the guide to AI CCTV', route: 'guide-ai-for-existing-cctv-cameras' },
           },
         ],
       },
       {
-        team: 'Production, repairs',
-        items: [
-          {
-            name: 'Production schedule',
-            headline: 'Replan in minutes when a machine stops',
-            today: 'The plan is ready on Monday. By Tuesday a machine is down, a rush order arrives, and the planner moves boxes in a spreadsheet for hours.',
-            build: 'AI that rebuilds the schedule and shows what each choice means.',
-            steps: [
-              'Knows your machines, tools, changeover times and delivery dates',
-              'Suggests a new order of jobs after every change, with fewer changeovers',
-              'Shows which deliveries are at risk. The planner picks the plan',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Press 3 stopped, 10:40',
-              rows: [
-                { label: 'Jobs moved to press 5', value: '4', state: 'ok' },
-                { label: 'Changeovers saved', value: '2', state: 'ok' },
-                { label: 'Order 7802', value: 'One day late, tell customer', state: 'check' },
-              ],
-            },
-          },
-          {
-            name: 'Scrap and root cause',
-            headline: 'Find the cause of scrap in the data',
-            today: 'Scrap doubles on Tuesday night. Was it the material, the temperature or the tool? Engineers compare spreadsheets for days.',
-            build: 'AI that compares good and bad batches and points to what changed.',
-            steps: [
-              'Brings together machine settings, material batches, test results and customer complaints',
-              'Shows which differences go together with the bad parts',
-              'Suggests what to test first and drafts the 8D report. Your engineer confirms the cause',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Scrap, Tuesday night',
-              rows: [
-                { label: 'Oven temperature', value: 'Normal', state: 'ok' },
-                { label: 'Material batch', value: 'New since 22:00', state: 'check' },
-                { label: 'Suggested test', value: 'Moisture of batch 88' },
-              ],
-            },
-          },
-          {
-            name: 'Predictive repairs',
-            headline: 'Repair the machine before it stops',
-            today: 'A bearing gets warmer for two weeks and nobody sees it. On Friday the machine stops, and the spare part is not in stock.',
-            build: 'AI that watches your machines and warns you days before a failure.',
-            steps: [
-              'Follows temperature, vibration and power readings, where machines provide them',
-              'Tells maintenance what to check, how urgent it is and which spare part to have ready',
-              'Answers technicians’ questions from your manuals and past repairs, on their phone',
-            ],
-            sample: {
-              kind: 'trend',
-              title: 'Main drive, press 3',
-              line: 'M0 126C70 124 120 120 170 113S260 90 300 71 360 50 400 42',
-              dot: [252, 95],
-              row: { label: 'Vibration rising for 9 days', value: 'Check bearing', state: 'check' },
-            },
-            fact: {
-              label: 'A published result',
-              text: 'BMW’s Regensburg plant avoids about 500 minutes of assembly stoppages a year with a system like this, using data its conveyors already produced ([BMW Group, 2023](https://newsroom.bmwgroup.com/global/smart-maintenance-using-artificial-intelligence)).',
-            },
-          },
-          {
-            name: 'Digital twin',
-            headline: 'Test the change before you move the machine',
-            today: 'You think a second welding robot will fix the bottleneck. You buy it, and find that the queue has moved to painting.',
-            build: 'a digital twin: a live computer model of your line or machine that you can experiment on.',
-            steps: [
-              'Copies your line from real cycle times, stops and changeovers',
-              'Tries new layouts, shifts or machine settings, and shows what each would produce',
-              'Stays up to date with the real line, so you can ask it the next question',
-            ],
-            sample: {
-              kind: 'drawing',
-              title: 'Digital twin, line 2',
-              rows: [
-                { label: 'Today', value: '412 parts a day' },
-                { label: 'With a second welder', value: '468 parts a day', state: 'ok' },
-                { label: 'With one more shift', value: '440 parts a day' },
-              ],
-              drawing: 'digital-twin-of-a-line',
-              from: 2,
-            },
-            fact: {
-              label: 'A published result',
-              text: 'One manufacturer replanned an assembly plant with a digital twin and cut monthly costs by 5% to 7%, mostly overtime ([McKinsey](https://www.mckinsey.com/capabilities/operations/our-insights/digital-twins-the-next-frontier-of-factory-optimization)).',
-            },
-            more: { label: 'How a digital twin for operations works', route: 'digital-twin-operations' },
-          },
-        ],
-      },
-      {
-        team: 'Sales, supply',
-        items: [
-          {
-            name: 'Quotes and RFQs',
-            headline: 'Send the quote while the customer is still comparing',
-            today: 'A customer sends a drawing and asks for a price. The answer goes out a week later, and another supplier already has the order.',
-            build: 'an AI assistant that reads the request and prepares the quote.',
-            steps: [
-              'Reads the drawing, quantities and terms from the customer’s email',
-              'Finds similar past parts and jobs, with what they cost and what went wrong',
-              'Drafts the price from your rules. Your estimator checks and sends it',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Request, 2,000 brackets',
-              rows: [
-                { label: 'Similar past jobs', value: '3 found', state: 'ok' },
-                { label: 'Steel price', value: 'Updated today', state: 'ok' },
-                { label: 'Tolerance on hole 4', value: 'Ask the customer', state: 'check' },
-              ],
-            },
-            fact: {
-              label: 'Why it matters',
-              text: 'In a 2025 survey of 200 US manufacturers, wholesalers and distributors, 88% said they had lost deals because quotes were slow or inefficient ([Digital Commerce 360](https://www.digitalcommerce360.com/2025/10/21/survey-manufacturers-lose-revenue-to-manual-quoting/amp/)).',
-            },
-          },
-          {
-            name: '“Where is my order?”',
-            headline: 'Answer customers from your desk',
-            today: 'A customer calls to ask if Thursday’s delivery is safe. Three people go looking, and the answer comes in the afternoon.',
-            build: 'an AI assistant that knows where every order stands.',
-            steps: [
-              'Reads orders, production and shipping data to see where each order is',
-              'Answers customers by email or in your portal, in their language',
-              'Warns your team first when an order is likely to be late',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'Customer portal',
-              messages: ['How can I help with your order?', 'Will order 7731 ship on Thursday?', 'Yes. It passed final check this morning and is being packed.'],
-            },
-          },
-          {
-            name: 'Demand forecast',
-            headline: 'Plan for the orders that are coming, not last year’s',
-            today: 'Sales sends a hopeful number, planning adds a bit and purchasing adds more. You end the quarter with too much of one product and overtime on another.',
-            build: 'AI that predicts orders for each product and shows how sure it is.',
-            steps: [
-              'Learns from past orders, seasons, customer forecasts and open quotes',
-              'Gives a range, so you can see the risk',
-              'Works out the parts you will need and drafts the orders for your buyer to approve',
-            ],
-            sample: {
-              kind: 'bars',
-              title: 'Expected orders, pump P40',
-              values: [['Jan', 310], ['Feb', 290], ['Mar', 420], ['Apr', 380], ['May', 350]],
-              alt: 'Expected orders by month, highest in March at 420',
-              rows: [{ label: 'March', value: 'Above sales plan', state: 'check' }],
-            },
-          },
-          {
-            name: 'Late suppliers',
-            headline: 'Hear about the late delivery while you can still act',
-            today: 'Buyers send the same email every week: “Is our order on time?” The one that matters is late, and you find out on the day.',
-            build: 'an AI agent that follows every open order with every supplier.',
-            steps: [
-              'Asks suppliers for updates and reads their replies, in any language',
-              'Compares new dates with your production plan and flags the ones that hurt',
-              'Suggests what to do, such as another supplier or a change to the plan',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Open orders, this morning',
-              rows: [
-                { label: 'Confirmed on time', value: '118', state: 'ok' },
-                { label: 'No reply yet', value: '7, reminded' },
-                { label: 'Castings, main supplier', value: '8 days late', state: 'check' },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        team: 'Office, data',
+        name: 'Paperwork',
+        text: 'Invoices, certificates and audit files',
         items: [
           {
             name: 'Certificates and shipping papers',
@@ -425,6 +318,161 @@ export const manufacturing: IndustryContent = {
                 { label: 'Calibration, gauge 7', value: 'Expired', state: 'check' },
                 { label: 'Approval file', value: 'Draft, not signed' },
               ],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Daily operations',
+        text: 'Schedules, repairs, scrap and suppliers',
+        items: [
+          {
+            name: 'Production schedule',
+            headline: 'Replan in minutes when a machine stops',
+            today: 'The plan is ready on Monday. By Tuesday a machine is down, a rush order arrives, and the planner moves boxes in a spreadsheet for hours.',
+            build: 'AI that rebuilds the schedule and shows what each choice means.',
+            steps: [
+              'Knows your machines, tools, changeover times and delivery dates',
+              'Suggests a new order of jobs after every change, with fewer changeovers',
+              'Shows which deliveries are at risk. The planner picks the plan',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Press 3 stopped, 10:40',
+              rows: [
+                { label: 'Jobs moved to press 5', value: '4', state: 'ok' },
+                { label: 'Changeovers saved', value: '2', state: 'ok' },
+                { label: 'Order 7802', value: 'One day late, tell customer', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Predictive repairs',
+            headline: 'Repair the machine before it stops',
+            today: 'A bearing gets warmer for two weeks and nobody sees it. On Friday the machine stops, and the spare part is not in stock.',
+            build: 'AI that watches your machines and warns you days before a failure.',
+            steps: [
+              'Follows temperature, vibration and power readings, where machines provide them',
+              'Tells maintenance what to check, how urgent it is and which spare part to have ready',
+              'Answers technicians’ questions from your manuals and past repairs, on their phone',
+            ],
+            sample: {
+              kind: 'trend',
+              title: 'Main drive, press 3',
+              line: 'M0 126C70 124 120 120 170 113S260 90 300 71 360 50 400 42',
+              dot: [252, 95],
+              row: { label: 'Vibration rising for 9 days', value: 'Check bearing', state: 'check' },
+            },
+            fact: {
+              label: 'A published result',
+              text: 'BMW’s Regensburg plant avoids about 500 minutes of assembly stoppages a year with a system like this, using data its conveyors already produced ([BMW Group, 2023](https://newsroom.bmwgroup.com/global/smart-maintenance-using-artificial-intelligence)).',
+            },
+          },
+          {
+            name: 'Scrap and root cause',
+            headline: 'Find the cause of scrap in the data',
+            today: 'Scrap doubles on Tuesday night. Was it the material, the temperature or the tool? Engineers compare spreadsheets for days.',
+            build: 'AI that compares good and bad batches and points to what changed.',
+            steps: [
+              'Brings together machine settings, material batches, test results and customer complaints',
+              'Shows which differences go together with the bad parts',
+              'Suggests what to test first and drafts the 8D report. Your engineer confirms the cause',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Scrap, Tuesday night',
+              rows: [
+                { label: 'Oven temperature', value: 'Normal', state: 'ok' },
+                { label: 'Material batch', value: 'New since 22:00', state: 'check' },
+                { label: 'Suggested test', value: 'Moisture of batch 88' },
+              ],
+            },
+          },
+          {
+            name: 'Late suppliers',
+            headline: 'Hear about the late delivery while you can still act',
+            today: 'Buyers send the same email every week: “Is our order on time?” The one that matters is late, and you find out on the day.',
+            build: 'an AI agent that follows every open order with every supplier.',
+            steps: [
+              'Asks suppliers for updates and reads their replies, in any language',
+              'Compares new dates with your production plan and flags the ones that hurt',
+              'Suggests what to do, such as another supplier or a change to the plan',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Open orders, this morning',
+              rows: [
+                { label: 'Confirmed on time', value: '118', state: 'ok' },
+                { label: 'No reply yet', value: '7, reminded' },
+                { label: 'Castings, main supplier', value: '8 days late', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Help on the shop floor',
+            headline: 'Let a new operator ask, in their own language',
+            today: 'The machine shows a fault code at two in the morning. The manual has 400 pages, and the one person who knows this machine is asleep. The line waits until six.',
+            build: 'a voice assistant that knows your manuals, work instructions and past repairs.',
+            steps: [
+              'Listens to the question, or looks at a photo of the machine',
+              'Answers step by step in the operator’s language, and shows the page it used',
+              'Calls the technician when a step is not safe for an operator',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Press 4, 02:10',
+              messages: ['Fault E-217. What do I do?', 'The guard switch is open. Close the rear guard until it clicks, then press reset. Manual, page 88.', 'It is running again'],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Planning and data',
+        text: 'Forecasts, digital twins and quick answers',
+        items: [
+          {
+            name: 'Digital twin',
+            headline: 'Test the change before you move the machine',
+            today: 'You think a second welding robot will fix the bottleneck. You buy it, and find that the queue has moved to painting.',
+            build: 'a digital twin: a live computer model of your line or machine that you can experiment on.',
+            steps: [
+              'Copies your line from real cycle times, stops and changeovers',
+              'Tries new layouts, shifts or machine settings, and shows what each would produce',
+              'Stays up to date with the real line, so you can ask it the next question',
+            ],
+            sample: {
+              kind: 'drawing',
+              title: 'Digital twin, line 2',
+              rows: [
+                { label: 'Today', value: '412 parts a day' },
+                { label: 'With a second welder', value: '468 parts a day', state: 'ok' },
+                { label: 'With one more shift', value: '440 parts a day' },
+              ],
+              drawing: 'digital-twin-of-a-line',
+              from: 2,
+            },
+            fact: {
+              label: 'A published result',
+              text: 'One manufacturer replanned an assembly plant with a digital twin and cut monthly costs by 5% to 7%, mostly overtime ([McKinsey](https://www.mckinsey.com/capabilities/operations/our-insights/digital-twins-the-next-frontier-of-factory-optimization)).',
+            },
+            more: { label: 'How a digital twin for operations works', route: 'digital-twin-operations' },
+          },
+          {
+            name: 'Demand forecast',
+            headline: 'Plan for the orders that are coming, not last year’s',
+            today: 'Sales sends a hopeful number, planning adds a bit and purchasing adds more. You end the quarter with too much of one product and overtime on another.',
+            build: 'AI that predicts orders for each product and shows how sure it is.',
+            steps: [
+              'Learns from past orders, seasons, customer forecasts and open quotes',
+              'Gives a range, so you can see the risk',
+              'Works out the parts you will need and drafts the orders for your buyer to approve',
+            ],
+            sample: {
+              kind: 'bars',
+              title: 'Expected orders, pump P40',
+              values: [['Jan', 310], ['Feb', 290], ['Mar', 420], ['Apr', 380], ['May', 350]],
+              alt: 'Expected orders by month, highest in March at 420',
+              rows: [{ label: 'March', value: 'Above sales plan', state: 'check' }],
             },
           },
           {

@@ -3,8 +3,8 @@ import type { IndustryContent } from './types';
 
 export const recruitment: IndustryContent = {
   meta: {
-    title: 'AI and software for recruitment · Rokkun',
-    description: 'AI and software for recruitment agencies, staffing firms and in-house hiring teams. What happens today, by department, and what we can build for you.',
+    title: 'AI for recruitment agencies and hiring teams · Rokkun',
+    description: 'AI agents for recruitment agencies, staffing firms and hiring teams: sourcing, CVs, interviews, compliance and pay. See what each one does, with a sample.',
   },
   name: 'Recruitment',
   hero: {
@@ -39,10 +39,52 @@ export const recruitment: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your hiring teams work.',
-    teams: [
+    groups: [
       {
-        team: 'Clients and jobs',
+        name: 'Clients and jobs',
+        text: 'New clients, briefs, adverts and tenders',
         items: [
+          {
+            name: 'Winning new clients',
+            headline: 'Call the company that is about to hire',
+            today: 'Your sales team calls from an old list. A company two streets away has just opened a second site and has put up eleven adverts in a week. A rival calls it first.',
+            build: 'AI that watches the market and suggests who to call, and why.',
+            steps: [
+              'Notices new sites, funding, new managers and jobs that stay open',
+              'Matches them with roles you fill well and people you know there',
+              'Prepares a short note for the call. Your account manager decides whom to contact',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Worth a call this week',
+              rows: [
+                { label: 'Northside Foods', value: '11 new adverts', state: 'ok' },
+                { label: 'You placed', value: '3 people there in 2024', state: 'ok' },
+                { label: 'Contact', value: 'Left, find the new one', state: 'check' },
+              ],
+            },
+            more: { label: 'Read the guide to AI for recruitment agencies', route: 'guide-ai-for-recruitment-agencies' },
+          },
+          {
+            name: 'Job orders by email',
+            headline: 'Turn a client’s email into a job in your CRM',
+            today: 'A client writes “same as last time, but two of them, and by the 14th”. The consultant is out at meetings, and types it into the CRM in the evening. The search starts a day late.',
+            build: 'an AI agent that reads client emails and prepares the job.',
+            steps: [
+              'Finds the last job, the rate, the site and the contact',
+              'Creates the job in your CRM, and asks the client about what is missing',
+              'Starts a first search in your database, so names are waiting when your consultant opens it',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'New job, from an email',
+              rows: [
+                { label: 'Two forklift drivers', value: 'Created', state: 'ok' },
+                { label: 'Rate', value: 'From last job', state: 'ok' },
+                { label: 'Start time', value: 'Ask the client', state: 'check' },
+              ],
+            },
+          },
           {
             name: 'The job brief',
             headline: 'Find out what the job really needs, before you search',
@@ -84,29 +126,50 @@ export const recruitment: IndustryContent = {
             },
           },
           {
-            name: 'Winning new clients',
-            headline: 'Call the company that is about to hire',
-            today: 'Your sales team calls from an old list. A company two streets away has just opened a second site and has put up eleven adverts in a week. A rival calls it first.',
-            build: 'AI that watches the market and suggests who to call, and why.',
+            name: 'Speculative CVs',
+            headline: 'Introduce a strong candidate before the job is posted',
+            today: 'A great candidate registers on Monday. Your consultant knows two clients who would want to meet them, sends one email on Thursday, and forgets the third client.',
+            build: 'an AI agent that finds the right clients for each strong candidate.',
             steps: [
-              'Notices new sites, funding, new managers and jobs that stay open',
-              'Matches them with roles you fill well and people you know there',
-              'Prepares a short note for the call. Your account manager decides whom to contact',
+              'Looks for clients who hired similar people, or lost one recently',
+              'Drafts a short introduction for each client, without the name if you prefer',
+              'Reminds your consultant to call after two days. Your consultant approves what is sent',
             ],
             sample: {
               kind: 'rows',
-              title: 'Worth a call this week',
+              title: 'Clients for this candidate',
               rows: [
-                { label: 'Northside Foods', value: '11 new adverts', state: 'ok' },
-                { label: 'You placed', value: '3 people there in 2024', state: 'ok' },
-                { label: 'Contact', value: 'Left, find the new one', state: 'check' },
+                { label: 'Payroll manager, Leeds', value: '3 clients fit', state: 'ok' },
+                { label: 'Last hired here', value: '8 months ago' },
+                { label: 'Introduction', value: 'Ready to approve', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Tenders and supplier lists',
+            headline: 'Answer a long tender without losing a week',
+            today: 'A council sends 80 questions to every agency that wants to be on its supplier list. Half of the answers exist already, in old bids on three laptops.',
+            build: 'AI that writes the first draft from your own bids and policies.',
+            steps: [
+              'Sorts the questions, and finds your best earlier answer for each',
+              'Marks old figures, expired certificates and questions nobody has answered yet',
+              'Keeps a list of what each colleague still has to send. Your bid lead signs off',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Supplier list, 80 questions',
+              rows: [
+                { label: 'Drafted from old bids', value: '61', state: 'ok' },
+                { label: 'Insurance certificate', value: 'Expires in May', state: 'check' },
+                { label: 'Needs a person', value: '19', state: 'check' },
               ],
             },
           },
         ],
       },
       {
-        team: 'Finding people',
+        name: 'Candidates',
+        text: 'Search, CVs, outreach and answers',
         items: [
           {
             name: 'Your talent pool',
@@ -127,6 +190,7 @@ export const recruitment: IndustryContent = {
                 { label: 'Last contact', value: '2023, message drafted' },
               ],
             },
+            more: { label: 'Read the guide to AI for recruitment agencies', route: 'guide-ai-for-recruitment-agencies' },
           },
           {
             name: 'CV screening',
@@ -151,6 +215,7 @@ export const recruitment: IndustryContent = {
               label: 'Why it matters',
               text: 'In a university test, AI models preferred CVs with names common among white people 85% of the time. So we test for bias before launch ([University of Washington, 2024](https://www.washington.edu/news/2024/10/31/ai-bias-resume-screening-race-gender/)).',
             },
+            more: { label: 'Read the guide to AI for recruitment agencies', route: 'guide-ai-for-recruitment-agencies' },
           },
           {
             name: 'Candidate outreach',
@@ -169,6 +234,156 @@ export const recruitment: IndustryContent = {
                 'You led the move to a new depot in 2024. We’re looking for someone to open one. Interested?',
                 'Maybe. Is it full-time?',
                 'Four or five days, you can choose. Shall Lena call you on Thursday?',
+              ],
+            },
+          },
+          {
+            name: 'CV formatting',
+            headline: 'Send the CV in your own layout in a minute',
+            today: 'A consultant copies a CV into the agency’s template, removes the phone number, fixes the dates and exports it. It takes twenty minutes, several times a day.',
+            build: 'AI that puts each CV into your template and checks it.',
+            steps: [
+              'Moves the facts into your layout without rewriting the person’s experience',
+              'Removes contact details, and name or photo if the client wants that',
+              'Points out gaps in the dates. Your consultant reads it before it goes out',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'CV for Northside Foods',
+              rows: [
+                { label: 'Your template', value: 'Done', state: 'ok' },
+                { label: 'Contact details', value: 'Removed', state: 'ok' },
+                { label: '2023, five months missing', value: 'Ask the candidate', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Old candidate records',
+            headline: 'Make ten years of candidate records useful again',
+            today: 'Your database holds 90,000 people. Half have changed job, phone or town. Consultants stop trusting it, and pay a job board to find people you already know.',
+            build: 'an AI agent that asks people for an update and tidies the record.',
+            steps: [
+              'Merges double records, and marks those that must be deleted by law',
+              'Asks a few hundred people a week, by text or email, if they are open to a move',
+              'Updates job, skills and place from the reply. Someone who says no is left alone',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Text message, Tuesday',
+              messages: ['Hi Sam, you registered with us in 2022 as a site manager in Perth. Are you open to a new job?', 'Maybe from March. I am a project manager now', 'Thank you, I have changed that. Lucy will call you in February.'],
+            },
+          },
+          {
+            name: 'Answers for every candidate',
+            headline: 'Tell everyone where they stand',
+            today: 'Someone takes a morning off for an interview and hears nothing for three weeks. They tell their friends. You had chosen someone else, and nobody had time to write.',
+            build: 'an AI assistant that keeps each candidate informed.',
+            steps: [
+              'Answers questions about the job, the steps and the date, day or night',
+              'Reminds your recruiter when someone has waited too long',
+              'Drafts a kind, clear message after a no. Your recruiter approves it',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Chat with a candidate, 22:10',
+              messages: [
+                'Hi Amir, how can I help?',
+                'Is there news about my interview?',
+                'Not yet. The team decides on Friday, and Lena will call you that afternoon.',
+              ],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Interviews',
+        text: 'First interviews, dates, notes and checks',
+        items: [
+          {
+            name: 'Screening interviews',
+            headline: 'Give 3,000 applicants a first interview this week',
+            today: 'You hire 200 people for a new site. Your team can call forty a day, in office hours. Those who work a shift don’t pick up, and by the time you reach them they have a job.',
+            build: 'an AI interviewer by phone or chat, for people who choose it.',
+            steps: [
+              'Says that it is AI, and lets the person choose a recruiter instead',
+              'Asks everyone the same job questions, at a time that suits them',
+              'Writes a summary with quotes. A recruiter listens, reads and decides',
+            ],
+            sample: {
+              kind: 'wave',
+              title: 'First interview, 21:15',
+              rows: [
+                { label: 'Asked', value: '8 job questions', state: 'ok' },
+                { label: 'Can start', value: '1 March', state: 'ok' },
+                { label: 'Night shifts', value: 'Unsure, please ask', state: 'check' },
+              ],
+            },
+            fact: {
+              label: 'A published result',
+              text: 'In a study of 70,000 applicants for customer service jobs, AI interviews led to 12% more job offers, and people made each decision ([Chicago Booth](https://www.chicagobooth.edu/review/does-ai-beat-humans-recruiting)).',
+            },
+          },
+          {
+            name: 'Interview scheduling',
+            headline: 'Find a time for five people without twenty emails',
+            today: 'Two managers, a panel and a candidate in another time zone. A coordinator sends six suggestions. One manager moves the meeting, and it starts again.',
+            build: 'an AI agent that finds the time, books it and repairs it.',
+            steps: [
+              'Reads the calendars and offers the candidate a choice',
+              'Books the room or the call, and sends each person what they need',
+              'Finds a new time when someone cancels, and tells everyone',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Interview, sales manager',
+              rows: [
+                { label: 'Thursday 10:00', value: 'All 4 confirmed', state: 'ok' },
+                { label: 'Panel member ill', value: 'New person suggested', state: 'check' },
+                { label: 'Candidate', value: 'Reminder sent', state: 'ok' },
+              ],
+            },
+            fact: {
+              label: 'Why it matters',
+              text: 'Recruiters spend 38% of their time on booking interviews, in a survey of more than 500 US hiring leaders ([GoodTime, via HR Dive](https://www.hrdive.com/news/companies-miss-hiring-goals-ai-goodtime/810590)).',
+            },
+          },
+          {
+            name: 'Interview preparation',
+            headline: 'Help every candidate walk in well prepared',
+            today: 'Your consultant means to call each candidate the evening before. With nine interviews on one day, three get a call and six get a calendar invite.',
+            build: 'an AI assistant that prepares each candidate for this client and this job.',
+            steps: [
+              'Sends the address, the names, the format and what this client usually asks',
+              'Offers a practice round by phone, for those who want one',
+              'Tells your consultant who has not confirmed, or sounds unsure',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Interviews tomorrow',
+              rows: [
+                { label: 'Dana, 09:30', value: 'Practised twice', state: 'ok' },
+                { label: 'Tom, 11:00', value: 'Confirmed', state: 'ok' },
+                { label: 'Ravi, 14:00', value: 'No reply, call today', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Interview notes',
+            headline: 'Decide on what was said in the interview',
+            today: 'Four people interview the same candidate. Two write notes, one writes “good feeling” and one forgets. A week later the loudest opinion wins.',
+            build: 'AI that prepares the interview and writes the notes.',
+            steps: [
+              'Suggests questions for each point in the brief, so that everyone asks something different',
+              'Writes the notes, with the candidate’s consent, sorted by point',
+              'Shows where there is no evidence yet. It gives no score for voice, face or accent',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'After 3 interviews',
+              rows: [
+                { label: 'Leading a team', value: '2 good examples', state: 'ok' },
+                { label: 'Planning', value: '1 example', state: 'ok' },
+                { label: 'Working with suppliers', value: 'Nobody asked', state: 'check' },
               ],
             },
           },
@@ -199,100 +414,8 @@ export const recruitment: IndustryContent = {
         ],
       },
       {
-        team: 'Interviews',
-        items: [
-          {
-            name: 'Answers for every candidate',
-            headline: 'Tell everyone where they stand',
-            today: 'Someone takes a morning off for an interview and hears nothing for three weeks. They tell their friends. You had chosen someone else, and nobody had time to write.',
-            build: 'an AI assistant that keeps each candidate informed.',
-            steps: [
-              'Answers questions about the job, the steps and the date, day or night',
-              'Reminds your recruiter when someone has waited too long',
-              'Drafts a kind, clear message after a no. Your recruiter approves it',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'Chat with a candidate, 22:10',
-              messages: [
-                'Hi Amir, how can I help?',
-                'Is there news about my interview?',
-                'Not yet. The team decides on Friday, and Lena will call you that afternoon.',
-              ],
-            },
-          },
-          {
-            name: 'Interview scheduling',
-            headline: 'Find a time for five people without twenty emails',
-            today: 'Two managers, a panel and a candidate in another time zone. A coordinator sends six suggestions. One manager moves the meeting, and it starts again.',
-            build: 'an AI agent that finds the time, books it and repairs it.',
-            steps: [
-              'Reads the calendars and offers the candidate a choice',
-              'Books the room or the call, and sends each person what they need',
-              'Finds a new time when someone cancels, and tells everyone',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Interview, sales manager',
-              rows: [
-                { label: 'Thursday 10:00', value: 'All 4 confirmed', state: 'ok' },
-                { label: 'Panel member ill', value: 'New person suggested', state: 'check' },
-                { label: 'Candidate', value: 'Reminder sent', state: 'ok' },
-              ],
-            },
-            fact: {
-              label: 'Why it matters',
-              text: 'Recruiters spend 38% of their time on booking interviews, in a survey of more than 500 US hiring leaders ([GoodTime, via HR Dive](https://www.hrdive.com/news/companies-miss-hiring-goals-ai-goodtime/810590)).',
-            },
-          },
-          {
-            name: 'Screening interviews',
-            headline: 'Give 3,000 applicants a first interview this week',
-            today: 'You hire 200 people for a new site. Your team can call forty a day, in office hours. Those who work a shift don’t pick up, and by the time you reach them they have a job.',
-            build: 'an AI interviewer by phone or chat, for people who choose it.',
-            steps: [
-              'Says that it is AI, and lets the person choose a recruiter instead',
-              'Asks everyone the same job questions, at a time that suits them',
-              'Writes a summary with quotes. A recruiter listens, reads and decides',
-            ],
-            sample: {
-              kind: 'wave',
-              title: 'First interview, 21:15',
-              rows: [
-                { label: 'Asked', value: '8 job questions', state: 'ok' },
-                { label: 'Can start', value: '1 March', state: 'ok' },
-                { label: 'Night shifts', value: 'Unsure, please ask', state: 'check' },
-              ],
-            },
-            fact: {
-              label: 'A published result',
-              text: 'In a study of 70,000 applicants for customer service jobs, AI interviews led to 12% more job offers, and people made each decision ([Chicago Booth](https://www.chicagobooth.edu/review/does-ai-beat-humans-recruiting)).',
-            },
-          },
-          {
-            name: 'Interview notes',
-            headline: 'Decide on what was said in the interview',
-            today: 'Four people interview the same candidate. Two write notes, one writes “good feeling” and one forgets. A week later the loudest opinion wins.',
-            build: 'AI that prepares the interview and writes the notes.',
-            steps: [
-              'Suggests questions for each point in the brief, so that everyone asks something different',
-              'Writes the notes, with the candidate’s consent, sorted by point',
-              'Shows where there is no evidence yet. It gives no score for voice, face or accent',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'After 3 interviews',
-              rows: [
-                { label: 'Leading a team', value: '2 good examples', state: 'ok' },
-                { label: 'Planning', value: '1 example', state: 'ok' },
-                { label: 'Working with suppliers', value: 'Nobody asked', state: 'check' },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        team: 'Placement and staffing',
+        name: 'Placement and pay',
+        text: 'Shifts, checks, timesheets and fees',
         items: [
           {
             name: 'Temp, shift staffing',
@@ -309,6 +432,47 @@ export const recruitment: IndustryContent = {
               title: 'Tomorrow, 6:00, six people',
               step: 3,
               rows: [{ label: 'Confirmed', value: '5 of 6', state: 'ok' }, { label: 'Waiting for a reply', value: '2 people', state: 'check' }],
+            },
+          },
+          {
+            name: 'Compliance files',
+            headline: 'Have every worker’s file ready for the audit',
+            today: 'A client asks for proof that all 60 workers on site are cleared. Permits, background checks and training cards sit in emails, folders and one drawer.',
+            build: 'an AI agent that keeps the file of each worker complete.',
+            steps: [
+              'Reads each document, and records what it proves and when it expires',
+              'Asks the worker for a new one weeks before the old one runs out',
+              'Stops an offer of a shift when something is missing. A person confirms every check',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Site audit, 60 workers',
+              rows: [
+                { label: 'Complete', value: '57', state: 'ok' },
+                { label: 'Training card expires', value: '2 in March', state: 'check' },
+                { label: 'Permit missing', value: '1, asked today', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'References',
+            headline: 'Collect both references while the offer is still fresh',
+            today: 'The candidate said yes on Monday. One referee is on holiday, the other gets a form with thirty questions. The start date moves by a week.',
+            build: 'an AI agent that asks for references and follows up.',
+            steps: [
+              'Sends a short form, or offers a call at a time that suits the referee',
+              'Follows up politely, and asks the candidate for another name when nobody replies',
+              'Compares dates and job titles with the CV. Your consultant reads every reference',
+            ],
+            sample: {
+              kind: 'route',
+              title: 'References for Dana',
+              step: 2,
+              rows: [
+                { label: 'First referee', value: 'Received', state: 'ok' },
+                { label: 'Second referee', value: 'Call on Wednesday' },
+                { label: 'Dates', value: 'Match the CV', state: 'ok' },
+              ],
             },
           },
           {
@@ -352,31 +516,6 @@ export const recruitment: IndustryContent = {
             },
           },
           {
-            name: 'Early leavers',
-            headline: 'Hear about problems before they quit',
-            today: 'The new person says that everything is fine. In week five they leave, because the shift was not what was promised. You start again, and the client asks what went wrong.',
-            build: 'AI that asks how it is going, and tells you when to call.',
-            steps: [
-              'Sends a few short questions in week one, two and four',
-              'Notices worries, such as pay, travel or the shift',
-              'Tells your recruiter whom to call today and about what. Private answers stay private',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'Message, day 5',
-              messages: [
-                'Hi Rosa, how was the first week?',
-                'Good, but the bus comes after my shift starts',
-                'Thanks for telling me. May I ask Lena to talk to the site about 7:00?',
-              ],
-            },
-          },
-        ],
-      },
-      {
-        team: 'Finance, HR, data',
-        items: [
-          {
             name: 'Fees and invoices',
             headline: 'Send the right invoice in the week of the work',
             today: 'Each client has its own rates, order numbers and invoice form. One missing number, and the invoice comes back after thirty days. You have already paid the workers.',
@@ -393,6 +532,70 @@ export const recruitment: IndustryContent = {
                 { label: 'Ready', value: '118 of 126', state: 'ok' },
                 { label: 'Order number missing', value: '5', state: 'check' },
                 { label: 'Old rate used', value: '3, fixed for approval', state: 'check' },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Planning and data',
+        text: 'Call notes, skills, fairness and quick answers',
+        items: [
+          {
+            name: 'Call notes in the CRM',
+            headline: 'Finish the day without an hour of typing',
+            today: 'Consultants make thirty calls a day and write up five. What a client said about next quarter stays in one person’s head, and leaves when they do.',
+            build: 'AI that turns each call into a note in the right record.',
+            steps: [
+              'Writes a short note, with the consent that the law asks for',
+              'Fills in salary, notice period, place and the next step',
+              'Creates the follow-up task. Your consultant corrects or deletes the note',
+            ],
+            sample: {
+              kind: 'wave',
+              title: 'Call with a client, 6 min',
+              rows: [
+                { label: 'Next hire', value: 'Two in April', state: 'ok' },
+                { label: 'Task', value: 'Call back on 3 March' },
+                { label: 'Budget', value: 'Not said, ask', state: 'check' },
+              ],
+            },
+          },
+          {
+            name: 'Skills you will need',
+            headline: 'Start looking before the job is open',
+            today: 'A project is won, and suddenly you need six cloud engineers in four weeks. The signs were there for months, in the sales pipeline and in the notice periods.',
+            build: 'AI that compares the skills you have with the work that is coming.',
+            steps: [
+              'Reads the sales pipeline, project plans, contract ends and notice periods',
+              'Shows which skills will be short, in which month',
+              'Suggests who could be trained, and starts a list of candidates for the rest',
+            ],
+            sample: {
+              kind: 'bars',
+              title: 'Cloud engineers short, by month',
+              values: [['Jan', 0], ['Feb', 2], ['Mar', 6], ['Apr', 4]],
+              alt: 'Cloud engineers short by month, highest in March at 6',
+              rows: [{ label: 'March', value: 'Start searching now', state: 'check' }],
+            },
+          },
+          {
+            name: 'Early leavers',
+            headline: 'Hear about problems before they quit',
+            today: 'The new person says that everything is fine. In week five they leave, because the shift was not what was promised. You start again, and the client asks what went wrong.',
+            build: 'AI that asks how it is going, and tells you when to call.',
+            steps: [
+              'Sends a few short questions in week one, two and four',
+              'Notices worries, such as pay, travel or the shift',
+              'Tells your recruiter whom to call today and about what. Private answers stay private',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Message, day 5',
+              messages: [
+                'Hi Rosa, how was the first week?',
+                'Good, but the bus comes after my shift starts',
+                'Thanks for telling me. May I ask Lena to talk to the site about 7:00?',
               ],
             },
           },
@@ -642,19 +845,19 @@ export const recruitment: IndustryContent = {
         text: 'AI for hiring counts as high risk from December 2027. We build the tests, records and human control it asks for.',
       },
       {
-        region: 'New York City',
-        law: 'Local Law 144',
-        text: 'Some hiring tools need a yearly bias audit, and candidates must be told. We prepare the data and the notice.',
+        region: 'United Kingdom',
+        law: 'UK GDPR',
+        text: 'A person who can change the result has to look at each decision, or the candidate must be told and can ask for a review. We build that step in.',
       },
       {
-        region: 'Illinois',
-        law: 'Human Rights Act, AI rules',
-        text: 'Since January 2026, employers must tell people when AI is used in hiring, and it must not discriminate.',
+        region: 'Australia',
+        law: 'Privacy Act',
+        text: 'Since 10 December 2026, your privacy policy must say when software makes or helps to make decisions about people. We list what each agent does.',
       },
       {
-        region: 'India',
-        law: 'DPDP Act',
-        text: 'We ask candidates for consent where it is needed, and delete their data when it is no longer needed.',
+        region: 'United States',
+        law: 'New York City and Illinois',
+        text: 'New York City asks for a yearly bias audit of some hiring tools. Illinois employers must tell people when AI is used in hiring.',
       },
     ],
   },
@@ -798,8 +1001,8 @@ export const recruitment: IndustryContent = {
       },
       {
         q: 'What does a first project cost, and how long does it take?',
-        a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many countries and languages you hire in, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. We also estimate the monthly running cost before you decide.',
-        link: { label: 'See usual AI project costs in India', route: 'guide-ai-implementation-cost-india' },
+        a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many countries and languages you hire in, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. An agency can also have its agents built and looked after for a fixed monthly fee.',
+        link: { label: 'See the monthly fee for agencies', route: 'guide-ai-for-recruitment-agencies' },
       },
       {
         q: 'What if we stop working with you?',

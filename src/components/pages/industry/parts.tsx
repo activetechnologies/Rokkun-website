@@ -8,12 +8,17 @@ export const linkHref = (l: IndustryLink) => l.href ?? href(l.route, l.hash);
 
 export const Sep = () => <span className="sep" aria-hidden="true" />;
 
+/** The arrow in its square at the end of a button. */
+export const BtnArrow = () => (
+  <i aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+  </i>
+);
+
 export const Button = () => (
   <a href={href('contact')} className="btn">
     <span className="btn-lb">{shared.cta}</span>
-    <i aria-hidden="true">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-    </i>
+    <BtnArrow />
   </a>
 );
 

@@ -12,6 +12,7 @@ import { guide as factory } from './ai-in-manufacturing';
 import { guide as agents } from './ai-agents-for-business';
 import { guide as rag } from './rag-vs-fine-tuning';
 import { guide as cameras } from './ai-for-existing-cctv-cameras';
+import { guide as recruitmentAgencies } from './ai-for-recruitment-agencies';
 import { guide as fde } from './forward-deployed-engineer';
 
 export const guides: Record<string, GuideContent> = {
@@ -27,11 +28,12 @@ export const guides: Record<string, GuideContent> = {
   'ai-agents-for-business': agents,
   'rag-vs-fine-tuning': rag,
   'ai-for-existing-cctv-cameras': cameras,
+  'ai-for-recruitment-agencies': recruitmentAgencies,
   'forward-deployed-engineer': fde,
 };
 
 /** One guide on the Guides page. `topic` is one of `topics`; `country` is the country its prices are for, or empty; `peek` is the block that the picture beside it shows. Which tool is inside is read from the guide itself. */
-export interface GuideCard { slug: string; topic: string; country: string; peek: string; title: string; text: string; has: string }
+export interface GuideCard { slug: string; topic: string; ask: string; industry: string; country: string; peek: string; title: string; text: string; has: string }
 
 /** The Guides page: its filters and one entry per guide, in the order they are shown. */
 export const overview = {
@@ -52,8 +54,10 @@ export const overview = {
     filter: 'Filter the guides',
     topic: 'Topic',
     allTopics: 'All topics',
-    tool: 'Tool inside',
-    allTools: 'All tools',
+    ask: 'Your question',
+    allAsks: 'Any question',
+    industry: 'Industry',
+    allIndustries: 'All industries',
     country: 'Prices for',
     allCountries: 'All countries',
     shown: '{n} guides',
@@ -63,24 +67,27 @@ export const overview = {
     range: 'Guides {a} to {b} of {n}',
     rangeOne: 'Guide {a} of {n}',
   },
-  topics: [{ id: 'twins', name: 'Digital twins' }, { id: 'factory', name: 'AI in factories' }, { id: 'business', name: 'AI for business' }, { id: 'teams', name: 'Engineering teams' }],
-  tools: [{ id: 'calc', name: 'Payback calculator' }, { id: 'check', name: 'Checklist with a result' }],
+  /* What people look for: the technology, the question they have, their industry, and the country of the prices. A guide can have several, with a space between them. */
+  topics: [{ id: 'vision', name: 'Computer vision' }, { id: 'agents', name: 'AI agents' }, { id: 'language', name: 'Language models' }, { id: 'twins', name: 'Digital twins' }, { id: 'maintenance', name: 'Predictive maintenance' }, { id: 'projects', name: 'AI projects' }, { id: 'teams', name: 'Engineering teams' }],
+  asks: [{ id: 'cost', name: 'What does it cost?' }, { id: 'how', name: 'How does it work?' }, { id: 'start', name: 'Where do I start?' }, { id: 'choose', name: 'Which one do I need?' }],
+  industries: [{ id: 'manufacturing', name: 'Manufacturing' }, { id: 'healthcare', name: 'Healthcare' }, { id: 'hospitality', name: 'Hospitality' }, { id: 'realestate', name: 'Real estate' }, { id: 'retail', name: 'Retail' }, { id: 'recruitment', name: 'Recruitment' }, { id: 'startups', name: 'Tech startups' }],
   countries: [{ id: 'in', name: 'India' }, { id: 'uk', name: 'United Kingdom' }, { id: 'au', name: 'Australia' }, { id: 'ae', name: 'United Arab Emirates' }],
   items: [
-    { slug: 'digital-twin-cost', topic: 'twins', country: 'in', peek: 'price', title: 'How much does a digital twin cost?', text: 'Price ranges in India, what each line of a quote pays for, and when you do not need one.', has: 'Payback calculator' },
-    { slug: 'ai-implementation-cost-india', topic: 'business', country: 'in', peek: 'price', title: 'AI implementation cost in India', text: 'Price ranges by size of project, monthly running costs, and why quotes differ.', has: 'Payback calculator' },
-    { slug: 'digital-twin-in-manufacturing', topic: 'twins', country: 'in', peek: 'types', title: 'Digital twin in manufacturing: types and examples', text: 'Model, shadow or twin, results from real plants, and whether you need one at all.', has: 'Quick check' },
-    { slug: 'ai-pilots-to-production', topic: 'business', country: '', peek: 'ready', title: 'Why AI pilots fail to reach production', text: 'What the studies really say, five causes, and whether to fix, stop or scale yours.', has: 'Go-live check' },
-    { slug: 'digital-twin-existing-plc-data', topic: 'twins', country: '', peek: 'ready', title: 'Digital twin using existing PLC and machine data', text: 'Which signals help, how to read them safely, and when you still need a sensor.', has: 'Readiness check' },
-    { slug: 'ai-agents-for-business', topic: 'business', country: 'in', peek: 'payback', title: 'AI agents for business', text: 'Agent or chatbot, six uses, why long tasks go wrong, and prices in India.', has: 'Payback calculator' },
-    { slug: 'digital-twin-uk-manufacturers', topic: 'twins', country: 'uk', peek: 'payback', title: 'Digital twin for UK manufacturers', text: 'Prices in pounds, grants and tax relief, and what NCSC advises on connecting machines.', has: 'Payback calculator' },
-    { slug: 'rag-vs-fine-tuning', topic: 'business', country: 'in', peek: 'compare', title: 'RAG or fine-tuning', text: 'Which problem each one solves, what they cost, and how to repair bad answers.', has: 'Readiness check' },
-    { slug: 'predictive-maintenance-in-manufacturing', topic: 'factory', country: 'in', peek: 'sensors', title: 'Predictive maintenance in manufacturing', text: 'Which machines suit it, which sensor sees which fault, and what it costs.', has: 'Payback calculator' },
-    { slug: 'ai-consulting-australia', topic: 'business', country: 'au', peek: 'price', title: 'AI consulting for mid-sized companies in Australia', text: 'Prices in Australian dollars, the new privacy rule, and how to choose a consultant.', has: 'Payback calculator' },
-    { slug: 'ai-consulting-uae-saudi-arabia-oman', topic: 'business', country: 'ae', peek: 'price', title: 'AI consulting in the UAE, Saudi Arabia and Oman', text: 'Prices in dirhams, where your data may go, and what differs between Dubai, Abu Dhabi, Riyadh and Muscat.', has: 'Payback calculator' },
-    { slug: 'ai-in-manufacturing', topic: 'factory', country: 'in', peek: 'uses', title: 'AI in manufacturing', text: 'Eight uses, the data each one needs, prices, and how to choose the first.', has: 'First project check' },
-    { slug: 'ai-for-existing-cctv-cameras', topic: 'business', country: 'in', peek: 'uses', title: 'AI for the CCTV cameras you already have', text: 'What AI can see in restaurants, factories, shops and hospitals, what it costs, and how to respect privacy.', has: 'Camera check' },
-    { slug: 'forward-deployed-engineer', topic: 'teams', country: 'in', peek: 'week', title: 'What does a forward deployed engineer do?', text: 'The role, salaries in India, and when a startup should hire one.', has: 'Founder’s check' },
+    { slug: 'digital-twin-cost', topic: 'twins', ask: 'cost', industry: 'manufacturing', country: 'in', peek: 'price', title: 'How much does a digital twin cost?', text: 'Price ranges in India, what each line of a quote pays for, and when you do not need one.', has: 'Payback calculator' },
+    { slug: 'ai-implementation-cost-india', topic: 'projects', ask: 'cost', industry: '', country: 'in', peek: 'price', title: 'AI implementation cost in India', text: 'Price ranges by size of project, monthly running costs, and why quotes differ.', has: 'Payback calculator' },
+    { slug: 'digital-twin-in-manufacturing', topic: 'twins', ask: 'how choose', industry: 'manufacturing', country: 'in', peek: 'types', title: 'Digital twin in manufacturing: types and examples', text: 'Model, shadow or twin, results from real plants, and whether you need one at all.', has: 'Quick check' },
+    { slug: 'ai-pilots-to-production', topic: 'projects', ask: 'start', industry: '', country: '', peek: 'ready', title: 'Why AI pilots fail to reach production', text: 'What the studies really say, five causes, and whether to fix, stop or scale yours.', has: 'Go-live check' },
+    { slug: 'digital-twin-existing-plc-data', topic: 'twins maintenance', ask: 'how start', industry: 'manufacturing', country: '', peek: 'ready', title: 'Digital twin using existing PLC and machine data', text: 'Which signals help, how to read them safely, and when you still need a sensor.', has: 'Readiness check' },
+    { slug: 'ai-agents-for-business', topic: 'agents', ask: 'cost how', industry: '', country: 'in', peek: 'payback', title: 'AI agents for business', text: 'Agent or chatbot, six uses, why long tasks go wrong, and prices in India.', has: 'Payback calculator' },
+    { slug: 'digital-twin-uk-manufacturers', topic: 'twins', ask: 'cost start', industry: 'manufacturing', country: 'uk', peek: 'payback', title: 'Digital twin for UK manufacturers', text: 'Prices in pounds, grants and tax relief, and what NCSC advises on connecting machines.', has: 'Payback calculator' },
+    { slug: 'rag-vs-fine-tuning', topic: 'language', ask: 'choose how cost', industry: '', country: 'in', peek: 'compare', title: 'RAG or fine-tuning', text: 'Which problem each one solves, what they cost, and how to repair bad answers.', has: 'Readiness check' },
+    { slug: 'predictive-maintenance-in-manufacturing', topic: 'maintenance', ask: 'cost how', industry: 'manufacturing', country: 'in', peek: 'sensors', title: 'Predictive maintenance in manufacturing', text: 'Which machines suit it, which sensor sees which fault, and what it costs.', has: 'Payback calculator' },
+    { slug: 'ai-consulting-australia', topic: 'projects', ask: 'cost choose', industry: '', country: 'au', peek: 'price', title: 'AI consulting for mid-sized companies in Australia', text: 'Prices in Australian dollars, the new privacy rule, and how to choose a consultant.', has: 'Payback calculator' },
+    { slug: 'ai-consulting-uae-saudi-arabia-oman', topic: 'projects', ask: 'cost choose', industry: '', country: 'ae', peek: 'price', title: 'AI consulting in the UAE, Saudi Arabia and Oman', text: 'Prices in dirhams, where your data may go, and what differs between Dubai, Abu Dhabi, Riyadh and Muscat.', has: 'Payback calculator' },
+    { slug: 'ai-for-recruitment-agencies', topic: 'agents', ask: 'cost how start', industry: 'recruitment', country: 'uk au', peek: 'uses', title: 'AI for recruitment agencies', text: 'Which agents help consultants and the back office, what a monthly retainer costs, and the new rules.', has: 'Payback calculator' },
+    { slug: 'ai-for-existing-cctv-cameras', topic: 'vision', ask: 'cost how start', industry: 'manufacturing hospitality healthcare retail realestate', country: 'in', peek: 'uses', title: 'AI CCTV with the cameras you already have', text: 'What video analytics can see in restaurants, factories, shops and hospitals, what it costs, and how to respect privacy.', has: 'Camera check' },
+    { slug: 'ai-in-manufacturing', topic: 'vision maintenance projects', ask: 'start cost', industry: 'manufacturing', country: 'in', peek: 'uses', title: 'AI in manufacturing', text: 'Eight uses, the data each one needs, prices, and how to choose the first.', has: 'First project check' },
+    { slug: 'forward-deployed-engineer', topic: 'teams', ask: 'how choose', industry: 'startups', country: 'in', peek: 'week', title: 'What does a forward deployed engineer do?', text: 'The role, salaries in India, and when a startup should hire one.', has: 'Founder’s check' },
   ] satisfies GuideCard[] as GuideCard[],
   enquiry: {
     title: 'Is your question missing?',

@@ -39,9 +39,10 @@ export const hospitality: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your hospitality teams work.',
-    teams: [
+    groups: [
       {
-        team: 'Bookings and sales',
+        name: 'Sales and marketing',
+        text: 'Bookings, events, rates and repeat visits',
         items: [
           {
             name: 'Phone and message bookings',
@@ -129,10 +130,27 @@ export const hospitality: IndustryContent = {
               rows: [{ label: 'Saturday, concert in town', value: 'Raise price?', state: 'check' }],
             },
           },
+          {
+            name: 'No-shows',
+            headline: 'Fill the table when a guest doesn’t come',
+            today: 'Six people book for Saturday at eight and never arrive. You turned others away at the door, and the table stays empty for the best hour of the week.',
+            build: 'AI that predicts who may not come, and an agent that refills the table.',
+            steps: [
+              'Messages guests to confirm, change or cancel',
+              'Points out bookings that are likely to be missed, based on past ones',
+              'Offers a freed table to the waiting list',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'WhatsApp, Saturday 14:00',
+              messages: ['Hi Leo, still six of you at 20:00 tonight?', 'Sorry, we are only four now', 'Thanks, I’ve changed it. See you at 20:00.'],
+            },
+          },
         ],
       },
       {
-        team: 'Guest service',
+        name: 'Guest service',
+        text: 'From check-in to the review',
         items: [
           {
             name: 'Check-in',
@@ -195,6 +213,46 @@ export const hospitality: IndustryContent = {
             },
           },
           {
+            name: 'Returning guests',
+            headline: 'Remember what a guest told you last time',
+            today: 'A guest asked for a quiet room and mentioned a nut allergy. It was noted on paper or in one person’s memory. On the next visit, they have to explain it all again.',
+            build: 'AI that reads past stays and writes a short note before each arrival.',
+            steps: [
+              'Brings together past stays, meals, requests and complaints',
+              'Writes a three-line note for the team, with allergies always at the top',
+              'Shows only what the guest agreed you may keep',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Arriving today: Ms Klein, 4th stay',
+              rows: [
+                { label: 'Allergy', value: 'Nuts, told to kitchen', state: 'check' },
+                { label: 'Room', value: 'High floor, quiet side', state: 'ok' },
+                { label: 'Last stay', value: 'Shower was cold, now fixed' },
+              ],
+            },
+          },
+          {
+            name: 'Allergies and menu questions',
+            headline: 'Give a safe answer about what is in the dish',
+            today: 'A guest asks if the sauce contains nuts. The server goes to the kitchen, waits for the chef and comes back. On a busy night, someone may answer from memory.',
+            build: 'an AI assistant that answers only from recipes your chef has approved.',
+            steps: [
+              'Keeps every recipe and its allergens in one list that your chef approves',
+              'Shows staff and guests which dishes contain an allergen',
+              'Says “ask the chef” when a recipe has changed or isn’t confirmed',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Table 9: nut allergy',
+              rows: [
+                { label: 'Grilled sea bass', value: 'No nuts listed', state: 'ok' },
+                { label: 'Green curry', value: 'Contains cashew', state: 'check' },
+                { label: 'New dessert', value: 'Not confirmed, ask chef', state: 'check' },
+              ],
+            },
+          },
+          {
             name: 'Guest reviews',
             headline: 'Learn from every review, the happy ones too',
             today: 'Reviews are spread over several sites and languages. A manager answers a few at the end of the week. The same complaint about slow breakfast appears for months before anyone counts it.',
@@ -216,30 +274,84 @@ export const hospitality: IndustryContent = {
               text: 'One more point out of five in review scores lets a hotel charge 11.2% more without losing bookings ([Cornell University](https://ecommons.cornell.edu/items/d64bbbba-651a-4e13-a058-af3e2e82f4cf)).',
             },
           },
+        ],
+      },
+      {
+        name: 'AI cameras',
+        text: 'Tables, buffets and waste, seen as they happen',
+        items: [
           {
-            name: 'Returning guests',
-            headline: 'Remember what a guest told you last time',
-            today: 'A guest asked for a quiet room and mentioned a nut allergy. It was noted on paper or in one person’s memory. On the next visit, they have to explain it all again.',
-            build: 'AI that reads past stays and writes a short note before each arrival.',
+            name: 'Table service',
+            headline: 'See which table is waiting before the guest has to wave',
+            today: 'On a full Friday, two guests sit down in the corner and nobody notices. By the door, a table stays uncleared while people queue for it. The manager can’t see every table at once.',
+            build: 'AI that follows each table through the cameras you already have.',
             steps: [
-              'Brings together past stays, meals, requests and complaints',
-              'Writes a three-line note for the team, with allergies always at the top',
-              'Shows only what the guest agreed you may keep',
+              'Sees when guests sit down, when a server comes and when they leave',
+              'Messages the nearest server when a table waits longer than the time you set',
+              'Shows where service slows down, by hour and area. It follows tables and doesn’t recognise faces',
+            ],
+            sample: {
+              kind: 'grid',
+              title: 'Dining room, 20:10',
+              count: 20,
+              marked: [6, 13],
+              alt: 'Twenty tables, two that need someone',
+              rows: [{ label: 'Table 7, just seated', value: 'Waiting 3 minutes', state: 'check' }, { label: 'Table 14, guests left', value: 'Clear next', state: 'check' }],
+            },
+            fact: {
+              label: 'Why it matters',
+              text: 'At a US restaurant chain, meals took about 10% less time once guests could reorder drinks and pay on a tablet at the table, and spending per bill rose by about 1% ([INFORMS, 2019](https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/Tired-of-waiting-on-a-waiter-New-research-shows-adding-a-tabletop-device-can-improve-restaurant-service-and-revenue)).',
+            },
+            more: { label: 'Read the guide to AI CCTV', route: 'guide-ai-for-existing-cctv-cameras' },
+          },
+          {
+            name: 'Buffet and queues',
+            headline: 'Refill the tray before a guest finds it empty',
+            today: 'At nine the queue for eggs is twelve people long, and the fruit has run out. The kitchen hears about it from a guest, while three staff clear tables in an empty corner.',
+            build: 'AI that watches the buffet and the queues through the cameras you already have.',
+            steps: [
+              'Sees which trays run low, and how long people wait',
+              'Messages the kitchen or the nearest member of staff',
+              'Shows the busy minutes of each day. It counts people without recognising faces',
             ],
             sample: {
               kind: 'rows',
-              title: 'Arriving today: Ms Klein, 4th stay',
+              title: 'Breakfast, 09:05',
               rows: [
-                { label: 'Allergy', value: 'Nuts, told to kitchen', state: 'check' },
-                { label: 'Room', value: 'High floor, quiet side', state: 'ok' },
-                { label: 'Last stay', value: 'Shower was cold, now fixed' },
+                { label: 'Fruit', value: 'Almost empty', state: 'check' },
+                { label: 'Egg station, 12 waiting', value: 'Open a second pan', state: 'check' },
+                { label: 'Bread', value: 'Full', state: 'ok' },
               ],
+            },
+            more: { label: 'Read the guide to AI CCTV', route: 'guide-ai-for-existing-cctv-cameras' },
+          },
+          {
+            name: 'Food waste',
+            headline: 'Cook what guests will eat',
+            today: 'The breakfast buffet is filled for a full house, even on quiet days. Trays go into the bin at eleven, and nobody writes down what or how much, so tomorrow is the same.',
+            build: 'AI that sees what is thrown away and predicts what to cook.',
+            steps: [
+              'Uses a camera and a scale to record what is thrown away',
+              'Predicts the portions each meal needs',
+              'Suggests smaller batches or a menu change. The chef decides',
+            ],
+            sample: {
+              kind: 'bars',
+              title: 'Thrown away at breakfast, kg',
+              values: [['Bread', 14], ['Eggs', 9], ['Fruit', 6], ['Pastry', 11]],
+              alt: 'Food thrown away in kilograms, highest for bread at 14',
+              rows: [{ label: 'Bread', value: 'Bake in two rounds', state: 'check' }],
+            },
+            fact: {
+              label: 'A published result',
+              text: 'Four Mandarin Oriental hotels cut food waste by 36% in a six-month trial of AI tracking ([Hotel Management](https://www.hotelmanagement.net/tech/mandarin-oriental-uses-ai-food-waste-reduction)).',
             },
           },
         ],
       },
       {
-        team: 'Rooms and staff',
+        name: 'Daily operations',
+        text: 'Rooms, repairs, energy, staff and stock',
         items: [
           {
             name: 'Room cleaning order',
@@ -325,33 +437,6 @@ export const hospitality: IndustryContent = {
               ],
             },
           },
-        ],
-      },
-      {
-        team: 'Food and drink',
-        items: [
-          {
-            name: 'Food waste',
-            headline: 'Cook what guests will eat',
-            today: 'The breakfast buffet is filled for a full house, even on quiet days. Trays go into the bin at eleven, and nobody writes down what or how much, so tomorrow is the same.',
-            build: 'AI that sees what is thrown away and predicts what to cook.',
-            steps: [
-              'Uses a camera and a scale to record what is thrown away',
-              'Predicts the portions each meal needs',
-              'Suggests smaller batches or a menu change. The chef decides',
-            ],
-            sample: {
-              kind: 'bars',
-              title: 'Thrown away at breakfast, kg',
-              values: [['Bread', 14], ['Eggs', 9], ['Fruit', 6], ['Pastry', 11]],
-              alt: 'Food thrown away in kilograms, highest for bread at 14',
-              rows: [{ label: 'Bread', value: 'Bake in two rounds', state: 'check' }],
-            },
-            fact: {
-              label: 'A published result',
-              text: 'Four Mandarin Oriental hotels cut food waste by 36% in a six-month trial of AI tracking ([Hotel Management](https://www.hotelmanagement.net/tech/mandarin-oriental-uses-ai-food-waste-reduction)).',
-            },
-          },
           {
             name: 'Stock and ordering',
             headline: 'Order enough, without filling the store room',
@@ -372,89 +457,28 @@ export const hospitality: IndustryContent = {
               ],
             },
           },
-          {
-            name: 'No-shows',
-            headline: 'Fill the table when a guest doesn’t come',
-            today: 'Six people book for Saturday at eight and never arrive. You turned others away at the door, and the table stays empty for the best hour of the week.',
-            build: 'AI that predicts who may not come, and an agent that refills the table.',
-            steps: [
-              'Messages guests to confirm, change or cancel',
-              'Points out bookings that are likely to be missed, based on past ones',
-              'Offers a freed table to the waiting list',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'WhatsApp, Saturday 14:00',
-              messages: ['Hi Leo, still six of you at 20:00 tonight?', 'Sorry, we are only four now', 'Thanks, I’ve changed it. See you at 20:00.'],
-            },
-          },
-          {
-            name: 'Table service',
-            headline: 'See which table is waiting before the guest has to wave',
-            today: 'On a full Friday, two guests sit down in the corner and nobody notices. By the door, a table stays uncleared while people queue for it. The manager can’t see every table at once.',
-            build: 'AI that follows each table through the cameras you already have.',
-            steps: [
-              'Sees when guests sit down, when a server comes and when they leave',
-              'Messages the nearest server when a table waits longer than the time you set',
-              'Shows where service slows down, by hour and area. It follows tables and doesn’t recognise faces',
-            ],
-            sample: {
-              kind: 'grid',
-              title: 'Dining room, 20:10',
-              count: 20,
-              marked: [6, 13],
-              alt: 'Twenty tables, two that need someone',
-              rows: [{ label: 'Table 7, just seated', value: 'Waiting 3 minutes', state: 'check' }, { label: 'Table 14, guests left', value: 'Clear next', state: 'check' }],
-            },
-            fact: {
-              label: 'Why it matters',
-              text: 'At a US restaurant chain, meals took about 10% less time once guests could reorder drinks and pay on a tablet at the table, and spending per bill rose by about 1% ([INFORMS, 2019](https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/Tired-of-waiting-on-a-waiter-New-research-shows-adding-a-tabletop-device-can-improve-restaurant-service-and-revenue)).',
-            },
-            more: { label: 'Read the guide: AI for the cameras you already have', route: 'guide-ai-for-existing-cctv-cameras' },
-          },
-          {
-            name: 'Allergies and menu questions',
-            headline: 'Give a safe answer about what is in the dish',
-            today: 'A guest asks if the sauce contains nuts. The server goes to the kitchen, waits for the chef and comes back. On a busy night, someone may answer from memory.',
-            build: 'an AI assistant that answers only from recipes your chef has approved.',
-            steps: [
-              'Keeps every recipe and its allergens in one list that your chef approves',
-              'Shows staff and guests which dishes contain an allergen',
-              'Says “ask the chef” when a recipe has changed or isn’t confirmed',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Table 9: nut allergy',
-              rows: [
-                { label: 'Grilled sea bass', value: 'No nuts listed', state: 'ok' },
-                { label: 'Green curry', value: 'Contains cashew', state: 'check' },
-                { label: 'New dessert', value: 'Not confirmed, ask chef', state: 'check' },
-              ],
-            },
-          },
         ],
       },
       {
-        team: 'Reports and data',
+        name: 'Planning and data',
+        text: 'Busy weeks, closing and quick answers',
         items: [
           {
-            name: 'Answers from data',
-            headline: 'Ask why Tuesday was slow, and get the answer in a minute',
-            today: 'Each hotel or restaurant sends its own spreadsheet, in its own format. Head office joins them by hand. The report shows that sales fell, but not why, and finding out takes another week of calls.',
-            build: 'an AI analyst that any owner or manager can ask, in plain words.',
+            name: 'Busy week planning',
+            headline: 'See busy weeks in time to prepare',
+            today: 'You know the holidays, but not the trade fair or the late bookings. Staff, food and linen are ordered for a normal week, and then the house is full.',
+            build: 'AI that predicts guests for each day of the weeks ahead.',
             steps: [
-              'Answers from your sales, rooms, staff and review data, and shows where each number comes from',
-              'Looks for the reason when a number moves, by location, day or menu',
-              'Sends a short morning summary by itself. Your managers decide what to do',
+              'Learns from past years, current bookings, holidays and local events',
+              'Predicts guests for each day, by hotel or restaurant',
+              'Shows what that means for staff, food and linen. Your managers decide',
             ],
             sample: {
-              kind: 'chat',
-              title: 'Question from an owner',
-              messages: [
-                'What would you like to know?',
-                'Why were restaurant sales down last week?',
-                'Mostly Tuesday. Rain closed the terrace, and 38 bookings were cancelled.',
-              ],
+              kind: 'bars',
+              title: 'Guests expected, next six weeks',
+              values: [['W1', 640], ['W2', 580], ['W3', 610], ['W4', 890], ['W5', 720], ['W6', 660]],
+              alt: 'Guests expected by week, highest in week 4 at 890',
+              rows: [{ label: 'Week 4, trade fair', value: 'Add linen and staff', state: 'check' }],
             },
           },
           {
@@ -478,6 +502,26 @@ export const hospitality: IndustryContent = {
             },
           },
           {
+            name: 'Answers from data',
+            headline: 'Ask why Tuesday was slow, and get the answer in a minute',
+            today: 'Each hotel or restaurant sends its own spreadsheet, in its own format. Head office joins them by hand. The report shows that sales fell, but not why, and finding out takes another week of calls.',
+            build: 'an AI analyst that any owner or manager can ask, in plain words.',
+            steps: [
+              'Answers from your sales, rooms, staff and review data, and shows where each number comes from',
+              'Looks for the reason when a number moves, by location, day or menu',
+              'Sends a short morning summary by itself. Your managers decide what to do',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Question from an owner',
+              messages: [
+                'What would you like to know?',
+                'Why were restaurant sales down last week?',
+                'Mostly Tuesday. Rain closed the terrace, and 38 bookings were cancelled.',
+              ],
+            },
+          },
+          {
             name: 'Data that AI can use',
             headline: 'Get your data ready, so the AI gives right answers',
             today: 'The same guest can be in the booking system, the restaurant list, the spa and the newsletter, under different spellings. A loyal guest looks like a stranger, and AI built on this data gives wrong answers.',
@@ -496,24 +540,6 @@ export const hospitality: IndustryContent = {
                 { label: 'Same phone number', value: 'Likely match', state: 'ok' },
                 { label: 'Merge', value: 'Staff to confirm', state: 'check' },
               ],
-            },
-          },
-          {
-            name: 'Busy week planning',
-            headline: 'See busy weeks in time to prepare',
-            today: 'You know the holidays, but not the trade fair or the late bookings. Staff, food and linen are ordered for a normal week, and then the house is full.',
-            build: 'AI that predicts guests for each day of the weeks ahead.',
-            steps: [
-              'Learns from past years, current bookings, holidays and local events',
-              'Predicts guests for each day, by hotel or restaurant',
-              'Shows what that means for staff, food and linen. Your managers decide',
-            ],
-            sample: {
-              kind: 'bars',
-              title: 'Guests expected, next six weeks',
-              values: [['W1', 640], ['W2', 580], ['W3', 610], ['W4', 890], ['W5', 720], ['W6', 660]],
-              alt: 'Guests expected by week, highest in week 4 at 890',
-              rows: [{ label: 'Week 4, trade fair', value: 'Add linen and staff', state: 'check' }],
             },
           },
         ],

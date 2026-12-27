@@ -104,6 +104,7 @@ export const guide: GuideContent = {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'See it in a real plant, and go deeper into two of the uses',
       lead: 'The case study shows how camera AI cut defective parts at a manufacturer. The two guides help you with machine failures and with the budget for any other use of AI.',
       items: [
+        { name: 'AI CCTV with the cameras you already have', text: 'What your cameras can see, and what video analytics costs.', to: 'guide-ai-for-existing-cctv-cameras' },
         { name: 'Case study: camera AI on moulding presses', text: 'Defective parts fell from 15% to 11% within six months.', to: 'case-press-monitoring' },
         { name: 'Predictive maintenance in manufacturing', text: 'Which machines suit it, sensors, and a payback calculator.', to: 'guide-predictive-maintenance-in-manufacturing' },
         { name: 'AI implementation cost in India', text: 'Price ranges, monthly costs and questions for suppliers.', to: 'guide-ai-implementation-cost-india' },

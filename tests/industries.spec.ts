@@ -36,21 +36,25 @@ test('the overview: each shared problem shows its answer for the industries, and
   const target = (await link.getAttribute('href'))!;
   await link.click();
   await page.waitForURL(`**${target}`);
-  await expect(page.locator(`#${target.split('#')[1]}`)).toHaveClass(/\bon\b/);
+  await expect(page.locator(`#${target.split('#')[1]}`)).toBeVisible();
 });
 
 for (const { id } of industries) {
   test(`${id}: use cases, software, questions and links`, async ({ page }) => {
     const c = industryContent[id];
-    const last = c.useCases.teams.at(-1)!.items.at(-1)!;
+    const last = c.useCases.groups.at(-1)!.items.at(-1)!;
     await page.goto(`/industries/${id}#${caseAnchor(last.name)}`);
-    // a link opens its use case, in its team's tab
-    await expect(page.locator('.uc-g.on .uc-i.on h3')).toHaveText(last.headline);
-    // every team's tab shows its first use case
-    for (const [g, t] of c.useCases.teams.entries()) {
-      await page.locator('.uc-t button').nth(g).click();
-      await expect(page.locator('.uc-g.on .uc-i.on h3')).toHaveText(t.items[0].headline);
-      await expect(page.locator('.uc-g.on .uc-b')).toHaveCount(t.items.length);
+    // a link opens its use case, over its kind
+    await expect(page.locator('#cs article:visible h3')).toHaveText(last.headline);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ug-t [aria-selected=true] b')).toHaveText(c.useCases.groups.at(-1)!.name);
+    // every kind shows its use cases with a sample, and stays as tall as the others
+    const height = (await page.locator('.ug').boundingBox())!.height;
+    for (const [g, t] of c.useCases.groups.entries()) {
+      await page.locator('.ug-t button').nth(g).click();
+      await expect(page.locator('button.ug-c:visible .ug-w b')).toHaveText(t.items.map((u) => u.name));
+      await expect(page.locator('button.ug-c:visible .sm')).toHaveCount(t.items.length);
+      expect((await page.locator('.ug').boundingBox())!.height).toBe(height);
     }
     // the eight software boxes and the questions
     await expect(page.locator('#rk-bento article.t')).toHaveCount(8);
@@ -67,26 +71,25 @@ for (const { id } of industries) {
 }
 
 for (const { id } of industries) {
-  test(`${id} on a phone: player, drawer, inbox, systems and first steps`, async ({ page }) => {
+  test(`${id} on a phone: use cases, drawer, inbox, systems and first steps`, async ({ page }) => {
     const c = industryContent[id];
-    const items = c.useCases.teams.flatMap((t) => t.items);
+    const items = c.useCases.groups.flatMap((t) => t.items);
     const last = items.at(-1)!;
     await page.setViewportSize({ width: 390, height: 844 });
-    // a link opens its use case in the drawer, and the player behind it shows the same one
+    // a link opens its use case in the drawer, and Previous goes back through the kinds
     await page.goto(`/industries/${id}#${caseAnchor(last.name)}`);
     await expect(page.locator('#cs')).toHaveClass(/\bon\b/);
     await expect(page.locator('#cs article:visible h3')).toHaveText(last.headline);
     await page.locator('.cs-p').click();
     await expect(page.locator('#cs article:visible h3')).toHaveText(items.at(-2)!.headline);
     await page.keyboard.press('Escape');
-    await expect(page.locator('.pl-x h3')).toHaveText(items.at(-2)!.headline);
-    // every team has its own list, and the picked use case plays its sample
-    for (const [g, t] of c.useCases.teams.entries()) {
-      await page.locator('.pl-t button').nth(g).click();
-      await expect(page.locator('.pl-q.on button')).toHaveCount(t.items.length);
-      await page.locator('.pl-q.on button').last().click();
-      await expect(page.locator('.pl-x h3')).toHaveText(t.items.at(-1)!.headline);
-      await expect(page.locator('.pl-v .sm-h span').first()).toHaveText(t.items.at(-1)!.sample.title);
+    // every kind has its own list, and a row opens its use case
+    for (const [g, t] of c.useCases.groups.entries()) {
+      await page.locator('.ug-t button').nth(g).click();
+      await expect(page.locator('button.ug-c:visible .ug-w b')).toHaveText(t.items.map((u) => u.name));
+      await page.locator('button.ug-c:visible').last().click();
+      await expect(page.locator('#cs article:visible h3')).toHaveText(t.items.at(-1)!.headline);
+      await page.keyboard.press('Escape');
     }
     // a tap hands a piece of work to the team and opens the next one
     await page.locator('.ib li').nth(0).locator('.ib-s').click();
@@ -119,10 +122,14 @@ for (const { id } of industries) {
   });
 }
 
+test('no kind of use case holds more than six', () => {
+  for (const { id } of industries) for (const g of industryContent[id].useCases.groups) expect(g.items.length, `${id}, ${g.name}`).toBeLessThanOrEqual(6);
+});
+
 test('words that name a use case or a drawing match one that exists', () => {
   for (const { id } of industries) {
     const c = industryContent[id];
-    const cases = c.useCases.teams.flatMap((t) => t.items.map((u) => u.name));
+    const cases = c.useCases.groups.flatMap((t) => t.items.map((u) => u.name));
     expect(new Set(cases.map(caseAnchor)).size, `${id}: two use cases share an address`).toBe(cases.length);
     for (const n of [...c.overview.top, ...Object.values(c.overview.same)]) expect(cases, id).toContain(n);
     expect(c.software.items, id).toHaveLength(8);
