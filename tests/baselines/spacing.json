@@ -930,13 +930,11 @@
   },
   "/insights/case-studies phone": {
     "top": [72,0,107,50],
-    "projects": [64,64,64,82],
-    "contact": [64,64,96,111]
+    "projects": [64,64,64,82]
   },
   "/insights/case-studies tablet": {
     "top": [72,0,261,204],
-    "projects": [64,64,64,82],
-    "contact": [64,64,104,119]
+    "projects": [64,64,64,82]
   },
   "/insights/case-studies/ai-astrology-app desktop": {
     "top": [72,0,193,115],
@@ -2311,13 +2309,11 @@
   },
   "/insights/guides phone": {
     "top": [136,56,136,92],
-    "all": [64,64,64,82],
-    "enquiry": [64,64,96,111]
+    "all": [64,64,64,82]
   },
   "/insights/guides tablet": {
     "top": [136,56,136,92],
-    "all": [64,64,64,82],
-    "enquiry": [64,64,104,119]
+    "all": [64,64,64,82]
   },
   "/insights/guides/ai-agents-for-business desktop": {
     "top": [176,80,176,83],
@@ -2825,13 +2821,11 @@
   },
   "/insights/white-papers phone": {
     "top": [136,64,136,100],
-    "papers": [64,64,96,92],
-    "contact": [64,64,96,111]
+    "papers": [64,64,96,92]
   },
   "/insights/white-papers tablet": {
     "top": [136,64,136,100],
-    "papers": [64,64,64,96],
-    "contact": [64,64,104,119]
+    "papers": [64,64,64,96]
   },
   "/privacy desktop": {
     "top": [168,72,166,75],

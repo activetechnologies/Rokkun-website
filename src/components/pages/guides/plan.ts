@@ -33,6 +33,7 @@ export const plan: PagePlan = {
     { kind: 'css', src: 'ds/st-drift.css' },
     { kind: 'css', src: 'ds/st-sections.css' },
     { kind: 'css', src: 'ds/st-single.css' },
+    { kind: 'css', src: 'ds/st-tel.css' },
     { kind: 'css', src: 'ds/st-ask.css' },
     { kind: 'css', src: 'css/pages/guides/studio.css' },
     { kind: 'css', src: 'css/pages/guides/studio-cover.css' },

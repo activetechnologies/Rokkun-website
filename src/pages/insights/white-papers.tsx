@@ -7,5 +7,5 @@ import { parts as single } from '@/components/pages/white-papers/Single';
 export const config = { unstable_runtimeJS: false };
 
 export default function Page() {
-  return <PageShell routeId="white-papers" meta={content.meta} plan={plan} single={single} />;
+  return <PageShell routeId="white-papers" meta={content.meta} plan={plan} single={single} touch />;
 }

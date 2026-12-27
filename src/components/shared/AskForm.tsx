@@ -4,6 +4,7 @@
 import { enquiry as w } from '@/content/pages/guides';
 import Arrow from '@/components/pages/contact/single/Arrow';
 import { href } from '@/lib/href';
+import { CountryList, PhoneCode } from './Phone';
 
 /** For the element with the id gdEnq that holds the form: the words of the script, with the page's name for the last line of the email. */
 export const askData = (need: string, from: string) => ({ id: 'gdEnq', 'data-need': need, 'data-words': JSON.stringify({ ...w.script, from, careers: href('careers') }) });
@@ -33,7 +34,7 @@ export default function AskForm({ question, example }: { question: string; examp
         <div className="gd-fs">
           <div><label htmlFor="gdName">{w.name}</label><input id="gdName" name="name" autoComplete="name" maxLength={100} aria-describedby="gdErr2" /></div>
           <div><label htmlFor="gdMail">{w.email}</label><input id="gdMail" name="email" type="email" inputMode="email" autoComplete="email" maxLength={200} aria-describedby="gdErr2" /></div>
-          <div><label htmlFor="gdTel">{w.phone} <small>{w.optional}</small></label><input id="gdTel" name="phone" type="tel" autoComplete="tel" maxLength={40} /></div>
+          <div><label htmlFor="gdTel">{w.phone} <small>{w.optional}</small></label><div className="ct-tel"><PhoneCode id="gd" /><input id="gdTel" name="phone" type="tel" autoComplete="tel" maxLength={40} aria-describedby="gdErr2" /></div></div>
         </div>
         <input className="gd-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <p className="gd-err" id="gdErr2" role="alert" />
@@ -41,6 +42,7 @@ export default function AskForm({ question, example }: { question: string; examp
         <p className="gd-n">{w.note} <a href={href('privacy')}>{w.privacy}</a></p>
       </form>
       <div data-step="3" role="status" tabIndex={-1} hidden />
+      <CountryList />
     </div>
   );
 }
