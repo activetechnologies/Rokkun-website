@@ -7,7 +7,7 @@
 .gd-enq textarea:not(.gd-hp){height:auto;min-height:148px;padding:12px 16px;resize:vertical}
 .gd-enq ::placeholder{color:#4A5872;opacity:1}
 .gd-enq [aria-invalid]{border-color:#8A5A12}
-.gd-enq .btn{margin-top:24px}
+.gd-enq .btn{margin-top:24px;border:0}
 .gd-enq .btn[aria-disabled]{cursor:progress}
 .gd-chip{display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding-left:12px;background:#EAF0FF;font-size:13px;font-weight:500;color:#172C50}
 .gd-chip button{position:relative;width:36px;height:36px;border:0;background:none;cursor:pointer}
@@ -27,6 +27,8 @@
 .gd-ans [aria-pressed=true]{border-color:#143DB2;background:#DAE5FF;color:#143DB2}
 .gd-fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .gd-fs>:first-child{grid-column:1/-1}
+/* the phone number and its country code: st-tel.css */
+.gd-enq .ct-tel input:not(.gd-hp){flex:1;min-width:0;width:0}
 .gd-hp{position:absolute;left:-9999px;width:1px;height:1px}
 .gd-enq .gd-n{margin-top:16px}
 .gd-enq .gd-n a{color:#143DB2}

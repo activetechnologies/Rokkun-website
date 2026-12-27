@@ -1,4 +1,4 @@
-/** The homepage on phones and upright tablets: no chapter bar, only Get in touch, quiet until a finger is on it (docs/STYLE.md, "The homepage on phones"). Styles: ds/st-fold.css and st-tap.css. */
+/** The homepage on phones and upright tablets: no chapter bar, only Get in touch, quiet until a finger is on it (it opens the enquiry drawer, AskDrawer.tsx; docs/STYLE.md, "The homepage on phones"). Styles: ds/st-fold.css and st-tap.css. */
 import { aboutPhone as t } from '@/content/site/about-phone';
 import { href } from '@/lib/href';
 

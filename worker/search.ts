@@ -61,6 +61,12 @@ export function search(index: SearchIndex, text: string, typing = false): Found[
   }).sort((a, b) => b.score - a.score);
 }
 
+/** The beginning of a page. */
+export function firstOf(index: SearchIndex, id: string): Found | undefined {
+  const n = index.pages.indexOf(id), p = n < 0 ? undefined : index.parts.find((x) => x[0] === n);
+  return p && { page: id, at: p[2], head: p[3], n, part: p[1], share: 0, score: 0 };
+}
+
 let kept: Promise<SearchIndex> | undefined;
 type Assets = { fetch(request: Request): Promise<Response> };
 const file = async <X>(assets: Assets, name: string): Promise<X> => {
