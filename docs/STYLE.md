@@ -259,7 +259,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
   item. No icons, no preview panel, no blue fills. On phones the letters stand beside the steps.
 - **What we build (`ds/st-bento.js`):** one bento for every engineering page. A page gives only its boxes and their samples. On phones the names stand in one row, with one box and a button that names the next.
 - **Case studies (`CaseStudies.tsx`):** one shared section for one to three stories, on the `#E4EDFF` band; on the homepage on white on a computer. No client is named.
-- **Rokkun ONICX™ graphic (`ds/st-graphic.css`):** flat, on the white card. Layers of an earlier step are light blue, layers this step starts are white with a blue edge. On Put AI to work it opens behind a link under What we do, so the page keeps ten sections; on the other MOVE pages it stands in its own section.
+- **Rokkun ONICX™ graphic (`ds/st-graphic.css`):** flat, on the white card. Layers of an earlier step are light blue, layers this step starts are white with a blue edge.
 - **You get:** what the client receives stands directly under the text it belongs to, not at the bottom of the column. Figures such as "60%" stand under the lead line.
 - **Pop-ups:** one frame, `RK.pop`: a pop-up on a computer, a drawer from the bottom at 980px and below.
 - **Cookie question** (`Visits.tsx`, `ds/st-visits.css`): one small white card in the lower right corner, clear of the words of a banner, 24px from the edges and 400px wide; on phones 12px from both sides, and the
@@ -271,8 +271,8 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 Approved by Akshay on 27 December 2026. They hold for every new page, and for a page when it is changed.
 
 1. **Easy to tap.** On phones and tablets, everything you tap answers on at least 44 by 44px, and two areas never overlap. The look can stay smaller: `ds/st-tap.css` adds an empty layer around it. A link inside a sentence keeps the height of its line, and source numbers in guides end where the next one starts. `tests/tap-size.spec.ts` measures it.
-2. **Seven choices at most** in one group seen at once. A longer list is split into named groups, or the rest goes in a drawer. The technologies of a page stand in named groups of three areas at most (`ToolStack.tsx`), behind the link "Which tools do we use?" under What we do. Lists people look through, such as the questions and the guides, are exempt.
-3. **Ten sections at most** between the banner and the next step. A new section replaces or joins an old one. Guides and legal pages are exempt. `tests/tap-size.spec.ts` counts them.
+2. **Seven choices at most** in one group seen at once. A longer list is split into named groups, or the rest goes in a drawer. On a new page the technologies stand in named groups of three areas at most (`ToolStack.tsx`, as on Cybersecurity). Product and software, AI, data and DevOps engineering keep their own Technologies section (Akshay, 27 December 2026). Lists people look through, such as the questions and the guides, are exempt.
+3. **Ten sections at most** between the banner and the next step. This holds for new pages (Akshay, 27 December 2026): Put AI to work and Product and software engineering keep their eleven sections. A new section replaces or joins an old one. Guides and legal pages are exempt. `tests/tap-size.spec.ts` counts them.
 4. **The strongest point first, the second strongest last,** in every list, row of cards and set of reasons. Steps keep their own order.
 5. **An answer within 0.4 seconds.** Every tap shows something at once. If our server needs longer, the button says what is happening.
 6. **Forms forgive.** They accept spaces and any way of writing a phone number, say how to fix a mistake, and keep what was typed until it is sent, in the visitor's own tab only.

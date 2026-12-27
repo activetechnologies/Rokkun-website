@@ -4,6 +4,7 @@ import Pnav from './desktop/Pnav';
 import Problem from './desktop/Problem';
 import Offer from './sections/Offer';
 import Capabilities from './desktop/Capabilities';
+import Tech from './desktop/Tech';
 import Feature from './desktop/Feature';
 import Cases from './desktop/Cases';
 import Paper from './sections/Paper';
@@ -20,6 +21,7 @@ export function DesktopPart0() {
         <Problem />
         <Offer v="d" />
         <Capabilities />
+        <Tech />
         <Feature />
         <Cases />
         <Paper v="d" />

@@ -9,7 +9,8 @@ import { pages } from './pages';
 const later = [
   /\.fk-[px]\b/, /\.pl-p\b/, // industry pages: the arrows and Play of the use cases, redesigned in their own pull request
 ];
-/** Pages with more sections until their shorter version is approved. */
+/** Pages that keep their eleven sections (Akshay, 27 December 2026): the limit of ten is for new pages. */
+const LONG: Record<string, number> = { '/ai-transformation/put-ai-to-work': 11, '/tech-startups/product-and-software-engineering': 11 };
 
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -50,7 +51,7 @@ test('ten sections at most between the banner and the next step', async ({ page 
       const all = [...document.querySelectorAll<HTMLElement>('main section')].filter((s) => s.checkVisibility() && !s.parentElement!.closest('section'));
       return all.slice(1).filter((s) => !s.matches('#contact,:has(.nxc)')).length;
     });
-    if (n > 10) long.push(`${path}: ${n}`);
+    if (n > (LONG[path] ?? 10)) long.push(`${path}: ${n}`);
   }
   expect(long).toEqual([]);
 });

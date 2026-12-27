@@ -17,7 +17,7 @@ export default function Faq() {
         { q: f.doWeNeedA, a: f.oftenNotOnDay, link: { label: f.seeTheStackFor, to: '#stage' } },
         { q: f.isOurDataReady, a: f.itDependsOnWhat, link: { label: f.seeDataForAI, to: '#build' } },
         { q: f.whoOwnsTheData, a: f.youDoFromThe, link: { label: f.seeWhatYouGet, to: '#offer' } },
-        { q: f.canYouWorkWith, a: f.yesWeBuildOn, link: { label: f.seeOurStack, to: '#stack' } },
+        { q: f.canYouWorkWith, a: f.yesWeBuildOn, link: { label: f.seeOurStack, to: '#tech' } },
         { q: f.batchOrRealTime, a: f.batchForMostReporting, link: { label: f.seeRealTimeData, to: '#build' } },
         { q: f.howDoYouKeep, a: f.weSizeTheWarehouse, link: { label: f.seeScaleWhatYou, to: '#offer' } },
         { q: f.howDoYouHandle, a: f.personalDataIsMasked, link: { label: f.seePrivacyAndCompliance, to: '#build' } },

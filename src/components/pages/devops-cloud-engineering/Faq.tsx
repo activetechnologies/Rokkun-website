@@ -17,7 +17,7 @@ export default function Faq() {
         { q: f.doWeNeedKubernetes, a: f.usuallyNotEarlyOn, link: { label: f.seeContainersAndKubernetes, to: '#build' } },
         { q: f.doWeNeedA, a: f.notAtTheStart, link: { label: f.seeHowWeWork, to: '#feature' } },
         { q: f.canYouCutOur, a: f.usuallyYesACost, link: { label: f.seeWhereCloudBills, to: '#bill' } },
-        { q: f.whichCloudShouldWe, a: f.theOneYourTeam, link: { label: f.seeOurStack, to: '#stack' } },
+        { q: f.whichCloudShouldWe, a: f.theOneYourTeam, link: { label: f.seeOurStack, to: '#tech' } },
         { q: f.canYouRunOur, a: f.yesWeServeModels, link: { label: f.seeAIInProduction, to: '#build' } },
         { q: f.canYouGetUs, a: f.weSetUpThe, link: { label: f.cybersecurityAndAISecurity, to: 'cybersecurity-ai-security' } },
         { q: f.willMovingCloudsOr, a: f.noOldAndNew, link: { label: f.seeMigrations, to: '#build' } },

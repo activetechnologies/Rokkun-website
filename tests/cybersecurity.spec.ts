@@ -5,8 +5,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const PAGE = '/tech-startups/cybersecurity-and-ai-security';
-/** Pages with their technologies behind a link (components/shared/ToolStack.tsx). */
-const STACKS = [PAGE, ...['product-and-software-engineering', 'ai-engineering', 'data-engineering', 'devops-and-cloud-engineering'].map((x) => `/tech-startups/${x}`)];
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 
 test('the two partners: one is open, its sample stands beside it, and choosing moves nothing below', async ({ page }) => {
@@ -31,8 +29,8 @@ test('a link to a partner opens that partner', async ({ page }) => {
 for (const [name, size] of [['a computer', { viewport: { width: 1440, height: 900 } }], ['a phone', phone]] as const) {
   test.describe(name, () => {
     test.use(size);
-    for (const path of STACKS) test(`${path}: the technologies open and close behind their link`, async ({ page }) => {
-      await page.goto(path);
+    test('the technologies open and close behind their link', async ({ page }) => {
+      await page.goto(PAGE);
       const link = page.locator('[data-stack]:visible');
       await link.click();
       await expect(page.locator('#stack')).toHaveClass(/\bon\b/);

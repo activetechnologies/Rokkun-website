@@ -1,6 +1,5 @@
 /* put-ai-to-work · What we do: the three offerings, in the shared tabs. Each opens on its words and the techniques it uses. */
 import LinkedText from '@/components/shared/LinkedText';
-import { Up } from '@/components/shared/Up';
 import type { Layout } from '@/components/shared/StudioSection';
 import StudioTabs from '@/components/shared/StudioTabs';
 import { content } from '@/content/pages/put-ai-to-work';
@@ -8,7 +7,7 @@ import { href } from '@/lib/href';
 import { AgentRun, Invoice, ReleaseGate } from './Samples';
 import Techniques, { type Technique } from './Techniques';
 
-const { build: b, flow, offer: o, stack } = content.sections;
+const { build: b, flow, offer: o } = content.sections;
 
 const applied: Technique[] = [
   [b.documentAIAndOCR, b.readScansPDFsAnd, b.pullTotalsAndLine],
@@ -63,7 +62,6 @@ function Body({ v }: { v: Layout }) {
       <p className="stb-n">
         <span><b>{b.modelNeutral}</b> <LinkedText text={b.weWorkWithOpenAI} /></span>
         <span className="of-q">{b.dataCantLeaveYour}<a className="stb-l" href={href('private-and-sovereign-ai')}><span>{b.privateAndSovereignAI}</span> <b aria-hidden="true">→</b></a></span>
-        <span className="of-q">{stack.whereDoesItSit}<button type="button" className="stb-l tls-o" data-stack="" aria-haspopup="dialog"><span>{stack.rokkunONICX}</span> <b aria-hidden="true">→</b><Up /></button></span>
       </p>
     </>
   );

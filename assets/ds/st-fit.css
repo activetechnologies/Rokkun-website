@@ -58,6 +58,16 @@ html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-c dl{grid-template-columns:
 html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-k{margin:6px 6px 0 0;padding-block:4px}
 html body #offer .stb-p:not(#_):not(:has(.sts)) .stb-v figure.of{padding-block:28px 48px}
 
+/* the technologies: the areas stand in two columns beside the headline, so the list of areas to jump to is not needed */
+html body #tech .tch:not(#_){grid-template-columns:304px minmax(0,1fr);column-gap:32px}
+html body #tech .tch-hd:not(#_) .h2{font-size:36px}
+html body #tech .tch-ix:not(#_){display:none}
+html body #tech .tch-l:not(#_){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+html body #tech .tch-r:not(#_){display:block;padding-block:8px}
+html body #tech .tch-r:not(#_) .tch-a{display:flex;align-items:baseline;gap:10px}
+html body #tech .tch-r:not(#_) .tch-a>*{margin:0}
+html body #tech .tch-t:not(#_){gap:4px;margin-top:8px}
+html body #tech .tch-t:not(#_) li:not(#_){padding:4px 8px}
 /* ---- sections that stand on one page ---- */
 /* the headline stands closer to a tall block */
 html body section:not(#_):has(.as-g,.ap-gr,.cw,.mvx,.wcx,.ts-j,.ts-rg,.la-phs,.la-care,.ct-map,.ig,.dqb,.t3,.xp3s,.pbd,.se,.vg,.sv-card,.bmd-w,.sx,.dfork,.mx,.po,.rgx,.rvw,.tmx,.tm) .st-head{margin-bottom:0!important}

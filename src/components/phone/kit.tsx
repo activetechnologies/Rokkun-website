@@ -257,7 +257,7 @@ export function Dock({ chapters }: { chapters: readonly (readonly [id: string, n
 
 /** Rokkun ONICX™: which layers are built, in place, started or still to come (docs/STYLE.md). */
 export type Plate = readonly [name: string, line: string, state: 'built' | 'before' | 'start' | 'later'];
-export function Onicx({ key4, outcome, groups, rails, small, link, title }: { /** a link that opens the full picture in a drawer */ link?: string; /** the title of that drawer */ title?: string; /** a small picture of the stack that opens the full one in a drawer */ small?: boolean; key4: readonly (readonly [Plate[2], string])[]; outcome: Plate; groups: readonly { name: string; stage: string; plates: readonly Plate[] }[]; rails: { name: string; plates: readonly Plate[] }}) {
+export function Onicx({ key4, outcome, groups, rails, small }: { /** a small picture of the stack that opens the full one in a drawer */ small?: boolean; key4: readonly (readonly [Plate[2], string])[]; outcome: Plate; groups: readonly { name: string; stage: string; plates: readonly Plate[] }[]; rails: { name: string; plates: readonly Plate[] }}) {
   let n = 9;
   const plate = ([name, line, state]: Plate) => <li key={name} className={state} style={{ '--i': n-- }}><b>{name}</b><span>{line}</span></li>;
   const full = (
@@ -272,7 +272,6 @@ export function Onicx({ key4, outcome, groups, rails, small, link, title }: { /*
       </figure>
     </>
   );
-  if (link) return <><button type="button" className="pk-go" data-drawer="" aria-haspopup="dialog">{link}<Up /></button><Sheet title={title ?? w.onicx}>{full}</Sheet></>;
   if (!small) return full;
   const bars = [[outcome], ...groups.flatMap((g) => g.plates.map((p) => [p])), rails.plates];
   return (

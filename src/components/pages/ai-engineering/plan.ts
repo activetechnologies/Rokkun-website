@@ -245,10 +245,6 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
-      "src": "ds/st-stack.css"
-    },
-    {
-      "kind": "css",
       "src": "ds/st-lead.css"
     },
     {
@@ -270,10 +266,6 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/st-bento.js"
-    },
-    {
-      "kind": "js",
-      "src": "ds/st-stack.js"
     }
   ]
 };

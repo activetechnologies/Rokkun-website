@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact 0f748f6c-2d41-4ba2-a8f5-c519c66d56fa.
  */
-import type { PageContent, StartupOfferContent, ToolStackContent } from '@/content/types';
+import type { PageContent, StartupOfferContent } from '@/content/types';
 
 export const content = {
   meta: {
@@ -92,6 +92,87 @@ export const content = {
       postgreSQL: "PostgreSQL",
       dbt: "dbt",
       metabase: "Metabase",
+    },
+    tech: {
+      technologies: "Technologies",
+      ourDataEngineeringStack: "Our data engineering stack.",
+      openSourceWhereIt: "Open source where it fits, managed services where they save you time. We build on what you already run where we can.",
+      showTools: "Show tools",
+      all: "All",
+      openSource: "Open source",
+      commercial: "Commercial",
+      jumpToAnArea: "Jump to an area",
+      collectAndIngest: "Collect and ingest",
+      warehousesAndLakehouses: "Warehouses and lakehouses",
+      transformAndOrchestrate: "Transform and orchestrate",
+      qualityAndGovernance: "Quality, governance",
+      analyticsAndBI: "Analytics and BI",
+      dataForAIAnd: "Data for AI and ML",
+      cloudAndInfrastructure: "Cloud, infrastructure",
+      connectorsTrackingAndChange: "Connectors, tracking and change data capture",
+      airbyte: "Airbyte",
+      openSource2: "(open source)",
+      debezium: "Debezium",
+      rudderStack: "RudderStack",
+      singer: "Singer",
+      fivetran: "Fivetran",
+      commercial2: "(commercial)",
+      segment: "Segment",
+      aWSDMS: "AWS DMS",
+      liveDataEventsAnd: "Live data, events and real-time processing",
+      apacheKafka: "Apache Kafka",
+      apacheFlink: "Apache Flink",
+      sparkStructuredStreaming: "Spark Structured Streaming",
+      redpanda: "Redpanda",
+      confluentCloud: "Confluent Cloud",
+      amazonKinesis: "Amazon Kinesis",
+      googlePubSub: "Google Pub/Sub",
+      whereAllTheData: "Where all the data lives",
+      clickHouse: "ClickHouse",
+      duckDB: "DuckDB",
+      apacheIceberg: "Apache Iceberg",
+      deltaLake: "Delta Lake",
+      snowflake: "Snowflake",
+      bigQuery: "BigQuery",
+      databricks: "Databricks",
+      amazonRedshift: "Amazon Redshift",
+      modelsJobsAndSchedules: "Models, jobs and schedules",
+      apacheAirflow: "Apache Airflow",
+      dagster: "Dagster",
+      prefect: "Prefect",
+      apacheSpark: "Apache Spark",
+      sQLMesh: "SQLMesh",
+      dbtCloud: "dbt Cloud",
+      testsLineageCataloguesAnd: "Tests, lineage, catalogues and access",
+      greatExpectations: "Great Expectations",
+      soda: "Soda",
+      openLineage: "OpenLineage",
+      dataHub: "DataHub",
+      monteCarlo: "Monte Carlo",
+      unityCatalog: "Unity Catalog",
+      dashboardsAndAnalyticsInside: "Dashboards and analytics inside your product",
+      apacheSuperset: "Apache Superset",
+      cube: "Cube",
+      looker: "Looker",
+      powerBI: "Power BI",
+      tableau: "Tableau",
+      embeddingsFeaturesLabelsAnd: "Embeddings, features, labels and experiments",
+      pgvector: "pgvector",
+      weaviate: "Weaviate",
+      feast: "Feast",
+      mLflow: "MLflow",
+      labelStudio: "Label Studio",
+      unstructured: "Unstructured",
+      pinecone: "Pinecone",
+      weightsBiases: "Weights & Biases",
+      whereItRunsAnd: "Where it runs and how it is deployed",
+      aWS: "AWS",
+      googleCloud: "Google Cloud",
+      azure: "Azure",
+      terraform: "Terraform",
+      docker: "Docker",
+      kubernetes: "Kubernetes",
+      gitHubActions: "GitHub Actions",
     },
     feature: {
       howWeWork: "How we work",
@@ -214,29 +295,6 @@ export const content = {
   },
 } as const satisfies PageContent;
 
-/** The technologies, behind a link in What we do. */
-const stack = {
-  lead: "Which tools do we use?",
-  name: "Our data engineering stack",
-  text: "Open source where it fits, managed services where they save you time. We build on what you already run where we can.",
-  groups: [
-    { name: "Collect and store", areas: [
-      { name: "Collect and ingest", text: "Connectors, tracking and change data capture", tools: ["Airbyte", "Debezium", "RudderStack", "Singer", "Fivetran", "Segment", "AWS DMS"] },
-      { name: "Streaming", text: "Live data, events and real-time processing", tools: ["Apache Kafka", "Apache Flink", "Spark Structured Streaming", "Redpanda", "Confluent Cloud", "Amazon Kinesis", "Google Pub/Sub"] },
-      { name: "Warehouses and lakehouses", text: "Where all the data lives", tools: ["PostgreSQL", "ClickHouse", "DuckDB", "Apache Iceberg", "Delta Lake", "Snowflake", "BigQuery", "Databricks", "Amazon Redshift"] },
-    ] },
-    { name: "Prepare and check", areas: [
-      { name: "Transform and orchestrate", text: "Models, jobs and schedules", tools: ["dbt", "Apache Airflow", "Dagster", "Prefect", "Apache Spark", "SQLMesh", "dbt Cloud"] },
-      { name: "Quality and governance", text: "Tests, lineage, catalogues and access", tools: ["Great Expectations", "Soda", "OpenLineage", "DataHub", "Monte Carlo", "Unity Catalog"] },
-    ] },
-    { name: "Use and run", areas: [
-      { name: "Analytics and BI", text: "Dashboards and analytics inside your product", tools: ["Metabase", "Apache Superset", "Cube", "PostHog", "Looker", "Power BI", "Tableau"] },
-      { name: "Data for AI and ML", text: "Embeddings, features, labels and experiments", tools: ["pgvector", "Weaviate", "Feast", "MLflow", "Label Studio", "Unstructured", "Pinecone", "Weights & Biases"] },
-      { name: "Cloud and infrastructure", text: "Where it runs and how it is deployed", tools: ["AWS", "Google Cloud", "Azure", "Terraform", "Docker", "Kubernetes", "GitHub Actions"] },
-    ] },
-  ],
-} as const satisfies ToolStackContent;
-
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
@@ -329,5 +387,4 @@ export const offer = {
     { lead: "Building the AI feature too?", name: "AI engineering", to: "ai-engineering" },
     { lead: "Need the product around it?", name: "Product and software engineering", to: "product-engineering" },
   ],
-  stack,
 } as const satisfies StartupOfferContent;

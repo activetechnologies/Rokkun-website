@@ -36,20 +36,6 @@ function Gap() {
   );
 }
 
-/** The layers of Rokkun ONICX™ in a drawer behind a link in What we do. */
-function Stack() {
-  const s = c.stack;
-  return (
-    <Onicx link={s.rokkunONICX} title={s.theWorkBuiltOn} key4={[['built', s.builtInThePilot], ['before', s.alreadyInPlace], ['start', s.startedHere], ['later', s.comesInRunAnd]]}
-        outcome={[s.outcomeLayer, s.comesInRunAnd, 'later']}
-        groups={[
-          { name: s.theWork, stage: c.top.putAIToWork, plates: [[s.decisionLayer, s.bestMethodPerStep, 'built'], [s.agentsAndWorkflows, s.whoDoesWhichStep, 'built'], [s.applications, s.wherePeopleUseAI, 'built']] },
-          { name: s.foundation, stage: s.getAIReady, plates: [[s.contextAndKnowledge, s.documentsAndRules, 'before'], [s.dataAndOntology, s.oneGovernedPlatform, 'before'], [s.integrations, s.cRMERPFilesAPIs, 'before']] },
-        ]}
-        rails={{ name: s.threeRails, plates: [[s.govern, s.comesAtScale, 'later'], [s.assure, s.startedInThePilot, 'start'], [s.run, s.startedInThePilot, 'start']] }} />
-  );
-}
-
 function OfferSection() {
   const b = c.build;
   const o = c.offer;
@@ -92,7 +78,6 @@ function OfferSection() {
       <div className="pk-tx ph-lk">
         <p><b>{b.modelNeutral}</b> <LinkedText text={b.weWorkWithOpenAI} /></p>
         <p>{b.dataCantLeaveYour}<br /><Go to={href('private-and-sovereign-ai')}>{b.privateAndSovereignAI}</Go></p>
-        <div>{c.stack.whereDoesItSit}<br /><Stack /></div>
       </div>
     </Section>
   );
@@ -121,6 +106,22 @@ function Flow() {
       <p className="pk-tx"><b>{workflowNote[0]}</b> {workflowNote[1]}</p>
       <ul className="pk-ul ph-rm">{[[f.rules, f.whereTheDecisionIs], [f.models, f.whereTheInputIs], [f.agents, f.onlyWhereTheNext]].map(([k, t]) => <li key={k}><span><b>{k}</b> {t}</span></li>)}</ul>
       <p className="pk-tx">{f.everyBuildStartsFrom2}</p>
+    </Section>
+  );
+}
+
+function Stack() {
+  const s = c.stack;
+  return (
+    <Section id="stack">
+      <Head eyebrow={s.rokkunONICX} title={s.theWorkBuiltOn} lead={s.theDecisionLayerAgents} />
+      <Onicx small key4={[['built', s.builtInThePilot], ['before', s.alreadyInPlace], ['start', s.startedHere], ['later', s.comesInRunAnd]]}
+        outcome={[s.outcomeLayer, s.comesInRunAnd, 'later']}
+        groups={[
+          { name: s.theWork, stage: c.top.putAIToWork, plates: [[s.decisionLayer, s.bestMethodPerStep, 'built'], [s.agentsAndWorkflows, s.whoDoesWhichStep, 'built'], [s.applications, s.wherePeopleUseAI, 'built']] },
+          { name: s.foundation, stage: s.getAIReady, plates: [[s.contextAndKnowledge, s.documentsAndRules, 'before'], [s.dataAndOntology, s.oneGovernedPlatform, 'before'], [s.integrations, s.cRMERPFilesAPIs, 'before']] },
+        ]}
+        rails={{ name: s.threeRails, plates: [[s.govern, s.comesAtScale, 'later'], [s.assure, s.startedInThePilot, 'start'], [s.run, s.startedInThePilot, 'start']] }} />
     </Section>
   );
 }
@@ -228,7 +229,7 @@ function Proof() {
 
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
-  ['gap', c.gap.whyPilotsStall], ['move', moveWords.eyebrow], ['offer', c.build.whatWeDo], ['flow', c.flow.design], ['loop', c.loop.goLive], ['prove', c.prove.proveAndDecide], ['proof', c.proof.caseStudies], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+  ['gap', c.gap.whyPilotsStall], ['move', moveWords.eyebrow], ['offer', c.build.whatWeDo], ['flow', c.flow.design], ['stack', c.stack.rokkunONICX], ['loop', c.loop.goLive], ['prove', c.prove.proveAndDecide], ['proof', c.proof.caseStudies], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
 ] as const;
 
 export function PhonePage() {
@@ -240,6 +241,7 @@ export function PhonePage() {
       <MoveCard place={movePlace} />
       <OfferSection />
       <Flow />
+      <Stack />
       <Loop />
       <Prove />
       <Proof />
