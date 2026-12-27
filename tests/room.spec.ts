@@ -63,3 +63,26 @@ for (const [name, width, height] of [['phone', 390, 844], ['tablet', 768, 1024]]
     });
   });
 }
+
+test('What we do on the startup pages: the sample card stands clear of "You get"', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const close: string[] = [];
+  for (const name of ['product-and-software-engineering', 'ai-engineering', 'data-engineering', 'devops-and-cloud-engineering', 'cybersecurity-and-ai-security', 'qa-engineering', 'remote-engineering-teams', 'forward-deployment-engineering']) {
+    await page.goto(`/tech-startups/${name}`);
+    for (const id of [1, 2, 3]) {
+      await page.locator(`#offer-${id}`).click();
+      const panel = page.locator(`#offer-panel-${id}`);
+      await expect(panel).toBeVisible();
+      const gap = await panel.evaluate((p) => p.querySelector('dl')!.getBoundingClientRect().top - p.querySelector('.sts')!.getBoundingClientRect().bottom);
+      if (gap < 12) close.push(`${name}, tab ${id}: ${Math.round(gap)}px`);
+    }
+  }
+  expect(close).toEqual([]);
+});
+
+test('AI strategy on a phone: all five leaders stand in the row', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/ai-transformation/ai-strategy');
+  const row = page.locator('.ph-ld > .pk-ts');
+  expect(await row.evaluate((x) => x.scrollWidth - x.clientWidth)).toBeLessThanOrEqual(0);
+});
