@@ -9,11 +9,12 @@ import { cases } from '../src/content/pages/case-studies';
 import { content as story } from '../src/content/pages/our-story';
 import { find, solutions } from '../src/content/site/find-page';
 import { company, facts } from '../src/content/site/company';
+import { prices } from '../src/content/site/prices';
 import { industries, industryRoute } from '../src/content/site/industries';
 import { kindOf } from '../src/config/page-kind';
 import { routeById, routes } from '../src/config/routes';
 import { deskmate, type Env } from './deskmate';
-import { convert, currencyFor, localGuide, type Currency } from './prices';
+import { convert, convertSaved, currencyFor, localGuide, type Currency } from './prices';
 import { firstOf, openIndex, search, textsOf, words, type Found } from './search';
 
 const has = (words: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${words})(?![\\p{L}\\p{N}])`, 'iu').test(text);
@@ -83,6 +84,9 @@ export async function pagesFor(text: string, env: Env, country: string, typing =
 
 const { people } = story.sections;
 const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.teamSize.value} engineers and project managers. ${people.founderAndChiefExecutive}: ${people.akshayAgarwal}. Offices: Bengaluru, India (headquarters), London, United Kingdom, and Fremont, California, United States. Phone ${company.phoneDisplay}.`;
+/** What we charge, in the visitor's currency. A question about money brings it to Claude, as a section of the page that explains it. */
+const MONEY = `${COST}|pay|paid|billing|billed|bills?|invoices?|retainers?|hourly|per hour|an hour|minimum|smallest|small project|day rate`;
+const ourPrices = (currency: Currency) => prices.lines.map((l) => convertSaved(l, currency)).join(' ');
 /** Every number with its currency and unit, so that ₹4 lakh is not taken for the 4 of "four steps". 25,000 and 25000 are one. */
 const numbers = (t: string) => [...t.matchAll(/(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)\s?(lakh|crore|million|%)?/g)].map((m) => `${m[1] ?? ''}${Number(m[2].replace(/,/g, ''))}${m[3] ?? ''}`);
 /** One line or less was asked for (Akshay, 27 Dec 2026); this is the most a phone shows in three. */
@@ -92,8 +96,8 @@ const SENT = 8, LINE = 130;
 function savedAnswer(x: unknown, currency: Currency) {
   const { says, page } = (x && typeof x === 'object' ? x : {}) as { says?: unknown; page?: unknown };
   if (typeof says !== 'string' || !says) return null;
-  const said = convert(says, currency), [path, at] = String(page).split('#'), id = routes.find((r) => r.path === path && r.status === 'live')?.id;
-  return { says: said === says || /\babout\s+₹/i.test(says) ? said : convert(says.replace('₹', 'about ₹'), currency), id, at };
+  const [path, at] = String(page).split('#');
+  return { says: convertSaved(says, currency), id: routes.find((r) => r.path === path && r.status === 'live')?.id, at };
 }
 
 /** `check`: one of our own test questions (tools/checks/ask-guide.ts), which Deskmate must not keep. */
@@ -106,8 +110,10 @@ export async function answer(text: string, env: Env, country: string, check = fa
   const count = new Map<string, number>(), few = [...found.slice(0, 3), ...ours.filter((f) => found.indexOf(f) < 0 || found.indexOf(f) > 2), ...found.slice(3).filter((f) => !ours.includes(f))].filter((f) => { const n = (count.get(f.page) ?? 0) + 1; count.set(f.page, n); return n <= 3; }).slice(0, SENT + 5);
   let sections: { f: Found; words: string }[] = [];
   try { sections = (await textsOf(env.ASSETS, few)).map((t, i) => ({ f: few[i], words: t })); } catch (e) { console.error('search texts', (e as Error).message); }
-  const rupees = sections.some((s) => s.words.includes('₹')) && currency !== 'INR';
-  sections = sections.filter((s) => !local || !s.words.includes('₹')).slice(0, SENT - 1).map((s) => ({ ...s, words: convert(s.words, currency) }));
+  const money = has(MONEY, text), rupees = sections.some((s) => s.words.includes('₹')) && currency !== 'INR';
+  sections = sections.filter((s) => !local || !s.words.includes('₹')).slice(0, SENT - (money ? 2 : 1)).map((s) => ({ ...s, words: convert(s.words, currency) }));
+  const [priced, part] = prices.page.split('#');
+  if (money) sections.push({ f: { page: routes.find((r) => r.path === priced)!.id, at: part, head: 'What Rokkun charges', score: 0, share: 0, n: -1, part: 0 }, words: ourPrices(currency) });
   sections.push({ f: { page: list.includes('contact') ? 'contact' : 'our-story', at: '', head: 'Company facts', score: 0, share: 0, n: -1, part: 0 }, words: FACTS }); // a section, so that Claude names it as its source
 
   const r = await deskmate(env, 'answer', {
@@ -119,8 +125,12 @@ export async function answer(text: string, env: Env, country: string, check = fa
 
   const o = r.body, used = (Array.isArray(o.sources) ? o.sources : []).map((n) => sections[Number(n) - 1]).filter(Boolean);
   const said = typeof o.answer === 'string' ? o.answer.replace(/\s+/g, ' ').trim() : '';
-  const known = new Set(numbers([FACTS, text, ...used.map((s) => s.words)].join('\n')));
-  const sound = !!said && said.length <= LINE && numbers(said).every((n) => known.has(n));
+  const holds = (...s: string[]) => { const known = new Set(numbers([FACTS, text, ...s].join('\n'))); return numbers(said).every((n) => known.has(n)); };
+  let sound = !!said && said.length <= LINE && holds(...used.map((s) => s.words));
+  if (said && !sound && said.length <= LINE) { // Claude sometimes names the section beside the one it read: one that has every number of the answer is the source
+    const real = sections.find((s) => holds(s.words));
+    if (real) { used.unshift(real); sound = true; }
+  }
   if (said && !sound) console.error('guide: the answer is too long, or a number in it stands in none of the sections');
 
   const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job', from: used.map((s) => s.f.page) }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));
