@@ -30,8 +30,8 @@ for (const { name, width, height } of widths) {
   });
 }
 
-for (const width of [320, 360, 390]) {
-  test(`the chapter bar at ${width}px: its button ends inside the bar`, async ({ page }) => {
+for (const width of [320, 344, 360, 375, 390, 430]) {
+  test(`the chapter bar at ${width}px: its button stands 8px from the end`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     for (const path of ['/careers', '/about/our-story', '/ai-transformation/ai-strategy', '/tech-startups/ai-engineering']) {
       await page.goto(path);
@@ -39,7 +39,7 @@ for (const width of [320, 360, 390]) {
       const bar = page.locator(':is(.abd,.pk-dock,.dk).on').first();
       await expect(bar).toBeVisible();
       const room = await bar.evaluate((x) => x.getBoundingClientRect().right - x.querySelector('.btn')!.getBoundingClientRect().right);
-      expect(room, path).toBeGreaterThanOrEqual(2);
+      expect(room, path).toBeGreaterThanOrEqual(7.5);
     }
   });
 }
