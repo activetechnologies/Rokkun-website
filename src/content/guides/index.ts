@@ -4,6 +4,7 @@ import { guide as plc } from './digital-twin-existing-plc-data';
 import { guide as uk } from './digital-twin-uk-manufacturers';
 import { guide as costIndia } from './ai-implementation-cost-india';
 import { guide as australia } from './ai-consulting-australia';
+import { guide as gulf } from './ai-consulting-uae-saudi-arabia-oman';
 import { guide as pilots } from './ai-pilots-to-production';
 import { guide as twinTypes } from './digital-twin-in-manufacturing';
 import { guide as maintenance } from './predictive-maintenance-in-manufacturing';
@@ -17,6 +18,7 @@ export const guides: Record<string, GuideContent> = {
   'digital-twin-uk-manufacturers': uk,
   'ai-implementation-cost-india': costIndia,
   'ai-consulting-australia': australia,
+  'ai-consulting-uae-saudi-arabia-oman': gulf,
   'ai-pilots-to-production': pilots,
   'digital-twin-in-manufacturing': twinTypes,
   'predictive-maintenance-in-manufacturing': maintenance,
@@ -61,7 +63,7 @@ export const overview = {
   },
   topics: [{ id: 'twins', name: 'Digital twins' }, { id: 'factory', name: 'AI in factories' }, { id: 'business', name: 'AI for business' }, { id: 'teams', name: 'Engineering teams' }],
   tools: [{ id: 'calc', name: 'Payback calculator' }, { id: 'check', name: 'Checklist with a result' }],
-  countries: [{ id: 'in', name: 'India' }, { id: 'uk', name: 'United Kingdom' }, { id: 'au', name: 'Australia' }],
+  countries: [{ id: 'in', name: 'India' }, { id: 'uk', name: 'United Kingdom' }, { id: 'au', name: 'Australia' }, { id: 'ae', name: 'United Arab Emirates' }],
   items: [
     { slug: 'digital-twin-cost', topic: 'twins', country: 'in', peek: 'price', title: 'How much does a digital twin cost?', text: 'Price ranges in India, what each line of a quote pays for, and when you do not need one.', has: 'Payback calculator' },
     { slug: 'ai-implementation-cost-india', topic: 'business', country: 'in', peek: 'price', title: 'AI implementation cost in India', text: 'Price ranges by size of project, monthly running costs, and why quotes differ.', has: 'Payback calculator' },
@@ -73,6 +75,7 @@ export const overview = {
     { slug: 'rag-vs-fine-tuning', topic: 'business', country: 'in', peek: 'compare', title: 'RAG or fine-tuning', text: 'Which problem each one solves, what they cost, and how to repair bad answers.', has: 'Readiness check' },
     { slug: 'predictive-maintenance-in-manufacturing', topic: 'factory', country: 'in', peek: 'sensors', title: 'Predictive maintenance in manufacturing', text: 'Which machines suit it, which sensor sees which fault, and what it costs.', has: 'Payback calculator' },
     { slug: 'ai-consulting-australia', topic: 'business', country: 'au', peek: 'price', title: 'AI consulting for mid-sized companies in Australia', text: 'Prices in Australian dollars, the new privacy rule, and how to choose a consultant.', has: 'Payback calculator' },
+    { slug: 'ai-consulting-uae-saudi-arabia-oman', topic: 'business', country: 'ae', peek: 'price', title: 'AI consulting in the UAE, Saudi Arabia and Oman', text: 'Prices in dirhams, where your data may go, and what differs between Dubai, Abu Dhabi, Riyadh and Muscat.', has: 'Payback calculator' },
     { slug: 'ai-in-manufacturing', topic: 'factory', country: 'in', peek: 'uses', title: 'AI in manufacturing', text: 'Eight uses, the data each one needs, prices, and how to choose the first.', has: 'First project check' },
     { slug: 'forward-deployed-engineer', topic: 'teams', country: 'in', peek: 'week', title: 'What does a forward deployed engineer do?', text: 'The role, salaries in India, and when a startup should hire one.', has: 'Founder’s check' },
   ] satisfies GuideCard[] as GuideCard[],
