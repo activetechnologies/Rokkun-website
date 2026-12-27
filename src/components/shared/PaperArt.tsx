@@ -4,6 +4,13 @@ import type { ReactNode } from 'react';
 const steps = [0, 1, 2, 3, 4];
 /** One picture per paper, 240 x 140. Classes: w white face, b blue key element, d dashed line, l white line. */
 const art: Record<string, ReactNode> = {
+  // the camera's view of a tool in five zones, one of which needs attention
+  'camera-ai': (
+    <>
+      {steps.map((i) => <rect key={i} className={i === 3 ? 'b' : 'w'} x={38 + i * 34} y="34" width="28" height="74" />)}
+      <path d="M14 36V12h26M200 12h26v24M226 106v24h-26M40 130H14v-24" /><path className="d" d="M4 71h232" />
+    </>
+  ),
   // one program reaches every tool
   'beyond-tool-calling': (
     <>
