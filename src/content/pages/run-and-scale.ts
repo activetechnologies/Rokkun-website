@@ -502,8 +502,8 @@ export const content = {
     contact: {
       yourNextStep: "Your next step",
       whereWillAIPay: "Where will AI pay back next?",
-      everyScaledUseCase: "Bring us the next process, and we'll set its baseline and measure the return the same way.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      everyScaledUseCase: "Bring us the next process. We set its baseline and measure the return.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     offer: {
       takeAIFromOne: "Take AI from one team to many, and keep it safe as it grows.",

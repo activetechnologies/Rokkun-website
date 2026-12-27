@@ -247,7 +247,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,-392],
     "faq": [96,96,94,131],
-    "contact": [96,96,183,187]
+    "contact": [96,96,184,201]
   },
   "/ai-transformation/ai-strategy phone": {
     "top": [0,0,288,257],
@@ -317,7 +317,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,128],
-    "contact": [96,96,169,173]
+    "contact": [96,96,184,201]
   },
   "/ai-transformation/prepare-your-data-and-systems phone": {
     "top": [0,0,265,234],
@@ -3025,7 +3025,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
-    "contact": [96,96,169,173]
+    "contact": [96,96,184,201]
   },
   "/tech-startups/ai-engineering phone": {
     "top": [72,92,257,293],
@@ -3103,7 +3103,7 @@
     "paper": [96,96,135,138],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
-    "contact": [96,96,169,173]
+    "contact": [96,96,184,201]
   },
   "/tech-startups/data-engineering phone": {
     "top": [72,92,257,293],
@@ -3142,7 +3142,7 @@
     "cases": [96,96,94,113],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
-    "contact": [96,96,169,173]
+    "contact": [96,96,184,201]
   },
   "/tech-startups/devops-and-cloud-engineering phone": {
     "top": [72,92,257,293],
@@ -3178,7 +3178,7 @@
     "feature": [96,96,94,98],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
-    "contact": [96,96,176,181]
+    "contact": [96,96,184,201]
   },
   "/tech-startups/forward-deployment-engineering phone": {
     "top": [72,92,257,293],
@@ -3256,7 +3256,7 @@
     "cases": [96,96,94,113],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
-    "contact": [96,96,176,181]
+    "contact": [96,96,184,201]
   },
   "/tech-startups/qa-engineering phone": {
     "top": [72,92,257,293],

@@ -331,9 +331,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsTheAI: "Bring us the AI use case your data keeps holding back.",
-      wellMapTheData: "We'll map the data and systems it needs, show you what to fix first, and tell you how readiness will be confirmed.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsTheAI: "Bring us the use case your data holds back.",
+      wellMapTheData: "We show you which data and systems to fix first.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
   },
 } as const satisfies PageContent;

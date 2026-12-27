@@ -471,8 +471,8 @@ export const content = {
     contact: {
       yourNextStep: "Your next step",
       bringUsTheSystem: "Bring us the system everyone's afraid to touch.",
-      wellTellYouWhat: "We'll tell you what it does, what it's costing you, and which of the four options fits. We can start within 2 weeks of sign-off.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      wellTellYouWhat: "We tell you what it costs you today and which option fits.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

@@ -283,9 +283,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsYourSources: "Bring us your sources and the question you cannot answer yet.",
-      aDataSpecialistWill: "A data specialist will tell you what it would take, what we'd connect first and what it would cost to run. If a spreadsheet will do for now, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsYourSources: "Which question should your data answer?",
+      aDataSpecialistWill: "A data specialist tells you what to connect first and what it costs to run.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",
