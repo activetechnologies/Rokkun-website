@@ -45,6 +45,10 @@ for (const path of ['/industries', '/industries/healthcare', '/about/how-we-work
 for (const [path, parts] of Object.entries(PAGES)) for (const [width, height, loaded] of [[667, 325, false], [744, 340, false], [874, 334, true], [874, 402, false]] as const) test(`${path}, ${width} by ${height}${loaded ? ', opened sideways' : ''}: every part fits under the header and every choice shows all of its words`, async ({ browser }) => {
   const context = await browser.newContext({ ...phone, viewport: loaded ? { width, height } : upright }), page = await context.newPage();
   await open(page, path); if (!loaded) await page.setViewportSize({ width, height }); await turned(page);
+  if (path !== '/contact') { /* there the form stands under the headline */
+    const button = (await page.locator('#main>section').first().locator('.btn').first().boundingBox())!;
+    expect(button.y + button.height, 'the button of the banner').toBeLessThanOrEqual(height);
+  }
   for (const [part, names] of parts) {
     const box = page.locator(`#main ${part}`).first(); await expect(box, part).toHaveCount(1);
     const choices = names === 'shadow' ? box.locator('.nm button') : names?.startsWith('page:') ? page.locator(names.slice(5)) : names ? box.locator(names) : null, count = choices ? await choices.count() : 1;

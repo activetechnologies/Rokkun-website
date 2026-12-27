@@ -18,6 +18,7 @@
 #main#main#main :is(.hero,.ab-hero,.gd-hero) :is(h1,.st-lead,.lead,.ab-lead){max-width:none!important}
 #main#main#main :is(.hero,.ab-hero,.gd-hero) h1{margin-top:clamp(8px,calc(20vh - 56px),24px)!important;font-size:clamp(44px,14.5vh,60px)!important;line-height:1.02!important}
 #main#main#main :is(.hero,.ab-hero,.gd-hero) :is(.st-lead,.lead,.ab-lead){margin:12px 0 0!important;font-size:18px!important;line-height:1.4!important}
+#main#main#main#main#main#main .hero .lead{margin-bottom:0!important}
 #main#main#main :is(.ab-hb,.hbtns){margin:0!important}
 #main#main#main :is(.hero,.ab-hero,.gd-hero) .btn{margin-top:clamp(12px,5vh,24px)!important}
 
