@@ -40,6 +40,16 @@ export type StartupOfferContent = {
   note: { strong: string; text: string };
   /** `to` is a route id, or a section of the same page ("#design"). */
   links: readonly { lead: string; name: string; to: string }[];
+  /** The technologies, behind a link beside the two ways on. */
+  stack?: ToolStackContent;
+};
+
+/** The technologies of a page, in named groups (components/shared/ToolStack.tsx). */
+export type ToolStackContent = {
+  lead: string;
+  name: string;
+  text: string;
+  groups: readonly { name: string; areas: readonly { name: string; text: string; tools: readonly string[] }[] }[];
 };
 
 /** A question of a page's FAQ. `to` is a route id, or a section of the same page ("#grow"). */

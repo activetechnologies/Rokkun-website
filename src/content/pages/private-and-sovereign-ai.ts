@@ -358,9 +358,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsOneAI: "Bring us one AI use case and the data it needs.",
-      wellTellYouWhich: "We'll tell you which setup it needs, what it would cost to run and how long it would take. If secure cloud AI is enough, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsOneAI: "Bring us one use case and its data.",
+      wellTellYouWhich: "We tell you which setup it needs and what it costs to run.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

@@ -3,13 +3,11 @@ import Top from './mobile/Top';
 import Problem from './mobile/Problem';
 import Offer from './sections/Offer';
 import Attack from './mobile/Attack';
-import Exposure from './mobile/Exposure';
 import Redteam from './mobile/Redteam';
-import Trust from './mobile/Trust';
-import Tech from './mobile/Tech';
 import Feature from './mobile/Feature';
 import Cases from './mobile/Cases';
 import Paper from './sections/Paper';
+import Proof from './sections/Proof';
 import Rokkun from './mobile/Rokkun';
 import Faq from './Faq';
 import Contact from './mobile/Contact';
@@ -24,10 +22,8 @@ export function MobilePart0() {
       <Problem />
       <Offer v="m" />
       <Attack />
-      <Exposure />
       <Redteam />
-      <Trust />
-      <Tech />
+      <Proof v="m" />
       <Feature />
       <Cases />
       <Paper v="m" />

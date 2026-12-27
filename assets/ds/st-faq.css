@@ -105,3 +105,5 @@
 }
 @media (min-width:981px){.faq-d{display:none}}
 @media (prefers-reduced-motion:reduce){:is(.faq,.faq-d):not(#_) *,:is(.faq,.faq-d):not(#_) ::before,:is(.faq,.faq-d):not(#_) ::after{transition:none}}
+/* the link under the list answers a finger on 44px (st-tap.css holds the same for every other small link) */
+@media (max-width:980px){.faq .faq-go{position:relative}.faq .faq-go::after{content:"";position:absolute;inset:min(0px,calc((100% - 44px)/2)) 0}}

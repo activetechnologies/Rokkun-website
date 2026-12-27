@@ -3,11 +3,15 @@
    It uses the same server steps as the contact form (docs/CONTACT-FORM.md). Behaviour: assets/ds/st-ask.js. Styles: assets/ds/st-ask.css. */
 import { enquiry as w } from '@/content/pages/guides';
 import Arrow from '@/components/pages/contact/single/Arrow';
+import { papers } from '@/content/pages/white-papers';
 import { href } from '@/lib/href';
 import { CountryList, PhoneCode } from './Phone';
 
 /** For the element with the id gdEnq that holds the form: the words of the script, with the page's name for the last line of the email. */
-export const askData = (need: string, from: string) => ({ id: 'gdEnq', 'data-need': need, 'data-words': JSON.stringify({ ...w.script, from, careers: href('careers') }) });
+export const askData = (need: string, from: string, page = '') => {
+  const paper = papers.find((p) => p.pages.includes(page)); // one page to read after sending: the white paper of this page
+  return { id: 'gdEnq', 'data-need': need, 'data-words': JSON.stringify({ ...w.script, from, careers: href('careers'), read: paper && { lead: w.read, name: paper.title, href: href('white-papers', paper.id) } }) };
+};
 export const fromPage = (title: string) => w.fromPage.replace('{title}', title);
 
 export default function AskForm({ question, example }: { question: string; example: string }) {

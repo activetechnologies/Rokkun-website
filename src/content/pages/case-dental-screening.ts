@@ -12,7 +12,7 @@ export const content = {
       line1: 'From a phone photo',
       line2: 'to a dental check.',
       lead: 'A dental care startup had the idea and no usable data. We built the data, the model and the product.',
-      button: 'Discuss your product',
+      button: 'Discuss your project',
     },
     facts: {
       client: 'Client',
@@ -77,7 +77,7 @@ export const content = {
       eyebrow: 'Your next step',
       title: 'What does your first release need to prove?',
       text: 'Show us what you have: an idea, a dataset or half a product. We will tell you what to build first.',
-      button: 'Discuss your product',
+      button: 'Discuss your project',
     },
   },
 } satisfies PageContent;

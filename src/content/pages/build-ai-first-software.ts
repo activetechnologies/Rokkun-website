@@ -29,7 +29,7 @@ export const content = {
       softwareThatFits: "Software that fits",
       howYouWork: "how you work.",
       webMobileAndEnterprise: "Web, mobile and enterprise apps, built faster with AI and ready for the AI you add next.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       aI: "AI",
       approve: "Approve",
     },
@@ -365,9 +365,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsTheTool: "Bring us the tool, app or system you need built.",
-      wellTellYouWhat: "We'll tell you what it takes, how AI fits in, and whether to build, buy or connect. We can start within 2 weeks of sign-off.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsTheTool: "Tell us what you need built.",
+      wellTellYouWhat: "We tell you what it takes. We can start within 2 weeks of sign-off.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

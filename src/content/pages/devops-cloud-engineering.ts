@@ -275,9 +275,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsYourSetup: "Bring us your setup and the release you are worried about.",
-      aCloudSpecialistWill: "A cloud specialist will tell you what it would take, what we'd fix first and what it would cost to run. If your current setup will do for now, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsYourSetup: "Bring us the release you are worried about.",
+      aCloudSpecialistWill: "A cloud specialist tells you what to fix first and what it costs to run.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

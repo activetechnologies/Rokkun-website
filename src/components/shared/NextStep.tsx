@@ -10,7 +10,7 @@ export default function NextStep({ page, eyebrow, title, lead, note, children }:
   const route = routeById(page), ask = askOn(route);
   if (!ask) throw new Error(`No question for ${page} in src/content/site/ask.ts`);
   return (
-    <div className="wrap card nxc gd-enq" data-rv="" {...askData(ask.need, fromPage(route.title))}>
+    <div className="wrap card nxc gd-enq" data-rv="" {...askData(ask.need, fromPage(route.title), page)}>
       <div className="gd-enq-h">
         <p className="eb">{eyebrow}</p>
         <h2 id="gdEnqT">{title}</h2>
