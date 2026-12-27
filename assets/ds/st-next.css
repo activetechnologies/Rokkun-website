@@ -19,65 +19,6 @@ html body :is(.nxp,.nxp-pop) small:not(#_){display:block;width:auto;font:400 13p
 html body .nxp b:not(#_){display:block;font:500 16px/1.3 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2;text-wrap:balance}
 html body :is(.nxp,.nxp-pop li) i:not(#_){flex:none;display:grid;place-items:center;width:28px;height:28px;background:#EAF0FF;color:#143DB2}
 :is(.nxp,.nxp-pop li) svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.nxp-f{margin:8px 0 24px}
-html body .nxp-f label:not(#_){display:block;margin:0 0 8px;font:500 16px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#172C50}
-/* one box: its edge runs around all of it, the arrow's square stands inside with the same room above, below and beside it (Akshay, 27 Dec 2026) */
-.nxp-i{position:relative;z-index:1;isolation:isolate}
-.nxp-i>div:first-child{display:flex;height:52px;box-sizing:border-box;border:1px solid #8590A4;background:#fff}
-.nxp-i>div:first-child:focus-within{border-color:#386AF8}
-html body .nxp-f input:not(#_){flex:1;min-width:0;height:100%;margin:0;padding:0 8px 0 16px;box-sizing:border-box;border:0;border-radius:0;outline:0;background:none;caret-color:#386AF8;font:400 16px/1.5 Inter,Arial,sans-serif;color:#172C50;-webkit-appearance:none;appearance:none}
-html body .nxp-f button:not(#_){flex:none;display:grid;place-items:center;width:50px;height:50px;margin:0;padding:6px;box-sizing:border-box;border:0;border-radius:0;background:linear-gradient(112deg,#1D4CD0,#3565F2) content-box content-box;color:#fff}
-.nxp-f button i{display:grid}
-.nxp-f svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-/* The light (st-next.js): it draws the edge of the field, circles the question while the AI reads, and runs down in front of the answer. From deep blue over bright blue to sky blue.
-   The glow is made of shadows and gradients, never of a blur filter: Safari cuts a blurred layer off at a hard edge. The dark colours: st-dark.css */
-.nxp-pop{--l1:#143DB2;--l2:#386AF8;--l3:#A9CBFF;--g1:rgba(20,61,178,.6);--g2:rgba(56,106,248,.5);--g3:rgba(169,203,255,.5)}
-.nxp-pop .nxp-lr{position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:none}
-.nxp-lr path{stroke:var(--l2);stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
-.nxp-i .nxp-lr path{stroke:url(#nxpL)}
-.nxp-lr stop{stop-color:var(--l1)}.nxp-lr stop:is(:nth-of-type(2),:nth-of-type(4)){stop-color:var(--l2)}.nxp-lr stop:nth-of-type(3){stop-color:var(--l3)}
-.nxp-lg{position:absolute;left:0;top:0;z-index:-1;width:132px;height:50px;opacity:0;pointer-events:none;offset-rotate:auto;offset-anchor:center;background:radial-gradient(closest-side,var(--g1),var(--g2) 32%,var(--g3) 62%,transparent)}
-.nxp-lh{position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;will-change:opacity;box-shadow:-7px 0 20px -2px var(--l1),0 0 22px var(--l2),7px 0 20px -2px var(--l3)}
-.nxp-le{position:absolute;inset:auto 0 0;z-index:3;height:2px;opacity:0;background:linear-gradient(90deg,var(--l1),var(--l2),var(--l3))}
-.nxp-ld{position:absolute;inset:auto -6px -22px;z-index:-1;height:64px;opacity:0;pointer-events:none;background:radial-gradient(closest-side,var(--g1),var(--g2) 32%,var(--g3) 62%,transparent)}
-html body .nxp-r p:not(#_){margin:12px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
-/* the one line that answers, over its link */
-html body .nxp-r .nxp-a:not(#_){font:500 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#172C50;text-wrap:pretty}
-html body .nxp-r a:not(#_){display:flex;align-items:center;gap:12px;min-height:60px;margin-top:12px;padding:10px 12px 10px 16px;box-sizing:border-box;background:#EAF0FF;text-decoration:none}
-html body .nxp-r b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
-html body .nxp-r i:not(#_){flex:none;display:grid;place-items:center;width:28px;height:28px;background:#fff;color:#143DB2}
-html body .nxp-r a small:not(#_){font-weight:500;color:#143DB2}
-html body .nxp-r a+a:not(#_){margin-top:8px}
-/* each question stands on a card with its answer, in the look of the site's swipe cards: the first on the edge of the field, the next at the edge of the screen, a line that follows (st-next.js) */
-/* the room above and below is for the light: the row cuts off what stands outside it */
-.nxp-cs{position:relative;display:flex;gap:8px;margin:-10px 0 -26px;padding:26px 0}
-.nxp-cs.many{margin-inline:calc(var(--side)*-1);padding-inline:var(--side);scroll-padding-inline:var(--side);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-.nxp-cs::-webkit-scrollbar{display:none}
-.nxp-c{position:relative;isolation:isolate;flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
-.nxp-c.busy{align-self:flex-start}
-.nxp-k{position:relative;height:100%;box-sizing:border-box;overflow:hidden;background:#fff;border:1px solid rgba(23,44,80,.12)}
-.many .nxp-c{width:86%}
-.nxp-cs:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
-.nxp-cs.nudge .nxp-c{animation:nxp-n 1.2s cubic-bezier(.22,1,.36,1) 1.1s}
-@keyframes nxp-n{45%{transform:translateX(-56px)}}
-html body .nxp-r .nxp-n:not(#_){height:2px;margin:16px 0 0;background:rgba(23,44,80,.12)}
-html body .nxp-r .nxp-n[hidden]:not(#_){display:none}
-html body .nxp-r .nxp-n i:not(#_){display:block;width:calc(100%/var(--n));height:100%;background:linear-gradient(90deg,#143DB2,#386AF8)}
-/* the answer on its own tint, to be read; under it the pages, in the blue of links, to be tapped */
-.nxp-t{padding:20px;background:#EAF0FF}
-.nxp-l{padding:16px 20px 0}
-html body .nxp-c p:not(#_){margin:0}
-/* the light says that the AI reads; the words are for a screen reader, and for those who asked for less motion */
-@media (prefers-reduced-motion:no-preference){html body .nxp-c.busy .nxp-q+p:not(#_){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-html body .nxp-c .nxp-q:not(#_){color:#3D4C68;overflow-wrap:anywhere}
-html body .nxp-c .nxp-t .nxp-q+p:not(#_){margin-top:8px}
-html body .nxp-c .nxp-l>p:not(#_){font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
-html body .nxp-c a:not(#_),html body .nxp-c a+a:not(#_){margin:0;padding:10px 0;background:none}
-html body .nxp-c a+a:not(#_){border-top:1px solid rgba(23,44,80,.12)}
-html body .nxp-c a i:not(#_){background:#EAF0FF}
-html body .nxp-c a b:not(#_){font:500 16px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
-html body .nxp-c a small:not(#_){font-weight:400;color:#4A5872}
-html body .nxp-f .nxp-all:not(#_){display:block;width:auto;height:auto;min-height:44px;padding:0;margin-top:8px;background:none;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2}
 .nxp-g+.nxp-g{margin-top:24px}
 html body .nxp-g>p:not(#_){margin:0;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
 html body .nxp-g ul:not(#_){margin:0;padding:0;list-style:none}
@@ -92,18 +33,4 @@ html body .nxp-g b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial
 .nxp-pop:not(#_) .rk-pop-h{padding-top:calc(20px + env(safe-area-inset-top))}
 .nxp-pop:not(#_) .rk-pop-b{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 }
-@media (max-width:980px) and (prefers-reduced-motion:reduce){.nxp,.nxp>div{transition:none}.nxp-cs.nudge .nxp-c{animation:none}}
-/* The arrow of everything that opens a drawer (components/shared/Up.tsx; docs/STYLE.md, "Accordions, drawers and taps"): up, in its pale square */
-html body .rk-up:not(#_){flex:none;position:relative;display:grid;place-items:center;align-self:center;justify-self:end;width:36px;height:36px;margin:0;border-radius:0;background:#EAF0FF;box-shadow:none;rotate:none}
-html body :is(.rk-up,.cr-cb .cr-arr):not(#_)::before{content:"";position:absolute;left:13px;top:15px;width:9px;height:9px;border:solid #143DB2;border-width:1.6px 0 0 1.6px;transform:rotate(45deg)}
-/* on a pale card the square is white; in the chapter bar it is smaller */
-html body .pk-pale .rk-up:not(#_){background:#fff}
-html body :is(.pk-dc,.nxp) .rk-up:not(#_){width:28px;height:28px}
-html body :is(.pk-dc,.nxp) .rk-up:not(#_)::before{left:9px;top:11px}
-/* the smallest phones: the bar has no room for it */
-@media (max-width:359px){html body .pk-dc .rk-up:not(#_){display:none}}
-@media (max-width:980px){html body .ab-lk:not(#_):has(.rk-up){display:inline-flex;align-items:center;gap:12px}html body .ab-lk:has(.rk-up)>b{display:none}
-html body .cr-cb .cr-arr:not(#_){background:#EAF0FF}html body .cr-cb .cr-arr svg{display:none}}
-/* The top edge of every drawer: one thin line in the site's blue (Akshay, 26 Dec 2026: it looks better with it) */
-@media (max-width:980px){html body :is(.rk-pop-p,.sh-p):not(#_)::after{content:"";position:absolute;z-index:3;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);pointer-events:none}}
-@media (max-width:640px){html body .ct-pick:not(#_)::after{content:"";position:absolute;z-index:3;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);pointer-events:none}}
+@media (max-width:980px) and (prefers-reduced-motion:reduce){.nxp,.nxp>div{transition:none}}

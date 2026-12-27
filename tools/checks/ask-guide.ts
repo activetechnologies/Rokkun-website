@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { routes } from '../../src/config/routes';
-import { pagesFor } from '../../worker/guide';
+import { pagesFor } from '../../worker/pages';
 import { questions } from './questions';
 
 const site = process.argv[2]?.replace(/\/$/, ''), out = path.resolve(import.meta.dirname, '../../out');
