@@ -58,7 +58,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'RAG and fine-tuning cost', title: 'What RAG and fine-tuning cost to build in India, compared',
-      lead: 'The ranges come from Indian price lists of 2026. Our own fixed-price projects [start at US$10,000](guide-software-development-rates), about ₹9.3 lakh. The model itself is the small part. Preparing documents or examples is the large one.',
+      lead: 'The ranges come from Indian price lists of 2026. Our own fixed-price projects [start at ₹10 lakh in India](guide-software-development-rates). The model itself is the small part. Preparing documents or examples is the large one.',
       unit: '₹ lakh', max: 25, ticks: [0, 5, 10, 15, 20, 25],
       rows: [
         { name: 'Good instructions with a few examples', text: 'No search and no training. Try this for a week before anything else.', price: '₹1.5 lakh to ₹4 lakh', from: 1.5, to: 4, source: 2 },
