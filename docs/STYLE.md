@@ -134,11 +134,12 @@ Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead
 | A tab, a question, a name in a list you pick from | 20 | 20 | a question 17, others 16 to 20 |
 | Lead line | 18 | 18 | 18 |
 | Sentences, list points, links, the section links under the header | 16 | 16 | 16 |
+| The label of a button | 16 | 16 | 16 |
 | Labels, notes, text in a graphic | 13 | 13 | 13 |
 | Eyebrow, capitals, weight 600, 2px letter spacing | 12 | 12 | 12 |
 | Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 (32 in a list of facts) and 13 |
 
-- **Same job, same size.** Every headline with an eyebrow above it is a section headline, also a second one inside a section, such as Rokkun ONICX™. Names in a row of columns are all 24. Key figures are 40, also in a graphic.
+- **Same job, same size.** Every headline with an eyebrow above it is a section headline, also a second one inside a section, such as Rokkun ONICX™. Names in a row of three or four columns are all 24, on every page and also in the steps of how we work; in five narrow columns, or on a card with its own picture, 20. Key figures are 40, also in a graphic; in the words of a case study beside its picture 36. Before you give a text a size, look up its job in the table and take that size; never copy a size from an older page. `ds/st-size.css` evens out the older pages, and `tests/sizes.spec.ts` checks every page (Akshay, 27 December 2026).
 - **Nothing in between**, and nothing under 12px. A page has ten sizes at most on a computer and nine on a phone. The footer keeps its own 14px links.
 
 ## Spacing
