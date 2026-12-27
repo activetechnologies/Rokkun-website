@@ -87,8 +87,9 @@ const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.t
 /** What we charge, in the visitor's currency. A question about money brings it to Claude, as a section of the page that explains it. */
 const MONEY = `${COST}|pay|paid|billing|billed|bills?|invoices?|retainers?|hourly|per hour|an hour|minimum|smallest|small project|day rate`;
 const ourPrices = (currency: Currency) => prices.lines.map((l) => convertSaved(l, currency)).join(' ');
-/** Every number with its currency and unit, so that ₹4 lakh is not taken for the 4 of "four steps". 25,000 and 25000 are one. */
-const numbers = (t: string) => [...t.matchAll(/(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)\s?(lakh|crore|million|%)?/g)].map((m) => `${m[1] ?? ''}${Number(m[2].replace(/,/g, ''))}${m[3] ?? ''}`);
+/** Every number with its currency and unit, so that ₹4 lakh is not taken for the 4 of "four steps". 25,000 and 25000 are one, and "₹3 to 8 lakh" is ₹3 lakh to ₹8 lakh. */
+const RANGE = /(₹|US\$|A\$|€|£|AED)\s?(\d[\d,]*(?:\.\d+)?)(\s(?:lakh|crore|million))?(\s?(?:to|–|-)\s?)(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)(\s(?:lakh|crore|million))?/g;
+const numbers = (t: string) => [...t.replace(RANGE, (_, c: string, a: string, u = '', to: string, d = c, b: string, v = '') => `${c}${a}${u || v} to ${d}${b}${v}`).matchAll(/(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)\s?(lakh|crore|million|%)?/g)].map((m) => `${m[1] ?? ''}${Number(m[2].replace(/,/g, ''))}${m[3] ?? ''}`);
 /** One line or less was asked for (Akshay, 27 Dec 2026); this is the most a phone shows in three. */
 const SENT = 8, LINE = 130;
 
@@ -129,9 +130,13 @@ export async function answer(text: string, env: Env, country: string, check = fa
   let sound = !!said && said.length <= LINE && holds(...used.map((s) => s.words));
   if (said && !sound && said.length <= LINE) { // Claude sometimes names the section beside the one it read: one that has every number of the answer is the source
     const real = sections.find((s) => holds(s.words));
-    if (real) { used.unshift(real); sound = true; }
+    if (real) used.unshift(real);
+    sound = !!real || holds(...sections.map((s) => s.words)); // or it joins two of them: the market's price and ours
   }
-  if (said && !sound) console.error('guide: the answer is too long, or a number in it stands in none of the sections');
+  const every = new Set(numbers([FACTS, text, ...sections.map((s) => s.words)].join('\n')));
+  const why = !said ? (o.gap === true ? 'nothing answers it' : 'Claude gave none') : said.length > LINE ? `too long: ${said.length}` : `a number that stands in no section: ${numbers(said).filter((n) => !every.has(n)).join(', ')}`;
+  if (said && !sound) console.error(`guide: no answer, ${why}`);
+  const told = check && !sound ? { why } : {}; // only for our own test questions
 
   const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job', from: used.map((s) => s.f.page) }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));
   if (local) picked.unshift({ id: local, at: '' }); // the prices of their own market
@@ -142,8 +147,8 @@ export async function answer(text: string, env: Env, country: string, check = fa
   const saved = away ? null : savedAnswer(o.saved, currency);
   if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id, at: saved.at }] : []), ...from, ...picked], 1) };
   // nothing answers it, and Deskmate has kept it for a person: only a page that is about it, else Get in touch. "Who are you" has no word of its own to doubt our list by
-  if (o.gap === true) return { ai: true, answer: '', pages: cards(question && words(text).length ? from : [...picked, ...from], question ? 1 : 4) };
+  if (o.gap === true) return { ai: true, ...told, answer: '', pages: cards(question && words(text).length ? from : [...picked, ...from], question ? 1 : 4) };
   // a question leads to the one page that answers it; a topic to every page that fits (Akshay, 27 Dec 2026)
   const pages = away ? [] : question ? cards(sound ? [...from, ...picked] : [...picked, ...from], 1) : cards([...picked, ...from], 4);
-  return { ai: true, answer: sound && !away ? said : '', pages };
+  return { ai: true, ...told, answer: sound && !away ? said : '', pages };
 }

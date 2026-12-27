@@ -192,34 +192,34 @@ test.describe('on a long page', () => {
   test('the next question: the field is empty at once, one question and its answer show at a time, and a swipe leads back', async ({ page }) => {
     await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
     await page.route('**/api/find', (r) => r.fulfill({ json: { pages: [{ path: '/industries', title: 'Industries', kind: 'Industry' }] } }));
-    await page.route('**/api/guide', (r) => { const { text } = r.request().postDataJSON(); return r.fulfill({ json: { ai: true, answer: `Answer to ${text}.`, pages: [{ path: '/contact', title: 'Contact us', kind: 'Rokkun' }] } }); });
-    const field = page.locator('#nxpQ'), cards = page.locator('.nxp-c'), row = page.locator('.nxp-cs');
-    /** The one card that stands in the middle of the screen, and how much of its neighbours shows. */
-    const seen = () => cards.evaluateAll((all) => all.map((c) => { const r = c.getBoundingClientRect(); return Math.round(Math.max(0, Math.min(innerWidth, r.right) - Math.max(0, r.left)) / r.width * 100); }));
-    const asks = async (q: string) => { await field.fill(q); await field.press('Enter'); await expect(cards.last().locator('.nxp-a')).toHaveText(`Answer to ${q}.`); };
+    await page.route('**/api/guide', (r) => { const { text } = r.request().postDataJSON(); return r.fulfill({ json: { ai: true, answer: `Answer to ${text}.`, pages: (text === 'two' ? [0, 1] : [0]).map((i) => ({ path: ['/contact', '/industries'][i], title: 'A page', kind: 'Rokkun' })) } }); });
+    const field = page.locator('#nxpQ'), cards = page.locator('.nxp-c'), row = page.locator('.nxp-cs'), line = page.locator('.nxp-n');
+    /** How far each card stands from the left edge of the field: 0 is the one that is read. */
+    const from = () => cards.evaluateAll((all) => all.map((c) => Math.round(c.getBoundingClientRect().left - document.querySelector('.nxp-f')!.getBoundingClientRect().left)));
+    const asks = async (q: string) => { await field.fill(q); await field.press('Enter'); await expect(cards.first().locator('.nxp-a')).toHaveText(`Answer to ${q}.`); };
     await asks('one');
     await expect(field, 'nothing to select or delete').toHaveValue('');
     await expect(field).toHaveAttribute('placeholder', 'Ask the next question');
     await expect(cards.locator('.nxp-q')).toHaveText('one');
-    await expect(page.locator('.nxp-n'), 'one question needs no swipe').toBeHidden();
-    await asks('two'); await expect(page.locator('.nxp-n')).toHaveText('Question 2 of 2, swipe for the other one'); await asks('three');
-    await expect(page.locator('.nxp-n')).toHaveText('Question 3 of 3, swipe for the others');
-    await expect.poll(seen).toEqual([0, expect.any(Number), 100]);
-    expect((await seen())[1], 'the edge of the one before shows').toBeGreaterThan(2);
-    expect((await seen())[1]).toBeLessThan(15);
+    await expect(line, 'one question needs no swipe').toBeHidden();
+    await asks('two'); await expect(line).toBeVisible(); await asks('three');
+    await expect(cards.locator('.nxp-q'), 'the newest first').toHaveText(['three', 'two', 'one']);
+    await expect.poll(async () => (await from())[0]).toBe(0);
+    const next = (await cards.nth(1).boundingBox())!;
+    expect(next.x, 'the edge of the one before shows').toBeLessThan(390 - 24); expect(next.x).toBeGreaterThan(390 * 0.8);
+    const heights = await cards.evaluateAll((all) => all.map((c) => c.getBoundingClientRect().height)); expect(new Set(heights).size, 'all of one height').toBe(1);
     const top = (await field.boundingBox())!.y;
-    // a finger to the right, as the phone scrolls the row
-    await row.evaluate((e) => e.scrollBy({ left: -e.clientWidth, behavior: 'instant' }));
-    await expect(page.locator('.nxp-n')).toHaveText('Question 2 of 3, swipe for the others');
-    await expect.poll(async () => (await seen())[1]).toBe(100);
+    // a finger to the left, as the phone scrolls the row
+    await row.evaluate((e) => e.scrollBy({ left: e.clientWidth * 0.8, behavior: 'instant' }));
+    await expect.poll(async () => (await from())[1]).toBe(0);
     expect((await field.boundingBox())!.y).toBe(top);
-    // the edge of a neighbour takes a tap too
-    await page.touchscreen.tap(8, (await cards.nth(1).boundingBox())!.y + 20);
-    await expect(page.locator('.nxp-n')).toHaveText('Question 1 of 3, swipe for the others');
+    expect(await line.evaluate((e) => Math.round((e.firstElementChild!.getBoundingClientRect().left - e.getBoundingClientRect().left) / e.clientWidth * 10)), 'the line follows').toBeGreaterThanOrEqual(3);
     // while the next one is typed its pages take the place of the cards, and an emptied field brings back the card they left
     await field.fill('four'); await expect(page.locator('.nxp-r a b')).toHaveText(['Industries']); await expect(cards).toHaveCount(0);
-    await field.fill(''); await expect(page.locator('.nxp-n')).toHaveText('Question 1 of 3, swipe for the others');
-    await expect.poll(async () => (await seen())[0]).toBe(100);
+    await field.fill(''); await expect.poll(async () => (await from())[1]).toBe(0);
+    // the edge of a card takes a tap too
+    await page.touchscreen.tap(8, (await cards.nth(0).boundingBox())!.y + 20);
+    await expect.poll(async () => (await from())[0]).toBe(0);
     expect(await page.locator('.nxp-pop .rk-pop-b').evaluate((e) => e.scrollWidth - e.clientWidth), 'only the row moves sideways').toBe(0);
   });
   test('at the second question the cards move once, to show the swipe', async ({ page }) => {
@@ -229,13 +229,13 @@ test.describe('on a long page', () => {
     const cards = page.locator('.nxp-c'), nudge = page.locator('.nxp-cs.nudge');
     for (const [i, moves] of [0, 1, 0].entries()) {
       await page.locator('#nxpQ').fill(`question ${i}`); await page.locator('#nxpQ').press('Enter');
-      await expect(cards.last().locator('.nxp-a')).toHaveText('Yes.');
+      await expect(cards.first().locator('.nxp-a')).toHaveText('Yes.');
       await expect(nudge).toHaveCount(moves);
       if (!moves) continue;
-      const left = () => cards.last().evaluate((e) => e.getBoundingClientRect().left);
-      await expect.poll(left, { intervals: [30] }).toBeGreaterThan(60);
+      const left = () => cards.first().evaluate((e) => e.getBoundingClientRect().left);
+      await expect.poll(left, { intervals: [30] }).toBeLessThan(-5);
       await expect(nudge, 'once').toHaveCount(0);
-      expect(Math.round(await left()), 'and back in the middle').toBe(28);
+      expect(Math.round(await left()), 'and back on the edge').toBe(20);
     }
   });
   test('too many questions in a minute: the words go back into the field', async ({ page }) => {
@@ -274,8 +274,8 @@ test.describe('on a long page', () => {
     for (const answer of [{ json: { ai: true, pages: [] } }, { status: 503, json: {} }]) {
       await page.route('**/api/guide', (r) => r.fulfill(answer));
       await page.locator('#nxpQ').fill('pizza recipes'); await page.locator('#nxpQ').press('Enter');
-      await expect(page.locator('.nxp-r a')).toHaveAttribute('href', '/contact#enquiry');
-      await expect(page.locator('.nxp-r')).toContainText('our specialists can help');
+      await expect(page.locator('.nxp-c').first().locator('a')).toHaveAttribute('href', '/contact#enquiry');
+      await expect(page.locator('.nxp-c').first()).toContainText('our specialists can help');
       await page.unroute('**/api/guide');
     }
   });
@@ -353,6 +353,19 @@ test.describe('the server behind it', () => {
     answer = () => { const all = asked.sections as Sent[], n = all.find((s) => !s.text.includes('₹'))!.n; return Response.json({ kind: 'enquiry', asks: 'question', need: '', industry: '', answer: '₹3 lakh to ₹8 lakh for one task.', sources: [n] }); };
     const r = await guide(COST);
     expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.'); expect(['guide-ai-agents-for-business', 'guide-ai-implementation-cost-india']).toContain(r.ids[0]);
+  });
+  test('one line with the prices of two sections stays, and our own test questions hear why there is none', async () => {
+    from('One task, one system', '₹3 lakh to ₹8 lakh for one task; our fixed-cost projects start at ₹9.3 lakh.');
+    const both = await guide(COST);
+    expect(both.body.answer).toContain('₹9.3 lakh'); expect(both.ids).toEqual(['guide-ai-agents-for-business']);
+    from('One task, one system', '₹77 lakh for one task.');
+    expect((await guide(COST, { check: true })).body).toMatchObject({ answer: '', why: 'a number that stands in no section: ₹77lakh' });
+    expect((await guide(COST)).body).not.toHaveProperty('why');
+  });
+  test('a price stands right before a time in our tables, and a range may name its currency once', async () => {
+    from('A$300,000', 'About A$50,000 to A$300,000.'); expect((await guide('how much does AI consulting cost in Australia', { country: 'AU' })).body.answer).toBe('About A$50,000 to A$300,000.');
+    from('One task, one system', '₹3 to 8 lakh for one task.'); expect((await guide(COST)).body.answer).toBe('₹3 to 8 lakh for one task.');
+    from('One task, one system', '₹3 to 4 lakh for one task.'); expect((await guide(COST)).body.answer).toBe('');
   });
   test('a source that was never sent is dropped', async () => {
     claude({ asks: 'question', answer: 'Yes.', sources: [99, 'x'] });

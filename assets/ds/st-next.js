@@ -66,7 +66,7 @@
   /* "Ask our AI anything" (worker/guide.ts). While someone types, /api/find names pages, without the AI. The arrow asks /api/guide: a question brings one line and one
      link, a topic every page that fits, each with a marker of its kind. They take the place of the sections, so the drawer never gets crowded.
      The question moves out of the field onto a card with its answer, so the next one can be typed at once. The cards stand in a row that the finger moves: one shows at
-     a time, with the edges of its neighbours beside it. They last until the page is left. */
+     a time, with the edge of the next beside it. They last until the page is left. */
   function guide(form, pop) {
     const W = JSON.parse(form.dataset.words), field = form.elements.text, out = form.querySelector('.nxp-r'); let busy = false, asked = 0, due = 0;
     const make = (tag, cls = '', text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
@@ -80,15 +80,19 @@
     const others = pages => (pages || []).filter(p => p.path !== here).map(p => way(p.path, p.kind, p.title));
     const post = async (url, text, ms) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, answers: true }), signal: AbortSignal.timeout(ms) }); return { r, j: await r.json() }; };
 
-    const count = line('', 'nxp-n'), row = make('div', 'nxp-cs'), all = make('button', 'nxp-all', W.all), cards = []; let at = 0;
+    /* the newest question stands first, on the edge of the field; the earlier ones follow to its right, as in the site's other swipe cards */
+    const row = make('div', 'nxp-cs'), bar = line('', 'nxp-n'), mark = make('i'), all = make('button', 'nxp-all', W.all), cards = []; let at = 0;
+    bar.append(mark); bar.setAttribute('aria-hidden', 'true'); row.tabIndex = 0; row.setAttribute('role', 'group'); row.setAttribute('aria-label', W.cards);
     all.type = 'button'; all.addEventListener('click', () => show());
-    const tell = () => { count.textContent = (cards.length === 2 ? W.swipeTwo : W.swipe).replace('{n}', at + 1).replace('{m}', cards.length); count.hidden = cards.length < 2; };
-    const middle = i => cards[i].offsetLeft - (row.clientWidth - cards[i].offsetWidth) / 2;
-    const go = (i, glide) => { at = i; tell(); row.scrollTo({ left: middle(i), behavior: glide && !matchMedia('(prefers-reduced-motion:reduce)').matches ? 'smooth' : 'instant' }); };
+    const follow = () => { mark.style.transform = `translate3d(${Math.min(1, Math.max(0, row.scrollLeft / Math.max(1, row.scrollWidth - row.clientWidth))) * (cards.length - 1) * 100}%,0,0)`; };
+    const left = i => Math.min(cards[i].offsetLeft - cards[0].offsetLeft, row.scrollWidth - row.clientWidth);
+    const go = (i, glide) => { at = i; row.scrollTo({ left: left(i), behavior: glide && !matchMedia('(prefers-reduced-motion:reduce)').matches ? 'smooth' : 'instant' }); follow(); };
     /* the row goes from edge to edge of the drawer, and comes back on the card it was left on */
-    const open = () => { show(count, row, all); row.style.setProperty('--side', getComputedStyle(form.parentElement).paddingLeft); row.classList.toggle('many', cards.length > 1); go(at); };
-    row.addEventListener('scroll', () => { if (!row.isConnected) return; const i = cards.reduce((b, _, k) => (Math.abs(middle(k) - row.scrollLeft) < Math.abs(middle(b) - row.scrollLeft) ? k : b), 0); if (i !== at) { at = i; tell(); } }, { passive: true });
-
+    const open = () => {
+      row.replaceChildren(...cards); show(row, bar, all); row.style.setProperty('--side', getComputedStyle(form.parentElement).paddingLeft);
+      row.classList.toggle('many', cards.length > 1); bar.hidden = cards.length < 2; bar.style.setProperty('--n', cards.length); go(at);
+    };
+    row.addEventListener('scroll', () => { if (!row.isConnected) return; at = cards.reduce((b, _, k) => (Math.abs(left(k) - row.scrollLeft) < Math.abs(left(b) - row.scrollLeft) ? k : b), 0); follow(); }, { passive: true });
     row.addEventListener('animationend', () => row.classList.remove('nudge'));
     row.addEventListener('touchstart', () => row.classList.remove('nudge'), { passive: true });
 
@@ -105,22 +109,22 @@
       const text = field.value.trim(); asked++; clearTimeout(due);
       if (text.length < 2) { if (!cards.length || text) show(line(W.tooShort)); field.focus({ preventScroll: true }); return; }
       const card = make('div', 'nxp-c'), fill = (...x) => card.replaceChildren(line(text, 'nxp-q'), ...x);
-      card.dataset.q = text; fill(line(W.reading)); cards.push(card); row.append(card);
+      card.dataset.q = text; fill(line(W.reading)); cards.unshift(card);
       field.value = ''; field.placeholder = W.next; field.blur(); /* the keyboard makes room for the answer */
-      busy = true; form.classList.add('wait'); at = Math.max(0, cards.length - 2); open(); go(cards.length - 1, true);
+      busy = true; form.classList.add('wait'); at = Math.min(1, cards.length - 1); open(); go(0, true);
       let r, j = {};
       try { ({ r, j } = await post('/api/guide', text, 12000)); } catch { /* the way to a person */ }
       busy = false; form.classList.remove('wait');
       if (r && r.status === 429) { /* the words go back into the field, for another try */
-        cards.pop(); card.remove(); at = Math.max(0, cards.length - 1); if (!field.value) field.value = text;
+        cards.shift(); at = 0; if (!field.value) field.value = text;
         show(line(W.slow)); return;
       }
-      const fit = r && r.ok && j.pages || [], pages = others(fit), said = r && r.ok && j.answer ? [line(W.answers, 'nxp-by'), line(j.answer, 'nxp-a')] : [];
+      const fit = r && r.ok && j.pages || [], pages = others(fit), said = r && r.ok && j.answer ? [line(j.answer, 'nxp-a')] : [];
       /* never a dead end: a person answers what no page does */
       if (pages.length) fill(...said.length ? said : [line(j.ai ? W.found : W.foundPlain)], ...pages);
       else fill(...said.length ? said : [line(fit.length ? W.here : W.none)], way('/contact#enquiry', W.contactSmall, W.contact));
-      if (!row.isConnected) { at = cards.length - 1; open(); }
-      /* the second question: once, the cards lean towards the earlier one and come back, so that it is seen that they move */
+      if (!row.isConnected) { at = 0; open(); }
+      /* the second question: once, the cards lean to the side and come back, so that it is seen that they move */
       if (cards.length === 2) row.classList.add('nudge');
     });
     /* before st-ask.js, which opens the drawer with the form for a link to #enquiry: one drawer goes, the other comes, and the question comes along */

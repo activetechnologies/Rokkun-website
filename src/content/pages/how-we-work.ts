@@ -361,7 +361,7 @@ export const content = {
       aDiscoveryOrProject: "A discovery or project can start within two weeks of sign-off. A dedicated team can be in your standup five business days after signing.",
       howDoYouPrice: "How do you price the work?",
       aFixedFeeFor: "A fixed fee for an agreed scope, time and materials per sprint, or monthly per dedicated engineer. For growing enterprises on their AI transformation, there is also outcome-based pricing: each agent’s cost is spread over 24 months, and if it hasn’t delivered value by month three, what you paid for it returns as credit for another agent. Ranges are confirmed for each deal once we understand the scope. Travel, when needed, is at cost with no mark-up.",
-      seeHowOutcomeBased: "See how outcome-based pricing works",
+      seeOurRates: "See our rates and prices",
       whatIfTheScope: "What if the scope changes?",
       newIdeasGoOn: "New ideas go on a backlog, so nothing is lost. Anything that changes the agreed scope or effort needs a written change request, with the extra effort and cost agreed before it starts.",
       seeTheRhythm: "See the rhythm",
