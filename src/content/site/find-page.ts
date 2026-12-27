@@ -14,11 +14,9 @@ export const findPage = {
   go: 'Ask',
   /** Once something was asked: the field is empty again, and each question stands on a card with its answer. */
   next: 'Ask the next question',
-  swipe: 'Question {n} of {m}, swipe for the others',
-  swipeTwo: 'Question {n} of 2, swipe for the other one',
+  cards: 'Your questions and their answers',
   all: 'Show all sections',
   reading: 'Our AI is reading our pages',
-  answers: 'Our AI answers',
   found: 'Our AI suggests',
   foundPlain: 'These may fit',
   here: 'You are on the page for this. Want to talk it through?',
