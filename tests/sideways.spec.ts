@@ -1,4 +1,4 @@
-/** The homepage on a phone held sideways (Akshay, 26 Dec 2026): a layout of its own, in two files that no other screen uses. */
+/** Phones held sideways (Akshay, 26 Dec 2026): the homepage has a layout of its own, in files that no other screen uses. The parts of the MOVE pages: sideways-move.spec.ts. */
 import { expect, test, type Page } from '@playwright/test';
 
 const low = { viewport: { width: 744, height: 340 }, isMobile: true, hasTouch: true };
@@ -66,13 +66,13 @@ test('a swipe opens the next sheet, trades the startup sheets and brings the nex
 });
 
 /* The sizes of a real phone: Chrome on an iPhone keeps the camera's strip free itself and shows 744 by 340 to 362, Safari the whole width, 402 high when its bars are hidden (Akshay's pictures, 26 Dec 2026). */
-for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [667, 325]]) for (const turned of [false, true]) test(`homepage at ${width} by ${height}${turned ? ', turned while it is open' : ''}: no words overlap, nothing is cut at the edge, all cards are whole`, async ({ browser }) => {
+for (const [name, path] of [['homepage', '/'], ['AI strategy', '/ai-transformation/ai-strategy']]) for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [667, 325]]) for (const turned of [false, true]) test(`${name} at ${width} by ${height}${turned ? ', turned while it is open' : ''}: no words overlap, nothing is cut at the edge, all cards are whole`, async ({ browser }) => {
   const size = { width, height };
   const context = await browser.newContext({ ...low, viewport: turned ? { width: 402, height: 714 } : size, screen: { width: 402, height: 874 } });
   const page = await context.newPage();
   const camera = await context.newCDPSession(page);
   if (width > 700) await camera.send('Emulation.setSafeAreaInsetsOverride' as never, { insets: { left: 62, right: 62, top: 0, bottom: 21 } } as never);
-  await ready(page, '/');
+  await ready(page, path);
   if (turned) { await page.setViewportSize(size); await page.waitForTimeout(600); }
   /* with movement on, as on a real phone: headlines and parts that come up have come up once the page was read */
   for (let y = 0, end = await page.evaluate(() => document.documentElement.scrollHeight); y < end; y += 200) { await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y); await page.waitForTimeout(80); }
@@ -83,7 +83,7 @@ for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [
       const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
         const parent = node.parentElement!;
-        if (!node.textContent!.trim() || parent.closest('.vh,[hidden],[inert],[aria-hidden=true],.pc,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (!node.textContent!.trim() || parent.closest('.vh,.figures>.pk-ts,[hidden],[inert],[aria-hidden=true],.pc,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
         const range = document.createRange(); range.selectNodeContents(node);
         for (const box of range.getClientRects()) if (box.width > 2) words.push({ text: node.textContent!.trim().slice(0, 30), box, from: parent });
       }
@@ -95,7 +95,7 @@ for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [
     }
     for (const h of document.querySelectorAll<HTMLElement>('main h2')) if (h.offsetHeight > 80) out.push(`headline of ${h.offsetHeight}px: ${h.textContent!.slice(0, 30)}`);
     for (const p of document.querySelectorAll('.wyl p')) { const range = document.createRange(); range.selectNodeContents(p); const box = range.getBoundingClientRect(), room = document.querySelector('.wyl')!.getBoundingClientRect(); if (box.height > room.height - 32 || box.right > room.right - 16) out.push(`too long for its panel: ${p.textContent!.slice(0, 30)}`); }
-    for (const card of document.querySelectorAll('.inp>a,.ent .now,.tr')) { const box = card.getBoundingClientRect(); if (box.right > innerWidth || box.left < 0 || card.scrollWidth > card.clientWidth + 1) out.push(`cut: ${card.textContent!.slice(0, 30)}`); }
+    for (const card of document.querySelectorAll('.inp>a,.ent .now,.tr,.pk-w>.pk-dk:not(.letters),.pk-sh,.pk-qs li')) { const box = card.getBoundingClientRect(); if (box.right > innerWidth || box.left < 0 || card.scrollWidth > card.clientWidth + 1) out.push(`cut: ${card.textContent!.slice(0, 30)}`); }
     return [...new Set(out)];
   });
   expect(found).toEqual([]);
