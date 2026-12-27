@@ -5,7 +5,7 @@
  */
 import postcss from 'postcss';
 
-const FAQ = ['src/components/shared/Faq.tsx', 'assets/ds/st-faq.css', 'assets/ds/st-faq.js'];
+const FAQ = ['src/components/shared/Faq.tsx', 'assets/ds/st-faq.css', 'assets/ds/st-faq.js', /* a phone held sideways has every style in files of its own (docs/STYLE.md) */ 'assets/ds/st-sideways-move.css'];
 /** Upright lines that join two things in a timeline or a picture: a time, a stage or a data flow. Not beside a row. */
 const JOINS = /\.(gate|fm-ic|dsn-in|dsn-ln|wt-arr|sx-rl|tmx-ms|ig-links|tch-rl|sg-bar|pw-i|lp4|scrub)\b/;
 const BLUE = /#(143db2|386af8|2456de|1d4cd0|7fa6fb|8fb4ff)\b|var\(--(?:G|GV|gradv|g|blue|bl|vl|acc|st-line|ab-a)\)/i;
