@@ -1,14 +1,17 @@
 /** Phones and upright tablets: the next page rises out of the chapter bar once 60% of the page has been seen or on a race down, and goes when the reader turns back up (docs/STYLE.md, "Next page"). */
 import { expect, test, type Page } from '@playwright/test';
 import { routeById } from '../src/config/routes';
-import { findPages } from '../src/content/site/find-page';
-import worker, { type Env } from '../worker/index';
+import { cases } from '../src/content/pages/case-studies';
+import { overview } from '../src/content/guides';
+import { find } from '../src/content/site/find-page';
 import { nextOf } from '../src/config/next-page';
+import { kindOf } from '../src/config/page-kind';
+import worker, { type Env } from '../worker/index';
 import { pages } from './pages';
 
 const NO_BAR = ['/', '/contact', '/insights/white-papers', '/insights/guides', '/insights/case-studies'];
 const phone = { viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' as const };
-const ROW = '.nxp.on :is(a,button):visible', BAR = ':is(#dk,#abD,.pk-dock).on';
+const ROW = '.nxp.on .nxp-w:visible', MORE = '.nxp.on .nxp-m', BAR = ':is(#dk,#abD,.pk-dock).on';
 /** Scrolls by `by` pixels in `steps` frames, as a finger does when `finger` is set. */
 const scroll = (page: Page, by: number, steps: number, finger = true) => page.evaluate(async ([d, n, f]) => {
   if (f) document.querySelector('main')!.dispatchEvent(new Event('touchstart', { bubbles: true }));
@@ -36,11 +39,13 @@ for (const { id, path } of pages) {
       const row = page.locator(ROW), bar = page.locator(BAR);
       await expect(row).toBeVisible();
       const [r, b] = [(await row.boundingBox())!, (await bar.boundingBox())!];
-      expect(Math.abs(r.x - b.x) + Math.abs(r.width - b.width), `as wide as the bar, ${width}px`).toBeLessThanOrEqual(1);
       expect(Math.abs(r.y + r.height - b.y), 'stands on the bar').toBeLessThanOrEqual(1);
       expect(r.height, 'the small line and two more at most').toBeLessThanOrEqual(78);
       expect(await row.evaluate((a) => a.scrollWidth - a.clientWidth), 'no word is cut').toBeLessThanOrEqual(0);
-      const to = next.links[0]?.path;
+      const to = next.links[0]?.path, more = page.locator(MORE);
+      await expect(more).toHaveCount(next.ask && to ? 1 : 0);
+      const all = await page.locator('.nxp.on > div').boundingBox();
+      expect(Math.abs(all!.x - b.x) + Math.abs(all!.width - b.width), `as wide as the bar, ${width}px`).toBeLessThanOrEqual(1);
       if (to) await expect(row).toHaveAttribute('href', to); else await expect(row).toHaveText(/Where to next\?/);
       await scroll(page, -120, 6);
       await expect(page.locator(ROW), 'gone after turning back up').toHaveCount(0);
@@ -93,17 +98,32 @@ test.describe('on a long page', () => {
     expect(await page.evaluate(() => scrollY)).toBeGreaterThan(664 * 3);
     await expect(page.locator(ROW)).toHaveCount(0);
   });
-  test('a reader who comes from the next page gets the one after it', async ({ page }) => {
+  test('one steady answer: slow, fast, up and down again, it names the same next page', async ({ page }) => {
+    await start(page);
+    const same = () => expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/prepare-your-data-and-systems');
+    await scroll(page, 664 * 3, 12); await same();                         // a race
+    await scroll(page, -120, 6); await scroll(page, 664 * 3, 12); await same(); // up, and another race
+    await nearEnd(page); await same();
+    await scroll(page, -120, 6); await scroll(page, 60, 4); await same();
+  });
+  test('someone who came from the next page without reading it is still offered it', async ({ page }) => {
     await page.goto('/ai-transformation/prepare-your-data-and-systems');
     await page.evaluate((to) => { const a = document.createElement('a'); a.href = to; document.body.append(a); a.click(); }, path);
-    await page.waitForURL(`**${path}`); await page.waitForTimeout(300);
-    await nearEnd(page);
-    await expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/put-ai-to-work');
+    await page.waitForURL(`**${path}`); await page.waitForTimeout(300); await nearEnd(page);
+    await expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/prepare-your-data-and-systems');
   });
-  test('a race asks where to go, with the next page on top', async ({ page }) => {
+  test('pages read in an earlier visit, in a tab that stayed open, do not count', async ({ page }) => {
+    const all = ['ai-strategy', 'prepare-your-data-and-systems', 'put-ai-to-work', 'run-and-scale'].map((p) => `/ai-transformation/${p}`);
+    for (const old of [all, { at: Date.now() - 31 * 60_000, pages: all }]) {
+      await page.goto(path); await page.evaluate((v) => sessionStorage.setItem('rk-read', JSON.stringify(v)), old);
+      await page.reload(); await page.waitForTimeout(200); await nearEnd(page);
+      await expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/prepare-your-data-and-systems');
+    }
+  });
+  test('More beside the next page: every section, with the next page on top', async ({ page }) => {
     await start(page);
     await scroll(page, 664 * 3, 12);
-    await page.locator(ROW).tap();
+    await page.locator(MORE).tap();
     const rows = page.locator('.nxp-pop.on li a:visible');
     await expect(rows).toHaveCount(6);
     await expect(rows.first()).toHaveAttribute('href', '/ai-transformation/prepare-your-data-and-systems');
@@ -124,19 +144,33 @@ test.describe('on a long page', () => {
     await expect(page.locator('.nxp-pop.on li a:visible').first()).toHaveAttribute('href', '/tech-startups/ai-engineering');
     await expect(page.locator('.nxp-pop.on .nxp-g > p:visible').first()).toHaveText('For tech startups');
   });
-  test('our AI finds the page for what someone types', async ({ page }) => {
-    await start(page); await scroll(page, 664 * 3, 12); await page.locator(ROW).tap();
+  test('our AI finds the pages for what someone types: all that fit, never the one they are on', async ({ page }) => {
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
     await page.locator('#nxpQ').press('Enter');
     await expect(page.locator('.nxp-r')).toHaveText('Please write a few words.');
-    await page.locator('#nxpQ').fill('our machines keep stopping');
+    await page.locator('#nxpQ').fill('digital twins for my business');
     await page.locator('.nxp-f button').tap();
     await expect(page.locator('.nxp-r')).toContainText('Our AI suggests');
-    await page.locator('.nxp-r a').tap();
-    await page.waitForURL('**/digital-twins/physical-assets');
+    await expect(page.locator('.nxp-r a b')).toHaveText(['Digital twins for physical assets', 'Digital twins for operations']);
+    await expect(page.locator('.nxp-r a small')).toHaveText(['Digital twins', 'Digital twins']);
+    await expect(page.locator('.nxp-g:visible'), 'the answer stands alone').toHaveCount(0);
+    await page.locator('#nxpQ').fill('');
+    await expect(page.locator('.nxp-g:visible'), 'an empty field brings the sections back').toHaveCount(2);
+    await expect(page.locator('.nxp-r a')).toHaveCount(0);
+    await page.locator('#nxpQ').fill('digital twins for my business'); await page.locator('#nxpQ').press('Enter');
+    await page.locator('.nxp-r a').nth(1).tap();
+    await page.waitForURL('**/digital-twins/operations');
+  });
+  test('the only page that fits is the one they are reading', async ({ page }) => {
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    await page.route('**/api/guide', (r) => r.fulfill({ json: { ai: true, pages: [{ path, title: 'AI strategy', kind: 'Rokkun MOVE™ step 1' }] } }));
+    await page.locator('#nxpQ').fill('ai strategy'); await page.locator('#nxpQ').press('Enter');
+    await expect(page.locator('.nxp-r')).toContainText('You are on the page for this');
+    await expect(page.locator('.nxp-r a')).toHaveAttribute('href', '/contact');
   });
   test('no page fits, or the server is away: the way to a person, never a dead end', async ({ page }) => {
-    await start(page); await scroll(page, 664 * 3, 12); await page.locator(ROW).tap();
-    for (const answer of [{ json: { ai: true, summary: '', page: null } }, { status: 503, json: {} }]) {
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    for (const answer of [{ json: { ai: true, pages: [] } }, { status: 503, json: {} }]) {
       await page.route('**/api/guide', (r) => r.fulfill(answer));
       await page.locator('#nxpQ').fill('pizza recipes'); await page.locator('#nxpQ').press('Enter');
       await expect(page.locator('.nxp-r a')).toHaveAttribute('href', '/contact');
@@ -147,7 +181,7 @@ test.describe('on a long page', () => {
   /* An iPhone moves the page, and the drawer with it, for a field that its keyboard would cover. Chrome cannot show that, so this asks for what makes it needless */
   for (const [width, height] of [[402, 714], [375, 553], [320, 480]]) test(`the keyboard, ${width}×${height}: the field already stands above it, and nothing jumps`, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    await start(page); await scroll(page, height * 3, 12); await page.locator(ROW).tap();
+    await start(page); await scroll(page, height * 3, 12); await page.locator(MORE).tap();
     const field = page.locator('#nxpQ'), top = async () => (await field.boundingBox())!.y, y = await page.evaluate(() => scrollY);
     await expect(page.locator('.nxp-pop .rk-pop-x')).toBeFocused();
     expect((await page.locator('.nxp-pop .rk-pop-p').boundingBox())!.y).toBe(0);
@@ -162,7 +196,7 @@ test.describe('on a long page', () => {
   test('back on a page: what has been read since is no longer offered', async ({ page }) => {
     await start(page); await nearEnd(page);
     await expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/prepare-your-data-and-systems');
-    await page.evaluate(() => { sessionStorage.setItem('rk-read', JSON.stringify(['/ai-transformation/prepare-your-data-and-systems'])); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    await page.evaluate(() => { sessionStorage.setItem('rk-read', JSON.stringify({ at: Date.now(), pages: ['/ai-transformation/prepare-your-data-and-systems'] })); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
     await expect(page.locator(ROW)).toHaveAttribute('href', '/ai-transformation/put-ai-to-work');
   });
 });
@@ -173,31 +207,97 @@ test.describe('the server behind it', () => {
   let asked: Record<string, unknown> = {}, answer: () => Response;
   test.beforeAll(() => { globalThis.fetch = async (_, init) => { asked = JSON.parse(String(init?.body)); return answer(); }; });
   test.afterAll(() => { globalThis.fetch = real; });
+  type Answer = { ai: boolean; pages: { path: string; title: string; kind: string }[] };
   const guide = async (text: unknown, key = 'shared-key') => {
     const body = JSON.stringify({ text });
     const r = await worker.fetch(new Request('https://site.test/api/guide', { method: 'POST', body, headers: { Origin: 'https://site.test', 'Content-Type': 'application/json', 'Content-Length': String(body.length) } }), { DESKMATE_URL: 'https://deskmate.test', DESKMATE_KEY: key, SITE_ENV: 'staging' } as Env);
-    return { status: r.status, body: (await r.json()) as { ai: boolean; summary: string; page: { path: string } | null } };
+    const b = (await r.json()) as Answer;
+    return { status: r.status, body: b, ids: (b.pages ?? []).map((p) => pages.find((x) => x.path === p.path)?.id) };
   };
-  test('every page exists, and its words fit what Deskmate takes', () => {
-    expect(findPages.length).toBeLessThanOrEqual(40);
-    for (const p of findPages) { expect(routeById(p.id).status).toBe('live'); expect(p.need.length, p.need).toBeLessThanOrEqual(60); }
+  const needOf = (id: string) => find.find((f) => f.ids[0] === id)!.need;
+  const claude = (o: object) => { answer = () => Response.json({ kind: 'enquiry', need: '', industry: '', summary: 'x', ...o }); };
+  const away = () => { answer = () => Response.json({ error: 'unavailable' }, { status: 503 }); };
+
+  test('every page exists and says what kind it is, and the needs fit what Deskmate takes', () => {
+    expect(find.length).toBeLessThanOrEqual(40);
+    expect(new Set(find.map((f) => f.need)).size).toBe(find.length);
+    for (const f of find) { expect(f.need.length, f.need).toBeLessThanOrEqual(60); for (const id of f.ids) { expect(routeById(id).status).toBe('live'); expect(kindOf(id), id).toBeTruthy(); } }
   });
-  test('Claude chooses from our pages only', async () => {
-    answer = () => Response.json({ kind: 'enquiry', need: findPages[0].need, summary: 'You have a machine that stops.' });
+  test('Claude chooses from our pages only, and every page carries its marker', async () => {
+    claude({ need: needOf('digital-twin-physical-assets') });
     const r = await guide('the press stops every week');
-    expect(asked.needs).toEqual(findPages.map((p) => p.need));
-    expect(r.body).toEqual({ ai: true, summary: 'You have a machine that stops.', page: { path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets' } });
-    answer = () => Response.json({ kind: 'enquiry', need: 'https://elsewhere.test', summary: '' });
-    expect((await guide('something else')).body.page).toBeNull();
-    answer = () => Response.json({ kind: 'enquiry', need: '', summary: '' });
-    expect((await guide('a penetration test')).body, 'simple words help when Claude names no page').toMatchObject({ ai: false, page: { path: '/tech-startups/cybersecurity-and-ai-security' } });
+    expect(asked.needs).toEqual(find.map((f) => f.need));
+    expect(r.body.ai).toBe(true);
+    expect(r.body.pages[0]).toEqual({ path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets', kind: 'Digital twins' });
+    expect(JSON.stringify(r.body)).not.toContain('"x"');
+    claude({ need: 'https://elsewhere.test' });
+    expect((await guide('something else entirely')).ids).toEqual([]);
   });
-  test('without Claude simple words find it, and it is not called AI', async () => {
-    answer = () => Response.json({ error: 'unavailable' }, { status: 503 });
-    for (const [text, path] of [['our machines keep stopping', '/digital-twins/physical-assets'], ['automate invoices', '/ai-transformation/put-ai-to-work'], ['we want to hire developers', '/tech-startups/remote-engineering-teams'], ['where do we start with AI', '/ai-transformation/ai-strategy'], ['our old system is slow, legacy code', '/ai-first-software/modernise'], ['our data must not leave the building', '/ai-transformation/private-and-sovereign-ai']]) {
-      const r = await guide(text); expect(r.body.ai).toBe(false); expect(r.body.page?.path, text).toBe(path);
+  test('digital twins for my business: both pages, whichever one Claude names', async () => {
+    for (const need of ['', needOf('digital-twin-physical-assets'), needOf('digital-twin-operations')]) {
+      claude({ need });
+      expect((await guide('digital twins for my business')).ids, need).toEqual(expect.arrayContaining(['digital-twin-physical-assets', 'digital-twin-operations']));
     }
-    expect((await guide('pizza recipes')).body.page).toBeNull();
+  });
+  test('an industry brings its own page', async () => {
+    claude({ industry: 'Healthcare' });
+    expect((await guide('we run several wards')).body.pages.map((p) => p.kind)).toEqual(['Industry', 'Case study']);
+    claude({ need: needOf('put-ai-to-work'), industry: 'Healthcare' });
+    expect((await guide('less paperwork on our wards')).ids.slice(0, 2)).toEqual(['put-ai-to-work', 'industry-healthcare']);
+  });
+  test('never more than three, never one twice', async () => {
+    claude({ need: needOf('digital-twin-physical-assets'), industry: 'Manufacturing' });
+    const { ids } = await guide('digital twin cost, security, testing, cloud, private ai for our factory');
+    expect(ids).toHaveLength(3); expect(new Set(ids).size).toBe(3);
+  });
+  /** Also when Claude is away or names nothing, the words people type lead to the right page first. */
+  const words: [string, string][] = [
+    ['our machines keep stopping', 'digital-twin-physical-assets'], ['automate invoices', 'put-ai-to-work'], ['we want to hire developers', 'remote-teams'],
+    ['where do we start with AI', 'ai-strategy'], ['our old system is slow, legacy code', 'modernise-existing-systems'], ['our data must not leave the building', 'private-and-sovereign-ai'],
+    ['healthcare', 'industry-healthcare'], ['We are a bank', 'industry-fintech'], ['manufacturing', 'industry-manufacturing'], ['hotel', 'industry-hospitality'], ['contact', 'contact'], ['phone number', 'contact'],
+    ['pricing', 'contact'], ['How much does it cost?', 'contact'], ['how much does a digital twin cost', 'guide-digital-twin-cost'], ['case studies', 'case-studies'], ['who are your clients', 'case-studies'],
+    ['white papers', 'white-papers'], ['guides', 'guides'], ['who are you', 'our-story'], ['what do you do', 'our-story'], ['how do you work', 'how-we-work'], ['Rokkun MOVE', 'ai-strategy'],
+    ['website development', 'product-engineering'], ['mobile app', 'product-engineering'], ['chatbot', 'put-ai-to-work'], ['careers', 'careers'], ['penetration test', 'cybersecurity-ai-security'], ['ISO 27001', 'cybersecurity-ai-security'],
+    ['aws cost is too high', 'devops-cloud-engineering'], ['test automation', 'qa-engineering'], ['dashboards for our product', 'data-engineering'], ['AI', 'ai-strategy'], ['predictive maintenance', 'digital-twin-physical-assets'],
+  ];
+  test('simple words find the page when Claude does not, and it is not called AI', async () => {
+    for (const [text, id] of words) { away(); const r = await guide(text); expect(r.body.ai).toBe(false); expect.soft(r.ids[0], text).toBe(id); claude({}); expect.soft((await guide(text)).ids[0], `${text}, Claude names nothing`).toBe(id); }
+    away(); expect((await guide('pizza recipes')).ids).toEqual([]);
     expect((await guide('a')).status).toBe(400);
+  });
+});
+
+test.describe('which page follows', () => {
+  test('every page has the marker of its kind', () => {
+    for (const [id, kind] of [['ai-strategy', 'Rokkun MOVE™ step 1'], ['run-and-scale', 'Rokkun MOVE™ step 4'], ['digital-twin-operations', 'Digital twins'], ['modernise-existing-systems', 'AI-first software'], ['private-and-sovereign-ai', 'For enterprises'], ['qa-engineering', 'Engineering'], ['remote-teams', 'Teams and deployment'], ['guide-rag-vs-fine-tuning', 'Guide'], ['case-press-monitoring', 'Case study'], ['industry-legal', 'Industry'], ['white-papers', 'Insights'], ['our-story', 'About Rokkun'], ['contact', 'Contact']]) expect(kindOf(id), id).toBe(kind);
+  });
+  test('a guide leads to one on the same topic first, then to any other', () => {
+    const topic = (path: string) => overview.items.find((g) => path.endsWith(`/${g.slug}`))!.topic;
+    for (const g of overview.items) {
+      const links = nextOf(`guide-${g.slug}`)!.links, others = overview.items.filter((x) => x.topic === g.topic).length - 1;
+      expect(links.length, g.slug).toBeGreaterThan(0);
+      if (others) expect(topic(links[0].path), g.slug).toBe(g.topic);
+    }
+  });
+  test('a case study leads to one from the same industry when there is one, and says what it is', () => {
+    for (const c of cases) {
+      const link = nextOf(c.route!)!.links[0], to = cases.find((x) => routeById(x.route!).path === link.path)!;
+      const kin: string[] = c.sectors.filter((x) => x !== 'other');
+      if (cases.some((x) => x !== c && x.sectors.some((y) => kin.includes(y)))) expect(to.sectors.some((x) => kin.includes(x)), c.id).toBe(true);
+      expect(link.name).toBe(to.title.replace(/\.$/, ''));
+    }
+  });
+  test('an industry leads to a project from that industry, never to another industry when there is one', () => {
+    for (const id of ['manufacturing', 'healthcare', 'fintech', 'real-estate', 'recruitment', 'education', 'hospitality'] as const) {
+      const to = cases.find((x) => routeById(x.route!).path === nextOf(`industry-${id}`)!.links[0].path);
+      expect(to?.sectors, id).toContain(id);
+    }
+  });
+  test('walking on from any guide or case study reaches every other one', () => {
+    for (const ids of [overview.items.map((g) => `guide-${g.slug}`), cases.map((c) => c.route!)]) {
+      const read = new Set([ids[0]]); let at = ids[0];
+      while (read.size < ids.length) { const to = nextOf(at)!.links.map((l) => ids.find((x) => routeById(x).path === l.path)!).find((x) => !read.has(x)); if (!to) break; read.add(at = to); }
+      expect(read.size).toBe(ids.length);
+    }
   });
 });

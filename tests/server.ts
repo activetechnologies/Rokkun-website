@@ -8,6 +8,6 @@ const jobs = `{"jobs":${readFileSync(new URL('./fixtures/jobs.json', import.meta
 
 createServer((req, res) => {
   if (req.url === '/api/jobs') res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(jobs);
-  else if (req.url === '/api/guide') res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ai: true, summary: 'You want to know why your machines keep stopping.', page: { path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets' } }));
+  else if (req.url === '/api/guide') res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ai: true, pages: [{ path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets', kind: 'Digital twins' }, { path: '/digital-twins/operations', title: 'Digital twins for operations', kind: 'Digital twins' }] }));
   else void handler(req, res, { public: 'out' });
 }).listen(Number(process.env.PORT ?? 4400));
