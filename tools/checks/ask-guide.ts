@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { routes } from '../../src/config/routes';
-import { pagesFor } from '../../worker/guide';
+import { pagesFor } from '../../worker/pages';
 import { questions } from './questions';
 
 const site = process.argv[2]?.replace(/\/$/, ''), out = path.resolve(import.meta.dirname, '../../out');
@@ -19,7 +19,7 @@ let right = 0, byAi = 0; const times: number[] = [], queue = [...questions];
 const ask = async (text: string): Promise<{ ai?: boolean; answer?: string; pages?: { path: string }[] }> => {
   if (!site) return { pages: await pagesFor(text, env, 'IN') };
   for (;;) {
-    const t = Date.now(), r = await fetch(`${site}/api/guide`, { method: 'POST', headers: { Origin: site, 'Content-Type': 'application/json' }, body: JSON.stringify({ text, answers: true, check: true }) }); // so Deskmate keeps none of these
+    const t = Date.now(), r = await fetch(`${site}/api/guide`, { method: 'POST', headers: { Origin: site, 'Content-Type': 'application/json' }, body: JSON.stringify({ text, check: true }) }); // so Deskmate keeps none of these
     if (r.status === 429) { await wait(10_000); continue; } // the site answers a visitor a few times a minute
     times.push(Date.now() - t);
     return (await r.json()) as { ai: boolean };
