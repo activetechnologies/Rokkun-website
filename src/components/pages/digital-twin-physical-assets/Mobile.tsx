@@ -4,6 +4,7 @@ import Signs from './mobile/Signs';
 import Twin from './mobile/Twin';
 import Value from './mobile/Value';
 import Offer from './sections/Offer';
+import Sempta from './sections/Sempta';
 import Hood from './mobile/Hood';
 import Size from './mobile/Size';
 import Uses from './mobile/Uses';
@@ -23,6 +24,7 @@ export function MobilePart0() {
       <Twin />
       <Value />
       <Offer v="m" />
+      <Sempta v="m" />
       <Hood />
       <Size />
       <Uses />
