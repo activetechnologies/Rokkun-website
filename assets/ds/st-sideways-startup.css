@@ -1,0 +1,558 @@
+/* The eight For tech startups pages on a phone held sideways (docs/STYLE.md, "Phones held sideways"). Only Sideways.tsx links it, for a low, wide phone screen, so no rule here reaches another screen.
+   The side, the colours, the header and the footer: st-sideways.css. The markup is the upright one. Script: st-sideways-startup.js, which marks the chosen entry with .pick.
+   A section is a headline across the page and one working part under it, which fits the 273px under the header of the smallest phone.
+   `#m` stands three times because the upright styles of these pages use ids and !important themselves. */
+#m#m#m{--E:var(--sw-e);--G:linear-gradient(112deg,#143DB2,#386AF8);--sg:"Space Grotesk",Arial,sans-serif;--lift:0 0 0 1px var(--sw-line),0 16px 32px -12px rgba(23,44,80,.2)}
+#m#m#m section.s{padding-block:64px!important}
+#m#m#m .w{max-width:none;padding-inline:var(--side)}
+#m#m#m .hd{max-width:none;margin-bottom:32px}
+#m#m#m .h2.h2{max-width:none;font-size:32px!important}
+#m#m#m .hd .st-lead{max-width:none;margin-top:12px;line-height:1.45}
+#m#m#m .sf-nav{display:none}
+@keyframes sw-in{from{opacity:0;transform:translate3d(24px,0,0)}}
+@keyframes sw-up{from{opacity:0}}
+
+/* ---------------- the banner: one screen, with its button ---------------- */
+#m#m#m .hx.hx{margin-top:-52px!important;min-height:100vh!important;min-height:100svh!important;padding-block:56px 12px!important}
+#m#m#m .hx :is(h1,.st-lead){max-width:none}
+#m#m#m .hx .eb{margin-bottom:0}
+#m#m#m .hx h1{margin-top:clamp(8px,calc(20vh - 56px),24px);font-size:clamp(44px,14.5vh,60px)!important}
+#m#m#m .hx .st-lead{margin-top:12px;line-height:1.4}
+#m#m#m .hx .cta{margin-top:clamp(12px,5vh,24px)}
+
+/* ---------------- Chapters and Get in touch stand in the header; the next page comes out under it ---------------- */
+html body #dk#dk#dk{-webkit-backdrop-filter:none;backdrop-filter:none;will-change:auto;top:6px;bottom:auto;left:auto;right:calc(var(--side) + 100px);z-index:1001;width:auto;height:40px;margin:0;padding:0;gap:20px;background:none!important;box-shadow:none!important;border:0;transform:none!important;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+html body #dk#dk#dk::before,html body #dk#dk#dk::after{display:none}
+html body #dk#dk#dk.on{opacity:1;visibility:visible;transition-delay:0s}
+html body #dk#dk#dk .dk-c{min-height:40px;height:40px;gap:8px;padding:0;background:none}
+html body #dk#dk#dk :is(.rg,.rg svg){width:36px!important;height:36px!important;margin:0}
+html body #dk#dk#dk>.btn{height:40px!important;min-height:0!important;margin:0;gap:12px;padding:0 4px 0 16px}
+html body #dk#dk#dk>.btn i{width:32px;height:32px}
+html body #dk#dk#dk .nxp{position:fixed;inset:52px 0 auto;width:auto;height:auto;clip-path:inset(0 0 -40px)}
+html body #dk#dk#dk .nxp>div{padding-inline:var(--side);box-shadow:0 1px var(--sw-line),0 12px 24px rgba(23,44,80,.08);transform:translate3d(0,calc(-100% - 2px),0)}
+html body #dk#dk#dk .nxp.on>div{transform:none}
+html body #dk#dk#dk .nxp :is(a,button){min-height:36px;padding:0;border-bottom:0}
+html body #dk#dk#dk .nxp .nxp-w>span{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+html body #dk#dk#dk .nxp i{width:24px;height:24px}
+html body #dk#dk#dk .nxp .nxp-m{margin-left:16px;padding-left:16px}
+
+/* ---------------- the problem: four doors. The open one is wide and blue, the others keep their names in view ---------------- */
+#m#m#m #stk{--n:112px;position:relative;display:flex;gap:8px;height:240px;margin:0;padding:0;overflow:visible;transform:none}
+#m#m#m #stk>.sc{position:relative;isolation:isolate;top:auto;flex:none;display:flex;flex-direction:column;box-sizing:border-box;width:var(--n);height:100%;min-height:0;margin:0;padding:16px 12px 14px;overflow:hidden;border:0;background:var(--sw-card);box-shadow:inset 0 0 0 1px var(--sw-line);transform:none;transition:width .55s var(--E)}
+#m#m#m #stk>.sc.pick{width:calc(100% - 3*(var(--n) + 8px));padding-inline:20px}
+#m#m#m #stk>.sc::before{content:"";position:absolute;inset:0;z-index:-1;width:auto;height:auto;border-radius:0;background:var(--G);opacity:0;transform:none;transition:opacity .4s}
+#m#m#m #stk>.sc.pick::before{opacity:1}
+#m#m#m #stk>.sc>*{position:relative;flex:none}
+#m#m#m #stk>.sc h3{position:static;width:calc(var(--n) - 16px);margin:auto 0 0;font:500 16px/1.25 var(--sg);letter-spacing:-.02em;color:var(--sw-ink);cursor:pointer;animation:sw-up .5s .1s backwards;-webkit-tap-highlight-color:transparent}
+#m#m#m #stk>.sc h3::after{content:"";position:absolute;inset:-300px -40px}
+#m#m#m #stk>.sc.pick h3{width:calc(100cqw - 3*(var(--n) + 8px) - 40px);margin-top:12px;font-size:24px;color:#fff;animation-name:sw-in}
+#m#m#m #stk>.sc.pick h3::after{display:none}
+#m#m#m #stk>.sc>:is(p,a){display:none}
+#m#m#m #stk>.sc.pick>:is(p,a){width:calc(100cqw - 3*(var(--n) + 8px) - 40px);color:#fff;animation:sw-in .56s var(--E) .12s backwards}
+#m#m#m #stk>.sc.pick>p{display:block;margin-top:8px;font-size:16px;line-height:1.45}
+#m#m#m #stk>.sc.pick>a{display:flex;box-sizing:border-box;min-height:40px;margin-top:auto;padding:8px 0 0;border-top:1px solid rgba(255,255,255,.3);background:none}
+#m#m#m #stk>.sc.pick>a>*{flex:none;white-space:nowrap}
+#m#m#m #stk>.sc.pick>a *{color:#fff;stroke:#fff;background:none}
+#m#m#m #stk>.sc.pick .n{color:#fff}
+#m#m#m #problem .w{container-type:inline-size;padding-inline:0;margin-inline:var(--side)}
+#m#m#m #problem .dcl{max-width:none;margin-top:24px}
+
+/* ---------------- What we do: one large sheet and two small ones. The chosen sheet trades places with the large one, as on the homepage ---------------- */
+#m#m#m .stb{--g:8px;position:relative;display:block;height:260px;margin:0;border:0;background:none;box-shadow:none}
+#m#m#m .stb>.stb-t{position:absolute;top:0;left:calc(66.666% + var(--g)/2);z-index:1;box-sizing:border-box;width:calc(33.334% - var(--g)/2);height:calc(50% - var(--g)/2);margin:0;border:0;overflow:hidden;background:var(--sw-card);box-shadow:var(--lift);transition:left .55s cubic-bezier(.6,0,.12,1),width .55s cubic-bezier(.6,0,.12,1),top .5s cubic-bezier(.6,0,.12,1) .12s,height .5s cubic-bezier(.6,0,.12,1) .12s}
+#m#m#m .stb>.stb-t:nth-child(2 of .stb-t:not(.on)){top:calc(50% + var(--g)/2)}
+#m#m#m .stb>.stb-t.on{left:0;top:0;z-index:2;width:calc(66.666% - var(--g)/2);height:100%}
+#m#m#m .stb>.stb-t::before,#m#m#m .stb>.stb-t::after{display:none}
+#m#m#m .stb>.stb-t button{align-items:flex-start;width:100%;height:100%;min-height:0;padding:20px;border:0;background:none;font:500 20px/1.2 var(--sg)!important;letter-spacing:-.02em;text-align:left;color:var(--sw-ink)}
+#m#m#m .stb>.stb-t.on button{padding-block:14px;font-size:16px!important;letter-spacing:-.01em;color:var(--sw-link);cursor:default}
+#m#m#m .stb>.stb-t .stb-x{align-self:flex-end;transition:opacity .2s}
+#m#m#m .stb>.stb-t.on .stb-x{opacity:0}
+#m#m#m .stb>.stb-p{position:absolute;inset:46px auto 0 0;z-index:3;width:calc(66.666% - var(--g)/2);height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;pointer-events:none}
+#m#m#m .stb>.stb-p.on{display:block;animation:sw-in .5s var(--E) .28s backwards}
+#m#m#m .stb>.stb-p :is(a,button){pointer-events:auto}
+#m#m#m .stb>.stb-p>.stb-v{display:none}
+#m#m#m .stb>.stb-p>.stb-c{display:flex;flex-direction:column;box-sizing:border-box;height:100%;padding:0 20px 8px}
+#m#m#m .stb .stb-c h4{margin:0;font-size:24px;line-height:1.2}
+#m#m#m .stb .stb-c h4+p{margin-top:8px;font-size:16px;line-height:1.45}
+#m#m#m .stb .stb-c>.sf-row{margin-top:auto}
+#m#m#m .stb .stb-c>.sf-row>button{min-height:44px;padding:0;border:0;font:500 16px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:var(--sw-link)}
+#m#m#m .stb .stb-c>.sf-row>button span{flex:none}
+#m#m#m .st-core .stb-n{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+
+/* ---------------- Technologies: every area in one view ---------------- */
+#m#m#m #txg{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0}
+#m#m#m #txg .txg-b{height:104px;min-height:0;padding:14px 12px}
+#m#m#m #txg b{font-size:16px;line-height:1.25}
+
+/* ---------------- How we work: a track of four steps. The line runs to the chosen one, which opens under it ---------------- */
+#m#m#m .rkh-c{padding:0 20px 16px;margin:0}
+#m#m#m .rkh-pg{gap:0;margin:0 -20px}
+#m#m#m .rkh-pg i{height:3px;border-radius:0}
+#m#m#m .rkh-v{position:relative;display:block;height:240px}
+#m#m#m .rkh-v>li{animation:none!important;position:static;display:block;padding:0;border:0;opacity:1;transform:none;visibility:hidden}
+#m#m#m .rkh-v>li:nth-child(2){--i:1}#m#m#m .rkh-v>li:nth-child(3){--i:2}#m#m#m .rkh-v>li:nth-child(4){--i:3}
+#m#m#m .rkh-v>li>h3{position:absolute;top:0;left:calc(var(--i,0)*(25% + 10px) - 20px);display:flex;align-items:center;box-sizing:border-box;width:calc(25% + 10px);height:60px;margin:0;padding:0 12px 0 20px;font:500 17px/1.2 var(--sg)!important;letter-spacing:-.02em;color:var(--sw-soft);visibility:visible;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
+#m#m#m .rkh-v>li.in>h3{color:var(--sw-link)}
+#m#m#m .rkh-v>li.in{visibility:inherit}
+#m#m#m .rkh-v>li>:not(h3){transition:none}
+#m#m#m .rkh-v>li.in>:not(h3){animation:sw-in .5s var(--E) backwards}
+#m#m#m .rkh-v .rkh-n{position:absolute;top:72px;left:0;margin:0}
+#m#m#m .rkh-v .rkh-t{position:absolute;top:104px;left:0;width:calc(50% - 24px);margin:0;font:500 20px/1.35 var(--sg)!important;letter-spacing:-.02em;color:var(--sw-ink)}
+#m#m#m .rkh-v .rkh-two{position:absolute;top:68px;left:50%;right:0;display:grid;grid-auto-flow:row;gap:4px;margin:0}
+#m#m#m .rkh-v .rkh-two p{box-sizing:border-box;height:52px;margin:0;padding:6px 12px;font-size:15px;line-height:1.3}
+#m#m#m .rkh-v .rkh-own{position:absolute;bottom:0;left:50%;right:0;box-sizing:border-box;height:58px;margin:0;padding:6px 12px;line-height:1.25!important}
+#m#m#m .rkh-ft{display:none}
+#m#m#m .rkh-f{max-width:none;margin-top:16px}
+
+/* ---------------- Case studies: one picture, whole, beside its story; the choices under both ---------------- */
+#m#m#m .rkc-a.rkc-a{margin-top:0}
+#m#m#m .rkc-i{display:flex;flex-direction:column;padding:0}
+#m#m#m .rkc-ps{padding:0}
+#m#m#m .rkc-ts{order:1;margin:0;border:0;border-top:1px solid var(--sw-line)}
+#m#m#m .rkc-ts button{min-height:44px;padding:4px 12px}
+#m#m#m .rkc-nx{display:none}
+#m#m#m .rkc-m{display:grid;grid-template-columns:minmax(0,21fr) minmax(0,29fr);grid-template-rows:auto auto 1fr auto;gap:0 24px;height:214px;padding:0 20px 0 0}
+#m#m#m .rkc-m>:is(.rkc-tp,.rkc-b){display:contents}
+#m#m#m .rkc-m .rkc-cv{grid-area:1/1/5/2;height:214px;min-height:0;margin:0;border:0}
+#m#m#m .rkc-m .shot{align-items:center;justify-content:center;zoom:.46}
+#m#m#m .rkc-m .shot>*{width:440px;height:auto;min-height:0;margin:0}
+#m#m#m .rkc-m :is(h3,.rkc-t,.rkc-v,.rkc-go){grid-column:2}
+#m#m#m .rkc-m h3.h3,#m#m#m .rkc-m h3{margin:18px 0 0;font-size:20px!important;line-height:1.25}
+#m#m#m .rkc-m .rkc-t{margin-top:6px;font-size:15px;line-height:1.4}
+#m#m#m .rkc-m .rkc-e{display:none}
+#m#m#m .rkc-m .rkc-v{grid-row:3;align-self:end;display:flex;align-items:baseline;gap:12px;min-height:0;margin:0!important;padding:0;border:0}
+#m#m#m .rkc-m .rkc-v b{flex:none;font-size:26px}
+#m#m#m .rkc-m .rkc-go{grid-row:4;justify-self:start;min-height:36px;margin:0;padding:4px 0 10px;border:0}
+
+/* ---------------- White paper: the words and the picture side by side ---------------- */
+#m#m#m #paper .stp{grid-template-columns:minmax(0,3fr) minmax(0,2fr);height:256px;min-height:0!important}
+#m#m#m #paper .stp-a{order:0;height:auto}
+#m#m#m #paper .stp-t{padding:18px 24px 16px}
+#m#m#m #paper .stp-t>b{max-width:none;margin-top:4px;font-size:24px}
+#m#m#m #paper .stp-s{margin-top:8px}
+#m#m#m #paper .stp-l{padding-top:8px}
+
+/* ---------------- Why Rokkun: words only, the same part as on the homepage. One blue shape holds the chosen point and its sentence ---------------- */
+#m#m#m .rcp.rcp{margin:0}
+#m#m#m .rcp .rcp-clip{padding:0;overflow:visible;background:none;box-shadow:none}
+#m#m#m .rcp .rcp-p{display:block;padding:0;background:none}
+#m#m#m .rcp .rcp-h{display:none}
+#m#m#m .rcp .rcp-i{--k:0;--l:46%;position:relative;display:block;height:240px;margin:0;padding:0!important;overflow:hidden;background:var(--sw-card);box-shadow:var(--lift);touch-action:pan-y pinch-zoom}
+#m#m#m .rcp-i::before{content:"";position:absolute;inset:0;background:var(--G);clip-path:polygon(0 calc(var(--k)*25%),var(--l) calc(var(--k)*25%),var(--l) 0,100% 0,100% 100%,var(--l) 100%,var(--l) calc(var(--k)*25% + 25%),0 calc(var(--k)*25% + 25%));transition:clip-path .6s var(--E)}
+#m#m#m .rcp-i>li{position:static;display:block;width:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;transform:none;opacity:1}
+#m#m#m .rcp-i>li>.ck,#m#m#m .rcp-i>li .sf-b>i{display:none}
+#m#m#m .rcp-i>li:nth-child(2){--i:1}#m#m#m .rcp-i>li:nth-child(3){--i:2}#m#m#m .rcp-i>li:nth-child(4){--i:3}
+#m#m#m .rcp-i>li::before{display:none}
+#m#m#m .rcp-i>li+li::after{content:"";position:absolute;top:calc(var(--i)*25%);left:0;width:var(--l);height:1px;background:var(--sw-line);transition:opacity .3s}
+#m#m#m .rcp-i>li:is(.pick,.pick+li)::after{opacity:0}
+#m#m#m .rcp-i>li>div>b{position:absolute;top:calc(var(--i,0)*25%);left:0;display:flex;align-items:center;box-sizing:border-box;width:var(--l);height:25%;margin:0;padding:0 20px;font:500 18px/1.2 var(--sg)!important;letter-spacing:-.02em;color:var(--sw-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
+#m#m#m .rcp-i .sf-b{width:100%;min-height:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;pointer-events:none}
+#m#m#m .rcp-i :is(.sf-x,.sf-x>div){display:contents}
+#m#m#m .rcp-i>li>div>b:focus-visible{outline:2px solid #FFC44D;outline-offset:-4px}
+#m#m#m .rcp-i>li.pick>div>b{color:#fff}
+#m#m#m .rcp-i>li :is(div>b+span,.sf-x span){position:absolute;inset:0 0 0 var(--l);display:flex;align-items:center;margin:0;padding:16px 28px;font:500 20px/1.35 var(--sg);letter-spacing:-.02em;color:#fff;visibility:hidden;opacity:0;transform:translate3d(0,20px,0);transition:opacity .15s,visibility 0s .15s,transform 0s .15s}
+#m#m#m .rcp-i>li.pick :is(div>b+span,.sf-x span){visibility:visible;opacity:1;transform:none;transition:opacity .45s .18s,visibility 0s .15s,transform .7s var(--E) .15s}
+#m#m#m .rcp .trk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1.5fr);margin:24px 0 0;padding:12px 20px}
+#m#m#m .rcp .trk-h,#m#m#m .rcp .trk::before,#m#m#m .rcp .trk::after{display:none}
+#m#m#m .rcp .trk-g{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border:0}
+#m#m#m .rcp .trk-g>div{padding:4px 12px 4px 0;border:0}
+#m#m#m .rcp .trk-iso{align-self:center;margin:0;padding:0 0 0 16px;border:0;border-left:1px solid}
+
+/* ---------------- Questions: both lists stand open beside each other ---------------- */
+#m#m#m .faq .faq-w{padding-inline:var(--side)}
+#m#m#m .faq .faq-h h2{font-size:32px}
+#m#m#m .faq .faq-t{padding:0;background:none}
+#m#m#m .faq .faq-t::before{display:none}
+#m#m#m .faq .faq-t button{min-height:0;padding:20px 24px 0;font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:var(--sw-ink);background:none;box-shadow:none;text-align:left;pointer-events:none}
+#m#m#m .faq .faq-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:4px 0 12px}
+#m#m#m .faq .faq-p>div{display:block;grid-area:auto;padding:0 24px;visibility:inherit;opacity:1}
+
+/* ---------------- a line with a link under a part ---------------- */
+#m#m#m .lr{display:flex;align-items:baseline;gap:4px 16px;margin-top:16px}
+
+/* ---------------- lists of rows (details): the names down the left, the chosen one opens beside them. --l: the width of the names, --n: how many ---------------- */
+#m#m#m .rk-rows{--l:150px;--n:4;--h:264px;position:relative;box-sizing:border-box;height:var(--h);margin:0;border:0;background:var(--sw-card);box-shadow:var(--lift)}
+#m#m#m .rk-row{position:static;border:0}
+#m#m#m .rk-row::before{display:none}
+#m#m#m .rk-row>summary{display:flex;align-items:center;box-sizing:border-box;width:var(--l);height:calc(var(--h)/var(--n));min-height:0;padding:0 14px 0 20px;border-bottom:1px solid var(--sw-line);transition:background-color .3s;-webkit-tap-highlight-color:transparent}
+#m#m#m .rk-row:last-child>summary{border-bottom:0}
+#m#m#m .rk-row>summary>:is(small,.rk-row-x){display:none}
+#m#m#m .rk-row>summary h3{font-size:18px;line-height:1.2;letter-spacing:-.02em}
+#m#m#m .rk-row>summary em{display:none}
+#m#m#m .rk-row[open]>summary{background:var(--G)}
+#m#m#m .rk-row[open]>summary :is(h3,h3 span,em){color:#fff!important}
+#m#m#m .rk-row-p{position:absolute;inset:0 0 0 var(--l);box-sizing:border-box;margin:0;padding:16px 20px;border-left:1px solid var(--sw-line);overflow:hidden}
+#m#m#m .rk-row[open]>.rk-row-p{animation:sw-in .5s var(--E) backwards}
+#m#m#m .rk-row-p .rk-ct-d{font-size:15px;line-height:1.4}
+#m#m#m .rk-row-p .rk-ct-s{margin:0;border:0;background:none;box-shadow:none}
+#m#m#m .rk-ct-bar{height:28px;min-height:0;padding:0;border:0;background:none}
+#m#m#m .rk-ct-bar .rk-ct-dots{display:none}
+#m#m#m .rk-ct-cv{padding:0;background:none}
+
+/* ---------------- What we build, product: the layers on top, the screen beside its words ---------------- */
+#m#m#m .pwm-w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr;height:268px;overflow:hidden}
+#m#m#m .pwm-tb{grid-column:1/-1}
+#m#m#m .pwm-t{flex-direction:row;justify-content:center;gap:8px;min-height:44px;height:44px}
+#m#m#m .pwm-st{grid-area:2/1/4/2;height:auto;min-height:0;border:0}
+#m#m#m .pwm-sc{zoom:.7}
+#m#m#m .pwm-sgs{grid-area:2/2;padding:10px 16px 0}
+#m#m#m .pwm-p{min-height:32px;height:32px;padding:0 6px;font-size:14px}
+#m#m#m .pwm-tx{grid-area:3/2;min-height:0;padding:8px 16px}
+#m#m#m .pwm-tx .pqk{margin:8px 0 0;padding:0;border:0;font-size:12px;line-height:1.3}
+#m#m#m .pwm-tx h3,#m#m#m .pwm-tx h3+.pqk,#m#m#m .pwm-nx{display:none}
+#m#m#m .pwm-tx :is(#mB,#mA){margin:2px 0 0;font-size:14px;line-height:1.4}
+#m#m#m .pwm-tx .pqlk{margin:0;font-size:14px}
+#m#m#m .pwm-tx .pqlk a{min-height:32px;font-size:14px}
+#m#m#m .pwm-tx .pqlk span{font-size:14px}
+
+/* ---------------- Design: the screen to wipe, beside the names and the words of the chosen one ---------------- */
+#m#m#m #design .w{display:grid;grid-template-columns:292px minmax(0,1fr);gap:0 8px}
+#m#m#m #design .hd{grid-column:1/-1}
+#m#m#m .dsn-w{position:relative!important;height:264px;margin:0;overflow:hidden}
+#m#m#m .dsn-cap{position:absolute;inset:0 0 auto;z-index:3;padding:8px 12px;background:var(--sw-card)}
+#m#m#m .dsn-hd .dsn-kn{top:150px}
+#m#m#m .dsn-lw{margin:0}
+#m#m#m .dsn-l{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44px;box-sizing:border-box;height:264px;margin:0;padding:0;border:0;background:var(--sw-card);box-shadow:var(--lift)}
+#m#m#m .dsn-l>li{position:static;display:block;padding:0;border:0;border-bottom:1px solid var(--sw-line)}
+#m#m#m .dsn-l>li:nth-child(odd){border-right:1px solid var(--sw-line)}
+#m#m#m .dsn-l>li>.dsn-n{display:none}
+#m#m#m .dsn-l .sf-b{min-height:43px;height:43px;padding:0 12px 0 16px;font:500 15px/1.2 var(--sg);letter-spacing:-.02em;color:var(--sw-ink)}
+#m#m#m .dsn-l .sf-b>i{display:none}
+#m#m#m .dsn-l .sf-on .sf-b{background:var(--G);color:#fff}
+#m#m#m .dsn-l .sf-x{position:absolute;inset:133px 0 0;display:none;padding:10px 16px;opacity:1;transition:none}
+#m#m#m .dsn-l .sf-x p{font-size:15px;line-height:1.4}
+#m#m#m .dsn-l .sf-x p+p{margin-top:6px}
+#m#m#m .dsn-l .sf-on .sf-x{display:block;animation:sw-in .5s var(--E) backwards}
+
+/* ---------------- Re-engineering: the four steps, what each does, and the code it changes ---------------- */
+#m#m#m #reeng .rk-rows{--l:128px}
+#m#m#m #reeng .rk-row-p{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;gap:12px 20px;padding-right:16px}
+#m#m#m #reeng .rk-row-p .rk-ct-d{font:500 20px/1.3 var(--sg)!important;letter-spacing:-.02em;color:var(--sw-ink)}
+#m#m#m #reeng .rgw{display:grid;grid-template-columns:none;gap:4px;margin:0;align-self:end}
+#m#m#m #reeng .rk-ct-s{grid-area:1/2/3/3;overflow:visible;zoom:.6}
+#m#m#m #reeng .rgo{margin-top:16px}
+
+/* ---------------- QA: where bugs get caught ---------------- */
+#m#m#m #catch .rk-rows{--l:30%;--n:5}
+#m#m#m #catch .rk-row>summary h3{font-size:15px}
+#m#m#m #catch .rk-ct-ttl{display:none}
+#m#m#m #catch .rk-row-p{padding-block:12px}
+#m#m#m #catch .rk-ct-s{position:static}
+#m#m#m #catch .rk-ct-bar{position:absolute;top:10px;right:16px}
+#m#m#m #catch .rk-ct-d{max-width:none;padding-right:72px;font-size:14px!important}
+#m#m#m #catch .ctm{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);grid-template-rows:auto auto 1fr;gap:4px 16px;margin-top:10px}
+#m#m#m #catch .ctm-t{grid-area:1/1/4/2;margin:0}
+#m#m#m #catch .ctm-t li{min-height:0;height:26px;padding:0 8px;grid-template-columns:minmax(0,1fr) 40px 52px;white-space:nowrap}
+#m#m#m #catch .ctm-h b{letter-spacing:-.02em}
+#m#m#m #catch .ctm-h b:last-child{text-align:right}
+#m#m#m #catch :is(.ctm-r,.ctm-w>div){font-size:12px;line-height:1.35}
+#m#m#m #catch :is(.ctm-r,.ctm-w>div) *{font-size:inherit;line-height:inherit;margin:0}
+#m#m#m #catch .ctm-r{margin:0;padding:4px 8px}
+#m#m#m #catch :is(.ctm-r,.ctm-w>div)>*{letter-spacing:-.01em}
+#m#m#m #catch .ctm-w{display:grid;grid-template-columns:none;gap:4px;margin:0}
+#m#m#m #catch .ctm-w>div{padding:4px 8px}
+
+/* ---------------- Covlant: three steps on top, the words beside the picture ---------------- */
+#m#m#m .cv.cvm{display:block}
+#m#m#m .cv-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 20px;padding:0 16px 12px}
+#m#m#m .cv-tb{grid-column:1/-1;order:-1;margin:0 -16px;border-width:0 0 1px}
+#m#m#m .cv-tb .cv-t{min-height:56px;height:56px;padding:8px 16px}
+#m#m#m .cv-tb .cv-t small{display:none}
+#m#m#m .cv-pi{display:none}
+#m#m#m .cv-pr{grid-area:2/1;align-self:start;margin:12px 0 0;padding:0;border:0}
+#m#m#m .cv-bd{display:contents}
+#m#m#m .cv-ds{grid-area:2/1;align-self:end;margin:60px 0 0}
+#m#m#m .cv-st{grid-area:2/2;margin:12px 0 0;zoom:.72}
+#m#m#m .cv-side{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;margin-top:20px;padding:0;border:0}
+#m#m#m .cv-side>*{margin:0}
+#m#m#m .cv-side>.sf-row{width:auto}
+#m#m#m .cv-side>.sf-row>button{min-height:44px;padding:0;border:0}
+#m#m#m .cv-side>.cv-n{flex:1 1 280px}
+
+/* ---------------- Cybersecurity: the attack as a chain; the names under its links ---------------- */
+#m#m#m .akm-cap{display:none}
+#m#m#m .akm-p{position:relative;z-index:1;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 -48px;padding:10px 0 0}
+#m#m#m .akm-p li>span:not(.akm-nd){display:none}
+#m#m#m #attack .rk-rows{padding-top:48px;display:flex;align-items:flex-start}
+#m#m#m #attack .rk-row{flex:1 1 0}
+#m#m#m #attack .rk-row>summary{width:auto;height:44px;justify-content:center;padding:0 8px;border:0;text-align:center;border-bottom:1px solid var(--sw-line)}
+#m#m#m #attack .rk-row>summary h3{font-size:15px}
+#m#m#m #attack .rk-row[open]>summary{background:none;border-bottom:2px solid #386AF8}
+#m#m#m #attack .rk-row[open]>summary h3{color:var(--sw-link)!important}
+#m#m#m #attack .rk-row-p{inset:92px 0 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,5fr);grid-template-rows:20px 1fr;gap:0 24px;padding:12px 20px 0;border:0}
+#m#m#m #attack .rk-ct-d{grid-area:1/1/3/2;font-size:16px!important}
+#m#m#m #attack .rk-ct-ol{grid-area:1/2;margin:0!important;padding:0;line-height:1.4;color:var(--sw-link);font-size:14px!important}
+#m#m#m #attack .rk-ct-o{grid-area:2/2;display:block;margin:0}
+#m#m#m #attack .rk-ct-o li{margin:0;padding:4px 0;border:0;border-bottom:1px solid var(--sw-line);background:none;font-size:13px;line-height:1.3}
+#m#m#m #attack .rk-ct-o li:last-child{border:0}
+#m#m#m #attack .rk-ct-s{grid-area:1/3/3/4}
+#m#m#m #attack .rk-ct-bar{display:none}
+#m#m#m #attack .akm-w{gap:2px;padding:0}
+#m#m#m #attack .akm-w p{margin:0;padding:0;font-size:13px!important;line-height:1.35}
+#m#m#m #attack .akm-w .ai{margin-top:8px;padding-top:8px}
+
+/* AI red teaming: one question, and the two answers beside each other */
+#m#m#m #redteam .rk-rows{--l:150px}
+#m#m#m #redteam .rk-row>summary{padding-left:16px}
+#m#m#m #redteam .rk-row>summary h3{font-size:16px}
+#m#m#m #redteam .rk-row-p{padding:12px 16px 0}
+#m#m#m #redteam .rk-row-p>.rk-ct-d,#m#m#m #redteam .rk-ct-bar{display:none}
+#m#m#m #redteam .rtm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:2px 12px;padding:0}
+#m#m#m #redteam .rtm>*{margin:0}
+#m#m#m #redteam .rtm :is(p,.rtm-bb,.rtm-c>span,b){font-size:14px!important;line-height:1.35}
+#m#m#m #redteam .rtm>:is(.rtm-s,.rtm-c){grid-column:1/-1}
+#m#m#m #redteam .rtm-u{display:block}
+#m#m#m #redteam .rtm-bb{max-width:none;width:auto;margin-top:2px;padding:6px 8px}
+#m#m#m #redteam .rtm-who{justify-content:flex-start;gap:8px;height:20px;white-space:nowrap}
+#m#m#m #redteam .rtm-who>*{padding:2px 4px;font-size:0}
+#m#m#m #redteam .rtm-c{padding:4px 0 0}
+#m#m#m #redteam .rtm-c>span{font-size:13px!important;line-height:1.25!important}
+
+/* the two partners: their names as a headline, the words beside the sample */
+#m#m#m #partners .rk-rows{display:flex;gap:24px;height:272px;background:none;box-shadow:none}
+#m#m#m #partners .rk-row>summary{width:auto;height:40px;padding:0;border:0;border-bottom:2px solid transparent;background:none}
+#m#m#m #partners .rk-row>summary h3{font-size:26px;letter-spacing:-.03em;white-space:nowrap;color:var(--sw-soft)}
+#m#m#m #partners .rk-row[open]>summary{border-image:var(--G) 1}
+#m#m#m #partners .rk-row[open]>summary :is(h3,h3 span){color:var(--sw-ink)!important}
+#m#m#m #partners .rk-row-p{inset:46px 0 0;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);grid-template-rows:1fr auto;gap:0 24px;padding:0 20px 0 0;border:0;background:var(--sw-card);box-shadow:var(--lift)}
+#m#m#m #partners .pf-s{display:contents}
+#m#m#m #partners .pf-s>div{grid-area:1/1/3/2;overflow:hidden;box-shadow:none;border-right:1px solid var(--sw-line)}
+#m#m#m #partners .pf-b{grid-area:1/2;display:flex;flex-direction:column;gap:4px;padding:8px 0 0}
+#m#m#m #partners .pf-b p{margin:0;font-size:14px;line-height:1.4}
+#m#m#m #partners .pf-w .pf-g{min-height:0;height:28px}
+#m#m#m #partners .pf-w svg{height:22px;width:auto}
+#m#m#m #partners .pf-n{grid-area:2/2;margin:0;padding:0 0 8px;font-size:12px;line-height:1.3}
+#m#m#m #partners .pf-b .pf-m{min-height:0;font-size:14px}
+#m#m#m #partners :is(.tw-sm,.tm-sm){height:100%;box-sizing:border-box;gap:8px;padding:12px 20px 10px;border:0;box-shadow:none}
+#m#m#m #partners .tw-src{flex-wrap:nowrap;gap:4px;margin:0;padding:0 0 8px}
+#m#m#m #partners .tw-src li{padding:2px 6px;font-size:12px;white-space:nowrap}
+#m#m#m #partners .tw-src svg{display:none}
+#m#m#m #partners .tw-fn{gap:6px;margin:0}
+#m#m#m #partners .tw-fx{margin:0;padding:8px 0 0}
+#m#m#m #partners .tm-top{gap:12px;margin:0;padding:0}
+#m#m#m #partners .tm-ring{zoom:.75}
+#m#m#m #partners .tm-bars{gap:2px 20px;margin:0}
+#m#m#m #partners .tm-top{margin-top:-4px}
+
+/* ---------------- Data: the stage on top; the layers in place, and what to build now ---------------- */
+#m#m#m .sg-p{display:grid!important;background:var(--sw-card);box-shadow:var(--lift);--c:286px;grid-template-columns:var(--c) minmax(0,1fr)!important;grid-template-rows:none;gap:0;height:216px;margin-top:8px;overflow:hidden}
+#m#m#m .sg-dia{grid-area:1/1;padding:8px 12px}
+#m#m#m .sg-key{flex-wrap:nowrap;gap:10px;font-size:12px;white-space:nowrap}
+#m#m#m .sg-ls span{white-space:nowrap}
+#m#m#m .sg-dh{margin:0 0 4px}
+#m#m#m .sg-dh>b{display:none}
+#m#m#m .sg-ls{gap:0}
+#m#m#m .sg-ls>li{min-height:0;height:22px;padding:0;border-width:0 0 1px;font-size:12px}
+#m#m#m .sg-ls .sg-bar{display:none}
+#m#m#m .sg-ls .sg-bar{display:none}
+#m#m#m .sg-ls em{padding:0;font-size:12px;background:none}
+#m#m#m .sg-info{grid-area:1/2;height:216px;margin:0!important;padding:0;min-height:0}
+#m#m#m .sg-iw{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:58px 0 0 calc(54% + 10px)}
+#m#m#m .sg-iw>*{margin:0;padding:0;border:0}
+#m#m#m .sg-iw .sg-k{margin:0;font-size:13px;line-height:1.4}
+#m#m#m .sg-iw>:is(.sg-need,.sg-now){position:absolute;top:10px;left:20px;right:16px}
+#m#m#m .sg-info{position:relative!important;overflow:visible}
+#m#m#m .sg-p{overflow:visible}
+#m#m#m .sg-iw>.sg-need{font:500 16px/1.3 var(--sg)!important}
+#m#m#m .sg-iw>.sg-need+.sg-k{display:none}
+#m#m#m .sg-iw>.sg-now{top:56px;width:calc(54% - 30px);gap:2px}
+#m#m#m .sg-now li{font-size:13px;line-height:1.3}
+#m#m#m .sg-iw>.sg-nm{display:none}
+#m#m#m .sg-iw>.sg-two{display:grid;grid-template-columns:none;gap:4px}
+#m#m#m .sg-two p:last-child{margin:0;font-size:13px;line-height:1.35}
+/* the tools stand in one line under the part */
+#m#m#m #sg{position:relative;margin-bottom:28px}
+#m#m#m .sg-iw{position:static}
+#m#m#m .sg-iw>.sg-two+.sg-k{position:absolute;bottom:-28px;left:calc(0px - var(--c))}
+#m#m#m .sg-iw>.sg-tl{position:absolute;bottom:-28px;left:calc(104px - var(--c));display:block;white-space:nowrap;font-size:13px;line-height:1.35}
+#m#m#m .sg-tl li{display:inline;padding:0;border:0;background:none;font-size:inherit}
+#m#m#m .sg-tl li+li::before{content:"·";margin:0 4px}
+
+/* ---------------- DevOps: the bill, its six lines in two columns ---------------- */
+#m#m#m .rv-doc{padding:0 20px}
+#m#m#m .rv-dh{min-height:40px;margin:0;padding:0}
+#m#m#m .rv-q{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
+#m#m#m .rvm-b{min-height:44px;height:44px;padding:0 4px 0 12px}
+#m#m#m .rvm-b span{font-size:15px;line-height:1.25}
+#m#m#m .rv-tot{margin:0;padding:12px 0}
+#m#m#m .rv-tot p{margin:0}
+
+/* ---------------- Forward deployment: one customer after another on top, everything of theirs around your one product ---------------- */
+#m#m#m #fit .rk-rows{display:flex}
+#m#m#m #fit .rk-row{flex:1 1 0}
+#m#m#m #fit .rk-row>summary{width:auto;height:56px;padding:0 12px;border-bottom:1px solid var(--sw-line)}
+#m#m#m #fit .rk-row+.rk-row>summary{border-left:1px solid var(--sw-line)}
+#m#m#m #fit .rk-row>summary h3{font-size:16px}
+#m#m#m #fit .rk-row-p{inset:56px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:12px 16px 0 20px;border:0}
+#m#m#m #fit .rk-ct-s{position:static}
+#m#m#m #fit .rk-ct-ttl{display:none}
+#m#m#m #fit .rk-ct-bar{position:absolute;bottom:14px;left:20px;gap:12px}
+#m#m#m #fit .fxm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0}
+#m#m#m #fit .fxm>.fxm-r{display:grid;grid-template-columns:1fr auto;align-content:start;gap:2px 4px;box-sizing:border-box;min-height:0;height:74px;margin:0;padding:8px 10px}
+#m#m#m #fit .fxm-r>.fxm-lb{grid-area:1/1;font-size:12px}
+#m#m#m #fit .fxm-r>.fxm-tg{grid-area:1/2;padding:0;background:none;font-size:12px}
+#m#m#m #fit .fxm-r>.fxm-tg svg{display:none}
+#m#m#m #fit .fxm-r>.fxm-v{grid-area:2/1/3/3;font-size:14px;line-height:1.3}
+#m#m#m #fit .fxm>.fxm-core{grid-column:1/-1;box-sizing:border-box;min-height:0;height:34px;margin:0;padding:0 10px;align-items:center}
+#m#m#m #fit .fxm-core .fxm-un{align-self:center}
+#m#m#m #fit .fxm-core .fxm-ci{width:22px;height:22px}
+#m#m#m #loop .rk-rows{--l:44%;--n:6}
+#m#m#m #loop .rk-row>summary h3{font-size:14px}
+#m#m#m #loop .rk-ct-bar{height:36px}
+#m#m#m #loop .rqm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0}
+#m#m#m #loop .rqm>li{margin:0;padding:6px 8px}
+
+/* ---------------- Remote teams: the goal beside the people who join; the shared hours beside the day ---------------- */
+#m#m#m .st-sw.st-sw{padding:0!important}
+#m#m#m .tmx{padding:0;background:none}
+#m#m#m .tmx-seg button{min-height:44px;height:44px;padding:4px 8px!important;font-size:15px!important;line-height:1.15!important}
+#m#m#m .tmx-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:212px;margin-top:8px;padding:0;background:none}
+#m#m#m .tmx-goal{box-sizing:border-box;padding:12px 16px}
+#m#m#m .tmx-goal .tmx-q{margin:4px 0 0;font-size:20px}
+#m#m#m .tmx-goal .tmx-k2{display:none}
+#m#m#m .tmx-ms{display:grid;gap:2px;margin:6px 0 0;padding:0}
+#m#m#m .tmx-ms::before,#m#m#m .tmx-ms li::before{display:none}
+#m#m#m .tmx-ms li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:0;align-items:baseline}
+#m#m#m .tmx-ms .tmx-m{font-size:14px;line-height:1.4}
+#m#m#m .tmx-ai{margin:6px 0 0;padding:6px 0 0;font-size:13px}
+#m#m#m .tmx-wh{margin-inline:0}
+#m#m#m .tmx-ul li p{gap:0}
+#m#m#m .tmx-ul li :is(b,.tmx-fc){line-height:1.2}
+#m#m#m .tmx-cp{margin:0;padding:0}
+#m#m#m .tmx-ul{grid-template-columns:none;gap:4px;margin-top:4px}
+#m#m#m .tmx-ul li{min-height:0;height:42px;padding:0 12px;align-items:center;box-sizing:border-box}
+#m#m#m :is(.hrm-cs,.sg-tr,.tmx-seg){margin-bottom:0!important}
+#m#m#m .hrm-cs{grid-template-columns:repeat(6,minmax(0,1fr))}
+#m#m#m .hrm-cs button{min-height:44px;height:44px;padding:4px!important}
+#m#m#m .hrm{position:relative;margin-bottom:28px}
+#m#m#m .hrm-card{position:static;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 24px;box-sizing:border-box;height:220px;margin-top:8px!important;padding:10px 20px 8px}
+#m#m#m .hrm-who>span{font-size:12px;letter-spacing:-.01em;white-space:nowrap}
+#m#m#m .hrm-hd{display:block;padding:0;border:0}
+#m#m#m .hrm-bd{display:contents}
+#m#m#m .hrm-bd>*{grid-column:1}
+#m#m#m .hrm-bd>.hrm-ev{grid-area:1/2/6/3}
+#m#m#m .hrm-k,#m#m#m .hrm-app{display:none}
+#m#m#m .hrm-ev{margin:0;padding:0}
+#m#m#m .hrm-ev li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 4px;padding:4px 0}
+#m#m#m .hrm-ev li>b{font-size:15px;line-height:1.3}
+#m#m#m .hrm-tm{line-height:1.3;letter-spacing:-.01em}
+#m#m#m .hrm-ev li>:is(b,span){grid-column:2;margin:0}
+#m#m#m .hrm-ev li>.hrm-tm{grid-area:1/1/3/2;align-self:start;padding-top:2px;margin:0}
+#m#m#m .hrm-ev li>span{font-size:13px;line-height:1.35}
+#m#m#m .hrm-tog,#m#m#m .hrm-rb{margin:6px 0 0;padding:0;border:0}
+#m#m#m .hrm-bd>.hrm-nt{position:absolute;bottom:-28px;left:0;margin:0}
+
+/* ---------------- narrower phones, and Chrome on an iPhone, which stands beside the camera ---------------- */
+/* the sheets of Technologies and Chapters end under the header */
+html body #sh#sh#sh .sh-p{max-height:calc(100svh - 52px)!important}
+
+@media (max-width:820px){
+#m#m#m #attack .rk-ct-d{font-size:15px!important}
+#m#m#m .pwm-tx :is(#mB,#mA){font-size:13px}
+#m#m#m #catch .ctm-t *{font-size:12px}
+#m#m#m #stk>.sc.pick h3{font-size:20px}
+#m#m#m #stk>.sc.pick>p{font-size:15px}
+#m#m#m .sg-p{--c:284px}
+#m#m#m .sg-iw{padding-left:calc(50% + 8px)}
+#m#m#m .sg-iw>.sg-now{width:calc(50% - 28px)}
+#m#m#m .sg-ls>li{gap:4px;letter-spacing:-.02em}
+#m#m#m .sg-ls span{letter-spacing:-.03em}
+#m#m#m .sg-iw>.sg-two{padding-right:12px}
+#m#m#m .sg-iw>.sg-need{font-size:15px!important}
+#m#m#m .sg-iw>.sg-now{gap:0}
+#m#m#m .sg-now li,#m#m#m .sg-two p:last-child{font-size:12px}
+#m#m#m #catch .rk-row-p{padding-inline:16px}
+#m#m#m .cv-pr b{display:none}
+#m#m#m .cv-ds{margin-top:40px}
+#m#m#m .cv-ds span{font-size:15px;line-height:1.4}
+#m#m#m #redteam .rtm-c>span{font-size:12px!important}
+#m#m#m #partners .tw-src li{padding-inline:4px;letter-spacing:-.02em}
+#m#m#m #loop .rk-rows{--l:40%}
+#m#m#m #loop .rqm>li *{font-size:12px;line-height:1.3}
+#m#m#m #loop .rk-row>summary h3{font-size:13px}}
+
+/* ---------------- the smallest phones: under 700px wide ---------------- */
+@media (max-width:700px){
+#m#m#m #stk{--n:92px;height:260px}
+#m#m#m #stk>.sc{padding-inline:10px}
+#m#m#m #stk>.sc h3{font-size:15px}
+#m#m#m #stk>.sc.pick h3{margin-top:8px;font-size:21px}
+#m#m#m #stk>.sc.pick>p{margin-top:6px;font-size:15px;line-height:1.4}
+#m#m#m .stb .stb-c h4{font-size:21px}
+#m#m#m .stb .stb-c h4+p{margin-top:6px;font-size:14px;line-height:1.4}
+#m#m#m .rkh-v>li>h3{font-size:15px!important}
+#m#m#m .rkh-v .rkh-t{font-size:17px!important}
+#m#m#m .rkh-v .rkh-two p,#m#m#m .rkh-v .rkh-own{font-size:14px!important}
+#m#m#m .rkc-m .rkc-t{font-size:14px}
+#m#m#m .rkc-m .rkc-v b{font-size:22px}
+#m#m#m .pwm-tx :is(#mB,#mA){font-size:13px;line-height:1.35}
+#m#m#m .pwm-w{height:272px}
+#m#m#m .pwm-tx{padding-top:4px}
+#m#m#m .pwm-tx .pqlk a{min-height:24px}
+#m#m#m .cv-st{zoom:.66}
+#m#m#m .dsn-l .sf-b{font-size:13px}
+#m#m#m .dsn-l .sf-x p{font-size:13px}
+#m#m#m #design .w{grid-template-columns:232px minmax(0,1fr)}
+#m#m#m #reeng .rk-rows{--l:100px}
+#m#m#m #reeng .rk-row>summary{padding-inline:12px}
+#m#m#m #catch .rk-row>summary{padding-inline:12px 8px}
+#m#m#m #catch .rk-row>summary h3{font-size:13px}
+#m#m#m #catch .rk-row-p{padding-inline:12px}
+#m#m#m #catch .rk-ct-d{font-size:13px!important}
+#m#m#m #catch .ctm-t *{font-size:12px}
+#m#m#m #catch :is(.ctm-r,.ctm-w>div){font-size:12px;line-height:1.3}
+#m#m#m .cv-ds{margin-top:32px}
+#m#m#m .cv-ds span{font-size:14px;line-height:1.35}
+#m#m#m #attack .rk-ct-d{font-size:14px!important}
+#m#m#m #attack .rk-ct-o li,#m#m#m #attack .akm-w p{font-size:12px!important;line-height:1.3}
+#m#m#m #attack .rk-row>summary h3{font-size:13px}
+#m#m#m #redteam .rk-rows{--l:120px}
+#m#m#m #redteam .rk-row>summary{padding-inline:12px 8px}
+#m#m#m #redteam .rk-row>summary h3{font-size:14px}
+#m#m#m #redteam .rtm :is(p,.rtm-bb,.rtm-c>span,b){font-size:12px!important}
+#m#m#m #partners .pf-b p,#m#m#m #partners .pf-b .pf-m{font-size:12px;line-height:1.3}
+#m#m#m #partners .pf-n{font-size:12px;line-height:1.2}
+#m#m#m #partners .tm-bars{gap:2px 20px}
+#m#m#m #partners .tm-top{margin-top:-4px}
+#m#m#m #partners .tw-src{display:none}
+#m#m#m #partners .pf-w{font-size:12px}
+#m#m#m .sg-p{--c:232px}
+#m#m#m .sg-ls .sg-bar{display:none}
+#m#m#m .sg-ls em{display:none}
+#m#m#m .sg-ls>li{position:relative;padding-left:14px}
+#m#m#m .sg-ls .sg-bar{display:block;position:absolute;top:7px;left:0;width:8px;height:8px}
+#m#m#m .sg-dia{box-sizing:border-box;height:216px;overflow:hidden}
+#m#m#m .sg-key{gap:6px;font-size:12px;letter-spacing:-.04em}
+#m#m#m .sg-key *{gap:4px}
+#m#m#m #catch .ctm-t li{padding-inline:6px;grid-template-columns:minmax(0,1fr) 40px 46px}
+#m#m#m .sg-iw>.sg-need{font-size:14px!important}
+#m#m#m .sg-now li,#m#m#m .sg-two p:last-child{font-size:12px}
+#m#m#m .sg-iw .sg-k{font-size:12px}
+#m#m#m .sg-iw{padding:50px 0 0 calc(52% + 8px)}
+#m#m#m .sg-iw>.sg-now{top:50px;width:calc(52% - 24px)}
+#m#m#m :is(.sg-now li,.sg-two p){line-height:1.25!important;letter-spacing:-.02em}
+#m#m#m #fit .rk-row>summary h3{font-size:14px}
+#m#m#m #fit .rk-row-p{grid-template-columns:112px minmax(0,1fr);gap:12px;padding-inline:12px}
+#m#m#m #fit .rk-ct-d{font-size:13px!important}
+#m#m#m #fit .fxm>.fxm-r{padding:6px 8px}
+#m#m#m #fit .fxm-r>.fxm-v{font-size:13px;line-height:1.25}
+#m#m#m #loop .rk-rows{--l:38%}
+#m#m#m #loop .rk-row>summary{padding-inline:12px 8px}
+#m#m#m #loop .rk-row>summary h3{font-size:13px}
+#m#m#m #loop .rk-row-p{padding:10px 12px 0}
+#m#m#m #loop .rk-ct-d{font-size:13px!important}
+#m#m#m #loop .rqm>li{padding:6px;font-size:12px}
+#m#m#m #loop .rqm>li *{font-size:12px;line-height:1.3}
+#m#m#m .tmx-goal{padding:10px 12px}
+#m#m#m .tmx-goal .tmx-q{font-size:17px}
+#m#m#m .tmx-ms li{grid-template-columns:52px minmax(0,1fr)}
+#m#m#m .tmx-ms .tmx-m{font-size:13px;line-height:1.3}
+#m#m#m .tmx-ai,#m#m#m .tmx-ai *{font-size:12px;line-height:1.3}
+#m#m#m .tmx-ul li{gap:8px;padding:0 8px;white-space:nowrap;letter-spacing:-.02em}
+#m#m#m .tmx-rn{font-size:14px}
+#m#m#m .hrm-cs button{font-size:14px!important;white-space:nowrap;letter-spacing:-.02em}
+#m#m#m .hrm-card{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 16px;padding-inline:12px}
+#m#m#m .hrm-who>span{white-space:normal}
+#m#m#m .hrm-rb{zoom:.9}
+#m#m#m .hrm-ev li{grid-template-columns:64px minmax(0,1fr)}
+#m#m#m .hrm-ev li>span{font-size:12px;line-height:1.3}}
