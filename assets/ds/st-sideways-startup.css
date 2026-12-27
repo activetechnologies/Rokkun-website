@@ -297,7 +297,7 @@ html body #dk#dk#dk .nxp .nxp-m{margin-left:16px;padding-left:16px}
 #m#m#m #redteam .rk-row>summary h3{font-size:16px}
 #m#m#m #redteam .rk-row-p{padding:12px 16px 0}
 #m#m#m #redteam .rk-row-p>.rk-ct-d,#m#m#m #redteam .rk-ct-bar{display:none}
-#m#m#m #redteam .rtm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:6px 12px;padding:0}
+#m#m#m #redteam .rtm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:2px 12px;padding:0}
 #m#m#m #redteam .rtm>*{margin:0}
 #m#m#m #redteam .rtm :is(p,.rtm-bb,.rtm-c>span,b){font-size:14px!important;line-height:1.35}
 #m#m#m #redteam .rtm>:is(.rtm-s,.rtm-c){grid-column:1/-1}
@@ -305,8 +305,8 @@ html body #dk#dk#dk .nxp .nxp-m{margin-left:16px;padding-left:16px}
 #m#m#m #redteam .rtm-bb{max-width:none;width:auto;margin-top:2px;padding:6px 8px}
 #m#m#m #redteam .rtm-who{justify-content:flex-start;gap:8px;height:20px;white-space:nowrap}
 #m#m#m #redteam .rtm-who>*{padding:2px 4px;font-size:0}
-#m#m#m #redteam .rtm-c{padding:6px 0 0}
-#m#m#m #redteam .rtm-c>span{font-size:13px!important}
+#m#m#m #redteam .rtm-c{padding:4px 0 0}
+#m#m#m #redteam .rtm-c>span{font-size:13px!important;line-height:1.25!important}
 
 /* the two partners: their names as a headline, the words beside the sample */
 #m#m#m #partners .rk-rows{display:flex;gap:24px;height:272px;background:none;box-shadow:none}
@@ -466,9 +466,6 @@ html body #sh#sh#sh .sh-p{max-height:calc(100svh - 52px)!important}
 #m#m#m .cv-ds{margin-top:40px}
 #m#m#m .cv-ds span{font-size:15px;line-height:1.4}
 #m#m#m #redteam .rtm-c>span{font-size:12px!important}
-#m#m#m #redteam .rtm{gap:2px 10px}
-#m#m#m #redteam .rtm-c{padding-top:4px}
-#m#m#m #redteam .rtm-c>span{line-height:1.25}
 #m#m#m #partners .tw-src li{padding-inline:4px;letter-spacing:-.02em}
 #m#m#m #loop .rk-rows{--l:40%}
 #m#m#m #loop .rqm>li *{font-size:12px;line-height:1.3}
