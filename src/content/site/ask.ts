@@ -1,7 +1,7 @@
 /**
  * The short enquiry form with our AI (docs/STYLE.md, "Enquiry form"): what it asks on each page. The words around it are in src/content/pages/guides.ts.
  * On a computer it stands in the next step section of the For enterprises and For tech startups pages, under that section's own headline.
- * On phones and upright tablets every Get in touch opens it in a drawer, on every page but Contact.
+ * On phones and upright tablets every Get in touch opens it in a drawer, on every page but Contact and Careers, where it opens the job application.
  * `need` is what the enquiry email calls the topic when the AI finds none: a label from `form.topics` in src/content/pages/contact.ts, or nothing.
  */
 import type { RouteDef } from '@/config/routes';
@@ -41,8 +41,8 @@ const project: Ask = { need: '', question: 'What would you like to build or impr
 const any: Ask = { need: '', question: 'How can we help?', example: 'For example: we want to use AI in customer service and do not know where to start.' };
 const legal: Ask = { need: '', question: 'What is your question?', example: 'For example: Privacy. Please tell me which data you hold about me.' };
 
-/** Contact is the form itself, and the others bring their own question or have it in the page. */
-const NONE = ['contact', 'guides', 'ai-transformation-india', 'digital-twin-india'];
+/** Contact is the form itself, on Careers Get in touch is the job application, and the others bring their own question or have it in the page. */
+const NONE = ['contact', 'careers', 'guides', 'ai-transformation-india', 'digital-twin-india'];
 
 export function askOn({ id, group, parent }: Pick<RouteDef, 'id' | 'group' | 'parent'>): Ask | null {
   if (services[id]) return services[id];

@@ -106,20 +106,27 @@ for (const { path } of pages) {
     await page.goto(path);
     const own = path === '/contact' ? 0 : 1;
     await expect(page.locator('.dk, .abd, .pk-dock, .qt')).toHaveCount(own);
-    await expect(page.locator('#askD')).toHaveCount(own);
+    await expect(page.locator('#askD')).toHaveCount(path === '/careers' ? 0 : own);
     await expect(page.locator('#gdEnq'), 'no form in the page').toHaveCount(0);
   });
 }
 
-test('Careers: the bar leads to the open roles, the menu opens the drawer', async ({ page }) => {
-  await page.setViewportSize(phone);
-  await page.goto('/careers');
-  await page.evaluate(() => scrollTo({ top: 1400, behavior: 'instant' }));
-  await page.locator('.abd.on a.btn').click();
-  await expect(page.locator('.ask-pop.on')).toHaveCount(0);
-  await page.locator('#mb').click(); await page.locator('.rk-gt:visible').last().click();
-  await expect(page.locator('.ask-pop.on')).toHaveCount(1);
-});
+for (const [name, size] of [['phone', phone], ['computer', { width: 1440, height: 900 }]] as const) {
+  test(`Careers on a ${name}: Get in touch opens the job application, never the enquiry form`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('/careers');
+    if (name === 'phone') await page.locator('#mb').click();
+    await page.locator('.rk-gt:visible').last().click();
+    await expect(page.locator('.rk-pop.on #crDwT')).toBeVisible();
+    await expect(page.locator('#gdEnq')).toHaveCount(0);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => document.documentElement.style.overflow), 'the page stands still behind it').toBe('hidden');
+    await page.locator('.rk-pop.on .rk-pop-x').click();
+    await page.locator('main a[href="/contact"]').first().evaluate((a) => (a as HTMLElement).click());
+    await expect(page.locator('.rk-pop.on #crDwT')).toBeVisible();
+    await expect(page).toHaveURL(/\/careers$/);
+  });
+}
 
 test('the Guides page keeps its form on a computer', async ({ page }) => {
   await page.goto('/insights/guides');
