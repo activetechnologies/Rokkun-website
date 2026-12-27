@@ -202,6 +202,9 @@ test.describe('on a long page', () => {
     await expect(field).toHaveAttribute('placeholder', 'Ask the next question');
     await expect(cards.locator('.nxp-q')).toHaveText('one');
     await expect(line, 'one question needs no swipe').toBeHidden();
+    // what is read and what is tapped never look alike
+    const look = (sel: string) => cards.first().locator(sel).first().evaluate((e) => getComputedStyle(e).color + getComputedStyle(e.closest('.nxp-t,.nxp-l')!).backgroundColor);
+    expect(await look('.nxp-a')).not.toBe(await look('a b')); await expect(cards.first().locator('.nxp-l > p')).toHaveText('Related page');
     await asks('two'); await expect(line).toBeVisible(); await asks('three');
     await expect(cards.locator('.nxp-q'), 'the newest first').toHaveText(['three', 'two', 'one']);
     await expect.poll(async () => (await from())[0]).toBe(0);
