@@ -6,6 +6,7 @@
  * Nothing is stored here. Deskmate keeps a question that nothing answers, reworded. Design: docs/superpowers/specs/2026-12-27-ai-search-design.md
  */
 import { cases } from '../src/content/pages/case-studies';
+import { content as story } from '../src/content/pages/our-story';
 import { find, solutions } from '../src/content/site/find-page';
 import { company, facts } from '../src/content/site/company';
 import { industries, industryRoute } from '../src/content/site/industries';
@@ -28,12 +29,14 @@ const industryPages = (name: unknown) => {
   return i ? { page: industryRoute(i.id) as string, solutions: solutions[i.id], project: story ? [story.route!] : [] } : null;
 };
 /** The pages that our own list names, best first: from what Claude picked, else from the visitor's words. */
-function listed(text: string, picked?: { need?: unknown; industry?: unknown; job?: boolean }): string[] {
-  const chosen = picked?.job ? find.find((f) => f.ids[0] === 'careers') : find.find((f) => f.need === picked?.need);
+function listed(text: string, picked?: { need?: unknown; industry?: unknown; job?: boolean; /** The pages Claude took its answer from. */ from: string[] }): string[] {
   const hits = find.filter((f) => has(f.match, text)), clear = hits.find((f) => !f.wide), named = industries.find((i) => has(`${i.name}|${i.match}`, text))?.name;
   const trade = industryPages(picked?.industry || named);
+  let chosen = picked?.job ? find.find((f) => f.ids[0] === 'careers') : find.find((f) => f.need === picked?.need);
+  // Claude names the need less well than it finds the answer: what neither the words, nor the industry, nor its own sources bear out is dropped
+  if (chosen && !picked!.job && !hits.includes(chosen) && (hits.length || trade) && !chosen.ids.some((id) => picked!.from.includes(id) || trade?.solutions.includes(id))) chosen = undefined;
   // In a few words that name one of our subjects ("RAG or fine tuning") there is nothing to interpret, so they go before Claude's reading.
-  const about = chosen && !chosen.wide && clear && words(text).length <= 4 ? clear : chosen ?? hits[0];
+  const about = chosen && clear && words(text).length <= 4 && !(chosen.wide && trade) ? clear : chosen ?? hits[0];
   if (trade && (!about || about.wide || (named && !clear))) return [trade.page, ...trade.solutions, ...trade.project]; // the industry is all they named: its page, what we build for it, a project
   // the words may add the first page of another thing they name; a wide word ("AI", "software") must not crowd a clear answer
   const lead = about?.ids ?? [], more = chosen ? hits.slice(0, 1).flatMap((f) => f.ids) : hits.slice(1, 2).map((f) => f.ids[0]);
@@ -78,7 +81,8 @@ export async function pagesFor(text: string, env: Env, country: string, typing =
   return cards(best(text, found, list), list.length || QUESTION.test(text) ? 3 : 4);
 }
 
-const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.teamSize.value} engineers and project managers. Offices: Bengaluru, India (headquarters), London, United Kingdom, and Fremont, California, United States. Phone ${company.phoneDisplay}.`;
+const { people } = story.sections;
+const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.teamSize.value} engineers and project managers. ${people.founderAndChiefExecutive}: ${people.akshayAgarwal}. Offices: Bengaluru, India (headquarters), London, United Kingdom, and Fremont, California, United States. Phone ${company.phoneDisplay}.`;
 /** Every number with its currency and unit, so that ₹4 lakh is not taken for the 4 of "four steps". 25,000 and 25000 are one. */
 const numbers = (t: string) => [...t.matchAll(/(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)\s?(lakh|crore|million|%)?/g)].map((m) => `${m[1] ?? ''}${Number(m[2].replace(/,/g, ''))}${m[3] ?? ''}`);
 /** One line or less was asked for (Akshay, 27 Dec 2026); this is the most a phone shows in three. */
@@ -119,14 +123,16 @@ export async function answer(text: string, env: Env, country: string, check = fa
   const sound = !!said && said.length <= LINE && numbers(said).every((n) => known.has(n));
   if (said && !sound) console.error('guide: the answer is too long, or a number in it stands in none of the sections');
 
-  const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job' }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));
+  const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job', from: used.map((s) => s.f.page) }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));
   // among the sections that hold the answer, one on a page that our list names goes first
   const from = used.map(({ f }) => ({ id: f.page, at: f.at })).sort((a, b) => Number(picked.some((p) => p.id === b.id)) - Number(picked.some((p) => p.id === a.id)));
-  const saved = o.kind === 'other' ? null : savedAnswer(o.saved, currency);
+  // one or two words name a topic, also when Claude takes them for a question or for nothing of ours ("contact")
+  const short = !QUESTION.test(text) && words(text).length <= 2, question = o.asks === 'question' && !short, away = o.kind === 'other' && !(short && picked.length);
+  const saved = away ? null : savedAnswer(o.saved, currency);
   if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id, at: saved.at }] : []), ...from, ...picked], 1) };
   // nothing answers it, and Deskmate has kept it for a person: only a page that is about it, else Get in touch
-  if (o.gap === true) return { ai: true, answer: '', pages: cards(o.asks === 'question' ? from : [...picked, ...from], o.asks === 'question' ? 1 : 4) };
+  if (o.gap === true) return { ai: true, answer: '', pages: cards(question ? from : [...picked, ...from], question ? 1 : 4) };
   // a question leads to the one page that answers it; a topic to every page that fits (Akshay, 27 Dec 2026)
-  const pages = o.kind === 'other' ? [] : o.asks === 'question' ? cards(sound ? [...from, ...picked] : [...picked, ...from], 1) : cards([...picked, ...from], 4);
-  return { ai: true, answer: sound && o.kind !== 'other' ? said : '', pages };
+  const pages = away ? [] : question ? cards(sound ? [...from, ...picked] : [...picked, ...from], 1) : cards([...picked, ...from], 4);
+  return { ai: true, answer: sound && !away ? said : '', pages };
 }
