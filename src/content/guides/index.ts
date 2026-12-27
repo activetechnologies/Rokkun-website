@@ -13,6 +13,7 @@ import { guide as agents } from './ai-agents-for-business';
 import { guide as rag } from './rag-vs-fine-tuning';
 import { guide as cameras } from './ai-for-existing-cctv-cameras';
 import { guide as recruitmentAgencies } from './ai-for-recruitment-agencies';
+import { guide as rates } from './software-development-rates';
 import { guide as fde } from './forward-deployed-engineer';
 
 export const guides: Record<string, GuideContent> = {
@@ -29,6 +30,7 @@ export const guides: Record<string, GuideContent> = {
   'rag-vs-fine-tuning': rag,
   'ai-for-existing-cctv-cameras': cameras,
   'ai-for-recruitment-agencies': recruitmentAgencies,
+  'software-development-rates': rates,
   'forward-deployed-engineer': fde,
 };
 
@@ -75,6 +77,7 @@ export const overview = {
   items: [
     { slug: 'digital-twin-cost', topic: 'twins', ask: 'cost', industry: 'manufacturing', country: 'in', peek: 'price', title: 'How much does a digital twin cost?', text: 'Price ranges in India, what each line of a quote pays for, and when you do not need one.', has: 'Payback calculator' },
     { slug: 'ai-implementation-cost-india', topic: 'projects', ask: 'cost', industry: '', country: 'in', peek: 'price', title: 'AI development cost in India', text: 'Price ranges by size of project, monthly running costs, and why quotes differ.', has: 'Payback calculator' },
+    { slug: 'software-development-rates', topic: 'projects teams', ask: 'cost choose', industry: '', country: '', peek: 'price', title: 'Software and AI development rates', text: 'What we charge by the hour, by the project and by the month, and which way of paying fits you.', has: 'Fixed-price check' },
     { slug: 'digital-twin-in-manufacturing', topic: 'twins', ask: 'how choose', industry: 'manufacturing', country: 'in', peek: 'types', title: 'Digital twin in manufacturing: types and examples', text: 'Model, shadow or twin, results from real plants, and whether you need one at all.', has: 'Quick check' },
     { slug: 'ai-pilots-to-production', topic: 'projects', ask: 'start', industry: '', country: '', peek: 'ready', title: 'Why AI pilots fail to reach production', text: 'What the studies really say, five causes, and whether to fix, stop or scale yours.', has: 'Go-live check' },
     { slug: 'digital-twin-existing-plc-data', topic: 'twins maintenance', ask: 'how start', industry: 'manufacturing', country: '', peek: 'ready', title: 'Digital twin using existing PLC and machine data', text: 'Which signals help, how to read them safely, and when you still need a sensor.', has: 'Readiness check' },

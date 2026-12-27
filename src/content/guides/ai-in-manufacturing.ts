@@ -55,7 +55,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'Cost of AI in manufacturing', title: 'What AI in manufacturing costs in India, by kind of project',
-      lead: 'These ranges come from price lists that Indian suppliers published in 2026, and Rokkun works in the same range. Cameras, lights and sensors may be extra, and so is GST.',
+      lead: 'These ranges come from price lists that Indian suppliers published in 2026. Our own fixed-price projects [start at US$10,000](guide-software-development-rates), about ₹9.3 lakh. Cameras, lights and sensors may be extra, and so is GST.',
       unit: '₹ lakh', max: 80, ticks: [0, 20, 40, 60, 80],
       rows: [
         { name: 'Reading orders or invoices', text: 'One type of document, one connection to your ERP.', price: '₹3 lakh to ₹8 lakh', time: '3 to 10 weeks', from: 3, to: 8, source: 3 },
