@@ -18,7 +18,7 @@ export const guide: GuideContent = {
   blocks: [
     {
       type: 'bars', id: 'price', chapter: 'Prices by size', eyebrow: 'AI development cost in India', title: 'AI project prices in India, from one task to your own model',
-      lead: 'We compared price lists that Indian suppliers published in 2026 and left out the lowest and highest offers. Our own fixed-price projects start at US$10,000, about ₹9.3 lakh. GST is usually charged on top.',
+      lead: 'We compared price lists that Indian suppliers published in 2026 and left out the lowest and highest offers. Our own fixed-price projects start at ₹10 lakh in India. GST is usually charged on top.',
       unit: '₹ lakh', max: 100, ticks: [0, 25, 50, 75, 100],
       rows: [
         { name: 'One task', text: 'For example, reading invoices or answering common customer questions. Uses a ready-made model and clean data.', price: '₹3 lakh to ₹8 lakh', time: '3 to 10 weeks', from: 3, to: 8, source: 1 },
@@ -118,7 +118,7 @@ export const guide: GuideContent = {
       { q: 'How much does an AI chatbot cost in India?', a: 'Published prices run from about ₹3 lakh to ₹8 lakh for a small business. The price rises when the chatbot has to look up orders, take payments or speak several languages, because each of those needs a connection and tests.' },
       { q: 'Is it cheaper to hire our own AI engineers?', a: 'It can be, if you have work for them for years. For a first project you also need someone for data, connections and testing, and one person rarely covers all of it. Many companies build the first system with a partner and hire while it runs.' },
       { q: 'Does the data protection law add cost?', a: 'Yes, if the AI uses personal data. The Digital Personal Data Protection Rules were notified in November 2025 with 18 months to comply, which ends in May 2027. Plan for clear notices, access control, records and deletion from the start. Adding them later costs more.' },
-      { q: 'What does Rokkun charge?', a: 'A project with a fixed price starts at US$10,000, about ₹9.3 lakh. A smaller task is billed by the hour: US$50 to US$75 for an AI engineer and US$35 to US$50 for any other engineer, for at least one day of 8 hours. Before a full build we test the idea on your own cases, so you see early whether it is worth the money.', link: { label: 'See all our prices', to: 'guide-software-development-rates' } },
+      { q: 'What does Rokkun charge?', a: 'A project with a fixed price starts at ₹10 lakh in India. A smaller task is billed by the hour: US$50 to US$75 for an AI engineer and US$35 to US$50 for any other engineer, for at least one day of 8 hours. Before a full build we test the idea on your own cases, so you see early whether it is worth the money.', link: { label: 'See all our prices', to: 'guide-software-development-rates' } },
     ],
   },
   sources: {
