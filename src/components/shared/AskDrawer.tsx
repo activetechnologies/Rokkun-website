@@ -1,5 +1,5 @@
 /**
- * The enquiry form in a drawer, for phones and upright tablets: Get in touch beside Chapters opens it (assets/ds/st-ask.js). It waits in a
+ * The enquiry form in a drawer, for phones and upright tablets: every Get in touch opens it (assets/ds/st-ask.js). It waits in a
  * <template>, so a computer never has the form twice. Without the script the button leads to the contact page.
  */
 import AskForm, { askData, fromPage } from './AskForm';

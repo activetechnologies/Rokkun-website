@@ -4,6 +4,7 @@ import { routes } from '../src/config/routes';
 import { askOn, drawer } from '../src/content/site/ask';
 import { company } from '../src/content/site/company';
 import { form } from '../src/content/pages/contact';
+import { pages } from './pages';
 
 const services = routes.filter((r) => ['enterprise', 'twins', 'software', 'startups'].includes(r.group) && askOn(r));
 const TEXT = 'Our support team answers the same questions every day.';
@@ -98,13 +99,64 @@ for (const path of ['/ai-transformation/ai-strategy', '/tech-startups/ai-enginee
   });
 }
 
-test('the drawer leaves other buttons alone', async ({ page }) => {
+/* Chapters stand only where a page needs them, Get in touch everywhere (docs/STYLE.md, "Chapter bar") */
+for (const { path } of pages) {
+  test(`${path}: on a phone the bar is there and the form waits in the drawer`, async ({ page }) => {
+    await page.setViewportSize(phone);
+    await page.goto(path);
+    const own = path === '/contact' ? 0 : 1;
+    await expect(page.locator('.dk, .abd, .pk-dock')).toHaveCount(own);
+    await expect(page.locator('#askD')).toHaveCount(own);
+    await expect(page.locator('#gdEnq'), 'no form in the page').toHaveCount(0);
+  });
+}
+
+test('Careers: the bar leads to the open roles, the menu opens the drawer', async ({ page }) => {
   await page.setViewportSize(phone);
-  await page.goto('/about/life-at-rokkun');
-  await expect(page.locator('#askD')).toHaveCount(0);
-  await page.goto('/');
-  await expect(page.locator('#askD')).toHaveCount(0);
+  await page.goto('/careers');
+  await page.evaluate(() => scrollTo({ top: 1400, behavior: 'instant' }));
+  await page.locator('.abd.on a.btn').click();
+  await expect(page.locator('.ask-pop.on')).toHaveCount(0);
+  await page.locator('#mb').click(); await page.locator('.rk-gt:visible').last().click();
+  await expect(page.locator('.ask-pop.on')).toHaveCount(1);
 });
+
+test('the Guides page keeps its form on a computer', async ({ page }) => {
+  await page.goto('/insights/guides');
+  await expect(page.locator('#enquiry #gdEnq')).toBeVisible();
+});
+
+for (const [zone, code, other] of [['Asia/Kolkata', '+91', '+971'], ['Europe/Berlin', '+49', '+971'], ['Etc/GMT+3', '+61', '+971']] as const) {
+  test(`${zone}: the phone number starts with ${code}, and another country can be chosen`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: phone, isMobile: true, hasTouch: true, reducedMotion: 'reduce', timezoneId: zone }), page = await context.newPage();
+    const sent = await api(page);
+    await page.route('**/api/enquiry/check', (r) => r.fulfill({ json: { country: 'AU' } })); // asked when the browser cannot tell
+    await page.goto('/tech-startups/ai-engineering');
+    await open(page);
+    await page.fill('#gdMsg', TEXT);
+    await page.tap('#gdEnq form[data-step="1"] .btn');
+    await expect(page.locator('#gdCodeT')).toHaveText(code);
+    await page.tap('#gdCodeB');
+    await expect(page.locator('#ctPick')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#ctPick')).toBeHidden();
+    await expect(page.locator('.ask-pop.on'), 'only the list closes').toHaveCount(1);
+    await page.tap('#gdCodeB');
+    await page.fill('#ctPickI', 'dubai');
+    await page.locator('#ctPickL [role=option]').first().tap();
+    await expect(page.locator('#gdCodeT')).toHaveText(other);
+    await page.fill('#gdName', 'Asha Rao'); await page.fill('#gdMail', 'asha@plant.example');
+    await page.fill('#gdTel', '12');
+    await page.tap('#gdEnq form[data-step="2"] .btn');
+    await expect(page.locator('#gdErr2')).toContainText('8 to 9 digits');
+    expect(sent).toHaveLength(0);
+    await page.fill('#gdTel', '50 123 4567');
+    await page.tap('#gdEnq form[data-step="2"] .btn');
+    await expect(page.locator('#gdEnq [data-step="3"]')).toContainText('Thank you, Asha.');
+    expect(sent[0].phone).toBe('+971 501234567');
+    await context.close();
+  });
+}
 
 test('the cookie question comes first: the bar and its drawer wait for the answer', async ({ page }) => {
   await page.setViewportSize(phone);

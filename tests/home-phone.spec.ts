@@ -112,21 +112,23 @@ test('a sideways swipe turns the MOVE card, the case studies and the reasons', a
   await context.close();
 });
 
-test('no chapter bar: only a quiet Get in touch that turns blue when it is tapped, and none on Contact', async ({ browser }) => {
-  for (const colorScheme of ['light', 'dark'] as const) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', colorScheme });
-    const page = await context.newPage(); await page.goto('/'); await page.waitForLoadState('load');
-    const touch = page.locator('.qt'), fill = () => touch.evaluate((e) => getComputedStyle(e).backgroundImage);
-    await expect(page.locator('.abd, .dk, .pk-dock')).toHaveCount(0);
-    await expect(touch, 'not over the banner').toBeHidden();
-    await page.evaluate(() => scrollTo({ top: 2400, behavior: 'instant' }));
-    await expect(touch).toBeInViewport(); expect(await fill()).toBe('none');
-    const box = (await touch.boundingBox())!; expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeLessThan(180);
-    await touch.evaluate((e) => { e.addEventListener('click', (x) => x.preventDefault(), { once: true }); }); await touch.tap();
-    expect(await fill(), 'blue once tapped').toContain('gradient');
-    await touch.tap(); await expect(page).toHaveURL(/\/contact$/);
-    await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }));
-    await expect(page.locator('.qt, .abd, .dk, .pk-dock')).toHaveCount(0);
-    await context.close();
-  }
+test('no chapters: the bar has Get in touch alone and opens the drawer, as the banner and the menu do', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  const page = await context.newPage(); await page.goto('/'); await page.waitForLoadState('load');
+  const bar = page.locator('.abd.solo'), pop = page.locator('.ask-pop.on'), close = page.locator('.ask-pop .rk-pop-x');
+  await expect(bar.locator('a, button')).toHaveCount(1);
+  await expect(bar, 'not over the banner').toBeHidden();
+  await page.locator('main a.btn[href="/contact"]').first().tap();
+  await expect(pop).toHaveCount(1); await close.tap(); await expect(pop).toHaveCount(0);
+  await page.evaluate(() => scrollTo({ top: 2400, behavior: 'instant' }));
+  await expect(bar).toBeInViewport();
+  const [outer, inner] = [(await bar.boundingBox())!, (await bar.locator('.btn').boundingBox())!];
+  expect(outer.x).toBe(12); expect(outer.width).toBe(366); expect(inner.width).toBeGreaterThan(340); expect(inner.height).toBeGreaterThanOrEqual(44);
+  await bar.locator('.btn').tap(); await expect(pop).toHaveCount(1); await close.tap(); await expect(pop).toHaveCount(0);
+  await page.locator('#mb').tap(); await page.locator('.rk-gt:visible').last().tap();
+  await expect(pop, 'from the menu').toHaveCount(1);
+  await expect(page.locator('#mb'), 'the menu has closed').toHaveAttribute('aria-expanded', 'false');
+  expect(await page.evaluate(() => document.documentElement.style.overflow), 'the page stands still behind it').toBe('hidden');
+  await expect(page).toHaveURL(/\/$/);
+  await context.close();
 });

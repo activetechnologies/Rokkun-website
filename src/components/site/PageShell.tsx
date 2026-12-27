@@ -14,7 +14,7 @@ import Head from 'next/head';
 import type { ReactNode } from 'react';
 import type { BodyItem, HeadItem, PagePlan } from './plan-types';
 import type { PageMeta } from '@/content/types';
-import QuietTouch from './QuietTouch';
+import TouchBar from '@/components/shared/TouchBar';
 import AboutDock, { type Chapter } from '@/components/shared/AboutDock';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
@@ -85,11 +85,11 @@ function headItem(it: HeadItem, i: number) {
   }
 }
 
-export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters, dock, enquiry, quiet }: {
+export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters, dock, enquiry, touch }: {
   routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; phone?: Parts; single?: Parts;
   /** A page with one layout and no chapter bar of its own gets one on phones, in place of its closing section. */ chapters?: Chapter[];
-  /** The homepage: no chapter bar on phones, only a quiet Get in touch. */ quiet?: boolean;
-  /** Where the bar's button leads, when the page has its own enquiry form. */ dock?: { href: string; label: string };
+  /** No chapters: on phones the bar has Get in touch alone. */ touch?: boolean;
+  /** Another button for the bar: the page's own enquiry form, or the open roles. */ dock?: { href: string; label: string };
   /** The question of that form, for the drawer that takes its place on phones. */ enquiry?: Ask & { from: string };
 }) {
   const route = routeById(routeId);
@@ -98,7 +98,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
   const hasPop = [...plan.head, ...plan.body].some((it) => it.kind === 'js' && it.src === 'ds/rk-pop.js');
   const layouts = plan.body.some((it) => it.kind === 'loader');
   // The enquiry form with our AI: in the next step section, or in a drawer on phones. A guide has it at its end too (`own`).
-  const ask = askOn(route) ?? (chapters && enquiry) ?? null, own = dock?.href === '#enquiry';
+  const ask = askOn(route) ?? ((chapters || touch) && enquiry) ?? null, own = dock?.href === '#enquiry';
   const url = SITE_URL + route.path;
   const description = meta.description || route.summary;
   // Studio pages: every stylesheet goes in the head, in the plan's order and the theme last. Left in the body, the page is first drawn
@@ -156,11 +156,12 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         {bodyCss.map((it, i) => headItem(it, plan.head.length + i))}
         {studio && <link rel="stylesheet" href={asset('ds/st-theme.css')} />}
         {!phone && !hasPop && <link rel="stylesheet" href={asset('ds/rk-pop.css')} />}
-        {chapters && <link rel="stylesheet" href={asset('ds/rk-about-m.css')} media="(max-width:980px)" />}
+        {(chapters || touch) && <link rel="stylesheet" href={asset('ds/rk-about-m.css')} media="(max-width:980px)" />}
         {!phone && <link rel="stylesheet" href={asset('ds/st-fold.css')} />}
         {phone && <link rel="stylesheet" href={asset('ds/rk-pop.css')} media="(max-width:980px)" />}
         {phone && <link rel="stylesheet" href={asset('ds/st-phone.css')} media="(max-width:980px)" />}
         <link rel="stylesheet" href={asset('ds/st-faq.css')} />
+        {ask && !own && <link rel="stylesheet" href={asset('ds/st-tel.css')} />}
         {ask && !own && <link rel="stylesheet" href={asset('ds/st-ask.css')} />}
         <link rel="stylesheet" href={asset('ds/st-next.css')} media="(max-width:980px)" />
         <link rel="stylesheet" href={asset('ds/st-lock.css')} />
@@ -183,12 +184,12 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}
       {chapters && <div className="sf-dock"><AboutDock chapters={chapters} action={dock} /></div>}
       {chapters && <script src={asset('ds/rk-about-m.js')} />}
-      {quiet && <QuietTouch />}
+      {touch && <TouchBar />}
       {!phone && <script src={asset('ds/st-fold.js')} />}
       <NextPage id={routeId} phone={!!phone} />
       <script src={asset('ds/st-next.js')} />
       {ask && <AskDrawer route={route} ask={ask} from={enquiry?.from} phone={!!phone} />}
-      {(ask || own) && <script src={asset('ds/st-ask.js')} />}
+      {(ask || own) && <script src={asset('ds/st-ask.js')} data-tel={asset('ds/st-tel.js')} />}
       <script src={asset('ds/st-type.js')} defer />
       {studio && <script src={asset('ds/st-nav.js')} />}
       {studio && <script src={asset('ds/st-menu.js')} />}

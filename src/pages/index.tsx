@@ -7,5 +7,5 @@ import { parts as single } from '@/components/pages/homepage/Single';
 export const config = { unstable_runtimeJS: false };
 
 export default function Page() {
-  return <PageShell routeId="home" meta={content.meta} plan={plan} single={single} quiet />;
+  return <PageShell routeId="home" meta={content.meta} plan={plan} single={single} touch />;
 }
