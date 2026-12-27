@@ -48,7 +48,7 @@ html[data-theme=dark] body section .bmd-a.bmd-a svg{stroke:#172C50}
 /* the page behind an open pop-up, drawer or sheet goes darker, not misty */
 html[data-theme=dark] body :is(.rk-pop-s,.modal,.sh-bd){background:rgba(11,17,32,.74)}
 /* Our story on phones: the layers still to come are faded, but can be read */
-html[data-theme=dark].sfon .sm-ly li:not(.in)>*{opacity:.68!important}
+html[data-theme=dark].sfon .sm-ly li:not(.in)>*{opacity:.85!important}
 
 /* ---------- the sample screens of the case studies (ds/st-shots.css), on their own pages and on the offering pages ---------- */
 /* words on yellow stay navy */

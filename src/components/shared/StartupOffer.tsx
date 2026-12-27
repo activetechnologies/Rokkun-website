@@ -6,6 +6,7 @@
 import type { ReactNode } from 'react';
 import StudioSection, { type Layout } from './StudioSection';
 import StudioTabs from './StudioTabs';
+import { StackLink, StackPop } from './ToolStack';
 import type { StartupOfferContent, StartupSample } from '@/content/types';
 import { href } from '@/lib/href';
 
@@ -50,7 +51,9 @@ export default function StartupOffer({ v, offer }: { v: Layout; offer: StartupOf
         {offer.links.map((l) => (
           <span className="of-q" key={l.to}>{l.lead}<a className="stb-l" href={l.to.startsWith('#') ? l.to : href(l.to)}><span>{l.name}</span> <b aria-hidden="true">→</b></a></span>
         ))}
+        {offer.stack && <StackLink s={offer.stack} />}
       </p>
+      {offer.stack && <StackPop s={offer.stack} />}
     </StudioSection>
   );
 }

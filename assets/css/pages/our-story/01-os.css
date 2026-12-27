@@ -69,8 +69,8 @@
 .as-ls{display:flex;flex-direction:column;gap:8px}
 .as-ls li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;padding:0 16px;border-radius:0;box-shadow:inset 0 0 0 1.5px #D3DAE6;opacity:.45;transform:translateY(-8px) scale(.98);
  transition:opacity .45s var(--E),transform .55s var(--E),background .3s var(--E),box-shadow .3s var(--E)}
-.as-ls li span{font:500 16px/1.2 Inter,Arial,sans-serif;color:#8590A4;transition:color .3s var(--E)}
-.as-ls li small{font:500 13px/1 Inter,Arial,sans-serif;color:#8590A4}
+.as-ls li span{font:500 16px/1.2 Inter,Arial,sans-serif;color:#56627A;transition:color .3s var(--E)}
+.as-ls li small{font:500 13px/1 Inter,Arial,sans-serif;color:#56627A}
 .as-ls li.on{opacity:1;transform:none;background:#fff;box-shadow:inset 0 0 0 1px rgba(23,44,80,.12)}
 .as-ls li.on span{color:var(--ink)}.as-ls li.on small{color:#4A5872}
 .as-ls li.cur{background:#E9EFFE;box-shadow:inset 0 0 0 1px #7FA6FB}

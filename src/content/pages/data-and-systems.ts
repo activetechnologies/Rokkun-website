@@ -31,7 +31,7 @@ export const content = {
       getYourDataReady: "Get your data ready",
       beforeAIGoesLive: "before AI goes live.",
       weMakeSureAI: "We make sure AI can reach your data, trust it and work inside the systems your teams use.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       invoiceProcessing: "Invoice processing",
       duplicatesMerged: "Duplicates merged",
       s2Min: "2 min",
@@ -331,9 +331,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsTheAI: "Bring us the AI use case your data keeps holding back.",
-      wellMapTheData: "We'll map the data and systems it needs, show you what to fix first, and tell you how readiness will be confirmed.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsTheAI: "Bring us the use case your data holds back.",
+      wellMapTheData: "We show you which data and systems to fix first.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
   },
 } as const satisfies PageContent;

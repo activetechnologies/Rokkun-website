@@ -520,7 +520,7 @@ export const content = {
       oneDecisionToInvestigate: "One decision to investigate",
       theSystemRecordsBehind: "The system records behind it",
       anAgreedMeasureOf: "An agreed measure of success",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

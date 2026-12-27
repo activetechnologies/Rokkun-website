@@ -4,13 +4,11 @@ import Pnav from './desktop/Pnav';
 import Problem from './desktop/Problem';
 import Offer from './sections/Offer';
 import Attack from './desktop/Attack';
-import Exposure from './desktop/Exposure';
 import Redteam from './desktop/Redteam';
-import Trust from './desktop/Trust';
-import Tech from './desktop/Tech';
 import Feature from './desktop/Feature';
 import Cases from './desktop/Cases';
 import Paper from './sections/Paper';
+import Proof from './sections/Proof';
 import Rokkun from './desktop/Rokkun';
 import Faq from './Faq';
 import Contact from './desktop/Contact';
@@ -24,10 +22,8 @@ export function DesktopPart0() {
         <Problem />
         <Offer v="d" />
         <Attack />
-        <Exposure />
         <Redteam />
-        <Trust />
-        <Tech />
+        <Proof v="d" />
         <Feature />
         <Cases />
         <Paper v="d" />

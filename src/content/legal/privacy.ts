@@ -48,7 +48,7 @@ export const privacy: LegalDoc = {
     },
     {
       id: 'contact-form', title: 'How the contact form works', blocks: [
-        'The shorter enquiry forms on our service pages, in our guides and behind “Get in touch” on phones work the same way. If you use a calculator in a guide, its numbers stay in your browser unless you choose to send them with your enquiry.',
+        'The shorter enquiry forms on our service pages, in our guides and behind “Get in touch” on phones work the same way. If you use a calculator in a guide, its numbers stay in your browser unless you choose to send them with your enquiry. What you type in these shorter forms also stays in your browser, so that a reload does not empty them. It is removed when you send the enquiry or close the tab.',
         { list: [
           '**When you press Continue,** your message is read by an AI model, Claude from Anthropic, which suggests a short summary and one follow-up question. This happens before you send the enquiry. Anthropic’s business terms do not allow it to train its models on this text without permission.',
           '**While you fill in your details,** we check that your email address can receive mail. Only the part after the @ is looked up.',
