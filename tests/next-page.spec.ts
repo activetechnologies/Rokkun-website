@@ -350,6 +350,10 @@ test.describe('the server behind it', () => {
     expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.');
     expect(r.body.pages).toEqual([{ path: '/insights/guides/ai-agents-for-business#price', title: 'AI agents for business', kind: 'Guide' }]);
   });
+  test('"how much" brings the price sections, also without the word price', async () => {
+    claude({}); await guide('How much is one AI agent?', { country: 'IN' });
+    expect((asked.sections as Sent[]).some((x) => x.text.includes('₹3 lakh'))).toBe(true);
+  });
   test('the price of an agent for recruitment agencies goes only to somebody who names that business', async () => {
     const trade = async (q: string) => { claude({}); await guide(q, { country: 'US' }); return (asked.sections as Sent[]).filter((x) => /recruitment/i.test(x.page)).length; };
     for (const q of ['How much is one AI agent?', 'what does an ai agent cost a month']) expect(await trade(q), q).toBe(0);

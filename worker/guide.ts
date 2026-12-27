@@ -71,8 +71,10 @@ function market(text: string, country: string) {
 const otherTrade = (page: string, text: string) => /recruitment/.test(page) && has(COST, text) && !has('recruit\\p{L}*|staffing|hir(?:e|es|ing)|agency|agencies|candidates?|cvs?', text);
 async function look(text: string, env: Env, country: string, typing: boolean) {
   const { local, currency } = market(text, country), list = listed(text);
+  // "How much is one AI agent?" asks for a price without the word that our price sections have
+  const asks = has('how much|expensive|cheap', text) && !has('costs?|prices?|pricing', text) ? `${text} cost` : text;
   let found: Found[] = [];
-  try { found = search(await openIndex(env.ASSETS), local ? `${text} ${routeById(local).title}` : text, typing)
+  try { found = search(await openIndex(env.ASSETS), local ? `${asks} ${routeById(local).title}` : asks, typing)
     .map((f) => ({ ...f, score: f.score * (MARKET[f.page] && MARKET[f.page] !== currency && !(f.page === 'guide-ai-implementation-cost-india' && has(COST, text)) ? 0.6 : 1) })).sort((a, b) => b.score - a.score); } catch (e) { console.error('search index', (e as Error).message); }
   found = found.filter((f) => !otherTrade(f.page, text));
   if (local) { list.unshift(local); found = found.filter((f) => f.page !== 'guide-ai-implementation-cost-india'); }
