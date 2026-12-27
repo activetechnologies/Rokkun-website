@@ -1,10 +1,10 @@
-/** Guide "AI for recruitment agencies", written for agencies in the UK and Australia. To check the figures again: GRID 2026 Industry Trends, UK and Ireland edition (February 2026, nearly 300 people), "AI in Recruitment 2026 Outlook" (Access, Australia and New Zealand), two UK price guides (augustova.co.uk, December 2026; fracasdigital.com, November 2026), the ICO guidance on automated decisions (9 December 2026) and the OAIC notice on automated decisions (in force since 10 December 2026). The monthly fee is Rokkun's own (Akshay, 27 December 2026). */
+/** Guide "AI for recruitment agencies", written for agencies in the UK and Australia. To check the figures again: GRID 2026 Industry Trends, UK and Ireland edition (February 2026, nearly 300 people), "AI in Recruitment 2026 Outlook" (Access, Australia and New Zealand), two UK price guides (augustova.co.uk, December 2026; fracasdigital.com, November 2026), the ICO guidance on automated decisions (9 December 2026) and the OAIC notice on automated decisions (in force since 10 December 2026). The monthly fees are Rokkun's own (Akshay, 27 December 2026); A$600 is £300 at 1.96, the rate of that day, rounded. */
 import { calcWords, checkWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
     title: 'AI for recruitment agencies: agents, uses and cost | Rokkun',
-    description: 'AI for recruitment agencies in the UK and Australia: what AI agents can do at each desk, what a monthly retainer costs, the new rules, and a payback calculator.',
+    description: 'AI for recruitment agencies in the UK and Australia: what AI agents can do at each desk, prices from £300 a month, the new rules, and a payback calculator.',
   },
   need: 'AI agents for a recruitment agency',
   hero: {
@@ -17,7 +17,7 @@ export const guide: GuideContent = {
   blocks: [
     {
       type: 'table', id: 'uses', chapter: 'Agents for consultants', eyebrow: 'AI agents for recruitment', title: 'AI agents for the consultants who win clients and find people',
-      lead: 'Each agent has one job and works in the systems you have: your CRM, email, calendar and job boards. The last column is the part that we would always leave with a person.',
+      lead: 'Each [AI agent](guide-ai-agents-for-business) has one job and works in the systems you have: your CRM, email, calendar and job boards. The last column is the part that we would always leave with a person.',
       head: ['Agent', 'What it does', 'What your consultant does'], strong: 0,
       rows: [
         { cells: ['New clients', 'Watches job adverts, new sites and new managers, and says who to call and why', 'Makes the call'] },
@@ -49,7 +49,7 @@ export const guide: GuideContent = {
         { cells: ['Tenders', 'Drafts answers from your old bids and policies', 'Your bid lead signs off'] },
         { cells: ['Weekly report', 'Shows which jobs are stuck, and which clients went quiet', 'Decides what to do on Monday'] },
       ],
-      note: 'You would not start with all of these. We suggest two in the first weeks, and then the others in the order of the hours they save.',
+      note: 'You would not start with all of these. We suggest two in the first weeks, and then the others in the order of the hours they save. The [recruitment page](industry-recruitment) shows each one with a sample.',
     },
     {
       type: 'stats', id: 'today', chapter: 'Where agencies stand', eyebrow: 'AI in recruitment', title: 'How far other recruitment agencies have come with AI in 2026',
@@ -65,13 +65,14 @@ export const guide: GuideContent = {
       lead: 'Compare what is included, because the monthly figure says little alone. Ask how many agents are looked after, whether new ones are built, and who pays for the AI model.',
       unit: '£ a month', max: 6000, ticks: [0, 1500, 3000, 4500, 6000],
       rows: [
+        { name: 'Rokkun, one agent', text: 'Built for one task, connected to your CRM, tested and looked after.', price: 'From £300', from: 300, to: 1500 },
+        { name: 'Rokkun, a team of agents', text: 'What we expect most agencies to pay. New agents every month until the plan is done.', price: '£1,500 to £2,000', from: 1500, to: 2000 },
         { name: 'Care for a small automation', text: 'Someone keeps it running. New work costs extra.', price: '£150 to £1,000', from: 150, to: 1000, source: 3 },
         { name: 'Entry retainer', text: 'One or two agents looked after. No new ones.', price: '£1,000 to £2,500', from: 1000, to: 2500, source: 4 },
-        { name: 'Rokkun, for recruitment agencies', text: 'New agents every month until the plan is done, connected to your CRM, tested and looked after.', price: '£1,500 to £2,000', from: 1500, to: 2000 },
         { name: 'Middle retainer', text: 'Three to five agents, one or two new ones a month.', price: '£3,000 to £6,000', from: 3000, to: 6000, source: 4 },
       ],
       notes: [
-        { title: 'In Australia', text: 'Our fee for agencies in Australia is A$2,000 to A$3,000 a month. The size of your team and the number of systems decide where in that range you are.' },
+        { title: 'In Australia', text: 'One agent starts at about A$600 a month. A team of agents costs A$2,000 to A$3,000 a month. The number of agents and systems decides where you are.' },
         { title: 'What comes on top', text: 'The use of the AI model, text messages and phone minutes depend on your volume. We estimate them for each agent and put a limit on them before it starts.' },
       ],
     },
@@ -162,6 +163,7 @@ export const guide: GuideContent = {
     eyebrow: 'Questions', title: 'Common agency questions',
     items: [
       { q: 'How can a recruitment agency use AI?', a: 'Start with work that repeats and has clear rules: formatting CVs, booking interviews, collecting references, watching compliance dates and reading timesheets. Then move to searching your own database and preparing outreach. Leave the choice of a person to a person.' },
+      { q: 'What does an AI agent cost for a recruitment agency?', a: 'With us, one agent starts at £300 a month, or about A$600. Most agencies would use several, and pay £1,500 to £2,000 a month in the UK or A$2,000 to A$3,000 in Australia. The use of the AI model, text messages and phone minutes come on top.', link: { label: 'Compare monthly prices', to: 'guide-ai-for-recruitment-agencies#price' } },
       { q: 'What is the best AI for recruitment agencies?', a: 'Look first at what your CRM already offers, because it has your data. Add a ready-made tool when one task is the problem. Agents built for you make sense when the work crosses several systems, such as email, CRM, compliance and payroll.' },
       { q: 'Will it work with our CRM?', a: 'If the CRM has an API, yes. Most of the known ones do, sometimes only in a higher plan. We check this first, because it decides which agents are easy and which ones are not.' },
       { q: 'How soon do the first agents work?', a: 'We plan the first two for weeks three to six. That needs access to your CRM and a consultant who checks the results. Without those two, it takes longer.' },

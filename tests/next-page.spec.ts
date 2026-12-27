@@ -321,6 +321,39 @@ test.describe('the server behind it', () => {
     expect(old.body).toEqual({ ai: true, summary: '', page: { path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets' } });
     away(); expect((await guide('we need penetration testing', { answers: false })).body).toMatchObject({ ai: false, page: { path: '/tech-startups/cybersecurity-and-ai-security' } });
   });
+  test('a few plain words count for more than a page Claude picks wrongly', async () => {
+    claude({ need: needOf('remote-teams') });
+    expect((await guide('forward deployed engineer')).ids[0]).toBe('forward-deployment-engineering');
+    claude({ need: needOf('run-and-scale'), industry: 'Legal' });
+    expect((await guide('law firm')).ids[0]).toBe('industry-legal');
+    claude({ need: needOf('run-and-scale') });
+    expect((await guide('we lose hours typing invoices into SAP')).ids[0], 'nothing bears it out').toBe('put-ai-to-work');
+    claude({ need: 'New custom software for a company' });
+    expect((await guide('website development')).ids[0]).toBe('product-engineering');
+    claude({ need: needOf('digital-twin-physical-assets'), industry: 'Manufacturing' });
+    expect((await guide('pumps fail without warning')).ids[0], 'Claude understands what our list does not').toBe('digital-twin-physical-assets');
+  });
+  test('one word is a topic, also when Claude calls it a question that nothing answers, or not for us', async () => {
+    for (const o of [{ asks: 'question', gap: true }, { kind: 'other' }]) for (const [word, id] of [['contact', 'contact'], ['white papers', 'white-papers'], ['data engineering', 'data-engineering']]) { claude(o); expect((await guide(word)).ids[0], word).toBe(id); }
+    claude({ kind: 'other', answer: 'Hello.' }); expect((await guide('asdfgh')).body).toMatchObject({ answer: '', pages: [] });
+  });
+  test('who are you, where is your office: Claude gets the page that says it, and the company facts as a section', async () => {
+    from('founded in 2008', 'In Bengaluru, London and Fremont.');
+    expect((await guide('who are you')).ids).toEqual(['our-story']);
+    expect((asked.sections as Sent[]).some((x) => x.heading === 'Company facts')).toBe(true);
+    claude({ asks: 'topic', gap: true }); expect((await guide('ONICX')).ids).toContain('ai-strategy');
+  });
+  test('a guide for one market comes after the general page, and higher for a visitor who is there', async () => {
+    claude({});
+    const market = routeById('guide-ai-consulting-uae-saudi-arabia-oman').path, general = routeById('private-and-sovereign-ai').path;
+    const order = async (country: string) => { await guide('can sovereign AI run without the internet', { country }); return (asked.sections as { path: string }[]).map((s) => s.path); };
+    const us = await order('US'), gulf = await order('AE');
+    const at = (list: string[]) => (list.includes(market) ? list.indexOf(market) : 99);
+    expect(us.indexOf(general)).toBeLessThan(at(us)); expect(gulf).toContain(market); expect(at(gulf)).toBeLessThan(at(us));
+    const cost = routeById('guide-ai-implementation-cost-india').path;
+    await guide('what does an AI project cost', { country: 'US' });
+    expect((asked.sections as { path: string }[])[0].path, 'our prices, converted, for a visitor outside India').toBe(cost);
+  });
   test('nothing answers it: no guess and no half-fitting page, so the visitor gets Get in touch', async () => {
     claude({ asks: 'question', need: needOf('digital-twin-physical-assets'), gap: true, answer: 'Certainly.' });
     expect((await guide('do you rent out drones')).body).toMatchObject({ ai: true, answer: '', pages: [] });

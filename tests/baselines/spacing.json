@@ -2318,82 +2318,82 @@
   "/insights/guides/ai-agents-for-business desktop": {
     "top": [176,80,176,83],
     "agent": [96,96,96,100],
-    "uses": [96,96,96,117],
+    "uses": [96,96,96,100],
     "steps": [96,96,96,100],
     "cancelled": [96,96,96,124],
     "price": [96,96,96,100],
     "payback": [96,96,96,139],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,162,175]
   },
   "/insights/guides/ai-agents-for-business phone": {
     "top": [136,56,136,59],
     "agent": [64,64,64,68],
-    "uses": [64,64,64,87],
+    "uses": [64,64,64,68],
     "steps": [64,64,64,68],
     "cancelled": [64,64,64,88],
     "price": [64,64,64,68],
     "payback": [64,64,64,91],
     "next": [64,64,64,89],
     "faq": [64,64,62,81],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-agents-for-business tablet": {
     "top": [136,56,136,59],
     "agent": [64,64,64,68],
-    "uses": [64,64,64,87],
+    "uses": [64,64,64,68],
     "steps": [64,64,64,68],
     "cancelled": [64,64,64,92],
     "price": [64,64,64,68],
     "payback": [64,64,64,107],
     "next": [64,64,64,89],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-consulting-australia desktop": {
     "top": [176,80,176,83],
     "price": [96,96,96,100],
     "where": [96,96,96,120],
-    "need": [96,96,96,117],
+    "need": [96,96,96,100],
     "rules": [96,96,96,100],
     "payback": [96,96,96,139],
-    "team": [96,96,96,119],
+    "team": [96,96,96,100],
     "cities": [96,96,96,100],
     "quote": [96,96,96,124],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-consulting-australia phone": {
     "top": [136,56,136,59],
     "price": [64,64,64,68],
     "where": [64,64,64,88],
-    "need": [64,64,64,87],
+    "need": [64,64,64,68],
     "rules": [64,64,64,68],
     "payback": [64,64,64,91],
-    "team": [64,64,64,87],
+    "team": [64,64,64,68],
     "cities": [64,64,64,68],
     "quote": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,62,81],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-consulting-australia tablet": {
     "top": [136,56,136,59],
     "price": [64,64,64,68],
     "where": [64,64,64,88],
-    "need": [64,64,64,85],
+    "need": [64,64,64,68],
     "rules": [64,64,64,68],
     "payback": [64,64,64,107],
-    "team": [64,64,64,87],
+    "team": [64,64,64,68],
     "cities": [64,64,64,68],
     "quote": [64,64,64,92],
     "next": [64,64,64,93],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-consulting-uae-saudi-arabia-oman desktop": {
     "top": [176,80,176,83],
@@ -2401,13 +2401,13 @@
     "where": [96,96,96,120],
     "cities": [96,96,96,100],
     "rules": [96,96,96,100],
-    "need": [96,96,96,117],
+    "need": [96,96,96,100],
     "payback": [96,96,96,139],
     "team": [96,96,96,119],
     "quote": [96,96,96,124],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-consulting-uae-saudi-arabia-oman phone": {
@@ -2416,13 +2416,13 @@
     "where": [64,64,64,88],
     "cities": [64,64,64,68],
     "rules": [64,64,64,68],
-    "need": [64,64,64,87],
+    "need": [64,64,64,68],
     "payback": [64,64,64,91],
     "team": [64,64,64,87],
     "quote": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,62,81],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-consulting-uae-saudi-arabia-oman tablet": {
     "top": [136,56,136,59],
@@ -2430,13 +2430,13 @@
     "where": [64,64,64,88],
     "cities": [64,64,64,68],
     "rules": [64,64,64,68],
-    "need": [64,64,64,85],
+    "need": [64,64,64,68],
     "payback": [64,64,64,107],
     "team": [64,64,64,87],
     "quote": [64,64,64,92],
     "next": [64,64,64,93],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-for-existing-cctv-cameras desktop": {
     "top": [176,80,176,83],
@@ -2451,7 +2451,7 @@
     "plan": [96,96,96,99],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-for-existing-cctv-cameras phone": {
@@ -2467,7 +2467,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,89],
     "faq": [64,64,62,87],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-for-existing-cctv-cameras tablet": {
     "top": [136,56,136,59],
@@ -2482,7 +2482,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,90],
     "faq": [64,64,62,87],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,105]
   },
   "/insights/guides/ai-for-recruitment-agencies desktop": {
     "top": [176,80,176,83],
@@ -2497,7 +2497,7 @@
     "supplier": [96,96,96,124],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-for-recruitment-agencies phone": {
@@ -2513,7 +2513,7 @@
     "supplier": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,62,87],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-for-recruitment-agencies tablet": {
     "top": [136,56,136,59],
@@ -2528,7 +2528,7 @@
     "supplier": [64,64,64,92],
     "next": [64,64,64,93],
     "faq": [64,64,62,87],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-implementation-cost-india desktop": {
     "top": [176,80,176,83],
@@ -2536,11 +2536,11 @@
     "parts": [96,96,96,100],
     "running": [96,96,96,119],
     "payback": [96,96,96,139],
-    "drivers": [96,96,96,119],
+    "drivers": [96,96,96,100],
     "quote": [96,96,96,124],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-implementation-cost-india phone": {
@@ -2549,11 +2549,11 @@
     "parts": [64,64,64,68],
     "running": [64,64,64,87],
     "payback": [64,64,64,91],
-    "drivers": [64,64,64,87],
+    "drivers": [64,64,64,68],
     "quote": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-implementation-cost-india tablet": {
     "top": [136,56,136,59],
@@ -2561,11 +2561,11 @@
     "parts": [64,64,64,68],
     "running": [64,64,64,87],
     "payback": [64,64,64,107],
-    "drivers": [64,64,64,87],
+    "drivers": [64,64,64,68],
     "quote": [64,64,64,92],
     "next": [64,64,64,90],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-in-manufacturing desktop": {
     "top": [176,80,176,83],
@@ -2577,7 +2577,7 @@
     "plan": [96,96,96,99],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-in-manufacturing phone": {
@@ -2590,7 +2590,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,89],
     "faq": [64,64,62,81],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-in-manufacturing tablet": {
     "top": [136,56,136,59],
@@ -2600,46 +2600,46 @@
     "price": [64,64,64,68],
     "first": [64,64,64,107],
     "plan": [64,64,64,67],
-    "next": [64,64,64,90],
+    "next": [64,64,64,93],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,105]
   },
   "/insights/guides/ai-pilots-to-production desktop": {
     "top": [176,80,176,83],
     "numbers": [96,96,96,100],
     "causes": [96,96,96,100],
-    "gap": [96,96,96,117],
+    "gap": [96,96,96,100],
     "ready": [96,96,96,131],
-    "decide": [96,96,96,117],
+    "decide": [96,96,96,100],
     "next-pilot": [96,96,96,124],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-pilots-to-production phone": {
     "top": [136,56,136,59],
     "numbers": [64,64,64,68],
     "causes": [64,64,64,68],
-    "gap": [64,64,64,87],
+    "gap": [64,64,64,68],
     "ready": [64,64,64,91],
-    "decide": [64,64,64,87],
+    "decide": [64,64,64,68],
     "next-pilot": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/ai-pilots-to-production tablet": {
     "top": [136,56,136,59],
     "numbers": [64,64,64,68],
     "causes": [64,64,64,68],
-    "gap": [64,64,64,87],
+    "gap": [64,64,64,68],
     "ready": [64,64,64,107],
-    "decide": [64,64,64,85],
+    "decide": [64,64,64,68],
     "next-pilot": [64,64,64,92],
-    "next": [64,64,64,90],
+    "next": [64,64,64,93],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/digital-twin-cost desktop": {
     "top": [176,80,176,83],
@@ -2650,7 +2650,7 @@
     "payback": [96,96,96,139],
     "quote": [96,96,96,124],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/digital-twin-cost phone": {
@@ -2662,7 +2662,7 @@
     "payback": [64,64,64,91],
     "quote": [64,64,64,88],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/digital-twin-cost tablet": {
     "top": [136,56,136,59],
@@ -2673,7 +2673,7 @@
     "payback": [64,64,64,107],
     "quote": [64,64,64,92],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/digital-twin-existing-plc-data desktop": {
     "top": [176,80,176,83],
@@ -2686,7 +2686,7 @@
     "plan": [96,96,96,99],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/digital-twin-existing-plc-data phone": {
@@ -2700,7 +2700,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,89],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/digital-twin-existing-plc-data tablet": {
     "top": [136,56,136,59],
@@ -2713,81 +2713,81 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,90],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,105]
   },
   "/insights/guides/digital-twin-in-manufacturing desktop": {
     "top": [176,80,176,83],
     "is": [96,96,96,100],
-    "types": [96,96,96,119],
+    "types": [96,96,96,100],
     "examples": [96,96,96,100],
     "uses": [96,96,96,119],
     "need": [96,96,96,139],
     "price": [96,96,96,100],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/digital-twin-in-manufacturing phone": {
     "top": [136,56,136,59],
     "is": [64,64,64,68],
-    "types": [64,64,64,87],
+    "types": [64,64,64,68],
     "examples": [64,64,64,68],
     "uses": [64,64,64,87],
     "need": [64,64,64,91],
     "price": [64,64,64,68],
     "next": [64,64,64,89],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/digital-twin-in-manufacturing tablet": {
     "top": [136,56,136,59],
     "is": [64,64,64,68],
-    "types": [64,64,64,87],
+    "types": [64,64,64,68],
     "examples": [64,64,64,68],
     "uses": [64,64,64,87],
     "need": [64,64,64,107],
     "price": [64,64,64,68],
     "next": [64,64,64,91],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,105]
   },
   "/insights/guides/digital-twin-uk-manufacturers desktop": {
     "top": [176,80,176,83],
     "price": [96,96,96,100],
-    "fit": [96,96,96,117],
+    "fit": [96,96,96,100],
     "funding": [96,96,96,100],
     "payback": [96,96,96,139],
     "security": [96,96,96,124],
     "abroad": [96,96,96,117],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/digital-twin-uk-manufacturers phone": {
     "top": [136,56,136,59],
     "price": [64,64,64,68],
-    "fit": [64,64,64,87],
+    "fit": [64,64,64,68],
     "funding": [64,64,64,68],
     "payback": [64,64,64,91],
     "security": [64,64,64,88],
     "abroad": [64,64,64,87],
     "next": [64,64,64,89],
     "faq": [64,64,62,81],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/digital-twin-uk-manufacturers tablet": {
     "top": [136,56,136,59],
     "price": [64,64,64,68],
-    "fit": [64,64,64,85],
+    "fit": [64,64,64,68],
     "funding": [64,64,64,68],
     "payback": [64,64,64,107],
     "security": [64,64,64,92],
     "abroad": [64,64,64,85],
     "next": [64,64,64,90],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/forward-deployed-engineer desktop": {
     "top": [176,80,176,83],
@@ -2796,11 +2796,11 @@
     "market": [96,96,96,120],
     "salary": [96,96,96,100],
     "need": [96,96,96,139],
-    "options": [96,96,96,119],
+    "options": [96,96,96,100],
     "rules": [96,96,96,124],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/forward-deployed-engineer phone": {
@@ -2810,11 +2810,11 @@
     "market": [64,64,64,88],
     "salary": [64,64,64,68],
     "need": [64,64,64,91],
-    "options": [64,64,64,87],
+    "options": [64,64,64,68],
     "rules": [64,64,64,88],
     "next": [64,64,64,89],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/forward-deployed-engineer tablet": {
     "top": [136,56,136,59],
@@ -2823,11 +2823,11 @@
     "market": [64,64,64,88],
     "salary": [64,64,64,68],
     "need": [64,64,64,107],
-    "options": [64,64,64,87],
+    "options": [64,64,64,68],
     "rules": [64,64,64,92],
     "next": [64,64,64,93],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,105]
   },
   "/insights/guides/predictive-maintenance-in-manufacturing desktop": {
     "top": [176,80,176,83],
@@ -2840,7 +2840,7 @@
     "plan": [96,96,96,99],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/predictive-maintenance-in-manufacturing phone": {
@@ -2854,7 +2854,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,89],
     "faq": [64,64,62,81],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/predictive-maintenance-in-manufacturing tablet": {
     "top": [136,56,136,59],
@@ -2867,7 +2867,7 @@
     "plan": [64,64,64,67],
     "next": [64,64,64,90],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,105]
   },
   "/insights/guides/rag-vs-fine-tuning desktop": {
     "top": [176,80,176,83],
@@ -2876,10 +2876,10 @@
     "how": [96,96,96,100],
     "price": [96,96,96,100],
     "ready": [96,96,96,139],
-    "repair": [96,96,96,117],
+    "repair": [96,96,96,100],
     "next": [96,96,96,123],
     "faq": [96,96,94,130],
-    "sources": [96,96,96,99],
+    "sources": [96,96,96,137],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/rag-vs-fine-tuning phone": {
@@ -2889,10 +2889,10 @@
     "how": [64,64,64,68],
     "price": [64,64,64,68],
     "ready": [64,64,64,91],
-    "repair": [64,64,64,87],
+    "repair": [64,64,64,68],
     "next": [64,64,64,89],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,92]
   },
   "/insights/guides/rag-vs-fine-tuning tablet": {
     "top": [136,56,136,59],
@@ -2901,10 +2901,10 @@
     "how": [64,64,64,68],
     "price": [64,64,64,68],
     "ready": [64,64,64,107],
-    "repair": [64,64,64,85],
+    "repair": [64,64,64,68],
     "next": [64,64,64,91],
     "faq": [64,64,62,83],
-    "sources": [64,64,64,67]
+    "sources": [64,64,64,105]
   },
   "/insights/white-papers desktop": {
     "top": [176,96,176,132],

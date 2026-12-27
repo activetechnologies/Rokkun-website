@@ -1,16 +1,16 @@
-/** Guide "AI agents for business". To check the figures again: gartner.com press release of 25 June 2025 (agentic AI projects), price lists of codingclave.com (April 2026) and factoryjet.com (November 2026), and the guide "AI implementation cost in India". The table of steps is plain multiplication: 0.95 to the power of 5, 10 and 20. */
+/** Guide "AI agents for business". To check the figures again: gartner.com press release of 25 June 2025 (agentic AI projects), price lists of codingclave.com (April 2026) and factoryjet.com (November 2026), and the guide "AI development cost in India". The table of steps is plain multiplication: 0.95 to the power of 5, 10 and 20. */
 import { calcWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'AI agents for business: uses, cost and limits | Rokkun',
+    title: 'AI agents for business: uses, limits and cost in India | Rokkun',
     description: 'AI agents for business: how they differ from a chatbot, six uses that work, why they fail, what an AI agent costs in India, and a payback calculator.',
   },
   need: 'AI agents',
   hero: {
     eyebrow: 'Guide',
     title: 'AI agents for business: uses, cost and limits',
-    lead: 'An AI agent is software that is given a goal, works through several steps and uses your systems to get there. Good ones save hours of routine work. This guide shows where they work, why many projects are cancelled, and what they cost in India.',
+    lead: 'An AI agent is given a goal, works through several steps and uses your systems to get there. It suits work with clear rules, many cases a week and a result that a person can check. In India, one for a single task costs about ₹3 lakh to ₹8 lakh to build.',
     button: 'Ask about your process',
     facts: ['For operations, finance and technology heads', 'Prices checked on 25 December 2026'],
   },
@@ -39,6 +39,7 @@ export const guide: GuideContent = {
         { cells: ['HR', 'Answers policy questions, prepares letters, books interviews', 'Anything that decides about a person'] },
         { cells: ['IT support', 'Resets access, gathers logs, suggests a fix', 'Changes to live systems'] },
       ],
+      note: 'An agent that answers from your manuals or policies also needs a search over those documents. [RAG or fine-tuning](guide-rag-vs-fine-tuning) explains how that works.',
     },
     {
       type: 'table', id: 'steps', chapter: 'Why agents fail', eyebrow: 'Agent reliability', title: 'Why long tasks go wrong: small errors add up at every step',
@@ -49,7 +50,7 @@ export const guide: GuideContent = {
         { cells: ['98% of the time', '90% of cases', '82% of cases', '67% of cases'] },
         { cells: ['99% of the time', '95% of cases', '90% of cases', '82% of cases'] },
       ],
-      note: 'So keep the task short, let ordinary software do the exact steps such as sums, and place a check where a mistake would be expensive. Those three choices matter more than the model.',
+      note: 'So keep the task short, let ordinary software do the exact steps such as sums, and place a check where a mistake would be expensive.',
     },
     {
       type: 'ask', id: 'cancelled', chapter: 'Before you start', eyebrow: 'Avoid a cancelled project', title: 'Six things to settle before you build an AI agent at work',
@@ -65,7 +66,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'AI agent development cost', title: 'What AI agent development costs in India, by size of task',
-      lead: 'Our ranges are the same as in our guide to AI costs. Some suppliers list a single-task agent from ₹1 lakh. Check whether that includes the connection to your systems, and tests.', leadSource: 2,
+      lead: 'The ranges match our guide to [AI development cost in India](guide-ai-implementation-cost-india). Some suppliers list a single-task agent from ₹1 lakh. Check if that includes connections and tests.', leadSource: 2,
       unit: '₹ lakh', max: 60, ticks: [0, 15, 30, 45, 60],
       rows: [
         { name: 'One task, one system', text: 'For example, sorting service requests and drafting replies.', price: '₹3 lakh to ₹8 lakh', time: '3 to 10 weeks', from: 3, to: 8, source: 3 },
@@ -97,11 +98,11 @@ export const guide: GuideContent = {
     },
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'From one task to an agent that works every day: read on here',
-      lead: 'The first page shows how we build agents and prove them on your own cases. The guides help you with the budget for any AI project, and with a pilot that is stuck before launch.',
+      lead: 'If you have a task in mind, see how we prove an agent on your own cases. If you still need a budget, use the cost guide. If a pilot is stuck before launch, look for the cause first.',
       items: [
         { name: 'Put AI to work', text: 'We build agents, prove them on real cases and connect them.', to: 'put-ai-to-work' },
         { name: 'AI for recruitment agencies', text: 'The agents for one industry, desk by desk.', to: 'guide-ai-for-recruitment-agencies' },
-        { name: 'AI implementation cost in India', text: 'What each part of a quote pays for.', to: 'guide-ai-implementation-cost-india' },
+        { name: 'AI development cost in India', text: 'What each part of a quote pays for.', to: 'guide-ai-implementation-cost-india' },
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a go-live check.', to: 'guide-ai-pilots-to-production' },
       ],
     },
@@ -110,7 +111,7 @@ export const guide: GuideContent = {
     eyebrow: 'Questions', title: 'Common agent questions',
     items: [
       { q: 'What is the difference between AI agents and agentic AI?', a: 'An AI agent is one piece of software with a job. Agentic AI is the general name for AI that plans and acts in several steps, often with more than one agent. Suppliers use both words loosely, so ask what the system does without a person.' },
-      { q: 'Can we build one with a no-code tool?', a: 'For a small internal task, yes, and it is a good way to learn. It becomes hard when the agent needs safe access to your ERP, tests before each change, and a record of what it did. That is the point where engineering starts.' },
+      { q: 'Can we build one with a no-code tool?', a: 'For a small internal task, yes, and it is a good way to learn. It becomes hard when the agent needs safe access to your ERP, tests before each change, and a record of what it did.' },
       { q: 'Can an agent work on WhatsApp?', a: 'Yes. Many customers in India prefer it. The agent still needs a connection to your orders or bookings to be of use, and a way to hand the chat to a person. Check the current rules and message prices of WhatsApp Business before you plan the budget.' },
       { q: 'Is it safe to give an agent access to our systems?', a: 'It can be, if its rights are narrow. Give it its own login, let it read before it may write, and keep payments and deletions with people. Be careful with agents that read emails or web pages, since a text can contain hidden instructions.', link: { label: 'See how we secure AI', to: 'cybersecurity-ai-security' } },
       { q: 'Which process should we begin with?', a: 'One with many similar cases, rules that people can explain, and a mistake that is cheap to correct. Sorting requests, matching invoices and preparing quotes are common first choices.' },
@@ -121,7 +122,7 @@ export const guide: GuideContent = {
     items: [
       { by: 'Gartner, 25 June 2025', what: 'Press release: over 40% of agentic AI projects will be canceled by end of 2027.' },
       { by: 'Suppliers in India', what: 'Price lists for AI agents, April and November 2026: build prices, monthly costs and yearly upkeep.' },
-      { by: 'Suppliers in India', what: 'The price lists behind our guide “AI implementation cost in India”, 2026. Ranges are our summary.' },
+      { by: 'Suppliers in India', what: 'The price lists behind our guide “AI development cost in India”, 2026. Ranges are our summary.' },
     ],
   },
   enquiry: {

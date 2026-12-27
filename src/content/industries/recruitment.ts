@@ -1122,7 +1122,7 @@ export const recruitment: IndustryContent = {
       },
       {
         q: 'What does a first project cost, and how long does it take?',
-        a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many countries and languages you hire in, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. An agency can also have its agents built and looked after for a fixed monthly fee.',
+        a: 'A pilot takes from a few weeks to a few months. Three things change the price: how many systems we connect, how many countries and languages you hire in, and how tidy the data is. You pay a fixed fee for an agreed scope, or time and materials. Recruitment agencies can also pay a fixed monthly fee, from £300 for one agent.',
         link: { label: 'See the monthly fee for agencies', route: 'guide-ai-for-recruitment-agencies' },
       },
       {

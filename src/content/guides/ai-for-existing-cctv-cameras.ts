@@ -40,7 +40,7 @@ export const guide: GuideContent = {
         { cells: ['7.7 metres', '250', 'What a person is doing, and the type of a vehicle'] },
         { cells: ['1.3 metres', '1,500', 'Who the person is, with high certainty'] },
       ],
-      note: 'The standard describes what a person can see on a screen. We use it as a first estimate for AI and then test on your own video. Counting people or tables needs far less detail than recognising a face, so an ordinary camera is often enough.',
+      note: 'The standard describes what a person can see on a screen. We use it as a first estimate for AI and then test on your own video. Counting people or tables needs far less detail than recognising a face, so an ordinary camera is often enough. Checking parts for defects needs far more, as [quality inspection in a factory](guide-ai-in-manufacturing) shows.',
     },
     {
       type: 'table', id: 'limits', chapter: 'Easy and hard', eyebrow: 'What to expect', title: 'Which jobs are easy for camera AI, and which ones need more work',
@@ -56,7 +56,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'stats', id: 'result', chapter: 'A result from our work', eyebrow: 'From our own projects', title: 'What camera AI changed at a components manufacturer',
-      lead: 'We put cameras on moulding presses that spoiled parts when debris stayed on the cutter. The AI tells staff which press to clean. A person still stops the press, cleans it and restarts it.',
+      lead: 'We put cameras on [moulding presses](case-press-monitoring) that spoiled parts when debris stayed on the cutter. The AI tells staff which press to clean. A person still stops the press, cleans it and restarts it.',
       items: [
         { value: '15% to 11%', text: 'defective parts, measured on the line before and within six months after. Other things may also have changed in that time.' },
         { value: '5 zones', text: 'are scored on each press, so staff know where the debris is.' },

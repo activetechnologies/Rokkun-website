@@ -10,7 +10,7 @@ export const guide: GuideContent = {
   hero: {
     eyebrow: 'Guide',
     title: 'Digital twin for UK manufacturers',
-    lead: 'A first digital twin of one machine is quoted at about £22,000 to £105,000. A Made Smarter grant can pay half of a project, up to £20,000, in parts of England. This guide shows what you get for the money and when something simpler will do.',
+    lead: 'A first digital twin of one machine is quoted at about £22,000 to £105,000. A Made Smarter grant can pay half of a project, up to £20,000, in parts of England. If you only ask how long it runs and why it stops, monitoring from about £400 will do.',
     leadSource: 1,
     button: 'Ask about your machine',
     facts: ['For owners, operations and finance directors', 'Prices and grants checked on 25 December 2026'],
@@ -26,7 +26,7 @@ export const guide: GuideContent = {
         { name: 'Digital twin of one machine', text: 'As above, plus a model that can test a change in speed, product or service date. With a year of software.', price: '£22,000 to £105,000', time: '4 to 9 months to first results', from: 22, to: 105, source: 1 },
       ],
       notes: [
-        { title: 'Why the last two overlap', text: 'Suppliers draw the line between a prediction model and a twin in different places. Ask which questions it will answer. If nobody needs to test a change, buy the prediction model.' },
+        { title: 'Why the last two overlap', text: 'Suppliers draw the line between a prediction model and a twin in different places. Ask which questions it will answer. If nobody needs to test a change, buy the prediction model. Our guide to [predictive maintenance](guide-predictive-maintenance-in-manufacturing) shows which machines suit it.' },
         { title: 'Money for the years after', text: 'Plan 15% to 25% of the project cost a year for upkeep, software and hosting. A £45,000 project then costs £79,000 to £101,000 over five years.' },
       ],
     },
@@ -41,6 +41,7 @@ export const guide: GuideContent = {
         { cells: ['Can we run faster, or change over sooner, without scrap?', 'A digital twin', 'You test the change on the model first.'] },
         { cells: ['Would a new line or layout work?', 'A simulation, once', 'It needs no live data and no yearly cost.'] },
       ],
+      note: 'For the first three rows, begin with what the machine already records. See [which PLC signals help](guide-digital-twin-existing-plc-data) and how to read an old controller.',
     },
     {
       type: 'table', id: 'funding', chapter: 'Grants and tax relief', eyebrow: 'Funding in the UK', title: 'Grants and tax relief that can pay part of a digital twin',
@@ -96,7 +97,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Two more guides: the data you have, and the cost in detail', lead: 'The first shows what your existing machine data can do and has a readiness check. The second explains each line of a quote, with prices in India and a payback calculator.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Two more guides: the data you have, and the cost in detail', lead: 'Check your machine data before you ask for quotes, because it decides how many sensors you pay for. Then compare each line of a quote with the prices in the cost guide.',
       items: [
         { name: 'Digital twin using existing PLC and machine data', text: 'Which signals help, how to connect, and a readiness check.', to: 'guide-digital-twin-existing-plc-data' },
         { name: 'How much does a digital twin cost?', text: 'What each line of a quote pays for, with prices in India.', to: 'guide-digital-twin-cost' },

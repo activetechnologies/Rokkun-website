@@ -1,11 +1,13 @@
 /** Who wrote which guide: business and costs by Akshay, technical ones by Sreeraj. Names and titles are those of the leadership section of Our story. */
 import { content } from '@/content/pages/our-story';
 
-export interface Author { name: string; role: string }
+export interface Author { name: string; role: string; /** File name in public/images/pages/our-story/people. */ photo: string; /** One sentence, in Akshay's words of 27 Dec 2026. */ about: string }
+
+export const writtenBy = 'Written by';
 
 const { people } = content.sections;
-const akshay: Author = { name: people.akshayAgarwal, role: people.founderAndChiefExecutive };
-const sreeraj: Author = { name: people.sreerajR, role: people.technicalLead };
+const akshay: Author = { name: people.akshayAgarwal, role: people.founderAndChiefExecutive, photo: 'akshay-agarwal', about: 'More than 20 years of experience in digital transformation and AI transformation.' };
+const sreeraj: Author = { name: people.sreerajR, role: people.headOfAIEngineering, photo: 'sreeraj-r', about: 'More than 8 years of professional experience.' };
 
 /** By route id. Every guide needs one: `npm run check:seo` stops the build of a guide without an author. */
 export const authorOf: Record<string, Author> = {
