@@ -56,7 +56,7 @@ export const find: { need: string; ids: string[]; match: string; /** So wide tha
   { need: 'A production line: capacity, scheduling, bottlenecks', ids: ['digital-twin-operations', 'digital-twin-physical-assets'], match: 'schedul\\w+|shift plans?|capacity|production lines?|bottlenecks?|shop floor|throughput|warehouse layout' },
   { need: 'Private AI: sensitive data stays inside, own servers', ids: ['private-and-sovereign-ai', 'trust-and-security'], match: 'private ai|private llm|sovereign|on.?prem\\w*|(own|our|your) servers?|data (must|may|can) ?not|cannot go|confidential|never leave|data residency' },
   { need: 'An AI pilot that never reached daily use', ids: ['guide-ai-pilots-to-production', 'run-and-scale'], match: 'pilots?|proof of concept|poc' },
-  { need: 'AI already in use: monitor it, extend it, cut its cost', ids: ['run-and-scale'], match: 'scale|monitor\\w*|already (use|run|have) ai' },
+  { need: 'AI already in use: monitor it, extend it, cut its cost', ids: ['run-and-scale'], match: 'scale|ml ?ops|monitor\\w*|already (use|run|have) ai' },
   { need: 'AI agents, chatbots, automation of daily office work', ids: ['put-ai-to-work', 'guide-ai-agents-for-business'], match: 'automat\\w+|agents?|assistants?|(chat ?)?bots?|copilot|invoices?|manual(ly)?( work)?|paperwork|by hand' },
   { need: 'A company’s messy data, or systems that do not connect', ids: ['data-and-systems', 'data-engineering'], match: 'data quality|messy data|our data|spreadsheets?|silos?|erp|sap|integrat\\w+|ai.ready' },
   { need: 'Security: penetration test, SOC 2, ISO 27001, AI security', ids: ['cybersecurity-ai-security', 'trust-and-security'], match: 'security|penetration|pen ?test\\w*|soc ?2|iso ?27001|hack\\w*|complian\\w+|gdpr' },

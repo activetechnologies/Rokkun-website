@@ -125,8 +125,12 @@ export async function answer(text: string, env: Env, country: string, check = fa
 
   const o = r.body, used = (Array.isArray(o.sources) ? o.sources : []).map((n) => sections[Number(n) - 1]).filter(Boolean);
   const said = typeof o.answer === 'string' ? o.answer.replace(/\s+/g, ' ').trim() : '';
-  const known = new Set(numbers([FACTS, text, ...used.map((s) => s.words)].join('\n')));
-  const sound = !!said && said.length <= LINE && numbers(said).every((n) => known.has(n));
+  const holds = (...s: string[]) => { const known = new Set(numbers([FACTS, text, ...s].join('\n'))); return numbers(said).every((n) => known.has(n)); };
+  let sound = !!said && said.length <= LINE && holds(...used.map((s) => s.words));
+  if (said && !sound && said.length <= LINE) { // Claude sometimes names the section beside the one it read: one that has every number of the answer is the source
+    const real = sections.find((s) => holds(s.words));
+    if (real) { used.unshift(real); sound = true; }
+  }
   if (said && !sound) console.error('guide: the answer is too long, or a number in it stands in none of the sections');
 
   const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job', from: used.map((s) => s.f.page) }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));

@@ -349,6 +349,11 @@ test.describe('the server behind it', () => {
   test('an invented number, or more than a short line, never reaches the visitor; the link does', async () => {
     for (const line of ['₹4 lakh for one task.', 'It costs ₹3 lakh. '.repeat(9)]) { from('One task, one system', line); const r = await guide(COST); expect(r.body.answer).toBe(''); expect(r.ids).toEqual(['guide-ai-agents-for-business']); }
   });
+  test('Claude names the wrong section for a price that stands in another one: the answer stays, and leads to that one', async () => {
+    answer = () => { const all = asked.sections as Sent[], n = all.find((s) => !s.text.includes('₹'))!.n; return Response.json({ kind: 'enquiry', asks: 'question', need: '', industry: '', answer: '₹3 lakh to ₹8 lakh for one task.', sources: [n] }); };
+    const r = await guide(COST);
+    expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.'); expect(['guide-ai-agents-for-business', 'guide-ai-implementation-cost-india']).toContain(r.ids[0]);
+  });
   test('a source that was never sent is dropped', async () => {
     claude({ asks: 'question', answer: 'Yes.', sources: [99, 'x'] });
     expect((await guide('do you build satellites')).ids).toEqual([]);
