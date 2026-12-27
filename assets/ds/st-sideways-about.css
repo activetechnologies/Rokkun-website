@@ -19,11 +19,11 @@
 #main#main#main .hm-dk .t>p{line-height:1.4}
 #main#main#main .hm-kc{margin-top:4px}
 /* Rokkun MOVE: the word on the left, the chosen letter's step on the right */
-#main#main#main .hm-sg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;height:236px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .hm-sg{display:grid;grid-template-columns:minmax(0,12fr) minmax(0,13fr);gap:0;height:236px;background:var(--sw-card);box-shadow:var(--lift)}
 #main#main#main .hm-wd{align-items:start;padding:24px 16px 0 20px;border-right:1px solid var(--sw-line)}
 #main#main#main .hm-wd b{font-size:clamp(56px,9.4vw,84px)}
 #main#main#main .hm-wd button{padding-block:16px 0}
-#main#main#main .hm-wd span{margin-top:16px;padding-top:8px;font-size:13px;line-height:1.2}
+#main#main#main .hm-wd span{margin-top:16px;padding:8px 6px 0 0;font-size:12px;line-height:1.2}
 #main#main#main .hm-st article{display:flex;flex-direction:column;align-items:flex-start;max-width:none;height:236px;box-sizing:border-box;padding:16px 20px}
 #main#main#main .hm-st h3{margin-top:4px;font-size:22px;line-height:1.15;letter-spacing:-.03em}
 #main#main#main .hm-st .d{margin-top:8px;font-size:15px;line-height:1.4}
@@ -128,7 +128,7 @@
 #main#main#main .sm-k{grid-area:1/1}
 #main#main#main .sm-ly{grid-area:2/1/4/2;margin-top:8px!important}
 #main#main#main .sm-ly li{flex:1 1 0;height:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#main#main#main .sm-ly li>span{font-size:15px}
+#main#main#main .sm-ly li>span{font-size:14px;letter-spacing:-.02em}
 #main#main#main .sm-ly li>*{white-space:nowrap;opacity:.75;transform:none}
 #main#main#main .sm-ly li.in>*{opacity:1}
 #main#main#main .sm-cs{grid-area:1/2/3/3;margin:0}
@@ -147,11 +147,11 @@
 #main#main#main .sm-pp .cc svg{display:none}
 /* what we believe: all six stand open */
 #main#main#main .sm-bl{align-items:stretch!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:24px!important;background:var(--sw-line);box-shadow:var(--lift)}
-#main#main#main .sm-bl>li{height:auto!important;padding:12px 14px 10px!important;background:var(--sw-card);box-shadow:none}
+#main#main#main .sm-bl>li{height:auto!important;padding:10px 14px 8px!important;background:var(--sw-card);box-shadow:none}
 #main#main#main .sm-bl>li>h3{display:block;min-height:0;margin:0}
-#main#main#main .sm-bl .sf-b{display:flex;align-items:baseline;gap:8px;min-height:0!important;padding:0!important;font:500 16px/1.2 var(--sg)!important;letter-spacing:-.02em;pointer-events:none}
+#main#main#main .sm-bl .sf-b{display:flex;align-items:baseline;gap:8px;min-height:0!important;padding:0!important;font:500 15px/1.2 var(--sg)!important;letter-spacing:-.02em;pointer-events:none}
 #main#main#main .sm-bl .sf-b>i{display:none}
-#main#main#main .sm-bl .sf-x{display:block;height:auto!important;opacity:1;visibility:visible}
+#main#main#main .sm-bl .sf-x{display:block!important;height:auto!important;opacity:1;visibility:visible}
 #main#main#main .sm-bl .sf-x>div{padding:0;overflow:visible}
 #main#main#main .sm-bl p{margin:4px 0 0!important;padding:0!important;font-size:14px!important;line-height:1.35!important}
 /* who we work with: both kinds of client side by side, their logos under each */
@@ -173,6 +173,8 @@
 #main#main#main .sm-cp{margin:0}
 #main#main#main .sm-ru{align-content:space-evenly}
 #main#main#main .sm-ru li{padding:6px 0}
+#main#main#main .sm-ru li>em{grid-area:1/2/2/3}
+#main#main#main .sm-ru li>span{grid-column:1/-1}
 
 /* ================ Life at Rokkun ================ */
 #main#main#main .la-say{max-width:none;font-size:32px!important;line-height:1.2!important}
@@ -290,19 +292,21 @@
 #main#main#main .sf-ask{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}
 #main#main#main .sf-ask>p{margin:0}
 #main#main#main .sf-ask .btn{flex:none;margin:0}
-/* the benefits: three panels, the open one is wide */
-#main#main#main .cr-pn{flex-direction:row;gap:8px;height:264px}
-#main#main#main .cr-pn button{flex:1 1 0!important;box-sizing:border-box;height:264px;padding:16px;transition:flex-grow .55s var(--E)}
-#main#main#main .cr-pn button[aria-expanded=true]{flex-grow:4.6!important;padding:16px 20px}
-#main#main#main .cr-pn .cr-pn-t{font-size:20px;line-height:1.15;max-width:none!important}
-#main#main#main .cr-pn button[aria-expanded=true] .cr-pn-t{font-size:24px;white-space:nowrap}
-#main#main#main .cr-pn .cr-pn-s{margin-top:4px;font-size:15px;line-height:1.35}
-#main#main#main .cr-pn .cr-pn-more{margin-top:auto;padding-bottom:44px}
-#main#main#main .cr-pn .cr-pn-more::after{top:auto;right:auto;bottom:16px;left:16px;margin:0}
-#main#main#main .cr-pn button[aria-expanded=true] .cr-pn-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:12px;animation:sw-in .5s var(--E) .15s backwards}
-#main#main#main .cr-pn .cr-pn-c{padding:8px 0}
-#main#main#main .cr-pn .cr-pn-c b{font-size:17px;line-height:1.2}
-#main#main#main .cr-pn .cr-pn-c span{margin-top:2px;font-size:14px;line-height:1.35}
+/* the benefits: three names on top, everything in the chosen one across the card */
+#main#main#main .cr-pn{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:48px;gap:0;height:264px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .cr-pn button{position:static;display:flex;flex-direction:row;align-items:center;gap:8px;box-sizing:border-box;width:auto;height:48px;min-height:0;padding:0 20px;overflow:visible;background:var(--sw-pale);box-shadow:none}
+#main#main#main .cr-pn button+button{border-left:1px solid var(--sw-line)}
+#main#main#main .cr-pn button[aria-expanded=true]{background:var(--sw-card);box-shadow:inset 0 2px 0 var(--sw-link)}
+#main#main#main .cr-pn .cr-pn-t{margin:0;font-size:18px;line-height:1.15;max-width:none!important}
+#main#main#main .cr-pn .cr-pn-more{display:none}
+#main#main#main .cr-pn .cr-pn-art{display:none}
+#main#main#main .cr-pn button[aria-expanded=true] .cr-pn-s{position:absolute;inset:58px 20px auto;margin:0;font-size:15px;line-height:20px;color:var(--sw-link);animation:sw-in .5s var(--E) backwards}
+#main#main#main .cr-pn button[aria-expanded=true] .cr-pn-b{position:absolute;inset:80px 20px 0;width:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:0 24px;margin:0;animation:sw-in .5s var(--E) .1s backwards}
+#main#main#main .cr-pn .cr-pn-c{padding:6px 0 4px}
+#main#main#main .cr-pn .cr-pn-c b{font-size:16px;line-height:1.2}
+#main#main#main .cr-pn .cr-pn-c span{margin-top:0;font-size:14px;line-height:1.25}
+#main#main#main .cr-pn button[aria-expanded=true]:not(:has(.cr-pn-c:nth-child(3))) .cr-pn-art{display:block;top:auto;right:0;bottom:0}
+#main#main#main .cr-hp-you{padding:3px 8px;font-size:12px}
 /* how we hire: the steps on a line, the chosen one under it */
 #main#main#main .cr-hp-map{padding-top:32px}
 #main#main#main .cr-hp-map .cr-hp-s{gap:0;padding-bottom:12px}
@@ -310,7 +314,7 @@
 #main#main#main .cr-hp-map .cr-hp-s b{margin-top:6px;font-size:15px;line-height:1.15}
 #main#main#main .cr-hp-map .cr-hp-s small{display:none}
 #main#main#main .cr-hp-card{margin-top:0;background:var(--sw-card);box-shadow:var(--lift)}
-#main#main#main .cr-hp-p.on{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto 1fr;gap:0 20px;height:148px;box-sizing:border-box;padding:8px 8px 8px 20px}
+#main#main#main .cr-hp-p.on{grid-template-columns:minmax(0,5fr) minmax(0,9fr);grid-template-rows:auto auto 1fr;gap:0 20px;height:148px;box-sizing:border-box;padding:8px 8px 8px 20px}
 #main#main#main .cr-hp-p>div:first-child>*{grid-column:1;margin:0!important}
 #main#main#main .cr-hp-p .cr-hp-st{padding:0;background:none;font-size:13px;color:var(--sw-link)}
 #main#main#main .cr-hp-p h3{font-size:20px;line-height:1.2}
@@ -342,11 +346,56 @@
 #main#main#main #ctS1 .ct-needs{grid-template-columns:minmax(0,1fr);gap:4px}
 #main#main#main #ctS1 .ct-needs label{min-height:40px}
 #main#main#main #ctS1>:is(.ct-err,.ct-bar,.ct-alt){grid-column:1/-1}
-#main#main#main #offices .ab-w{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0}
-#main#main#main #offices .ab-w>:is(.ab-head,.ct-tabs){grid-column:1/-1}
-#main#main#main #offices .ct-map{height:252px;min-height:0;margin:8px 0 0}
-#main#main#main #offices .ct-ofs{position:static;width:auto;height:252px;margin:8px 0 0;background:var(--sw-card);box-shadow:var(--lift)}
-#main#main#main #offices .ct-of{box-sizing:border-box;height:252px;padding:16px 20px;box-shadow:none}
+#main#main#main #offices .ab-w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+#main#main#main #offices .ab-w>.ab-head{grid-column:1/-1}
+#main#main#main #offices .ct-tabs{margin:0}
+#main#main#main #offices .ct-map{height:208px;min-height:0;margin:4px 0 0}
+#main#main#main #offices .ct-ofs{grid-area:2/2/4/3;position:static;width:auto;height:264px;margin:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main #offices .ct-of{box-sizing:border-box;height:264px;padding:16px 20px;box-shadow:none}
 #main#main#main #offices .ct-df{margin:4px 0 0;padding-bottom:8px;font-size:14px}
 #main#main#main #offices .ct-ad{margin:8px 0 0;font-size:14px;line-height:1.4}
 #main#main#main #offices .ct-ad span{line-height:inherit}
+
+/* ================ The smallest phones ================ */
+@media (max-width:700px){
+#main#main#main #numbers .rc-y{padding-top:10px}
+#main#main#main #numbers .rc-yl{margin-top:4px;padding-top:6px;font-size:13px;line-height:1.3}
+#main#main#main #numbers .rc-big>span{font-size:52px}
+#main#main#main #numbers .abm-st{grid-template-rows:minmax(0,5fr) minmax(0,7fr)}
+#main#main#main .sm-bl>li{padding:10px 12px 8px!important}
+#main#main#main .sm-bl p{font-size:13px!important;line-height:1.3!important}
+#main#main#main .sm-bl .sf-b{font-size:14px!important}
+#main#main#main .tm-q,#main#main#main .tm-q .bd{--l:140px}
+#main#main#main .tm-q{height:272px}
+#main#main#main .tm-q .hd{height:40px}
+#main#main#main .tm-q .bd{--h:232px;height:232px}
+#main#main#main .tm-q .rk-row>summary{padding:0 8px 0 12px}
+#main#main#main .tm-q .rk-row>summary h3{font-size:15px}
+#main#main#main #certs .tm-cp>div{padding-top:8px}
+#main#main#main .tm-q .rk-row-p{padding:4px 12px 0 16px}
+#main#main#main .tm-q .rk-row-p ul{gap:2px 16px}
+#main#main#main .tm-q .rk-row-p h4{font-size:13px;letter-spacing:-.02em}
+#main#main#main .tm-q .rk-row-p li p{margin-top:0;font-size:12px;line-height:1.3}
+#main#main#main .tm-q .rk-row-p li p.e{margin-top:2px}
+#main#main#main .tm-pk{display:block;height:272px}
+#main#main#main .tm-pk ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;height:216px;padding:8px 16px!important}
+#main#main#main .tm-pk label{padding:0}
+#main#main#main .tm-pk .tx b{font-size:14px}
+#main#main#main .tm-pk .tx small{line-height:1.2}
+#main#main#main .tm-pk .go{flex-direction:row;align-items:center;height:56px;box-sizing:border-box;padding:0 8px 0 16px}
+#main#main#main .tm-pk .go p{padding:0;font-size:20px}
+#main#main#main .cr-pn button{padding:0 16px}
+#main#main#main .cr-pn .cr-pn-c{padding:4px 0 2px}
+#main#main#main .cr-pn .cr-pn-c b{font-size:15px}
+#main#main#main .cr-pn .cr-pn-c span{margin-top:0;font-size:13px}
+#main#main#main .sm-ly li>span{font-size:13px}
+#main#main#main .sm-ly li{padding-inline:10px}
+#main#main#main .la-care .la-care-t p{margin-top:16px;font-size:13px;line-height:1.3}
+#main#main#main .cr-hp-map{padding-top:30px}
+#main#main#main .cr-hp-map .cr-hp-s{padding-bottom:8px}
+#main#main#main .cr-hp-map .cr-hp-s i{width:36px;height:36px}
+#main#main#main .cr-hp-map .cr-hp-s b{font-size:14px}
+#main#main#main .cr-hp-p h3+p,#main#main#main .cr-hp-q p{font-size:13px;line-height:1.3}
+#main#main#main .cr-hp-q>div{padding:8px 10px}
+#main#main#main .cr-hp-p h3{font-size:18px}
+}

@@ -207,6 +207,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {route.path.startsWith('/tech-startups/') && <Sideways page="startup" />}
       {/^\/industries(\/|$)/.test(route.path) && <Sideways page="industry" />}
       {/^\/(about\/|careers$|contact$)/.test(route.path) && <Sideways page="about" />}
+      {/^\/insights\/guides(\/|$)/.test(route.path) && <Sideways page="guide" />}
       <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>
