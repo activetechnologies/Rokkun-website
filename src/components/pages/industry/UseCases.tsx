@@ -53,9 +53,9 @@ export default function UseCases({ c, ask }: { c: Words; ask: string }) {
 
 /** Every use case in full. One is shown at a time. */
 export function CasePop({ c, drawings, ask }: { c: Words; drawings: IndustryGraphics['drawings']; ask: string }) {
-  const step = (cls: string, label: string) => <button type="button" className={cls}><small>{label}</small><span /></button>;
+  const step = (cls: string, label: string, d: string) => <button type="button" className={cls}><small>{label}</small><span /><svg viewBox="0 0 16 16" aria-hidden="true"><path d={d} /></svg></button>;
   return (
-    <Drawer id="cs" title="" foot={<>{step('cs-p', s.previous)}{step('cs-n', s.next)}<a className="btn cs-a" href={ask}><span className="btn-lb">{s.ask}</span><BtnArrow /></a></>}>
+    <Drawer id="cs" title="" foot={<><span className="cs-t" aria-hidden="true"><small /><b /></span>{step('cs-p', s.previous, 'M10 3L5 8l5 5')}{step('cs-n', s.next, 'M6 3l5 5-5 5')}<a className="btn cs-a" href={ask}><span className="btn-lb">{s.ask}</span><BtnArrow /></a></>}>
       {c.groups.flatMap((x) => x.items).map((u) => (
         <article key={u.name} className="cs" id={caseAnchor(u.name)} data-name={u.name} hidden>
           <h3>{u.headline}</h3>

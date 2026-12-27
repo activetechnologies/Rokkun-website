@@ -6,7 +6,7 @@
   if (!box || !root) return;
   const q = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
   const tabs = all('.ug-t button', box), panels = all('.ug-p', box), cards = all('button.ug-c', box), cases = all('article', root);
-  const title = q('#csT'), body = q('.rk-pop-b', root), before = q('.cs-p', root), after = q('.cs-n', root);
+  const title = q('#csT'), body = q('.rk-pop-b', root), before = q('.cs-p', root), after = q('.cs-n', root), label = q('.cs-t', root);
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let cur = 0;
 
@@ -33,13 +33,15 @@
     const p = cards[k].closest('.ug-p'); cur = k; pick(panels.indexOf(p)); p.scrollLeft = cards[k].offsetLeft - p.firstElementChild.offsetLeft;
     cases.forEach((a, i) => { a.hidden = i !== k; });
     title.textContent = cases[k].dataset.name; body.scrollTop = 0;
-    [[before, k - 1], [after, k + 1]].forEach(([b, i]) => { b.style.visibility = cases[i] ? '' : 'hidden'; q('span', b).textContent = cases[i] ? cases[i].dataset.name : ''; });
+    [[before, k - 1], [after, k + 1]].forEach(([b, i]) => { b.disabled = !cases[i]; q('span', b).textContent = cases[i] ? cases[i].dataset.name : ''; });
+    const to = after.disabled ? before : after; q('small', label).textContent = q('small', to).textContent; q('b', label).textContent = q('span', to).textContent;
     if (!calm) { const s = q('.cs-s', cases[k]); s.classList.remove('play'); void s.offsetWidth; s.classList.add('play'); }
     address(`#${cases[k].id}`);
   }
   cards.forEach((c, k) => c.addEventListener('click', () => { show(k); pop.open(c); }));
   before.addEventListener('click', () => { if (cases[cur - 1]) show(cur - 1); });
   after.addEventListener('click', () => { if (cases[cur + 1]) show(cur + 1); });
+  label.addEventListener('click', () => (after.disabled ? before : after).click());
   q('.cs-a', root).addEventListener('click', () => pop.close());
 
   function fromHash() {
