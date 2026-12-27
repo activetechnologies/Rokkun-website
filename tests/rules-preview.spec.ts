@@ -10,13 +10,13 @@ const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
 test('the two partners: one is open, its sample stands beside it, and choosing moves nothing below', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(PAGE);
-  const tall = () => page.locator('#proof').evaluate((x) => x.getBoundingClientRect().height);
+  const tall = () => page.locator('#partners').evaluate((x) => x.getBoundingClientRect().height);
   const before = await tall();
-  await expect(page.locator('#proof .pf-s.on #tw')).toBeVisible();
+  await expect(page.locator('#partners .pf-s.on #tw')).toBeVisible();
   await page.locator('#trust button').click();
   await expect(page.locator('#trust button')).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#exposure button')).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#proof .pf-s.on #tm')).toBeVisible();
+  await expect(page.locator('#partners .pf-s.on #tm')).toBeVisible();
   await expect.poll(async () => Math.abs((await tall()) - before)).toBeLessThan(2);
 });
 

@@ -37,7 +37,7 @@ function Head({ v, children }: { v: Layout; children?: ReactNode }) {
 export default function Proof({ v }: { v: Layout }) {
   if (v === 'm') {
     return (
-      <section className="s wh" id="proof" data-ch={proof.eyebrow}>
+      <section className="s wh" id="partners" data-ch={proof.eyebrow}>
         <div className="w">
           <Head v="m" />
           <OpenRows className="rv pf-rows">
@@ -53,7 +53,7 @@ export default function Proof({ v }: { v: Layout }) {
     );
   }
   return (
-    <section className="sec" id="proof">
+    <section className="sec" id="partners">
       <span className="sep" aria-hidden="true" />
       <div className="wrap pf">
         <Head v="d">

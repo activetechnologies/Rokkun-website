@@ -1,7 +1,7 @@
 /* Independent proof: one of the two parts is open and its sample stands beside it. A link to #exposure or #trust opens the right one, on every screen. */
 (() => {
   'use strict';
-  const box = document.getElementById('proof'); if (!box) return;
+  const box = document.getElementById('partners'); if (!box) return;
   const ids = ['exposure', 'trust'], items = [...box.querySelectorAll('.pf-l>li')], pics = [...box.querySelectorAll('.pf-r>.pf-s')], rows = [...box.querySelectorAll('details')];
   const show = k => {
     items.forEach((li, i) => { li.classList.toggle('on', i === k); li.querySelector('button').setAttribute('aria-expanded', String(i === k)); });
