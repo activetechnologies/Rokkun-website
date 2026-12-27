@@ -216,7 +216,8 @@ test.describe('on a long page', () => {
     await row.evaluate((e) => e.scrollBy({ left: e.clientWidth * 0.8, behavior: 'instant' }));
     await expect.poll(async () => (await from())[1]).toBe(0);
     expect((await field.boundingBox())!.y).toBe(top);
-    expect(await line.evaluate((e) => Math.round((e.firstElementChild!.getBoundingClientRect().left - e.getBoundingClientRect().left) / e.clientWidth * 10)), 'the line follows').toBeGreaterThanOrEqual(3);
+    // the row tells of its scroll a frame later, or more on a slow machine
+    await expect.poll(() => line.evaluate((e) => Math.round((e.firstElementChild!.getBoundingClientRect().left - e.getBoundingClientRect().left) / e.clientWidth * 10)), 'the line follows').toBeGreaterThanOrEqual(3);
     // while the next one is typed its pages take the place of the cards, and an emptied field brings back the card they left
     await field.fill('four'); await expect(page.locator('.nxp-r a b')).toHaveText(['Industries']); await expect(cards).toHaveCount(0);
     await field.fill(''); await expect.poll(async () => (await from())[1]).toBe(0);
