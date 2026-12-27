@@ -63,3 +63,10 @@ for (const [name, width, height] of [['phone', 390, 844], ['tablet', 768, 1024]]
     });
   });
 }
+
+test('AI strategy on a phone: all five leaders stand in the row', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/ai-transformation/ai-strategy');
+  const row = page.locator('.ph-ld > .pk-ts');
+  expect(await row.evaluate((x) => x.scrollWidth - x.clientWidth)).toBeLessThanOrEqual(0);
+});

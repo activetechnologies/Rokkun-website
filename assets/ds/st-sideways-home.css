@@ -11,8 +11,8 @@ html .B>section:is(.ent,.why,.ins,.sta,.cs) .lead{max-width:none;margin-top:12px
 html .B :is(.why,.cs,.ins) h2{margin-top:12px!important}
 html .B :is(.why,.cs,.ins) .k{margin:0!important}
 /* Get in touch stands in the header, where there is room, so nothing floats over the page */
-html body:not(#_) .qt:not(#_):not(#_){position:fixed;top:6px;bottom:auto;left:auto;right:calc(var(--side) + 100px);z-index:1001;width:auto;height:40px;margin:0;padding:0;gap:8px;border:0;box-shadow:none!important;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none!important;translate:none;transition:opacity .3s,visibility 0s .3s;opacity:0}
-html body:not(#_) .qt.on:not(#_):not(#_){opacity:1;transition-delay:0s}
+html body:not(#_) a.qt:not(#_):not(#_){position:fixed;top:6px;bottom:auto;left:auto;right:calc(var(--side) + 100px);z-index:1001;width:auto;height:40px;margin:0;padding:0;gap:8px;border:0;box-shadow:none!important;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none!important;translate:none;transition:opacity .3s,visibility 0s .3s;opacity:0}
+html body:not(#_) a.qt.on:not(#_):not(#_){opacity:1;transition-delay:0s}
 
 /* ---------------- the banner: one screen, with its button and the rating ---------------- */
 html body main.B:not(#_) #hx{min-height:100vh!important;min-height:100svh!important;padding-block:60px 12px!important}
