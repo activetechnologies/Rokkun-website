@@ -11,6 +11,7 @@ import { guide as maintenance } from './predictive-maintenance-in-manufacturing'
 import { guide as factory } from './ai-in-manufacturing';
 import { guide as agents } from './ai-agents-for-business';
 import { guide as rag } from './rag-vs-fine-tuning';
+import { guide as cameras } from './ai-for-existing-cctv-cameras';
 import { guide as fde } from './forward-deployed-engineer';
 
 export const guides: Record<string, GuideContent> = {
@@ -25,6 +26,7 @@ export const guides: Record<string, GuideContent> = {
   'ai-in-manufacturing': factory,
   'ai-agents-for-business': agents,
   'rag-vs-fine-tuning': rag,
+  'ai-for-existing-cctv-cameras': cameras,
   'forward-deployed-engineer': fde,
 };
 
@@ -77,6 +79,7 @@ export const overview = {
     { slug: 'ai-consulting-australia', topic: 'business', country: 'au', peek: 'price', title: 'AI consulting for mid-sized companies in Australia', text: 'Prices in Australian dollars, the new privacy rule, and how to choose a consultant.', has: 'Payback calculator' },
     { slug: 'ai-consulting-uae-saudi-arabia-oman', topic: 'business', country: 'ae', peek: 'price', title: 'AI consulting in the UAE, Saudi Arabia and Oman', text: 'Prices in dirhams, where your data may go, and what differs between Dubai, Abu Dhabi, Riyadh and Muscat.', has: 'Payback calculator' },
     { slug: 'ai-in-manufacturing', topic: 'factory', country: 'in', peek: 'uses', title: 'AI in manufacturing', text: 'Eight uses, the data each one needs, prices, and how to choose the first.', has: 'First project check' },
+    { slug: 'ai-for-existing-cctv-cameras', topic: 'business', country: 'in', peek: 'uses', title: 'AI for the CCTV cameras you already have', text: 'What AI can see in restaurants, factories, shops and hospitals, what it costs, and how to respect privacy.', has: 'Camera check' },
     { slug: 'forward-deployed-engineer', topic: 'teams', country: 'in', peek: 'week', title: 'What does a forward deployed engineer do?', text: 'The role, salaries in India, and when a startup should hire one.', has: 'Founder’s check' },
   ] satisfies GuideCard[] as GuideCard[],
   enquiry: {

@@ -410,6 +410,7 @@ export const hospitality: IndustryContent = {
               label: 'Why it matters',
               text: 'At a US restaurant chain, meals took about 10% less time once guests could reorder drinks and pay on a tablet at the table, and spending per bill rose by about 1% ([INFORMS, 2019](https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/Tired-of-waiting-on-a-waiter-New-research-shows-adding-a-tabletop-device-can-improve-restaurant-service-and-revenue)).',
             },
+            more: { label: 'Read the guide: AI for the cameras you already have', route: 'guide-ai-for-existing-cctv-cameras' },
           },
           {
             name: 'Allergies and menu questions',

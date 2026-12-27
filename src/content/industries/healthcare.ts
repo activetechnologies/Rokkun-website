@@ -330,6 +330,22 @@ export const healthcare: IndustryContent = {
             },
           },
           {
+            name: 'After the visit',
+            headline: 'Ask how the patient is doing before they stop coming',
+            today: 'The doctor asks a patient to come back in a week. Nobody reminds them, so some treatments simply stop halfway. The clinic finds out months later, when the patient returns in a worse state.',
+            build: 'an AI agent that stays in touch on WhatsApp after every visit.',
+            steps: [
+              'Sends the plan in simple words, in the patient’s language',
+              'Asks after a few days how they feel, and passes worrying answers to a nurse',
+              'Books the next visit in your own system, and asks for feedback once treatment ends',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'WhatsApp, day 6',
+              messages: ['Hi Meera, how is the knee today?', 'Better, but still swollen', 'Thank you. Nurse Asha will call you at 11:00. Your check-up is on Friday at 10:00.'],
+            },
+          },
+          {
             name: 'Long-term conditions',
             headline: 'Call the right patients before they need emergency care',
             today: 'You look after thousands of people with diabetes or heart disease. Most are stable and some are quietly getting worse, but nobody has time to open every file to find them.',
@@ -373,6 +389,25 @@ export const healthcare: IndustryContent = {
                 { label: 'Bed 12', value: 'Staying, in treatment' },
               ],
             },
+          },
+          {
+            name: 'Waiting rooms',
+            headline: 'Open another desk before the queue reaches the door',
+            today: 'At half past nine the waiting room is full. One desk has twelve people in front of it, and the next one has two. The manager hears about it when a patient complains.',
+            build: 'AI that counts who is waiting, through the cameras you already have.',
+            steps: [
+              'Counts the people in each waiting area and measures how long the queue takes',
+              'Messages the manager when a queue passes your limit, and names the desk that is free',
+              'Shows the busy hours of each clinic. It counts people without recognising faces',
+            ],
+            sample: {
+              kind: 'bars',
+              title: 'Waiting now, 09:35',
+              values: [['Desk 1', 12], ['Desk 2', 2], ['Lab', 7], ['X-ray', 4]],
+              alt: 'People waiting at each desk, highest at desk 1 with 12',
+              rows: [{ label: 'Desk 1', value: 'Send people to desk 2', state: 'check' }],
+            },
+            more: { label: 'Read the guide: AI for the cameras you already have', route: 'guide-ai-for-existing-cctv-cameras' },
           },
           {
             name: 'Open nursing shifts',

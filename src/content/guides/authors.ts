@@ -21,6 +21,7 @@ export const authorOf: Record<string, Author> = {
   'guide-predictive-maintenance-in-manufacturing': sreeraj,
   'guide-ai-in-manufacturing': sreeraj,
   'guide-rag-vs-fine-tuning': sreeraj,
+  'guide-ai-for-existing-cctv-cameras': sreeraj,
   'guide-forward-deployed-engineer': sreeraj,
 };
 

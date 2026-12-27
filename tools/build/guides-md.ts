@@ -60,7 +60,7 @@ function body(b: Block, link: (id: string) => string): string[] {
 export function guideMarkdown(id: string, site: string): string {
   const slug = id.replace('guide-', ''), g = slug === 'digital-twin-cost' ? costGuide : guides[slug];
   if (!g) throw new Error(`${id}: no content for its markdown copy`);
-  const link = (to: string) => site + routeById(to).path;
+  const link = (to: string) => { const [route, hash] = to.split('#'); return site + routeById(route).path + (hash ? `#${hash}` : ''); };
   return [
     `# ${g.hero.title}`,
     `> ${g.meta.description}`,

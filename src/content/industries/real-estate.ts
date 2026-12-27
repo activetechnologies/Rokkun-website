@@ -413,6 +413,27 @@ export const realEstate: IndustryContent = {
             },
           },
           {
+            name: 'Shared areas',
+            headline: 'Clear the fire exit in minutes, on any day of the year',
+            today: 'A delivery blocks the fire exit, a van stands in the loading bay all morning, and visitors circle for a parking space. Security watches forty pictures on one screen and can’t follow them all.',
+            build: 'AI that watches exits, bays and parking through your cameras.',
+            steps: [
+              'Notices when an exit is blocked, a bay is taken too long or the parking is full',
+              'Messages the person on duty, with a picture and the place',
+              'Lists where it happens most, so you can change the layout or the rules',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Tower A, 11:20',
+              rows: [
+                { label: 'Fire exit, level 0', value: 'Blocked 6 minutes', state: 'check' },
+                { label: 'Loading bay 2', value: 'Van, 50 minutes', state: 'check' },
+                { label: 'Visitor parking', value: '14 spaces free', state: 'ok' },
+              ],
+            },
+            more: { label: 'Read the guide: AI for the cameras you already have', route: 'guide-ai-for-existing-cctv-cameras' },
+          },
+          {
             name: 'Reading leases',
             headline: 'Never miss a break date again',
             today: 'You own forty buildings with six hundred leases, some of them scanned and changed three times. A tenant’s right to leave was in the second change, and nobody saw it until the letter arrived.',

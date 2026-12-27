@@ -73,6 +73,7 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 - [AI in manufacturing](https://rokkun.io/insights/guides/ai-in-manufacturing.md): Eight uses, the data each one needs, prices in India, and a check for a first project.
 - [AI agents for business](https://rokkun.io/insights/guides/ai-agents-for-business.md): Agent or chatbot, six uses, why agents fail, prices in India, and a payback calculator.
 - [RAG or fine-tuning](https://rokkun.io/insights/guides/rag-vs-fine-tuning.md): Which problem each one solves, prices in India, and a check whether your documents are ready.
+- [AI for the CCTV cameras you already have](https://rokkun.io/insights/guides/ai-for-existing-cctv-cameras.md): What AI can notice through ordinary cameras, prices in India, privacy rules, and a check of your own cameras.
 - [What does a forward deployed engineer do?](https://rokkun.io/insights/guides/forward-deployed-engineer.md): The role compared with others, salaries in India, and a check for founders.
 
 ## Case studies and white papers
