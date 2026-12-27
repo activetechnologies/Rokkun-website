@@ -354,6 +354,14 @@ test.describe('the server behind it', () => {
     const r = await guide(COST);
     expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.'); expect(['guide-ai-agents-for-business', 'guide-ai-implementation-cost-india']).toContain(r.ids[0]);
   });
+  test('one line with the prices of two sections stays, and our own test questions hear why there is none', async () => {
+    from('One task, one system', '₹3 lakh to ₹8 lakh for one task; our fixed-cost projects start at ₹9.3 lakh.');
+    const both = await guide(COST);
+    expect(both.body.answer).toContain('₹9.3 lakh'); expect(both.ids).toEqual(['guide-ai-agents-for-business']);
+    from('One task, one system', '₹77 lakh for one task.');
+    expect((await guide(COST, { check: true })).body).toMatchObject({ answer: '', why: 'a number that stands in no section: ₹77lakh' });
+    expect((await guide(COST)).body).not.toHaveProperty('why');
+  });
   test('a source that was never sent is dropped', async () => {
     claude({ asks: 'question', answer: 'Yes.', sources: [99, 'x'] });
     expect((await guide('do you build satellites')).ids).toEqual([]);
