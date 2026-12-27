@@ -1,0 +1,212 @@
+/* The MOVE pages on a phone held sideways (docs/STYLE.md, "Phones held sideways"). Only Sideways.tsx links it, for a low, wide phone screen, so no rule here reaches another screen.
+   The side, the colours, the header and the footer: st-sideways.css. Markup: src/components/phone/kit.tsx, the same as upright. Script: st-sideways-move.js.
+   A section is a headline across the page and one working part under it, which fits the 290px under the header. Each has a form of its own. --k: the open choice (st-phone.js; it follows the finger) */
+html .pk-m .pk-w{padding-block:64px}
+html .pk-m .pk-hd{max-width:none;margin-bottom:32px}
+html .pk-m h2{font-size:32px}
+html .pk-m .pk-hd .st-lead{margin-top:12px;line-height:1.45}
+/* all choices are in view and a swipe goes on, so no button repeats the next one */
+html .pk-m .pk-w>.pk-dk>.pk-nb{display:none}
+html .pk-m .pk-p h3{font-size:24px}
+@keyframes sw-in{from{opacity:0;transform:translate3d(24px,0,0)}}
+
+/* ---------------- the banner: one screen, with its button ---------------- */
+html .pk-m .pk-hero{margin-top:-52px;min-height:100vh;min-height:100svh}
+html .pk-m .pk-hx{padding-block:56px 12px}
+html .pk-m .pk-hx>:is(h1,.st-lead){max-width:none}
+html .pk-m .pk-hx h1:not(#_){max-width:11em;margin-top:8px;font-size:clamp(44px,14.5vh,60px)}
+html .pk-m .pk-hx .st-lead{margin-top:12px;line-height:1.4}
+html .pk-m .pk-hx .btn{margin-top:clamp(12px,5vh,24px)}
+
+/* ---------------- Chapters and Get in touch stand in the header, where there is room; the next page comes out under it ---------------- */
+html .pk-m .pk-dock{top:6px;bottom:auto;left:auto;right:calc(var(--side) + 100px);z-index:1001;width:auto;height:40px;margin:0;padding:0;gap:20px;background:none;box-shadow:none;transform:none;opacity:0;transition:opacity .3s,visibility 0s .3s}
+html .pk-m .pk-dock.on{opacity:1;transition-delay:0s}
+html .pk-m .pk-dc{min-height:40px;gap:8px}
+html .pk-m .pk-dn,html .pk-m .pk-dn svg{width:36px;height:36px}
+html .pk-m .pk-dock .btn{height:40px;gap:12px;padding:0 4px 0 16px}
+html .pk-m .pk-dock .btn i{width:32px;height:32px}
+html .pk-m .nxp{position:fixed;inset:52px 0 auto;clip-path:inset(0 0 -40px)}
+html .pk-m .nxp>div{padding-inline:var(--side);box-shadow:0 1px var(--ln),0 12px 24px rgba(23,44,80,.08);transform:translate3d(0,calc(-100% - 2px),0)}
+html .pk-m .nxp.on>div{transform:none}
+html body .pk-m .nxp :is(a,button):not(#_):not(#_){min-height:36px;padding:0;border-bottom:0}
+html body .pk-m .nxp .nxp-w>span:not(#_):not(#_){display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+html body .pk-m .nxp i:not(#_):not(#_){width:24px;height:24px}
+html body .pk-m .nxp .nxp-m:not(#_):not(#_){margin-left:16px;padding-left:16px}
+
+/* ---------------- figures: a reel. The chosen number stands large, the others wait above and below it ---------------- */
+html .pk-m .figures{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:236px;overflow:hidden}
+html .pk-m .figures>.pk-ts{display:block;overflow:hidden;background:var(--B);box-shadow:none}
+html .pk-m .figures>.pk-ts::before{display:none}
+html .pk-m .figures .pk-t{position:absolute;inset:58px 0 auto;height:120px;min-height:0;padding:0 0 0 24px;font-size:112px;line-height:120px;letter-spacing:-.05em;color:#fff;opacity:.3;transform:translate3d(0,calc((var(--i) - var(--k))*128px),0);transition:transform .6s var(--E),opacity .4s}
+html .pk-m .figures .pk-t[aria-current=true]:not(#_){color:#fff;opacity:1}
+html .pk-m :is(.pk-t,.pk-cs li):nth-child(1){--i:0}html .pk-m :is(.pk-t,.pk-cs li):nth-child(2){--i:1}html .pk-m :is(.pk-t,.pk-cs li):nth-child(3){--i:2}html .pk-m :is(.pk-t,.pk-cs li):nth-child(4){--i:3}html .pk-m .pk-t:nth-child(5){--i:4}
+html .pk-m .drag>.pk-ts .pk-t{transition:none}
+html .pk-m .figures .pk-p{padding:24px 28px 20px}
+html .pk-m .figures .ph-of+h3{margin-top:12px}
+html .pk-m .figures .pk-p h3+p{margin-top:8px}
+html .pk-m .figures .ph-fx{padding-top:8px}
+
+/* ---------------- Where leaders start: three voices beside each other. The chosen one turns blue and opens onto its answer ---------------- */
+html .pk-m .ph-st>.pk-ts{display:grid}
+html .pk-m .ph-st>.pk-ts::before{display:block;inset:0;background:linear-gradient(112deg,#143DB2,#386AF8) 0 0/calc(100%/var(--n)) 100% repeat-x}
+html .pk-m .ph-st .pk-t.pk-t{align-items:flex-start;min-height:84px!important;padding:16px 20px;border:0;background:none;font-size:18px!important;line-height:1.3!important;color:var(--ink)}
+html .pk-m .ph-st .pk-t+.pk-t::before{content:"";position:absolute;inset:16px auto 16px 0;width:1px;background:var(--ln)}
+html .pk-m .ph-st .pk-t.pk-t[aria-current=true]{background:none;color:#fff}
+html .pk-m .ph-st .pk-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;gap:0 32px;padding:18px 20px 16px}
+html .pk-m .ph-st .pk-p>p{grid-area:1/1/4/2}
+html .pk-m .ph-st .pk-out{display:contents}
+html .pk-m .ph-st .pk-out>*{grid-column:2}
+html .pk-m .ph-st .pk-out>.ph-4{grid-column:1/-1;margin-top:16px}
+html .pk-m .ph-st .pk-p.on .pk-out>*{animation:sw-in .56s var(--E) .12s backwards}
+html .pk-m .ph-st .pk-p h3{margin-top:2px;font-size:20px}
+html .pk-m .ph-st .pk-p .ph-d{margin-top:2px;font-size:14px}
+
+/* ---------------- MOVE: four sheets side by side, as on the homepage. The letters lie on the sheets; choosing one slides them over each other ---------------- */
+html .pk-m .letters{--sh:88px;container-type:inline-size;height:236px;overflow:hidden}
+html .pk-m .letters>.pk-ts{display:block;height:100%;box-shadow:none}
+html .pk-m .letters>.pk-ts::before{display:none}
+html .pk-m .letters .pk-t{position:absolute;inset:0 auto 0 0;width:calc(100% - 3*var(--sh));padding:0 0 18px 16px;display:flex;align-items:flex-end;font-size:14px;color:var(--ink);background:var(--t1);transform:translate3d(calc(100cqw - (4 - var(--i))*var(--sh)),0,0);transition:transform .7s var(--E)}
+html .pk-m .letters .pk-t:nth-child(2){background:var(--t2)}html .pk-m .letters .pk-t:nth-child(3){background:var(--t3)}html .pk-m .letters .pk-t:nth-child(4){background:var(--t4)}
+html .pk-m .letters .pk-t:is(:first-child,.done,[aria-current=true]){transform:translate3d(calc(var(--i)*var(--sh)),0,0)}
+/* drawn large and made smaller, so that the open letter is always sharp */
+html .pk-m .letters .pk-lt{position:absolute;top:18px;left:16px;margin:0;font-size:140px;color:#7FA6FB;line-height:1;transform-origin:0 0;transform:scale(.34);transition:transform .7s var(--E)}
+html .pk-m .letters .pk-t[aria-current=true] .pk-lt{transform:none}
+html .pk-m .letters>.pk-ps{position:absolute;inset:0 calc((3 - var(--at,0))*var(--sh)) 0 calc(var(--at,0)*var(--sh) + 164px);pointer-events:none}
+html .pk-m .letters>.pk-ps a{pointer-events:auto}
+html .pk-m .letters[data-step="1"]{--at:1}html .pk-m .letters[data-step="2"]{--at:2}html .pk-m .letters[data-step="3"]{--at:3}
+html .pk-m .letters .pk-p{padding:24px 24px 18px 0;background:none}
+html .pk-m .letters .pk-p.on{animation:sw-in .6s var(--E) .16s backwards}
+
+/* ---------------- The engagement: four questions stand beside each other on the one thing they lead to ---------------- */
+html .pk-m .ph-by{padding:0 0 24px;border:0}
+html .pk-m .pk-qs{margin:0;padding:0;background:none}
+html .pk-m .pk-qs ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+html .pk-m .pk-qs li{flex-direction:column;gap:12px;padding:16px;border:0;background:var(--pale);font-size:16px;line-height:1.4}
+html .pk-m .pk-qs li small{font:500 24px/1 var(--sg)}
+html .pk-m .pk-qs>p:last-child{margin-top:8px;padding:16px;background:var(--B);color:#fff}
+html .pk-m .pk-qs>p:last-child b{color:#fff}
+html .pk-m .pk-rs .pk-ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+html .pk-m .pk-rs .pk-ul>li{border:0}
+
+/* ---------------- Inside Measure: the names are a headline, and one white card holds the sample beside the words ---------------- */
+html .pk-m .names:not(#_){background:none;box-shadow:none;outline:0}
+html .pk-m .names>.pk-ts{display:flex;gap:24px;margin-bottom:8px;border:0}
+html .pk-m .names>.pk-ts::before{display:none}
+html .pk-m .names .pk-t{min-height:40px;font-size:26px;letter-spacing:-.03em}
+html .pk-m .names .pk-t::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--G);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
+html .pk-m .names .pk-t[aria-current=true]::after{transform:none}
+html .pk-m .names>.pk-ps{background:var(--card);outline:1px solid var(--ln);outline-offset:-1px}
+html .pk-m .names .pk-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:0 24px;min-height:0;padding:0 24px 0 0}
+html .pk-m .names .ph-sm{grid-area:1/1/4/2;min-height:0;margin:0;padding:10px 20px;border:0;border-right:1px solid var(--ln)}
+html .pk-m .names :is(.ph-sm,.pk-cap){font-size:12px}
+html .pk-m .names .pk-cap{white-space:nowrap;letter-spacing:-.01em}
+html .pk-m .names .ph-sm>:is(ul,ol){margin-top:4px}
+html .pk-m .names .ph-sm>ul>li{min-height:28px}
+html .pk-m .names .ph-sm>.op>li{grid-template-columns:auto 54px minmax(0,1fr);gap:0 8px}
+html .pk-m .names .ph-sm>.op>li>:first-child{width:7em;white-space:nowrap}
+html .pk-m .names .ph-sm .rk>li>i{width:36%}
+html .pk-m .names .ph-sm>p{padding-top:6px}
+html .pk-m .names .pk-p>:is(h3,p,.pk-out){grid-column:2}
+html .pk-m .names .pk-p h3{margin-top:14px;font-size:20px}
+html .pk-m .names .pk-p h3+p{margin-top:6px;font-size:15px;line-height:1.4}
+html .pk-m .names .pk-out{align-self:end;padding:6px 0 12px}
+html .pk-m .names .pk-out p:last-child{margin-top:2px;font-size:15px;line-height:1.4}
+
+/* ---------------- What we do: one large sheet and two small ones. The chosen sheet trades places with the large one, as on the homepage ---------------- */
+html .pk-m .pk-sh.set{--g:8px;container-type:inline-size;height:260px!important;overflow:visible;box-shadow:none}
+html .pk-m .set>.pk-s{inset:auto;top:0;left:calc(66.666% + var(--g)/2);z-index:1;width:calc(33.334% - var(--g)/2);height:calc(50% - var(--g)/2)!important;overflow:hidden;transform:none;transition:left .55s cubic-bezier(.6,0,.12,1),width .55s cubic-bezier(.6,0,.12,1),top .5s cubic-bezier(.6,0,.12,1) .12s,height .5s cubic-bezier(.6,0,.12,1) .12s}
+html .pk-m .set>.pk-s:nth-child(2 of :not(.on)){top:calc(50% + var(--g)/2)}
+html .pk-m .set>.pk-s.on{left:0;top:0;z-index:2;width:calc(66.666% - var(--g)/2);height:100%!important;box-shadow:var(--lift)}
+html .pk-m .set .pk-sn button{min-height:56px;padding:0 20px;font-size:20px}
+html .pk-m .set .on .pk-sn button{min-height:48px;padding-top:8px;font-size:16px;letter-spacing:-.01em;color:var(--acc)}
+html .pk-m .set .pk-sb{width:calc(66.666cqw - var(--g)/2);height:212px;min-height:0!important}
+html .pk-m .set .pk-sc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;gap:0 32px;height:100%;padding:0 20px 16px}
+html .pk-m .set .pk-sc>:is(h4,p,.pk-dk,.pk-ch){grid-column:1/-1}
+html .pk-m .set .pk-sc h4{font-size:24px}
+html .pk-m .set .pk-sc h4+p{margin-top:8px}
+html .pk-m .set .pk-sc .pk-dr{margin:0;border:0}
+html .pk-m .set .pk-sc .pk-dr>div{border:0}
+html .pk-m .set .pk-sc .pk-do{min-height:44px;padding:0;gap:12px;font:500 16px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:var(--acc)}
+html .pk-m .set .pk-sc>.pk-go{align-self:center;margin:0}
+
+/* ---------------- Defined outcomes: one answer, large, over the row of people it is for ---------------- */
+html .pk-m .ph-ld{display:flex;flex-direction:column-reverse;background:var(--t1)}
+html .pk-m .ph-ld>.pk-ts{display:grid;gap:0;padding:0;overflow:hidden;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--ln)}
+html .pk-m .ph-ld>.pk-ts::before{display:block;background:linear-gradient(112deg,#143DB2,#386AF8) 0 0/calc(100%/var(--n)) 100% repeat-x}
+html .pk-m .ph-ld .pk-t{min-height:56px;text-align:center;font:500 18px/1.2 var(--sg);letter-spacing:-.02em}
+html .pk-m .ph-ld .pk-t::after{display:none}
+html .pk-m .ph-ld .pk-t+.pk-t{border-left:1px solid var(--ln)}
+html .pk-m .ph-ld .pk-t[aria-current=true]{color:#fff}
+html .pk-m .ph-ld .pk-p{min-height:132px;padding:20px 24px}
+html .pk-m .ph-ld .pk-p h3{max-width:26em;font-size:28px}
+
+/* ---------------- White paper: the words and the picture side by side ---------------- */
+html .pk-m #paper .stp{grid-template-columns:minmax(0,3fr) minmax(0,2fr);height:256px}
+html .pk-m #paper .stp-a{order:0;height:auto}
+html .pk-m #paper .stp-t{padding:18px 24px 16px}
+html .pk-m #paper .stp-t>b{max-width:none;margin-top:4px;font-size:24px}
+html .pk-m #paper .stp-s{margin-top:8px}
+html .pk-m #paper .stp-l{padding-top:8px}
+
+/* ---------------- Why Rokkun: words only, the same part as on the homepage. One blue shape holds the chosen point and its sentence ---------------- */
+html .pk-m .pk-cs{--l:46%;margin:0}
+html .pk-m .pk-cs>p{display:none}
+html .pk-m .pk-cs ul{--k:0;position:relative;display:block;height:236px;padding:0;overflow:hidden;background:var(--card);touch-action:pan-y pinch-zoom}
+html .pk-m .pk-cs ul::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#143DB2,#386AF8);clip-path:polygon(0 calc(var(--k)*25%),var(--l) calc(var(--k)*25%),var(--l) 0,100% 0,100% 100%,var(--l) 100%,var(--l) calc(var(--k)*25% + 25%),0 calc(var(--k)*25% + 25%));transition:clip-path .6s var(--E)}
+html .pk-m .pk-cs li{position:static;padding:0;background:none;outline:0}
+html .pk-m .pk-cs li+li::after{content:"";position:absolute;top:calc(var(--i)*25%);left:0;width:var(--l);height:1px;background:var(--ln);transition:opacity .3s}
+html .pk-m .pk-cs li:is(.pick,.pick+li)::after{opacity:0}
+html .pk-m .pk-cs h3{position:absolute;top:calc(var(--i)*25%);left:0;display:flex;align-items:center;width:var(--l);height:25%;padding:0 20px;font-size:18px;line-height:1.2;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
+html .pk-m .pk-cs h3:focus-visible{outline:2px solid #FFC44D;outline-offset:-4px}
+html .pk-m .pk-cs .pick h3{color:#fff}
+html .pk-m .pk-cs li p{position:absolute;inset:0 0 0 var(--l);display:flex;align-items:center;margin:0;padding:16px 28px;font:500 20px/1.35 var(--sg);letter-spacing:-.02em;color:#fff;visibility:hidden;opacity:0;transform:translate3d(0,20px,0);transition:opacity .15s,visibility 0s .15s,transform 0s .15s}
+html .pk-m .pk-cs .pick p{visibility:inherit;opacity:1;transform:none;transition:opacity .45s .18s,visibility 0s .15s,transform .7s var(--E) .15s}
+html .pk-m .pk-fx.pk-fx{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);margin-top:24px}
+html .pk-m .pk-fx .wide.wide{grid-column:auto;padding-left:16px}
+html .pk-m .pk-fx li{padding-block:16px}
+
+/* ---------------- Questions: both lists stand open beside each other ---------------- */
+html body .pk-m .faq:not(#_) .faq-w{padding-inline:var(--side)}
+html body .pk-m .faq:not(#_) .faq-h h2{font-size:32px}
+html body .pk-m .faq:not(#_) .faq-t{padding:0;background:none}
+html body .pk-m .faq:not(#_) .faq-t::before{display:none}
+html body .pk-m .faq:not(#_) .faq-t button{min-height:0;padding:20px 24px 0;font:500 20px/1.3 var(--sg);letter-spacing:-.02em;color:var(--ink);text-align:left;pointer-events:none}
+html body .pk-m .faq:not(#_) .faq-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:4px 0 12px}
+html body .pk-m .faq:not(#_) .faq-p>div:not(#_){display:block;grid-area:auto;padding:0 24px;visibility:inherit;opacity:1}
+
+/* ---------------- drawers use the width ---------------- */
+html .pk-pop .rk-pop-p{max-height:calc(100dvh - 24px)}
+
+/* ---------------- narrow phones: measured on the section itself, because the camera's strip takes a different part of every phone ---------------- */
+html .pk-m :is(#gap,#start,#move,#method,#rokkun,#engagement)>.pk-w{container-type:inline-size}
+@container (max-width:750px){
+html .pk-m .letters{--sh:72px}
+html .pk-m .letters .pk-t{padding-left:12px;font-size:13px}
+html .pk-m .letters .pk-lt{left:12px;font-size:112px}
+html .pk-m .letters>.pk-ps{left:calc(var(--at,0)*var(--sh) + 132px)}
+html .pk-m .letters .pk-p{padding-right:16px}
+html .pk-m .letters .pk-p h3{font-size:22px}
+html .pk-m .figures .pk-t{font-size:100px}
+html .pk-m .figures{grid-template-columns:minmax(0,3fr) minmax(0,5fr)}
+html .pk-m .figures .pk-p{padding:16px 20px 14px}
+html .pk-m .figures .pk-p h3+p,html .pk-m .ph-st .pk-p>p{font-size:15px;line-height:1.45}
+html .pk-m .ph-st .pk-t.pk-t{min-height:76px!important;padding:14px 16px;font-size:17px!important}
+html .pk-m .ph-st .pk-p{column-gap:24px;padding:14px 16px 12px}
+html .pk-m .ph-st .pk-out>.ph-4{margin-top:12px}
+html .pk-m .names .pk-p{grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:0 16px;padding-right:16px}
+html .pk-m .names .ph-sm{padding:8px 16px}
+html .pk-m .names .ph-sm>ul>li{min-height:26px}
+html .pk-m .names .pk-p :is(h3+p,.pk-out p:last-child){font-size:14px}
+html .pk-m .set .pk-sn button{padding-inline:16px;font-size:18px}
+html .pk-m .set .on .pk-sn button{font-size:16px}
+html .pk-m .set .pk-sc{gap:0 20px;padding-inline:16px}
+html .pk-m .set .pk-sc h4{font-size:22px}
+html .pk-m .set .pk-sc h4+p{margin-top:6px;font-size:15px;line-height:1.4}
+html .pk-m .set .pk-sc :is(.pk-go,.pk-do){font-size:14px;white-space:nowrap}
+html .pk-m .pk-qs li{padding:12px}
+html .pk-m .pk-qs li,html .pk-m .pk-qs>p:last-child{font-size:14px}
+html .pk-m .pk-cs h3{padding-inline:16px}
+html .pk-m .pk-cs li p{padding-inline:20px;font-size:18px}
+html .pk-m .pk-fx .wide b{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){html .pk-m .on,html .pk-m .on *{animation:none!important}}
