@@ -416,9 +416,9 @@ A double tap and a tap into a form field no longer zoom the page: form fields ar
 
 ## Phones held sideways
 
-A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The other pages follow once Akshay has approved it.
+A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The MOVE pages follow, AI strategy first; then the other pages.
 
-- **Files of its own, never the main ones.** `ds/st-sideways-home.css` and `ds/st-sideways-home.js`, loaded by `Sideways.tsx`. The stylesheet applies to that screen only, the script is fetched only when the phone is held that way. No other file gets a rule for this screen, and these two never change another one.
+- **Files of its own, never the main ones.** `ds/st-sideways.css` and `.js` for the side, the header and the footer of every such page; `ds/st-sideways-home` and `ds/st-sideways-move` for the page's own parts. `Sideways.tsx` loads them. The stylesheets apply to that screen only, the scripts are fetched only when the phone is held that way. No other file gets a rule for this screen, and these never change another one.
 - **The upright phone page is the model,** with its pictures, swipes and movement (Akshay, 26 Dec 2026, on the first version made of rows of tabs: "your ui components are repetitive and basic"). What a section can do upright, it can do sideways.
 - **A headline across the page, then one working part** under it that fits one screen. **Every section has a form of its own;** no two sections use the same one:
   - For enterprises: M, O, V and E are four sheets side by side. The open one is wide, with its letter large; a tap or a swipe slides the sheets over each other.
@@ -426,12 +426,21 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - Why Rokkun: words only, no graphics (Akshay, 26 Dec 2026). All four points stand on the left, the sentence of the chosen one large on the right. One blue shape holds both; a tap or a swipe slides its arm to another point.
   - Case studies: one picture, whole, beside its story, the choices under both. Never cards that scroll sideways.
   - Insights: three papers beside each other.
+- **The parts of the MOVE pages** (the markup is the upright one, `phone/kit.tsx`):
+  - Figures: a reel. The chosen number stands large on blue, the others wait above and below it.
+  - Where leaders start: three voices beside each other; the chosen one turns blue and opens onto its answer.
+  - MOVE steps: the four sheets of the homepage. What we do: the large sheet and two small ones that trade places. Why Rokkun: the blue shape of the homepage.
+  - The engagement: four questions side by side, standing on the one thing they lead to.
+  - Phases: the names as a headline, the sample beside the words on one card.
+  - What each leader gets: one large answer over the row of people. Questions: the two lists of who we fit stand open beside each other.
+  - No button names the next choice, because all choices are in view and a swipe goes on.
+  - Chapters and Get in touch stand in the header. The next page comes out under the header as one thin row.
 - **A headline never stands in a narrow column.** It takes two lines at most.
 - **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
 - **The side is 20px,** or the camera's edge when the page runs under it. Chrome on an iPhone keeps that strip free itself; the strip takes the colour of the section in view.
 - The dark theme does not read this stylesheet: its colours stand at the top of the file, light and dark.
 
-`tests/sideways.spec.ts` measures this at the sizes of real phones, with movement on, also after a turn, and checks that no other screen uses the two files.
+`tests/sideways.spec.ts` measures this at the sizes of real phones, with movement on, also after a turn, and checks that no other screen uses these files.
 
 ## The inner page, section by section
 
