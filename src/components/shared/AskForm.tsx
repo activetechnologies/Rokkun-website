@@ -11,7 +11,7 @@ export const fromPage = (title: string) => w.fromPage.replace('{title}', title);
 
 export default function AskForm({ question, example }: { question: string; example: string }) {
   return (
-    <div className="gd-enq-f" data-glide="">
+    <div className="gd-enq-f">
       <form data-step="1" noValidate aria-labelledby="gdEnqT">
         <label htmlFor="gdMsg">{question}</label>
         <textarea id="gdMsg" name="message" rows={4} maxLength={3000} placeholder={example} aria-describedby="gdErr1" />
@@ -19,7 +19,7 @@ export default function AskForm({ question, example }: { question: string; examp
         <p className="gd-err" id="gdErr1" role="alert" />
         <div className="gd-go" data-go=""><button type="submit" className="btn"><span className="btn-lb">{w.next}</span><Arrow /></button></div>
       </form>
-      <form data-step="2" noValidate aria-labelledby="gdEnqT" hidden>
+      <form data-step="2" tabIndex={-1} noValidate aria-labelledby="gdEnqT" hidden>
         <div className="gd-read">
           <p className="gd-l" data-ai={w.summary} data-own={w.yours}>{w.yours}</p>
           <p data-e="summary" />

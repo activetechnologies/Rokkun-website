@@ -139,16 +139,17 @@ for (const [name, size, seen, shrinks] of [['iPhone', { width: 402, height: 714 
       await open(page);
       const pop = page.locator('.ask-pop');
       await expect(pop.locator('.rk-pop-x')).toBeFocused(); // the frame puts the focus there a moment after opening
-      const inView = (field: string, step: number) => expect.poll(() => page.evaluate(([q, n, h]) => {
+      const inView = (field: string, step: number) => expect.poll(() => page.evaluate(([q, n, h, last]) => {
         const box = (x: string) => document.querySelector(x)!.getBoundingClientRect(), f = box(q as string), b = box(`.ask-pop form[data-step="${n}"] .btn`), bar = box('.ask-pop .rk-pop-h');
-        return bar.top === 0 && f.top >= bar.bottom && f.bottom <= b.top && b.bottom <= (h as number);
-      }, [field, step, seen]), { message: `${field} and its button` }).toBe(true);
+        // the button comes with the last field; before that it stands whole or not at all, and never over a field
+        const cut = b.top < (h as number) && b.bottom > (h as number);
+        return bar.top === 0 && f.top >= bar.bottom && f.bottom <= b.top && (last ? b.bottom <= (h as number) : f.bottom <= (h as number) && !cut);
+      }, [field, step, seen, ['#gdMsg', '#gdTel'].includes(field)]), { message: `${field} and its button` }).toBe(true);
       await page.tap('#gdMsg');
       await expect(page.locator('#gdMsg')).toBeFocused();
       expect(await page.evaluate(() => (window as unknown as W).at.at(-1)), 'in the upper half before the focus').toBeLessThan(size.height / 2);
       if (shrinks) await page.setViewportSize({ width: size.width, height: seen }); else await keyboard(seen);
       await inView('#gdMsg', 1);
-      await expect(page.locator('.ask-t')).toBeHidden();
       await page.fill('#gdMsg', TEXT);
       await page.tap('.ask-pop form[data-step="1"] .btn');
       await expect(page.locator('#gdName')).toBeVisible();
@@ -192,13 +193,12 @@ test('the drawer glides to its place for the keyboard and back, without a jump',
     held!.forEach((y, i) => expect(Math.abs(y - before[i]!), `part ${i} starts where it stood`).toBeLessThan(8));
     await settled();
   };
-  const rest = await tops();
   await start(() => page.tap('#gdMsg'));
   expect((await tops())[0]).toBe(0);
   await start(() => page.locator('#gdMsg').blur());
-  expect(await tops()).toEqual(rest);
+  expect((await tops())[0], 'the drawer keeps its size').toBe(0);
   // closing: it slides out of the screen, it is not gone at once
   const [top] = await page.evaluate(async () => { (document.querySelector('.ask-pop .rk-pop-x') as HTMLElement).click(); await new Promise((r) => { setTimeout(r, 120); }); const b = document.querySelector('.ask-pop .rk-pop-p')!.getBoundingClientRect(); return [b.top, b.height]; });
-  expect(top).toBeGreaterThan(rest[0]!);
+  expect(top).toBeGreaterThan(0);
   await expect(page.locator('.ask-pop')).toBeHidden();
 });

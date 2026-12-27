@@ -34,11 +34,10 @@
  .rk-pop-f .btn{order:0;flex:1 1 100%;margin:0;justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){.rk-pop-p,.rk-pop.on .rk-pop-p,.rk-pop-s{transition:none}}
-/* A field is being filled in (st-type.js): the drawer fills the screen from the top, so that field and button stand above the keyboard, which covers --rk-kb */
-.rk-pop.keys:not(#_) .rk-pop-p{height:100%;max-height:none;border-radius:0}
-.rk-pop.keys:not(#_) .rk-pop-h{min-height:0;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:8px}
-.rk-pop.keys:not(#_) .rk-pop-x{margin-top:0;margin-bottom:0}
-.rk-pop.keys:not(#_) .rk-pop-b{margin-bottom:var(--rk-kb,45vh);padding-top:12px;padding-bottom:0}
-.rk-pop.keys:not(#_) [data-go]{position:sticky;bottom:0;z-index:1;margin-top:6px;padding:6px 0 12px;background:#fff}
-.rk-pop.keys:not(#_) [data-go] .btn:not(#_){margin:0}
+/* Someone fills in a field (st-type.js): from then on the drawer fills the screen until it is closed (.full), so nothing changes its size with the keyboard.
+   While the keyboard is open (.keys) there is only more room below, so that every field and the button can be scrolled above it */
+.rk-pop.full:not(#_) .rk-pop-p{height:100%;max-height:none;border-radius:0}
+.rk-pop.full:not(#_) .rk-pop-h{min-height:0;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:8px}
+.rk-pop.full:not(#_) .rk-pop-x{margin-top:0;margin-bottom:0}
+.rk-pop.keys:not(#_) .rk-pop-b{padding-bottom:56vh}
 .rk-pop.keys:not(#_) :is([data-nokeys],.rk-pop-f){display:none}

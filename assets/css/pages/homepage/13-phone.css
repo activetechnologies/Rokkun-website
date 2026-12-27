@@ -172,8 +172,6 @@ html .B section :is(h1,h2) .wd>span{display:inline-block;transform-origin:0 100%
 /* What follows the finger, in both directions. The browser runs these itself, without script. Where it cannot, the page simply stands still here.
    A timeline is named on the section, because parts that clip their content cannot measure the page's scroll */
 @media (max-width:640px) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-.hero{view-timeline:--hero block}
-.hero .w{animation:ph-leave linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
 .say{view-timeline:--say block}
 .say .s1 i{animation:ph-ink linear both;animation-timeline:--say;animation-range:cover calc(16% + var(--i,0)*1.15%) cover calc(25% + var(--i,0)*1.15%)}
 .say .cf{animation:ph-drift linear both;animation-timeline:--say;animation-range:cover 0% cover 100%}
@@ -190,7 +188,6 @@ html .B section :is(h1,h2) .wd>span{display:inline-block;transform-origin:0 100%
 .nx{view-timeline:--next block}
 .nxw{animation:ph-card linear both;animation-timeline:--next;animation-range:cover 0% cover 45%}
 }}
-@keyframes ph-leave{to{opacity:.1;transform:translate3d(0,120px,0)}}
 @keyframes ph-ink{from{opacity:.14;transform:translate3d(0,.28em,0)}}
 @keyframes ph-drift{from{transform:translate3d(0,-60px,0) scale(1.3)}to{transform:translate3d(0,60px,0) scale(1.3)}}
 @keyframes ph-rise{from{opacity:0;transform:translate3d(0,28px,0)}}

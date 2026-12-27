@@ -188,8 +188,6 @@ html body footer.fz:not(#_) .rf-legal{order:-1;gap:0 24px;width:100%}
 
 /* ---------------- what follows the finger while the page scrolls, as on the upright page (keyframes: 13-phone.css) ---------------- */
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-.hero{view-timeline:--hero block}
-.hero .w{animation:ph-leave linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
 .cs{view-timeline:--work block}
 .cs .cfm .fr{transform-origin:50% 0;animation:ph-grow linear both;animation-timeline:--work;animation-range:cover 10% cover 38%}
 }}
