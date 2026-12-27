@@ -66,7 +66,7 @@ test('a swipe opens the next sheet, trades the startup sheets and brings the nex
 });
 
 /* The sizes of a real phone: Chrome on an iPhone keeps the camera's strip free itself and shows 744 by 340 to 362, Safari the whole width, 402 high when its bars are hidden (Akshay's pictures, 26 Dec 2026). */
-for (const [name, path] of [['homepage', '/'], ['AI strategy', '/ai-transformation/ai-strategy']]) for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [667, 325]]) for (const turned of [false, true]) test(`${name} at ${width} by ${height}${turned ? ', turned while it is open' : ''}: no words overlap, nothing is cut at the edge, all cards are whole`, async ({ browser }) => {
+for (const [name, path] of [['homepage', '/'], ['AI strategy', '/ai-transformation/ai-strategy'], ['Prepare your data', '/ai-transformation/prepare-your-data-and-systems'], ['Put AI to work', '/ai-transformation/put-ai-to-work'], ['Run and scale', '/ai-transformation/run-and-scale']]) for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [667, 325]]) for (const turned of [false, true]) test(`${name} at ${width} by ${height}${turned ? ', turned while it is open' : ''}: no words overlap, nothing is cut at the edge, all cards are whole`, async ({ browser }) => {
   const size = { width, height };
   const context = await browser.newContext({ ...low, viewport: turned ? { width: 402, height: 714 } : size, screen: { width: 402, height: 874 } });
   const page = await context.newPage();
@@ -83,7 +83,7 @@ for (const [name, path] of [['homepage', '/'], ['AI strategy', '/ai-transformati
       const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
         const parent = node.parentElement!;
-        if (!node.textContent!.trim() || parent.closest('.vh,.figures>.pk-ts,[hidden],[inert],[aria-hidden=true],.pc,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (!node.textContent!.trim() || parent.closest('.vh,.pk-vh,.figures>.pk-ts,[hidden],[inert],[aria-hidden=true],.pc,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
         const range = document.createRange(); range.selectNodeContents(node);
         for (const box of range.getClientRects()) if (box.width > 2) words.push({ text: node.textContent!.trim().slice(0, 30), box, from: parent });
       }

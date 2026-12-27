@@ -433,6 +433,11 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - MOVE steps: the four sheets of the homepage. What we do: the large sheet and two small ones that trade places. Why Rokkun: the blue shape of the homepage.
   - The engagement: four questions side by side, standing on the one thing they lead to.
   - Phases: the names as a headline, the sample beside the words on one card.
+  - Signs to tick: the count on the left, the five signs on the right. What ready means: five large numbers, the evidence beside the words.
+  - A switch with a picture or a board (next use case, who runs it): the switch stands at the left, what it changes beside it. The demo and the first week live stand open beside each other, because both fit.
+  - Workflow steps and the trace: rows on the left, what the chosen row does on the right.
+  - Go live: the forty cases beside the words. The scorecard: five measures beside what must be true. The reviews: the map beside its list.
+  - The ONICX stack: each group is one band with its name on the left, so the whole stack is seen at once.
   - What each leader gets: one large answer over the row of people. Questions: the two lists of who we fit stand open beside each other.
   - No button names the next choice, because all choices are in view and a swipe goes on.
   - Chapters and Get in touch stand in the header. The next page comes out under the header as one thin row.

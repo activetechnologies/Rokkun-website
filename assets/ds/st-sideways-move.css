@@ -174,11 +174,183 @@ html body .pk-m .faq:not(#_) .faq-t button{min-height:0;padding:20px 24px 0;font
 html body .pk-m .faq:not(#_) .faq-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:4px 0 12px}
 html body .pk-m .faq:not(#_) .faq-p>div:not(#_){display:block;grid-area:auto;padding:0 24px;visibility:inherit;opacity:1}
 
+/* ---------------- What we do with two drawers, and the links under it ---------------- */
+html .pk-m .set .pk-do small{display:none}
+html .pk-m .set .pk-sc:has(.pk-dr+.pk-dr){grid-template-rows:auto 1fr auto auto}
+html .pk-m .ph-lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+html .pk-m .ph-lk>p{margin:0}
+html .pk-m .ph-lk>p:first-child:nth-last-child(3){grid-column:1/-1}
+
+/* ---------------- Prepare your data and systems ---------------- */
+/* signs to tick: the count stands beside the list */
+html .pk-m .ph-sg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-rows:repeat(5,48px)}
+html .pk-m .ph-sgh{grid-area:1/1/-1/2;display:flex;flex-direction:column;padding:20px 24px}
+html .pk-m .ph-sgh h3{min-height:0;font-size:22px}
+html .pk-m .ph-sgh>i{margin-top:auto}
+html .pk-m .ph-sg label{min-height:0;padding:0 20px;font-size:15px;line-height:1.3}
+/* what ready means: five large numbers, the evidence beside the words */
+html .pk-m .ph-rd>.pk-ts::before{background:linear-gradient(112deg,#143DB2,#386AF8) 0 0/calc(100%/var(--n)) 100% repeat-x}
+html .pk-m .ph-rd .pk-t{min-height:72px;font:500 32px/1 var(--sg);letter-spacing:-.03em}
+html .pk-m .ph-rd .pk-t[aria-current=true]{color:#fff}
+html .pk-m .ph-rd .pk-t[aria-current=true]>span{opacity:1;transform:none}
+html .pk-m .ph-rd .pk-t[aria-current=true]>.pk-tk{opacity:0}
+html .pk-m .ph-rd .pk-p{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto 1fr;gap:0 32px;padding:20px 24px}
+html .pk-m .ph-rd .pk-p>:is(h3,p){grid-column:1}
+html .pk-m .ph-rd .pk-p h3+p{margin-top:8px}
+html .pk-m .ph-rd .pk-out{grid-area:1/2/3/3;margin:0;padding:4px 0 0 24px;border-left:1px solid var(--ln)}
+/* your next use case: the switch stands beside the six parts it changes */
+html .pk-m .ph-sp{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 1fr auto}
+html .pk-m .ph-sp figure{display:contents}
+html .pk-m .ph-sp h3{padding:20px 16px 0 20px;font-size:22px}
+html .pk-m .ph-sp figcaption{padding:0 20px 16px}
+html .pk-m .ph-sp ul{grid-area:1/2/4/3;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:16px}
+html .pk-m .ph-sp li{min-height:92px}
+/* a switch that stands at the side: its choices lie under each other */
+html .pk-m :is(.ph-sp,.ph-who)>.pk-ts{grid-template-columns:none;align-self:start}
+html .pk-m :is(.ph-sp,.ph-who)>.pk-ts::before{width:auto;inset:6px 6px auto;height:calc((100% - 12px)/var(--n));transform:translate3d(0,calc(var(--k,0)*100%),0)}
+html .pk-m .seg>.pk-ts .pk-t{min-height:40px}
+/* how it runs: the names down the left */
+html .pk-m .side>.pk-ts .pk-t{min-height:58px;padding:8px 8px 8px 20px;font-size:18px}
+html .pk-m .side>.pk-ps>.pk-p{padding:20px 24px 16px}
+html .pk-m .side .ph-tag{position:absolute;top:20px;right:24px;margin:0}
+
+/* ---------------- Put AI to work ---------------- */
+/* why pilots stall: the demo and the first week stand beside each other, so nothing has to be chosen */
+html .pk-m .ph-dl>.pk-ts{padding:0;background:none;pointer-events:none}
+html .pk-m .ph-dl>.pk-ts::before{display:none}
+html .pk-m .ph-dl>.pk-ts .pk-t{min-height:0;padding:16px 24px 0;text-align:left;font:500 20px/1.25 var(--sg);letter-spacing:-.02em;color:var(--ink)}
+html .pk-m .ph-dl>.pk-ps{grid-template-columns:repeat(2,minmax(0,1fr))}
+html .pk-m .ph-dl .pk-p{grid-area:auto;padding:2px 24px 14px;visibility:inherit}
+html .pk-m .ph-dl .pk-p>*{transform:none}
+html .pk-m .ph-dl .pk-p+.pk-p{background:var(--t1)}
+html .pk-m .ph-dl .pk-t+.pk-t{background:var(--t1)}
+html .pk-m .ph-dl ul{margin-top:4px}
+html .pk-m .ph-dl li{min-height:32px;padding:4px 0;font-size:14px}
+html .pk-m .ph-dl .pk-out{padding-top:10px;font-size:14px}
+html .pk-m .pk-fx.ph-f2{grid-template-columns:repeat(2,minmax(0,1fr))}
+html .pk-m .ph-f2 li{display:flex;align-items:center;gap:16px}
+html .pk-m .ph-f2 em{margin:0}
+/* steps of a workflow: the rows, and beside them what the chosen one does */
+html .pk-m .ph-wf>.pk-ps>.pk-p{padding-top:12px}
+html .pk-m .ph-wf .pk-cap{padding-bottom:10px}
+html .pk-m .pk-p>.pk-dk.rows{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+html .pk-m .pk-p>.pk-dk.rows .pk-t{min-height:36px;padding-block:6px;font-size:15px}
+html .pk-m .pk-p>.pk-dk.rows .pk-t:last-child{border-bottom:0}
+html .pk-m .pk-p>.pk-dk.rows .pk-p{padding:16px 20px}
+/* go live: the forty cases beside the words */
+html .pk-m .ph-go{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+html .pk-m .ph-go>.pk-ts{grid-column:1/-1}
+html .pk-m .ph-40{align-content:center;padding:20px;background:var(--near)}
+html .pk-m .ph-go .pk-p{display:flex;padding:12px 20px 10px}
+html .pk-m .ph-go .ph-ky{display:flex;flex-wrap:wrap;gap:2px 16px;min-height:38px;font-size:12px}
+html .pk-m .ph-go .ph-ky+h3{margin-top:4px}
+html .pk-m .ph-go h3+p{margin-top:4px;font-size:14px}
+html .pk-m .ph-go .ph-2{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 12px;margin-top:8px;padding-top:8px;font-size:13px;line-height:1.4}
+html .pk-m .ph-go .ph-2>p{margin:0}
+/* prove and decide: five measures, and beside them what must be true */
+html .pk-m .ph-sc{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);grid-template-rows:auto 1fr}
+html .pk-m .ph-sc figcaption{display:flex;flex-direction:column;gap:4px;padding:12px 20px 8px;font-size:12px}
+html .pk-m .ph-sc figcaption ul{gap:12px;margin:0}
+html .pk-m .ph-sc>ol>li{grid-template-columns:minmax(0,11fr) minmax(0,8fr) auto;gap:12px;padding:0 20px;min-height:40px}
+html .pk-m .ph-sc>ol>li:last-child{border-bottom:0}
+html .pk-m .ph-sc>ol>li>p{font-size:14px;line-height:1.3}
+html .pk-m .ph-sc>ol small{font-size:12px}
+html .pk-m .ph-sc>ol>li>div{grid-area:1/2;margin:0}
+html .pk-m .ph-sc>ol>li>em{grid-area:1/3;font-size:12px}
+html .pk-m .ph-ok{grid-area:1/2/3/3;display:flex;flex-direction:column;padding:16px 20px}
+html .pk-m .ph-ok li{padding:8px 0;font-size:15px}
+html .pk-m .ph-ok .ph-ro{margin-top:auto;padding:10px 14px;font-size:17px}
+/* case studies: one picture beside its story */
+html .pk-m .pk-w:has(>.ph-cd){min-height:0}
+html .pk-m .ph-cd>.pk-ts{order:1;margin:8px 0 0}
+html .pk-m .ph-cd .pk-p{display:block;padding:0}
+html .pk-m .ph-cs{display:grid;grid-template-columns:minmax(0,21fr) minmax(0,29fr);grid-template-rows:auto auto 1fr auto;gap:0 24px;height:214px;padding-right:20px}
+html .pk-m .ph-cs>.ph-top{display:contents}
+html .pk-m .ph-cs .ph-shot{grid-area:1/1/5/2;height:214px;min-height:0;margin:0;border:0}
+html .pk-m .ph-cs .shot{zoom:.46;align-items:center;justify-content:center}
+html .pk-m .ph-cs .shot>*{width:440px;margin:0;height:auto;min-height:0}
+html .pk-m .pk-p:nth-child(2)>.ph-cs .shot{zoom:.41}
+html .pk-m .ph-cs>:is(h3,p,a){grid-column:2}
+html .pk-m .ph-cs h3{margin-top:18px;font-size:20px}
+html .pk-m .ph-cs h3+p{margin-top:6px;font-size:15px;line-height:1.4}
+html .pk-m .ph-cs .ph-did{display:none}
+html .pk-m .ph-cs .ph-csr{grid-area:3/2;align-self:end;display:flex;align-items:baseline;gap:12px;min-height:0;margin:0;padding:0;border:0}
+html .pk-m .ph-csr b{flex:none;font-size:26px}
+html .pk-m .ph-cs>a{margin:0;padding:6px 0 12px}
+
+/* ---------------- Run and scale ---------------- */
+/* one or twenty use cases: the net on the left, and what it does to five things on the right */
+html .pk-m .ph-nw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr}
+html .pk-m .ph-nw figure{padding:12px 20px}
+html .pk-m .ph-nw svg{width:min(290px,100%);margin-inline:auto}
+html .pk-m .ph-nw figcaption{margin-top:8px;padding:0;border:0}
+html .pk-m .ph-nw .ph-cm{grid-area:1/2/3/3;padding:4px 20px;border-left:1px solid var(--ln)}
+html .pk-m .ph-nw .ph-cm>div{padding:6px 0}
+html .pk-m .ph-nw .ph-cm dd{margin:0;font-size:15px;line-height:1.35}
+/* the stack: every group is one band, so the whole of it is seen at once */
+html .pk-m .pk-ok{margin-bottom:12px}
+html .pk-m .pk-w>.pk-ox{padding:16px 20px 12px 36px}
+html .pk-m .pk-w>.pk-ox .pk-og{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+html .pk-m .pk-w>.pk-ox .pk-og>p{display:block;margin:0;font-size:12px}
+html .pk-m .pk-w>.pk-ox .pk-og>p>*{display:block}
+html .pk-m .pk-w>.pk-ox .pk-og .pk-op{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html .pk-m .pk-w>.pk-ox .pk-og .pk-op li{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:46px;padding:4px 10px}
+html .pk-m .pk-w>.pk-ox .pk-og .pk-op span{text-align:left;font-size:12px}
+html .pk-m .pk-w>.pk-ox>.pk-op li{min-height:36px}
+html .pk-m .pk-w>.pk-ox figcaption{margin-top:10px;font-size:12px}
+/* the reviews: a map beside its list, over the six dates */
+html .pk-m .ph-rm6 .pk-t{min-height:40px}
+html .pk-m .ph-rm6 figure{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto auto 1fr;gap:0 24px;padding:12px 20px 10px}
+html .pk-m .ph-rm6 figure>*{grid-column:1}
+html .pk-m .ph-rm6 .mp{height:152px;margin-top:8px}
+html .pk-m .ph-rm6 .ax{margin-top:6px}
+html .pk-m .ph-rm6 .mp>p{padding:4px 8px;font-size:12px}
+html .pk-m .ph-rm6 .mp>p:nth-child(2){text-align:right}
+html .pk-m .ph-rm6 .mp>i>i{width:8px;height:8px;box-shadow:0 0 0 1px var(--card)}
+html .pk-m .ph-rm6 .nt{grid-area:1/2/5/3;margin:0;font-size:15px;line-height:1.4;min-height:42px;align-self:start}
+html .pk-m .ph-rm6 ul{grid-area:1/2/5/3;align-self:end;margin:0}
+html .pk-m .ph-rm6 li{grid-template-columns:14px minmax(0,1fr) 110px 64px;padding:6px 0;font-size:12px;gap:0 10px}
+html .pk-m .ph-rm6 li .r{grid-area:1/4}
+html .pk-m .ph-rm6 li .r small{font-size:0}
+html .pk-m .ph-rm6 li .pk-sw:last-child{grid-area:1/3}
+html .pk-m .ph-rm6 li :is(b,.r){font-size:14px}
+/* one run, step by step */
+html .pk-m .ph-tr>.pk-ts{width:min(380px,100%)}
+html .pk-m .ph-tr>.pk-ps>.pk-p{padding-top:0}
+html .pk-m .ph-tr>.pk-ps>.pk-p>.pk-cap:first-child{position:absolute;inset:0 0 auto min(380px,100%);height:52px;padding:0 24px;align-items:center;gap:16px}
+html .pk-m .pk-p>.ph-wt.rows>.pk-ts .pk-t{grid-template-columns:260px minmax(0,1fr) 44px;white-space:nowrap;align-items:center;gap:12px;min-height:29px!important;padding:0 24px;font-size:14px!important;line-height:20px}
+html .pk-m .ph-wt .pk-t em{margin-left:6px;padding-inline:6px}
+html .pk-m .ph-wt .pk-t>i{grid-area:1/2}
+html .pk-m .ph-wt .pk-t>small{grid-area:1/3}
+html .pk-m .pk-p>.ph-wt.rows .pk-p{padding:8px 16px}
+html .pk-m .ph-wt .ph-cm>div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;padding:6px 0}
+html .pk-m .ph-wt .ph-cm dd{margin:0;font-size:13px;line-height:1.35}
+html .pk-m .pk-p>.ph-wt.rows .pk-p>.ph-cm+p{margin-top:4px;font-size:13px;line-height:1.4}
+html .pk-m .ph-tr .ph-tot{position:absolute;bottom:10px;left:24px;padding:0}
+html .pk-m .ph-tr .ph-wt>.pk-ts{padding-bottom:34px}
+html .pk-m .ph-lp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:6px 24px 0}
+html .pk-m .ph-lp li{padding:20px 0 0}
+html .pk-m .ph-lp li::before{inset:4px -16px auto 0;width:auto;height:2px;bottom:auto}
+html .pk-m .ph-lp li:last-child::before{right:0}
+html .pk-m .ph-lp li::after{top:0}
+html .pk-m .ph-lp h3{font-size:16px}
+html .pk-m .ph-lp h3+p{margin-top:4px;font-size:13px;line-height:1.4}
+html .pk-m .ph-tr>.pk-ps>.pk-p>.pk-out{padding-block:6px 8px;font-size:14px}
+/* who runs it: the switch and its sentence beside the board */
+html .pk-m .ph-who{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 1fr}
+html .pk-m .ph-who>.pk-ps .pk-p{padding:16px 16px 12px 20px;font-size:15px}
+html .pk-m .ph-who .jb{grid-area:1/2/3/3;padding:12px 20px 8px;border-left:1px solid var(--ln)}
+html .pk-m .ph-who .jb li{grid-template-columns:minmax(0,1fr) 68px 38%;min-height:35px;padding:4px 0}
+html .pk-m .ph-who .jb>p{width:38%}
+html .pk-m .ph-who .jb li:last-child{border-bottom:0}
+html .pk-m .ph-who .jb li>.pk-sw{grid-area:1/2;font-size:12px}
+html .pk-m .ph-who .jb li>i{grid-area:1/3;height:20px}
+
 /* ---------------- drawers use the width ---------------- */
 html .pk-pop .rk-pop-p{max-height:calc(100dvh - 24px)}
 
 /* ---------------- narrow phones: measured on the section itself, because the camera's strip takes a different part of every phone ---------------- */
-html .pk-m :is(#gap,#start,#move,#method,#rokkun,#engagement)>.pk-w{container-type:inline-size}
+html .pk-m :not(#paper)>.pk-w{container-type:inline-size}
 @container (max-width:750px){
 html .pk-m .letters{--sh:72px}
 html .pk-m .letters .pk-t{padding-left:12px;font-size:13px}
@@ -208,5 +380,41 @@ html .pk-m .pk-qs li,html .pk-m .pk-qs>p:last-child{font-size:14px}
 html .pk-m .pk-cs h3{padding-inline:16px}
 html .pk-m .pk-cs li p{padding-inline:20px;font-size:18px}
 html .pk-m .pk-fx .wide b{font-size:16px}
+html .pk-m .ph-nw .ph-cm dd{font-size:14px}
+html .pk-m .ph-dl>.pk-ts .pk-t{padding-inline:16px}
+html .pk-m .ph-dl .pk-p{padding-inline:16px}
+html .pk-m .ph-dl .pk-out{font-size:13px}
+html .pk-m .pk-p>.pk-dk.rows .pk-t{min-height:33px;padding-inline:16px;font-size:14px}
+html .pk-m .pk-p>.pk-dk.rows .pk-p{padding-inline:16px}
+html .pk-m .pk-p>.pk-dk.rows .pk-p>p{font-size:14px;line-height:1.45}
+html .pk-m .pk-p>.ph-wt.rows>.pk-ts .pk-t{grid-template-columns:240px minmax(0,1fr) 44px;gap:8px;padding-inline:16px;font-size:13px!important}
+html .pk-m .ph-wt.pk-dk.rows{grid-template-columns:minmax(0,4fr) minmax(0,3fr)}
+html .pk-m .ph-wt .ph-cm dd{font-size:12px}
+html .pk-m .ph-tr>.pk-ts{width:340px}
+html .pk-m .ph-tr>.pk-ts .pk-t{padding-inline:4px;font-size:14px}
+html .pk-m .ph-tr>.pk-ps>.pk-p>.pk-cap:first-child{left:340px;padding-inline:16px;font-size:12px}
+html .pk-m .ph-tr .ph-tot{left:16px}
+html .pk-m .ph-lp{gap:12px;padding-inline:16px}
+html .pk-m .ph-lp h3{font-size:15px}
+html .pk-m .ph-lp h3+p{font-size:12px}
+html .pk-m .ph-go .pk-p{padding:8px 16px}
+html .pk-m .ph-go .ph-2{margin-top:6px;padding-top:6px}
+html .pk-m .ph-go .ph-ky{min-height:36px}
+html .pk-m .ph-go h3{font-size:18px}
+html .pk-m .ph-40{padding:14px}
+html .pk-m .ph-who>.pk-ps .pk-p>p{font-size:14px;line-height:1.45}
+html .pk-m .ph-rm6 figure{gap:0 20px;padding-inline:16px}
+html .pk-m .ph-rm6 li{column-gap:8px}
+html .pk-m .ph-who{grid-template-columns:190px minmax(0,1fr)}
+html .pk-m .ph-who .jb li{grid-template-columns:minmax(0,1fr) 62px 34%}
+html .pk-m .ph-who .jb>p{width:34%}
+html .pk-m .ph-sc>ol>li{gap:10px;padding-inline:16px}
+html .pk-m .ph-sc figcaption{padding-inline:16px}
+html .pk-m .ph-wf>.pk-ts,html .pk-m .ph-wf>.pk-ps>.pk-p>.pk-cap{padding-inline:16px}
+html .pk-m .ph-sc>ol>li>p{font-size:13px}
+html .pk-m .pk-w>.pk-ox{padding-inline:30px 16px}
+html .pk-m .pk-w>.pk-ox .pk-og{grid-template-columns:104px minmax(0,1fr);gap:8px}
+html .pk-m .pk-w>.pk-ox .pk-og .pk-op li{padding-inline:8px;white-space:nowrap}
+html .pk-m .pk-w>.pk-ox .pk-og .pk-op b{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){html .pk-m .on,html .pk-m .on *{animation:none!important}}
