@@ -1,4 +1,4 @@
-/** The shape of a guide (/insights/guides) and of the two overview service pages. A page is a list of blocks; src/components/pages/guides/Guide.tsx draws them in order. */
+/** The shape of a guide (/insights/guides) and of the two overview service pages. The leads and notes of blocks may hold links to other pages of this site, written as [words](route id). A page is a list of blocks; src/components/pages/guides/Guide.tsx draws them in order. */
 import type { PageMeta, Question } from '../types';
 import type { Currency } from './currencies';
 
@@ -19,7 +19,7 @@ export interface Calc extends Head { type: 'calc'; currency: Currency; fields: F
 /** A list to tick. `levels` go from the lowest score up; the first whose `upTo` is not passed is shown. */
 export interface Check extends Head { type: 'check'; items: { text: string; help: string; /** What is missing, when it is not ticked. */ gap: string }[]; levels: { upTo: number; title: string; text: string }[]; count: string; missing: string; none: string; send: string; chip: string; sentence: string; caveat: string }
 export interface Stats extends Head { type: 'stats'; items: { value: string; text: string }[] }
-/** Rows that lead to other pages of this site. `to` is a route id. */
+/** Rows that lead to other pages of this site. `to` is a route id, with a `#section` if it leads to one part of the page. */
 export interface Links extends Head { type: 'links'; items: { name: string; text: string; to: string }[] }
 
 export type Block = Bars | Table | Flow | Ask | Calc | Check | Stats | Links;

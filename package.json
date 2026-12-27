@@ -9,7 +9,7 @@
   "scripts": {
     "prebuild": "tsx tools/build/prepare.ts",
     "build": "next build",
-    "postbuild": "tsx tools/build/postbuild.ts",
+    "postbuild": "tsx tools/build/postbuild.ts && tsx tools/build/search-index.ts",
     "dev": "tsx tools/build/prepare.ts && next dev",
     "start": "npx serve out -l 4173",
     "typecheck": "tsx tools/build/prepare.ts && tsc --noEmit",

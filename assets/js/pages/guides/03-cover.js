@@ -1,4 +1,4 @@
-/* The Guides page: the filters (topic, tool inside, country of the prices) and the pages (ds/st-pages.js). An option shows how many guides it would leave; without any it is left out.
+/* The Guides page: the filters (topic, question, industry, country of the prices) and the pages (ds/st-pages.js). An option shows how many guides it would leave; without any it is left out.
    The address keeps the choice (?topic=twins&page=2), so a view can be shared. */
 (() => {
   'use strict';

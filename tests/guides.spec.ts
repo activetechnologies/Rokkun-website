@@ -170,13 +170,16 @@ for (const [path, c] of ALL) {
       await expect(page.locator('[data-o=big]')).not.toHaveText(calc.example.big);
       await page.fill(`#gd-${id}`, String(value));
       for (const k of ['big', 'saved', 'net', 'need'] as const) await expect(page.locator(`[data-o=${k}]`)).toHaveText(calc.example[k]);
+      // a guide with a calculator and a check sends the numbers of the one whose button is pressed
+      await page.click('#gdCalc a[data-send-numbers]');
+      await expect(page.locator('.gd-chip span')).toHaveAttribute('title', new RegExp(calc.example.big));
     }
     if (check) {
       const boxes = page.locator('#gdCheck input'), n = check.items.length;
       await expect(page.locator('[data-o=count]')).toHaveText(`0 of ${n}`);
       await boxes.first().check();
       await expect(page.locator('[data-o=gaps] li').first()).toHaveText(check.items[1]!.gap);
-      await page.click('a[data-send-numbers]');
+      await page.click('#gdCheck a[data-send-numbers]');
       await expect(page.locator('.gd-chip span')).toHaveText(check.chip);
       await expect(page.locator('.gd-chip span')).toHaveAttribute('title', new RegExp(`1 of ${n}`));
       for (let i = 1; i < n; i++) await boxes.nth(i).check();
@@ -222,6 +225,22 @@ test('the Guides page filters its guides, shows six at a time and keeps the choi
   await expect(page.locator('.gl-now p')).toHaveText(`${n} guides`);
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.locator('.gl-now p')).toHaveText(`${total} guides`);
+});
+
+test('a calculator in rupees starts in the currency of the country, and a guide for one market keeps its own', async ({ page }) => {
+  let currency = 'AED';
+  await page.route('**/api/visit', (r) => r.fulfill({ json: { ask: false, currency } }));
+  const chosen = () => page.locator('#gdCalc input[name=currency]:checked').getAttribute('value');
+  await page.goto('/insights/guides/ai-agents-for-business');
+  await expect.poll(chosen).toBe('AED');
+  await expect(page.locator('#gdCalc [data-cur]').first()).toHaveText(/AED/);
+  expect(await page.locator('#gdCalc .gd-cur label').allTextContents()).toEqual(['INR', 'USD', 'AED', 'EUR']);
+  await page.locator('#gdCalc .gd-cur label', { hasText: 'INR' }).click(); // and back, to the numbers of the page
+  expect(await page.locator('#gdCalc input[data-money]').first().inputValue()).toBe(await page.locator('#gdCalc input[data-money]').first().getAttribute('value'));
+  currency = 'USD';
+  await page.goto('/insights/guides/ai-consulting-australia');
+  await page.waitForTimeout(400);
+  expect(await chosen()).toBe('AUD');
 });
 
 test('the pictures of the guides show the sign of a currency, never its placeholder', async ({ page }) => {

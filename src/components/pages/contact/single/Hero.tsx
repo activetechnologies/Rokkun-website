@@ -1,5 +1,6 @@
 /* contact · section "contact": the site's About hero with the enquiry form beside it. Words live in src/content/pages/contact.ts;
    behaviour in assets/js/pages/contact/03-form.js. */
+import { CountryList, PhoneCode } from '@/components/shared/Phone';
 import { content, form } from '@/content/pages/contact';
 import { href } from '@/lib/href';
 import Arrow from './Arrow';
@@ -80,7 +81,7 @@ export default function Hero() {
               <div className="ct-f">
                 <label htmlFor="ctTel">{c.tel}<small>{c.telTag}</small></label>
                 <div className="ct-tel">
-                  <div className="ct-pk"><select id="ctCode" defaultValue="" tabIndex={-1} aria-hidden="true"><option value="" /></select><button type="button" className="ct-code" id="ctCodeB" aria-haspopup="dialog" aria-expanded="false"><span className="ct-sr">{form.details.codeTitle} </span><b id="ctCodeT">{form.details.code}</b></button></div>
+                  <PhoneCode id="ct" />
                   <input className="ct-in" id="ctTel" name="phone" type="tel" autoComplete="tel" maxLength={40} aria-describedby="ctTelN" />
                 </div>
                 <p className="ct-n" id="ctTelN" role="status" />
@@ -98,12 +99,7 @@ export default function Hero() {
           <div className="ct-s ct-s3" id="ctS3" role="status" tabIndex={-1} hidden />
         </div>
       </div>
-      <dialog className="ct-pick" id="ctPick" aria-labelledby="ctPickT" tabIndex={-1}>
-        <div className="ct-pt"><b id="ctPickT">{form.details.country}</b><button type="button" id="ctPickX" aria-label={form.picker.close}><i /></button></div>
-        <div className="ct-ps"><input className="ct-in" id="ctPickI" type="text" role="combobox" aria-expanded="true" aria-controls="ctPickL" aria-autocomplete="list" aria-label={form.picker.searchLabel} placeholder={form.picker.search} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" /></div>
-        <ul id="ctPickL" role="listbox" aria-labelledby="ctPickT" tabIndex={-1} />
-        <p id="ctPickN" role="status" />
-      </dialog>
+      <CountryList />
       <script type="application/json" id="ctData" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
     </section>
   );

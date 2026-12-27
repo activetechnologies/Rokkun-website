@@ -59,8 +59,8 @@ export interface IndustryContent {
   name: string;
   hero: { line1: string; line2: string; lead: string };
   problem: { heading: string; cards: { title: string; text: string; help: string }[] };
-  /** `intro` replaces the shared lead line, for a page whose tabs are not all teams. */
-  useCases: { heading: string; intro?: string; teams: { team: string; items: UseCase[] }[] };
+  /** The use cases by kind: up to six in each. Kinds keep the same names and order on every page where they fit (docs/INDUSTRIES.md, "Kinds of use case"). `text` says in a few words what is in it. */
+  useCases: { heading: string; intro?: string; groups: { name: string; text: string; items: UseCase[] }[] };
   /** `heading` replaces the shared headline, here and in `control`. */
   software: { heading?: string; intro: string; items: SoftwareItem[] };
   control: { heading?: string; intro: string; rows: { work: string; ai: string; team: string }[] };

@@ -7,14 +7,25 @@ export const nextPage = {
   step: 'Next: step {n} of Rokkun MOVE™',
   within: 'Next in {section}',
   guide: 'Next guide',
+  guideOn: 'Next guide: {topic}',
   story: 'Next case study',
+  storyIn: 'Next case study: {industry}',
   industry: 'Next industry',
+  fromIndustry: 'Case study: {industry}',
   page: 'Next',
-  /** At the end of a section, and for someone who races down the page. */
+  /** Beside the next page: the drawer with everything else. */
+  more: 'More',
+  moreLong: 'More pages, or ask our AI',
+  /** At the end of a section. */
   askSmall: 'Choose a service or ask our AI',
   ask: 'Where to next?',
   /** In the drawer, under a page of the reader's own section that comes before this one and is still unread. */
   earlier: 'Earlier in this section',
+} as const;
+
+/** The marker over each page that the AI suggests (config/page-kind.ts). A section page carries the name of its section. */
+export const kinds = {
+  step: 'Rokkun MOVE™ step {n}', enterprise: 'For enterprises', guide: 'Guide', story: 'Case study', industry: 'Industry', insights: 'Insights', about: 'About Rokkun', contact: 'Contact',
 } as const;
 
 /** The sections a visitor can go on to, under the two headings of the menu. The order is the menu's. */
@@ -37,4 +48,5 @@ export const shortNames: Record<string, string> = {
   'guide-digital-twin-existing-plc-data': 'Digital twin using existing machine data',
   'guide-digital-twin-in-manufacturing': 'Digital twin: types and examples',
   'guide-ai-consulting-australia': 'AI consulting in Australia',
+  'guide-ai-consulting-uae-saudi-arabia-oman': 'AI consulting in the Gulf',
 };

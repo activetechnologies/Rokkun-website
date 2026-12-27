@@ -3,14 +3,14 @@ import { calcWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'AI implementation and development cost in India 2026 | Rokkun',
-    description: 'AI implementation cost in India in 2026: price ranges by size of project, what each part of a quote pays for, monthly running costs and a payback calculator.',
+    title: 'AI development cost in India 2026: prices by project | Rokkun',
+    description: 'AI development and implementation cost in India in 2026: prices by size of project, what a quote pays for, monthly costs and a payback calculator.',
   },
   need: 'AI',
   hero: {
     eyebrow: 'Guide',
-    title: 'AI implementation cost in India',
-    lead: 'AI for one task costs about ₹3 lakh to ₹8 lakh in India. A system that works across several steps and connects to your software costs ₹8 lakh to ₹25 lakh. Our own prices are in the same range. This guide shows what is behind those prices, what you pay every month, and when it pays back.',
+    title: 'AI development cost in India',
+    lead: 'AI for one task costs about ₹3 lakh to ₹8 lakh in India. A system that works across several steps and connects to your software costs ₹8 lakh to ₹25 lakh, and our own prices are in the same range. Running a connected system then costs ₹20,000 to ₹2 lakh a month.',
     leadSource: 1,
     button: 'Ask about your project',
     facts: ['For founders, finance and operations heads', 'Prices checked on 25 December 2026'],
@@ -28,7 +28,7 @@ export const guide: GuideContent = {
       ],
       notes: [
         { title: 'Off-the-shelf tools cost far less', text: 'An AI assistant on subscription costs from a few hundred to several thousand rupees per user a month. If one already does the job, buy it. Build when the work depends on your own data, rules or systems.', source: 2 },
-        { title: 'Inspection by camera is priced separately', text: 'One supplier lists ₹8 lakh to ₹15 lakh for a small computer vision project and ₹35 lakh to ₹80 lakh for a large one. Lighting, cameras and labelled pictures of defects decide where you land.', source: 3 },
+        { title: 'Inspection by camera is priced separately', text: 'One supplier lists ₹8 lakh to ₹15 lakh for a small computer vision project and ₹35 lakh to ₹80 lakh for a large one. Lighting, cameras and labelled pictures of defects decide where you land. Our [cameras on moulding presses](case-press-monitoring) helped to cut defective parts from 15% to 11% within six months.', source: 3 },
       ],
     },
     {
@@ -86,9 +86,10 @@ export const guide: GuideContent = {
         { cells: ['Languages', 'English only', 'Several Indian languages, mixed in one message or spoken'] },
         { cells: ['Where it runs', 'In a public cloud service', 'On your own servers, because data may not leave'] },
       ],
+      note: 'If the AI has to act in several systems, read what [AI agents](guide-ai-agents-for-business) cost and where they fail. If data may not leave, see [private and sovereign AI](private-and-sovereign-ai).',
     },
     {
-      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Comparing suppliers', title: 'Eight questions to ask every AI supplier before you sign',
+      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Comparing suppliers', title: 'What to ask every AI supplier before you compare the prices',
       lead: 'Send them to every supplier on your list, us included, and compare the answers side by side. A clear answer to the third question tells you more than any demonstration.',
       items: [
         { q: 'Which number will improve, and what is it today?', why: 'Without a starting value, nobody can tell whether it worked.' },
@@ -102,7 +103,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'From the cost of AI to a decision: where to go from here', lead: 'The first page helps you to avoid a trial that never reaches daily use. The other two show how we find the right task, build it and keep it running for companies in India.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'From the cost of AI to a decision: where to go from here', lead: 'If a trial is already running, check it against the five causes of failure before you pay for more. If you have not chosen a task yet, begin with where AI would pay back first.',
       items: [
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a check to run before you go live.', to: 'guide-ai-pilots-to-production' },
         { name: 'AI consulting services', text: 'An AI strategy in about 4 to 6 weeks that shows where AI pays back first.', to: 'ai-strategy' },

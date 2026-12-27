@@ -7,8 +7,14 @@
 .nxp.on>div{transform:none}
 html body .nxp :is(a,button):not(#_){display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0;padding:8px 12px;box-sizing:border-box;border:0;border-bottom:1px solid rgba(23,44,80,.12);border-radius:0;background:none;color:#143DB2;text-decoration:none;text-align:left}
 html body .nxp :is(a,button)[hidden]:not(#_){display:none}
+/* the next page takes the row; More stands beside it */
+.nxp>div{display:flex}
+html body .nxp .nxp-w:not(#_){flex:1;min-width:0}
+html body .nxp .nxp-m:not(#_){flex:none;width:auto;gap:8px;border-left:1px solid rgba(23,44,80,.12)}
+html body .nxp .nxp-m b:not(#_){font-size:14px}
+@media (max-width:359px){html body .nxp .nxp-w:has(~.nxp-m:not([hidden]))>i:not(#_),html body .nxp .nxp-m .rk-up:not(#_){display:none}}
 html body :is(.nxp,.nxp-pop) :is(a,button)>span:not(#_){flex:1;min-width:0}
-html body .nxp-g[hidden]:not(#_),html body .nxp-g li[hidden]:not(#_){display:none}
+html body .nxp-pop.found .nxp-g:not(#_),html body .nxp-g[hidden]:not(#_),html body .nxp-g li[hidden]:not(#_){display:none}
 html body :is(.nxp,.nxp-pop) small:not(#_){display:block;width:auto;font:400 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
 html body .nxp b:not(#_){display:block;font:500 16px/1.3 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2;text-wrap:balance}
 html body :is(.nxp,.nxp-pop li) i:not(#_){flex:none;display:grid;place-items:center;width:28px;height:28px;background:#EAF0FF;color:#143DB2}
@@ -24,9 +30,31 @@ html body .nxp-f button:not(#_){flex:none;display:grid;place-items:center;width:
 .nxp-f.wait button svg{animation:nxp-w .9s ease-in-out infinite alternate}
 @keyframes nxp-w{to{transform:translateX(6px)}}
 html body .nxp-r p:not(#_){margin:12px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
+/* the one line that answers, over its link */
+html body .nxp-r .nxp-a:not(#_){font:500 20px/1.35 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50;text-wrap:pretty}
 html body .nxp-r a:not(#_){display:flex;align-items:center;gap:12px;min-height:60px;margin-top:12px;padding:10px 12px 10px 16px;box-sizing:border-box;background:#EAF0FF;text-decoration:none}
 html body .nxp-r b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
 html body .nxp-r i:not(#_){flex:none;display:grid;place-items:center;width:28px;height:28px;background:#fff;color:#143DB2}
+html body .nxp-r a small:not(#_){font-weight:500;color:#143DB2}
+html body .nxp-r a+a:not(#_){margin-top:8px}
+/* each question stands on a card with its answer, in the look of the site's swipe cards: the first on the edge of the field, the next at the edge of the screen, a line that follows (st-next.js) */
+.nxp-cs{position:relative;display:flex;gap:8px;margin-top:16px}
+.nxp-cs.many{margin-inline:calc(var(--side)*-1);padding-inline:var(--side);scroll-padding-inline:var(--side);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.nxp-cs::-webkit-scrollbar{display:none}
+.nxp-c{flex:none;width:100%;box-sizing:border-box;padding:20px 20px 0;background:#fff;border:1px solid rgba(23,44,80,.12);scroll-snap-align:start;scroll-snap-stop:always}
+.many .nxp-c{width:86%}
+.nxp-cs:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
+.nxp-cs.nudge .nxp-c{animation:nxp-n 1.2s cubic-bezier(.22,1,.36,1) .5s}
+@keyframes nxp-n{45%{transform:translateX(-56px)}}
+html body .nxp-r .nxp-n:not(#_){height:2px;margin:16px 0 0;background:rgba(23,44,80,.12)}
+html body .nxp-r .nxp-n[hidden]:not(#_){display:none}
+html body .nxp-r .nxp-n i:not(#_){display:block;width:calc(100%/var(--n));height:100%;background:linear-gradient(90deg,#143DB2,#386AF8)}
+html body .nxp-c p:not(#_){margin:0 0 16px}
+html body .nxp-c .nxp-q:not(#_){margin:0 0 8px;color:#4A5872;overflow-wrap:anywhere}
+/* its pages are rows, as the sections of this drawer */
+html body .nxp-c a:not(#_),html body .nxp-c a+a:not(#_){margin:0;padding:10px 0;background:none;border-top:1px solid rgba(23,44,80,.12)}
+html body .nxp-c a i:not(#_){background:#EAF0FF}
+html body .nxp-f .nxp-all:not(#_){display:block;width:auto;height:auto;min-height:44px;margin-top:8px;background:none;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2}
 .nxp-g+.nxp-g{margin-top:24px}
 html body .nxp-g>p:not(#_){margin:0;font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#143DB2}
 html body .nxp-g ul:not(#_){margin:0;padding:0;list-style:none}
@@ -41,7 +69,7 @@ html body .nxp-g b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial
 .nxp-pop:not(#_) .rk-pop-h{padding-top:calc(20px + env(safe-area-inset-top))}
 .nxp-pop:not(#_) .rk-pop-b{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 }
-@media (max-width:980px) and (prefers-reduced-motion:reduce){.nxp,.nxp>div{transition:none}.nxp-f.wait button svg{animation:none}}
+@media (max-width:980px) and (prefers-reduced-motion:reduce){.nxp,.nxp>div{transition:none}.nxp-f.wait button svg,.nxp-cs.nudge .nxp-c{animation:none}}
 /* The arrow of everything that opens a drawer (components/shared/Up.tsx; docs/STYLE.md, "Accordions, drawers and taps"): up, in its pale square */
 html body .rk-up:not(#_){flex:none;position:relative;display:grid;place-items:center;align-self:center;justify-self:end;width:36px;height:36px;margin:0;border-radius:0;background:#EAF0FF;box-shadow:none;rotate:none}
 html body :is(.rk-up,.cr-cb .cr-arr):not(#_)::before{content:"";position:absolute;left:13px;top:15px;width:9px;height:9px;border:solid #143DB2;border-width:1.6px 0 0 1.6px;transform:rotate(45deg)}
@@ -51,7 +79,7 @@ html body :is(.pk-dc,.nxp) .rk-up:not(#_){width:28px;height:28px}
 html body :is(.pk-dc,.nxp) .rk-up:not(#_)::before{left:9px;top:11px}
 /* the smallest phones: the bar has no room for it */
 @media (max-width:359px){html body .pk-dc .rk-up:not(#_){display:none}}
-@media (max-width:980px){html body :is(.pl-o,.ab-lk):not(#_):has(.rk-up){display:inline-flex;align-items:center;gap:12px}html body .ab-lk:has(.rk-up)>b{display:none}
+@media (max-width:980px){html body .ab-lk:not(#_):has(.rk-up){display:inline-flex;align-items:center;gap:12px}html body .ab-lk:has(.rk-up)>b{display:none}
 html body .cr-cb .cr-arr:not(#_){background:#EAF0FF}html body .cr-cb .cr-arr svg{display:none}}
 /* The top edge of every drawer: one thin line in the site's blue (Akshay, 26 Dec 2026: it looks better with it) */
 @media (max-width:980px){html body :is(.rk-pop-p,.sh-p):not(#_)::after{content:"";position:absolute;z-index:3;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);pointer-events:none}}

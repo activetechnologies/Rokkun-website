@@ -1,4 +1,4 @@
-/** Guide "AI in manufacturing". To check the figures again: iot-analytics.com "AI in machine building 2026" (May 2026, 120 decision-makers), Sandia "Visual Inspection Reliability for Precision Manufactured Parts" (Human Factors, 2015), and the price lists of the guide "AI implementation cost in India". */
+/** Guide "AI in manufacturing". To check the figures again: iot-analytics.com "AI in machine building 2026" (May 2026, 120 decision-makers), Sandia "Visual Inspection Reliability for Precision Manufactured Parts" (Human Factors, 2015), and the price lists of the guide "AI development cost in India". */
 import { checkWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
@@ -10,7 +10,7 @@ export const guide: GuideContent = {
   hero: {
     eyebrow: 'Guide',
     title: 'AI in manufacturing: what it does and where to start',
-    lead: 'AI already inspects parts, warns of breakdowns and reads purchase orders in factories. Most plants need one or two of its uses, and should start with one. This guide shows what each use needs and costs, and how to choose the first.',
+    lead: 'AI already inspects parts, warns of breakdowns and reads purchase orders in factories. In India, a first project costs from ₹3 lakh for reading documents up to ₹35 lakh for predicting failures. Start with one use, on one line, for a number that you already count.',
     button: 'Ask about your plant',
     facts: ['For owners, plant heads and IT heads', 'Checked on 25 December 2026'],
   },
@@ -66,6 +66,7 @@ export const guide: GuideContent = {
       ],
       notes: [
         { title: 'The second line costs less', text: 'Connections, labelled pictures and training can be used again. Ask for the price of the next line in the first quote.' },
+        { title: 'What cameras changed in one plant', text: 'We put cameras on moulding presses that show staff which press to clean. Defective parts fell from 15% to 11% within six months, though other things may also have changed on the line. [Read the case study](case-press-monitoring).' },
       ],
     },
     {
@@ -102,11 +103,12 @@ export const guide: GuideContent = {
     },
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'See it in a real plant, and go deeper into two of the uses',
-      lead: 'The case study shows how camera AI cut defective parts at a manufacturer. The two guides help you with machine failures and with the budget for any other use of AI.',
+      lead: 'If scrap is your problem, start with the case study. If it is breakdowns, read about predictive maintenance. For orders, invoices and planning, the cost guide has the price ranges.',
       items: [
+        { name: 'AI CCTV with the cameras you already have', text: 'What your cameras can see, and what video analytics costs.', to: 'guide-ai-for-existing-cctv-cameras' },
         { name: 'Case study: camera AI on moulding presses', text: 'Defective parts fell from 15% to 11% within six months.', to: 'case-press-monitoring' },
         { name: 'Predictive maintenance in manufacturing', text: 'Which machines suit it, sensors, and a payback calculator.', to: 'guide-predictive-maintenance-in-manufacturing' },
-        { name: 'AI implementation cost in India', text: 'Price ranges, monthly costs and questions for suppliers.', to: 'guide-ai-implementation-cost-india' },
+        { name: 'AI development cost in India', text: 'Price ranges, monthly costs and questions for suppliers.', to: 'guide-ai-implementation-cost-india' },
       ],
     },
   ],

@@ -1,0 +1,95 @@
+/* Use cases of an industry page: kinds on the left, cards on the right, one use case in full in the pop-up. Behaviour: use-cases.js.
+   The samples themselves (.sm-) are in industry.css. */
+.ug{display:grid;grid-template-columns:264px minmax(0,1fr);background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)}
+.ug button{border:0;border-radius:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.ug-t{display:grid;grid-auto-rows:minmax(0,1fr);border-right:1px solid rgba(23,44,80,.1)}
+.ug-t button{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 12px;padding:12px 24px;transition:background-color .3s}
+.ug-t button+button{border-top:1px solid rgba(23,44,80,.1)}
+.ug-t button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.ug-t [aria-selected=true]::before{transform:none}
+.ug-t b{font:500 20px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#4A5872;transition:color .3s}
+.ug-t [aria-selected=true] b{color:#143DB2}
+.ug-t small{font:500 13px/25px Inter,Arial,sans-serif;color:#143DB2}
+.ug-t span{grid-column:1/-1;font-size:16px;line-height:1.4;color:#4A5872}
+/* the kinds share one place, so the tallest one sets the height and nothing moves */
+.ug-g{display:grid}
+.ug-p{grid-area:1/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1px;background:rgba(23,44,80,.1);visibility:hidden}
+.ug-p.on{visibility:visible}
+/* three use cases have a row each: the sample beside the words, and the sentence that says what we would build */
+.ug-p[data-n="3"]{grid-template-columns:minmax(0,1fr)}
+.ug-p[data-n="3"] .ug-c{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:24px;min-height:0}
+.ug-p[data-n="3"] .ug-w{align-self:center;padding-right:16px}
+.ug-p[data-n="3"] .ug-w b{font-size:24px}
+.ug-w>.ug-m{display:none;margin-top:12px;color:#172C50}
+.ug-p[data-n="3"] .ug-m{display:block}
+.ug-p[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ug .ug-c{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px;min-height:356px;padding:16px;background:#fff;color:#4A5872;text-decoration:none;transition:background-color .3s}
+.ug-c::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+/* the sample runs off the bottom edge of its place and fades there */
+.ug-v{position:relative;overflow:hidden;padding:16px 16px 0;background:#F7F8FB}
+.ug-v::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32px;background:linear-gradient(rgba(247,248,251,0),#F7F8FB)}
+.ug-v .sm{position:absolute;left:16px;right:16px;top:16px;width:auto}
+.ug-v .sm-h{padding-inline:12px}.ug-v :is(.sm-b,.sm-c){padding-inline:12px}
+.ug-w{align-self:start;min-height:101px}
+.ug-w b{display:block;font:500 20px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#172C50;transition:color .3s}
+.ug-w>span{display:block;margin-top:4px;font-size:16px;line-height:1.5}
+.ug .ug-a{align-content:space-between;background:#F7F8FB}
+.ug-a .lk{align-self:end}
+@media (hover:hover) and (min-width:981px){.ug-t button:hover,.ug .ug-c:hover{background-color:#F1F6FF}.ug-t button:hover b,.ug-c:hover .ug-w b{color:#143DB2}.ug-c:hover::before{transform:none}}
+
+/* one use case in full */
+#cs{--rk-pop-w:1080px}
+#csT{margin:0;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#172C50}
+#cs .rk-pill{border-radius:0}
+.cs:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+.cs h3{grid-column:1/-1;margin:0;font:500 32px/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;color:#172C50;text-wrap:balance}
+.cs-s{grid-column:2;display:grid;align-items:center;min-height:380px;padding:32px;background:#F1F6FF}
+.cs-w{grid-column:1;grid-row:2}
+.cs-w p,.cs-w li{margin:0;font-size:16px;line-height:1.55;color:#4A5872}
+.cs-w .cs-l{margin-bottom:4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
+.cs-w p+.cs-l{margin-top:20px;padding-top:20px;border-top:1px solid rgba(23,44,80,.1)}
+.cs-w .cs-b{font-weight:500;color:#172C50}
+.cs-w ul{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.cs-w li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px}
+.cs-w li .rk-tick{margin-top:4px}
+.cs-w .cs-f{margin-top:20px;padding-top:16px;border-top:1px solid rgba(23,44,80,.1)}
+.cs-w .cs-f+.cs-f{padding-top:0;border-top:0}
+.cs-f b{font-weight:500;color:#172C50}
+#cs .rk-pop-f{flex-wrap:nowrap;gap:48px}
+@media (min-width:981px){#cs .rk-pop-f button[style]:not([style=""]){display:none}}
+#cs .rk-pop-f button{display:grid;align-content:center;min-width:0;min-height:48px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+#cs .rk-pop-f small{font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+#cs .rk-pop-f button>span{font:500 16px/1.3 'Space Grotesk',Arial,sans-serif;color:#172C50;transition:color .3s}
+@media (hover:hover){#cs .rk-pop-f button:hover>span{color:#143DB2}}
+
+/* phones and tablets: the kinds stand together, the use cases are rows that open the drawer */
+@media (max-width:980px){
+.ug{display:block}
+.ug-t{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44px;border-right:0}
+.ug-t button{padding:4px 8px 4px 16px;gap:8px;grid-template-columns:auto minmax(0,1fr)}
+.ug-t button+button{border-top:0}
+.ug-t button{border-bottom:1px solid rgba(23,44,80,.1)!important}
+.ug-t button:nth-child(even){border-left:1px solid rgba(23,44,80,.1)}
+.ug-t button:last-child:nth-child(odd){grid-column:1/-1}
+.ug-t button::before{top:auto;bottom:-1px}
+.ug-t b{font-size:16px}.ug-t small{line-height:20px}.ug-t span{display:none}
+.ug-p,.ug-p[data-n]{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:0;background:none;padding:0 16px}
+.ug .ug-p .ug-c:not(#_){grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:auto;align-items:center;min-height:0;padding:8px 0;background:none}
+.ug .ug-c+.ug-c{border-top:1px solid rgba(23,44,80,.1)}
+.ug-v,.ug-p .ug-m:not(#_){display:none}.ug-p .ug-w:not(#_){min-height:0;padding:0;align-self:center}
+.ug-p .ug-w:not(#_) b{font-size:18px}.ug-w>span{margin-top:0;line-height:1.4}
+.ug .ug-a{display:none}
+.ug-c::before{display:none}
+#cs .rk-pop-f{flex-wrap:wrap;gap:8px 20px}
+#cs .rk-pop-f button{flex:1 1 0}
+#cs .cs-n{text-align:right}
+#cs .cs-a{order:-1;flex:1 1 100%;justify-content:space-between}
+.cs:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}
+.cs h3{font-size:24px}
+.cs-s,.cs-w{grid-column:1;grid-row:auto}
+.cs-s{min-height:0;padding:20px 12px}
+}
+@media (min-width:720px) and (max-width:980px){.ug-t{grid-template-columns:repeat(3,minmax(0,1fr))}.ug-p,.ug-p[data-n]{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;padding:0 24px}.ug .ug-c+.ug-c{border-top:0}.ug .ug-c{border-bottom:1px solid rgba(23,44,80,.1)!important}}
+@media (prefers-reduced-motion:reduce){.ug *,.ug *::before{transition:none!important}}
+/* on a narrow phone the count makes way for the name */
+@media (max-width:480px){.ug-t small{display:none}}

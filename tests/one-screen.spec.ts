@@ -9,7 +9,7 @@ import { pages } from './pages';
 const paths = pages.map((p) => p.path).filter((p) => /^\/(ai-transformation|digital-twins|ai-first-software|tech-startups|industries)\/./.test(p));
 const screens = [
   { name: 'desktop', width: 1440, height: 900, room: 771, parts: { rokkun: '', offer: '.stb', software: '.st-head + *', 'use-cases': '.st-head + *', decides: '', founders: '.fn' } },
-  { name: 'phone', width: 390, height: 664, room: 664, parts: { 'use-cases': '.pl', offer: '.stb,.pk-sh', rokkun: '.rcp,.pk-cs', software: '.st-head + *', decides: '.ib' } },
+  { name: 'phone', width: 390, height: 664, room: 664, parts: { 'use-cases': '.ug', offer: '.stb,.pk-sh', rokkun: '.rcp,.pk-cs', software: '.st-head + *', decides: '.ib' } },
 ] as const;
 
 /** Main parts of sections that stand on one page: page, section and part. */

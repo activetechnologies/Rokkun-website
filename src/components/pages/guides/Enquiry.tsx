@@ -1,4 +1,4 @@
-/* The enquiry form at the end of a guide, with the guide's own headline and question. On phones Get in touch beside Chapters takes its place (assets/ds/st-ask.js). The form itself: components/shared/AskForm.tsx.
+/* The enquiry form at the end of a guide, with the guide's own headline and question. On phones Get in touch in the bar takes its place (assets/ds/st-ask.js). The form itself: components/shared/AskForm.tsx.
    Not #contact: on phones the bar replaces that section and its links go to the contact page (assets/ds/st-fold.js). */
 import AskForm, { askData, fromPage } from '@/components/shared/AskForm';
 import { enquiry as w } from '@/content/pages/guides';

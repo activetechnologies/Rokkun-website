@@ -3,14 +3,14 @@ import type { GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'Why AI pilots fail to reach production, and what to do | Rokkun',
-    description: 'Why AI pilots fail to reach production: what the studies really say, five causes and how to spot them, and a go-live check to run on your own pilot.',
+    title: 'Why AI projects fail after the pilot, and what to do | Rokkun',
+    description: 'Why AI projects fail between pilot and production: what MIT, RAND and S&P measured, five causes and how to spot them, and a go-live check.',
   },
   need: 'AI',
   hero: {
     eyebrow: 'Guide',
     title: 'Why AI pilots fail to reach production',
-    lead: 'Companies drop almost half of their AI trials before anyone uses them in daily work. The usual causes are known, and few of them are about the model. This guide helps you find yours and decide whether to fix, stop or scale the pilot.',
+    lead: 'The usual causes are an unclear problem, weak data and nothing to run the AI on. Few of them are about the model. Companies drop almost half of their AI trials before anyone uses them in daily work.',
     leadSource: 1,
     button: 'Ask about your pilot',
     facts: ['For business owners of a pilot, CTOs and product heads', 'Checked on 25 December 2026'],
@@ -56,6 +56,7 @@ export const guide: GuideContent = {
         { cells: ['People', 'Volunteers who like it', 'A whole team, trained, with time set aside to learn'] },
         { cells: ['Failure', 'Try again tomorrow', 'The team can work without it for a day'] },
       ],
+      note: 'One of our own projects: [cameras on moulding presses](case-press-monitoring) went live as a screen that staff read, and people kept the decision to stop a press. Defective parts, counted before and after, fell from 15% to 11% within six months.',
     },
     {
       type: 'check', id: 'ready', chapter: 'Go-live check', eyebrow: 'Go-live check', title: 'Is your AI pilot ready to go live? Tick what is true today',
@@ -92,6 +93,7 @@ export const guide: GuideContent = {
         { cells: ['It is accurate only on easy cases', 'Narrow it', 'Give it only those, and count whether that is still worth it'] },
         { cells: ['It costs more per case than a person', 'Stop, or wait', 'Write down what you learned and look at prices again in six months'] },
       ],
+      note: 'Before you scale, compare your budget with [what AI development costs in India](guide-ai-implementation-cost-india), and count the monthly costs too.',
     },
     {
       type: 'ask', id: 'next-pilot', chapter: 'Your next pilot', eyebrow: 'The next one', title: 'Six rules that give your next AI pilot a better chance',
@@ -106,11 +108,11 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'How we help you to get a pilot into daily use and keep it', lead: 'The first two pages show how we prove AI on real cases, connect it to your systems and look after it. The guide helps you to put a price on the full version before you begin.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'How we help you to get a pilot into daily use and keep it', lead: 'If the pilot works and is not connected yet, begin with the first page. If it is live and nobody looks after it, take the second. If nobody has priced the full version, do that now.',
       items: [
         { name: 'Put AI to work', text: 'We build AI, prove it on your cases and connect it.', to: 'put-ai-to-work' },
         { name: 'Run and scale', text: 'Checks, cost control and support after launch.', to: 'run-and-scale' },
-        { name: 'AI implementation cost in India', text: 'Price ranges, running costs and a payback calculator.', to: 'guide-ai-implementation-cost-india' },
+        { name: 'AI development cost in India', text: 'Price ranges, running costs and a payback calculator.', to: 'guide-ai-implementation-cost-india' },
       ],
     },
   ],

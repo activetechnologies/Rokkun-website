@@ -33,8 +33,8 @@
     if (net <= 0) { out('label').hidden = true; out('big').textContent = W.never; why.textContent = W.neverText; why.hidden = false; return; }
     out('big').textContent = W.months.replace('{n}', short(v.build / net * 12));
   }
-  /* the numbers as one sentence, for the enquiry form */
-  window.gdNumbers = () => W.sentence.replace(/\{(\w+)\}/g, (m, k) => (k === 'cur' ? R[cur].sign : k === 'result' ? [out('label').hidden ? '' : W.label, out('big').textContent].join(' ').trim() : form.elements[k].value.trim()));
+  /* the numbers as one sentence, for the enquiry form; a guide can have a calculator and a check, so each keeps its own */
+  box.gdNumbers = () => W.sentence.replace(/\{(\w+)\}/g, (m, k) => (k === 'cur' ? R[cur].sign : k === 'result' ? [out('label').hidden ? '' : W.label, out('big').textContent].join(' ').trim() : form.elements[k].value.trim()));
   form.addEventListener('submit', e => e.preventDefault());
   /* Another currency: every amount is converted from what was last typed, so that changing back brings the same number back. Three figures are enough, such as 26,900. */
   const typed = new Map(), keep = i => typed.set(i, { n: num(i), cur });
@@ -50,6 +50,15 @@
   form.addEventListener('input', e => { if (e.target.name === 'currency') change(e.target.value); else if (typed.has(e.target)) keep(e.target); work(); });
   form.addEventListener('change', e => { if (e.target.name === 'currency') return; const n = num(e.target); if (!Number.isNaN(n)) e.target.value = text(n); });
   work();
+  /* It starts in the currency of the visitor's country, unless the guide is for one market or the reader has begun. A pound or a dirham takes the place of the Australian dollar, so that four stay in the row. */
+  let begun = false;
+  form.addEventListener('input', () => { begun = true; }, { once: true });
+  if (cur === 'INR') fetch('/api/visit').then(r => (r.ok ? r.json() : {})).then(({ currency: to }) => {
+    if (begun || !R[to] || to === cur) return;
+    const of = k => [...form.elements.currency].find(i => i.value === k), i = of(to) || of('AUD');
+    if (i.value !== to) { i.value = to; i.setAttribute('aria-label', R[to].name); i.nextElementSibling.textContent = to; }
+    i.checked = true; change(to); work();
+  }).catch(() => {});
 })();
 (() => {
   'use strict';
@@ -65,7 +74,7 @@
     const gaps = open().slice(0, 3).map(t => t.dataset.gap);
     out('gaps').replaceChildren(...(gaps.length ? gaps : [W.none]).map(t => Object.assign(document.createElement('li'), { textContent: t })));
   }
-  window.gdNumbers = () => fill(W.sentence).replace('{gaps}', () => open().map(t => t.parentElement.querySelector('b').textContent).join('; ') || '–');
+  box.gdNumbers = () => fill(W.sentence).replace('{gaps}', () => open().map(t => t.parentElement.querySelector('b').textContent).join('; ') || '–');
   box.querySelector('form').addEventListener('submit', e => e.preventDefault());
   box.addEventListener('change', work);
   work();

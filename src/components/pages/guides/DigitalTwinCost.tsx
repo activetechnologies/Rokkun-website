@@ -4,7 +4,7 @@ import { authorOf } from '@/content/guides/authors';
 import Enquiry from './Enquiry';
 import { Ask, Bars, Faq, Hero, Sources } from './Guide';
 import Payback from './Payback';
-import { Head, Src } from './parts';
+import { Head, Src, Words } from './parts';
 
 function Parts() {
   const p = c.parts, f = p.five;
@@ -59,7 +59,7 @@ function Need() {
           <thead><tr>{n.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
           <tbody>{n.rows.map((r) => <tr key={r.q}><th scope="row">{r.q}</th><td className={r.twin ? 'tw' : undefined}><strong>{r.a}</strong><p>{r.text}</p></td></tr>)}</tbody>
         </table>
-        <p className="gd-note">{n.note}</p>
+        <p className="gd-note"><Words t={n.note} /></p>
       </div>
     </section>
   );
@@ -74,7 +74,7 @@ export default function DigitalTwinCost() {
       <Payback c={c.payback} />
       <Ask c={{ ...c.quote, id: 'quote' }} />
       <Faq c={c.faq} items={questions} />
-      <Sources c={c.sources} />
+      <Sources c={c.sources} author={authorOf['guide-digital-twin-cost']} />
       <Enquiry c={c.enquiry} guide={c.hero.title} need="Digital twin" />
     </main>
   );

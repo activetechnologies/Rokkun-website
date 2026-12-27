@@ -5,12 +5,12 @@ import Questions from '@/components/shared/Faq';
 import Arrow from '@/components/pages/contact/single/Arrow';
 import type { Ask as AskBlock, Bars as BarsBlock, Block, Flow, GuideContent, Links, Stats, Table } from '@/content/guides/types';
 import type { Question } from '@/content/types';
-import { byline, type Author } from '@/content/guides/authors';
+import { byline, writtenBy, type Author } from '@/content/guides/authors';
 import { href } from '@/lib/href';
 import Check from './Check';
 import Enquiry from './Enquiry';
 import Payback from './Payback';
-import { Head, Src } from './parts';
+import { Head, Src, Words } from './parts';
 
 interface Heading { eyebrow: string; title: string; lead?: string; leadSource?: number }
 
@@ -49,7 +49,7 @@ export function Bars({ c, sep }: { c: Omit<BarsBlock, 'type' | 'chapter'>; sep?:
         ))}
         <li className="gd-axis" aria-hidden="true"><div>{c.ticks.map((t) => <span key={t} style={{ left: at(t) }}>{t}</span>)}<small>{c.unit}</small></div></li>
       </ul>
-      {c.notes && <div className="gd-two">{c.notes.map((n) => <div key={n.title}><h3>{n.title}</h3><p>{n.text}{n.source && <Src n={n.source} />}</p></div>)}</div>}
+      {c.notes && <div className="gd-two">{c.notes.map((n) => <div key={n.title}><h3>{n.title}</h3><p><Words t={n.text} />{n.source && <Src n={n.source} />}</p></div>)}</div>}
     </Sec>
   );
 }
@@ -74,7 +74,7 @@ function Rows({ c, sep }: { c: Table; sep?: boolean }) {
           ))}
         </tbody>
       </table>
-      {c.note && <p className="gd-note">{c.note}{c.noteSource && <Src n={c.noteSource} />}</p>}
+      {c.note && <p className="gd-note"><Words t={c.note} />{c.noteSource && <Src n={c.noteSource} />}</p>}
     </Sec>
   );
 }
@@ -83,7 +83,7 @@ function Steps({ c, sep }: { c: Flow; sep?: boolean }) {
   return (
     <Sec c={c} sep={sep}>
       <ol className="gd-flow" data-n={c.items.length}>{c.items.map((x) => <li key={x.name}><h3>{x.name}</h3><p>{x.text}</p>{x.time && <p className="gd-n">{x.time}</p>}</li>)}</ol>
-      {c.note && <p className="gd-note">{c.note}</p>}
+      {c.note && <p className="gd-note"><Words t={c.note} /></p>}
     </Sec>
   );
 }
@@ -99,20 +99,32 @@ function Figures({ c, sep }: { c: Stats; sep?: boolean }) {
 function Next({ c, sep }: { c: Links; sep?: boolean }) {
   return (
     <Sec c={c} sep={sep}>
-      <ul className="gd-links">{c.items.map((x) => <li key={x.to}><a className="st-cell" href={href(x.to)}><h3>{x.name}</h3><p>{x.text}</p><b aria-hidden="true">→</b></a></li>)}</ul>
+      <ul className="gd-links">{c.items.map((x) => <li key={x.to}><a className="st-cell" href={href(...(x.to.split('#') as [string, string?]))}><h3>{x.name}</h3><p>{x.text}</p><b aria-hidden="true">→</b></a></li>)}</ul>
     </Sec>
   );
 }
 
 export const Faq = ({ c, items }: { c: Heading; items: readonly Question[] }) => <Questions eyebrow={c.eyebrow} title={c.title} items={items} />;
 
-export function Sources({ c }: { c: NonNullable<GuideContent['sources']> }) {
+/** Photo, role and experience of the author, at the end of the sources. */
+function By({ a }: { a: Author }) {
+  return (
+    <div className="gd-by">
+      <img src={`/images/pages/our-story/people/${a.photo}.jpg`} alt={a.name} width="640" height="800" loading="lazy" decoding="async" />
+      <div><p className="gd-n">{writtenBy}</p><h3>{a.name}</h3><p>{a.role}</p></div>
+      <p>{a.about}</p>
+    </div>
+  );
+}
+
+export function Sources({ c, author }: { c: NonNullable<GuideContent['sources']>; author?: Author }) {
   return (
     <section className="sec gd-sources" id="sources">
       <div className="sep" />
       <div className="ab-w">
         <Head c={c} />
         <ol>{c.items.map((x, i) => <li key={x.what} id={`source-${i + 1}`}><b>{x.by}</b><p>{x.what}</p></li>)}</ol>
+        {author && <By a={author} />}
       </div>
     </section>
   );
@@ -140,7 +152,7 @@ export default function Guide({ c, author, service }: { c: GuideContent; author?
       <Hero c={c.hero} author={author} />
       {c.blocks.map((b, i) => <Draw key={b.id} c={b} sep={i > 0 && !tool(c.blocks[i - 1])} />)}
       <Faq c={c.faq} items={c.faq.items} />
-      {c.sources && <Sources c={c.sources} />}
+      {c.sources && <Sources c={c.sources} author={author} />}
       <Enquiry c={c.enquiry} guide={c.hero.title} need={c.need} service={service} />
     </main>
   );

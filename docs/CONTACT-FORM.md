@@ -5,7 +5,8 @@
 | Step | Address | What it does | Without it |
 |---|---|---|---|
 | Read | `POST /api/enquiry/read` | Deskmate has Claude read the message and returns the need, industry, timing, a one-line summary and one question with answers to tap. Nothing is stored by the site. | The page uses its own rules (`form` in `src/content/pages/contact.ts`). Visitors see no error. |
-| Find a page | `POST /api/guide` | On phones, "Tell our AI what you need" in the drawer "Where to next?". Deskmate's reading above, with our service pages (`src/content/site/find-page.ts`) in place of the needs, so Claude names one page. Nothing is stored. | Simple words (`match` in the same file) find the page, and the answer does not claim to be from the AI. |
+| Pages while typing | `POST /api/find` | In the drawer "Where to next?" on phones. Our own index of every section (`tools/build/search-index.ts`, `worker/search.ts`). No AI, nothing is stored. | No pages while typing. |
+| Ask our AI | `POST /api/guide` | The same field, sent. Deskmate's `answer` has Claude answer in one line from the eight best sections (`worker/guide.ts`). Our code drops an answer with a number that stands in none of the sections it names. Prices in the visitor's currency (`worker/prices.ts`). A question that nothing on the site answers is kept in Deskmate (Website CMS, AI search), reworded and without who asked; an answer saved there comes back as `saved` and is said word for word, only its price converted. The site itself stores nothing. `tools/checks/ask-guide.ts` asks about 150 questions and counts the right answers. | The pages that our search finds, without an answer, and not called AI. |
 | Check | `POST /api/enquiry/check` | Asks public DNS (Cloudflare) whether the email address's domain can receive mail. Only the domain is looked up. It cannot tell whether the person's own mailbox exists. Also returns the visitor's country when the browser cannot tell. | The address is accepted on its spelling alone. |
 | Send | `POST /api/enquiry` | Checks the form and hands it to Deskmate, which emails it to Rokkun with the visitor as the reply address. | Staging shows the last screen and says that nothing was sent. Production says it failed and shows the phone number. |
 
@@ -69,8 +70,8 @@ and the visitor reads that it is not available yet. For a new edition, upload a 
 ## Email, country and phone
 
 - Misspelt, personal and temporary addresses are recognised in the browser from `form.details` in `src/content/pages/contact.ts`. Personal addresses are accepted, and the email to Rokkun marks them as Personal or Work.
-- The country comes from the browser's time zone and sets the phone code. Both can be changed in a searchable list (`01-picker.js`), and they can differ. Phone is preferred, not required.
-- Calling codes and number lengths in `02-details.js` come from Google's libphonenumber data (December 2026).
+- The country comes from the browser's time zone and sets the phone code. Both can be changed in a searchable list (`ds/st-tel.js`), and they can differ. The short form (`AskForm.tsx`) uses the same code and list for its phone number. Phone is preferred, not required.
+- Calling codes and number lengths in `ds/st-tel.js` come from Google's libphonenumber data (December 2026).
 
 ## Limits and safety
 

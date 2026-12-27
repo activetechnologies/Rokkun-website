@@ -1,6 +1,7 @@
 /**
  * The way on, on phones and upright tablets: a row that rises out of the chapter bar once 60% of the page has been seen, or when someone races down
- * (docs/STYLE.md, "Next page"). It names the next page, or at the end of a section asks where to go and opens a drawer with the other sections.
+ * (docs/STYLE.md, "Next page"). It names the next page, one tap away, with More beside it. At the end of a section it asks where to go. Both open a drawer with
+ * the other sections and our AI.
  * It waits in a <template>; assets/ds/st-next.js puts it into the page's bar and leaves out what this visitor has read. A page without a bar has none.
  * Which page leads where: src/config/next-page.ts.
  */
@@ -19,8 +20,9 @@ export default function NextPage({ id, phone }: { id: string; /** A MOVE page: i
     <template id="nxpT">
       <div className="nxp" inert>
         <div>
-          {next.links.map(({ path, label, name }) => <a key={path} href={path}><span><small>{label}</small> <b>{name}</b></span><Arrow /></a>)}
-          {next.ask && <button type="button" aria-haspopup="dialog"><span><small>{w.askSmall}</small> <b>{w.ask}</b></span><Up /></button>}
+          {next.links.map(({ path, label, name }) => <a className="nxp-w" key={path} href={path}><span><small>{label}</small> <b>{name}</b></span><Arrow /></a>)}
+          {next.ask && next.links.length > 0 && <button type="button" className="nxp-m" aria-haspopup="dialog" aria-label={w.moreLong}><b>{w.more}</b><Up /></button>}
+          {next.ask && <button type="button" className="nxp-w" aria-haspopup="dialog"><span><small>{w.askSmall}</small> <b>{w.ask}</b></span><Up /></button>}
         </div>
       </div>
       {next.ask && (
