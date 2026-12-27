@@ -437,7 +437,7 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-qs>p b{color:var(--ink)}
 /* what each leader gets */
 .pk-dk.ph-ld{background:var(--t1)}
-.ph-ld>.pk-ts{padding:0 24px}
+.ph-ld>.pk-ts{gap:12px;padding:0 24px}
 .ph-ld .pk-p h3{margin-top:8px}
 .ph-ev{margin-top:32px;padding-bottom:10px;border-bottom:1px solid var(--ln)}
 /* questions to ask any partner */
