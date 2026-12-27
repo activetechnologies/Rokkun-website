@@ -1,0 +1,49 @@
+/* cybersecurity-ai-security · Independent proof (sections/Proof.tsx): words and the two names on the left, the sample of the open one on the right */
+#proof .pf-l,#proof .pf-b p{margin:0;padding:0;list-style:none}
+#proof .pf-b{display:grid;justify-items:start;gap:16px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+#proof .pf-b .pf-w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:13px}
+#proof .pf-g{display:inline-flex;align-items:center;min-height:44px;color:#172C50}
+#proof .pf-g svg{display:block;width:auto;height:32px;fill:currentColor;stroke:none}
+#proof .pf-y{color:#172C50}
+#proof .pf-y small{display:block;margin-bottom:4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+#proof .pf-s .pf-n{margin:16px 0 0;font:400 13px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+#proof :is(.tw,.tm):not(#_){display:block}
+#proof :is(.tw-sm,.tm-sm){border-radius:0;background:#fff;box-shadow:var(--ds-c)}
+@media (min-width:981px){
+#proof .pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
+#proof .pf-lf .st-lead{margin-top:24px}
+#proof .pf-lf .pf-l{margin-top:32px;border-top:1px solid var(--ln)}
+#proof .pf-l li{border-bottom:1px solid var(--ln);transition:background-color .3s}
+#proof .pf-l button{display:flex;align-items:baseline;gap:12px;width:100%;padding:16px;border:0;background:none;text-align:left;cursor:pointer}
+#proof .pf-l button small{flex:none;width:20px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#143DB2}
+#proof .pf-l button b{font:500 20px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#4A5872;transition:color .3s,transform .3s cubic-bezier(.22,1,.36,1)}
+#proof .pf-l .on button b{color:#143DB2}
+#proof .pf-l button:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
+#proof .pf-x{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),visibility .5s}
+#proof .on>.pf-x{grid-template-rows:1fr;visibility:visible}
+#proof .pf-x>.pf-b{min-height:0;padding:0 16px 0 48px;overflow:hidden}
+#proof .on>.pf-x>.pf-b{min-height:var(--pf-h,0);align-content:start}
+#proof .pf-r{display:grid;align-items:center}
+#proof .pf-s{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
+#proof .pf-s.on{visibility:visible;opacity:1}
+#proof :is(.tw-sm,.tm-sm){padding:32px}
+}
+@media (min-width:981px) and (max-width:1180px){#proof .pf{gap:32px}}
+@media (hover:hover) and (min-width:981px){
+#proof .pf-l li:not(.on):hover{background-color:#F1F6FF}
+#proof .pf-l button:hover b{color:#143DB2;transform:translateX(6px)}
+}
+@media (max-width:980px){
+/* the shared row (rk-std.css) sets its own text size and takes every margin away */
+#proof .pf-b p:not(.pf-w){font-size:16px;line-height:1.5}
+#proof :is(.tw-sh,.tm-sh){margin:0 0 12px;font-size:13px;line-height:1.3}
+#proof .tw-src{margin:0 0 16px;padding:0 0 12px}
+#proof .tw-fn p{margin:0 0 6px;font-size:13px;line-height:1.3}
+#proof .tw-fx{margin:16px 0 0;padding:12px;font-size:13px;line-height:1.35}
+#proof .tm-top p{font-size:13px}
+#proof .tm-bars{margin:12px 0 0}
+#proof .pf-s{margin-top:24px}
+#proof :is(.tw-sm,.tm-sm){padding:20px}
+}
+@media (min-width:641px) and (max-width:980px){#proof .rk-row-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}#proof .pf-s{margin-top:0}}
+@media (prefers-reduced-motion:reduce){#proof :is(.pf-x,.pf-s,.pf-l b){transition:none}}

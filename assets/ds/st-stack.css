@@ -1,0 +1,16 @@
+/* The technologies of a page in a pop-up or a drawer (components/shared/ToolStack.tsx) */
+.tls-o{display:block;margin:0;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.tls-o:focus-visible{outline:2px solid #386AF8;outline-offset:4px}
+.tls .sf-t{margin:0;font:500 24px/1.25 "Space Grotesk",Arial,sans-serif;letter-spacing:-.03em;color:#172C50}
+.tls :is(p,h3,h4,ul){margin:0;padding:0;list-style:none}
+.tls .tls-t{max-width:640px;font:500 16px/1.5 Inter,Arial,sans-serif;color:#3D4C68}
+.tls section{margin-top:32px;padding:0;background:none}
+.tls h3{padding-bottom:12px;border-bottom:1px solid var(--ln);font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
+.tls-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;padding-top:16px!important}
+.tls h4{font:500 20px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
+.tls li>p{margin-top:4px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.tls li>ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tls li li{padding:6px 10px;background:#F7F8FB;box-shadow:inset 0 0 0 1px var(--ln);font:500 13px/1.4 Inter,Arial,sans-serif;color:#172C50}
+@media (min-width:981px){.tls .rk-pop-h{padding-left:40px}.tls .rk-pop-b{padding:24px 40px 40px}.tls .rk-pop-p{width:min(1000px,100%)}.tls-o .rk-up{display:none}}
+@media (max-width:980px){.tls-o{display:flex;align-items:center;min-height:44px;gap:12px;justify-content:space-between}.tls-o>b{display:none!important}.tls .sf-t{font-size:20px}}
+@media (max-width:640px){.tls-g{grid-template-columns:minmax(0,1fr)}}

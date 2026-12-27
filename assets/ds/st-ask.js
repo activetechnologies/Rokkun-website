@@ -47,6 +47,12 @@ function form(box, roll) {
     if (top < 64 && s !== s1) scrollTo({ top: scrollY + box.querySelector('.gd-enq-f').getBoundingClientRect().top - 104, behavior: calm ? 'auto' : 'smooth' });
   };
   const flag = (i, bad) => { if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); };
+  /* what was typed stays in this tab until it is sent: a reload or a look at another page loses nothing */
+  const KEY = 'rk-ask', kept = { message: msg, name: $('#gdName'), email: $('#gdMail'), phone: $('#gdTel') };
+  const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fromEntries(Object.entries(kept).map(([k, i]) => [k, i.value])))); } catch { /* no storage: nothing is kept */ } };
+  const forget = () => { try { sessionStorage.removeItem(KEY); } catch { /* the same */ } };
+  try { const old = JSON.parse(sessionStorage.getItem(KEY) || '{}'); for (const k in kept) if (old[k] && !kept[k].value) kept[k].value = old[k]; } catch { /* the same */ }
+  for (const k in kept) kept[k].addEventListener('input', keep);
   const whole = () => [msg.value.trim(), numbers].filter(Boolean).join('\n\n');
 
   /* the button of the calculator or the check brings its result along; the visitor can take them out again */
@@ -94,7 +100,12 @@ function form(box, roll) {
       s3.textContent = '';
       const h = document.createElement('h3'), p = document.createElement('p');
       h.textContent = fill(r.preview ? W.preview : W.sent, who); p.textContent = fill(r.preview ? W.previewText : W.sentText, who);
-      s3.append(h, p); show(s3); s3.focus({ preventScroll: true });
+      s3.append(h, p);
+      if (W.read) { /* one page to read while they wait */
+        const n = document.createElement('p'), a = document.createElement('a'), l = document.createElement('span'), i = document.createElement('b');
+        n.className = 'gd-next'; n.textContent = W.read.lead; a.href = W.read.href; l.textContent = W.read.name; i.textContent = '→'; i.setAttribute('aria-hidden', 'true'); a.append(l, ' ', i); n.append(a); s3.append(n);
+      }
+      forget(); show(s3); s3.focus({ preventScroll: true });
       s1.reset(); s2.reset(); carry(''); if (phone) phone.home();
     } catch (x) {
       const dead = x.code === 'email_domain';
