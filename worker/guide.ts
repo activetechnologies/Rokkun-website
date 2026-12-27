@@ -13,7 +13,7 @@ import { kindOf } from '../src/config/page-kind';
 import { routeById, routes } from '../src/config/routes';
 import { deskmate, type Env } from './deskmate';
 import { convert, currencyFor, localGuide, type Currency } from './prices';
-import { openIndex, search, textsOf, words, type Found } from './search';
+import { firstOf, openIndex, search, textsOf, words, type Found } from './search';
 
 const has = (words: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${words})(?![\\p{L}\\p{N}])`, 'iu').test(text);
 const COST = 'costs?|prices?|pricing|priced|charges?|fees?|rates?|budget|quotes?|how much|expensive|cheap';
@@ -30,9 +30,11 @@ const industryPages = (name: unknown) => {
 /** The pages that our own list names, best first: from what Claude picked, else from the visitor's words. */
 function listed(text: string, picked?: { need?: unknown; industry?: unknown; job?: boolean }): string[] {
   const chosen = picked?.job ? find.find((f) => f.ids[0] === 'careers') : find.find((f) => f.need === picked?.need);
-  const hits = find.filter((f) => has(f.match, text)), trade = industryPages(picked?.industry || industries.find((i) => has(`${i.name}|${i.match}`, text))?.name);
-  const about = chosen ?? hits[0];
-  if (trade && (!about || about.wide)) return [trade.page, ...trade.solutions, ...trade.project]; // the industry is all they named: its page, what we build for it, a project
+  const hits = find.filter((f) => has(f.match, text)), clear = hits.find((f) => !f.wide), named = industries.find((i) => has(`${i.name}|${i.match}`, text))?.name;
+  const trade = industryPages(picked?.industry || named);
+  // In a few words that name one of our subjects ("RAG or fine tuning") there is nothing to interpret, so they go before Claude's reading.
+  const about = chosen && !chosen.wide && clear && words(text).length <= 4 ? clear : chosen ?? hits[0];
+  if (trade && (!about || about.wide || (named && !clear))) return [trade.page, ...trade.solutions, ...trade.project]; // the industry is all they named: its page, what we build for it, a project
   // the words may add the first page of another thing they name; a wide word ("AI", "software") must not crowd a clear answer
   const lead = about?.ids ?? [], more = chosen ? hits.slice(0, 1).flatMap((f) => f.ids) : hits.slice(1, 2).map((f) => f.ids[0]);
   return [...new Set([lead[0], ...[...lead.slice(1), ...more, ...(trade ? [trade.page, ...trade.project] : [])].sort((a, b) => rank(a) - rank(b))])].filter(Boolean);
@@ -52,6 +54,10 @@ function best(text: string, found: Found[], list: string[]) {
   return [...seen.values()].sort((a, b) => b.score - a.score);
 }
 
+/** Pages for one market. Elsewhere the general page goes first, and they come up only when nothing else says it as well. */
+const MARKET: Record<string, Currency> = {
+  'ai-transformation-india': 'INR', 'digital-twin-india': 'INR', 'guide-digital-twin-uk-manufacturers': 'GBP', 'guide-ai-consulting-australia': 'AUD', 'guide-ai-consulting-uae-saudi-arabia-oman': 'AED',
+};
 /** What a visitor in this country should be shown when they ask for a price. */
 function market(text: string, country: string) {
   const currency = currencyFor(text, country), local = has(COST, text) && !has('twins?', text) ? localGuide[currency] : undefined;
@@ -60,7 +66,8 @@ function market(text: string, country: string) {
 async function look(text: string, env: Env, country: string, typing: boolean) {
   const { local, currency } = market(text, country), list = listed(text);
   let found: Found[] = [];
-  try { found = search(await openIndex(env.ASSETS), local ? `${text} ${routeById(local).title}` : text, typing); } catch (e) { console.error('search index', (e as Error).message); }
+  try { found = search(await openIndex(env.ASSETS), local ? `${text} ${routeById(local).title}` : text, typing)
+    .map((f) => ({ ...f, score: f.score * (MARKET[f.page] && MARKET[f.page] !== currency ? 0.6 : 1) })).sort((a, b) => b.score - a.score); } catch (e) { console.error('search index', (e as Error).message); }
   if (local) { list.unshift(local); found = found.filter((f) => f.page !== 'guide-ai-implementation-cost-india'); }
   return { found, currency, local, list: list.filter((id) => !local || id !== 'guide-ai-implementation-cost-india') };
 }
@@ -87,16 +94,20 @@ function savedAnswer(x: unknown, currency: Currency) {
 
 /** `check`: one of our own test questions (tools/checks/ask-guide.ts), which Deskmate must not keep. */
 export async function answer(text: string, env: Env, country: string, check = false) {
-  const { found, currency, local } = await look(text, env, country, false);
+  const { found, currency, local, list } = await look(text, env, country, false);
+  // "What do you do?" has no word to search for, but our own list knows the page: Claude always gets the two that lead there
+  let ours: Found[] = [];
+  try { const index = await openIndex(env.ASSETS); ours = list.slice(0, 2).flatMap((id) => found.find((f) => f.page === id) ?? firstOf(index, id) ?? []); } catch { /* logged by look() */ }
   // three parts of one page at most, so that one long page does not fill the list
-  const count = new Map<string, number>(), few = found.filter((f) => { const n = (count.get(f.page) ?? 0) + 1; count.set(f.page, n); return n <= 3; }).slice(0, SENT + 6);
+  const count = new Map<string, number>(), few = [...found.slice(0, 3), ...ours.filter((f) => found.indexOf(f) < 0 || found.indexOf(f) > 2), ...found.slice(3).filter((f) => !ours.includes(f))].filter((f) => { const n = (count.get(f.page) ?? 0) + 1; count.set(f.page, n); return n <= 3; }).slice(0, SENT + 5);
   let sections: { f: Found; words: string }[] = [];
   try { sections = (await textsOf(env.ASSETS, few)).map((t, i) => ({ f: few[i], words: t })); } catch (e) { console.error('search texts', (e as Error).message); }
   const rupees = sections.some((s) => s.words.includes('₹')) && currency !== 'INR';
-  sections = sections.filter((s) => !local || !s.words.includes('₹')).slice(0, SENT).map((s) => ({ ...s, words: convert(s.words, currency) }));
+  sections = sections.filter((s) => !local || !s.words.includes('₹')).slice(0, SENT - 1).map((s) => ({ ...s, words: convert(s.words, currency) }));
+  sections.push({ f: { page: 'our-story', at: '', head: 'Company facts', score: 0, share: 0, n: -1, part: 0 }, words: FACTS }); // a section, so that Claude names it as its source
 
   const r = await deskmate(env, 'answer', {
-    question: text, check, needs: find.map((f) => f.need), industries: industries.map((i) => i.name), facts: FACTS,
+    question: text, check, needs: find.map((f) => f.need), industries: industries.map((i) => i.name), facts: '',
     note: rupees && !local ? 'The prices are what this work costs from India, converted to the visitor’s currency. Say "about" and "from India" when you give one.' : '',
     sections: sections.map(({ f, words: t }, i) => ({ n: i + 1, path: routeById(f.page).path, page: routeById(f.page).title, kind: kindOf(f.page), heading: f.head, text: t })),
   }, 9000);
@@ -109,12 +120,13 @@ export async function answer(text: string, env: Env, country: string, check = fa
   if (said && !sound) console.error('guide: the answer is too long, or a number in it stands in none of the sections');
 
   const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job' }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));
-  const from = used.map(({ f }) => ({ id: f.page, at: f.at }));
+  // among the sections that hold the answer, one on a page that our list names goes first
+  const from = used.map(({ f }) => ({ id: f.page, at: f.at })).sort((a, b) => Number(picked.some((p) => p.id === b.id)) - Number(picked.some((p) => p.id === a.id)));
   const saved = o.kind === 'other' ? null : savedAnswer(o.saved, currency);
   if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id, at: saved.at }] : []), ...from, ...picked], 1) };
-  // nothing answers it, and Deskmate has kept it for a person: only a page that Claude read it on, else Get in touch
-  if (o.gap === true) return { ai: true, answer: '', pages: cards(from, 1) };
+  // nothing answers it, and Deskmate has kept it for a person: only a page that is about it, else Get in touch
+  if (o.gap === true) return { ai: true, answer: '', pages: cards(o.asks === 'question' ? from : [...picked, ...from], o.asks === 'question' ? 1 : 4) };
   // a question leads to the one page that answers it; a topic to every page that fits (Akshay, 27 Dec 2026)
-  const pages = o.kind === 'other' ? [] : o.asks === 'question' ? cards([...from, ...picked], 1) : cards([...picked, ...from], 4);
+  const pages = o.kind === 'other' ? [] : o.asks === 'question' ? cards(sound ? [...from, ...picked] : [...picked, ...from], 1) : cards([...picked, ...from], 4);
   return { ai: true, answer: sound && o.kind !== 'other' ? said : '', pages };
 }
