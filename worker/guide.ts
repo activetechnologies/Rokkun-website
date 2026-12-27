@@ -34,7 +34,7 @@ function listed(text: string, picked?: { need?: unknown; industry?: unknown; job
   const trade = industryPages(picked?.industry || named);
   let chosen = picked?.job ? find.find((f) => f.ids[0] === 'careers') : find.find((f) => f.need === picked?.need);
   // Claude names the need less well than it finds the answer: what neither the words, nor the industry, nor its own sources bear out is dropped
-  if (chosen && !picked!.job && !hits.includes(chosen) && (hits.length || trade) && !chosen.ids.some((id) => picked!.from.includes(id) || trade?.solutions.includes(id))) chosen = undefined;
+  if (chosen && !picked!.job && !hits.includes(chosen) && (clear || trade) && !chosen.ids.some((id) => picked!.from.includes(id) || trade?.solutions.includes(id))) chosen = undefined;
   // In a few words that name one of our subjects ("RAG or fine tuning") there is nothing to interpret, so they go before Claude's reading.
   const about = chosen && clear && words(text).length <= 4 && !(chosen.wide && trade) ? clear : chosen ?? hits[0];
   if (trade && (!about || about.wide || (named && !clear))) return [trade.page, ...trade.solutions, ...trade.project]; // the industry is all they named: its page, what we build for it, a project
@@ -108,7 +108,7 @@ export async function answer(text: string, env: Env, country: string, check = fa
   try { sections = (await textsOf(env.ASSETS, few)).map((t, i) => ({ f: few[i], words: t })); } catch (e) { console.error('search texts', (e as Error).message); }
   const rupees = sections.some((s) => s.words.includes('₹')) && currency !== 'INR';
   sections = sections.filter((s) => !local || !s.words.includes('₹')).slice(0, SENT - 1).map((s) => ({ ...s, words: convert(s.words, currency) }));
-  sections.push({ f: { page: 'our-story', at: '', head: 'Company facts', score: 0, share: 0, n: -1, part: 0 }, words: FACTS }); // a section, so that Claude names it as its source
+  sections.push({ f: { page: list.includes('contact') ? 'contact' : 'our-story', at: '', head: 'Company facts', score: 0, share: 0, n: -1, part: 0 }, words: FACTS }); // a section, so that Claude names it as its source
 
   const r = await deskmate(env, 'answer', {
     question: text, check, needs: find.map((f) => f.need), industries: industries.map((i) => i.name), facts: '',
@@ -124,14 +124,15 @@ export async function answer(text: string, env: Env, country: string, check = fa
   if (said && !sound) console.error('guide: the answer is too long, or a number in it stands in none of the sections');
 
   const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job', from: used.map((s) => s.f.page) }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));
+  if (local) picked.unshift({ id: local, at: '' }); // the prices of their own market
   // among the sections that hold the answer, one on a page that our list names goes first
   const from = used.map(({ f }) => ({ id: f.page, at: f.at })).sort((a, b) => Number(picked.some((p) => p.id === b.id)) - Number(picked.some((p) => p.id === a.id)));
   // one or two words name a topic, also when Claude takes them for a question or for nothing of ours ("contact")
   const short = !QUESTION.test(text) && words(text).length <= 2, question = o.asks === 'question' && !short, away = o.kind === 'other' && !(short && picked.length);
   const saved = away ? null : savedAnswer(o.saved, currency);
   if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id, at: saved.at }] : []), ...from, ...picked], 1) };
-  // nothing answers it, and Deskmate has kept it for a person: only a page that is about it, else Get in touch
-  if (o.gap === true) return { ai: true, answer: '', pages: cards(question ? from : [...picked, ...from], question ? 1 : 4) };
+  // nothing answers it, and Deskmate has kept it for a person: only a page that is about it, else Get in touch. "Who are you" has no word of its own to doubt our list by
+  if (o.gap === true) return { ai: true, answer: '', pages: cards(question && words(text).length ? from : [...picked, ...from], question ? 1 : 4) };
   // a question leads to the one page that answers it; a topic to every page that fits (Akshay, 27 Dec 2026)
   const pages = away ? [] : question ? cards(sound ? [...from, ...picked] : [...picked, ...from], 1) : cards([...picked, ...from], 4);
   return { ai: true, answer: sound && !away ? said : '', pages };
