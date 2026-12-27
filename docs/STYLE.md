@@ -433,9 +433,9 @@ A double tap and a tap into a form field no longer zoom the page: form fields ar
 
 ## Phones held sideways
 
-A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The MOVE pages follow, AI strategy first; then the other pages.
+A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The MOVE pages follow, then the For tech startups pages; then the other pages.
 
-- **Files of its own, never the main ones.** `ds/st-sideways.css` and `.js` for the side, the header and the footer of every such page; `ds/st-sideways-home` and `ds/st-sideways-move` for the page's own parts. `Sideways.tsx` loads them. The stylesheets apply to that screen only, the scripts are fetched only when the phone is held that way. No other file gets a rule for this screen, and these never change another one.
+- **Files of its own, never the main ones.** `ds/st-sideways.css` and `.js` for the side, the header and the footer of every such page; `ds/st-sideways-home`, `ds/st-sideways-move` and `ds/st-sideways-startup` for the page's own parts. `Sideways.tsx` loads them. The stylesheets apply to that screen only, the scripts are fetched only when the phone is held that way. No other file gets a rule for this screen, and these never change another one.
 - **The upright phone page is the model,** with its pictures, swipes and movement (Akshay, 26 Dec 2026, on the first version made of rows of tabs: "your ui components are repetitive and basic"). What a section can do upright, it can do sideways.
 - **A headline across the page, then one working part** under it that fits one screen. **Every section has a form of its own;** no two sections use the same one:
   - For enterprises: M, O, V and E are four sheets side by side. The open one is wide, with its letter large; a tap or a swipe slides the sheets over each other.
@@ -457,6 +457,13 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - What each leader gets: one large answer over the row of people. Questions: the two lists of who we fit stand open beside each other.
   - No button names the next choice, because all choices are in view and a swipe goes on.
   - Chapters and Get in touch stand in the header. The next page comes out under the header as one thin row.
+- **The parts of the For tech startups pages** (the upright markup, arranged by the stylesheet):
+  - Where startups get stuck: four doors side by side. The open one is wide and blue, a tap or a swipe opens the next.
+  - What we do: the large sheet and two small ones that trade places. What we build: the sample beside its words, all eight names under them.
+  - How we work: a track of four steps, the open step's sentence beside who does what. Case studies, Why Rokkun and the questions: as on the homepage and the MOVE pages, with the record in one strip under the blue shape.
+  - Technologies: ten small tiles at most, five in a row; each opens its sheet.
+  - Rows that open upright (attacks, what breaks, requests, legacy work): the names on the left, the chosen answer on the right, one always open.
+  - A product in layers, the hours of a day, a cloud bill, a map of customers: the whole drawing is seen at once, its choices beside or above it.
 - **A headline never stands in a narrow column.** It takes two lines at most.
 - **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
 - **The side is 20px,** or the camera's edge when the page runs under it. Chrome on an iPhone keeps that strip free itself; the strip takes the colour of the section in view.
