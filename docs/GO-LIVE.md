@@ -5,6 +5,18 @@ Staging stays the Worker `rokkun-website`, built from `main`. A merge to `main` 
 
 Nothing below happens before Akshay has reviewed staging and said go.
 
+## Releases
+
+Three pushes a day to `live`, at 2 PM, 6 PM and 10 PM India time (Akshay, 27 Dec 2026). Everything approved by then goes together. If nothing is ready, there is no push.
+
+1. Build one combined version: `live` plus the approved changes, one commit for each change, so that one can be taken back alone.
+2. Run every check on that combined version, not only on each change: `npm run check`, then CI by hand on its branch (Actions, CI, Run workflow), which runs all browser tests.
+3. Look at the changed pages and at one page of each kind, on phone, tablet and computer, light and dark, against [STYLE.md](STYLE.md).
+4. Hold back a change that breaks something, and check the rest again. No green result in time means the next push, never a push without it.
+5. Push the tested commit itself at the set time, then check rokkun.io. If something is broken, revert that change at once.
+
+An emergency is something broken for visitors on rokkun.io: a page that does not open, a form that does not send, content that is missing or unreadable. Its fix may go at any time, after the same checks as far as time allows.
+
 ## Before the day
 
 1. Close the open facts in `src/content/site/company.ts`. The production build stops while one is open.
