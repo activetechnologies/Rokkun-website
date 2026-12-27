@@ -134,7 +134,8 @@
 #main#main#main .gl-pick:nth-child(n){border-top:0}
 #main#main#main .gl-pick:nth-child(n+2){border-left:1px solid var(--sw-line)}
 #main#main#main .gl-pick .gl-pick-b{height:60px;padding:0 10px 0 14px}
-#main#main#main .gl-pick>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:calc(200% + 2px)}
+#main#main#main .gl-pick>ul:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:calc(300% + 2px)}
+#main#main#main .gl-pick>ul b{font-size:14px;line-height:1.3}
 #main#main#main .gl-pick:nth-child(n+3)>ul{left:auto}
 #main#main#main .gl-pick:nth-child(2)>ul{left:-1px}
 #main#main#main .gl-now{margin-top:16px}
@@ -165,7 +166,8 @@
 #main#main#main .gd-form :is(label,.gd-cur>span){font-size:13px;line-height:1.2}
 #main#main#main .gd-form>div{min-height:40px}
 #main#main#main .gd-form>div:not(.gd-cur) input{height:36px}
-#main#main#main .gd-gaps li{font-size:12px}
+#main#main#main .gd-check .gd-big{font-size:20px}
+#main#main#main .gd-check .gd-out .gd-send{margin-top:4px}
 #main#main#main .gd-out .gd-send .btn-lb{font-size:14px;letter-spacing:-.01em}
 #main#main#main .gd-out dl div{padding:2px 0}
 #main#main#main .gd-form{padding-left:16px}

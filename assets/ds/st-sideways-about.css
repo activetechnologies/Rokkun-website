@@ -63,7 +63,7 @@
 /* the people: each pair in one row, what they do together beside it */
 #main#main#main .hm-cl{width:60%;margin:12px 0 4px}
 #main#main#main .hm-pr li:not(.sf-row){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;gap:0 20px;padding-bottom:8px}
-#main#main#main .hm-pr li>div b{box-sizing:border-box;height:52px;min-height:0;padding-block:4px;font-size:16px}
+#main#main#main .hm-pr li>div b{box-sizing:border-box;height:42px;min-height:0;padding-block:4px;font-size:16px}
 #main#main#main .hm-pr li:not(.sf-row)>p{margin:0;font-size:14px;line-height:1.35}
 #main#main#main .hm-pr li.sf-row{margin-top:4px!important}
 #main#main#main .hm-pr .sf-row i{position:relative;inset:auto;margin:0}
@@ -155,8 +155,11 @@
 #main#main#main .sm-bl .sf-x>div{padding:0;overflow:visible}
 #main#main#main .sm-bl p{margin:4px 0 0!important;padding:0!important;font-size:14px!important;line-height:1.35!important}
 /* who we work with: both kinds of client side by side, their logos under each */
+/* opened sideways, the two cards have no frame of their own */
+#main#main#main #clients .ab-w:not(:has(.sf-cl)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+#main#main#main #clients .ab-w:not(:has(.sf-cl))>:not(.sm-cl){grid-column:1/-1}
 #main#main#main .sf-cl{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;width:auto;height:auto!important;margin:0!important;padding:0!important;overflow:visible;transform:none}
-#main#main#main .sf-cl>.sm-cl{display:flex;flex-direction:column;box-sizing:border-box;width:auto;height:256px;padding:16px 20px 0;overflow:hidden;border:0;background:var(--sw-card);box-shadow:var(--lift);transform:none;opacity:1}
+#main#main#main :is(.sf-cl,#clients .ab-w)>.sm-cl{display:flex;flex-direction:column;box-sizing:border-box;width:auto;height:256px;padding:16px 20px 0;overflow:hidden;border:0;background:var(--sw-card);box-shadow:var(--lift);transform:none;opacity:1}
 #main#main#main .sm-cl h3{margin-top:4px;font-size:22px;line-height:1.15}
 #main#main#main .sm-cl .d{margin-top:6px;font-size:14px;line-height:1.4}
 #main#main#main .sm-cl .ab-lk{min-height:32px;margin-top:4px}
@@ -222,12 +225,12 @@
 /* follow your data: the stops stand on one line, left to right */
 #main#main#main .ts-lbl{margin:0}
 #main#main#main .tm-rt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 12px;margin-top:12px!important}
-#main#main#main .tm-rt li:not(.ln)>button{display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:212px;padding:0!important;border:0!important}
+#main#main#main .tm-rt li:not(.ln)>button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:224px;padding:0!important;border:0!important}
 #main#main#main .tm-rt button>i:first-child{position:relative;z-index:1;flex:none;align-self:flex-start;width:12px;height:12px;margin:6px 0 6px 6px}
 #main#main#main .tm-rt small{display:block;margin:0}
 #main#main#main .tm-rt span b{display:block;margin-top:2px;font-size:17px;line-height:1.15}
 #main#main#main .tm-rt em{font-size:13px;line-height:1.35}
-#main#main#main .tm-rt .rk-up{align-self:flex-start;width:28px;height:28px;margin:auto 0 0}
+#main#main#main .tm-rt .rk-up{align-self:flex-start;width:28px;height:28px;margin:auto 0 0!important}
 #main#main#main .tm-rt .ln{top:11px;bottom:auto;left:6px;right:0;width:auto;height:2px}
 #main#main#main .tm-rt .ln i{background:linear-gradient(90deg,#143DB2,#386AF8);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .8s var(--E)}
 #main#main#main .tm-rt .ln b{display:none}
@@ -305,8 +308,8 @@
 #main#main#main .cr-pn .cr-pn-c{padding:6px 0 4px}
 #main#main#main .cr-pn .cr-pn-c b{font-size:16px;line-height:1.2}
 #main#main#main .cr-pn .cr-pn-c span{margin-top:0;font-size:14px;line-height:1.25}
-#main#main#main .cr-pn button[aria-expanded=true]:not(:has(.cr-pn-c:nth-child(3))) .cr-pn-art{display:block;top:auto;right:0;bottom:0}
-#main#main#main .cr-hp-you{padding:3px 8px;font-size:12px}
+#main#main#main .cr-pn button[aria-expanded=true]:not(:has(.cr-pn-c:nth-child(3))) .cr-pn-art{display:block;top:auto;right:0;bottom:0;width:120px;height:120px}
+#main#main#main .cr-hp-you{padding:4px 8px;font-size:12px}
 /* how we hire: the steps on a line, the chosen one under it */
 #main#main#main .cr-hp-map{padding-top:32px}
 #main#main#main .cr-hp-map .cr-hp-s{gap:0;padding-bottom:12px}
@@ -314,7 +317,7 @@
 #main#main#main .cr-hp-map .cr-hp-s b{margin-top:6px;font-size:15px;line-height:1.15}
 #main#main#main .cr-hp-map .cr-hp-s small{display:none}
 #main#main#main .cr-hp-card{margin-top:0;background:var(--sw-card);box-shadow:var(--lift)}
-#main#main#main .cr-hp-p.on{grid-template-columns:minmax(0,5fr) minmax(0,9fr);grid-template-rows:auto auto 1fr;gap:0 20px;height:148px;box-sizing:border-box;padding:8px 8px 8px 20px}
+#main#main#main .cr-hp-p.on{grid-template-columns:minmax(0,5fr) minmax(0,9fr);grid-template-rows:auto auto 1fr;gap:0 20px;height:144px;box-sizing:border-box;padding:8px 8px 8px 20px}
 #main#main#main .cr-hp-p>div:first-child>*{grid-column:1;margin:0!important}
 #main#main#main .cr-hp-p .cr-hp-st{padding:0;background:none;font-size:13px;color:var(--sw-link)}
 #main#main#main .cr-hp-p h3{font-size:20px;line-height:1.2}
@@ -348,12 +351,19 @@
 #main#main#main #ctS1>:is(.ct-err,.ct-bar,.ct-alt){grid-column:1/-1}
 #main#main#main #offices .ab-w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
 #main#main#main #offices .ab-w>.ab-head{grid-column:1/-1}
-#main#main#main #offices .ct-tabs{margin:0}
-#main#main#main #offices .ct-map{height:208px;min-height:0;margin:4px 0 0}
-#main#main#main #offices .ct-ofs{grid-area:2/2/4/3;position:static;width:auto;height:264px;margin:0;background:var(--sw-card);box-shadow:var(--lift)}
-#main#main#main #offices .ct-of{box-sizing:border-box;height:264px;padding:16px 20px;box-shadow:none}
+#main#main#main #offices .ct-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:4px;background:var(--sw-pale)}
+#main#main#main #offices .ct-tabs button{position:relative;min-height:44px;padding:0 8px;border:0;background:none;font:500 16px/1.3 Inter,Arial,sans-serif;color:var(--sw-soft)}
+#main#main#main #offices .ct-tabs button::before{content:"";position:absolute;inset:0 2px auto;height:2px;background:var(--G);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--E)}
+#main#main#main #offices .ct-tabs [aria-pressed=true]{background:var(--sw-card);color:var(--sw-ink)}
+#main#main#main #offices .ct-tabs [aria-pressed=true]::before{transform:none}
+#main#main#main #offices .ct-map{box-sizing:border-box;height:208px;min-height:0;margin:4px 0 0;padding:0;overflow:hidden}
+#main#main#main #offices .ct-ofs{display:block;grid-area:2/2/4/3;position:static;border:0;width:auto;height:264px;margin:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main #offices .ct-of:not(.on){display:none}
+#main#main#main #offices .ct-of{display:flex;flex-flow:row wrap;align-content:flex-start;column-gap:20px;border:0;box-sizing:border-box;height:264px;padding:16px 20px;box-shadow:none}
 #main#main#main #offices .ct-df{margin:4px 0 0;padding-bottom:8px;font-size:14px}
-#main#main#main #offices .ct-ad{margin:8px 0 0;font-size:14px;line-height:1.4}
+#main#main#main #offices :is(.ct-df,.ct-ad){width:100%}
+#main#main#main #offices .ct-of :is(.ab-lk,.ct-ph){min-height:44px;margin-top:4px;padding:0}
+#main#main#main #offices .ct-ad{margin:8px 0 0;padding-top:12px;border-top:1px solid var(--sw-line);font-size:14px;line-height:1.4}
 #main#main#main #offices .ct-ad span{line-height:inherit}
 
 /* ================ The smallest phones ================ */
@@ -398,4 +408,10 @@
 #main#main#main .cr-hp-p h3+p,#main#main#main .cr-hp-q p{font-size:13px;line-height:1.3}
 #main#main#main .cr-hp-q>div{padding:8px 10px}
 #main#main#main .cr-hp-p h3{font-size:18px}
+}
+/* wider than 820px the page's script shows the whole map: it stands in the middle, without the labels, which the card repeats */
+@media (min-width:821px){
+#main#main#main #ctWorld{top:50%;transform:translateY(-50%)}
+#main#main#main .ct-pin b{display:none}
+#main#main#main .ct-key{left:16px;bottom:12px}
 }
