@@ -27,6 +27,7 @@ const raw = (n: T.Node): string => {
   if (n.nodeName === '#text') return (n as T.TextNode).value;
   if (!('childNodes' in n)) return '';
   if (isEl(n) && (SKIP_TAG.has(n.tagName) || attr(n, 'aria-hidden') === 'true')) return '';
+  if (isEl(n) && has(n, 'gd-src')) return ' '; // the number of a source: "A$300,000" and its 1 are not A$300,0001
   const t = n.childNodes.map(raw).join('');
   return isEl(n) && BLOCK.test(n.tagName) ? `\n${t}\n` : t;
 };

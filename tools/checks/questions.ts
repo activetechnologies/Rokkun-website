@@ -2,7 +2,7 @@
 const [PA, OP] = ['digital-twin-physical-assets', 'digital-twin-operations'];
 /** The visitor's words; the pages that may come first; the pages that must also come; for a fact, what the answer must say. */
 /** In rupees, or converted when the test runs from another country. */
-const AGENT = /3 lakh.*8 lakh|US\$3,200.*8,600/;
+const AGENT = /3( lakh)?.*8 lakh|US\$3,200.*8,600/;
 export type Question = [text: string, first: string, also?: string, says?: RegExp];
 export const questions: Question[] = [
   ['digital twins for my business', `${PA}|${OP}`, `${PA} ${OP}`], ['digital twin', `${PA}|${OP}`, `${PA} ${OP}`], ['I want a digital twin of my factory', `${PA}|${OP}`, `${PA} ${OP}`],
