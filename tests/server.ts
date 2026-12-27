@@ -10,7 +10,7 @@ const twins = [{ path: '/digital-twins/physical-assets', title: 'Digital twins f
 
 createServer((req, res) => {
   if (req.url === '/api/jobs') res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(jobs);
-  else if (req.url === '/api/visit' && req.method === 'GET') res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"ask":true,"currency":"INR"}'); // a visitor from India
+  else if (req.url === '/api/visit' && req.method === 'GET') res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"ask":false,"currency":"INR"}'); // a visitor from India
   else if (req.url === '/api/guide') res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ai: true, answer: 'We build live copies of machines and of whole operations.', pages: twins }));
   else if (req.url === '/api/find') res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ pages: twins }));
   else void handler(req, res, { public: 'out' });
