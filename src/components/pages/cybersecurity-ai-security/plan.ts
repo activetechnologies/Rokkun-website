@@ -245,6 +245,14 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "css/pages/cybersecurity-ai-security/proof.css"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-stack.css"
+    },
+    {
+      "kind": "css",
       "src": "ds/st-lead.css"
     },
     {
@@ -258,6 +266,14 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "ds/st-startups.js"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/cybersecurity-ai-security/proof.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-stack.js"
     }
   ]
 };

@@ -258,8 +258,8 @@ export const content = {
     contact: {
       yourNextStep: "Your next step",
       tellUsWhatsOn: "Tell us what’s on your roadmap.",
-      aSpecialistWillLook: "A specialist will look at your roadmap, your stack and your team, and suggest the team that gets it built. If one engineer is enough, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      aSpecialistWillLook: "A specialist suggests the team that gets it built.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

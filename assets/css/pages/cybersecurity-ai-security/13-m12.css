@@ -861,7 +861,7 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .rtm-tg svg{flex:0 0 10px;width:10px;height:10px;margin:0;padding:0;background:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rtm-tg.z-bad{background:#FFF1CF;color:#172C50}
 .rtm-tg.z-good{background:#EAF0FF;color:#143DB2}
-.rtm-c{display:flex;gap:10px;align-items:flex-start;margin:0;padding-top:14px;border-top:1px solid rgba(23,44,80,.1);font:400 13px/1.5 var(--in);color:var(--bd)}
+.rk-row-p .rtm-c,.rtm-c{display:flex;gap:10px;align-items:flex-start;margin:0;padding-top:16px;border-top:1px solid rgba(23,44,80,.1);font:400 13px/1.5 var(--in);color:var(--bd)}
 .rtm-c b{font-weight:600;color:var(--ink)}
 .rtm-ci{flex:0 0 28px;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#EAF0FF}
 .rtm-ci svg{width:14px;height:14px;fill:none;stroke:#143DB2;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}

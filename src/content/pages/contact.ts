@@ -130,7 +130,7 @@ export const form = {
   fileType: 'Attach a PDF, Word or text file.',
   fileSize: 'This file is larger than 4 MB. Attach a smaller one.',
   sent: 'Thank you, {name}. We have your enquiry.',
-  sentText: 'A specialist will review it and reply to {email}.',
+  sentText: 'A specialist will reply to {email} within 1 business day.',
   preview: 'Thank you, {name}.',
   previewText: 'This is a test version of the site, so your enquiry was not sent.',
   failed: 'We could not send your enquiry. Your details are still here. Please try again, or call {phone}.',

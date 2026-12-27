@@ -29,7 +29,7 @@ beside it, and write no history: Git keeps that. An idea Akshay turns down gets 
 5. **Two typefaces.** Space Grotesk 500 for headlines and names, Inter for everything read as a sentence. Only the sizes in the table under "Type".
 6. **A dashed line starts every section**, and there are 96px above and below it, 64px on phones and tablets.
 7. **The headline first, the lead line under it** on the same left edge. Words left, graphic right.
-8. **Tabs change on a click only**, and nothing on the page moves when one is chosen.
+8. **Tabs change on a click only.** On a computer nothing on the page moves when one is chosen; on phones and tablets a choice takes the room it needs.
 9. **What can be used answers to the pointer in one way; what is only read stays still.** On a phone, what does nothing shows nothing.
 10. **Every rule holds in both themes and on every screen**: light and dark, computer, tablet and phone.
 
@@ -48,7 +48,7 @@ Never bring these back, not even as an option to choose from.
 | Page numbers | bare figures under a thin line, with Previous and Next far away at the edges |
 | Layout | the lead line beside the headline (the homepage has three exceptions, see "Lead lines"), a headline across the top of a graphic, an empty left column, large outlined numbers |
 | Movement | tabs that change by themselves or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
-| Next step | bars, 3D scenes or line drawings behind the card, extra links in it |
+| Next step | bars, 3D scenes or line drawings behind the card, extra links in it, long words: a headline of two lines, one sentence and a short note are enough |
 | Menu | a tint, an arrow or a line on top on hover, icons, a preview panel, a separate "All industries" item |
 | Phones | a row of cards that runs off the screen, except the shared swipe cards; tablet or desktop parts made narrow; a closing next step section where the bar or the homepage's button has Get in touch |
 
@@ -266,6 +266,20 @@ Use the shared part. Change a part in its own file, for every page at once, neve
   bars at the foot of the screen wait until it is answered. It never covers the page with a tint or holds the scroll. Name 24 (22 on phones), one short text, the link to the Privacy page, then
   Decline and Accept as two joined cells of the same size and look, because neither answer may be favoured. "Choose" beside the link opens two tick boxes, both empty, and Accept becomes Save. Only visitors who must be asked see it ([ANALYTICS.md](ANALYTICS.md)).
 
+## Easy to use
+
+Approved by Akshay on 27 December 2026. They hold for every new page, and for a page when it is changed.
+
+1. **Easy to tap.** On phones and tablets, everything you tap answers on at least 44 by 44px, and two areas never overlap. The look can stay smaller: `ds/st-tap.css` adds an empty layer around it. A link inside a sentence keeps the height of its line, and source numbers in guides end where the next one starts. `tests/tap-size.spec.ts` measures it.
+2. **Seven choices at most** in one group seen at once. A longer list is split into named groups, or the rest goes in a drawer. The technologies of a page stand in named groups of three areas at most (`ToolStack.tsx`). Lists people look through, such as the questions and the guides, are exempt.
+3. **Ten sections at most** between the banner and the next step. A new section replaces or joins an old one. Guides and legal pages are exempt. `tests/tap-size.spec.ts` counts them.
+4. **The strongest point first, the second strongest last,** in every list, row of cards and set of reasons. Steps keep their own order.
+5. **An answer within 0.4 seconds.** Every tap shows something at once. If our server needs longer, the button says what is happening.
+6. **Forms forgive.** They accept spaces and any way of writing a phone number, say how to fix a mistake, and keep what was typed until it is sent, in the visitor's own tab only.
+7. **A good ending.** After sending, the visitor reads what happens next, by when, and gets one useful page to read. We reply within 1 business day; the words are in `src/content/pages/contact.ts`.
+8. **One action, one name.** The contact button in banners and sections is "Discuss your project" on every page. In the header and in the bar at the bottom of phones it is "Get in touch".
+9. **Readable for everyone.** Text has a contrast of at least 4.5 to 1 in both themes, also text that waits for its turn. The item chosen with the keyboard has a visible blue outline. `tests/a11y.spec.ts` measures it.
+
 ## Dark theme
 
 On every page. Layout, type, spacing, hovers and words are those of the light theme; only colours differ.
@@ -308,6 +322,7 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 
 - **Sheets and cards** keep their 20px margin. No statement from edge to edge, and no scene that holds the scroll.
 - **Who we are:** as tall as the screen below the header (`100lvh`, the screen with Safari's bars folded away, because they are gone by the time anyone scrolls here; with `100svh` the next section showed about 80px early) and never held in place: the sentence stands in the middle at its usual size, the facts at the bottom of the screen. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. The blue in the sentence drifts slowly through the words and back while the section is in view, on every screen size; it stands still for people who ask for less motion.
+  *Words and background:* one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for growing enterprises and startups." It says one thing: applied AI, outcome-driven. Its background is the sunrise field on every screen in the light theme. Under the drawn field lies the same sunrise as a still CSS gradient (yellow `#FFC44D` from the bottom right, pale blue `#DCE8FF` from the top), never grey, so the section looks the same where the browser cannot draw the field or takes it away. The first fact reads "19+ years of client success", not "years of experience" (the same words stand after the 19 years in Why Rokkun on every page, in Our story and in the guides' fact rows; sentences that say what the years were spent on, such as "19 years of business-critical software", keep their own words): a customer asked for it to be about helping companies succeed, and a longer line did not fit the cell (Akshay, 25 Dec 2026).
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun. A tap does nothing, as on every figure.
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
 - **For tech startups:** three sheets on top of each other; the chosen one opens in place, always one open.
@@ -316,7 +331,6 @@ and the phone part of the case studies in `12-page.js`; tested in `tests/home-ph
 - **Get in touch, no Chapters:** the homepage has no bar. A small, quiet Get in touch stands in the lower right corner, 12px from the edges and 44px high: white, a thin line, navy words. It comes up after the banner,
   steps aside for the footer, turns blue when it is tapped and opens the enquiry drawer. The same on upright tablets (`QuietTouch.tsx`). It takes the place of the closing next step section, as the bar does elsewhere. Never the wide bar here (Akshay, 27 Dec 2026).
 - **Swipes:** the MOVE card and the case studies follow the finger and turn to the next choice. `tests/home-phone.spec.ts` swipes with a real finger.
-- **Who we are:** one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for growing enterprises and startups." It says one thing: applied AI, outcome-driven. Its background is the sunrise field on every screen in the light theme. Under the drawn field lies the same sunrise as a still CSS gradient (yellow `#FFC44D` from the bottom right, pale blue `#DCE8FF` from the top), never grey, so the section looks the same where the browser cannot draw the field or takes it away. The first fact reads "19+ years of client success", not "years of experience" (the same words stand after the 19 years in Why Rokkun on every page, in Our story and in the guides' fact rows; sentences that say what the years were spent on, such as "19 years of business-critical software", keep their own words): a customer asked for it to be about helping companies succeed, and a longer line did not fit the cell (Akshay, 25 Dec 2026).
 - **Insights:** one white sheet, one paper per row.
 - **Motion while scrolling (the page felt too static):** headlines come up word by word, then the lead line and link; rows and cards rise as they are reached, once. The banner, the statement, the startup sheets, the case study and the last card follow the finger (CSS `animation-timeline`; browsers without it show them still. The banner's words are the exception, here and on the MOVE pages: a script moves them, because on an iPhone the CSS effect could stay at its end and leave them faded at the top, Akshay, 26 Dec 2026). With reduced motion nothing moves.
 - **Logos:** every logo travels by itself; never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. No mask over moving rows, and only a mouse pauses them; on a phone a touch counts as a hover and stopped them for good.

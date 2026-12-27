@@ -275,9 +275,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsTheFeature: "Bring us the feature, the prototype or the production issue.",
-      anAISpecialistWill: "An AI specialist will tell you what it would take to ship it with confidence, and where we'd start. If it isn't ready for AI yet, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsTheFeature: "Bring us the AI feature you want to ship.",
+      anAISpecialistWill: "An AI specialist tells you what it takes and where to start.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

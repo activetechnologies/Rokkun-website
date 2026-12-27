@@ -284,8 +284,8 @@ export const content = {
     contact: {
       yourNextStep: "Your next step",
       bringUsTheCustomer: "Bring us the customer waiting to go live.",
-      aSpecialistWillLook: "A specialist will look at your product, the deal that's waiting and what their IT team is asking for, and tell you what it would take to get live. If your team can do it without us, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      aSpecialistWillLook: "A specialist tells you what it takes to get them live.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

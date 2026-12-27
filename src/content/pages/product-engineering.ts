@@ -546,9 +546,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsTheIdea: "Bring us the idea, the roadmap or the codebase.",
-      aSpecialistWillTell: "A specialist will tell you what it would take, what we'd build first and how we'd keep it fast to change. If you don't need us, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsTheIdea: "Bring us your idea, roadmap or codebase.",
+      aSpecialistWillTell: "A specialist tells you what to build first and what it takes.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

@@ -65,3 +65,24 @@ for (const s of screens) {
     }
   });
 }
+
+/* The first text under a line inside an opened row has room (Akshay, 27 Dec 2026: "text too close to line"). The shared row takes the space of every
+   paragraph and list in it away (rk-std.css), so a part with its own line has to ask for it again. */
+for (const s of screens.slice(1)) {
+  test.describe(`rows on a ${s.name}`, () => {
+    test.use({ viewport: { width: s.width, height: s.height }, isMobile: true, hasTouch: true });
+    for (const { path } of pages) {
+      test(`${path}: text in an open row stands clear of the line above it`, async ({ page }) => {
+        await page.goto(path);
+        const close = await page.evaluate(() => {
+          document.querySelectorAll('details').forEach((d) => { d.removeAttribute('name'); d.open = true; });
+          return [...document.querySelectorAll<HTMLElement>('.rk-row-p :is(p,ul,ol,dl)')].filter((e) => {
+            const c = getComputedStyle(e);
+            return e.checkVisibility() && parseFloat(c.borderTopWidth) > 0 && c.borderTopStyle !== 'none' && parseFloat(c.paddingTop) < 12;
+          }).map((e) => `${e.tagName}.${e.className}: ${getComputedStyle(e).paddingTop} above "${e.innerText.trim().slice(0, 30)}"`);
+        });
+        expect(close).toEqual([]);
+      });
+    }
+  });
+}

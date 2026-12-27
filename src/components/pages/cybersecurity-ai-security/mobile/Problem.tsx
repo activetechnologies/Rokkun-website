@@ -57,14 +57,14 @@ export default function Problem() {
               <small className="n">{c.problem.s0304}
               </small>
             </div>
-            <h3>{c.problem.anAIFeatureNobody}
+            <h3>{c.problem.securityThatBelongsTo}
             </h3>
-            <p>{c.problem.theAssistantCanBe}
+            <p>{c.problem.secretsSitInThe}
             </p>
-            <a className="sc-f" href="#offer-2">
+            <a className="sc-f" href="#offer-1">
               <span>{c.problem.whereWeStart}
               </span>
-              <b>{c.problem.secureYourAI}
+              <b>{c.problem.secureTheProduct}
               </b>
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -76,14 +76,14 @@ export default function Problem() {
               <small className="n">{c.problem.s0404}
               </small>
             </div>
-            <h3>{c.problem.securityThatBelongsTo}
+            <h3>{c.problem.anAIFeatureNobody}
             </h3>
-            <p>{c.problem.secretsSitInThe}
+            <p>{c.problem.theAssistantCanBe}
             </p>
-            <a className="sc-f" href="#offer-1">
+            <a className="sc-f" href="#offer-2">
               <span>{c.problem.whereWeStart}
               </span>
-              <b>{c.problem.secureTheProduct}
+              <b>{c.problem.secureYourAI}
               </b>
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

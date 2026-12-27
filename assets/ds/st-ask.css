@@ -61,3 +61,6 @@ html.v-d body #contact .gd-enq:not(#_) .gd-err{font-weight:500}}
 .ask-pop .ask-w span{padding-bottom:2px;background:var(--st-line,linear-gradient(90deg,#143DB2,#386AF8)) no-repeat 0 100%/100% 1.5px}
 .ask-pop .gd-enq-f:has([data-step="1"][hidden])+.ask-w{display:none!important}
 @media (max-width:640px){.gd-fs{grid-template-columns:minmax(0,1fr)}.gd-enq textarea:not(.gd-hp){min-height:172px}}
+/* after sending: one page to read */
+.gd-enq .gd-next{padding-top:16px;border-top:1px solid rgba(23,44,80,.12)}
+.gd-enq .gd-next a{display:flex;align-items:center;gap:8px;min-height:44px;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2}

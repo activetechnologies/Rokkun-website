@@ -17,6 +17,8 @@ export const enquiry = {
   phone: 'Phone',
   optional: form.optional,
   send: 'Send enquiry',
+  /** After sending: the lead-in to the page's white paper. */
+  read: 'Worth reading in the meantime:',
   /** Last line of the email when the form stands on a service page. */
   fromPage: 'Sent from the page: {title}',
   /** The rest is for the script. `from` is the last line of the email to Rokkun, so that we see which guide brings enquiries. */

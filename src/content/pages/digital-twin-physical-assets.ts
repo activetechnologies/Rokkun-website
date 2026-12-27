@@ -693,8 +693,8 @@ export const content = {
     contact: {
       yourNextStep: "Your next step",
       whichMachineOrLine: "Which machine or line costs you most?",
-      tellUsWellLook: "Tell us. We'll look at it, the data it already gives and where a twin would pay back first, in uptime, power, scrap or output. If it won't pay back, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      tellUsWellLook: "We look at its data and show you where a twin pays back first.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

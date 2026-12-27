@@ -30,7 +30,7 @@ export const content = {
       knowWhereAI: "Know where AI",
       movesYourPL: "moves your P&L.",
       findWhereAIPays: "Find where AI pays back, and leave with an investment case your board can approve.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       findYourStartingPoint: "Find your starting point",
     },
     pnav: {
@@ -245,9 +245,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsTheAI: "Bring us the AI initiative that stalled, or the one you haven't started.",
-      wellShowYouWhere: "We'll show you where AI can move your P&L, what it will take, and how the return will be measured.",
-      a30MinuteConversation: "A 30-minute call with an AI specialist. No commitment.",
+      bringUsTheAI: "Bring us one AI initiative.",
+      wellShowYouWhere: "We show you what it can return and what it takes.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     start: {
       whichSoundsMostLike: "Which sounds most like you?",

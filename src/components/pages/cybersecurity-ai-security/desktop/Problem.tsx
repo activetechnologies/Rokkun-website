@@ -52,22 +52,6 @@ export default function Problem() {
           <div className="qc">
             <small>{"03"}
             </small>
-            <h3>{c.problem.anAIFeatureNobody}
-            </h3>
-            <p className="mt">{c.problem.theAssistantCanBe}
-            </p>
-            <a className="mfit" href="#offer-2">
-              <span>{c.problem.whereWeStart}
-              </span>
-              <b>{c.problem.secureYourAI}
-              </b>
-              <i aria-hidden="true">{"→"}
-              </i>
-            </a>
-          </div>
-          <div className="qc">
-            <small>{"04"}
-            </small>
             <h3>{c.problem.securityThatBelongsTo}
             </h3>
             <p className="mt">{c.problem.secretsSitInThe}
@@ -76,6 +60,22 @@ export default function Problem() {
               <span>{c.problem.whereWeStart}
               </span>
               <b>{c.problem.secureTheProduct}
+              </b>
+              <i aria-hidden="true">{"→"}
+              </i>
+            </a>
+          </div>
+          <div className="qc">
+            <small>{"04"}
+            </small>
+            <h3>{c.problem.anAIFeatureNobody}
+            </h3>
+            <p className="mt">{c.problem.theAssistantCanBe}
+            </p>
+            <a className="mfit" href="#offer-2">
+              <span>{c.problem.whereWeStart}
+              </span>
+              <b>{c.problem.secureYourAI}
               </b>
               <i aria-hidden="true">{"→"}
               </i>

@@ -272,9 +272,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsYourNext: "Bring us your next release, or the bug that got away.",
-      aQASpecialistWill: "A QA specialist will look at how you ship today, what we'd automate first and what it would take to release with confidence. If your tests are in better shape than you think, we'll say so.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsYourNext: "Bring us your next release.",
+      aQASpecialistWill: "A QA specialist tells you what to automate first.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     dk: {
       openChapters: "Open chapters",

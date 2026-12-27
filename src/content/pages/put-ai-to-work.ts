@@ -31,7 +31,7 @@ export const content = {
       proveAIOnReal: "Prove AI on real work",
       beforeYouScaleIt: "before you scale it.",
       weTakeOneUse: "We take one use case live with a small team, and prove it against how the work runs today.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       customerOnboarding: "Customer onboarding",
       aPP4822: "APP-4822",
       everyActionLogged: "Every action logged",
@@ -386,9 +386,9 @@ export const content = {
     },
     contact: {
       yourNextStep: "Your next step",
-      bringUsTheUse: "Bring us the use case that's ready to go live.",
-      wellShowYouHow: "We'll show you how it would run on live work, what your people would still approve, and how we'd measure the return.",
-      a30MinuteConversation: "A 30-minute call with a specialist. No commitment.",
+      bringUsTheUse: "Bring us the use case that’s ready to go live.",
+      wellShowYouHow: "We show you how it runs on live work and what your people approve.",
+      a30MinuteConversation: "A 30-minute call. No commitment.",
     },
     prove: {
       proveAndDecide: "Prove and decide",
