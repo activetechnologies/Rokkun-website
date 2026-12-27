@@ -1,0 +1,27 @@
+/* Every page that has a layout for a phone held sideways (docs/STYLE.md, "Phones held sideways"): the side, the colours, the header and the footer. The page's own parts: st-sideways-home.css, st-sideways-move.css.
+   Sideways.tsx links these files for a low, wide phone screen only, so no rule here reaches another screen. Its script: st-sideways.js */
+:root{--side:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));--px:var(--side)!important;--g:var(--side)!important;--hd:52px!important;
+  --sw-ink:#172C50;--sw-soft:#4A5872;--sw-line:rgba(23,44,80,.12);--sw-card:#fff;--sw-tab:#DAE5FF;--sw-link:#143DB2;--sw-pale:#F1F6FF;--sw-e:cubic-bezier(.22,1,.36,1)}
+/* Chrome on an iPhone keeps the page out of the camera's strip itself and still reports the strip: the space would be there twice (Sideways.tsx) */
+html.beside:root{--side:20px}
+/* the dark theme does not read this file, so its colours stand here too */
+html[data-theme=dark]:root{--sw-ink:#f1f4fa;--sw-soft:#b9c4d8;--sw-line:rgba(205,219,247,.175);--sw-card:#131c30;--sw-tab:#24365F;--sw-link:#8fb0ff;--sw-pale:#131c30}
+
+html #rk-hd.rk-hd:not(#_){height:52px}
+html body footer.fz :is(.w,.wrap):not(#_):not(:is(.w,.wrap) *){padding-inline:var(--side)}
+
+/* ---------------- the footer: groups that open, as on an upright phone ---------------- */
+html body footer.fz:not(#_) .rf-top{display:flex;padding:28px 0 20px}
+html body footer.fz:not(#_) .rf-top .ga-social{margin:0}
+html body footer.fz:not(#_) .rf-map{display:block;padding:0;border-top:0}
+html body footer.fz:not(#_) .rf-map .rf-g:nth-child(n){padding:0;border:0!important;border-top:1px solid var(--ln,#E5E5E5)!important}
+html body footer.fz:not(#_) .rf-h{display:flex;align-items:center;min-height:56px;margin:0}
+html body footer.fz:not(#_) .rf-b{display:block;position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body footer.fz:not(#_) .rf-b::before,html body footer.fz:not(#_) .rf-b::after{content:"";position:absolute;right:4px;top:50%;width:12px;height:1.5px;background:var(--sw-link);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+html body footer.fz:not(#_) .rf-b::after{transform:rotate(90deg)}
+html body footer.fz:not(#_) .rf-b[aria-expanded=true]::after{transform:none}
+html body footer.fz:not(#_) .rf-b:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
+html body footer.fz:not(#_) .rf-g .rf-ls{display:none;padding:4px 0 24px}
+html body footer.fz:not(#_) .rf-g.open .rf-ls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}
+html body footer.fz:not(#_) .rf-end{flex-wrap:wrap;gap:4px 24px;padding:16px 0 28px}
+html body footer.fz:not(#_) .rf-legal{order:-1;gap:0 24px;width:100%}
