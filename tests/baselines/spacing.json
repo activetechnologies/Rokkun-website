@@ -646,7 +646,7 @@
   "/industries/education phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,105],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -658,7 +658,7 @@
   "/industries/education tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,95],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -683,7 +683,7 @@
   "/industries/fintech phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,94],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -695,7 +695,7 @@
   "/industries/fintech tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,95],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -720,7 +720,7 @@
   "/industries/healthcare phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,75],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -732,7 +732,7 @@
   "/industries/healthcare tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,74],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -757,7 +757,7 @@
   "/industries/hospitality phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,82],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -769,7 +769,7 @@
   "/industries/hospitality tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,74],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -794,7 +794,7 @@
   "/industries/legal phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,94],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -806,7 +806,7 @@
   "/industries/legal tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,95],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -830,7 +830,7 @@
   "/industries/manufacturing phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,112],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,85],
@@ -841,7 +841,7 @@
   "/industries/manufacturing tablet": {
     "top": [72,118,430,491],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,95],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -865,7 +865,7 @@
   "/industries/real-estate phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,73],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -877,7 +877,7 @@
   "/industries/real-estate tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,78],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
@@ -902,7 +902,7 @@
   "/industries/recruitment phone": {
     "top": [72,92,267,302],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,73],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,77],
     "systems": [64,64,64,77],
@@ -914,7 +914,7 @@
   "/industries/recruitment tablet": {
     "top": [72,118,416,477],
     "gap": [64,64,64,79],
-    "use-cases": [64,64,64,74],
+    "use-cases": [64,64,64,79],
     "software": [64,64,64,73],
     "decides": [64,64,64,67],
     "systems": [64,64,64,85],
