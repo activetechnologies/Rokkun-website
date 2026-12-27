@@ -45,7 +45,7 @@ export function searchIndex(out: string): SearchIndex {
   for (const r of routes) {
     const file = path.join(out, r.path === '/' ? 'index.html' : `${r.path}.html`);
     if (r.status !== 'live' || !fs.existsSync(file)) continue;
-    const main = [...all(parse(fs.readFileSync(file, 'utf8')))].find((e) => e.tagName === 'main');
+    const every = [...all(parse(fs.readFileSync(file, 'utf8')))], main = every.find((e) => e.tagName === 'main');
     if (!main) continue;
     const n = index.pages.length, texts: string[] = [];
     index.pages.push(r.id);
@@ -66,6 +66,8 @@ export function searchIndex(out: string): SearchIndex {
       if (items.length) for (const q of items) { const [head, ...rest] = text(q).split('\n'); add(attr(q, 'id') ?? id, head, rest.join('\n')); }
       else add(id, heading(s), text(s));
     }
+    // the use cases of an industry page stand in the pop-up behind the page, and the address of each one opens it there
+    for (const s of every) if (s.tagName === 'article' && has(s, 'cs')) add(attr(s, 'id') ?? '', `${attr(s, 'data-name')}: ${heading(s)}`, text(s));
     fs.writeFileSync(path.join(dir, `${n}.json`), JSON.stringify(texts));
   }
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(index));

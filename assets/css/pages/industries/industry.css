@@ -33,37 +33,14 @@ html body .hero>.wrap{width:100%}
 @keyframes hcUp{from{transform:scaleY(0)}}
 
 /* ---- 3 · use cases: the What we do card. Tabs: gradient line underneath, no fill (site choice, 23 Dec) ---- */
+.rk-jt>button span{display:block;transition:transform .25s var(--E)}
+.rk-jt>button:hover span{transform:translateX(4px)}
+/* pick list: the selected name is blue, the others are pale */
+/* tabs over a panel, on the overview page */
 .ucx{border-radius:0;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
 .ucx .rk-jt{grid-auto-columns:auto;border:0;border-bottom:1px solid rgba(23,44,80,.1);border-radius:0}
 .ucx .rk-jt>button{min-height:68px;padding:16px 22px;font-size:20px;line-height:1.25;letter-spacing:-.03em}
-.rk-jt>button span{display:block;transition:transform .25s var(--E)}
-.rk-jt>button:hover span{transform:translateX(4px)}
 .ucx .uc-gs{border:0;border-radius:0}
-.uc-g{display:none;grid-template-columns:284px minmax(0,1fr);grid-template-rows:repeat(var(--n),auto) 1fr;padding:32px}
-.uc-gs{display:grid}
-.uc-g.on{display:grid}
-.uc-i{display:contents}
-/* pick list: the selected name is blue, the others are pale */
-.uc-b{grid-column:1;display:flex;align-items:baseline;gap:12px;position:relative;padding:16px 16px 16px 20px;border:0;border-bottom:1px solid rgba(23,44,80,.08);border-radius:0;background:none;text-align:left;font:500 20px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:#6B7790;cursor:pointer;transition:background .25s var(--E),color .25s var(--E)}
-.uc-b small{flex:none;width:20px;font:500 13px/1.3 Inter,Arial,sans-serif;letter-spacing:0;color:var(--acc)}
-.uc-b span{display:block;transition:transform .25s var(--E)}
-.uc-b:hover{background:var(--hov)}
-.uc-b:hover{color:var(--ink)}.uc-i.on .uc-b{color:#143DB2}
-.uc-b:hover span{transform:translateX(6px)}
-.uc-p{grid-column:2;grid-row:1/-1;display:none;padding-left:40px}
-.uc-i.on .uc-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-content:start}
-.uc-v,.uc-c{grid-column:1/-1}
-.uc-v h3{font:500 24px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.03em;text-wrap:balance}
-.uc-v h3+p{margin-top:8px}
-.uc-w{grid-row:2;grid-column:1;align-self:center}
-.uc-w .uc-l{font-weight:500;color:var(--ink)}
-.uc-v h3+p,.uc-w p,.uc-w li,.uc-c{font-size:16px;line-height:1.55}
-.uc-w ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
-.uc-w li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px}
-.uc-w li .rk-tick{margin-top:4px}
-.uc-s{grid-row:2;grid-column:2;display:grid;align-items:center;min-height:280px;padding:24px;border-radius:0;background:var(--hov)}
-.uc-c{padding-top:20px;border-top:1px solid rgba(23,44,80,.1)}
-.uc-c b{font-weight:500;color:var(--ink)}
 .sm:where(:not(.btn)){width:100%;max-width:440px;margin:0 auto;background:#fff;border-radius:0;box-shadow:var(--shadow);overflow:hidden}
 .sm-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(23,44,80,.08);font:600 13px/1.4 Inter,Arial,sans-serif;color:var(--ink)}
 .sm-h span:last-child{font-weight:400;color:var(--mut2)}
@@ -86,13 +63,12 @@ html body .hero>.wrap{width:100%}
 .sm-v::after{content:"";position:absolute;left:0;width:68%;top:17px;height:2px;background:var(--G);transform-origin:left}
 .sm-v i{position:absolute;z-index:1;top:12px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;border:2px solid #386AF8}
 .sm-v i.e{border-color:#C5CDDB}.sm-v i.now{top:9px;width:18px;height:18px;margin-left:0;transform:translateX(-50%);background:#386AF8;box-shadow:0 0 0 5px rgba(56,106,248,.15)}
-.uc-i.play .sm-r,.uc-i.play .sm-m{animation:hcIn .5s var(--E) backwards;animation-delay:calc(.15s + var(--i)*.13s)}
-.uc-i.play .sm-m{animation-delay:calc(.15s + var(--i)*.4s)}
-.uc-i.play .uc-v,.uc-i.play .uc-w,.uc-i.play .uc-c{animation:hcIn .45s var(--E) backwards}
-.uc-i.play .sm-w i{animation:hcUp .6s var(--E) backwards;animation-delay:calc(var(--i)*18ms)}
-.uc-i.play .sm-v::after{animation:hcX 1s var(--E) .2s backwards}
-.uc-i.play .sm-g i.a{animation:hcPop .5s var(--E) .5s backwards}
-.uc-i.play .dr{stroke-dasharray:1;animation:hcDr 1.4s var(--E) .15s backwards}
+.play>.sm .sm-r,.play>.sm .sm-m{animation:hcIn .5s var(--E) backwards;animation-delay:calc(.15s + var(--i)*.13s)}
+.play>.sm .sm-m{animation-delay:calc(.15s + var(--i)*.4s)}
+.play>.sm .sm-w i{animation:hcUp .6s var(--E) backwards;animation-delay:calc(var(--i)*18ms)}
+.play>.sm .sm-v::after{animation:hcX 1s var(--E) .2s backwards}
+.play>.sm .sm-g i.a{animation:hcPop .5s var(--E) .5s backwards}
+.play>.sm .dr{stroke-dasharray:1;animation:hcDr 1.4s var(--E) .15s backwards}
 @keyframes hcIn{from{opacity:0;transform:translateY(8px)}}
 @keyframes hcX{from{transform:scaleX(0)}}
 @keyframes hcPop{from{background:#E9EFFE;box-shadow:none}}
@@ -107,7 +83,7 @@ html body .hero>.wrap{width:100%}
 .sm-f b{display:block;font-weight:500;color:var(--ink)}
 .sm-f i{display:block;height:calc(var(--h)*.9px);margin:4px 0;border-radius:0;background:#BFD5FF;transform-origin:bottom}
 .sm-f i.h{background:#386AF8}
-.uc-i.play .sm-f i{animation:hcUp .6s var(--E) backwards;animation-delay:calc(var(--i)*50ms)}
+.play>.sm .sm-f i{animation:hcUp .6s var(--E) backwards;animation-delay:calc(var(--i)*50ms)}
 
 /* the software itself: the shared What we build bento draws itself in #rk-bento */
 .sw-f,.sy-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 40px;padding-top:28px;font-size:16px}
@@ -227,7 +203,7 @@ html body .hero>.wrap{width:100%}
 .cl .wrap{position:relative;z-index:1}
 
 /* ---- tablet and phone ---- */
-@media (max-width:1100px){.uc-g{grid-template-columns:250px minmax(0,1fr);padding:28px 24px}.uc-b{padding:14px 12px 14px 18px}.uc-p{padding-left:28px}.ucx .rk-jt>button{padding:20px}.sg{gap:56px;padding:28px;grid-template-columns:minmax(0,1fr) 224px minmax(0,1fr)}}
+@media (max-width:1100px){.ucx .rk-jt>button{padding:20px}.sg{gap:56px;padding:28px;grid-template-columns:minmax(0,1fr) 224px minmax(0,1fr)}}
 @media (max-width:980px){
  .rk-sh{margin-bottom:32px}
  .ucx .rk-jt{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)}
@@ -246,6 +222,5 @@ html body .hero>.wrap{width:100%}
  .dn{grid-template-columns:1fr;margin-top:32px}
 }
 @media (max-width:599px){html body .hero h1.rk-hl{font-size:min(9.6vw,42px)!important}html body .hero h1 i.hl{white-space:nowrap}}
-@media (prefers-reduced-motion:reduce){.uc-p *,.uc-p{animation:none!important}.uc-t *,.uc-b,.uc-b *,.st *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.cs-s *{animation:none!important}.st *{transition:none!important}}
 
-.uc-c+.uc-c{border-top:0;padding-top:0}

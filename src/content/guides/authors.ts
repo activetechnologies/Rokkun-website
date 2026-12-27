@@ -18,11 +18,13 @@ export const authorOf: Record<string, Author> = {
   'guide-digital-twin-uk-manufacturers': akshay,
   'guide-ai-pilots-to-production': akshay,
   'guide-ai-agents-for-business': akshay,
+  'guide-ai-for-recruitment-agencies': akshay,
   'guide-digital-twin-existing-plc-data': sreeraj,
   'guide-digital-twin-in-manufacturing': sreeraj,
   'guide-predictive-maintenance-in-manufacturing': sreeraj,
   'guide-ai-in-manufacturing': sreeraj,
   'guide-rag-vs-fine-tuning': sreeraj,
+  'guide-ai-for-existing-cctv-cameras': sreeraj,
   'guide-forward-deployed-engineer': sreeraj,
 };
 

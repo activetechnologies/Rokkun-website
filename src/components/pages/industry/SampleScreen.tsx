@@ -25,7 +25,7 @@ function body(s: Sample, drawings?: Record<string, ReactNode>): ReactNode {
     case 'chat': return s.messages.map((m, i) => <div key={i} className={i % 2 ? 'sm-m r' : 'sm-m'} style={at(i)}>{m}</div>);
     case 'trend': return (
       <>
-        <svg viewBox="0 0 400 140" role="img" aria-label={`${s.title}: a line rising past an alert level`}>
+        <svg viewBox="0 0 400 140" role="img" aria-label={`${s.title}: a line crossing an alert level`}>
           {[30, 62, 126].map((y) => <path key={y} d={`M0 ${y}H400`} stroke="#EDF0F5" />)}
           <path d="M0 94H400" stroke="#E8B04B" strokeWidth="1.5" strokeDasharray="4 5" />
           <path className="dr" pathLength="1" d={s.line} fill="none" stroke="#386AF8" strokeWidth="2.5" strokeLinecap="round" />
