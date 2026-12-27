@@ -46,10 +46,10 @@
     const s = getComputedStyle(t); if (s.backgroundImage !== 'none' || !/, 0\)$|transparent/.test(s.backgroundColor) || s.boxShadow !== 'none' || s.translate !== 'none' || parseFloat(s.borderTopWidth)) return false; /* a line at its end moves with it */
     return [...t.children].every(c => { const k = getComputedStyle(c); return k.display !== 'inline' && !/absolute|fixed|sticky/.test(k.position) && k.translate === 'none'; });
   };
-  /* where the free part of the screen ends: above the bar with Get in touch, or at the end of the drawer */
+  /* where the free part of the screen ends: above the chapter bar or the quiet Get in touch, or at the end of the drawer */
   const floor = box => {
     if (box) return Math.min(innerHeight, box.getBoundingClientRect().bottom) - 12;
-    const bars = [...document.querySelectorAll('.pk-dock,.abd,.dk')].filter(x => { const s = getComputedStyle(x); return s.position === 'fixed' && s.visibility !== 'hidden'; }).map(top).filter(y => y > innerHeight / 2);
+    const bars = [...document.querySelectorAll('.pk-dock,.qt,.abd,.dk')].filter(x => { const s = getComputedStyle(x); return s.position === 'fixed' && s.visibility !== 'hidden'; }).map(top).filter(y => y > innerHeight / 2);
     return Math.min(innerHeight, ...bars) - 12;
   };
   /* everything beside the row and beside each part that holds it; never the header or the chapter bar, they stand still on the screen */

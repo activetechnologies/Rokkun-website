@@ -140,10 +140,12 @@
   RK.foldBox = (host, title) => { const d = drawer([el('div')], title, { parent: host.parentElement, before: host }); d.row.remove(); return { slot: d.body, open: back => pops.find(p => p.root === d.root).open(back) }; };
 
   /* ---- the bar with Chapters and Get in touch replaces the closing section ---- */
-  /* a page without chapters: Get in touch alone (TouchBar.tsx). It comes up when the banner leaves */
-  const solo = $('.abd.solo'), hero = $('main section');
+  /* a page without chapters: Get in touch alone, in the bar (TouchBar.tsx) or on the homepage small and quiet (QuietTouch.tsx). It comes up when the banner leaves */
+  const quiet = $('.qt'), solo = quiet || $('.abd.solo'), hero = $('main section');
   if (solo && hero) new IntersectionObserver(es => { const on = !es[es.length - 1].isIntersecting; solo.classList.toggle('on', on); solo.inert = !on; }, { rootMargin: '0px 0px -50% 0px' }).observe(hero);
-  if ($('#dk,#abD,.abd.solo')) {
+  /* blue while the drawer comes up */
+  if (quiet) quiet.addEventListener('click', () => { quiet.classList.add('go'); setTimeout(() => quiet.classList.remove('go'), 700); });
+  if ($('#dk,#abD,.abd.solo,.qt')) {
     html.classList.add('sfd');
     // Careers: a general application stands under the open roles
     const send = $('#contact [data-apply]'), roles = $('#crGrid');

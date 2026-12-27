@@ -174,7 +174,7 @@ for (const [name, path, rows] of [
       const now = await row.evaluate((b) => {
         let text: Element | null | undefined = document.getElementById(b.getAttribute('aria-controls') ?? '') ?? b.closest('.pk-s')?.querySelector('.pk-sb');
         for (let e: Element | null = b; !text && e; e = e.parentElement) text = e.nextElementSibling;
-        const bar = [...document.querySelectorAll('.pk-dock,.abd,.dk')].filter((e) => { const s = getComputedStyle(e); return s.position === 'fixed' && s.visibility !== 'hidden'; }).map((e) => e.getBoundingClientRect().top);
+        const bar = [...document.querySelectorAll('.pk-dock,.qt,.abd,.dk')].filter((e) => { const s = getComputedStyle(e); return s.position === 'fixed' && s.visibility !== 'hidden'; }).map((e) => e.getBoundingClientRect().top);
         return { top: b.getBoundingClientRect().top, end: text!.getBoundingClientRect().bottom, free: Math.min(innerHeight, ...bar) };
       });
       expect(now.top, `row ${k + 1}, tapped at ${Math.round(at)}: it never goes down`).toBeLessThan(at + 2);

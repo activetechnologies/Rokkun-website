@@ -14,6 +14,7 @@ import Head from 'next/head';
 import type { ReactNode } from 'react';
 import type { BodyItem, HeadItem, PagePlan } from './plan-types';
 import type { PageMeta } from '@/content/types';
+import QuietTouch from '@/components/shared/QuietTouch';
 import TouchBar from '@/components/shared/TouchBar';
 import AboutDock, { type Chapter } from '@/components/shared/AboutDock';
 import SiteHeader from './SiteHeader';
@@ -88,7 +89,7 @@ function headItem(it: HeadItem, i: number) {
 export default function PageShell({ routeId, meta, plan: approved, desktop, mobile, phone, single, chapters, dock, enquiry, touch }: {
   routeId: string; meta: PageMeta; plan: PagePlan; desktop?: Parts; mobile?: Parts; phone?: Parts; single?: Parts;
   /** A page with one layout and no chapter bar of its own gets one on phones, in place of its closing section. */ chapters?: Chapter[];
-  /** No chapters: on phones the bar has Get in touch alone. */ touch?: boolean;
+  /** No chapters: on phones the bar has Get in touch alone; `quiet` is the small button of the homepage. */ touch?: boolean | 'quiet';
   /** Another button for the bar: the page's own enquiry form, or the open roles. */ dock?: { href: string; label: string };
   /** The question of that form, for the drawer that takes its place on phones. */ enquiry?: Ask & { from: string };
 }) {
@@ -184,7 +185,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}
       {chapters && <div className="sf-dock"><AboutDock chapters={chapters} action={dock} /></div>}
       {chapters && <script src={asset('ds/rk-about-m.js')} />}
-      {touch && <TouchBar />}
+      {touch && (touch === 'quiet' ? <QuietTouch /> : <TouchBar />)}
       {!phone && <script src={asset('ds/st-fold.js')} />}
       <NextPage id={routeId} phone={!!phone} />
       <script src={asset('ds/st-next.js')} />

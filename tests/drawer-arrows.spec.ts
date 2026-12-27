@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { pages } from './pages';
 
 /* Fields that open a list, photos, papers on a shelf and Get in touch are not rows with an arrow. */
-const OTHER = '.btn, .cr-dd-b, .tm-rg, .ks-ask, .ab-w, .lm-ph *, .wp-wall *, .wp-wall, .ct-code, .ct-in, [aria-haspopup=listbox]';
+const OTHER = '.btn, .qt, .cr-dd-b, .tm-rg, .ks-ask, .ab-w, .lm-ph *, .wp-wall *, .wp-wall, .ct-code, .ct-in, [aria-haspopup=listbox]';
 
 for (const { path } of pages) {
   test(`${path}: a drawer's arrow points up in its square, and the drawer has the blue line on top`, async ({ page }) => {

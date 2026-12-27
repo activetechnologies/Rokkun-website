@@ -21,6 +21,7 @@
 .ct-pick{position:absolute;z-index:1;flex-direction:column;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;border:0;border-radius:0;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.1),0 16px 40px -8px rgba(23,44,80,.24);color:#172C50}
 .ct-pick[open]{display:flex}
 .ct-pick:focus{outline:0}
+#ctPickN{margin:0}
 .ct-pick::backdrop{background:none}
 .ct-pt{display:none}
 .ct-ps{flex:none;padding:12px;border-bottom:1px solid rgba(23,44,80,.1)}

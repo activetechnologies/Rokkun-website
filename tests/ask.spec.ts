@@ -105,7 +105,7 @@ for (const { path } of pages) {
     await page.setViewportSize(phone);
     await page.goto(path);
     const own = path === '/contact' ? 0 : 1;
-    await expect(page.locator('.dk, .abd, .pk-dock')).toHaveCount(own);
+    await expect(page.locator('.dk, .abd, .pk-dock, .qt')).toHaveCount(own);
     await expect(page.locator('#askD')).toHaveCount(own);
     await expect(page.locator('#gdEnq'), 'no form in the page').toHaveCount(0);
   });
