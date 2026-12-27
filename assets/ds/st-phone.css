@@ -375,8 +375,6 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .letters.wait .pk-lt::after{clip-path:inset(100% 0 0)!important}
 /* what follows the finger, run by the browser itself; without support it stands still */
 @supports (animation-timeline:view()){
-.pk-hero{view-timeline:--ph block}
-.pk-hx{animation:pk-leave linear both;animation-timeline:--ph;animation-range:exit 0% exit 100%}
 .pk-ink{view-timeline:--pi block}
 .pk-ink .wd{animation:pk-ink linear both;animation-timeline:--pi;animation-range:cover calc(10% + var(--i,0)*32%) cover calc(20% + var(--i,0)*32%)}
 #paper .stp{view-timeline:--pp block;overflow:clip}
@@ -384,7 +382,6 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 }}
 @keyframes pk-fill{0%{clip-path:inset(100% 0 0)}45%,60%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
 @keyframes pk-stay{0%{clip-path:inset(100% 0 0)}45%,100%{clip-path:inset(0)}}
-@keyframes pk-leave{to{opacity:.1;transform:translate3d(0,90px,0)}}
 @keyframes pk-ink{from{opacity:.16;transform:translate3d(0,.25em,0)}}
 @keyframes pk-art{from{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pk-m *,.pk-m *::before,.pk-m *::after{animation:none!important;transition:none!important}}
