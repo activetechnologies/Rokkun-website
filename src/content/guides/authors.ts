@@ -26,6 +26,7 @@ export const authorOf: Record<string, Author> = {
   'guide-ai-in-manufacturing': sreeraj,
   'guide-rag-vs-fine-tuning': sreeraj,
   'guide-ai-for-existing-cctv-cameras': sreeraj,
+  'guide-ai-knowledge-base-for-company-documents': sreeraj,
   'guide-forward-deployed-engineer': sreeraj,
 };
 

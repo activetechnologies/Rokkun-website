@@ -80,6 +80,9 @@ for (const { id } of industries) {
     await page.goto(`/industries/${id}#${caseAnchor(last.name)}`);
     await expect(page.locator('#cs')).toHaveClass(/\bon\b/);
     await expect(page.locator('#cs article:visible h3')).toHaveText(last.headline);
+    // the cross answers on 44px
+    const cross = (await page.locator('#cs .rk-pop-x').boundingBox())!;
+    expect(Math.min(cross.width, cross.height)).toBeGreaterThanOrEqual(44);
     await page.locator('.cs-p').click();
     await expect(page.locator('#cs article:visible h3')).toHaveText(items.at(-2)!.headline);
     await page.keyboard.press('Escape');
