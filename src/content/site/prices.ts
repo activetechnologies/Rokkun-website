@@ -4,6 +4,8 @@
  */
 export const prices = {
   page: '/insights/guides/software-development-rates#price',
+  /** Said as it stands when an hourly question was matched with a saved price for a month. */
+  hourly: 'AI engineering costs $50 to $75 an hour, all other engineering $35 to $50.',
   lines: [
     'What Rokkun itself charges:',
     'AI engineering costs $50 to $75 an hour.',
