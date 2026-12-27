@@ -82,8 +82,8 @@
 .ug-p .ug-w:not(#_) b{font-size:22px}
 /* the card says what we would build; the headline opens the drawer */
 .ug-p .ug-m:not(#_){display:block;margin-top:4px;color:#4A5872}
-.ug-c .ug-w>span:not(.ug-m),.ug .ug-a:not(#_),.ug-c .rk-up:not(#_),.ug-c::before{display:none!important}
-.ug-o{display:block}
+.ug-c .ug-w>span:not(.ug-m),.ug .ug-a:not(#_),.ug-c>.rk-up:not(#_),.ug-c::before{display:none!important}
+.ug-o{display:flex;align-items:center;justify-content:space-between;font:500 16px/1.4 Inter,Arial,sans-serif;color:#143DB2}
 .sfon .ug .sf-nav button{background:#fff}
 /* the name of the next use case, two arrows, and the button under them */
 #cs .rk-pop-f{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:12px 8px}

@@ -38,7 +38,7 @@ export default function UseCases({ c, ask }: { c: Words; ask: string }) {
                     <span className="ug-v" aria-hidden="true" />
                     <span className="ug-w"><b>{u.name}</b><span>{u.headline}</span><span className="ug-m">{s.build} {u.build}</span></span>
                     <Up />
-                    <span className="lk ug-o"><span>{s.open}</span> <Arrow /></span>
+                    <span className="ug-o">{s.open}<Up /></span>
                   </button>
                 ))}
                 {open(x.items.length) && <a className="ug-c ug-a" href={ask}><span className="ug-w"><b>{s.own.title}</b><span>{s.own.text}</span></span><span className="lk"><span>{s.own.link}</span> <Arrow /></span></a>}

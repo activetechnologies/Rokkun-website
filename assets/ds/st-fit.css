@@ -315,6 +315,7 @@ html body #rokkun .rcp-i:not(#_){padding-bottom:4px!important}
 /* who decides */
 html body #decides .ib:not(#_)>li+li{margin-top:4px}
 html body #decides .ib:not(#_) .ib-h{min-height:52px;padding-block:8px}
+html body #decides .ib:not(#_)>li.on .ib-h{padding-block:16px}
 html body #decides .ib:not(#_)>li:not(.on):not(.done) .ib-h small{display:none}
 html body #decides .ib:not(#_) dd+dt{margin-top:12px;padding-top:12px}
 html body #decides .ib:not(#_) dl{padding-bottom:12px}
