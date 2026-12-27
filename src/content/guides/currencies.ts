@@ -4,6 +4,7 @@ export const currencies = {
   USD: { sign: 'US$', name: 'US dollar', rupees: 92.88 },
   AUD: { sign: 'A$', name: 'Australian dollar', rupees: 60.56 },
   EUR: { sign: '€', name: 'Euro', rupees: 99.42 },
+  AED: { sign: 'AED\u00a0', name: 'UAE dirham', rupees: 25.29 },
   GBP: { sign: '£', name: 'British pound', rupees: 118.8 },
 };
 export type Currency = keyof typeof currencies;

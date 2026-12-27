@@ -48,4 +48,5 @@ export const shortNames: Record<string, string> = {
   'guide-digital-twin-existing-plc-data': 'Digital twin using existing machine data',
   'guide-digital-twin-in-manufacturing': 'Digital twin: types and examples',
   'guide-ai-consulting-australia': 'AI consulting in Australia',
+  'guide-ai-consulting-uae-saudi-arabia-oman': 'AI consulting in the Gulf',
 };
