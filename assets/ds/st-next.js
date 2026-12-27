@@ -41,7 +41,7 @@
   if (ask) {
     (document.querySelector('main.pk-m') || document.body).append(root);
     const field = root.querySelector('#nxpQ'), pop = RK.pop(root, { onClose: () => field.blur() });
-    guide(root.querySelector('.nxp-f'));
+    guide(root.querySelector('.nxp-f'), pop);
     root.getBoundingClientRect(); /* drawn once below the screen, so that it slides up the first time too */
     for (const b of [ask, more]) if (b) b.addEventListener('click', () => pop.open(b));
     /* An iPhone moves the whole page, and the drawer with it, for a field that its keyboard would cover. On a phone the drawer therefore fills the
@@ -63,33 +63,49 @@
   }
   addEventListener('pageshow', e => { if (!e.persisted) return; plan(); if (on) say(next || ask); });
 
-  /* "Tell our AI what you need": /api/guide answers with up to four of our own pages (worker/index.ts), each with a marker of its kind.
-     The answer takes the place of the sections, so the drawer never gets crowded. An empty field brings them back. */
-  function guide(form) {
-    const W = JSON.parse(form.dataset.words), field = form.elements.text, out = form.querySelector('.nxp-r'); let busy = false, asked = 0;
-    const line = text => { const e = document.createElement('p'); e.textContent = text; return e; };
+  /* "Ask our AI anything" (worker/guide.ts). While someone types, /api/find names pages, without the AI. The arrow asks /api/guide: a question brings one line and one
+     link, a topic every page that fits, each with a marker of its kind. They take the place of the sections, so the drawer never gets crowded. An empty field brings those back. */
+  function guide(form, pop) {
+    const W = JSON.parse(form.dataset.words), field = form.elements.text, out = form.querySelector('.nxp-r'); let busy = false, asked = 0, due = 0;
+    const line = (text, cls = '') => { const e = document.createElement('p'); e.textContent = text; e.className = cls; return e; };
     const way = (path, small, name) => {
       const a = root.querySelector('li a').cloneNode(true), s = a.querySelector('span'); a.href = path;
       a.querySelector('small').textContent = small; a.querySelector('b').textContent = name; s.prepend(s.querySelector('small'));
       return a;
     };
     const show = (...x) => { out.replaceChildren(...x); root.classList.toggle('found', !!out.querySelector('a')); };
-    /* never a dead end: a person answers what no page does */
-    const person = text => show(line(text), way('/contact', W.contactSmall, W.contact));
-    field.addEventListener('input', () => { if (!field.value.trim()) { asked++; show(); } });
+    const others = pages => (pages || []).filter(p => p.path !== here).map(p => way(p.path, p.kind, p.title));
+    const post = async (url, text, ms) => { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(ms) }); return { r, j: await r.json() }; };
+    field.addEventListener('input', () => {
+      const text = field.value.trim(), mine = ++asked; clearTimeout(due);
+      if (!text) { show(); return; }
+      if (text.length < 3) return;
+      due = setTimeout(async () => {
+        try { const { r, j } = await post('/api/find', text, 5000), pages = others(r.ok && j.pages); if (mine === asked && !busy) show(...pages); } catch { /* the arrow still asks */ }
+      }, 180);
+    });
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (busy) return;
-      const text = field.value.trim(), mine = ++asked;
+      const text = field.value.trim(), mine = ++asked; clearTimeout(due);
       if (text.length < 2) { show(line(W.tooShort)); field.focus({ preventScroll: true }); return; }
-      busy = true; form.classList.add('wait'); show(line(W.reading)); field.blur(); /* the keyboard makes room for the answer */
+      busy = true; form.classList.add('wait'); show(line(W.reading), ...out.querySelectorAll('a')); field.blur(); /* the keyboard makes room for the answer */
       let r, j = {};
-      try { r = await fetch('/api/guide', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(10000) }); j = await r.json(); } catch { /* the way to a person */ }
+      try { ({ r, j } = await post('/api/guide', text, 12000)); } catch { /* the way to a person */ }
       busy = false; form.classList.remove('wait');
-      if (mine !== asked) return; /* the field was emptied meanwhile */
+      if (mine !== asked) { if (!field.value.trim()) show(); return; } /* the words changed meanwhile */
       if (r && r.status === 429) { show(line(W.slow)); return; }
-      const all = r && r.ok && j.pages || [], pages = all.filter(p => p.path !== here);
-      if (pages.length) show(line(j.ai ? W.found : W.foundPlain), ...pages.map(p => way(p.path, p.kind, p.title))); else person(all.length ? W.here : W.none);
+      const all = r && r.ok && j.pages || [], pages = others(all), said = r && r.ok && j.answer ? [line(W.answers, 'nxp-by'), line(j.answer, 'nxp-a')] : [];
+      /* never a dead end: a person answers what no page does */
+      if (pages.length) show(...said.length ? said : [line(j.ai ? W.found : W.foundPlain)], ...pages);
+      else show(...said.length ? said : [line(all.length ? W.here : W.none)], way('/contact#enquiry', W.contactSmall, W.contact));
     });
+    /* before st-ask.js, which opens the drawer with the form for a link to #enquiry: one drawer goes, the other comes, and the question comes along */
+    addEventListener('click', e => {
+      const a = e.target.closest('.nxp-r a'); if (!a || !out.contains(a)) return;
+      const text = field.value.trim(), person = a.hash === '#enquiry';
+      if (person || a.pathname === location.pathname) pop.close();
+      if (person) setTimeout(() => { const m = document.querySelector('.rk-pop.on #gdMsg'); if (m && !m.value) m.value = text; });
+    }, true);
   }
 
   const FAST = 2.5, WITHIN = 1000, SEEN = .6, BACK = 48, ON = 16; /* screens passed within this many ms; how much of the page, footer left out; px up until the row goes, px down until it is back */

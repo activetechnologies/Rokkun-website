@@ -30,6 +30,9 @@ html body .nxp-f button:not(#_){flex:none;display:grid;place-items:center;width:
 .nxp-f.wait button svg{animation:nxp-w .9s ease-in-out infinite alternate}
 @keyframes nxp-w{to{transform:translateX(6px)}}
 html body .nxp-r p:not(#_){margin:12px 0 0;font:400 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
+/* the one line that answers, over its link */
+html body .nxp-r .nxp-by:not(#_){font-size:13px;line-height:1.4}
+html body .nxp-r .nxp-a:not(#_){margin-top:4px;font:500 20px/1.35 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50;text-wrap:pretty}
 html body .nxp-r a:not(#_){display:flex;align-items:center;gap:12px;min-height:60px;margin-top:12px;padding:10px 12px 10px 16px;box-sizing:border-box;background:#EAF0FF;text-decoration:none}
 html body .nxp-r b:not(#_){display:block;font:500 18px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em;color:#172C50}
 html body .nxp-r i:not(#_){flex:none;display:grid;place-items:center;width:28px;height:28px;background:#fff;color:#143DB2}

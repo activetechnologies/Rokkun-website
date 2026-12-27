@@ -1,10 +1,11 @@
 /**
  * The server side of the contact form, the white paper forms and the jobs on Careers. Everything else on the site is a static file that Cloudflare serves without this Worker.
  *   POST /api/enquiry/read  has Deskmate read a message with Claude: the need, industry, timing, a summary and one question with likely answers
- *   POST /api/guide         finds up to four pages for what a visitor types into the drawer of the next page row on phones: Claude through Deskmate, else simple words
+ *   POST /api/guide         answers what a visitor types into the drawer of the next page row on phones, from our own pages, and names up to four of them (worker/guide.ts)
+ *   POST /api/find          the pages for what someone is still typing there, without AI
  *   POST /api/enquiry/check says whether an email address's domain can receive mail, and which country the visitor is in
  *   POST /api/enquiry       has Deskmate email the enquiry to Rokkun; a job application from Careers goes to CAREERS_INBOX
- *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md)
+ *   GET  /api/visit         says whether a visitor from this country has to be asked before Google Analytics may count (docs/ANALYTICS.md), and the currency a calculator starts in
  *   POST /api/visit         has Deskmate add a later visit to the lead of someone who enquired and allows the visit note, or forget them
  *   POST /api/paper         has Deskmate email a white paper to a work address
  *   GET  /api/jobs          the open jobs for Careers, kept in Deskmate (worker/jobs.ts)
@@ -14,13 +15,11 @@
  */
 import { form } from '../src/content/pages/contact';
 import { papers } from '../src/content/pages/white-papers';
-import { cases } from '../src/content/pages/case-studies';
-import { find, solutions } from '../src/content/site/find-page';
-import { industries, industryRoute } from '../src/content/site/industries';
-import { kindOf } from '../src/config/page-kind';
-import { routeById, routes } from '../src/config/routes';
+import { routes } from '../src/config/routes';
 import { deskmate, type Env } from './deskmate';
+import { answer, pagesFor } from './guide';
 import { openJobs } from './jobs';
+import { ofCountry } from './prices';
 
 export type { Env };
 
@@ -43,13 +42,17 @@ const block = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\
 interface Place { country: string; region: string; city: string; zone: string }
 /** The live site hands its forms to the staging Worker and names the place in this header, for when the estimate does not travel along. */
 const PLACE = 'X-Visitor-Place';
-function placeOf(request: Request): Place {
+function whereOf(request: Request): Record<string, unknown> {
   const cf = (request as Request & { cf?: Record<string, unknown> }).cf ?? {};
-  let o: Record<string, unknown> = { country: cf.country, region: cf.region, city: cf.city, zone: cf.timezone };
-  if (!cf.country) { try { o = JSON.parse(decodeURIComponent(request.headers.get(PLACE) ?? '%7B%7D')) ?? {}; } catch { o = {}; } }
-  const code = line(o.country, 2);
+  if (cf.country) return { country: cf.country, region: cf.region, city: cf.city, zone: cf.timezone };
+  try { return JSON.parse(decodeURIComponent(request.headers.get(PLACE) ?? '%7B%7D')) ?? {}; } catch { return {}; }
+}
+/** Two letters, or '' when unknown. */
+const countryOf = (request: Request) => { const c = line(whereOf(request).country, 2); return /^[A-Z]{2}$/.test(c) && c !== 'XX' ? c : ''; };
+function placeOf(request: Request): Place {
+  const o = whereOf(request), code = countryOf(request);
   let country = '';
-  try { if (/^[A-Z]{2}$/.test(code) && code !== 'XX') country = new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? ''; } catch { /* a code without a name */ }
+  try { if (code) country = new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? ''; } catch { /* a code without a name */ }
   return { country, region: line(o.region, 60), city: line(o.city, 60), zone: line(o.zone, 40) };
 }
 /** The visitor's clock when they sent the enquiry, so that a call back comes at a good hour. */
@@ -74,39 +77,19 @@ async function read(body: Record<string, unknown>, env: Env) {
   });
 }
 
-const SHOWN = 4;
-/** Service pages first, then the industry, the company, and what there is to read. */
-const RANK = ['enterprise', 'twins', 'software', 'startups', 'industries', 'about', 'insights'];
-const has = (words: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${words})(?![\\p{L}\\p{N}])`, 'iu').test(text);
-const industryPages = (name: unknown) => {
-  const i = industries.find((x) => x.name === name), story = i && cases.find((c) => c.route && (c.sectors as string[]).includes(i.id));
-  return i ? { page: industryRoute(i.id) as string, solutions: solutions[i.id], project: story ? [story.route!] : [] } : null;
-};
-const rank = (id: string) => (id.startsWith('case-') && id !== 'case-studies' ? 9 : RANK.indexOf(routeById(id).group));
-/** The marker says what kind of page it is, so the name does not say it again. */
-const nameOf = (id: string) => routeById(id).title.replace(/^Case study: (.)/, (_, c: string) => c.toUpperCase());
-/**
- * The pages that answer what a visitor typed, four at most. Deskmate has Claude read it as it reads an enquiry, with what people look for on this site in
- * place of the topics, so it needs nothing new there. Our own list turns Claude's choice into pages (content/site/find-page.ts); simple words and the industry add to it. Nothing is stored.
- */
-async function guide(body: Record<string, unknown>, env: Env) {
+/** Pages for what a visitor is still typing: no AI, and never sent on to another server. */
+async function pagesWhileTyping(request: Request, env: Env) {
+  let body: unknown;
+  try { body = JSON.parse((await request.text()).slice(0, 2000)); } catch { return reply({ error: 'invalid' }, 400); }
+  const text = line((body as Record<string, unknown> | null)?.text, 300);
+  return reply({ pages: text.length < 2 ? [] : await pagesFor(text, env, countryOf(request)) });
+}
+/** What a visitor asked in "Ask our AI anything". `page` is for a page that was open before 27 Dec 2026. */
+async function guide(body: Record<string, unknown>, env: Env, request: Request) {
   const text = line(body.text, 300);
   if (text.length < 2) return reply({ error: 'too_short' }, 400);
-  const r = await deskmate(env, 'read', { message: `I am looking for the page of your website about this: ${text}`, needs: find.map((f) => f.need), industries: INDUSTRIES }, 8000);
-  const o = r?.ok ? r.body : null;
-  const chosen = o?.kind === 'job' ? find.find((f) => f.ids[0] === 'careers') : o ? find.find((f) => f.need === o.need) : undefined;
-  const hits = find.filter((f) => has(f.match, text)), trade = industryPages(o?.industry || industries.find((i) => has(`${i.name}|${i.match}`, text))?.name);
-  const about = chosen ?? hits[0];
-  let ids: string[];
-  if (trade && (!about || about.wide)) ids = [trade.page, ...trade.solutions, ...trade.project]; // the industry is all they named: its page, what we build for it, a project
-  else {
-    // the words may add the first page of another thing they name; a wide word ("AI", "software") must not crowd a clear answer
-    const lead = about?.ids ?? [], more = chosen ? hits.slice(0, 1).flatMap((f) => f.ids) : hits.slice(1, 2).map((f) => f.ids[0]);
-    ids = [lead[0], ...[...lead.slice(1), ...more, ...(trade ? [trade.page, ...trade.project] : [])].sort((a, b) => rank(a) - rank(b))];
-  }
-  ids = [...new Set(ids)].filter(Boolean).slice(0, SHOWN);
-  const pages = ids.map((id) => ({ path: routeById(id).path, title: nameOf(id), kind: kindOf(id) }));
-  return reply({ ai: !!chosen || !!(o?.industry && pages.length), pages, page: pages[0] ?? null }); // `page`: for a page that was open before 27 Dec 2026
+  const r = await answer(text, env, countryOf(request));
+  return reply({ ...r, page: r.pages[0] ?? null });
 }
 
 /** Whether a domain accepts mail, from public DNS. Only the domain is looked up, never the address. null when DNS does not answer in time. */
@@ -138,6 +121,11 @@ async function check(body: Record<string, unknown>, _env: Env, request: Request)
 const PAGES = new Map(routes.filter((r) => r.status !== 'system').map((r) => [r.path, r.title]));
 /** Pages of our own by name; anything else a browser sends is dropped. */
 const pagesOf = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, 40).map((p) => (typeof p === 'string' && p.length > 1 ? p.replace(/\/$/, '') : p)).filter((p): p is string => PAGES.has(p)).slice(0, 20).map((path) => ({ path, title: PAGES.get(path)! }));
+/** Staging may already have a page that the live site does not have yet: no link to it. */
+async function ownPages(r: Response) {
+  const o = (await r.json()) as { pages?: { path: string }[] }, pages = (o.pages ?? []).filter((p) => PAGES.has(p.path.split('#')[0]));
+  return reply({ ...o, pages, page: pages[0] ?? null });
+}
 const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(v) ? v : '');
 const NOTE_ID = /^[0-9a-f]{32}$/;
 /** The visit note of someone who allows it (assets/js/site/visits.js), checked. undefined when there is none. Without a number their later visits stay unknown. */
@@ -214,7 +202,7 @@ const ASK = new Set(('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT N
 function visit(request: Request): Response {
   const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? '';
   const known = /^[A-Z]{2}$/.test(country) && country !== 'XX';
-  return Response.json({ ask: !known || ASK.has(country) }, { headers: { 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex' } });
+  return Response.json({ ask: !known || ASK.has(country), currency: ofCountry(known ? country : '') }, { headers: { 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex' } });
 }
 
 const worker = {
@@ -227,20 +215,22 @@ const worker = {
     }
     if (url.pathname === '/api/visit' && request.method === 'GET') return visit(request);
     const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper, '/api/guide': guide, '/api/visit': visited }[url.pathname];
-    if (!handler) return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
+    if (!handler && url.pathname !== '/api/find') return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);
     if (Number(request.headers.get('Content-Length') ?? MAX_BODY + 1) > MAX_BODY) return reply({ error: 'too_large' }, 413);
+    if (url.pathname === '/api/find') return pagesWhileTyping(request, env);
     if (!env.DESKMATE_KEY && env.FORMS) {
       const on = new Request(request), { cf } = request as Request & { cf?: Record<string, unknown> };
       on.headers.set(PLACE, encodeURIComponent(JSON.stringify({ country: cf?.country, region: cf?.region, city: cf?.city, zone: cf?.timezone })));
-      return env.FORMS.fetch(on);
+      const r = await env.FORMS.fetch(on);
+      return url.pathname === '/api/guide' && r.ok ? ownPages(r) : r;
     }
     const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
     if (env.LIMIT && !(await env.LIMIT.limit({ key: `${url.pathname}:${ip}` })).success) return reply({ error: 'slow_down' }, 429);
     let body: unknown;
     try { body = await request.json(); } catch { return reply({ error: 'invalid' }, 400); }
-    return body && typeof body === 'object' ? handler(body as Record<string, unknown>, env, request) : reply({ error: 'invalid' }, 400);
+    return body && typeof body === 'object' ? handler!(body as Record<string, unknown>, env, request) : reply({ error: 'invalid' }, 400);
   },
 };
 export default worker;

@@ -1,18 +1,19 @@
 import type { IndustryId } from './industries';
 
 /**
- * "Tell our AI what you need" in the drawer of the row above the chapter bar (components/shared/NextPage.tsx, POST /api/guide in worker/index.ts).
- * Claude picks what the visitor is after (`need`), and our own list says which pages answer that (`ids`, best first). So one question can bring
- * several pages, Claude can never invent one, and an industry adds its own page and project. At most four are shown.
+ * "Ask our AI anything" in the drawer of the row above the chapter bar (components/shared/NextPage.tsx, POST /api/guide in worker/index.ts).
+ * The answer to a question comes from the sections of our own pages (worker/guide.ts). This list is for topics: Claude picks what the visitor is after (`need`), and
+ * the list says which pages answer that (`ids`, best first). So one topic can bring several pages, Claude can never invent one, and an industry adds its own page and project. At most four are shown.
  * `need`: 60 characters at most, because Deskmate cuts what is longer, and 40 entries at most. The words must tell it apart from its neighbours.
  * `match`: simple words (a regular expression) for when Claude is away or names nothing; they also add pages to Claude's choice.
  *   The first entry that matches leads, so a narrow one stands above a wide one.
  */
 export const findPage = {
-  label: 'Tell our AI what you need',
-  placeholder: 'Our machines keep stopping',
-  go: 'Find the right page',
-  reading: 'Our AI is reading it',
+  label: 'Ask our AI anything',
+  placeholder: 'What does an AI agent cost?',
+  go: 'Ask',
+  reading: 'Our AI is reading our pages',
+  answers: 'Our AI answers',
   found: 'Our AI suggests',
   foundPlain: 'These may fit',
   here: 'You are on the page for this. Want to talk it through?',
@@ -39,6 +40,7 @@ export const solutions: Record<IndustryId, string[]> = {
 
 export const find: { need: string; ids: string[]; match: string; /** So wide that an industry named beside it says more. */ wide?: true }[] = [
   { need: 'What a digital twin costs', ids: ['guide-digital-twin-cost', ...twins], match: '(costs?|prices?|pricing|budget)\\b.*\\btwins?|twins?\\b.*\\b(costs?|prices?|pricing|budget)' },
+  { need: 'What an AI agent or chatbot costs', ids: ['guide-ai-agents-for-business', 'guide-ai-implementation-cost-india', 'put-ai-to-work'], match: '(costs?|prices?|pricing|budget|how much)\\b.*\\b(agents?|(chat ?)?bots?|assistants?)|(agents?|(chat ?)?bots?|assistants?)\\b.*\\b(costs?|prices?|pricing|budget)' },
   { need: 'What an AI project costs', ids: ['guide-ai-implementation-cost-india', 'ai-strategy', 'contact'], match: '(costs?|prices?|pricing|budget)\\b.*\\bai|ai\\b.*\\b(costs?|prices?|pricing|budget)' },
   { need: 'Fewer bugs: software testing and QA', ids: ['qa-engineering'], match: 'bugs?|testing|test automation|qa|quality assurance|testers?' },
   { need: 'An old or legacy system to modernise or migrate', ids: ['modernise-existing-systems'], match: 'legacy|moderni[sz]\\w+|old (\\S+ )?(system|software|app\\w*)|years old|outdated|rebuild|migrat\\w+|rewrite' },
