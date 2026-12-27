@@ -3,20 +3,20 @@ import { checkWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'What does a forward deployed engineer do, and cost? | Rokkun',
-    description: 'What a forward deployed engineer does, how the role differs from a solutions engineer, salaries in India, and a check whether your startup needs one now.',
+    title: 'Forward deployed engineer: role, skills, salary in India | Rokkun',
+    description: 'Forward deployed engineer: roles and responsibilities, skills, salary in India, the difference from a solutions engineer, and when a startup needs one.',
   },
   need: 'Forward deployed engineering',
   hero: {
     eyebrow: 'Guide',
-    title: 'What does a forward deployed engineer do?',
-    lead: 'A forward deployed engineer works inside a customer’s systems and makes your product run there: they connect data, write code and stay until people use it. This guide helps founders to decide when to hire one, what to pay, and what to do before that.',
+    title: 'Forward deployed engineer: role and salary in India',
+    lead: 'A forward deployed engineer makes your product run inside a customer’s systems: they connect data, write code and stay until people use it. In India, the middle half of reported packages is ₹16 lakh to ₹42 lakh a year.',
     button: 'Ask about your rollout',
     facts: ['For founders, CTOs and heads of customer success', 'Checked on 25 December 2026'],
   },
   blocks: [
     {
-      type: 'table', id: 'week', chapter: 'What they do', eyebrow: 'The forward deployed engineer role', title: 'What a forward deployed engineer does from signing to renewal',
+      type: 'table', id: 'week', chapter: 'What they do', eyebrow: 'Roles and responsibilities', title: 'What a forward deployed engineer does from signing to renewal',
       lead: 'The job changes as the customer moves on, and only part of it is writing code. If your open position covers one of these rows alone, another job title will find better people.',
       head: ['Stage', 'What they do', 'What you have at the end'], strong: 0,
       rows: [
@@ -41,7 +41,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'stats', id: 'market', chapter: 'The job market', eyebrow: 'Demand', title: 'Why forward deployed engineers are hard to hire right now',
-      lead: 'Companies that sell AI found that buying it is easy and getting it into daily work is hard. Many want the same few people, who can both write code and calm down a customer.',
+      lead: 'Companies that sell AI now put engineers at the customer until it is in daily use. Many of them want the same few people, who can both write code and calm down a customer.',
       items: [
         { value: '7,500+', text: 'new job posts worldwide in October 2026. In January 2025 there were fewer than 150 (source 1).' },
         { value: '9 years', text: 'of work experience is the average among people in the role (source 1).' },
@@ -83,13 +83,14 @@ export const guide: GuideContent = {
     },
     {
       type: 'table', id: 'options', chapter: 'Hire or partner', eyebrow: 'Your options', title: 'Hire, share or bring in a partner: what speaks for each way',
-      lead: 'We offer the third option, so read this with that in mind. Many startups use two of them: a partner for the rollouts that wait now, and their own first hire at the same time.',
+      lead: 'We offer the third option, called [forward deployment engineering](forward-deployment-engineering), so read this with that in mind. Many startups use a partner for the rollouts that wait now, and hire at the same time.',
       head: ['Option', 'Works well when', 'Watch out for'], strong: 0,
       rows: [
         { cells: ['Your own hire', 'Rollouts keep coming, and customers want the same face for years', 'Months of searching, and one person who can fall ill or leave'] },
         { cells: ['An engineer from your team', 'You have one to three customers and learn from each', 'The roadmap slows down, and good engineers may not like the travel'] },
         { cells: ['A partner’s engineers', 'Several customers wait at once, or need skills you lack', 'Agree who owns the code, who talks to the customer, and how knowledge comes back to you'] },
       ],
+      note: 'If the gap is in your product and not at the customer, [engineers who join your team](remote-teams) fit better.',
     },
     {
       type: 'ask', id: 'rules', chapter: 'Do it well', eyebrow: 'Working rules', title: 'Six rules that keep customer work from splitting your product',
@@ -105,7 +106,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Where we can help: customer rollouts, engineers and AI work',
-      lead: 'The first page shows how our engineers take your product live at your customers, while you keep the code and the relationship. The other two add hands for the product itself.',
+      lead: 'If customers are waiting to go live, begin with the first page: our engineers do the rollout, and you keep the code and the relationship. If the product needs hands, take the others.',
       items: [
         { name: 'Forward deployment engineering', text: 'We deploy your product inside each customer’s systems.', to: 'forward-deployment-engineering' },
         { name: 'Build remote teams', text: 'Engineers in India who work as part of your team.', to: 'remote-teams' },

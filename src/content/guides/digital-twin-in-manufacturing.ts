@@ -10,7 +10,7 @@ export const guide: GuideContent = {
   hero: {
     eyebrow: 'Guide',
     title: 'Digital twin in manufacturing: types and examples',
-    lead: 'A digital twin is a model of a machine, line or plant that is kept up to date with real data and helps with a decision. This guide shows the types, what they did in real plants, and how to tell whether you need one or something simpler.',
+    lead: 'A digital twin is a model of a machine, line or plant that is kept up to date with real data and helps with a decision. Start with the smallest type that answers a question you have, and check first whether monitoring would do.',
     leadSource: 1,
     button: 'Ask about your plant',
     facts: ['For plant, operations and engineering heads', 'Checked on 25 December 2026'],
@@ -37,6 +37,7 @@ export const guide: GuideContent = {
         { cells: ['Line', 'Where is the bottleneck, and what would remove it?', 'Counts, cycle times and stops of every station', 'Yes, if every station already counts'] },
         { cells: ['Process or plant', 'What does a late order or a new shift do to everything else?', 'Data from ERP, planning and several lines', 'No. Come here after one that works'] },
       ],
+      note: 'A twin of one machine can usually start from data you already have. See [which PLC signals help](guide-digital-twin-existing-plc-data) before you buy sensors.',
     },
     {
       type: 'table', id: 'examples', chapter: 'Examples', eyebrow: 'Digital twin examples', title: 'Digital twin examples in manufacturing, with their results',
@@ -85,7 +86,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'Digital twin prices', title: 'What each step costs in India, from monitoring to many twins',
-      lead: 'The ranges are the ones in our cost guide, which also explains what each line of a quote pays for. Rokkun works in the same range, and the price is fixed once the scope is agreed.', leadSource: 5,
+      lead: 'The ranges are the ones in our [digital twin cost guide](guide-digital-twin-cost), which also explains what each line of a quote pays for. Rokkun works in the same range.', leadSource: 5,
       unit: '₹ lakh', max: 120, ticks: [0, 30, 60, 90, 120],
       rows: [
         { name: 'Monitoring of one machine', text: 'Readings, running time and alarms, without a model.', price: '₹80,000 to ₹4.5 lakh', time: 'About 6 weeks', from: 0.8, to: 4.5, source: 5 },
@@ -98,7 +99,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'From examples to your own machine: three pages to go on with',
-      lead: 'Take the data check for your machine first, then use the calculator in the cost guide. The third page shows how we build a twin in India and how the work runs from week to week.',
+      lead: 'Do the data check for one machine first. If the machine passes, work out the payback with the calculator in the cost guide, and then talk to us or anyone else about a first twin.',
       items: [
         { name: 'Digital twin using existing PLC and machine data', text: 'Which signals help, and a readiness check.', to: 'guide-digital-twin-existing-plc-data' },
         { name: 'How much does a digital twin cost?', text: 'What a quote covers, and a payback calculator.', to: 'guide-digital-twin-cost' },

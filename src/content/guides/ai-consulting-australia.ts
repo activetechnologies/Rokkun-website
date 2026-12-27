@@ -3,14 +3,14 @@ import { calcWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'AI consulting for mid-sized companies in Australia | Rokkun',
-    description: 'AI consulting for mid-sized companies in Australia: prices in A$, the new privacy rule, and what differs in Sydney, Melbourne and Brisbane.',
+    title: 'AI consulting in Australia: cost, rules and cities | Rokkun',
+    description: 'AI consulting in Australia for mid-sized companies: prices in A$, the new privacy rule, and what differs in Sydney, Melbourne and Brisbane.',
   },
   need: 'AI',
   hero: {
     eyebrow: 'Guide',
-    title: 'AI consulting for mid-sized companies in Australia',
-    lead: 'A plan costs about A$8,000 to A$60,000, a test on your own data A$20,000 to A$60,000, and a system in daily use A$50,000 to A$300,000. This guide shows what you should get at each step, and how to choose who does it.',
+    title: 'AI consulting in Australia for mid-sized companies',
+    lead: 'Some companies need no AI consultant, and some need only a plan, which costs about A$8,000 to A$60,000. A test on your own data costs A$20,000 to A$60,000, and a system in daily use A$50,000 to A$300,000.',
     leadSource: 1,
     button: 'Ask about your project',
     facts: ['For companies with about 50 to 1,000 people', 'Prices and rules checked on 25 December 2026'],
@@ -51,6 +51,7 @@ export const guide: GuideContent = {
         { cells: ['A pilot works but nobody uses it', 'Fix the process, access and ownership around it', 'A second pilot with a newer model'] },
         { cells: ['Data is spread over old systems', 'Connect the two or three that the first use needs', 'A two-year data programme before any result'] },
       ],
+      note: 'If your pilot is stuck, find the cause first. We list five in [why AI pilots fail to reach production](guide-ai-pilots-to-production).',
     },
     {
       type: 'table', id: 'rules', chapter: 'Rules to know', eyebrow: 'Privacy and AI rules', title: 'What Australian privacy and AI rules ask of your company',
@@ -91,6 +92,7 @@ export const guide: GuideContent = {
         { cells: ['Changing how people work', 'Training and support on site', 'Short video sessions and written guides'] },
         { cells: ['Support', 'When you need someone in the building', 'When remote support is enough. Bengaluru is five and a half hours behind Sydney in summer, so your afternoon is our morning'] },
       ],
+      note: 'If you want engineers for longer than one project, see how [a remote team in India](remote-teams) works as part of yours.',
     },
     {
       type: 'table', id: 'cities', chapter: 'Sydney, Melbourne, Brisbane', eyebrow: 'By city', title: 'AI consulting in Sydney, Melbourne and Brisbane: what differs',
@@ -104,7 +106,7 @@ export const guide: GuideContent = {
       note: 'Checked on 25 December 2026. Programmes open and close quickly, so confirm the dates with the state before you plan around one.',
     },
     {
-      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Choosing a consultant', title: 'Eight questions to ask an AI consultant before you sign',
+      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Choosing a consultant', title: 'Questions for an AI consultant, and what the answers tell you',
       lead: 'Ask everyone on your list the same questions, us included. The answers show who will do the work, what you will own at the end and whether you can stop after the first test.',
       items: [
         { q: 'Who will do the work, by name?', why: 'Meet them before you sign. The person who sells is often someone else.' },
@@ -118,7 +120,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan your first step with AI: three pages that help you begin', lead: 'The first page shows how we choose a use of AI and what you have at the end. The others explain why trials get stuck, and how engineers in India join a team in Australia.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan your first step with AI: three pages that help you begin', lead: 'If you have many ideas and no order, begin with a strategy. If a trial is stuck, look for the cause. If you know what to build and lack the people, look at a remote team.',
       items: [
         { name: 'AI consulting services', text: 'Our 4 to 6 week AI strategy engagement that ends in an investment decision.', to: 'ai-strategy' },
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a check to run before you go live.', to: 'guide-ai-pilots-to-production' },
@@ -133,6 +135,7 @@ export const guide: GuideContent = {
       { q: 'How long until something is in use?', a: 'With one clear task, three to six months from the first talk to daily use is realistic. Most of that goes into data, connections and testing. Approval by your own IT and legal teams can add weeks, so involve them at the start.' },
       { q: 'Do small and mid-sized companies in Australia really use AI?', a: 'Yes. In a bank survey of about 670 firms at the end of 2025, 42% used AI, 14% planned to and 44% did not. Using it in one task is common. Changing a whole process with it is still rare.' },
       { q: 'Do you work with companies in Sydney, Melbourne and Brisbane?', a: 'Yes. Our engineers work from Bengaluru, by video and inside your own systems, and we plan a visit when the work needs people in one room. If you need someone on site every week, a local firm suits you better.' },
+      { q: 'Can you show a result that was measured?', a: 'Yes. At a components manufacturer in Asia, cameras show staff which moulding press to clean. Defective parts fell from 15% to 11% within six months. Other things may also have changed on the line, so we do not credit every point to the cameras.', link: { label: 'Read the case study', to: 'case-press-monitoring' } },
       { q: 'Will it replace staff?', a: 'About half of the firms the Reserve Bank asked expect AI to reduce headcount slightly over three years, all else equal. In mid-sized companies the first effect is usually that a team handles more work without hiring. Tell your people early what will change.' },
       { q: 'What does Rokkun charge Australian companies?', a: 'We agree a fixed fee for a set scope, or time and materials, after a first conversation. Travel is charged at cost and agreed before booking.', link: { label: 'See our AI strategy work', to: 'ai-strategy' } },
     ],

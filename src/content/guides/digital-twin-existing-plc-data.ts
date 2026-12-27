@@ -10,7 +10,7 @@ export const guide: GuideContent = {
   hero: {
     eyebrow: 'Guide',
     title: 'Digital twin using existing PLC and machine data',
-    lead: 'Most machines with a PLC already record enough to start a digital twin. This guide shows which signals help, how to read them without touching production, and when you still need a sensor.',
+    lead: 'Most machines with a PLC already record enough to start a digital twin. Stops, power and slow drift can all be read from the controller, without changing its program. Early bearing damage is the common exception, and needs a sensor of its own.',
     button: 'Ask about your machine',
     facts: ['For maintenance, automation and plant heads', 'Checked on 25 December 2026'],
   },
@@ -40,7 +40,7 @@ export const guide: GuideContent = {
         { cells: ['Is each cycle getting slower or harder?', 'Once or a few times per cycle', 'Usually. A short event may have to be recorded inside the PLC first'] },
         { cells: ['Is a bearing starting to fail?', 'Thousands of times a second', 'Rarely. Add a vibration sensor that does the fast part itself'], sources: [2] },
       ],
-      note: 'Why bearings are different: a motor at 1,500 revolutions a minute turns 25 times a second. One reading a second misses all of it. One published test system for bearings recorded 45,000 readings a second.',
+      note: 'Why bearings are different: a motor at 1,500 revolutions a minute turns 25 times a second. One reading a second misses all of it. One published test system for bearings recorded 45,000 readings a second. Our guide to [predictive maintenance](guide-predictive-maintenance-in-manufacturing) lists which sensor sees which fault.',
     },
     {
       type: 'table', id: 'connect', chapter: 'How to connect', eyebrow: 'PLC connection', title: 'How to get the data out of a new, an old or a locked PLC',
@@ -103,7 +103,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'flow', id: 'plan', chapter: 'The first ten weeks', eyebrow: 'A realistic plan', title: 'The first ten weeks, from one failure to a clear decision',
-      lead: 'This is our own view for one machine whose controller can be connected. It ends with a decision to go on or stop. A full first twin usually takes four to six months.',
+      lead: 'Our own view, for one machine that can be connected. It ends with a decision to go on or stop. A full first twin usually takes four to six months and [costs ₹15 lakh to ₹35 lakh in India](guide-digital-twin-cost).',
       items: [
         { time: 'Week 1', name: 'Pick one failure', text: 'One machine, one failure, one cost.' },
         { time: 'Weeks 2 to 3', name: 'List the signals', text: '20 to 50 are usually enough. Match names and units.' },
@@ -113,7 +113,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'What a digital twin costs, and how we build one for a machine', lead: 'Two pages follow from this one. The first helps you to set a budget and test a quote, and the second shows what we build for machines and lines and how the work runs.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'What a digital twin costs, and how we build one for a machine', lead: 'If your data is ready, set a budget next and test a quote against it. If you would rather see how a project runs first, look at what we build for machines and lines.',
       items: [
         { name: 'How much does a digital twin cost?', text: 'Price ranges in India and a payback calculator.', to: 'guide-digital-twin-cost' },
         { name: 'Digital twins for physical assets', text: 'What we build for machines and lines, and how the work runs.', to: 'digital-twin-physical-assets' },
