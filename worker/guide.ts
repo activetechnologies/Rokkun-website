@@ -67,11 +67,14 @@ function market(text: string, country: string) {
   const currency = currencyFor(text, country), local = has(COST, text) && !has('twins?', text) ? localGuide[currency] : undefined;
   return { currency, local };
 }
+/** One agent for a recruitment agency has a price of its own, £300 a month. Nobody else may take it for theirs, so its pages answer a question about price only when it names that business. */
+const otherTrade = (page: string, text: string) => /recruitment/.test(page) && has(COST, text) && !has('recruit\\p{L}*|staffing|hir(?:e|es|ing)|agency|agencies|candidates?|cvs?', text);
 async function look(text: string, env: Env, country: string, typing: boolean) {
   const { local, currency } = market(text, country), list = listed(text);
   let found: Found[] = [];
   try { found = search(await openIndex(env.ASSETS), local ? `${text} ${routeById(local).title}` : text, typing)
     .map((f) => ({ ...f, score: f.score * (MARKET[f.page] && MARKET[f.page] !== currency && !(f.page === 'guide-ai-implementation-cost-india' && has(COST, text)) ? 0.6 : 1) })).sort((a, b) => b.score - a.score); } catch (e) { console.error('search index', (e as Error).message); }
+  found = found.filter((f) => !otherTrade(f.page, text));
   if (local) { list.unshift(local); found = found.filter((f) => f.page !== 'guide-ai-implementation-cost-india'); }
   return { found, currency, local, list: list.filter((id) => !local || id !== 'guide-ai-implementation-cost-india') };
 }
