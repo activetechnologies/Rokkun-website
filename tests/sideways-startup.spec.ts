@@ -87,3 +87,26 @@ test('a tap and a swipe open the next entry, and one is always open', async ({ b
   await rows.locator('summary').nth(3).tap(); await expect(rows.locator('[open]')).toHaveCount(1);
   await context.close();
 });
+
+/* a movement of the upright page gave the parts of a step another place to stand for half a second: "You own" jumped over the headline (27 Dec 2026) */
+for (const [slug, own] of Object.entries(PAGES)) test(`${slug}, with movement on: nothing jumps while a choice opens`, async ({ browser }) => {
+  const context = await browser.newContext({ ...phone, reducedMotion: 'no-preference', viewport: upright }), page = await context.newPage();
+  await open(page, slug); await page.setViewportSize({ width: 874, height: 402 }); await expect(page.locator('#stk .pick')).toHaveCount(1);
+  for (const [part, names] of [...SHARED, ...own]) {
+    const box = page.locator(`#m ${part}`).first();
+    if (!names || names === 'shadow' || part === '.stb' || !(await box.count())) continue; /* the sheets of What we do trade places on purpose */
+    await box.evaluate((p) => scrollTo({ top: p.getBoundingClientRect().top + scrollY - 56, behavior: 'instant' })); await page.waitForTimeout(900);
+    const jumps = await box.evaluate(async (p, q) => {
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      const places = () => new Map([...p.querySelectorAll('p,h3,b,span,small,li')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && !e.closest('.shot,.dsn-w,.pwm-st')).map((e) => [e, e.getBoundingClientRect().top - p.getBoundingClientRect().top]));
+      const out: string[] = [];
+      for (const name of [...p.querySelectorAll<HTMLElement>(q)].slice(1, 3)) {
+        name.click(); await wait(350); const early = places(); await wait(900); const late = places();
+        for (const [e, y] of late) if (early.has(e) && Math.abs(early.get(e)! - y) > 40) out.push(`${e.textContent!.trim().slice(0, 30)} by ${Math.round(early.get(e)! - y)}`);
+      }
+      return out;
+    }, names);
+    expect(jumps, part).toEqual([]);
+  }
+  await context.close();
+});
