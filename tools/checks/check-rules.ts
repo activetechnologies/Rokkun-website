@@ -131,6 +131,23 @@ if (retired.length) {
   console.error('Design rules: names of retired designs. The only source of design rules is docs/STYLE.md:\n' + retired.map((l) => '  ' + l).join('\n'));
   process.exit(1);
 }
+// The rule book stays clean: no dates (Git keeps the history), no rule twice, and no file or test that is gone.
+const book = fs.readFileSync(path.join(ROOT, 'docs/STYLE.md'), 'utf8').split('\n');
+const known = new Set(['assets', 'src', 'docs', 'tests', 'tools'].flatMap(readFrom).map((f) => path.basename(f)));
+const titles = new Set<string>();
+const untidy = book.flatMap((text, i) => {
+  const out: string[] = [];
+  const say = (what: string) => out.push(`docs/STYLE.md:${i + 1} ${what}`);
+  for (const m of text.matchAll(/\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b/g)) say(`a date: ${m[0]}`);
+  for (const m of text.matchAll(/`[^`\s]*?([\w.-]+\.(?:tsx?|css|js|md))`/g)) if (!known.has(m[1])) say(`a file that does not exist: ${m[1]}`);
+  const title = /^(?:#{2,3} |- \*\*)([^*]+)/.exec(text)?.[1].trim();
+  if (title && title.length > 12) { if (titles.has(title)) say(`the same title twice: ${title}`); titles.add(title); }
+  return out;
+});
+if (untidy.length) {
+  console.error('The rule book: each rule once, without history (docs/STYLE.md, "Before you design"):\n' + untidy.map((l) => '  ' + l).join('\n'));
+  process.exit(1);
+}
 const broken = ['assets', 'src'].flatMap(readFrom).filter((f) => /\.(?:css|js|tsx)$/.test(f)).sort().flatMap((f) => faqAndLines(f, fs.readFileSync(path.join(ROOT, f), 'utf8')));
 if (broken.length) {
   console.error('Design rules: one FAQ, and no upright line beside a row (docs/STYLE.md, "Questions" and "Lines"):\n' + broken.map((l) => '  ' + l).join('\n'));

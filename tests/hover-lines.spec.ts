@@ -1,6 +1,6 @@
 /**
  * The line under a link, a button's words or a card must be seen against what lies behind it, also while the pointer is on it
- * (docs/STYLE.md, "Lines under links"). A blue line on a blue surface cannot be seen: such a surface needs the class st-on-blue.
+ * (docs/STYLE.md, "Lines"). A blue line on a blue surface cannot be seen: such a surface needs the class st-on-blue.
  */
 import { test, expect, type Page } from '@playwright/test';
 import { pages, widths } from './pages';

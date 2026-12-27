@@ -1,7 +1,7 @@
 # Checks, sized to save GitHub Actions minutes (private repos: 2,000 free minutes a month).
 #   Every push to main and every pull request: the quick checks (about 2 minutes).
 #   Pull requests, and on demand (Actions > CI > Run workflow): also the browser tests (about 10 minutes, in parallel).
-# A pull request that changes only docs or Markdown skips them all; "All checks passed" still answers, because GitHub lets nothing into main without it. Cloudflare builds and hosts the site itself.
+# A pull request that changes only docs or Markdown runs the quick checks alone (they read the rule book too). "All checks passed" always answers, because GitHub lets nothing into main without it. Cloudflare builds and hosts the site itself.
 name: CI
 
 on:
@@ -37,8 +37,6 @@ jobs:
 
   checks:
     name: Build and checks
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -122,5 +120,5 @@ jobs:
       - run: |
           echo "what changed: $CHANGES (code: $CODE), quick checks: $CHECKS, browser tests: $BROWSER"
           [ "$CHANGES" = success ] || exit 1
-          [ "$CODE" = false ] && exit 0
-          [ "$CHECKS" = success ] && [ "$BROWSER" = success ]
+          [ "$CHECKS" = success ] || exit 1
+          [ "$CODE" = false ] || [ "$BROWSER" = success ]
