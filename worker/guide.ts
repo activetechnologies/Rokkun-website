@@ -87,6 +87,9 @@ const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.t
 /** What we charge, in the visitor's currency. A question about money brings it to Claude, as a section of the page that explains it. */
 const MONEY = `${COST}|pay|paid|billing|billed|bills?|invoices?|retainers?|hourly|per hour|an hour|minimum|smallest|small project|day rate`;
 const ourPrices = (currency: Currency) => prices.lines.map((l) => convertSaved(l, currency)).join(' ');
+/** The hourly rate was asked for, and the saved answer is a price for a month: another question's answer, or one saved with the wrong unit. */
+const HOURLY = 'hour|hourly|hours|rates?|day|daily', MONTHLY = 'months?|monthly';
+const wrongUnit = (text: string, says: string) => has(HOURLY, text) && !has(MONTHLY, text) && /[₹$£€]|AED/.test(says) && has(MONTHLY, says) && !has('hour|day', says);
 /** Every number with its currency and unit, so that ₹4 lakh is not taken for the 4 of "four steps". 25,000 and 25000 are one, and "₹3 to 8 lakh" is ₹3 lakh to ₹8 lakh. */
 const RANGE = /(₹|US\$|A\$|€|£|AED)\s?(\d[\d,]*(?:\.\d+)?)(\s(?:lakh|crore|million))?(\s?(?:to|–|-)\s?)(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)(\s(?:lakh|crore|million))?/g;
 const numbers = (t: string) => [...t.replace(RANGE, (_, c: string, a: string, u = '', to: string, d = c, b: string, v = '') => `${c}${a}${u || v} to ${d}${b}${v}`).matchAll(/(₹|US\$|A\$|€|£|AED)?\s?(\d[\d,]*(?:\.\d+)?)\s?(lakh|crore|million|%)?/g)].map((m) => `${m[1] ?? ''}${Number(m[2].replace(/,/g, ''))}${m[3] ?? ''}`);
@@ -145,6 +148,10 @@ export async function answer(text: string, env: Env, country: string, check = fa
   // one or two words name a topic, also when Claude takes them for a question or for nothing of ours ("contact")
   const short = !QUESTION.test(text) && words(text).length <= 2, question = o.asks === 'question' && !short, away = o.kind === 'other' && !(short && picked.length);
   const saved = away ? null : savedAnswer(o.saved, currency);
+  if (saved && wrongUnit(text, saved.says)) {
+    console.error('guide: a saved price for a month was matched with a question about the hourly rate');
+    return { ai: true, answer: convertSaved(prices.hourly, currency), pages: cards([{ id: routes.find((r) => r.path === priced)!.id, at: part }], 1) };
+  }
   if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id, at: saved.at }] : []), ...from, ...picked], 1) };
   // nothing answers it, and Deskmate has kept it for a person: only a page that is about it, else Get in touch. "Who are you" has no word of its own to doubt our list by
   if (o.gap === true) return { ai: true, ...told, answer: '', pages: cards(question && words(text).length ? from : [...picked, ...from], question ? 1 : 4) };
