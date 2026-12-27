@@ -78,7 +78,7 @@
 /* the switch */
 .faq:not(#_) .faq-t{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:6px;background:#EAF0FF}
 .faq:not(#_) .faq-t::before{content:"";position:absolute;inset:6px auto 6px 6px;width:calc(50% - 6px);background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/100% 2px no-repeat,#fff;box-shadow:0 4px 14px rgba(23,44,80,.1);transform:translateX(calc(var(--k,0)*100%));transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.faq:not(#_) .faq-t button{position:relative;min-height:48px;margin:0;padding:6px 8px;border:0;border-radius:0;background:none;color:#56627A;font:400 15px/1.3 Inter,Arial,sans-serif;letter-spacing:0;text-align:center;cursor:pointer}
+.faq:not(#_) .faq-t button{position:relative;min-height:48px;margin:0;padding:6px 2px;border:0;border-radius:0;background:none;color:#56627A;font:400 16px/1.3 Inter,Arial,sans-serif;letter-spacing:-.01em;text-align:center;cursor:pointer}
 .faq:not(#_) .faq-t [aria-selected=true]{color:#172C50;font-weight:500}
 .faq:not(#_) .faq-t button:focus-visible{outline:2px solid #386AF8;outline-offset:-2px}
 .faq:not(#_) .faq-p{grid-template-columns:minmax(0,1fr);padding:8px 24px 16px}

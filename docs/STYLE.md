@@ -123,24 +123,45 @@ White is the default.
 
 ## Type
 
-Space Grotesk 500 for headlines and names. Inter 400 for sentences, 500 for lead lines, links and labels. Text is left aligned.
+Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500 for lead lines, links and labels. Text is left aligned.
 
-| Step | Desktop | Tablet | Phone |
+**The whole list of sizes (Akshay, 27 December 2026: "comprehensive font size rules, so it's not missed again").** Find the job of the text in the first column and take its size. Computer is 981px and wider, tablet 641 to 980, phone up to 640. A text without a row here takes the size of the job closest to it; a new row needs Akshay's yes.
+
+| The job of the text | Computer | Tablet | Phone |
 |---|---|---|---|
+| **Headlines** | | | |
+| Banner of a page | up to 92 | 48 to 72 | 35 to 44, so that the longest line fits |
+| Banner of a guide | 76 | 48 | 43 |
+| Banner of a case study story, Contact | 60 to 62 | 40 to 56 | 40 |
 | Section headline, two lines at most | 52 | 40 | 32 |
-| Large item (the open panel, white paper, next step) | 36 | 32 | 28 |
-| Medium item (a step, a case) on the homepage | 28 | 26 | 26 |
-| Small item (a name in a column or card) | 24 | 22 | 22 |
-| A tab, a question, a name in a list you pick from | 20 | 20 | a question 17, others 16 to 20 |
+| Large item: the open panel, the white paper, the next step, the next story, a figure or an answer with words in a guide | 36 | 32 | 28 |
+| Medium item: a step or a case on the homepage, the open step on the MOVE pages | 28 | 26 | 26 |
+| **Names** | | | |
+| A name in a row of three or four columns, on a card, in the steps of how we work; a closing line under a section | 24 | 22 | 22 |
+| A name in five narrow columns, or on a card with its own picture | 20 | 20 | 20 |
+| A tab, or a name in a list you pick from | 20 | 16 to 20 | 16 to 20 |
+| A question in the questions and answers | 20 | 17 | 17 |
+| **Reading** | | | |
 | Lead line | 18 | 18 | 18 |
 | Sentences, list points, links, the section links under the header | 16 | 16 | 16 |
-| The label of a button | 16 | 16 | 16 |
-| Labels, notes, text in a graphic | 13 | 13 | 13 |
+| The label of a button, a choice in a form or a tray | 16 | 16 | 16 |
+| **Figures** | | | |
+| A key figure, also in a graphic | 40 | 40 | 26 to 32 in a row or list, 40 alone |
+| The figure of a case study beside its picture | 36 | 32 | 28 |
+| The result of a calculator | 52 | 40 | 40 |
+| The words under a figure | 16 | 16 | 13 |
+| **Small text** | | | |
+| A name inside a graphic | 16 | 16 | 16 |
+| Labels, notes, captions, numbers of a list, everything else inside a graphic, the four letters of MOVE | 13 | 13 | 13 |
 | Eyebrow, capitals, weight 600, 2px letter spacing | 12 | 12 | 12 |
-| Facts: number and words | 40, and 14 to 16 | 40, and 14 to 16 | 26 (32 in a list of facts) and 13 |
 
-- **Same job, same size.** Every headline with an eyebrow above it is a section headline, also a second one inside a section, such as Rokkun ONICX™. Names in a row of three or four columns are all 24, on every page and also in the steps of how we work; in five narrow columns, or on a card with its own picture, 20. Key figures are 40, also in a graphic; in the words of a case study beside its picture 36. Before you give a text a size, look up its job in the table and take that size; never copy a size from an older page. `ds/st-size.css` evens out the older pages, and `tests/sizes.spec.ts` checks every page (Akshay, 27 December 2026).
-- **Nothing in between**, and nothing under 12px. A page has ten sizes at most on a computer and nine on a phone. The footer keeps its own 14px links.
+- **Only these sizes.** Computer: 12, 13, 16, 18, 20, 24, 28, 36, 40, 52. Tablet: 12, 13, 16, 17, 18, 20, 22, 26, 32, 40. Phone: 12, 13, 16, 17, 18, 20, 22, 26, 28, 32, 40. Nothing in between (never 14 or 15), nothing under 12, nothing that grows with the screen except the banner. A page has ten sizes at most on a computer and nine on a phone.
+- **Same job, same size.** Every headline with an eyebrow above it is a section headline, also a second one inside a section, such as Rokkun ONICX™. Two texts of the same kind in one section never differ, also when one of them is open or chosen: that shows in colour.
+- **A bigger text stands above a smaller one.** Headline, then name, then sentence, then label; a name is never larger than the headline of its section, and a sentence never larger than the lead line.
+- **When the words don't fit,** shorten the words or give them more room. Never make the text smaller.
+- **Five exceptions, and no others:** the footer (links and labels 14), Privacy and Terms (a document: headlines 28, names 20, text 17, side list and tables 14 and 15), the picture of a product's screen or of a white paper's cover (it is a picture), one figure or word that is itself the picture of a section ("19" on Our story, "Week 1" on Careers), and a phone held sideways, where a section may use 14, 15 and 21 because the screen is only 290px high.
+- **For a new section or page:** use the shared parts (Components); their sizes are right. Write a size only for a text that no shared part has, take it from the table, and look at it at 1440, 820 and 390px. Never copy a size from an older page.
+- **How it is checked:** `tests/sizes.spec.ts` opens every page, new ones too, at 1440, 820 and 390px, and measures every visible text against the list of sizes. For buttons, columns, tabs and figures it also checks the job. What it can't see is a listed size on the wrong job in a new kind of section: look that up in the table yourself. `ds/st-size.css` evens out the older pages.
 
 ## Spacing
 
@@ -238,7 +259,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
   - *Computer:* the headline and the link stay in place, 176px from the top, while the questions pass beside them. That column holds nothing else, because it must be at least 200px shorter than the questions or nothing moves. The "right fit" card stands under both, in two columns.
   - *Phone and upright tablet:* headline, the "right fit" card with its switch (it takes the room of the open list; on the MOVE pages that of the longer one), the rows, the link. Up to seven rows stand there; of a longer list five, and a drawer.
 - **Chips** are for short names in a row, such as the tools under "Built with": 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
-- **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. The key beside or above a graphic (what each colour means) belongs to the graphic: names 14px, text 13px.
+- **Text inside a graphic** is smaller than the page's: names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. The key beside or above a graphic (what each colour means) belongs to the graphic: names 16px, text 13px.
 - **Steps (How it runs, `HowWeWork.tsx`):** one straight 2px line on top that draws from left to right, `#B7CCFF` to `#386AF8` to `#143DB2`, and white columns with hairlines between them. On phones one step at a time, with a button that names the next.
 - **Phones and tablets:** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
 - **Facts row:** three equal cells between two lines. The same on every page.

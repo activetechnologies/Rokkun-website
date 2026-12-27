@@ -18,7 +18,8 @@ html.v-m body #top .ld{font-size:18px!important}
 html.v-m body #rokkun .trk .od,html.v-m body #rokkun .trk i{font-size:32px!important}
 html.v-m body main small.n,html.v-m body main span.n{font-weight:500!important}
 html.v-m body #rokkun :is(.rcp-i b,.rcp-t b){font-size:16px!important}
-html.v-m body .stb-c h4,html.v-m body #paper .stp-t>b{font-size:24px!important;line-height:1.2!important}
+html.v-m body .stb-c h4{font-size:22px!important;line-height:1.2!important}
+html.v-m body #paper .stp-t>b{line-height:1.2!important}
 html.v-m body #move h3,html.v-m body .stb-t button,html.v-m body #rokkun .trk-h b{font-size:20px!important}
 @media (min-width:981px){html.v-d body #contact.close{padding-block:96px!important}
 /* Why Rokkun: the lead line stands beside the headline, as in every section with a full-width row below */
