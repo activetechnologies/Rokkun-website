@@ -242,6 +242,37 @@ test.describe('on a long page', () => {
       expect(Math.round(await left()), 'and back on the edge').toBe(20);
     }
   });
+  test('the field is one box with the arrow inside, and the light says what the AI is doing', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    let answer = () => {}; const until = new Promise<void>((r) => { answer = r; });
+    await page.route('**/api/find', (r) => r.fulfill({ json: { pages: [] } }));
+    await page.route('**/api/guide', async (r) => { await until; await r.fulfill({ json: { ai: true, answer: 'Yes.', pages: [{ path: '/industries', kind: 'Industry', title: 'Industries' }] } }); });
+    const room = await page.locator('.nxp-i').evaluate((e) => {
+      const box = e.firstElementChild!, b = e.querySelector('button')!, o = box.getBoundingClientRect(), i = b.getBoundingClientRect(), p = parseFloat(getComputedStyle(b).paddingTop), s = getComputedStyle(box);
+      return { sides: [i.top + p - o.top, o.right - i.right + p, o.bottom - i.bottom + p], edge: new Set([s.borderTop, s.borderRight, s.borderBottom, s.borderLeft]).size };
+    });
+    expect(new Set(room.sides.map(Math.round)).size, `the same room on three sides: ${room.sides.join(', ')}`).toBe(1); expect(room.edge, 'one edge all around').toBe(1);
+    const field = page.locator('#nxpQ'), around = page.locator('.nxp-i .nxp-lr'), circle = page.locator('.nxp-c > .nxp-lr'), all = page.locator('.nxp-lr,.nxp-lg,.nxp-lh,.nxp-le,.nxp-ld');
+    await expect(all).toHaveCount(0);
+    await field.tap(); await expect(around).toHaveCount(1);
+    expect(await page.locator('.nxp-i *').evaluateAll((e) => e.filter((x) => getComputedStyle(x).filter !== 'none').length), 'Safari cuts a blurred layer off at a hard edge').toBe(0);
+    await field.fill('one'); await field.press('Enter');
+    await expect(circle).toHaveCount(1); await expect(around).toHaveCount(0);
+    answer(); await expect(page.locator('.nxp-a')).toHaveText('Yes.');
+    await expect(all, 'nothing is left when the answer stands').toHaveCount(0);
+    await expect.poll(() => page.locator('.nxp-c').evaluate((e) => e.getAnimations({ subtree: true }).length), 'and nothing goes on moving').toBe(0);
+  });
+  test('less motion: the line around the field, words while the AI reads, and nothing moves', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    let answer = () => {}; const until = new Promise<void>((r) => { answer = r; });
+    await page.route('**/api/guide', async (r) => { await until; await r.fulfill({ json: { ai: true, answer: 'Yes.', pages: [] } }); });
+    const field = page.locator('#nxpQ'); await field.tap(); await expect(page.locator('.nxp-i .nxp-lr')).toHaveCount(1);
+    await field.fill('one'); await field.press('Enter');
+    expect((await page.locator('.nxp-c .nxp-q + p').boundingBox())!.width).toBeGreaterThan(100); await expect(page.locator('.nxp-c > .nxp-lr')).toHaveCount(0);
+    answer(); await expect(page.locator('.nxp-a')).toHaveText('Yes.');
+  });
   test('too many questions in a minute: the words go back into the field', async ({ page }) => {
     await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
     await page.route('**/api/guide', (r) => r.fulfill({ status: 429, json: {} }));
@@ -315,8 +346,8 @@ test.describe('the server behind it', () => {
   type Answer = { ai: boolean; answer: string; pages: { path: string; title: string; kind: string }[] };
   /** The files of the last build, as the site's own server reads them. */
   const ASSETS = { fetch: async (r: Request) => new Response(readFileSync(new URL(`../out${new URL(r.url).pathname}`, import.meta.url))) };
-  const guide = async (text: unknown, { key = 'shared-key', country = 'IN', api = 'guide', check = undefined as unknown, answers = true } = {}) => {
-    const body = JSON.stringify({ text, check, answers });
+  const guide = async (text: unknown, { key = 'shared-key', country = 'IN', api = 'guide', check = undefined as unknown } = {}) => {
+    const body = JSON.stringify({ text, check });
     const r = await worker.fetch(new Request(`https://site.test/api/${api}`, { method: 'POST', body, headers: { Origin: 'https://site.test', 'Content-Type': 'application/json', 'Content-Length': String(body.length), 'X-Visitor-Place': encodeURIComponent(JSON.stringify({ country })) } }), { ASSETS, DESKMATE_URL: 'https://deskmate.test', DESKMATE_KEY: key, SITE_ENV: 'staging' } as Env);
     const b = (await r.json()) as Answer;
     return { status: r.status, body: b, ids: (b.pages ?? []).map((p) => pages.find((x) => x.path === p.path.split('#')[0])?.id) };
@@ -350,6 +381,10 @@ test.describe('the server behind it', () => {
     expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.');
     expect(r.body.pages).toEqual([{ path: '/insights/guides/ai-agents-for-business#price', title: 'AI agents for business', kind: 'Guide' }]);
   });
+  test('"how much" brings the price sections, also without the word price', async () => {
+    claude({}); await guide('How much is one AI agent?', { country: 'IN' });
+    expect((asked.sections as Sent[]).some((x) => x.text.includes('₹3 lakh'))).toBe(true);
+  });
   test('the price of an agent for recruitment agencies goes only to somebody who names that business', async () => {
     const trade = async (q: string) => { claude({}); await guide(q, { country: 'US' }); return (asked.sections as Sent[]).filter((x) => /recruitment/i.test(x.page)).length; };
     for (const q of ['How much is one AI agent?', 'what does an ai agent cost a month']) expect(await trade(q), q).toBe(0);
@@ -364,9 +399,9 @@ test.describe('the server behind it', () => {
     expect(r.body.answer).toBe('₹3 lakh to ₹8 lakh for one task.'); expect(['guide-ai-agents-for-business', 'guide-ai-implementation-cost-india']).toContain(r.ids[0]);
   });
   test('one line with the prices of two sections stays, and our own test questions hear why there is none', async () => {
-    from('One task, one system', '₹3 lakh to ₹8 lakh for one task; our fixed-cost projects start at ₹9.3 lakh.');
+    from('One task, one system', '₹3 lakh to ₹8 lakh for one task; our fixed-cost projects start at ₹10 lakh.');
     const both = await guide(COST);
-    expect(both.body.answer).toContain('₹9.3 lakh'); expect(both.ids).toEqual(['guide-ai-agents-for-business']);
+    expect(both.body.answer).toContain('₹10 lakh'); expect(both.ids).toEqual(['guide-ai-agents-for-business']);
     from('One task, one system', '₹77 lakh for one task.');
     expect((await guide(COST, { check: true })).body).toMatchObject({ answer: '', why: 'a number that stands in no section: ₹77lakh' });
     expect((await guide(COST)).body).not.toHaveProperty('why');
@@ -405,6 +440,16 @@ test.describe('the server behind it', () => {
     }
     saved('A senior engineer costs ₹5 lakh to ₹7.5 lakh a month.');
     expect((await guide('What does a senior engineer cost a month?', { country: 'IN' })).body.answer).toBe('A senior engineer costs ₹5 lakh to ₹7.5 lakh a month.');
+    // the smallest project has a price of its own in four countries, as Akshay set it (27 Dec 2026); elsewhere it is converted
+    for (const [country, price] of [['IN', '₹10 lakh'], ['US', 'US$10,000'], ['AU', 'A$15,000'], ['GB', '£8,000'], ['DE', 'about €9,300'], ['AE', 'about AED\u00a037,000']]) {
+      saved('Our projects start at $10,000, and we agree the scope first.');
+      expect((await guide('what is the smallest project you take', { country })).body.answer).toBe(`Our projects start at ${price}, and we agree the scope first.`);
+      // the guides name the four prices together: none of them is converted
+      saved('From ₹10 lakh in India, A$15,000 in Australia and £8,000 in the UK.');
+      expect((await guide('what is the smallest project you take', { country })).body.answer).toBe('From ₹10 lakh in India, A$15,000 in Australia and £8,000 in the UK.');
+      saved('Our projects start at $10,000.');
+      expect((await guide('what is the smallest project you take', { country })).body.answer).toBe(`Our projects start at ${price}.`);
+    }
     saved('₹3 lakh to ₹8 lakh.', '/insights/guides/ai-agents-for-business#price');
     expect((await guide('and an agent')).body.pages[0].path).toBe('/insights/guides/ai-agents-for-business#price');
     // no page of its own: the page the question is about, and never an address that is not ours
@@ -417,21 +462,14 @@ test.describe('the server behind it', () => {
     const us = await line('AI engineering costs US$50 to US$75 an hour, other engineering US$35 to US$50.', 'US');
     expect(us.body.answer).toContain('US$50 to US$75'); expect(us.body.pages[0].path).toBe(prices.page);
     for (const part of ['US$50 to US$75 an hour', 'US$35 to US$50 an hour', '8 hours', 'US$10,000', 'US$1,500 a month']) expect(own()).toContain(part);
-    expect((await line('Fixed-cost projects start at about ₹9.3 lakh.', 'IN')).body.answer).toBe('Fixed-cost projects start at about ₹9.3 lakh.');
-    for (const part of ['₹4,600 to ₹7,000 an hour', '₹9.3 lakh', '₹1.4 lakh a month']) expect(own()).toContain(part);
+    expect((await line('Fixed-cost projects start at ₹10 lakh.', 'IN')).body.answer).toBe('Fixed-cost projects start at ₹10 lakh.');
+    for (const part of ['₹4,600 to ₹7,000 an hour', 'Fixed-cost projects start at ₹10 lakh', '₹1.4 lakh a month']) expect(own()).toContain(part);
     // Australia gets the prices of its market, and ours
     expect((await line('AI engineering costs about A$77 to A$120 an hour.', 'AU')).body.answer).toContain('A$77');
     for (const q of ['what is the smallest project you take', 'do you work on a monthly retainer', 'how do we pay you']) { claude({}); await guide(q); expect(own(), q).toContain('What Rokkun itself charges'); }
     claude({}); await guide('do you build digital twins'); expect((asked.sections as Sent[]).some((x) => x.text.includes('What Rokkun itself charges'))).toBe(false);
     // never a number of its own
     expect((await line('It costs US$51 an hour.', 'US')).body.answer).toBe('');
-  });
-  test('the drawer that rokkun.io has until the release still gets its one page, as before', async () => {
-    claude({ need: 'Machines and equipment: breakdowns, wear, maintenance' });
-    const old = await guide('the press stops every week', { answers: false });
-    expect(asked.message).toBe('I am looking for this: the press stops every week');
-    expect(old.body).toEqual({ ai: true, summary: '', page: { path: '/digital-twins/physical-assets', title: 'Digital twins for physical assets' } });
-    away(); expect((await guide('we need penetration testing', { answers: false })).body).toMatchObject({ ai: false, page: { path: '/tech-startups/cybersecurity-and-ai-security' } });
   });
   test('a few plain words count for more than a page Claude picks wrongly', async () => {
     claude({ need: needOf('remote-teams') });
