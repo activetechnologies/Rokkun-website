@@ -60,7 +60,7 @@ export interface IndustryContent {
   hero: { line1: string; line2: string; lead: string };
   problem: { heading: string; cards: { title: string; text: string; help: string }[] };
   /** The use cases by kind: up to six in each. Kinds keep the same names and order on every page where they fit (docs/INDUSTRIES.md, "Kinds of use case"). `text` says in a few words what is in it. */
-  useCases: { heading: string; intro?: string; groups: { name: string; text: string; items: UseCase[] }[] };
+  useCases: { heading: string; /** what it costs, when we have a price for this industry */ price?: string; groups: { name: string; text: string; items: UseCase[] }[] };
   /** `heading` replaces the shared headline, here and in `control`. */
   software: { heading?: string; intro: string; items: SoftwareItem[] };
   control: { heading?: string; intro: string; rows: { work: string; ai: string; team: string }[] };

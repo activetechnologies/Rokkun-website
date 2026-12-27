@@ -224,7 +224,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
   - *The one exception, `/insights/case-studies` only:* each project's picture stands on a flat colour that belongs to its sector: `#D5E1FE`, `#D9F0DC`, `#FBE1BD` or `#CDEDF0`; in dark
     `#24489A`, `#155463`, `#4A6BB8` and `#155463`, in the same order. The projects follow one by one, and the picture and the words change sides from row to row.
 - **Guides page (`Overview.tsx` and `Peek.tsx` in `pages/guides`):** one guide per row: label, name 36, one sentence and the button "Read guide" on the left; on the right a piece of the guide itself on the pale sky. The button always stands beside or under the picture, never in it, and is the solid blue one. Above the list four filters in the look of the case studies: topic (the technology), your question, industry, and the country of the prices, below it the page numbers.
-- **Use cases of an industry (`UseCases.tsx` in `pages/industry`):** the kinds of use case stand together on the left, each with its name, how many there are and a few words; beside them up to six cards, each with a piece of its sample, the name and one sentence. Three cards take a row each. A card opens the whole use case in the pop-up: today and with AI on the left, the sample on the right, Previous and Next, and "Talk to us about this". On phones the kinds are two columns that are all in view, and the use cases are rows that open the drawer. Nothing plays by itself.
+- **Use cases of an industry (`UseCases.tsx` in `pages/industry`):** the kinds of use case stand together on the left, each with its name, how many there are and a few words; beside them up to six cards, each with a piece of its sample, the name and one sentence. Three cards take a row each. A card opens the whole use case in the pop-up: today, with AI and what you get from us on the left, the sample on the right, Previous and Next, and "Talk to us about this". In the drawer the name of the next use case stands left of two solid arrow squares, above that button (Akshay, 27 Dec 2026). On phones and upright tablets the kinds are one row of names that scrolls, and each use case is a shared swipe card with its picture, name, one sentence that says what we would build, and "See how it works", which opens the drawer; the next card shows at the edge. Never a grid of names over a list of rows: it looked cluttered (Akshay, 27 Dec 2026). Nothing plays by itself.
 - **Who wrote a guide (`By` in `Guide.tsx`):** under the sources, 64px below them (48 on phones), a flat `#F1F6FF` panel with the author's photo from Our story on the left, 160px wide and 4:5. Beside it "Written by" in 13px, the name in 24 (22 on phones), the role, and one sentence on experience. On phones the photo is 96px and the sentence runs below. It is only read, so it has no hover and no link (Akshay, 27 Dec 2026).
 - **Links inside a guide's text (`Words` in `guides/parts.tsx`):** written in the content file as `[words](route id)`, blue with a thin line that always shows, so they can be told from the text without a mouse. One to three in a guide, in a lead, a note or the text under a chart, and only where the other page answers the reader's next question. The words of the link name what that page is about. Never "click here", and never to another website.
 - **Page numbers (`Pages.tsx`, `ds/st-pages.css`, `ds/st-pages.js`):** the one way to split a long list, on every page that has one (Akshay, 25 Dec 2026): guides and case studies today. Six entries a page, and no "Show more" button. On the left "Guides 7 to 12 of 40"; on the right one joined bar in the look of the filters with Previous, the numbers and Next. The open page is solid blue; at the first and last page Previous or Next turns grey but stays. Phones have two arrows with "Page 2 of 7" between them. A new page starts at the top of the list, a filter starts on page 1, and the address keeps both. A list that fits on one page has no bar.
@@ -364,9 +364,10 @@ page's other styles or scripts. The words come from the same content file as on 
   It comes once 60% of the page has been seen, without the footer (Akshay, 26 Dec 2026: by then the main content is over, and not everyone reads Why Rokkun and the questions), or when a finger races down more than two and a half screens in a second, and goes when the reader turns back up. Chapters and Get in touch stay where they are, so nothing changes under a thumb.
   *One steady answer:* the row names one page and keeps to it while the page is open, slow or fast, up or down. A page read in this visit is passed over; after 30 minutes the visit is over.
   *On For enterprises and For tech startups* it names the next page of the section, with "More" beside it. When the section is over it says "Where to next?". Both open a drawer: the other sections under the menu's two headings, the reader's own heading first, each with its name and one line on what the client gets.
-  On top of that drawer stands one field, "Ask our AI anything" (Akshay, 27 Dec 2026). Pages come while the visitor types. *A question* gets one short line in 20px Space Grotesk 500 and one link, to the section that answers it.
+  On top of that drawer stands one field, "Ask our AI anything" (Akshay, 27 Dec 2026). Pages come while the visitor types. *A question* gets one short line and one link, to the section that answers it.
   *A topic* gets every page that fits, four at most. Never a chat. Each link has a small marker of its kind over the name: Rokkun MOVE™ step 2, Digital twins, Engineering, Industry, Guide, Case study. When no page fits, the link is Get in touch, which opens the drawer with the form and brings the question along.
-  *The next question* (Akshay, 27 Dec 2026): the field empties itself as soon as something is asked. The question stands on a white card with its answer and, under it, its pages as the same rows the drawer uses for the sections.
+  *The next question* (Akshay, 27 Dec 2026): the field empties itself as soon as something is asked. Each question stands on a card with two parts that never look alike (Akshay, 27 Dec 2026): on top, on `#EAF0FF`, the question (Inter 400, 16px) and the answer (Inter 500, 16px, navy), to be read;
+  under it, on white, "Related pages" in small capitals, as over the sections, and the pages as rows in link blue, each with its arrow, to be tapped.
   The cards are the site's swipe cards: the newest on the left edge of the field, all of one height, the edge of the next one on the right and a line that follows under them. At the second question the cards lean aside once and come back, so that the swipe is seen.
   No arrows, no other icons and no words about swiping; a tap on the next one's edge does the same as the swipe.
   The answer takes the place of the sections, so the drawer is never crowded; "Show all sections" under the card brings them back. A price is in the currency of the visitor's country. How it works: `docs/superpowers/specs/2026-12-27-ai-search-design.md`.
@@ -407,9 +408,9 @@ Each of these has one file, for every page.
 keep their `mobile/` or single layout, and one shared layer shortens it: `ds/st-fold.css` and `ds/st-fold.js`, words in `src/content/site/fold.ts`, tested in `tests/fold-phone.spec.ts`.
 The script moves the page's own parts, never copies them. A new section is added in its list "where each one stands".
 
-- **Rows that open:** the reasons on tablets, use cases, beliefs, design steps, the sections of Privacy and Terms.
+- **Rows that open:** the reasons on tablets, beliefs, design steps, the sections of Privacy and Terms.
 - **Drawers:** what a service delivers with its sample screen, comparisons, lists for the IT team, and everything a box of What we build says after its first line.
-- **Swipe cards:** the four situations, the reasons in Why Rokkun on phones, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
+- **Swipe cards:** the use cases of an industry, the four situations, the reasons in Why Rokkun on phones, photos and other cards of equal weight. The next card shows at the edge, and "1 of 4" with two arrows stands under them.
   That row stands on one plain background, 28px below the cards (Akshay, 26 Dec 2026: the cut shadow of the cards looked like the edge of two sections). The cards' shadow here is short, `0 12px 20px -10px`, so it ends above the row.
   Both arrows are solid squares, `#EAF0FF`, white on a pale blue section; at the first and the last card only the arrow itself fades.
 - **What we build:** names in one row, one box, a button that names the next one (`ds/st-bento.js`, "pick").
@@ -427,6 +428,25 @@ The script moves the page's own parts, never copies them. A new section is added
 
 `ds/st-lock.css` loads on every page. The page never moves sideways. Two-finger zoom stays on, because people with weak eyesight need it, and the layout holds while zoomed.
 A double tap and a tap into a form field no longer zoom the page: form fields are 16px or larger at 980px and below. Bars that float over the page hide while it is zoomed (`html.zoomed`, `js/site/site.js`).
+
+## Phones held sideways
+
+A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage has a layout of its own there (Akshay, 26 Dec 2026: "build the homepage first ground up on sideways"). The other pages follow once Akshay has approved it.
+
+- **Files of its own, never the main ones.** `ds/st-sideways-home.css` and `ds/st-sideways-home.js`, loaded by `Sideways.tsx`. The stylesheet applies to that screen only, the script is fetched only when the phone is held that way. No other file gets a rule for this screen, and these two never change another one.
+- **The upright phone page is the model,** with its pictures, swipes and movement (Akshay, 26 Dec 2026, on the first version made of rows of tabs: "your ui components are repetitive and basic"). What a section can do upright, it can do sideways.
+- **A headline across the page, then one working part** under it that fits one screen. **Every section has a form of its own;** no two sections use the same one:
+  - For enterprises: M, O, V and E are four sheets side by side. The open one is wide, with its letter large; a tap or a swipe slides the sheets over each other.
+  - For tech startups: three coloured sheets, one large and two small. The chosen one trades places with the large one.
+  - Why Rokkun: words only, no graphics (Akshay, 26 Dec 2026). All four points stand on the left, the sentence of the chosen one large on the right. One blue shape holds both; a tap or a swipe slides its arm to another point.
+  - Case studies: one picture, whole, beside its story, the choices under both. Never cards that scroll sideways.
+  - Insights: three papers beside each other.
+- **A headline never stands in a narrow column.** It takes two lines at most.
+- **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
+- **The side is 20px,** or the camera's edge when the page runs under it. Chrome on an iPhone keeps that strip free itself; the strip takes the colour of the section in view.
+- The dark theme does not read this stylesheet: its colours stand at the top of the file, light and dark.
+
+`tests/sideways.spec.ts` measures this at the sizes of real phones, with movement on, also after a turn, and checks that no other screen uses the two files.
 
 ## The inner page, section by section
 

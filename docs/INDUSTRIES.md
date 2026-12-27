@@ -29,7 +29,7 @@ Desktop sections are in `src/components/pages/industry/`, phone and tablet secti
 with `industry-m.css` and `industry-m.js`. Both read the same words, so a new industry gets both by itself. The first screen,
 the software section, Why Rokkun and the closing band are the same on both.
 
-On phones: the problem is one card per team, their day above our answer; use cases are rows by kind, each with its drawer; who stays in
+On phones: the problem is one card per team, their day above our answer; the kinds of use case are one row of names, and the use cases of a kind are cards to swipe, each with its drawer; who stays in
 control is an inbox you hand over by sliding; systems sit around the assistant; the first steps spell MOVE; founders is
 a pile of cards to swipe. Each founder need has a `kind`, which picks its drawing in `graphics/industries/founders.tsx`.
 Nothing on these pages is moved by a script on every scroll step: it judders on a phone. Use `position: sticky`, or add a class

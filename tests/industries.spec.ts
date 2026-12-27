@@ -83,10 +83,13 @@ for (const { id } of industries) {
     await page.locator('.cs-p').click();
     await expect(page.locator('#cs article:visible h3')).toHaveText(items.at(-2)!.headline);
     await page.keyboard.press('Escape');
-    // every kind has its own list, and a row opens its use case
+    // every kind has its own cards to swipe, starting at the first, and a card opens its use case
     for (const [g, t] of c.useCases.groups.entries()) {
       await page.locator('.ug-t button').nth(g).click();
       await expect(page.locator('button.ug-c:visible .ug-w b')).toHaveText(t.items.map((u) => u.name));
+      await expect(page.locator('.ug .sf-nav:visible span')).toHaveText(`1 of ${t.items.length}`);
+      await page.locator('.ug .sf-nav:visible button').last().click();
+      await expect(page.locator('.ug .sf-nav:visible span')).toHaveText(`2 of ${t.items.length}`);
       await page.locator('button.ug-c:visible').last().click();
       await expect(page.locator('#cs article:visible h3')).toHaveText(t.items.at(-1)!.headline);
       await page.keyboard.press('Escape');

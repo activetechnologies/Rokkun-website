@@ -18,6 +18,9 @@ export const findPage = {
   all: 'Show all sections',
   reading: 'Our AI is reading our pages',
   found: 'Our AI suggests',
+  /** Over the pages under an answer. */
+  page: 'Related page',
+  pages: 'Related pages',
   foundPlain: 'These may fit',
   here: 'You are on the page for this. Want to talk it through?',
   tooShort: 'Please write a few words.',

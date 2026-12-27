@@ -36,8 +36,8 @@ const STUDIO_PALETTE = new Set([
   '#3d4c68', '#33446b', '#3e4b66', '#1d2838', '#f4f7fd', '#f6f7f9', '#e6e8ed', '#dfe6f3', '#dce5f6', '#dce3ef', '#b9c4d6',
   '#fffbf1', '#fdf1e2', // inner page banner, pale cream and pale apricot (Akshay, 24 Dec 2026)
 ]);
-/** Dark theme (docs/STYLE.md, "Dark theme"): the colours set by hand. Allowed only in ds/st-dark.css, ds/st-phone-dark.css and a page's dark.css. */
-const DARK_FILES = /^assets\/(ds\/st-(?:phone-)?dark|css\/pages\/[^/]+\/dark|css\/site\/plain-dark)\.css$/;
+/** Dark theme (docs/STYLE.md, "Dark theme"): the colours set by hand. Allowed only in ds/st-dark.css, ds/st-phone-dark.css, a page's dark.css and the sideways stylesheet, which holds its light and dark colours together. */
+const DARK_FILES = /^assets\/(ds\/st-(?:(?:phone-)?dark|sideways-home)|css\/pages\/[^/]+\/dark|css\/site\/plain-dark)\.css$/;
 const DARK_PALETTE = new Set([
   '#0b1120', '#0f182c', '#0d1529', '#101c3a', // the page, the quiet section, the footer, the core section
   '#121d3a', '#172750', '#1c3166', '#233e80', '#24365f', // panels, light to strong, and the open tab

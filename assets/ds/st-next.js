@@ -108,8 +108,10 @@
       e.preventDefault(); if (busy) return;
       const text = field.value.trim(); asked++; clearTimeout(due);
       if (text.length < 2) { if (!cards.length || text) show(line(W.tooShort)); field.focus({ preventScroll: true }); return; }
-      const card = make('div', 'nxp-c'), fill = (...x) => card.replaceChildren(line(text, 'nxp-q'), ...x);
-      card.dataset.q = text; fill(line(W.reading)); cards.unshift(card);
+      const card = make('div', 'nxp-c'), part = (cls, ...x) => { const e = make('div', cls); e.append(...x); return e; };
+      /* what is said stands on its own tint, over the pages it leads to */
+      const fill = (said, label, ...ways) => card.replaceChildren(part('nxp-t', line(text, 'nxp-q'), ...said), ...ways.length ? [part('nxp-l', ...label ? [line(label)] : [], ...ways)] : []);
+      card.dataset.q = text; fill([line(W.reading)]); cards.unshift(card);
       field.value = ''; field.placeholder = W.next; field.blur(); /* the keyboard makes room for the answer */
       busy = true; form.classList.add('wait'); at = Math.min(1, cards.length - 1); open(); go(0, true);
       let r, j = {};
@@ -121,8 +123,8 @@
       }
       const fit = r && r.ok && j.pages || [], pages = others(fit), said = r && r.ok && j.answer ? [line(j.answer, 'nxp-a')] : [];
       /* never a dead end: a person answers what no page does */
-      if (pages.length) fill(...said.length ? said : [line(j.ai ? W.found : W.foundPlain)], ...pages);
-      else fill(...said.length ? said : [line(fit.length ? W.here : W.none)], way('/contact#enquiry', W.contactSmall, W.contact));
+      if (pages.length) fill(said, said.length ? pages.length > 1 ? W.pages : W.page : j.ai ? W.found : W.foundPlain, ...pages);
+      else fill(said.length ? said : [line(fit.length ? W.here : W.none)], '', way('/contact#enquiry', W.contactSmall, W.contact));
       if (!row.isConnected) { at = 0; open(); }
       /* the second question: once, the cards lean to the side and come back, so that it is seen that they move */
       if (cards.length === 2) row.classList.add('nudge');
