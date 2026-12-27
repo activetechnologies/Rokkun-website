@@ -20,7 +20,7 @@ export interface FaqProps {
 
 /** On phones this many rows stand in the page when the list is longer than MOST; the others stand in a drawer (st-faq.js). */
 const FEW = 5, MOST = 7;
-const to = (t: string) => (/^(#|\/|https:)/.test(t) ? t : href(t));
+const to = (t: string) => (/^(#|\/|https:)/.test(t) ? t : href(...(t.split('#') as [string, string?])));
 const More = ({ label, to: t }: { label: string; to: string }) => <a className="faq-go" href={to(t)}><span>{label}</span><b aria-hidden="true">→</b></a>;
 
 /** A reason that ends in a link to the page that does fit: "You need a demo (AI strategy)". */

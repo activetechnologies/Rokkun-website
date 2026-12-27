@@ -95,7 +95,7 @@ test('on a computer the headline stays while the questions pass, and it has room
 });
 
 /** Lines that join the steps of a timeline or the parts of a picture. They stand between two marks, not beside a row. */
-const joins = '.gd-flow,.dsn-hd,.tmx-ms,.wt-d,.pk-ox,#cs8s,#data .ln,#start li,#tsJ .ln';
+const joins = '.gd-flow,.dsn-hd,.tmx-ms,.wt-d,.pk-ox,#cs8s,#data .ln,#start li,#tsJ .ln,.sm-w';
 for (const s of screens) for (let part = 0; part < 4; part += 1) test(`${s.name}: no upright blue line beside a row, a list or a text (${part + 1} of 4)`, async ({ browser }) => {
   test.setTimeout(180_000);
   const page = await browser.newPage({ viewport: { width: s.width, height: s.height }, isMobile: s.width < 981, hasTouch: s.width < 981, reducedMotion: 'reduce' });

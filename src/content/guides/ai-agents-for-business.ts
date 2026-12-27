@@ -101,6 +101,7 @@ export const guide: GuideContent = {
       lead: 'If you have a task in mind, see how we prove an agent on your own cases. If you still need a budget, use the cost guide. If a pilot is stuck before launch, look for the cause first.',
       items: [
         { name: 'Put AI to work', text: 'We build agents, prove them on real cases and connect them.', to: 'put-ai-to-work' },
+        { name: 'AI for recruitment agencies', text: 'The agents for one industry, desk by desk.', to: 'guide-ai-for-recruitment-agencies' },
         { name: 'AI development cost in India', text: 'What each part of a quote pays for.', to: 'guide-ai-implementation-cost-india' },
         { name: 'Why AI pilots fail to reach production', text: 'Five causes, and a go-live check.', to: 'guide-ai-pilots-to-production' },
       ],

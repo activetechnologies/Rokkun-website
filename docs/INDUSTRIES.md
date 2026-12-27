@@ -29,11 +29,18 @@ Desktop sections are in `src/components/pages/industry/`, phone and tablet secti
 with `industry-m.css` and `industry-m.js`. Both read the same words, so a new industry gets both by itself. The first screen,
 the software section, Why Rokkun and the closing band are the same on both.
 
-On phones: the problem is one card per team, their day above our answer; use cases are a player with a drawer for each one; who stays in
+On phones: the problem is one card per team, their day above our answer; use cases are rows by kind, each with its drawer; who stays in
 control is an inbox you hand over by sliding; systems sit around the assistant; the first steps spell MOVE; founders is
 a pile of cards to swipe. Each founder need has a `kind`, which picks its drawing in `graphics/industries/founders.tsx`.
 Nothing on these pages is moved by a script on every scroll step: it judders on a phone. Use `position: sticky`, or add a class
 once (`once()` in `industry-m.js`) and let CSS move it.
+
+## Kinds of use case
+
+The use cases of a page stand in `useCases.groups`, two to six in a group. A visitor should learn the kinds once and find them again on the next page,
+so use these names, in this order, where they fit: Sales and marketing, the people served (Customers, Patients, Guest service, Clients), AI cameras,
+Paperwork, Daily operations, Risk or safety, Planning and data. Name a kind after the work of the industry where that says more ("Contracts" for lawyers).
+Five use cases leave one place open, and the page fills it with "Your own idea". A new use case goes into the kind a customer would look in first.
 
 ## Rules for the words (Akshay, 23 Dec 2026)
 

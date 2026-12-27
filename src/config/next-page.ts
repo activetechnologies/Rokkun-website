@@ -27,7 +27,9 @@ const near = <T,>(all: T[], at: T, score: (x: T) => number) => {
 const guides = overview.items, stories = cases.filter((c) => c.route);
 const topicOf = (id: string) => overview.topics.find((t) => t.id === id)!.name;
 /** Topics that belong together: a reader of one is close to the other. */
-const KIN: Record<string, string> = { twins: 'factory', factory: 'twins', business: 'teams', teams: 'business' };
+const KIN: Record<string, string> = { twins: 'maintenance', maintenance: 'twins', vision: 'maintenance', agents: 'language', language: 'agents', projects: 'teams', teams: 'projects' };
+/** A guide can have several topics, the main one first. */
+const topicsOf = (g: { topic: string }) => g.topic.split(' ');
 const plain = (title: string) => title.replace(/\.$/, '');
 const story = (c: CaseItem, label: string): NextLink => ({ path: routeById(c.route!).path, label, name: plain(c.title) });
 const shared = (a: CaseItem, b: CaseItem) => a.sectors.filter((x) => x !== 'other' && b.sectors.includes(x)).length;
@@ -39,7 +41,10 @@ const ordered: { ids: string[]; label: string }[] = [
 /** Insights and industries: the page that has most to do with this one. */
 function related(id: string): NextLink[] | null {
   const guide = guides.find((g) => `guide-${g.slug}` === id);
-  if (guide) return near(guides, guide, (g) => (g.topic === guide.topic ? 2 : KIN[guide.topic] === g.topic ? 1 : 0)).map((g) => ({ ...page(`guide-${g.slug}`), label: w.guideOn.replace('{topic}', topicOf(g.topic)) }));
+  if (guide) {
+    const mine = topicsOf(guide), both = (g: { topic: string }) => topicsOf(g).filter((t) => mine.includes(t));
+    return near(guides, guide, (g) => (topicsOf(g)[0] === mine[0] ? 3 : both(g).length ? 2 : KIN[mine[0]] === topicsOf(g)[0] ? 1 : 0)).map((g) => ({ ...page(`guide-${g.slug}`), label: w.guideOn.replace('{topic}', topicOf(both(g)[0] ?? topicsOf(g)[0])) }));
+  }
   const own = stories.find((c) => c.route === id);
   if (own) return near(stories, own, (c) => shared(own, c) * 10 + offersOf(c.id).filter((o) => offersOf(own.id).includes(o)).length + (c.kind === own.kind ? 1 : 0)).map((c) => story(c, w.storyIn.replace('{industry}', c.industry)));
   const industry = industries.find((i) => industryRoute(i.id) === id);

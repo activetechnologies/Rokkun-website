@@ -39,9 +39,10 @@ export const legal: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that legal teams get work done.',
-    teams: [
+    groups: [
       {
-        team: 'Clients',
+        name: 'Clients',
+        text: 'Intake, updates and quick answers',
         items: [
           {
             name: 'Client intake',
@@ -68,26 +69,6 @@ export const legal: IndustryContent = {
             },
           },
           {
-            name: 'Conflicts and KYC',
-            headline: 'Open the new file on the same day',
-            today: 'Before you can start, someone searches old clients for a conflict and asks for ID and ownership papers. The name is spelled two ways, and the client has already asked why nothing is happening.',
-            build: 'AI that searches for conflicts and prepares the KYC file.',
-            steps: [
-              'Finds similar names, company groups and people on the other side of past cases',
-              'Reads ID and company papers, and lists what is missing',
-              'Explains each possible conflict. Your risk team decides',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'New client, Harbour Foods',
-              rows: [
-                { label: 'ID and owners', value: 'Checked', state: 'ok' },
-                { label: 'Same group as past opponent', value: 'Partner to review', state: 'check' },
-                { label: 'Engagement letter', value: 'Draft ready', state: 'ok' },
-              ],
-            },
-          },
-          {
             name: 'Client updates',
             headline: 'Answer “any news on my case?” before the client asks',
             today: 'A client hears nothing for five weeks and calls. The assistant looks through emails, asks the lawyer and calls back the next day. The work was going well, but the client felt forgotten.',
@@ -104,6 +85,26 @@ export const legal: IndustryContent = {
                 { label: 'Hearing date set', value: 'Draft ready', state: 'ok' },
                 { label: 'Garden Foods', value: 'No news for 5 weeks', state: 'check' },
                 { label: 'Costs against estimate', value: '62% used' },
+              ],
+            },
+          },
+          {
+            name: 'NDAs, quick questions',
+            headline: 'Let sales get a safe answer without waiting for legal',
+            today: '“Can I send this NDA?” “What do we say about liability?” The legal team answers the same twenty questions each week, and the hard one waits behind them.',
+            build: 'an AI assistant that answers from rules your legal team has approved.',
+            steps: [
+              'Answers in chat, with a link to the rule or template',
+              'Prepares standard documents, such as an NDA, within your limits',
+              'Passes anything unusual to a lawyer, with the facts already collected',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Chat with a salesperson',
+              messages: [
+                'How can I help?',
+                'The customer wants 90 days to pay. Is that OK?',
+                'Up to 60 days is fine. For 90 you need finance and legal. Shall I ask them?',
               ],
             },
           },
@@ -130,7 +131,8 @@ export const legal: IndustryContent = {
         ],
       },
       {
-        team: 'Contracts',
+        name: 'Contracts',
+        text: 'Review, drafts, duties and data rooms',
         items: [
           {
             name: 'Contract review',
@@ -199,29 +201,30 @@ export const legal: IndustryContent = {
             },
           },
           {
-            name: 'NDAs, quick questions',
-            headline: 'Let sales get a safe answer without waiting for legal',
-            today: '“Can I send this NDA?” “What do we say about liability?” The legal team answers the same twenty questions each week, and the hard one waits behind them.',
-            build: 'an AI assistant that answers from rules your legal team has approved.',
+            name: 'Due diligence',
+            headline: 'Read every contract in the data room',
+            today: 'The client buys a company in four weeks. There are 3,000 contracts, so the team reads the biggest hundred. The clause that ends the licence after a sale is in number 412.',
+            build: 'AI that reads all of them and finds the clauses you ask about.',
             steps: [
-              'Answers in chat, with a link to the rule or template',
-              'Prepares standard documents, such as an NDA, within your limits',
-              'Passes anything unusual to a lawyer, with the facts already collected',
+              'Pulls out the points on your checklist, with the page behind each one',
+              'Groups similar contracts, so an odd one stands out',
+              'Drafts the tables for the report. Your team reads the findings and writes the advice',
             ],
             sample: {
-              kind: 'chat',
-              title: 'Chat with a salesperson',
-              messages: [
-                'How can I help?',
-                'The customer wants 90 days to pay. Is that OK?',
-                'Up to 60 days is fine. For 90 you need finance and legal. Shall I ask them?',
+              kind: 'rows',
+              title: '3,000 contracts',
+              rows: [
+                { label: 'Read', value: 'All', state: 'ok' },
+                { label: 'End if the owner changes', value: '14 contracts', state: 'check' },
+                { label: 'Not signed', value: '9 contracts', state: 'check' },
               ],
             },
           },
         ],
       },
       {
-        team: 'Cases and research',
+        name: 'Cases and research',
+        text: 'Evidence, sources and hearings',
         items: [
           {
             name: 'Research with sources',
@@ -290,6 +293,48 @@ export const legal: IndustryContent = {
             },
           },
           {
+            name: 'Precedents, know-how',
+            headline: 'Ask the whole firm’s memory one question',
+            today: '“Didn’t someone do this for a hospital in 2021?” An email goes to everyone. Two people answer, one has left, and the file is called “final_v7_new”.',
+            build: 'AI search across your own files that respects who may see what.',
+            steps: [
+              'Finds memos, contracts and advice by meaning, not only by words',
+              'Shows the best three, who wrote them and how the matter ended',
+              'Keeps ethical walls: nobody sees a matter that is closed to them',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Search',
+              messages: [
+                'What are you looking for?',
+                'Data sharing between two hospitals',
+                'Three matters fit. The closest is a 2021 memo by Anna Weiss. One more exists, but it is closed to you.',
+              ],
+            },
+          },
+          {
+            name: 'Hearing practice',
+            headline: 'Hear the hard questions before the judge asks them',
+            today: 'You prepare your argument alone, or a tired colleague plays the other side for half an hour. At the hearing, the judge asks about a date that nobody checked.',
+            build: 'an AI opponent that has read the whole file and argues the other side.',
+            steps: [
+              'Finds the weak points in your argument, with the page each one comes from',
+              'Asks questions out loud, as opposing counsel or as the judge',
+              'Lists the answers that need more work. The file stays inside your firm',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Practice, round 2',
+              messages: ['Your client signed on 3 March. Why was the notice sent in June?', 'The delay was agreed by email.', 'Which email? Exhibit 14 mentions a call only.'],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Deadlines and risk',
+        text: 'Dates, conflicts and new laws',
+        items: [
+          {
             name: 'Court deadlines',
             headline: 'Never miss a deadline in an email',
             today: 'A court letter arrives as a scan. An assistant reads it, counts the days and types the date into two calendars. On a busy Friday it stays in the inbox.',
@@ -309,28 +354,23 @@ export const legal: IndustryContent = {
               ],
             },
           },
-        ],
-      },
-      {
-        team: 'Know-how and risk',
-        items: [
           {
-            name: 'Precedents, know-how',
-            headline: 'Ask the whole firm’s memory one question',
-            today: '“Didn’t someone do this for a hospital in 2021?” An email goes to everyone. Two people answer, one has left, and the file is called “final_v7_new”.',
-            build: 'AI search across your own files that respects who may see what.',
+            name: 'Conflicts and KYC',
+            headline: 'Open the new file on the same day',
+            today: 'Before you can start, someone searches old clients for a conflict and asks for ID and ownership papers. The name is spelled two ways, and the client has already asked why nothing is happening.',
+            build: 'AI that searches for conflicts and prepares the KYC file.',
             steps: [
-              'Finds memos, contracts and advice by meaning, not only by words',
-              'Shows the best three, who wrote them and how the matter ended',
-              'Keeps ethical walls: nobody sees a matter that is closed to them',
+              'Finds similar names, company groups and people on the other side of past cases',
+              'Reads ID and company papers, and lists what is missing',
+              'Explains each possible conflict. Your risk team decides',
             ],
             sample: {
-              kind: 'chat',
-              title: 'Search',
-              messages: [
-                'What are you looking for?',
-                'Data sharing between two hospitals',
-                'Three matters fit. The closest is a 2021 memo by Anna Weiss. One more exists, but it is closed to you.',
+              kind: 'rows',
+              title: 'New client, Harbour Foods',
+              rows: [
+                { label: 'ID and owners', value: 'Checked', state: 'ok' },
+                { label: 'Same group as past opponent', value: 'Partner to review', state: 'check' },
+                { label: 'Engagement letter', value: 'Draft ready', state: 'ok' },
               ],
             },
           },
@@ -354,30 +394,11 @@ export const legal: IndustryContent = {
               ],
             },
           },
-          {
-            name: 'Due diligence',
-            headline: 'Read every contract in the data room',
-            today: 'The client buys a company in four weeks. There are 3,000 contracts, so the team reads the biggest hundred. The clause that ends the licence after a sale is in number 412.',
-            build: 'AI that reads all of them and finds the clauses you ask about.',
-            steps: [
-              'Pulls out the points on your checklist, with the page behind each one',
-              'Groups similar contracts, so an odd one stands out',
-              'Drafts the tables for the report. Your team reads the findings and writes the advice',
-            ],
-            sample: {
-              kind: 'rows',
-              title: '3,000 contracts',
-              rows: [
-                { label: 'Read', value: 'All', state: 'ok' },
-                { label: 'End if the owner changes', value: '14 contracts', state: 'check' },
-                { label: 'Not signed', value: '9 contracts', state: 'check' },
-              ],
-            },
-          },
         ],
       },
       {
-        team: 'Finance, HR, data',
+        name: 'Running the firm',
+        text: 'Time, bills, people and quick answers',
         items: [
           {
             name: 'Time recording',
@@ -462,6 +483,27 @@ export const legal: IndustryContent = {
                 { label: 'Next exercise', value: 'Negotiate clause 11' },
               ],
             },
+          },
+          {
+            name: 'Private AI for the firm',
+            headline: 'Let lawyers use AI on files that may not leave the firm',
+            today: 'Your lawyers would like to ask AI about a matter, but the client’s contract forbids sending files to an outside service. Some do it anyway.',
+            build: 'a private assistant on Rokkun ONICX™ that runs on servers you control.',
+            steps: [
+              'Reads the document system where it is, and respects the walls between matters',
+              'Answers with a link to the clause or the page',
+              'Records each question and each refusal, so you can show a client what happened',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Questions today',
+              rows: [
+                { label: 'Partner, own matter', value: 'Answered', state: 'ok' },
+                { label: 'Trainee, closed matter', value: 'Refused', state: 'check' },
+                { label: 'Sent outside the firm', value: 'Nothing', state: 'ok' },
+              ],
+            },
+            more: { label: 'How private AI works', route: 'private-and-sovereign-ai' },
           },
           {
             name: 'Answers from data',

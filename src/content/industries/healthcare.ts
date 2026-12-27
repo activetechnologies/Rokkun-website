@@ -39,9 +39,191 @@ export const healthcare: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your healthcare teams work.',
-    teams: [
+    groups: [
       {
-        team: 'Front desk and billing',
+        name: 'Patients',
+        text: 'Calls, bookings, refills and follow-ups',
+        items: [
+          {
+            name: 'Patient phone calls',
+            headline: 'Answer every call, even at eight on Monday morning',
+            today: 'Monday morning, forty people call in the same half hour. Most want to book, move a visit or ask if a result is ready. They wait, hang up and call again, and the patient who needs help urgently is in the same queue.',
+            build: 'an AI voice agent that answers the phone and finishes simple requests.',
+            steps: [
+              'Picks up at once, in the caller’s language, and understands normal speech',
+              'Books, moves or cancels a visit in your own system during the call',
+              'Passes urgent or worried callers to your staff straight away, with a summary',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Phone call, Monday 08:04',
+              messages: ['Good morning, how can I help?', 'I need to move my visit with Dr Rao', 'Of course. Wednesday at 15:30 is free. Shall I move it?'],
+            },
+          },
+          {
+            name: 'Missed appointments',
+            headline: 'Fill the slots patients forget or cancel late',
+            today: 'Patients forget, or they can’t get through on the phone to cancel. The doctor sits with an empty slot while other patients wait weeks for one.',
+            build: 'AI that predicts who may not come, and an agent that refills the slot.',
+            steps: [
+              'Works out which patients are likely to miss their visit, based on past visits',
+              'Messages them on WhatsApp or SMS to confirm, move or cancel',
+              'Offers every freed slot to the next patient on the waiting list',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'WhatsApp, the day before',
+              messages: ['Hi Omar, can you still make 10:20 tomorrow?', 'No, I am travelling', 'No problem. Thursday at 09:00 is free. Shall I book it?'],
+            },
+            fact: {
+              label: 'A published result',
+              text: 'One English hospital trust cut missed appointments by 30% in six months and saw 1,910 more patients ([NHS England, 2024](https://www.england.nhs.uk/2024/03/nhs-ai-expansion-to-help-tackle-missed-appointments-and-improve-waiting-times/)).',
+            },
+          },
+          {
+            name: 'Finding a doctor',
+            headline: 'Send patients to the right doctor the first time',
+            today: 'A patient with knee pain doesn’t know whether to see a GP, an orthopaedic surgeon or a rheumatologist. They guess, wait two weeks for the visit, and are then told to see someone else.',
+            build: 'an AI guide that asks about symptoms and books the right doctor.',
+            steps: [
+              'Asks what is wrong and the follow-up questions a nurse would ask, in your app or on WhatsApp',
+              'Spots urgent signs, such as chest pain, and connects the patient to your staff at once',
+              'Suggests the right speciality and books the visit',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Patient app',
+              messages: [
+                'What is troubling you today?',
+                'My knee hurts and is swollen after a fall',
+                'An orthopaedic doctor is the right start. Thursday at 11:00?',
+              ],
+            },
+          },
+          {
+            name: 'Admission forms',
+            headline: 'Finish the admission paperwork before the patient arrives',
+            today: 'On the day of admission, patients stand at the desk and fill in the same details they gave last time. Staff type everything into the system, copy ID and insurance cards, and chase whatever is missing.',
+            build: 'an AI agent that completes admission with the patient in a chat.',
+            steps: [
+              'Messages the patient a few days before, in a simple chat',
+              'Collects their details, consent forms and photos of ID and insurance cards',
+              'Checks that nothing is missing and puts it into your hospital system',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'Two days before admission',
+              messages: [
+                'Hi Sara, ready to check in for Tuesday?',
+                'Yes, but my address changed',
+                'Thanks, updated. Please send a photo of your insurance card.',
+              ],
+            },
+          },
+          {
+            name: 'After the visit',
+            headline: 'Ask how the patient is doing before they stop coming',
+            today: 'The doctor asks a patient to come back in a week. Nobody reminds them, so some treatments simply stop halfway. The clinic finds out months later, when the problem has got worse.',
+            build: 'an AI agent that stays in touch on WhatsApp after every visit.',
+            steps: [
+              'Sends the plan in simple words, in the patient’s language',
+              'Asks after a few days how they feel, and passes worrying answers to a nurse',
+              'Books the next visit in your own system, and asks for feedback once treatment ends',
+            ],
+            sample: {
+              kind: 'chat',
+              title: 'WhatsApp, day 6',
+              messages: ['Hi Meera, how is the knee today?', 'Better, but still swollen', 'Thank you. Nurse Asha will call you at 11:00. Your check-up is on Friday at 10:00.'],
+            },
+          },
+          {
+            name: 'Medicine refills',
+            headline: 'Remind the patient before the last tablet is gone',
+            today: 'A patient buys tablets for 30 days. Nobody notes when they run out, because staff have no time to fill in a list. The patient forgets for a week, or buys them somewhere else.',
+            build: 'AI that reads each sale from your billing software and works out the day the medicine runs out.',
+            steps: [
+              'Takes the medicine, the quantity and the dose from the bill, so nobody types anything',
+              'Reads the bill or the strip through a counter camera where the software can’t be connected',
+              'Sends a WhatsApp reminder three days before. The pharmacist checks every refill',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Refills due, from today’s bills',
+              rows: [
+                { label: 'Blood pressure, 30 tablets', value: '3 days left', state: 'check' },
+                { label: 'Thyroid, 60 tablets', value: '24 days left', state: 'ok' },
+                { label: 'Reminder', value: 'Sent on WhatsApp' },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Cameras and scans',
+        text: 'AI that looks at rooms, X-rays and ultrasound',
+        items: [
+          {
+            name: 'Dental and X-ray screening',
+            headline: 'Spot early problems on X‑rays that are easy to miss',
+            today: 'A dentist may read dozens of X-rays in a day. Early decay and bone loss show up as faint shadows, and they are easy to miss at the end of a long list.',
+            build: 'AI that looks at every X-ray and marks what needs a second look.',
+            steps: [
+              'Checks each X-ray as soon as it is taken',
+              'Marks the areas that look unusual, such as decay or bone loss',
+              'Lets the dentist confirm or dismiss each mark, and show the patient what they see',
+            ],
+            sample: {
+              kind: 'drawing',
+              title: 'Dental X-ray',
+              rows: [{ label: 'Possible decay', value: 'Dentist to confirm', state: 'check' }],
+              drawing: 'dental-and-x-ray-screening',
+              from: 4,
+            },
+          },
+          {
+            name: 'Ultrasound reports',
+            headline: 'Write the report without copying numbers by hand',
+            today: 'The sonographer writes each measurement on a worksheet. The radiologist then types or dictates the same numbers into the report. If one is copied wrongly or left out, someone has to go back to the scan.',
+            build: 'AI that reads the scan images and drafts the report.',
+            steps: [
+              'Reads the measurements from the scan images',
+              'Fills in the worksheet and flags any missing or unusual value',
+              'Drafts the report in your template for the radiologist to check and sign',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Pregnancy scan, 20 weeks',
+              rows: [
+                { label: 'Measurements', value: '12 filled in', state: 'ok' },
+                { label: 'Head circumference', value: 'Missing, please check', state: 'check' },
+                { label: 'Report', value: 'Draft, not signed' },
+              ],
+            },
+          },
+          {
+            name: 'Waiting rooms',
+            headline: 'Open another desk before the queue reaches the door',
+            today: 'At half past nine the waiting room is full. One desk has twelve people in front of it, and the next one has two. The manager hears about it when a patient complains.',
+            build: 'AI that counts who is waiting, through the cameras you already have.',
+            steps: [
+              'Counts the people in each waiting area and measures how long the queue takes',
+              'Messages the manager when a queue passes your limit, and names the desk that is free',
+              'Shows the busy hours of each clinic. It counts people without recognising faces',
+            ],
+            sample: {
+              kind: 'bars',
+              title: 'Waiting now, 09:35',
+              values: [['Desk 1', 12], ['Desk 2', 2], ['Lab', 7], ['X-ray', 4]],
+              alt: 'People waiting at each desk, highest at desk 1 with 12',
+              rows: [{ label: 'Desk 1', value: 'Send people to desk 2', state: 'check' }],
+            },
+            more: { label: 'Read the guide to AI CCTV', route: 'guide-ai-for-existing-cctv-cameras' },
+          },
+        ],
+      },
+      {
+        name: 'Paperwork',
+        text: 'Insurance, claims, notes and reports',
         items: [
           {
             name: 'Insurance checks',
@@ -116,67 +298,6 @@ export const healthcare: IndustryContent = {
             },
           },
           {
-            name: 'Missed appointments',
-            headline: 'Fill the slots patients forget or cancel late',
-            today: 'Patients forget, or they can’t get through on the phone to cancel. The doctor sits with an empty slot while other patients wait weeks for one.',
-            build: 'AI that predicts who may not come, and an agent that refills the slot.',
-            steps: [
-              'Works out which patients are likely to miss their visit, based on past visits',
-              'Messages them on WhatsApp or SMS to confirm, move or cancel',
-              'Offers every freed slot to the next patient on the waiting list',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'WhatsApp, the day before',
-              messages: ['Hi Omar, can you still make 10:20 tomorrow?', 'No, I am travelling', 'No problem. Thursday at 09:00 is free. Shall I book it?'],
-            },
-            fact: {
-              label: 'A published result',
-              text: 'One English hospital trust cut missed appointments by 30% in six months and saw 1,910 more patients ([NHS England, 2024](https://www.england.nhs.uk/2024/03/nhs-ai-expansion-to-help-tackle-missed-appointments-and-improve-waiting-times/)).',
-            },
-          },
-          {
-            name: 'Patient phone calls',
-            headline: 'Answer every call, even at eight on Monday morning',
-            today: 'Monday morning, forty people call in the same half hour. Most want to book, move a visit or ask if a result is ready. They wait, hang up and call again, and the patient who needs help urgently is in the same queue.',
-            build: 'an AI voice agent that answers the phone and finishes simple requests.',
-            steps: [
-              'Picks up at once, in the caller’s language, and understands normal speech',
-              'Books, moves or cancels a visit in your own system during the call',
-              'Passes urgent or worried callers to your staff straight away, with a summary',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'Phone call, Monday 08:04',
-              messages: ['Good morning, how can I help?', 'I need to move my visit with Dr Rao', 'Of course. Wednesday at 15:30 is free. Shall I move it?'],
-            },
-          },
-          {
-            name: 'Admission forms',
-            headline: 'Finish the admission paperwork before the patient arrives',
-            today: 'On the day of admission, patients stand at the desk and fill in the same details they gave last time. Staff type everything into the system, copy ID and insurance cards, and chase whatever is missing.',
-            build: 'an AI agent that completes admission with the patient in a chat.',
-            steps: [
-              'Messages the patient a few days before, in a simple chat',
-              'Collects their details, consent forms and photos of ID and insurance cards',
-              'Checks that nothing is missing and puts it into your hospital system',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'Two days before admission',
-              messages: [
-                'Hi Sara, ready to check in for Tuesday?',
-                'Yes, but my address changed',
-                'Thanks, updated. Please send a photo of your insurance card.',
-              ],
-            },
-          },
-        ],
-      },
-      {
-        team: 'Doctors and diagnosis',
-        items: [
-          {
             name: 'Notes and summaries',
             headline: 'Let doctors look at the patient, not the screen',
             today: 'Doctors type while the patient talks, then finish their notes after clinic or at home. Discharge summaries wait until someone has a free moment, so patients go home later than they could.',
@@ -221,138 +342,30 @@ export const healthcare: IndustryContent = {
             },
           },
           {
-            name: 'Ultrasound reports',
-            headline: 'Write the report without copying numbers by hand',
-            today: 'The sonographer writes each measurement on a worksheet. The radiologist then types or dictates the same numbers into the report. If one is copied wrongly or left out, someone has to go back to the scan.',
-            build: 'AI that reads the scan images and drafts the report.',
+            name: 'Quality reports',
+            headline: 'Be ready for an inspection without weeks of searching',
+            today: 'Before every deadline or inspection, the quality team goes through files to count infections, falls and waiting times. The evidence sits in different places, and a missing record is only noticed at the last minute.',
+            build: 'AI that reads patient records all year and fills in the report.',
             steps: [
-              'Reads the measurements from the scan images',
-              'Fills in the worksheet and flags any missing or unusual value',
-              'Drafts the report in your template for the radiologist to check and sign',
+              'Finds the cases each quality measure needs in your patient records',
+              'Fills in the report, with a link from each figure to the record behind it',
+              'Shows gaps early, and leaves the final report for your quality team to approve',
             ],
             sample: {
               kind: 'rows',
-              title: 'Pregnancy scan, 20 weeks',
+              title: 'Quality report, this quarter',
               rows: [
-                { label: 'Measurements', value: '12 filled in', state: 'ok' },
-                { label: 'Head circumference', value: 'Missing, please check', state: 'check' },
-                { label: 'Report', value: 'Draft, not signed' },
-              ],
-            },
-          },
-          {
-            name: 'Dental and X-ray screening',
-            headline: 'Spot early problems on X‑rays that are easy to miss',
-            today: 'A dentist may read dozens of X-rays in a day. Early decay and bone loss show up as faint shadows, and they are easy to miss at the end of a long list.',
-            build: 'AI that looks at every X-ray and marks what needs a second look.',
-            steps: [
-              'Checks each X-ray as soon as it is taken',
-              'Marks the areas that look unusual, such as decay or bone loss',
-              'Lets the dentist confirm or dismiss each mark, and show the patient what they see',
-            ],
-            sample: {
-              kind: 'drawing',
-              title: 'Dental X-ray',
-              rows: [{ label: 'Possible decay', value: 'Dentist to confirm', state: 'check' }],
-              drawing: 'dental-and-x-ray-screening',
-              from: 4,
-            },
-          },
-          {
-            name: 'Prescription safety',
-            headline: 'Catch a harmful prescription before it reaches the patient',
-            today: 'A patient’s allergies may sit in one system and their current medicines in another. A doctor with ten minutes per patient can’t always see both, so a dangerous combination can slip through.',
-            build: 'a safety check on every prescription, with AI reading the notes and your rules deciding.',
-            steps: [
-              'Finds allergies, current medicines and test results, even when they are only written in a note',
-              'Checks every new prescription against safety rules your pharmacists have approved',
-              'Warns the doctor, and says why, before the prescription is final',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'New prescription',
-              rows: [
-                { label: 'Already taking', value: 'Warfarin' },
-                { label: 'Doctor adds', value: 'Ibuprofen' },
-                { label: 'Warning', value: 'Higher risk of bleeding', state: 'check' },
-              ],
-            },
-            fact: {
-              label: 'Why it matters',
-              text: 'Medication errors cost an estimated $42 billion a year worldwide ([World Health Organization](https://www.who.int/initiatives/medication-without-harm)).',
-            },
-          },
-        ],
-      },
-      {
-        team: 'Patient care',
-        items: [
-          {
-            name: 'Finding a doctor',
-            headline: 'Send patients to the right doctor the first time',
-            today: 'A patient with knee pain doesn’t know whether to see a GP, an orthopaedic surgeon or a rheumatologist. They guess, wait two weeks for the visit, and are then told to see someone else.',
-            build: 'an AI guide that asks about symptoms and books the right doctor.',
-            steps: [
-              'Asks what is wrong and the follow-up questions a nurse would ask, in your app or on WhatsApp',
-              'Spots urgent signs, such as chest pain, and connects the patient to your staff at once',
-              'Suggests the right speciality and books the visit',
-            ],
-            sample: {
-              kind: 'chat',
-              title: 'Patient app',
-              messages: [
-                'What is troubling you today?',
-                'My knee hurts and is swollen after a fall',
-                'An orthopaedic doctor is the right start. Thursday at 11:00?',
-              ],
-            },
-          },
-          {
-            name: 'Early ward warnings',
-            headline: 'Notice sooner when a patient worsens',
-            today: 'Nurses check pulse, blood pressure and oxygen every few hours. Each reading can look acceptable on its own, while together they show a patient slowly becoming very ill, often at night when fewer staff are on duty.',
-            build: 'AI that watches every patient’s readings, day and night.',
-            steps: [
-              'Follows vital signs and lab results as they are recorded',
-              'Looks for the patterns that come before sepsis and other emergencies',
-              'Alerts the nurse and doctor, and shows the readings behind the alert. They decide what to do',
-            ],
-            sample: {
-              kind: 'trend',
-              title: 'Ward 3, bed 12',
-              line: 'M0 128C70 126 120 122 170 116S260 88 300 68 360 46 400 38',
-              dot: [254, 94],
-              row: { label: 'Pulse up, blood pressure down', value: 'Nurse alerted', state: 'check' },
-            },
-            fact: {
-              label: 'A published result',
-              text: 'In [a study at five US hospitals](https://pmc.ncbi.nlm.nih.gov/articles/PMC9512693/), the death rate was 3.3 percentage points lower when staff confirmed a sepsis alert within three hours.',
-            },
-          },
-          {
-            name: 'Long-term conditions',
-            headline: 'Call the right patients before they need emergency care',
-            today: 'You look after thousands of people with diabetes or heart disease. Most are stable and some are quietly getting worse, but nobody has time to open every file to find them.',
-            build: 'AI that goes through every patient’s file each week and finds rising risk.',
-            steps: [
-              'Goes through test results, refills and missed visits every week',
-              'Picks out the patients whose risk is rising, and gives the reason',
-              'Gives your care team a short call list, and records what was agreed',
-            ],
-            sample: {
-              kind: 'rows',
-              title: 'Call list, this week',
-              rows: [
-                { label: 'Mr Khan, 61', value: 'Sugar rising for 6 months', state: 'check' },
-                { label: 'Mrs Silva, 54', value: 'No refill since May', state: 'check' },
-                { label: 'Other 1,240 patients', value: 'Stable', state: 'ok' },
+                { label: 'Patient falls', value: '14, all with evidence', state: 'ok' },
+                { label: 'Hand hygiene checks', value: '2 wards missing', state: 'check' },
+                { label: 'Report', value: 'Draft, not approved' },
               ],
             },
           },
         ],
       },
       {
-        team: 'Daily operations',
+        name: 'Daily operations',
+        text: 'Beds, shifts and medicines',
         items: [
           {
             name: 'Beds and discharges',
@@ -402,7 +415,7 @@ export const healthcare: IndustryContent = {
             steps: [
               'Predicts demand for each pharmacy, so medicines are reordered before they run out',
               'Reads the prescription and prepares the order for the pharmacist to approve',
-              'Answers “where is my order”, and reminds the patient when a refill is due',
+              'Answers “where is my order” without a call to your staff',
             ],
             sample: {
               kind: 'route',
@@ -415,6 +428,84 @@ export const healthcare: IndustryContent = {
               ],
             },
           },
+        ],
+      },
+      {
+        name: 'Patient safety',
+        text: 'Early warnings, before harm is done',
+        items: [
+          {
+            name: 'Early ward warnings',
+            headline: 'Notice sooner when a patient worsens',
+            today: 'Nurses check pulse, blood pressure and oxygen every few hours. Each reading can look acceptable on its own, while together they show a patient slowly becoming very ill, often at night when fewer staff are on duty.',
+            build: 'AI that watches every patient’s readings, day and night.',
+            steps: [
+              'Follows vital signs and lab results as they are recorded',
+              'Looks for the patterns that come before sepsis and other emergencies',
+              'Alerts the nurse and doctor, and shows the readings behind the alert. They decide what to do',
+            ],
+            sample: {
+              kind: 'trend',
+              title: 'Ward 3, bed 12',
+              line: 'M0 128C70 126 120 122 170 116S260 88 300 68 360 46 400 38',
+              dot: [254, 94],
+              row: { label: 'Pulse up, blood pressure down', value: 'Nurse alerted', state: 'check' },
+            },
+            fact: {
+              label: 'A published result',
+              text: 'In [a study at five US hospitals](https://pmc.ncbi.nlm.nih.gov/articles/PMC9512693/), the death rate was 3.3 percentage points lower when staff confirmed a sepsis alert within three hours.',
+            },
+          },
+          {
+            name: 'Prescription safety',
+            headline: 'Catch a harmful prescription before it reaches the patient',
+            today: 'A patient’s allergies may sit in one system and their current medicines in another. A doctor with ten minutes per patient can’t always see both, so a dangerous combination can slip through.',
+            build: 'a safety check on every prescription, with AI reading the notes and your rules deciding.',
+            steps: [
+              'Finds allergies, current medicines and test results, even when they are only written in a note',
+              'Checks every new prescription against safety rules your pharmacists have approved',
+              'Warns the doctor, and says why, before the prescription is final',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'New prescription',
+              rows: [
+                { label: 'Already taking', value: 'Warfarin' },
+                { label: 'Doctor adds', value: 'Ibuprofen' },
+                { label: 'Warning', value: 'Higher risk of bleeding', state: 'check' },
+              ],
+            },
+            fact: {
+              label: 'Why it matters',
+              text: 'Medication errors cost an estimated $42 billion a year worldwide ([World Health Organization](https://www.who.int/initiatives/medication-without-harm)).',
+            },
+          },
+          {
+            name: 'Long-term conditions',
+            headline: 'Call the right patients before they need emergency care',
+            today: 'You look after thousands of people with diabetes or heart disease. Most are stable and some are quietly getting worse, but nobody has time to open every file to find them.',
+            build: 'AI that goes through every patient’s file each week and finds rising risk.',
+            steps: [
+              'Goes through test results, refills and missed visits every week',
+              'Picks out the patients whose risk is rising, and gives the reason',
+              'Gives your care team a short call list, and records what was agreed',
+            ],
+            sample: {
+              kind: 'rows',
+              title: 'Call list, this week',
+              rows: [
+                { label: 'Mr Khan, 61', value: 'Sugar rising for 6 months', state: 'check' },
+                { label: 'Mrs Silva, 54', value: 'No refill since May', state: 'check' },
+                { label: 'Other 1,240 patients', value: 'Stable', state: 'ok' },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        name: 'Planning and data',
+        text: 'Forecasts, digital twins and quick answers',
+        items: [
           {
             name: 'Digital twin of a hospital',
             headline: 'Try the new ward plan before you move a single bed',
@@ -435,6 +526,24 @@ export const healthcare: IndustryContent = {
               ],
             },
             more: { label: 'How a digital twin for operations works', route: 'digital-twin-operations' },
+          },
+          {
+            name: 'Planning for busy days',
+            headline: 'Know the busy days in advance',
+            today: 'Staff rotas are often planned weeks ahead from habit. Then a Saturday fills the emergency department, a ward runs short of beds, and managers spend the day finding extra people.',
+            build: 'AI that predicts patients, beds and staff for the weeks ahead.',
+            steps: [
+              'Learns from past visits, seasons, holidays and local events',
+              'Predicts how many patients to expect each day, by department',
+              'Suggests where to add staff or beds. Your managers decide',
+            ],
+            sample: {
+              kind: 'bars',
+              title: 'Emergency visits, next week',
+              values: [['Mon', 82], ['Tue', 64], ['Wed', 58], ['Thu', 61], ['Fri', 70], ['Sat', 88], ['Sun', 79]],
+              alt: 'Expected visits by day, highest on Saturday at 88',
+              rows: [{ label: 'Saturday', value: 'Add one nurse', state: 'check' }],
+            },
           },
           {
             name: 'One view of all clinics',
@@ -459,11 +568,6 @@ export const healthcare: IndustryContent = {
               ],
             },
           },
-        ],
-      },
-      {
-        team: 'Reports and data',
-        items: [
           {
             name: 'Answers from data',
             headline: 'Ask why waiting times rose, and get the answer in a minute',
@@ -485,24 +589,21 @@ export const healthcare: IndustryContent = {
             },
           },
           {
-            name: 'Quality reports',
-            headline: 'Be ready for an inspection without weeks of searching',
-            today: 'Before every deadline or inspection, the quality team goes through files to count infections, falls and waiting times. The evidence sits in different places, and a missing record is only noticed at the last minute.',
-            build: 'AI that reads patient records all year and fills in the report.',
+            name: 'Private AI for the hospital',
+            headline: 'Ask about rules and records without sending them away',
+            today: 'A nurse needs the current protocol at 2 a.m. The intranet has four versions. Someone pastes a patient’s notes into a public chatbot to get a quick summary.',
+            build: 'a private assistant on Rokkun ONICX™ that stays inside your own systems.',
             steps: [
-              'Finds the cases each quality measure needs in your patient records',
-              'Fills in the report, with a link from each figure to the record behind it',
-              'Shows gaps early, and leaves the final report for your quality team to approve',
+              'Answers from the approved protocol, and shows its date and page',
+              'Opens patient records only for the people who care for that patient',
+              'Records each question, and says when it doesn’t know',
             ],
             sample: {
-              kind: 'rows',
-              title: 'Quality report, this quarter',
-              rows: [
-                { label: 'Patient falls', value: '14, all with evidence', state: 'ok' },
-                { label: 'Hand hygiene checks', value: '2 wards missing', state: 'check' },
-                { label: 'Report', value: 'Draft, not approved' },
-              ],
+              kind: 'chat',
+              title: 'Night shift, 02:10',
+              messages: ['Which protocol applies for a fall on the ward?', 'Falls protocol, version 7, page 2. It starts with a call to the doctor on duty.'],
             },
+            more: { label: 'How private AI works', route: 'private-and-sovereign-ai' },
           },
           {
             name: 'Data that AI can use',
@@ -523,24 +624,6 @@ export const healthcare: IndustryContent = {
                 { label: 'Same birth date', value: 'Likely match', state: 'ok' },
                 { label: 'Merge', value: 'Staff to confirm', state: 'check' },
               ],
-            },
-          },
-          {
-            name: 'Planning for busy days',
-            headline: 'Know the busy days in advance',
-            today: 'Staff rotas are often planned weeks ahead from habit. Then a Saturday fills the emergency department, a ward runs short of beds, and managers spend the day finding extra people.',
-            build: 'AI that predicts patients, beds and staff for the weeks ahead.',
-            steps: [
-              'Learns from past visits, seasons, holidays and local events',
-              'Predicts how many patients to expect each day, by department',
-              'Suggests where to add staff or beds. Your managers decide',
-            ],
-            sample: {
-              kind: 'bars',
-              title: 'Emergency visits, next week',
-              values: [['Mon', 82], ['Tue', 64], ['Wed', 58], ['Thu', 61], ['Fri', 70], ['Sat', 88], ['Sun', 79]],
-              alt: 'Expected visits by day, highest on Saturday at 88',
-              rows: [{ label: 'Saturday', value: 'Add one nurse', state: 'check' }],
             },
           },
         ],

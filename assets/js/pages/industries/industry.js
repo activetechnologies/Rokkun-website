@@ -1,49 +1,12 @@
-/* Industry page: tabs and use cases, entrances, system lines, FAQ. The closing band is pattern-<id>.js, the bento is bento.js. */
+/* Industry page: tabs of the first step, system lines. The closing band is pattern-<id>.js, the bento is bento.js. */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* questions: they stand in the page (FaqList.tsx) */
-if(!$('.uc-t'))return; /* phones and tablets: industry-m.js */
+if(!$('#sg'))return; /* phones and tablets: industry-m.js */
 
-/* use cases */
-var tabs=$$('.uc-t button'),groups=$$('.uc-g');
-function open(g,item){
- $$('.uc-i',g).forEach(function(x){var on=x===item;x.classList.toggle('on',on);x.classList.remove('play');$('.uc-b',x).setAttribute('aria-expanded',on)});
- if(item){void item.offsetWidth;item.classList.add('play')}
-}
-function tab(i,focus){
- tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;groups[k].classList.toggle('on',k===i)});
- open(groups[i],$('.uc-i',groups[i]));if(focus)tabs[i].focus();
-}
-tabs.forEach(function(t,i){
- t.addEventListener('click',function(){tab(i)});
- t.addEventListener('keydown',function(e){var s={ArrowRight:1,ArrowLeft:tabs.length-1}[e.key];if(s){e.preventDefault();tab((i+s)%tabs.length,true)}});
-});
-groups.forEach(function(g){g.addEventListener('click',function(e){
- var b=e.target.closest('.uc-b');if(!b)return;var it=b.parentElement;
- open(g,it);
-})});
-/* every tab keeps the height of the tallest use case of all, so nothing below jumps when a tab or a use case is chosen */
-function fit(){var most=0;groups.forEach(function(g){g.style.minHeight=''});groups.forEach(function(g){
- var shown=g.classList.contains('on'),it=$$('.uc-i',g),was=$('.uc-i.on',g),m=0;g.classList.add('on');
- it.forEach(function(x){it.forEach(function(y){y.classList.toggle('on',y===x)});m=Math.max(m,g.offsetHeight)});
- it.forEach(function(y){y.classList.toggle('on',y===was)});g.classList.toggle('on',shown);most=Math.max(most,m);
-});groups.forEach(function(g){g.style.minHeight=most+'px'})}
-fit();if(document.fonts)document.fonts.ready.then(fit);
-var w=innerWidth;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;fit()});
-
-/* a link such as #use-contract-review opens that use case */
-function fromHash(){
- var it=/^#use-[a-z0-9-]+$/.test(location.hash)&&$('.uc-i'+location.hash);if(!it)return;
- var g=it.closest('.uc-g');tab(groups.indexOf(g));open(g,it);$('#use-cases').scrollIntoView();
-}
-addEventListener('hashchange',fromHash);addEventListener('load',fromHash);
-
-/* entrances */
-function seen(el,fn,t){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();fn()}})},{threshold:t||.3}).observe(el)}
-seen($('.uc-gs'),function(){var i=$('.uc-g.on .uc-i.on');if(i)i.classList.add('play')},.15);
 /* first step (two kinds of organisation) and founders (four stages): tabs over panes */
 function swap(tabs,panes){
  function pick(i,f){tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;panes[k].classList.toggle('on',k===i)});if(f)tabs[i].focus()}

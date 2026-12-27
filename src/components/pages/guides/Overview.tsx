@@ -1,6 +1,6 @@
-/* The Guides page: banner, then three filters and the guides, one per row: words and button left, a piece of the guide right (Peek.tsx). js/pages/guides/03-cover.js filters them
+/* The Guides page: banner, then four filters and the guides, one per row: words and button left, a piece of the guide right (Peek.tsx). js/pages/guides/03-cover.js filters them
    and shows one page of them at a time; without it every guide stands in the page. */
-import { guides, overview as c, type GuideCard } from '@/content/guides';
+import { overview as c, type GuideCard } from '@/content/guides';
 import Arrow from '@/components/pages/contact/single/Arrow';
 import Pages from '@/components/shared/Pages';
 import { href } from '@/lib/href';
@@ -8,9 +8,6 @@ import Enquiry from './Enquiry';
 import Peek from './Peek';
 
 const l = c.list;
-
-/** The tool inside a guide, read from its blocks. The first guide has a page of its own, with a calculator. */
-const tools = (slug: string) => (guides[slug] ? c.tools.filter((t) => guides[slug]!.blocks.some((b) => b.type === t.id)).map((t) => t.id).join(' ') : 'calc');
 
 function Pick({ id, name, all, options }: { id: string; name: string; all: string; options: { id: string; name: string }[] }) {
   return (
@@ -24,7 +21,7 @@ function Pick({ id, name, all, options }: { id: string; name: string; all: strin
 function Guide({ x }: { x: GuideCard }) {
   const to = href(`guide-${x.slug}`);
   return (
-    <li className="gl-i" data-topic={x.topic} data-tool={tools(x.slug)} data-country={x.country}>
+    <li className="gl-i" data-topic={x.topic} data-ask={x.ask} data-industry={x.industry} data-country={x.country}>
       <div>
         <p className="gl-m">{x.has}</p>
         <h3><a href={to}>{x.title}</a></h3>
@@ -48,7 +45,8 @@ export default function Overview() {
           <div className="gd-h st-head"><p className="eb">{l.eyebrow}</p><h2 className="h2">{l.title}</h2><p className="st-lead">{l.lead}</p></div>
           <div className="gl-fil" role="group" aria-label={l.filter}>
             <Pick id="topic" name={l.topic} all={l.allTopics} options={c.topics} />
-            <Pick id="tool" name={l.tool} all={l.allTools} options={c.tools} />
+            <Pick id="ask" name={l.ask} all={l.allAsks} options={c.asks} />
+            <Pick id="industry" name={l.industry} all={l.allIndustries} options={c.industries} />
             <Pick id="country" name={l.country} all={l.allCountries} options={c.countries} />
           </div>
           <div className="gl-now"><p role="status" data-many={l.shown} data-one={l.one}>{l.shown.replace('{n}', String(c.items.length))}</p><button type="button" hidden><span>{l.clear}</span></button></div>

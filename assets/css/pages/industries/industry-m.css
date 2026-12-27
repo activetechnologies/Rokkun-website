@@ -1,7 +1,7 @@
 /* Industry pages on phones and tablets (980px and below). Loads after industry.css; behaviour in industry-m.js.
-   One part per section: hv problem, pl use cases, cs use case drawer, ib control, or systems, la laws, mv start, fk founders, ft questions. */
+   One part per section: hv problem, ib control, or systems, la laws, mv start, fk founders, ft questions. */
 :where(.im) :is(ul,ol,dl,dd){list-style:none;margin:0;padding:0}
-.im button,.cs button,#cs button{font-family:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.im button{font-family:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .im-l{font:500 13px/1.4 Inter,Arial,sans-serif;color:var(--mut2)}
 
 /* ---- the problem: one card per team, their day above the line and our answer below it ---- */
@@ -17,72 +17,7 @@
 .hv .hv-b .im-l+p{font:500 18px/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px;color:var(--ink)}
 @media (min-width:720px){.hv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---- use cases: the player ---- */
-.pl-t{display:flex;gap:28px;margin:0 calc(var(--px)*-1) 20px;padding:0 var(--px);overflow-x:auto;scroll-padding:0 var(--px);scrollbar-width:none;overscroll-behavior-x:contain}
-.pl-t::-webkit-scrollbar{display:none}
-.pl-t button{position:relative;flex:none;min-height:44px;padding:0;border:0;background:none;font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px;color:#56627A;white-space:nowrap;transition:color .25s var(--E)}
-.pl-t button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:0;background:var(--G);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
-.pl-t button[aria-selected=true]{color:var(--ink)}
-.pl-t button[aria-selected=true]::after{transform:none}
-.im .pl-t button:focus-visible{outline-offset:-2px}
-.pl-c{border-radius:0;background:#fff;box-shadow:var(--shadow);overflow:hidden}
-.pl-s{position:relative;margin:8px 8px 0;padding:12px;border-radius:0;background:#F7F8FB}
-.pl-v{display:grid;align-items:center;min-height:calc(var(--vh,200)*1px)}
-.pl-a{display:flex;align-items:center;justify-content:space-between;padding:0 20px 12px}
-.pl-p{position:relative;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:0;background:#F2F4F7}
-.pl-p i,.pl-p i::before{position:absolute;left:12px;top:12px;display:block;width:12px;height:12px}
-.pl-p i::before{content:"";left:0;top:0;border:solid var(--ink);border-width:0 3px;box-sizing:border-box}
-.pl-p.off i::before{width:0;height:0;margin-left:2px;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--ink)}
-.pl-x{min-height:calc(var(--xh,0)*1px);padding:20px 20px 8px}
-.pl-x h3{font:500 20px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px}
-.pl-x p{margin-top:8px;font-size:16px;line-height:1.55}
-.pl-o{min-height:44px;padding:0;border:0;background:none;font:500 16px/1.4 Inter,Arial,sans-serif}
-.im button.pl-o{color:var(--acc)}
-.pl-o span{padding-bottom:2px;background:var(--G) no-repeat 0 100%/100% 1.5px}
-.pl-o b{font-weight:500}
-.pl-q{display:none;padding:0 20px 8px;border-top:1px solid rgba(23,44,80,.1)}
-.pl-q.on{display:block}
-.pl-q button{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;background:none;font:500 16px/1.3 'Space Grotesk',Arial,sans-serif;transition:color .25s var(--E)}
-.im .pl-q button{color:#56627A}
-.pl-q li+li{border-top:1px solid rgba(23,44,80,.08)}
-.pl-q small{flex:none;width:20px;font:500 13px/1.3 Inter,Arial,sans-serif;color:var(--acc)}
-.pl-q button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:0;background:var(--G);transform:scaleX(0);transform-origin:left}
-.im .pl-q [aria-current]{color:var(--ink)}
-.pl-q [aria-current]::after{transform:none}
-.pl.play .pl-q [aria-current]::after{animation:plX 6s linear both}
 @keyframes plX{from{transform:scaleX(0)}to{transform:none}}
-/* bars that move beside the one that is playing */
-.pl-q i{display:none;flex:none;width:16px;height:12px;margin-left:auto;background:linear-gradient(#386AF8,#386AF8) 0 100%/3px 40%,linear-gradient(#386AF8,#386AF8) 50% 100%/3px 100%,linear-gradient(#386AF8,#386AF8) 100% 100%/3px 60%;background-repeat:no-repeat}
-.pl-q [aria-current] i{display:block}
-.pl.play .pl-q [aria-current] i{animation:plE 1s ease-in-out infinite alternate}
-@keyframes plE{50%{background-size:3px 100%,3px 40%,3px 80%}to{background-size:3px 60%,3px 80%,3px 30%}}
-/* the sample builds up, as on desktop */
-.play>.sm .sm-r,.play>.sm .sm-m{animation:hcIn .5s var(--E) backwards;animation-delay:calc(.15s + var(--i)*.13s)}
-.play>.sm .sm-m{animation-delay:calc(.15s + var(--i)*.6s)}
-.play>.sm .sm-w i{animation:hcUp .6s var(--E) backwards;animation-delay:calc(var(--i)*18ms)}
-.play>.sm .sm-f i{animation:hcUp .6s var(--E) backwards;animation-delay:calc(var(--i)*50ms)}
-.play>.sm .sm-v::after{animation:hcX 1s var(--E) .2s backwards}
-.play>.sm .sm-g i.a{animation:hcPop .5s var(--E) .5s backwards}
-.play>.sm .dr{stroke-dasharray:1;animation:hcDr 1.4s var(--E) .15s backwards}
-@media (min-width:720px){.pl-c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.pl-q{height:100%;padding-top:8px;border-top:0;border-left:1px solid rgba(23,44,80,.1)}.pl-q button{min-height:64px}}
-
-/* one use case in full */
-.cs h3{font:500 24px/1.25 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;color:var(--ink);text-wrap:balance}
-.cs .im-l{margin-top:20px}
-.cs .im-l+p{margin-top:4px;font-size:16px;line-height:1.55}
-.cs-w{position:relative;margin-top:24px}
-.cs-b{font:500 18px/1.4 'Space Grotesk',Arial,sans-serif;letter-spacing:-.2px;color:var(--ink)}
-.cs-w ul{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
-.cs-w li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.5}
-.cs-w li .rk-tick{margin-top:4px}
-.cs-s{margin-top:24px;padding:20px 12px;border-radius:0;background:#F7F8FB}
-.cs-f{margin-top:20px;padding-top:16px;border-top:1px solid rgba(23,44,80,.1);font-size:13px;line-height:1.55}
-.cs-f b{font-weight:500;color:var(--ink)}
-#cs .rk-pop-f{flex-wrap:nowrap;align-items:stretch;gap:20px}
-#cs .rk-pop-f button{display:grid;align-content:start;flex:1 1 0;min-width:0;min-height:48px;padding:4px 0;border:0;background:none}
-#cs .rk-pop-f small{display:block;font:500 12px/1.4 Inter,Arial,sans-serif;color:var(--mut2)}
-#cs .rk-pop-f span{display:block;font:500 16px/1.3 'Space Grotesk',Arial,sans-serif;color:var(--ink)}
-#cs .cs-n{text-align:right}
 
 /* ---- who stays in control: the inbox ---- */
 .ib>li{position:relative;border-radius:0;background:var(--hov);transition:background .4s var(--E),box-shadow .4s var(--E)}
@@ -227,4 +162,4 @@
 .ft-f{padding-top:24px}
 .ft-f p{margin-top:12px;font-size:16px}
 .ft-f .lk{min-height:44px;align-items:center}
-@media (prefers-reduced-motion:reduce){.im *,.im *::before,.im *::after,.cs *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.im *,.im *::before,.im *::after{animation:none!important;transition:none!important}}
