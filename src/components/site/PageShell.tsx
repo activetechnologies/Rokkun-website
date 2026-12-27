@@ -203,6 +203,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       <script src={asset('js/site/site.js')} data-turned={asset('js/site/turned.js')} />
       {routeId === 'home' && <Sideways page="home" />}
       {phone && <Sideways page="move" />}
+      {route.path.startsWith('/tech-startups/') && <Sideways page="startup" />}
       <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>
