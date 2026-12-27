@@ -242,6 +242,37 @@ test.describe('on a long page', () => {
       expect(Math.round(await left()), 'and back on the edge').toBe(20);
     }
   });
+  test('the field is one box with the arrow inside, and the light says what the AI is doing', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    let answer = () => {}; const until = new Promise<void>((r) => { answer = r; });
+    await page.route('**/api/find', (r) => r.fulfill({ json: { pages: [] } }));
+    await page.route('**/api/guide', async (r) => { await until; await r.fulfill({ json: { ai: true, answer: 'Yes.', pages: [{ path: '/industries', kind: 'Industry', title: 'Industries' }] } }); });
+    const room = await page.locator('.nxp-i').evaluate((e) => {
+      const box = e.firstElementChild!, b = e.querySelector('button')!, o = box.getBoundingClientRect(), i = b.getBoundingClientRect(), p = parseFloat(getComputedStyle(b).paddingTop), s = getComputedStyle(box);
+      return { sides: [i.top + p - o.top, o.right - i.right + p, o.bottom - i.bottom + p], edge: new Set([s.borderTop, s.borderRight, s.borderBottom, s.borderLeft]).size };
+    });
+    expect(new Set(room.sides.map(Math.round)).size, `the same room on three sides: ${room.sides.join(', ')}`).toBe(1); expect(room.edge, 'one edge all around').toBe(1);
+    const field = page.locator('#nxpQ'), around = page.locator('.nxp-i .nxp-lr'), circle = page.locator('.nxp-c > .nxp-lr'), all = page.locator('.nxp-lr,.nxp-lg,.nxp-lh,.nxp-le,.nxp-ld');
+    await expect(all).toHaveCount(0);
+    await field.tap(); await expect(around).toHaveCount(1);
+    expect(await page.locator('.nxp-i *').evaluateAll((e) => e.filter((x) => getComputedStyle(x).filter !== 'none').length), 'Safari cuts a blurred layer off at a hard edge').toBe(0);
+    await field.fill('one'); await field.press('Enter');
+    await expect(circle).toHaveCount(1); await expect(around).toHaveCount(0);
+    answer(); await expect(page.locator('.nxp-a')).toHaveText('Yes.');
+    await expect(all, 'nothing is left when the answer stands').toHaveCount(0);
+    await expect.poll(() => page.locator('.nxp-c').evaluate((e) => e.getAnimations({ subtree: true }).length), 'and nothing goes on moving').toBe(0);
+  });
+  test('less motion: the line around the field, words while the AI reads, and nothing moves', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
+    let answer = () => {}; const until = new Promise<void>((r) => { answer = r; });
+    await page.route('**/api/guide', async (r) => { await until; await r.fulfill({ json: { ai: true, answer: 'Yes.', pages: [] } }); });
+    const field = page.locator('#nxpQ'); await field.tap(); await expect(page.locator('.nxp-i .nxp-lr')).toHaveCount(1);
+    await field.fill('one'); await field.press('Enter');
+    expect((await page.locator('.nxp-c .nxp-q + p').boundingBox())!.width).toBeGreaterThan(100); await expect(page.locator('.nxp-c > .nxp-lr')).toHaveCount(0);
+    answer(); await expect(page.locator('.nxp-a')).toHaveText('Yes.');
+  });
   test('too many questions in a minute: the words go back into the field', async ({ page }) => {
     await start(page); await scroll(page, 664 * 3, 12); await page.locator(MORE).tap();
     await page.route('**/api/guide', (r) => r.fulfill({ status: 429, json: {} }));

@@ -33,7 +33,7 @@ export default function NextPage({ id, phone }: { id: string; /** A MOVE page: i
             <div className="rk-pop-b">
               <form className="nxp-f" noValidate data-words={JSON.stringify(f)}>
                 <label htmlFor="nxpQ">{f.label}</label>
-                <div><input id="nxpQ" name="text" type="text" maxLength={300} placeholder={f.placeholder} autoComplete="off" enterKeyHint="go" /><button type="submit" aria-label={f.go}><Arrow /></button></div>
+                <div className="nxp-i"><div><input id="nxpQ" name="text" type="text" maxLength={300} placeholder={f.placeholder} autoComplete="off" enterKeyHint="go" /><button type="submit" aria-label={f.go}><Arrow /></button></div></div>
                 <div className="nxp-r" aria-live="polite" />
               </form>
               {next.ask.map((a) => (
