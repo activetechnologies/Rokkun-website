@@ -308,6 +308,8 @@ test.describe('the server behind it', () => {
     expect((await guide('what is the smallest project you take', { country: 'US' })).body.answer).toBe('Our projects start at about US$2,700.');
     saved('A senior engineer costs about ₹1.5 lakh to ₹2.5 lakh a month.');
     expect((await guide('what does an engineer cost', { country: 'US' })).body.answer).toBe('A senior engineer costs about US$1,600 to US$2,700 a month.');
+    saved('₹3 lakh to ₹8 lakh.', '/insights/guides/ai-agents-for-business#price');
+    expect((await guide('and an agent')).body.pages[0].path).toBe('/insights/guides/ai-agents-for-business#price');
     // no page of its own: the page the question is about, and never an address that is not ours
     for (const page of ['', '/gone', 'https://elsewhere.test']) { saved('We answer within a day.', page); const b = (await guide('digital twins, how fast do you answer?')).body; expect(b.answer).toBe('We answer within a day.'); expect(b.pages).toHaveLength(1); expect(b.pages[0].path).toMatch(/^\//); }
     for (const odd of [{ says: '' }, { says: 5 }, 'x', null]) { claude({ asks: 'question', saved: odd }); expect((await guide('do you build satellites')).body.answer).toBe(''); }

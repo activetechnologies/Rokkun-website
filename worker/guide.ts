@@ -81,8 +81,8 @@ const SENT = 8, LINE = 130;
 function savedAnswer(x: unknown, currency: Currency) {
   const { says, page } = (x && typeof x === 'object' ? x : {}) as { says?: unknown; page?: unknown };
   if (typeof says !== 'string' || !says) return null;
-  const said = convert(says, currency), id = routes.find((r) => r.path === page && r.status === 'live')?.id;
-  return { says: said === says || /\babout\s+₹/i.test(says) ? said : convert(says.replace('₹', 'about ₹'), currency), id };
+  const said = convert(says, currency), [path, at] = String(page).split('#'), id = routes.find((r) => r.path === path && r.status === 'live')?.id;
+  return { says: said === says || /\babout\s+₹/i.test(says) ? said : convert(says.replace('₹', 'about ₹'), currency), id, at };
 }
 
 /** `check`: one of our own test questions (tools/checks/ask-guide.ts), which Deskmate must not keep. */
@@ -111,7 +111,7 @@ export async function answer(text: string, env: Env, country: string, check = fa
   const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job' }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));
   const from = used.map(({ f }) => ({ id: f.page, at: f.at }));
   const saved = o.kind === 'other' ? null : savedAnswer(o.saved, currency);
-  if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id }] : []), ...from, ...picked], 1) };
+  if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id, at: saved.at }] : []), ...from, ...picked], 1) };
   // nothing answers it, and Deskmate has kept it for a person: only a page that Claude read it on, else Get in touch
   if (o.gap === true) return { ai: true, answer: '', pages: cards(from, 1) };
   // a question leads to the one page that answers it; a topic to every page that fits (Akshay, 27 Dec 2026)
