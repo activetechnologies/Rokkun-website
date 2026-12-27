@@ -45,7 +45,7 @@ Every rule a page is tested against, in one place. The rules themselves live in 
 |---|---|
 | Nothing scrolls sideways, cards are swiped only in the shared swipe part, no cut text | Auto: `test:site`, `test:standards` |
 | Everything on desktop is also on the phone, in words | Eye |
-| Things to tap are at least 36px high | Eye |
+| Things to tap answer on at least 44px, and a page has ten sections at most | Auto: `tests/tap-size.spec.ts` |
 | Small text in drawings is 12px as shown, down to a 320px screen | Eye |
 
 ## 4. Words

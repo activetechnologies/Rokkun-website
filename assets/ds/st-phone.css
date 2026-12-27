@@ -102,7 +102,7 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .letters[data-step="1"]{--p:var(--t2);--q:var(--t3)}
 .letters[data-step="2"]{--p:var(--t3);--q:var(--t4)}
 .letters[data-step="3"]{--p:var(--t4);--q:var(--t1)}
-.letters .pk-p{transition:background-color .35s}
+.letters .pk-p{--mut:var(--lead);transition:background-color .35s}
 .figures .pk-t{font:500 32px/1.1 var(--sg);letter-spacing:-.03em;padding:20px 0 18px 16px}
 .pk-m .figures .pk-t{color:var(--mut)}
 .pk-m .figures .pk-t[aria-current=true]{color:var(--acc)}

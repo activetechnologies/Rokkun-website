@@ -33,7 +33,7 @@
 .sfon .rcp-i>li.sf-i .sf-h{display:block}
 .sfon .sm-bl{align-items:start}
 .sfon .sm-bl li{position:static;min-height:0;padding-bottom:0}
-.sfon .sm-ly li:not(.in)>*{opacity:.5!important;transform:none!important}
+.sfon .sm-ly li:not(.in)>*{opacity:.85!important;transform:none!important}
 /* many short choices: two rows that move sideways */
 .sfon .ucm-b{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;gap:8px;margin-inline:-20px;padding:2px 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 .sfon .ucm-b::-webkit-scrollbar{display:none}

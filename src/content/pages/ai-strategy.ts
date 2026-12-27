@@ -30,7 +30,7 @@ export const content = {
       knowWhereAI: "Know where AI",
       movesYourPL: "moves your P&L.",
       findWhereAIPays: "Find where AI pays back, and leave with an investment case your board can approve.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       findYourStartingPoint: "Find your starting point",
     },
     pnav: {

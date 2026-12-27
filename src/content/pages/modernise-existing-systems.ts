@@ -16,7 +16,7 @@ export const content = {
       moderniseYourCore: "Modernise your core.",
       withoutStoppingIt: "Without stopping it.",
       weReEngineerOlder: "We re-engineer older systems in stages, so your business keeps running.",
-      discussYourSystem: "Discuss your system",
+      discussYourSystem: "Discuss your project",
       reports: "Reports",
       d: "D",
       s4821: "4821",

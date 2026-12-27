@@ -31,7 +31,7 @@ export const content = {
       moreTeamsMoreAI: "Take what works",
       rOIThatKeepsRising: "to every team.",
       weRollAIOut: "We roll AI out team by team, keep it within your rules, and show you the return at every review.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       costPerCorrectOutcome: "Cost per correct outcome",
       customerOnboarding: "Customer onboarding",
       operations: "Operations",

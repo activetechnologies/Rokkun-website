@@ -31,7 +31,7 @@ export const content = {
       getYourDataReady: "Get your data ready",
       beforeAIGoesLive: "before AI goes live.",
       weMakeSureAI: "We make sure AI can reach your data, trust it and work inside the systems your teams use.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       invoiceProcessing: "Invoice processing",
       duplicatesMerged: "Duplicates merged",
       s2Min: "2 min",

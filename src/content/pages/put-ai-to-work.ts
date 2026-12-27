@@ -31,7 +31,7 @@ export const content = {
       proveAIOnReal: "Prove AI on real work",
       beforeYouScaleIt: "before you scale it.",
       weTakeOneUse: "We take one use case live with a small team, and prove it against how the work runs today.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       customerOnboarding: "Customer onboarding",
       aPP4822: "APP-4822",
       everyActionLogged: "Every action logged",

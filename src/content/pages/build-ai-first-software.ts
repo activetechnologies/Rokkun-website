@@ -29,7 +29,7 @@ export const content = {
       softwareThatFits: "Software that fits",
       howYouWork: "how you work.",
       webMobileAndEnterprise: "Web, mobile and enterprise apps, built faster with AI and ready for the AI you add next.",
-      discussYourAIInitiative: "Discuss your AI initiative",
+      discussYourAIInitiative: "Discuss your project",
       aI: "AI",
       approve: "Approve",
     },

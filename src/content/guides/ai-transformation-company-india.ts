@@ -11,7 +11,7 @@ export const guide: GuideContent = {
     eyebrow: 'AI transformation',
     title: 'AI transformation company in India',
     lead: 'We help growing companies move from trying AI to using it in daily work. Our engineers in Bengaluru find where it pays back, prove it on your own cases, connect it to your systems and keep it running.',
-    button: 'Discuss your AI project',
+    button: 'Discuss your project',
     facts: ['Bengaluru, India', 'ISO 9001 and ISO 27001 certified', 'Your code and IP are yours'],
   },
   blocks: [
