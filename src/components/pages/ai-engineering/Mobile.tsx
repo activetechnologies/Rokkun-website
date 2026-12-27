@@ -3,7 +3,6 @@ import Top from './mobile/Top';
 import Problem from './mobile/Problem';
 import Offer from './sections/Offer';
 import Capabilities from './mobile/Capabilities';
-import Tech from './mobile/Tech';
 import Feature from './mobile/Feature';
 import Cases from './mobile/Cases';
 import Paper from './sections/Paper';
@@ -21,7 +20,6 @@ export function MobilePart0() {
       <Problem />
       <Offer v="m" />
       <Capabilities />
-      <Tech />
       <Feature />
       <Cases />
       <Paper v="m" />

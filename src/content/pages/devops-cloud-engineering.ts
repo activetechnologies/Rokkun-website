@@ -3,7 +3,7 @@
  * Both layouts read from here, so a change here shows on every screen size.
  * Imported from the published claude.ai artifact 36029ea4-c628-47ec-bf39-0da4e2950b80.
  */
-import type { PageContent, StartupOfferContent } from '@/content/types';
+import type { PageContent, StartupOfferContent, ToolStackContent } from '@/content/types';
 
 export const content = {
   meta: {
@@ -83,87 +83,6 @@ export const content = {
       karpenter: "Karpenter",
       sourceForThe29: "Source for the 29% figure:",
       flexera2026StateOf: "Flexera 2026 State of the Cloud Report ↗",
-    },
-    tech: {
-      technologies: "Technologies",
-      ourDevOpsAndCloud: "Our DevOps and cloud stack.",
-      managedServicesWhereThey: "Managed services where they save you time, open source where it saves you money. We build on what you already run where we can.",
-      showTools: "Show tools",
-      all: "All",
-      openSource: "Open source",
-      commercial: "Commercial",
-      jumpToAnArea: "Jump to an area",
-      cloudPlatforms: "Cloud platforms",
-      cICDAndReleases: "CI/CD and releases",
-      containersAndOrchestration: "Containers and orchestration",
-      monitoringAndOnCall: "Monitoring, on-call",
-      securityAndCompliance: "Security, compliance",
-      aIInfrastructure: "AI infrastructure",
-      costControl: "Cost control",
-      whereYourProductRuns: "Where your product runs",
-      aWS: "AWS",
-      commercial2: "(commercial)",
-      googleCloud: "Google Cloud",
-      azure: "Azure",
-      cloudflare: "Cloudflare",
-      vercel: "Vercel",
-      render: "Render",
-      flyIo: "Fly.io",
-      everyResourceDefinedReviewed: "Every resource defined, reviewed and repeatable",
-      openTofu: "OpenTofu",
-      openSource2: "(open source)",
-      pulumi: "Pulumi",
-      aWSCDK: "AWS CDK",
-      ansible: "Ansible",
-      terragrunt: "Terragrunt",
-      buildTestDeployAnd: "Build, test, deploy and roll back",
-      argoCD: "Argo CD",
-      flux: "Flux",
-      argoRollouts: "Argo Rollouts",
-      unleash: "Unleash",
-      gitLabCI: "GitLab CI",
-      launchDarkly: "LaunchDarkly",
-      packagingAndRunningServices: "Packaging and running services",
-      docker: "Docker",
-      kubernetes: "Kubernetes",
-      helm: "Helm",
-      kEDA: "KEDA",
-      amazonECS: "Amazon ECS",
-      amazonEKS: "Amazon EKS",
-      googleGKE: "Google GKE",
-      cloudRun: "Cloud Run",
-      logsMetricsTracesAnd: "Logs, metrics, traces and alerts",
-      openTelemetry: "OpenTelemetry",
-      prometheus: "Prometheus",
-      grafana: "Grafana",
-      loki: "Loki",
-      sentry: "Sentry",
-      datadog: "Datadog",
-      pagerDuty: "PagerDuty",
-      incidentIo: "incident.io",
-      accessSecretsScanningAnd: "Access, secrets, scanning and audit",
-      trivy: "Trivy",
-      checkov: "Checkov",
-      openPolicyAgent: "Open Policy Agent",
-      hashiCorpVault: "HashiCorp Vault",
-      aWSSecurityHub: "AWS Security Hub",
-      vanta: "Vanta",
-      drata: "Drata",
-      servingModelsAndLLM: "Serving models and LLM calls in production",
-      vLLM: "vLLM",
-      rayServe: "Ray Serve",
-      liteLLM: "LiteLLM",
-      langfuse: "Langfuse",
-      nVIDIATriton: "NVIDIA Triton",
-      amazonBedrock: "Amazon Bedrock",
-      vertexAI: "Vertex AI",
-      azureOpenAI: "Azure OpenAI",
-      seeingAndCuttingThe: "Seeing and cutting the cloud bill",
-      kubecost: "Kubecost",
-      infracost: "Infracost",
-      openCost: "OpenCost",
-      aWSCostExplorer: "AWS Cost Explorer",
-      vantage: "Vantage",
     },
     feature: {
       howWeWork: "How we work",
@@ -287,6 +206,29 @@ export const content = {
   },
 } as const satisfies PageContent;
 
+/** The technologies, behind a link in What we do. */
+const stack = {
+  lead: "Which tools do we use?",
+  name: "Our DevOps and cloud stack",
+  text: "Managed services where they save you time, open source where it saves you money. We build on what you already run where we can.",
+  groups: [
+    { name: "Where it runs", areas: [
+      { name: "Cloud platforms", text: "Where your product runs", tools: ["AWS", "Google Cloud", "Azure", "Cloudflare", "Vercel", "Render", "Fly.io"] },
+      { name: "Infrastructure code", text: "Every resource defined, reviewed and repeatable", tools: ["OpenTofu", "Pulumi", "AWS CDK", "Ansible", "Terragrunt", "Terraform"] },
+      { name: "Containers and orchestration", text: "Packaging and running services", tools: ["Docker", "Kubernetes", "Helm", "Karpenter", "KEDA", "Amazon ECS", "Amazon EKS", "Google GKE", "Cloud Run"] },
+    ] },
+    { name: "How it ships and stays up", areas: [
+      { name: "CI/CD and releases", text: "Build, test, deploy and roll back", tools: ["Argo CD", "Flux", "Argo Rollouts", "Unleash", "GitHub Actions", "GitLab CI", "LaunchDarkly"] },
+      { name: "Monitoring and on-call", text: "Logs, metrics, traces and alerts", tools: ["OpenTelemetry", "Prometheus", "Grafana", "Loki", "Sentry", "Datadog", "PagerDuty", "incident.io"] },
+    ] },
+    { name: "Security, AI and cost", areas: [
+      { name: "Security and compliance", text: "Access, secrets, scanning and audit", tools: ["Trivy", "Checkov", "Open Policy Agent", "HashiCorp Vault", "AWS Security Hub", "Vanta", "Drata"] },
+      { name: "AI infrastructure", text: "Serving models and LLM calls in production", tools: ["vLLM", "Ray Serve", "LiteLLM", "Langfuse", "NVIDIA Triton", "Amazon Bedrock", "Vertex AI", "Azure OpenAI"] },
+      { name: "Cost control", text: "Seeing and cutting the cloud bill", tools: ["Kubecost", "Infracost", "OpenCost", "AWS Cost Explorer", "Vantage"] },
+    ] },
+  ],
+} as const satisfies ToolStackContent;
+
 /** What we do: three ways in, each with its sample. */
 export const offer = {
   eyebrow: "What we do",
@@ -379,4 +321,5 @@ export const offer = {
     { lead: "Running AI features too?", name: "AI engineering", to: "ai-engineering" },
     { lead: "Need the product built as well?", name: "Product and software engineering", to: "product-engineering" },
   ],
+  stack,
 } as const satisfies StartupOfferContent;

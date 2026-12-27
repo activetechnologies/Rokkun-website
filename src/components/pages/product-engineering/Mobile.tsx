@@ -5,7 +5,6 @@ import Offer from './sections/Offer';
 import Build from './mobile/Build';
 import Design from './mobile/Design';
 import Reeng from './mobile/Reeng';
-import Tech from './mobile/Tech';
 import Feature from './mobile/Feature';
 import Cases from './mobile/Cases';
 import Paper from './sections/Paper';
@@ -25,7 +24,6 @@ export function MobilePart0() {
       <Build />
       <Design />
       <Reeng />
-      <Tech />
       <Feature />
       <Cases />
       <Paper v="m" />
