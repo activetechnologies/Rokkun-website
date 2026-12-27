@@ -39,6 +39,7 @@ export const recruitment: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your hiring teams work.',
+    price: 'Recruitment agencies pay from £300 a month for one agent, and we look after it.',
     groups: [
       {
         name: 'Clients and jobs',
