@@ -6,7 +6,7 @@
 #main#main#main section:not(.hero,.ab-hero,.gd-hero,.faq,[hidden]){padding-block:64px!important}
 #main#main#main :is(.wrap,.ab-w){max-width:none!important;padding-inline:var(--side)!important}
 #main#main#main :is(.st-head,.ab-head){display:block!important;max-width:none;margin:0 0 32px!important}
-#main#main#main :is(.h2,.ab-h2,.st-head h2){max-width:none!important;font-size:32px!important;line-height:1.1!important;text-wrap:balance}
+#main#main#main :is(.h2.h2,.ab-h2.ab-h2,.st-head h2){max-width:none!important;font-size:32px!important;line-height:1.1!important;text-wrap:balance}
 #main#main#main :is(.st-head .st-lead,.ab-intro){max-width:none!important;margin-top:12px!important;font-size:18px!important;line-height:1.45!important}
 #main#main#main .sf-nav{display:none!important}
 #main#main#main .sep{display:none}

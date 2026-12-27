@@ -83,13 +83,14 @@ for (const [name, path] of [['homepage', '/'], ['AI strategy', '/ai-transformati
   /* with movement on, as on a real phone: headlines and parts that come up have come up once the page was read */
   for (let y = 0, end = await page.evaluate(() => document.documentElement.scrollHeight); y < end; y += 200) { await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y); await page.waitForTimeout(80); }
   await page.waitForTimeout(1200);
+  /* the names of a table's columns stay in view while its rows pass under them, so they are left out */
   const found = await page.evaluate(() => {
     const words: { text: string; box: DOMRect; from: Element }[] = [], out: string[] = [];
     for (const section of document.querySelectorAll('main>section:not(#clients)')) {
       const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
         const parent = node.parentElement!;
-        if (!node.textContent!.trim() || parent.closest('.vh,.pk-vh,.figures>.pk-ts,[hidden],[inert],[aria-hidden=true],.pc,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (!node.textContent!.trim() || parent.closest('.vh,.pk-vh,.figures>.pk-ts,[hidden],[inert],[aria-hidden=true],.pc,.gd-t thead,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
         const range = document.createRange(); range.selectNodeContents(node);
         for (const box of range.getClientRects()) if (box.width > 2) words.push({ text: node.textContent!.trim().slice(0, 30), box, from: parent });
       }

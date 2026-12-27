@@ -15,7 +15,7 @@
 #main#main#main .hm-dk .p{flex:0 0 38%;height:auto}
 #main#main#main .hm-dk svg{width:120px;height:120px}
 #main#main#main .hm-dk .t{padding:8px 12px 0 20px}
-#main#main#main .hm-dk h3{font-size:24px;line-height:1.15}
+#main#main#main .hm-dk h3{font-size:22px;line-height:1.15}
 #main#main#main .hm-dk .t>p{line-height:1.4}
 #main#main#main .hm-kc{margin-top:4px}
 /* Rokkun MOVE: the word on the left, the chosen letter's step on the right */
@@ -132,7 +132,7 @@
 #main#main#main .sm-ly li>*{white-space:nowrap;opacity:.75;transform:none}
 #main#main#main .sm-ly li.in>*{opacity:1}
 #main#main#main .sm-cs{grid-area:1/2/3/3;margin:0}
-#main#main#main .sm-cs h3{margin-top:4px;font-size:24px;letter-spacing:-.03em}
+#main#main#main .sm-cs h3{margin-top:4px;font-size:22px;letter-spacing:-.03em}
 #main#main#main .sm-cs .sm-d{margin-top:8px;line-height:1.45}
 #main#main#main .sm-cs .sm-tg{margin-top:12px}
 #main#main#main .sm-pg{grid-area:3/2;margin:0}
@@ -198,7 +198,7 @@
 #main#main#main .lm-dy{padding:6px}
 #main#main#main .lm-dy button{min-height:44px}
 #main#main#main .lm-dp{padding:12px 20px 20px}
-#main#main#main .lm-dp h3{font-size:34px}
+#main#main#main .lm-dp h3{font-size:32px}
 #main#main#main .lm-dp dl{margin-top:12px}
 #main#main#main .lm-dp dl>div{padding:12px 14px}
 #main#main#main .lm-dp dl>div:nth-child(n){margin-left:0}
@@ -278,7 +278,7 @@
 #main#main#main .tm-pk .tx b{font-size:15px;line-height:1.2}
 #main#main#main .tm-pk .tx small{margin-top:0;font-size:12px;line-height:1.3}
 #main#main#main .tm-pk .go{position:static;flex-direction:column;align-items:stretch;justify-content:space-between;padding:20px 12px 12px;border:0;background:var(--sw-pale)}
-#main#main#main .tm-pk .go p{padding:0 8px;font:500 24px/1.3 var(--sg);letter-spacing:-.03em}
+#main#main#main .tm-pk .go p{padding:0 8px;font:500 22px/1.3 var(--sg);letter-spacing:-.03em}
 
 /* ================ Careers ================ */
 #main#main#main .cm-fit{display:flex;justify-content:space-between;margin-bottom:12px;padding:12px 16px}
@@ -339,9 +339,15 @@
 #main#main#main .cr-fy-li li{font-size:15px}
 #main#main#main .cr-yfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:16px}
 
+/* figures, in the sizes of the rule book */
+#main#main#main .abm-st>li>b,#main#main#main .abm-st>li>b>span{font-size:26px}
+#main#main#main :is(.hm-ow h3,.tm-q .hd .n b,.cr-fy-r .cr-fy-h b){font-size:22px}
+
 /* ================ Contact ================ */
 #main#main#main .ct-hero{display:block!important;min-height:0!important;padding-bottom:40px!important}
 #main#main#main .ct-hero .ct-card{margin-top:24px}
+#main#main#main .ct-top h2{font-size:22px}
+#main#main#main #offices .ct-of h3{font-size:22px}
 #main#main#main .ct-top{padding:16px 20px 0}
 #main#main#main #ctS1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding:12px 20px 16px}
 #main#main#main #ctS1[hidden]{display:none}
