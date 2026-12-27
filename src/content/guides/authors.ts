@@ -19,6 +19,7 @@ export const authorOf: Record<string, Author> = {
   'guide-ai-pilots-to-production': akshay,
   'guide-ai-agents-for-business': akshay,
   'guide-ai-for-recruitment-agencies': akshay,
+  'guide-software-development-rates': akshay,
   'guide-digital-twin-existing-plc-data': sreeraj,
   'guide-digital-twin-in-manufacturing': sreeraj,
   'guide-predictive-maintenance-in-manufacturing': sreeraj,

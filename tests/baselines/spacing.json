@@ -2906,6 +2906,46 @@
     "faq": [64,64,62,83],
     "sources": [64,64,64,105]
   },
+  "/insights/guides/software-development-rates desktop": {
+    "top": [176,80,176,83],
+    "price": [96,96,96,100],
+    "bill": [96,96,96,100],
+    "market": [96,96,96,100],
+    "compare": [96,96,96,100],
+    "outcome": [96,96,96,100],
+    "fit": [96,96,96,139],
+    "questions": [96,96,96,124],
+    "next": [96,96,96,123],
+    "faq": [96,96,94,130],
+    "sources": [96,96,96,137],
+    "enquiry": [96,96,160,164]
+  },
+  "/insights/guides/software-development-rates phone": {
+    "top": [136,56,136,59],
+    "price": [64,64,64,68],
+    "bill": [64,64,64,68],
+    "market": [64,64,64,68],
+    "compare": [64,64,64,68],
+    "outcome": [64,64,64,68],
+    "fit": [64,64,64,91],
+    "questions": [64,64,64,88],
+    "next": [64,64,64,89],
+    "faq": [64,64,62,83],
+    "sources": [64,64,64,92]
+  },
+  "/insights/guides/software-development-rates tablet": {
+    "top": [136,56,136,59],
+    "price": [64,64,64,68],
+    "bill": [64,64,64,68],
+    "market": [64,64,64,68],
+    "compare": [64,64,64,68],
+    "outcome": [64,64,64,68],
+    "fit": [64,64,64,107],
+    "questions": [64,64,64,92],
+    "next": [64,64,64,93],
+    "faq": [64,64,62,83],
+    "sources": [64,64,64,92]
+  },
   "/insights/white-papers desktop": {
     "top": [176,96,176,132],
     "papers": [96,96,123,98],

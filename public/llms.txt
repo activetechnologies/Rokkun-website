@@ -75,6 +75,7 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 - [RAG vs fine-tuning](https://rokkun.io/insights/guides/rag-vs-fine-tuning.md): Which problem each one solves, prices in India, and a check whether your documents are ready.
 - [AI CCTV with the cameras you already have](https://rokkun.io/insights/guides/ai-for-existing-cctv-cameras.md): What AI can notice through ordinary cameras, prices in India, privacy rules, and a check of your own cameras.
 - [AI for recruitment agencies](https://rokkun.io/insights/guides/ai-for-recruitment-agencies.md): AI agents for each desk of a recruitment agency in the UK and Australia, prices from £300 a month, the rules for screening candidates, and a payback calculator.
+- [Software and AI development rates](https://rokkun.io/insights/guides/software-development-rates.md): What Rokkun charges: hourly rates for AI and other engineers, fixed-price projects from US$10,000 and outcome-based work from US$1,500 a month, with a check which one fits.
 - [Forward deployed engineer: role and salary](https://rokkun.io/insights/guides/forward-deployed-engineer.md): The role compared with others, salaries in India, and a check for founders.
 
 ## Case studies and white papers

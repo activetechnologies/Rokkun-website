@@ -12,7 +12,7 @@ export default function Faq() {
       items={[
         { q: f.whatHappensAfterThe, a: f.aSpecialistListensTo, link: { label: c.move.seeTheWaysTo, to: '#ways' } },
         { q: f.howSoonCanWork, a: f.aDiscoveryOrProject, link: { label: c.move.seeTheWaysTo, to: '#ways' } },
-        { q: f.howDoYouPrice, a: f.aFixedFeeFor, link: { label: f.seeHowOutcomeBased, to: '#obp' } },
+        { q: f.howDoYouPrice, a: f.aFixedFeeFor, link: { label: f.seeOurRates, to: 'guide-software-development-rates' } },
         { q: f.whatIfTheScope, a: f.newIdeasGoOn, link: { label: f.seeTheRhythm, to: '#rhythm' } },
         { q: f.willThePeopleWho, a: f.notAlwaysScopingNeeds, link: { label: f.seeWhoYouWork, to: '#people' } },
         { q: f.doYouWorkOn, a: f.mostWorkRunsFrom, link: { label: f.seeTheRhythm, to: '#rhythm' } },
