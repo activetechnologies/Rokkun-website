@@ -39,7 +39,6 @@ export const manufacturing: IndustryContent = {
   },
   useCases: {
     heading: 'Where AI can change the way that your factory teams work.',
-    intro: 'Choose a kind of work, then a problem you recognise. You’ll see what happens today, what AI takes over, and which decisions your own people still make once the system is running.',
     groups: [
       {
         name: 'Customers',

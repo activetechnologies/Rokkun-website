@@ -49,9 +49,10 @@
 .cs-w .cs-l{margin-bottom:4px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
 .cs-w p+.cs-l{margin-top:20px;padding-top:20px;border-top:1px solid rgba(23,44,80,.1)}
 .cs-w .cs-b{font-weight:500;color:#172C50}
-.cs-w ul{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+#cs .cs-w ul{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
 .cs-w li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px}
 .cs-w li .rk-tick{margin-top:4px}
+.cs-w ul+.cs-l{margin-top:20px;padding-top:20px;border-top:1px solid rgba(23,44,80,.1)}
 .cs-w .cs-f{margin-top:20px;padding-top:16px;border-top:1px solid rgba(23,44,80,.1)}
 .cs-w .cs-f+.cs-f{padding-top:0;border-top:0}
 .cs-f b{font-weight:500;color:#172C50}
@@ -79,7 +80,9 @@
 .ug-v{height:204px}
 .ug-p .ug-w:not(#_){min-height:0;padding:0;align-self:start}
 .ug-p .ug-w:not(#_) b{font-size:22px}
-.ug-p .ug-m:not(#_),.ug .ug-a:not(#_),.ug-c .rk-up:not(#_),.ug-c::before{display:none!important}
+/* the card says what we would build; the headline opens the drawer */
+.ug-p .ug-m:not(#_){display:block;margin-top:4px;color:#4A5872}
+.ug-c .ug-w>span:not(.ug-m),.ug .ug-a:not(#_),.ug-c .rk-up:not(#_),.ug-c::before{display:none!important}
 .ug-o{display:block}
 .sfon .ug .sf-nav button{background:#fff}
 #cs .rk-pop-f{flex-wrap:wrap;gap:8px 20px}

@@ -21,7 +21,7 @@ export default function UseCases({ c, ask }: { c: Words; ask: string }) {
     <section className="sec st-core" id="use-cases">
       <Sep />
       <div className="wrap">
-        <Head eyebrow={s.eyebrow} heading={c.heading} intro={c.intro} />
+        <Head eyebrow={s.eyebrow} heading={c.heading} intro={s.intro} />
         <div className="ug">
           <div className="ug-t" role="tablist" aria-label={s.tabs}>
             {c.groups.map((x, g) => (
@@ -66,6 +66,8 @@ export function CasePop({ c, drawings, ask }: { c: Words; drawings: IndustryGrap
             <p className="cs-l">{s.withAi}</p>
             <p className="cs-b">{s.build} {u.build}</p>
             <ul>{u.steps.map((y) => <li key={y}><Tick /><span>{y}</span></li>)}</ul>
+            <p className="cs-l">{s.get}</p>
+            <p>{s.offer}{c.price && ` ${c.price}`}</p>
             {u.fact && <p className="cs-f"><b>{u.fact.label}.</b> <LinkedText className="hc-in src" text={u.fact.text} /></p>}
             {u.more && <p className="cs-f"><MoreLink to={linkHref(u.more)}>{u.more.label}</MoreLink></p>}
           </div>
