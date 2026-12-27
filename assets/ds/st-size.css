@@ -1,0 +1,44 @@
+/* The same job has the same size (docs/STYLE.md, "Type"). This file comes after the styles of a page and evens out the sizes that differed.
+   tests/sizes.spec.ts checks them. */
+
+/* the label of a button: 16 everywhere */
+html body .btn:not(#_):not(#_):not(#_),html body .btn:not(#_):not(#_):not(#_) .btn-lb{font-size:16px}
+
+@media (min-width:981px){
+/* names in a row of three or four columns: 24 */
+html body :is(.rkh-l>li,.hwh-c,.wcx-h,.rgx-og>li,#believe li>div)>h3:not(#_):not(#_),html body :is(#why .aw-pts,#data .ts-inc ol)>li>b:not(#_):not(#_){font-size:24px;line-height:1.25;letter-spacing:-.03em}
+/* the name on an open panel: 24 */
+html body .rv-in>.rv-h:not(#_):not(#_){font-size:24px;line-height:1.25}
+/* a name in a list you pick from: 20 */
+html body #story .as-c:not(#_):not(#_) :is(h3,.st-b),html body :is(.pbd-gb,.ak-s)>b:not(#_):not(#_){font-size:20px;letter-spacing:-.02em}
+/* names in a graphic: 16 */
+html body :is(.cv-pr>p,.cv-t,.hrx-who)>b:not(#_):not(#_),html body #gap .sw>button:not(#_):not(#_){font-size:16px}
+html body .ox-pf3>em:not(#_):not(#_),html body .ox-pf3 em:not(#_):not(#_),html body em.ox-pf3:not(#_):not(#_){font-size:13px}
+/* a key figure: 40; in the words of a case study beside its picture: 36 */
+html body .stat:not(#_):not(#_)>b,html body .stat:not(#_):not(#_)>b>span:first-child{font-size:40px!important}
+html body .rkc-r>p>b:not(#_):not(#_){font-size:36px}
+/* links and words read as a sentence: 16 */
+html body .rkh-k>a>span:not(#_):not(#_),html body #why .fx>li>em:not(#_):not(#_){font-size:16px}
+}
+
+@media (max-width:980px){
+/* names on a card are Space Grotesk */
+html body .vs5>.vs5-h:not(#_):not(#_){font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em}
+}
+
+/* the chapter bar on phones up to 400px wide: its button, 16px like every other, stands 8px from the end of the bar */
+@media (min-width:360px) and (max-width:400px){
+html body:not(#_) :is(.dk,.abd,.pk-dock) .btn:not(#_){gap:8px;padding:0 8px 0 12px}
+}
+@media (min-width:360px) and (max-width:379px){
+html body:not(#_) :is(.dk.il,.dk,.abd,.pk-dock).on:not(#_){gap:8px;padding-left:8px}
+html body:not(#_) :is(.dk-c,.abd-c,.pk-dc):not(#_){gap:6px}
+html body:not(#_) :is(.dk .rg,.abd-r,.pk-dn):not(#_){width:36px!important;height:36px!important}
+}
+@media (max-width:343px){
+html body:not(#_) :is(.dk,.abd,.pk-dock) .btn:not(#_){gap:6px;padding-left:8px}
+}
+@media (min-width:360px) and (max-width:374px){
+html body:not(#_) :is(.dk.il,.dk,.abd,.pk-dock).on:not(#_){gap:6px}
+html body:not(#_) :is(.dk,.abd,.pk-dock) .btn:not(#_){gap:6px;padding-left:10px}
+}
