@@ -3,7 +3,7 @@
  * visitor's country. `page` is where such an answer leads. A price changes here first, then on every page that names it.
  */
 export const prices = {
-  page: '/about/how-we-work#ways',
+  page: '/insights/guides/software-development-rates#price',
   lines: [
     'What Rokkun itself charges:',
     'AI engineering costs $50 to $75 an hour.',
