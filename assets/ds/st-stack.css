@@ -14,3 +14,9 @@
 @media (min-width:981px){.tls .rk-pop-h{padding-left:40px}.tls .rk-pop-b{padding:24px 40px 40px}.tls .rk-pop-p{width:min(1000px,100%)}.tls-o .rk-up{display:none}}
 @media (max-width:980px){.tls-o{display:flex;align-items:center;min-height:44px;gap:12px;justify-content:space-between}.tls-o>b{display:none!important}.tls .sf-t{font-size:20px}}
 @media (max-width:640px){.tls-g{grid-template-columns:minmax(0,1fr)}}
+/* Rokkun ONICX in the same pop-up (pages with their own phone layout do not load st-fold.css, which draws the frame elsewhere) */
+html .tls-ox :is(.rk-pop-p,.rk-pop-x){border-radius:0}
+html .tls-ox .rk-pop-x{background:#EAF0FF}
+html .tls-ox .rk-pop-x:is(*)::before,html .tls-ox .rk-pop-x:is(*)::after{background:#143DB2}
+@media (min-width:981px){.tls-ox .rk-pop-p{width:min(1080px,100%)}.tls-ox .oxs:not(#_){margin-top:0}.tls-ox .oxs-g:not(#_){box-shadow:inset 0 0 0 1px var(--ln)}}
+@media (min-width:1181px){.st-core .stb-n>.of-q .stb-l{white-space:nowrap}}

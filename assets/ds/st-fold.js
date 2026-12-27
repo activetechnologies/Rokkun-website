@@ -104,8 +104,6 @@
     $$('#data .tm-in').forEach(d => { const h = d.querySelector('h3'); drawer([d.querySelector('ol')], h.textContent.trim(), { parent: d, before: h }); h.remove(); });
     const who = $$('#clients .sm-cl'); if (who.length) { const l = el('div', 'sf-cl'); who[0].before(l); l.append(...who); swipe(l); }
   }
-  // the technologies stand in a drawer
-  $$('.txg-b').forEach(b => b.setAttribute('aria-haspopup', 'dialog'));
   $$('.stb-p>.stb-c').forEach(c => { const n = $$(':scope>.stb-pl,:scope>ul,:scope>dl', c), v = small && c.closest('#offer') && c.nextElementSibling; if (n.length) drawer(v ? [...n, v] : n, W.deliver); });
   $$('#use-cases .ug-p').forEach(swipe);
   // Why Rokkun: on a phone the reasons are cards to swipe, so the section fits one screen (st-fit.css)

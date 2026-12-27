@@ -58,19 +58,6 @@ html.v-m body .st-core a.stb-l{display:inline-flex;align-items:center;gap:4px;mi
 @media (max-width:599px){.stb-v:has(>.sts){padding:24px 16px}.sts{padding:20px 16px 8px}}
 @media (min-width:981px){
 /* Technologies: areas between hairlines, names as chips, the site's switch */
-html.v-d body .tch-i{--down:0}
-html.v-d body .tch-f:not(#_){gap:0;margin-top:32px;border:1px solid var(--ln);background:var(--ds-w);box-shadow:none}
-html.v-d body .tch-f:not(#_) button{min-height:36px;padding:8px 14px;font:500 16px/1.25 Inter,Arial,sans-serif;color:#4A5872}
-html.v-d body .tch-f:not(#_) button[aria-checked=true]{color:#172C50}
-html.v-d body .tch-fi:not(#_){background:#fff;box-shadow:0 0 0 1px var(--ln)}
-html.v-d body .tch-fi:not(#_)::before{left:0;right:0}
-html.v-d body .tch-ix a{color:#4A5872}
-html.v-d body .tch-l,html.v-d body .tch-r{border-color:var(--ln)}
-html.v-d body .tch-r{padding:24px 16px}
-html.v-d body .tch-a h3{letter-spacing:-.02em}
-html.v-d body .tch-w{color:#4A5872;line-height:1.5}
-html.v-d body .tch-t li:not(#_){padding:6px 10px;border-color:var(--ln);background:var(--ds-w);line-height:1.4}
-html.v-d body .tch[data-f=os] .tch-t li[data-t=os]:not(#_),html.v-d body .tch[data-f=pr] .tch-t li[data-t=pr]:not(#_){border-color:#EAF0FF;background:#EAF0FF}
 /* How we work: one straight blue line */
 html.v-d body .rkh{margin-top:48px}
 html.v-d body #feature .rkh-l::after{background:linear-gradient(90deg,#B7CCFF,#386AF8 50%,#143DB2)}
@@ -104,10 +91,8 @@ html.v-d body section:not(#_):not(#_) .ak-c:hover{background-color:#F1F6FF}
 html.v-d body #rokkun:not(#_):not(#_) .rkw-cols>li:hover{background-color:#fff!important}
 html.v-d body section:not(#_):not(#_) :is(.dsn-w,.rgx-c,.rt-card,.ct-card,.cv-card,.fx-card,.hrx-card):hover{box-shadow:0 0 0 1px rgba(23,44,80,.1),0 28px 56px -16px rgba(23,44,80,.26)}}
 /* pointing at a box: the pale sky tint, and the blue line over its full width; white cards get a deeper shadow, names turn blue */
-@media (hover:hover) and (min-width:981px){html.v-d body section:not(#_):not(#_):not(#_):not(#_) :is(.qc,.rkh-l>li,.rkc-tb>button,.tch-r):hover{background-color:#F1F6FF!important}
-html.v-d body section:not(#_):not(#_) :is(.qc:hover h3,.rkh-l>li:hover h3,.rkc-tb>button:hover b,.tch-r:hover h3){color:#143DB2}
-html.v-d body .tch-r{transition:background-color .3s}
-html.v-d body .tch-f:not(#_) button:not([aria-checked=true]):hover{color:#143DB2;background:#EAF0FF!important}
+@media (hover:hover) and (min-width:981px){html.v-d body section:not(#_):not(#_):not(#_):not(#_) :is(.qc,.rkh-l>li,.rkc-tb>button):hover{background-color:#F1F6FF!important}
+html.v-d body section:not(#_):not(#_) :is(.qc:hover h3,.rkh-l>li:hover h3,.rkc-tb>button:hover b){color:#143DB2}
 html.v-d body section .rkc-st{transition:box-shadow .3s cubic-bezier(.22,1,.36,1)}
 html.v-d body section .rkc-st:hover{box-shadow:0 1px 2px rgba(23,44,80,.06),0 28px 64px rgba(23,44,80,.16)!important}}
 /* words on one side, the graphic on the other: what follows the lead line starts 32px below it */
@@ -140,5 +125,5 @@ html.v-m body #sh :is(.sh-p,.sh-x){border-radius:0}
 html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}}
 /* rows of a numbered list: room for the tint on both sides. They are text, not boxes: no blue line (Akshay, 24 Dec 2026) */
-@media (min-width:981px){html.v-d body section :is(.dsn-l,.tw-rl,.tch-l)>li:not(#_):not(#_){padding-inline:16px;transition:background-color .3s}}
+@media (min-width:981px){html.v-d body section :is(.dsn-l,.tw-rl)>li:not(#_):not(#_){padding-inline:16px;transition:background-color .3s}}
 @media (hover:hover) and (min-width:981px){html.v-d body section :is(.dsn-l,.tw-rl)>li:not(#_):not(#_):hover{background-color:#F1F6FF}}

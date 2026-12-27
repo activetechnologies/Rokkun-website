@@ -110,6 +110,7 @@ export const content = {
     },
     stack: {
       rokkunONICX: "Rokkun ONICX™",
+      whereDoesItSit: "Which layers of our AI stack go live?",
       theWorkBuiltOn: "Decisions, agents and apps go live in this pilot.",
       theDecisionLayerAgents: "They sit on the data layers from the step before. Each use case has a metric, a baseline and a target, and every release is scored on your own cases first.",
       builtInThePilot: "Built in the pilot",

@@ -245,6 +245,15 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "ds/rk-pop.css",
+      "media": "(min-width:981px)"
+    },
+    {
+      "kind": "css",
+      "src": "ds/st-stack.css"
+    },
+    {
+      "kind": "css",
       "src": "ds/st-lead.css"
     },
     {
@@ -266,6 +275,18 @@ export const plan: PagePlan = {
     {
       "kind": "js",
       "src": "js/pages/put-ai-to-work/studio.js"
+    },
+    {
+      "kind": "js",
+      "src": "ds/rk-pop.js",
+      "gate": "d"
+    },
+    {
+      "kind": "run"
+    },
+    {
+      "kind": "js",
+      "src": "ds/st-stack.js"
     }
   ]
 };

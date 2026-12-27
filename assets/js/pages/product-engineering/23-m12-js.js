@@ -159,23 +159,6 @@ if(document.fonts)document.fonts.ready.then(fit);fit();addEventListener('resize'
  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();setTimeout(sweep,500)}})},{threshold:.5}).observe(st);
  addEventListener('resize',function(){fit();set(p)});fit();set(30);if(document.fonts)document.fonts.ready.then(function(){set(p)});
 })();
-/* technologies (phone): tile opens the shared bottom sheet; the filter choice is kept between areas */
-(function(){var g=document.getElementById('txg');if(!g||typeof openSheet!=='function')return;
- var D=JSON.parse(g.getAttribute('data-tx')),F=JSON.parse(g.getAttribute('data-f')),f='all';
- function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- var AR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',AL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg>';
- function body(k){var x=D[k],h='<div class="tsh" data-f="'+f+'"><p class="tsh-w">'+esc(x.w)+'</p><div class="tch-f" role="radiogroup" aria-label="Show tools">';
-  F.forEach(function(o){h+='<button type="button" role="radio" aria-checked="'+(o[0]===f)+'" tabindex="'+(o[0]===f?0:-1)+'" data-f="'+o[0]+'">'+esc(o[1])+'</button>'});
-  h+='</div><ul class="tcm-t">';x.t.forEach(function(t){h+='<li data-t="'+t[1]+'">'+esc(t[0])+'<span class="vh">'+(t[1]==='os'?' (open source)':' (commercial)')+'</span></li>'});
-  h+='</ul><div class="tsh-nx">';if(k>0)h+='<button type="button" data-go="'+(k-1)+'">'+AL+'<span><small>Previous</small>'+esc(D[k-1].n)+'</span></button>';
-  if(k<D.length-1)h+='<button type="button" class="nx" data-go="'+(k+1)+'"><span><small>Next</small>'+esc(D[k+1].n)+'</span>'+AR+'</button>';return h+'</div></div>'}
- var op=null;
- function open(k,opener){openSheet(D[k].n,body(k),opener||op);op=opener||op;var c=document.getElementById('shc'),w=c.querySelector('.tsh'),bs=[].slice.call(c.querySelectorAll('.tch-f button'));
-  function setf(i,foc){bs.forEach(function(b,j){b.setAttribute('aria-checked',j===i?'true':'false');b.tabIndex=j===i?0:-1});f=bs[i].getAttribute('data-f');w.setAttribute('data-f',f);if(foc)bs[i].focus()}
-  bs.forEach(function(b,i){b.addEventListener('click',function(){setf(i)});b.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=(i+1)%bs.length;else if(e.key==='ArrowLeft')n=(i-1+bs.length)%bs.length;if(n!==null){e.preventDefault();setf(n,true)}})});
-  [].slice.call(c.querySelectorAll('[data-go]')).forEach(function(b){b.addEventListener('click',function(){open(+b.getAttribute('data-go'))})})}
- [].slice.call(g.querySelectorAll('.txg-b')).forEach(function(b){b.addEventListener('click',function(){op=b;open(+b.getAttribute('data-k'),b)})});
-})();
 
 /* every block rises with the scroll (same as page 1); scroll-driven parts keep their own motion */
 (function(){if(RM)return;

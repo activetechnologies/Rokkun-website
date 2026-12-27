@@ -35,7 +35,7 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-hd{margin-bottom:32px}
 .pk-lb{font:500 13px/1.4 Inter,Arial,sans-serif;color:var(--mut)}
 .pk-go{display:inline-flex;align-items:baseline;gap:6px;font:500 16px/1.5 Inter,Arial,sans-serif;color:var(--acc)}
-.pk-m a.pk-go{color:var(--acc);padding:6px 0}
+.pk-m :is(a,button).pk-go{color:var(--acc);padding:6px 0}
 .pk-go>span{background:var(--G) no-repeat 0 100%/100% 1.5px;background-size:0 1.5px;padding-bottom:2px;transition:background-size .4s var(--E)}
 .pk-go:active>span{background-size:100% 1.5px}
 .pk-go>b{transition:transform .3s var(--E)}

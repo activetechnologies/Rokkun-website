@@ -11,8 +11,6 @@
 .sfon .sf-row i{position:relative;flex:none;width:36px;height:36px;background:#EAF0FF}
 .sfon .sf-row i::before{content:"";position:absolute;left:13px;top:15px;width:9px;height:9px;border:solid #143DB2;border-width:1.6px 0 0 1.6px;transform:rotate(45deg)}
 /* a box or a tile that opens a drawer has the same arrow */
-.sfon .txg-b:not(#_) .txg-i::before{left:50%!important;top:50%!important;width:8px!important;height:8px!important;margin:-2px 0 0 -4px!important;border:solid #143DB2;border-width:1.6px 0 0 1.6px;border-radius:0!important;background:none!important;transform:rotate(45deg)!important}
-.sfon .txg-b:not(#_) .txg-i::after{content:none!important}
 /* the row closes a list that already has a line */
 .sfon :is(.rg8-l,.hm-pr,.sp-p ul,.ks-offers ul)>.sf-row>button,.sfon .tw-lk0+.sf-row>button,.sfon #reeng .rk-rows+.rgo>.sf-row>button{border-top:0}
 .sfon #reeng .rk-rows+.rgo{margin-top:0}

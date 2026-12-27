@@ -4,7 +4,6 @@ import Problem from './mobile/Problem';
 import Offer from './sections/Offer';
 import Build from './mobile/Build';
 import Stage from './mobile/Stage';
-import Tech from './mobile/Tech';
 import Feature from './mobile/Feature';
 import Cases from './mobile/Cases';
 import Paper from './sections/Paper';
@@ -23,7 +22,6 @@ export function MobilePart0() {
       <Offer v="m" />
       <Build />
       <Stage />
-      <Tech />
       <Feature />
       <Cases />
       <Paper v="m" />

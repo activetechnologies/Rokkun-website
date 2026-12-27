@@ -5,7 +5,6 @@ import Problem from './desktop/Problem';
 import Offer from './sections/Offer';
 import Build from './desktop/Build';
 import Stage from './desktop/Stage';
-import Tech from './desktop/Tech';
 import Feature from './desktop/Feature';
 import Cases from './desktop/Cases';
 import Paper from './sections/Paper';
@@ -23,7 +22,6 @@ export function DesktopPart0() {
         <Offer v="d" />
         <Build />
         <Stage />
-        <Tech />
         <Feature />
         <Cases />
         <Paper v="d" />
