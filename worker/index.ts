@@ -88,7 +88,7 @@ async function pagesWhileTyping(request: Request, env: Env) {
 async function guide(body: Record<string, unknown>, env: Env, request: Request) {
   const text = line(body.text, 300);
   if (text.length < 2) return reply({ error: 'too_short' }, 400);
-  const r = await answer(text, env, countryOf(request));
+  const r = await answer(text, env, countryOf(request), body.check === true);
   return reply({ ...r, page: r.pages[0] ?? null });
 }
 

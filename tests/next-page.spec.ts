@@ -254,8 +254,8 @@ test.describe('the server behind it', () => {
   type Answer = { ai: boolean; answer: string; pages: { path: string; title: string; kind: string }[] };
   /** The files of the last build, as the site's own server reads them. */
   const ASSETS = { fetch: async (r: Request) => new Response(readFileSync(new URL(`../out${new URL(r.url).pathname}`, import.meta.url))) };
-  const guide = async (text: unknown, { key = 'shared-key', country = 'IN', api = 'guide' } = {}) => {
-    const body = JSON.stringify({ text });
+  const guide = async (text: unknown, { key = 'shared-key', country = 'IN', api = 'guide', check = undefined as unknown } = {}) => {
+    const body = JSON.stringify({ text, check });
     const r = await worker.fetch(new Request(`https://site.test/api/${api}`, { method: 'POST', body, headers: { Origin: 'https://site.test', 'Content-Type': 'application/json', 'Content-Length': String(body.length), 'X-Visitor-Place': encodeURIComponent(JSON.stringify({ country })) } }), { ASSETS, DESKMATE_URL: 'https://deskmate.test', DESKMATE_KEY: key, SITE_ENV: 'staging' } as Env);
     const b = (await r.json()) as Answer;
     return { status: r.status, body: b, ids: (b.pages ?? []).map((p) => pages.find((x) => x.path === p.path.split('#')[0])?.id) };
@@ -299,6 +299,28 @@ test.describe('the server behind it', () => {
   test('something that is not for us gets no answer and no page', async () => {
     claude({ kind: 'other', answer: 'Roses are red.', sources: [1] });
     expect((await guide('write me a poem about the sea')).body).toMatchObject({ answer: '', pages: [] });
+  });
+  test('an answer saved in Deskmate is said word for word, with its price in the visitor’s currency and its own page', async () => {
+    const saved = (says: string, page = '/contact') => claude({ asks: 'question', need: needOf('digital-twin-physical-assets'), saved: { says, page }, sources: [1] });
+    saved('Our projects start at ₹2.5 lakh.', '/tech-startups/ai-engineering');
+    const r = await guide('what is the smallest project you take');
+    expect(r.body.answer).toBe('Our projects start at ₹2.5 lakh.'); expect(r.body.pages.map((p) => p.path)).toEqual(['/tech-startups/ai-engineering']);
+    expect((await guide('what is the smallest project you take', { country: 'US' })).body.answer).toBe('Our projects start at about US$2,700.');
+    saved('A senior engineer costs about ₹1.5 lakh to ₹2.5 lakh a month.');
+    expect((await guide('what does an engineer cost', { country: 'US' })).body.answer).toBe('A senior engineer costs about US$1,600 to US$2,700 a month.');
+    // no page of its own: the page the question is about, and never an address that is not ours
+    for (const page of ['', '/gone', 'https://elsewhere.test']) { saved('We answer within a day.', page); const b = (await guide('digital twins, how fast do you answer?')).body; expect(b.answer).toBe('We answer within a day.'); expect(b.pages).toHaveLength(1); expect(b.pages[0].path).toMatch(/^\//); }
+    for (const odd of [{ says: '' }, { says: 5 }, 'x', null]) { claude({ asks: 'question', saved: odd }); expect((await guide('do you build satellites')).body.answer).toBe(''); }
+  });
+  test('nothing answers it: no guess and no half-fitting page, so the visitor gets Get in touch', async () => {
+    claude({ asks: 'question', need: needOf('digital-twin-physical-assets'), gap: true, answer: 'Certainly.' });
+    expect((await guide('do you rent out drones')).body).toMatchObject({ ai: true, answer: '', pages: [] });
+  });
+  test('Deskmate gets each section with its address, and hears when the question is our own test', async () => {
+    claude({}); await guide(COST);
+    expect((asked.sections as { path: string }[]).every((x) => pages.some((p) => p.path === x.path))).toBe(true); expect(asked.check).toBe(false);
+    await guide(COST, { check: true }); expect(asked.check).toBe(true);
+    await guide(COST, { check: 'yes' }); expect(asked.check).toBe(false);
   });
   test('prices come in the currency of the visitor, or the one they name', async () => {
     claude({});

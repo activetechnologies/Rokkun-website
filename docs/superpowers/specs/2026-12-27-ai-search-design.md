@@ -17,7 +17,7 @@
 - **Checks in code, not in the prompt:** a source must be one we sent; every number in the answer must stand in a section it names; otherwise the answer is dropped and the pages stay.
 - **Prices** in the visitor's currency: the country from Cloudflare, or the currency named in the question. Australia, and the UAE, Saudi Arabia and Oman, get the prices of their own guides. Elsewhere our rupee ranges are converted in code before Claude sees them. A question about India keeps rupees.
 - No AI, a slow AI or a used-up budget: the pages still come, without an answer. Nothing found: Get in touch.
-- Nothing typed is stored.
+- Nothing typed is stored. A question that no page answers is kept in Deskmate, reworded (Website CMS, AI search; `docs/superpowers/specs/2026-12-27-website-cms-design.md` in the signdesk repository). The answers given there come first and are said word for word.
 
 ## Test
 `tools/checks/questions.ts`: about 150 questions with the page that must come up and, for facts, the words that must stand in the answer. 95% right before it goes live.

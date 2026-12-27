@@ -1,5 +1,6 @@
 /** Prices in the visitor's own currency, for the answers of worker/guide.ts. Converted in code, so the AI never calculates. */
 import { currencies, type Currency } from '../src/content/guides/currencies';
+export type { Currency };
 
 const EURO = new Set('AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK'.split(' '));
 const GULF = new Set('AE SA OM QA KW BH'.split(' '));

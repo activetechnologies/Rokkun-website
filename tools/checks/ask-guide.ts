@@ -2,6 +2,7 @@
  * Asks "Ask our AI anything" about 150 questions (questions.ts) and counts the right answers:
  *   npx tsx tools/checks/ask-guide.ts https://rokkun.io   a running site, with the AI (POST /api/guide): the pages and the facts in the answer
  *   npx tsx tools/checks/ask-guide.ts                     the last build in out/, without the AI: the pages only
+ * Deskmate knows them for our own and keeps none (check).
  * With the AI it costs one small Claude call per question, so it runs by hand after a change of the pages it finds or of the prompt.
  */
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ let right = 0, byAi = 0; const times: number[] = [], queue = [...questions];
 const ask = async (text: string): Promise<{ ai?: boolean; answer?: string; pages?: { path: string }[] }> => {
   if (!site) return { pages: await pagesFor(text, env, 'IN') };
   for (;;) {
-    const t = Date.now(), r = await fetch(`${site}/api/guide`, { method: 'POST', headers: { Origin: site, 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+    const t = Date.now(), r = await fetch(`${site}/api/guide`, { method: 'POST', headers: { Origin: site, 'Content-Type': 'application/json' }, body: JSON.stringify({ text, check: true }) }); // so Deskmate keeps none of these
     if (r.status === 429) { await wait(10_000); continue; } // the site answers a visitor a few times a minute
     times.push(Date.now() - t);
     return (await r.json()) as { ai: boolean };

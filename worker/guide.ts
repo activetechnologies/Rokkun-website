@@ -2,16 +2,17 @@
  * "Ask our AI anything" (POST /api/guide): the pages, and a short answer, for what a visitor types into the drawer of the next page row.
  *   pagesFor()  pages only, from our own index and our list of needs. No AI, so it answers while someone types.
  *   answer()    gives Claude, through Deskmate, the sections that fit best, and checks what comes back: only our sections, only numbers that stand in them.
- * Nothing is stored. Design: docs/superpowers/specs/2026-12-27-ai-search-design.md
+ *               An answer that a person saved in Deskmate (Website CMS, AI search) is said word for word.
+ * Nothing is stored here. Deskmate keeps a question that nothing answers, reworded. Design: docs/superpowers/specs/2026-12-27-ai-search-design.md
  */
 import { cases } from '../src/content/pages/case-studies';
 import { find, solutions } from '../src/content/site/find-page';
 import { company, facts } from '../src/content/site/company';
 import { industries, industryRoute } from '../src/content/site/industries';
 import { kindOf } from '../src/config/page-kind';
-import { routeById } from '../src/config/routes';
+import { routeById, routes } from '../src/config/routes';
 import { deskmate, type Env } from './deskmate';
-import { convert, currencyFor, localGuide } from './prices';
+import { convert, currencyFor, localGuide, type Currency } from './prices';
 import { openIndex, search, textsOf, words, type Found } from './search';
 
 const has = (words: string, text: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${words})(?![\\p{L}\\p{N}])`, 'iu').test(text);
@@ -76,7 +77,16 @@ const numbers = (t: string) => [...t.matchAll(/(₹|US\$|A\$|€|£|AED)?\s?(\d[
 /** One line or less was asked for (Akshay, 27 Dec 2026); this is the most a phone shows in three. */
 const SENT = 8, LINE = 130;
 
-export async function answer(text: string, env: Env, country: string) {
+/** What a person saved in Deskmate: their sentence, and the page they chose if it is still one of ours. */
+function savedAnswer(x: unknown, currency: Currency) {
+  const { says, page } = (x && typeof x === 'object' ? x : {}) as { says?: unknown; page?: unknown };
+  if (typeof says !== 'string' || !says) return null;
+  const said = convert(says, currency), id = routes.find((r) => r.path === page && r.status === 'live')?.id;
+  return { says: said === says || /\babout\s+₹/i.test(says) ? said : convert(says.replace('₹', 'about ₹'), currency), id };
+}
+
+/** `check`: one of our own test questions (tools/checks/ask-guide.ts), which Deskmate must not keep. */
+export async function answer(text: string, env: Env, country: string, check = false) {
   const { found, currency, local } = await look(text, env, country, false);
   // three parts of one page at most, so that one long page does not fill the list
   const count = new Map<string, number>(), few = found.filter((f) => { const n = (count.get(f.page) ?? 0) + 1; count.set(f.page, n); return n <= 3; }).slice(0, SENT + 6);
@@ -86,9 +96,9 @@ export async function answer(text: string, env: Env, country: string) {
   sections = sections.filter((s) => !local || !s.words.includes('₹')).slice(0, SENT).map((s) => ({ ...s, words: convert(s.words, currency) }));
 
   const r = await deskmate(env, 'answer', {
-    question: text, needs: find.map((f) => f.need), industries: industries.map((i) => i.name), facts: FACTS,
+    question: text, check, needs: find.map((f) => f.need), industries: industries.map((i) => i.name), facts: FACTS,
     note: rupees && !local ? 'The prices are what this work costs from India, converted to the visitor’s currency. Say "about" and "from India" when you give one.' : '',
-    sections: sections.map(({ f, words: t }, i) => ({ n: i + 1, page: routeById(f.page).title, kind: kindOf(f.page), heading: f.head, text: t })),
+    sections: sections.map(({ f, words: t }, i) => ({ n: i + 1, path: routeById(f.page).path, page: routeById(f.page).title, kind: kindOf(f.page), heading: f.head, text: t })),
   }, 9000);
   if (!r?.ok) return { ai: false, answer: '', pages: await pagesFor(text, env, country, false) };
 
@@ -100,6 +110,10 @@ export async function answer(text: string, env: Env, country: string) {
 
   const picked = listed(text, { need: o.need, industry: o.industry, job: o.kind === 'job' }).filter((id) => !local || id !== 'guide-ai-implementation-cost-india').map((id) => ({ id, at: '' }));
   const from = used.map(({ f }) => ({ id: f.page, at: f.at }));
+  const saved = o.kind === 'other' ? null : savedAnswer(o.saved, currency);
+  if (saved) return { ai: true, answer: saved.says, pages: cards([...(saved.id ? [{ id: saved.id }] : []), ...from, ...picked], 1) };
+  // nothing answers it, and Deskmate has kept it for a person: only a page that Claude read it on, else Get in touch
+  if (o.gap === true) return { ai: true, answer: '', pages: cards(from, 1) };
   // a question leads to the one page that answers it; a topic to every page that fits (Akshay, 27 Dec 2026)
   const pages = o.kind === 'other' ? [] : o.asks === 'question' ? cards([...from, ...picked], 1) : cards([...picked, ...from], 4);
   return { ai: true, answer: sound && o.kind !== 'other' ? said : '', pages };
