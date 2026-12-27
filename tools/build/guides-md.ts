@@ -72,5 +72,5 @@ export function guideMarkdown(id: string, site: string): string {
     ...(g.sources ? ['## Sources', g.sources.lead, g.sources.items.map((s, i) => `${i + 1}. **${s.by}.** ${s.what}`).join('\n')] : []),
     `## ${g.enquiry.title}`,
     `${g.enquiry.text} [Contact Rokkun](${link('contact')})`,
-  ].join('\n\n') + '\n';
+  ].join('\n\n').replace(/\]\(([a-z0-9-]+)\)/g, (_, to) => `](${link(to)})`) + '\n';
 }

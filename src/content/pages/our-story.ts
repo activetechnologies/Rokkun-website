@@ -126,7 +126,7 @@ export const content = {
       rakeshN: "Rakesh N",
       vPDigitalPODTeams: "VP, Digital POD Teams",
       sreerajR: "Sreeraj R",
-      technicalLead: "Technical Lead",
+      headOfAIEngineering: "Head of AI Engineering",
       partners: "Partners",
       jabirSola: "Jabir Sola",
       directorUnitedKingdom: "Director, United Kingdom",

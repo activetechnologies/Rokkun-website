@@ -3,14 +3,14 @@ import { checkWords, type GuideContent } from './types';
 
 export const guide: GuideContent = {
   meta: {
-    title: 'RAG vs fine-tuning: which one, and what it costs | Rokkun',
+    title: 'RAG vs fine-tuning: when to use which, and the cost | Rokkun',
     description: 'RAG vs fine-tuning in plain words: which problem each one solves, prices in India, how a RAG system works, and a check whether your documents are ready.',
   },
   need: 'RAG or fine-tuning',
   hero: {
     eyebrow: 'Guide',
-    title: 'RAG or fine-tuning: which one do you need?',
-    lead: 'RAG lets an AI model look things up in your documents before it answers. Fine-tuning trains the model on examples, so that it behaves in a certain way. Most companies need RAG first. This guide shows when that is wrong, and what each one costs.',
+    title: 'RAG vs fine-tuning: when to use which one',
+    lead: 'RAG lets a model look things up in your documents before it answers. Fine-tuning trains it on examples of the behaviour you want. Most companies need RAG first. Fine-tuning helps when the facts are right but the answers are slow, costly or in the wrong form.',
     button: 'Ask about your use',
     facts: ['For CTOs, product heads and founders', 'Prices checked on 25 December 2026'],
   },
@@ -68,7 +68,7 @@ export const guide: GuideContent = {
       ],
       notes: [
         { title: 'Monthly cost of RAG', text: '₹8,000 to ₹50,000 for the model, search index and hosting in a normal company. It grows with the number of questions and the length of the passages.', source: 3 },
-        { title: 'Monthly cost of your own model', text: '₹25,000 to ₹1.5 lakh for a server with a graphics processor. It is paid also when nobody asks, so it suits heavy and steady use.', source: 3 },
+        { title: 'Monthly cost of your own model', text: '₹25,000 to ₹1.5 lakh for a server with a graphics processor. It is paid also when nobody asks, so it suits heavy and steady use, or [data that has to stay with you](private-and-sovereign-ai).', source: 3 },
       ],
     },
     {
@@ -102,13 +102,14 @@ export const guide: GuideContent = {
         { cells: ['The passage was right, the answer wrong', 'Instructions or model', 'Ask it to quote first and answer second'] },
         { cells: ['The table was read wrongly', 'Preparation', 'Store tables as data and not as text'] },
       ],
+      note: 'When the answers are right and you want the AI to act on them, the next step is an [AI agent](guide-ai-agents-for-business).',
     },
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'How we build it, and what to plan for the months afterwards',
-      lead: 'The first page shows our AI engineering for product teams, with RAG, fine-tuning and tests. The other two help you to plan the budget and to keep documents in your own hands.',
+      lead: 'If AI goes into your own product, begin with AI engineering. If it is for your staff, set the budget first. If your documents may not leave your servers, start with private AI.',
       items: [
         { name: 'AI engineering', text: 'RAG, fine-tuning, agents and testing for product teams.', to: 'ai-engineering' },
-        { name: 'AI implementation cost in India', text: 'Price ranges, monthly costs and a payback calculator.', to: 'guide-ai-implementation-cost-india' },
+        { name: 'AI development cost in India', text: 'Price ranges, monthly costs and a payback calculator.', to: 'guide-ai-implementation-cost-india' },
         { name: 'Private and sovereign AI', text: 'Models that run where your data has to stay.', to: 'private-and-sovereign-ai' },
       ],
     },
@@ -129,7 +130,7 @@ export const guide: GuideContent = {
       { by: 'Ovadia and others, Microsoft, December 2023', what: 'Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs.' },
       { by: 'A software supplier in India, October 2026', what: 'Price bands for connecting language models to business software.' },
       { by: 'A software supplier in India, July 2026', what: 'Build and monthly costs of RAG and fine-tuning.' },
-      { by: 'Suppliers in India', what: 'The price lists behind our guide “AI implementation cost in India”, 2026. Ranges are our summary.' },
+      { by: 'Suppliers in India', what: 'The price lists behind our guide “AI development cost in India”, 2026. Ranges are our summary.' },
     ],
   },
   enquiry: {

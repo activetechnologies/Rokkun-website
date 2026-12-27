@@ -10,7 +10,7 @@ export const guide: GuideContent = {
   hero: {
     eyebrow: 'Guide',
     title: 'Predictive maintenance in manufacturing',
-    lead: 'Predictive maintenance repairs a machine when its readings show wear, before it stops. It pays on a few machines in most plants and is wasted on the rest. This guide helps you to find those few, choose the sensors, and set a budget.',
+    lead: 'Predictive maintenance repairs a machine when its readings show wear, before it stops. It pays on a few machines in most plants and is wasted on the rest. The good candidates hold up the whole line, fail slowly, and have failed in the same way before.',
     button: 'Ask about your machine',
     facts: ['For maintenance, plant and finance heads', 'Prices checked on 25 December 2026'],
   },
@@ -59,11 +59,11 @@ export const guide: GuideContent = {
         { cells: ['Pressure and flow', 'Pump wear, leaks, clogged filters', 'Often in the PLC already'] },
         { cells: ['Oil sample', 'Metal particles, water, old oil', 'Sent to a laboratory a few times a year'] },
       ],
-      note: 'The sensor is the small part of the bill. Fitting it, naming its signal, and having someone who acts on the warning cost more.',
+      note: 'The sensor is the small part of the bill. Fitting it, naming its signal, and having someone who acts on the warning cost more. Before you buy any, check [what your PLC already records](guide-digital-twin-existing-plc-data).',
     },
     {
       type: 'bars', id: 'price', chapter: 'Prices', eyebrow: 'Predictive maintenance cost', title: 'Predictive maintenance prices in India, by size of project',
-      lead: 'These are the ranges from our digital twin cost guide, because a predictive model of a machine is the first job of many twins. Rokkun works in the same range. GST is extra.',
+      lead: 'These are the ranges from our [digital twin cost guide](guide-digital-twin-cost), because a predictive model of a machine is the first job of many twins. Rokkun works in the same range. GST is extra.',
       unit: '₹ lakh', max: 120, ticks: [0, 30, 60, 90, 120],
       rows: [
         { name: 'Condition monitoring of one machine', text: 'Sensors, stored readings and alarms at fixed limits.', price: '₹80,000 to ₹4.5 lakh', time: 'About 6 weeks', from: 0.8, to: 4.5, source: 6 },
@@ -106,7 +106,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'From your machine’s data to a budget: three pages to go on',
-      lead: 'The first guide has a check that shows whether your machine data is ready. The second explains each line of a quote, and the last page shows what we build for machines and lines.',
+      lead: 'Find out first whether your machine data is ready, because that decides how many sensors you need. Then set the budget, and look at how we build a model for a machine or a line.',
       items: [
         { name: 'Digital twin using existing PLC and machine data', text: 'Which signals help, and a readiness check.', to: 'guide-digital-twin-existing-plc-data' },
         { name: 'How much does a digital twin cost?', text: 'What each line of a quote pays for.', to: 'guide-digital-twin-cost' },

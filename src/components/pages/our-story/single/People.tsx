@@ -61,7 +61,7 @@ export default function People() {
               <span className="ap-tx">
                 <b>{c.people.sreerajR}
                 </b>
-                <span>{c.people.technicalLead}
+                <span>{c.people.headOfAIEngineering}
                 </span>
               </span>
             </li>

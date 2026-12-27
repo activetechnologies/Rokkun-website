@@ -10,7 +10,7 @@ export const guide: GuideContent = {
   hero: {
     eyebrow: 'Guide',
     title: 'AI consulting in the UAE, Saudi Arabia and Oman',
-    lead: 'A plan costs about AED 50,000 to AED 180,000, and one AI assistant or agent AED 75,000 to AED 300,000. This guide shows what you get for that, where your data may go, and what changes between Dubai, Abu Dhabi, Riyadh and Muscat.',
+    lead: 'The work is the same in Dubai, Abu Dhabi, Riyadh and Muscat, but the data laws differ, and they decide where your AI may run. In the UAE a plan costs about AED 50,000 to AED 180,000, and one AI assistant or agent AED 75,000 to AED 300,000.',
     leadSource: 1,
     button: 'Ask about your project',
     facts: ['For companies with about 50 to 1,000 people', 'Prices and rules checked on 27 December 2026'],
@@ -18,7 +18,7 @@ export const guide: GuideContent = {
   blocks: [
     {
       type: 'bars', id: 'price', chapter: 'Prices in dirhams', eyebrow: 'AI consulting cost in the UAE', title: 'What AI consulting costs in the UAE, from a plan to daily use',
-      lead: 'These are prices that suppliers in the UAE market published in 2026. We found no price lists for Saudi Arabia or Oman that were good enough to print, so treat these as a first guide there.',
+      lead: 'These are prices that suppliers in the UAE market published in 2026. We found none good enough to print for Saudi Arabia or Oman, so use these as a first guide there.',
       unit: 'AED thousand', max: 800, ticks: [0, 200, 400, 600, 800],
       rows: [
         { name: 'A plan', text: 'Which uses of AI are worth it, in which order, with cost, risk and the data rules that apply.', price: 'AED 50,000 to AED 180,000', time: '1 to 3 months', from: 50, to: 180, source: 1 },
@@ -42,7 +42,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'table', id: 'cities', chapter: 'City by city', eyebrow: 'By city', title: 'AI consulting in Dubai, Abu Dhabi, Riyadh and Muscat compared',
-      lead: 'The work is the same everywhere. What changes is the law that covers your data, the support you can get and, in Riyadh, who may sell to the government.',
+      lead: 'What changes from city to city is the law that covers your data, the support you can get and, in Riyadh, who may sell to the government.',
       head: ['City', 'What is different', 'What to do first'], strong: 0,
       rows: [
         { cells: ['Dubai', 'Dubai Chambers opened an AI hub in October 2026 with 22 ready-made agents for companies. Firms in the DIFC free zone have their own data law, with a rule for AI', 'See whether a ready-made agent does your task before you pay for a build'], sources: [3, 4] },
@@ -62,7 +62,7 @@ export const guide: GuideContent = {
         { cells: ['Saudi Arabia', 'Data may leave for a permitted purpose, with safeguards and a risk assessment. A draft from October 2026 would make companies store personal data inside the country', 'Plan for storage in the Kingdom now, so that a new rule does not force a rebuild'], sources: [6] },
         { cells: ['Oman', 'Sending personal data abroad needs the clear consent of the person, and equal protection where it goes', 'Take names out first, or keep the system in Oman'], sources: [7] },
       ],
-      note: 'This is general information and not legal advice. Banks, health care and government have stricter rules of their own. Ask your lawyer.',
+      note: 'This is general information and not legal advice. Banks, health care and government have stricter rules of their own, so ask your lawyer. Where data may not leave, [private AI](private-and-sovereign-ai) can run inside the country.',
     },
     {
       type: 'table', id: 'need', chapter: 'Do you need a consultant?', eyebrow: 'Before you hire anyone', title: 'When you need an AI consultant, and when a tool is enough',
@@ -75,6 +75,7 @@ export const guide: GuideContent = {
         { cells: ['Many ideas, no agreement on which', 'A short plan that ranks them by value and effort', 'Ten small pilots at once'] },
         { cells: ['A group with companies in several countries', 'Start in one country, with its data rules', 'One system for all of them from the first day'] },
       ],
+      note: 'For the second and third rows, read [what an AI agent can do for a business](guide-ai-agents-for-business), and when a chatbot is enough.',
     },
     {
       type: 'calc', id: 'payback', chapter: 'Payback calculator', eyebrow: 'Payback calculator', title: 'When does it pay back? Work it out for one of your tasks', currency: 'AED',
@@ -106,7 +107,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Choosing a consultant', title: 'Eight questions to ask an AI consultant before you sign',
+      type: 'ask', id: 'quote', chapter: 'Questions to ask', eyebrow: 'Choosing a consultant', title: 'What to ask an AI consultant in the Gulf before you sign',
       lead: 'Ask everyone on your list the same questions, us included. The answers show who will do the work, where your data will be and whether you can stop after the first test.',
       items: [
         { q: 'Who will do the work, and in which country?', why: 'The person who sells is often someone else. Ask for names.' },
@@ -120,7 +121,7 @@ export const guide: GuideContent = {
       ],
     },
     {
-      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan your first step with AI: three pages that help you begin', lead: 'The first page shows how we choose a use of AI and what you have at the end. The others explain how AI runs inside your own walls, and how a digital twin project works in the Gulf.',
+      type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Plan your first step with AI: three pages that help you begin', lead: 'If you have many ideas and no order, begin with a strategy. If your data has to stay in the country, start with where the AI can run. For machines and plants, look at digital twins.',
       items: [
         { name: 'AI consulting services', text: 'Our 4 to 6 week AI strategy engagement that ends in an investment decision.', to: 'ai-strategy' },
         { name: 'Private and sovereign AI', text: 'AI that runs where your data has to stay.', to: 'private-and-sovereign-ai' },
@@ -136,6 +137,7 @@ export const guide: GuideContent = {
       { q: 'Can the AI run on our own servers?', a: 'Yes. Open models can run in your own data centre or in a cloud region in the country. They need more hardware and care than a model you rent, so it makes sense when the data may not leave.', link: { label: 'See private and sovereign AI', to: 'private-and-sovereign-ai' } },
       { q: 'How well does AI work in Arabic?', a: 'Formal Arabic works well in the leading models. Dialects, Arabic written in Latin letters and messages that mix Arabic and English go wrong more often. Collect 200 real messages and measure it before you decide.' },
       { q: 'How long until something is in use?', a: 'With one clear task, three to six months from the first talk to daily use is realistic. Legal approval and access to data often take longer than the building, so start with both in the first week.' },
+      { q: 'Can you show a result that was measured?', a: 'Yes. At a components manufacturer in Asia, cameras show staff which moulding press to clean. Defective parts fell from 15% to 11% within six months. Other things may also have changed on the line, so we do not credit every point to the cameras.', link: { label: 'Read the case study', to: 'case-press-monitoring' } },
       { q: 'What does Rokkun charge companies in the Gulf?', a: 'We agree a fixed fee for a set scope, or time and materials, after a first conversation. Travel is charged at cost and agreed before booking.', link: { label: 'See our AI strategy work', to: 'ai-strategy' } },
     ],
   },

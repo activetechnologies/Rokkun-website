@@ -75,7 +75,7 @@ export const guide: GuideContent = {
         { name: 'AI consulting services', text: 'AI strategy consulting and a readiness assessment, in about 4 to 6 weeks.', to: 'ai-strategy' },
         { name: 'Put AI to work', text: 'Building AI and proving it on your own cases.', to: 'put-ai-to-work' },
         { name: 'Run and scale', text: 'Checks, cost control and support after launch.', to: 'run-and-scale' },
-        { name: 'AI implementation cost in India', text: 'Price ranges, monthly costs and a payback calculator.', to: 'guide-ai-implementation-cost-india' },
+        { name: 'AI development cost in India', text: 'Price ranges, monthly costs and a payback calculator.', to: 'guide-ai-implementation-cost-india' },
         { name: 'Case studies', text: 'What we built for others, and what changed.', to: 'case-studies' },
       ],
     },
