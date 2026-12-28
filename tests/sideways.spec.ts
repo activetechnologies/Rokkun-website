@@ -66,8 +66,11 @@ test('a swipe opens the next sheet, trades the startup sheets and brings the nex
 });
 
 const STARTUP = ['ai-engineering', 'cybersecurity-and-ai-security', 'data-engineering', 'devops-and-cloud-engineering', 'forward-deployment-engineering', 'product-and-software-engineering', 'qa-engineering', 'remote-engineering-teams'];
+const INNER = ['/industries', ...['education', 'fintech', 'healthcare', 'hospitality', 'legal', 'manufacturing', 'real-estate', 'recruitment'].map((s) => `/industries/${s}`),
+  '/about/how-we-work', '/about/our-story', '/about/life-at-rokkun', '/about/trust-and-security', '/careers', '/contact',
+  ...['', '/ai-implementation-cost-india', '/ai-for-existing-cctv-cameras', '/software-development-rates', '/digital-twin-cost'].map((s) => `/insights/guides${s}`)];
 /* The sizes of a real phone: Chrome on an iPhone keeps the camera's strip free itself and shows 744 by 340 to 362, Safari the whole width, 402 high when its bars are hidden (Akshay's pictures, 26 Dec 2026). */
-for (const [name, path] of [['homepage', '/'], ['AI strategy', '/ai-transformation/ai-strategy'], ['Prepare your data', '/ai-transformation/prepare-your-data-and-systems'], ['Put AI to work', '/ai-transformation/put-ai-to-work'], ['Run and scale', '/ai-transformation/run-and-scale'], ...STARTUP.map((s) => [s, `/tech-startups/${s}`])]) for (const [width, height] of [[744, 340], [744, 362], [874, 334], [874, 402], [667, 325]]) for (const turned of [false, true]) test(`${name} at ${width} by ${height}${turned ? ', turned while it is open' : ''}: no words overlap, nothing is cut at the edge, all cards are whole`, async ({ browser }) => {
+for (const [name, path] of [['homepage', '/'], ['AI strategy', '/ai-transformation/ai-strategy'], ['Prepare your data', '/ai-transformation/prepare-your-data-and-systems'], ['Put AI to work', '/ai-transformation/put-ai-to-work'], ['Run and scale', '/ai-transformation/run-and-scale'], ...STARTUP.map((s) => [s, `/tech-startups/${s}`]), ...INNER.map((s) => [s, s])]) for (const [width, height] of INNER.includes(path) ? [[744, 340], [874, 334], [667, 325]] : [[744, 340], [744, 362], [874, 334], [874, 402], [667, 325]]) for (const turned of [false, true]) test(`${name} at ${width} by ${height}${turned ? ', turned while it is open' : ''}: no words overlap, nothing is cut at the edge, all cards are whole`, async ({ browser }) => {
   const size = { width, height };
   const context = await browser.newContext({ ...low, viewport: turned ? { width: 402, height: 714 } : size, screen: { width: 402, height: 874 } });
   const page = await context.newPage();
@@ -80,13 +83,14 @@ for (const [name, path] of [['homepage', '/'], ['AI strategy', '/ai-transformati
   /* with movement on, as on a real phone: headlines and parts that come up have come up once the page was read */
   for (let y = 0, end = await page.evaluate(() => document.documentElement.scrollHeight); y < end; y += 200) { await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y); await page.waitForTimeout(80); }
   await page.waitForTimeout(1200);
+  /* the names of a table's columns stay in view while its rows pass under them, so they are left out */
   const found = await page.evaluate(() => {
     const words: { text: string; box: DOMRect; from: Element }[] = [], out: string[] = [];
     for (const section of document.querySelectorAll('main>section:not(#clients)')) {
       const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
         const parent = node.parentElement!;
-        if (!node.textContent!.trim() || parent.closest('.vh,.pk-vh,.figures>.pk-ts,[hidden],[inert],[aria-hidden=true],.pc,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (!node.textContent!.trim() || parent.closest('.vh,.pk-vh,.figures>.pk-ts,[hidden],[inert],[aria-hidden=true],.pc,.gd-t thead,script,style') || !parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
         const range = document.createRange(); range.selectNodeContents(node);
         for (const box of range.getClientRects()) if (box.width > 2) words.push({ text: node.textContent!.trim().slice(0, 30), box, from: parent });
       }

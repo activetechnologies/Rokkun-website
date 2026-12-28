@@ -118,6 +118,7 @@ Read docs/STYLE.md first, and use the shared parts it names. Build and approve t
 ```
 npm run check          # types, ESLint + Stylelint, design rules, build, links, SEO
 npm run test:site      # every page: no script errors, right layout, one h1, no sideways scroll, menus, review tool
+npm run test:sideways  # the pages with a layout of their own on a phone held sideways
 npm run test:spacing   # space around every section on every page, desktop, tablet, phone and short windows (also part of test:standards); on purpose? npm run test:spacing:baseline
 npm run test:a11y      # axe-core, WCAG 2.2 AA, desktop and phone
 npm run test:standards # the 15 style choices measured on every page: sizes, switches, tabs, phone swipes, cut text, column guides; tabs never move the page
