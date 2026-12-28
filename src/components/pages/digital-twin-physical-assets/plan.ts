@@ -220,7 +220,15 @@ export const plan: PagePlan = {
     },
     {
       "kind": "css",
+      "src": "css/pages/digital-twin-physical-assets/studio-asks.css"
+    },
+    {
+      "kind": "css",
       "src": "ds/st-lead.css"
+    },
+    {
+      "kind": "js",
+      "src": "js/pages/digital-twin-physical-assets/asks.js"
     },
     {
       "kind": "js",
