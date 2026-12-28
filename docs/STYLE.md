@@ -79,7 +79,7 @@ White is the default.
 |---|---|---|---|
 | Core section, one at most | sky gradient: `#E6F1FF`, blue `#A9CBFF` from the top right, aqua `#A8E6F2` bottom left, yellow `#FFE7AE` bottom right (`.st-core`) | For tech startups | What we do; Use cases on the industry pages |
 | Quiet section, one at most | flat pale blue `#F1F6FF` | Insights | Why Rokkun with the facts; the self-check or calculator of a guide |
-| Case studies | flat blue `#E4EDFF` from edge to edge, white cards, and the slowly moving arrows (`ds/st-arrows.css`) | on a computer white, without the band and the arrows; on phones and tablets the band with the arrows | the band with the arrows, on every page that has them |
+| Case studies | flat blue `#E4EDFF` from edge to edge, white cards, and the slowly moving arrows (`ds/st-arrows.css`; on a computer they are only a hint, about half as strong as on phones and tablets) | on a computer white, without the band and the arrows; on phones and tablets the band with the arrows | the band with the arrows, on every page that has them |
 | Everything else | white | | |
 
 - At least one white section lies between the core section and the quiet one. The case studies band may stand right beside the quiet section, because it is one step stronger.
