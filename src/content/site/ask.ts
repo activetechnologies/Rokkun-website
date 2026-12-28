@@ -23,7 +23,7 @@ const services: Record<string, Ask> = {
   'digital-twin-physical-assets': { need: 'Digital twin', question: 'Which machine or line is it, and what goes wrong?', example: 'For example: our moulding press stops every few weeks, and we only find out when it happens.' },
   'digital-twin-operations': { need: 'Digital twin', question: 'Which work keeps you waiting?', example: 'For example: we plan the next shift by hand, and one late truck changes everything.' },
   'build-ai-first-software': { need: 'New software', question: 'What do you need built, and who will use it?', example: 'For example: an app for our 200 field engineers that fills in the service report from their notes.' },
-  'modernise-existing-systems': { need: 'Modernise a system', question: 'Which system is it, and what does it hold up?', example: 'For example: our order system is 15 years old, and only one person still dares to change it.' },
+  'modernise-existing-systems': { need: 'Modernise a system', question: 'Which system is it, and what depends on it?', example: 'For example: our order system is 15 years old, and only one person still dares to change it.' },
   'ai-engineering': { need: 'AI', question: 'What are you building, and where is it stuck?', example: 'For example: our AI search works in the demo, but it gives wrong answers on real customer data.' },
   'product-engineering': { need: 'New software', question: 'What are you building, and what do you need next?', example: 'For example: we have a first version with 40 customers and need to rebuild it before we grow.' },
   'data-engineering': { need: 'Data', question: 'Which question can your data not answer yet?', example: 'For example: we cannot see which customers will leave, because usage and billing are in two systems.' },
