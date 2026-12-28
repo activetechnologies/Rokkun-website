@@ -156,10 +156,6 @@ export default function Ai() {
             </li>
           </ul>{" "}
         </div>{" "}
-        <p className="vs5-n rv">
-          <b>{c.ai.yourBusinessIsntBuilding}
-          </b>{" "}{c.ai.oursIs}
-        </p>{" "}
       </div>{" "}
     </section>
   );

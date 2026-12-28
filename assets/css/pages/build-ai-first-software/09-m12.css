@@ -959,8 +959,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .vs5 .xk svg{stroke:#6B7790}
 .vs5 .ck{flex:none;width:16px;height:16px;margin-top:2px;border-radius:2px;background:#E9EFFE}
 .vs5 .ck svg{stroke:#143DB2}
-.vs5-n{margin-top:20px;font:400 15px/1.5 var(--in);color:var(--bd)}
-.vs5-n b{font-weight:500;color:var(--ink)}
 @media (max-width:359px){.vs5-c{grid-template-columns:1fr;gap:8px}.vs5-hd{display:none}}
 
 /* tablet (600-980): phone parts, tablet spacing */
