@@ -207,7 +207,9 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {route.path.startsWith('/tech-startups/') && <Sideways page="startup" />}
       {/^\/industries(\/|$)/.test(route.path) && <Sideways page="industry" />}
       {/^\/(about\/|careers$|contact$)/.test(route.path) && <Sideways page="about" />}
-      {/^\/insights\/guides(\/|$)/.test(route.path) && <Sideways page="guide" />}
+      {/^\/insights\/guides(\/|$)|\/company-in-india$/.test(route.path) && <Sideways page="guide" />}
+      {/^\/insights\/(case-studies|white-papers)(\/|$)/.test(route.path) && <Sideways page="insight" />}
+      {/^\/(digital-twins\/(operations|physical-assets)|ai-first-software\/|ai-transformation\/private)/.test(route.path) && <Sideways page="enterprise" />}
       <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>
