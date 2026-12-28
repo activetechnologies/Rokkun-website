@@ -73,13 +73,14 @@
 
 /* ---------------- Modernise and Twins of machines: four questions as doors. The open one is wide and blue ---------------- */
 #m#m#m :is(.ms6-stk,.wg-stk){--n:92px;position:relative;display:flex!important;gap:8px;height:264px!important;margin:0!important;padding:0!important;overflow:visible!important;container-type:inline-size}
-#m#m#m :is(.ms6-c,.wg-c){position:relative!important;top:auto!important;isolation:isolate;flex:none!important;display:flex;flex-direction:column;box-sizing:border-box;width:var(--n);height:100%;margin:0!important;padding:16px 10px 14px;overflow:hidden;border:0;border-radius:0;background:var(--sw-card);box-shadow:inset 0 0 0 1px var(--sw-line)!important;transform:none!important;transition:width .55s var(--E)}
+#m#m#m .wg-stk{--n:100px}
+#m#m#m :is(.ms6-c,.wg-c){position:relative!important;top:auto!important;isolation:isolate;flex:none!important;display:flex;flex-direction:column;box-sizing:border-box;width:var(--n);height:100%;margin:0!important;padding:16px 8px 12px;overflow:hidden;border:0;border-radius:0;background:var(--sw-card);box-shadow:inset 0 0 0 1px var(--sw-line)!important;transform:none!important;transition:width .55s var(--E)}
 #m#m#m :is(.ms6-c,.wg-c).pick{width:calc(100% - 3*(var(--n) + 8px));padding-inline:20px}
 #m#m#m :is(.ms6-c,.wg-c)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--G);opacity:0;transition:opacity .4s}
 #m#m#m :is(.ms6-c,.wg-c)::after{display:none}
 #m#m#m :is(.ms6-c,.wg-c).pick::before{opacity:1}
 #m#m#m :is(.ms6-c,.wg-c)>*{flex:none}
-#m#m#m :is(.ms6-c,.wg-c)>:is(.ms6-l,.wg-l){margin:auto 0 0!important;font:500 15px/1.25 var(--sg);letter-spacing:-.02em;color:var(--sw-ink)!important}
+#m#m#m :is(.ms6-c,.wg-c)>:is(.ms6-l,.wg-l){margin:auto 0 0!important;font:500 14px/1.25 var(--sg);letter-spacing:-.02em;color:var(--sw-ink)!important}
 #m#m#m .ms6-l b,#m#m#m :is(.ms6-c,.wg-c):not(.pick) :is(h3,.ms6-a,.ms6-r,.ms6-st,.ms6-f,.wg-a,.wg-r,.wg-f){display:none}
 #m#m#m :is(.ms6-c,.wg-c) :is(.ms6-l,.wg-l)::after{content:"";position:absolute;inset:0}
 #m#m#m :is(.ms6-c,.wg-c).pick *{color:#fff!important}

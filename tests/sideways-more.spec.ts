@@ -105,6 +105,21 @@ for (const [width, height, inset] of [[667, 325, 0], [744, 340, 0], [874, 334, 6
   await context.close();
 });
 
+/* "Breakdowns" stood as "Breakdow-ns" on its narrow door (28 Dec 2026) */
+for (const [path, name] of [['/digital-twins/physical-assets', '.wg-l'], ['/ai-first-software/modernise', '.ms6-l']] as const) test(`${path}: no word on a closed door is broken in two`, async ({ browser }) => {
+  const context = await browser.newContext({ ...phone, viewport: { width: 667, height: 325 } }), page = await context.newPage();
+  await open(page, path); await turned(page);
+  for (const door of [0, 1]) {
+    await page.locator(name).nth(door).evaluate((n: HTMLElement) => n.click()); await page.waitForTimeout(700);
+    expect(await page.locator(name).evaluateAll((all) => all.flatMap((l) => {
+      const out: string[] = [], walk = document.createTreeWalker(l, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) for (const word of n.textContent!.matchAll(/[^\s-]+/g)) { const r = document.createRange(); r.setStart(n, word.index); r.setEnd(n, word.index + word[0].length); if (r.getClientRects().length > 1) out.push(word[0]); }
+      return out;
+    }))).toEqual([]);
+  }
+  await context.close();
+});
+
 test('a tap and a swipe open the next entry, one is always open, and another filter starts at its first project', async ({ browser }) => {
   const context = await browser.newContext({ ...phone, viewport: { width: 744, height: 340 } }), page = await context.newPage();
   const finger = await context.newCDPSession(page);
