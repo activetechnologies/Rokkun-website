@@ -114,7 +114,7 @@ export const content = {
       whyRokkun: "Why Rokkun",
       boutiqueDepth: "We own",
       enterpriseDiscipline: "the outcome.",
-      largeEnoughToCarry: "Big enough to own it, small\u00a0enough\u00a0to\u00a0care.",
+      largeEnoughToCarry: "Big enough to deliver, small\u00a0enough\u00a0to\u00a0care.",
       seeHowWeWork: "See how we work",
       theRightProblemFirst: "The latest AI, benchmarked first.",
       weAgreeWhatIs: "We prototype and benchmark emerging technologies, then bring what works into your project.",
