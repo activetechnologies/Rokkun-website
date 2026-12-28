@@ -112,9 +112,9 @@ export const content = {
     },
     why: {
       whyRokkun: "Why Rokkun",
-      boutiqueDepth: "Big enough to own it,",
-      enterpriseDiscipline: "small enough to care.",
-      largeEnoughToCarry: "100+ engineers for business-critical systems, with senior people leading every project.",
+      boutiqueDepth: "We own",
+      enterpriseDiscipline: "the outcome.",
+      largeEnoughToCarry: "Big enough to own it, small enough to care.",
       seeHowWeWork: "See how we work",
       theRightProblemFirst: "We try new technology first.",
       weAgreeWhatIs: "We prototype and benchmark emerging technologies, then bring what works into your project.",
