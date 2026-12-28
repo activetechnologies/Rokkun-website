@@ -1,103 +1,130 @@
-/* Why a twin: the questions, and the records of the machine that answer the chosen one (sections/Asks.tsx, docs/STYLE.md).
-   --pile and --read are the heights of the two parts of the drawing; a record finds its place from --a (share of the pile) and --b (share of the part being read). */
-.wtw{--pile:160px;--mid:48px;--read:186px;--name:140px}
+/* Why a twin, two concepts (sections/Asks.tsx, docs/STYLE.md). The labels "Concept A" and "Concept B" are for the preview only. */
 .wtw :is(p,ul,h3){margin:0;padding:0}
-.wtw-g{padding:32px;background:#fff;box-shadow:var(--ds-c);font:400 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
-.wtw-h{display:flex;justify-content:space-between;gap:16px}
-.wtw .wtw-h{padding-bottom:12px;border-bottom:1px solid var(--ln)}
-.wtw-g b{font-weight:500;color:#172C50}
-.wtw-f{position:relative;height:calc(var(--pile) + var(--mid) + var(--read));margin-top:8px;overflow:clip}
-.wtw .wtw-mid{position:absolute;top:var(--pile);left:0;right:0;padding-top:16px;border-top:1px solid var(--ln);margin-top:8px;font-weight:500;color:#143DB2}
-/* one record: small in the pile, large while the twin reads it */
-.wtw-r{position:absolute;top:-26px;left:0;right:0;display:grid;grid-template-columns:var(--name) minmax(0,1fr);align-items:center;height:52px;transform:translateY(calc(var(--a)*var(--pile) + min(var(--b)*9999px,var(--mid)) + var(--b)*var(--read)))}
-.wtw-r>span{white-space:nowrap}
-.wtw-r svg{grid-area:1/2;width:100%;overflow:visible;fill:none;stroke-width:1.5}
-.wtw-r path{vector-effect:non-scaling-stroke}
-.wtw-s{height:12px;stroke:#B7CCFF}
-.wtw-l{height:52px;opacity:0;stroke:#386AF8}
-.wtw-s .limit,.wtw-s .next{stroke:none}
-.wtw-l path{stroke-width:2}
-.wtw-l .late{stroke:#FFC44D}
-.wtw-l .off{stroke:#B7CCFF}
-.wtw-l .next{stroke-dasharray:5 4}
-.wtw-l .limit{stroke:#FFC44D;stroke-width:1;stroke-dasharray:3 3}
-.wtw-r.on>span{font-weight:500;color:#172C50}
-.wtw-r.on .wtw-s{opacity:0}
-.wtw-r.on .wtw-l{opacity:1}
-/* where the answer is: a line, or the band of the setting that works */
-.wtw-o{position:absolute;top:calc(var(--pile) + var(--mid));bottom:0;left:var(--name);right:0;overflow:clip}
-.wtw-w{grid-area:1/1;opacity:0;visibility:hidden}
-.wtw-w.on{opacity:1;visibility:visible}
-.wtw-o .wtw-w{position:absolute;inset:0}
-.wtw-line{position:absolute;inset:0;border-right:1px solid #143DB2;transform:translateX(calc(var(--x) - 100%))}
-.wtw-band{position:absolute;top:0;bottom:0;left:33.333%;width:33.333%;background:#EAF0FF}
-.wtw-t{display:grid;margin:8px 0 0 var(--name)}
-.wtw-t .wtw-w{display:flex;gap:8px;min-height:55px}
-.wtw-t p{flex:1;min-width:0}
-.wtw-t b{display:block}
-.wtw-t .in b{color:#143DB2}
-.wtw-t .end{flex:none;width:var(--x);text-align:right}
-.wtw-t .start{padding-left:var(--x)}
-/* the words */
-.wtw-q{list-style:none}
-.wtw .wtw-k{font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
-.wtw .wtw-a{margin-top:4px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#172C50}
-.wtw .wtw-by{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:none}
-.wtw-by span{background:var(--ds-a) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ds-e)}
+.wtw .wtw-l{margin-bottom:24px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
+.wtw *+.wtw-l{margin-top:96px}
+.wtw small{font:400 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#3D4C68}
+/* the drawings */
+.wtw-dr{display:block;width:100%;height:96px;overflow:visible;fill:none;stroke-width:2;stroke-linejoin:round}
+.wtw-dr path{vector-effect:non-scaling-stroke}
+.wtw-dr .blue{stroke:#386AF8}
+.wtw-dr .warn{stroke:#FFC44D}
+.wtw-dr .mark{stroke:#143DB2}
+.wtw-dr .fill{fill:#386AF8}
+.wtw-dr .fillPale{fill:#C9D9FF}
+.wtw-dr .fillWarn{fill:#FFC44D}
+.wtw-dr .f1{opacity:.7}
+.wtw-dr .f2{opacity:.45}
+.wtw-dr .f3{opacity:.25}
+.wtw-dr .f4{opacity:.1}
+.wtw .wtw-by{display:inline-flex;gap:8px;align-items:center;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:none}
+.wtw-by span{background:var(--st-line) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ds-e)}
 .wtw-by svg{flex:none;width:16px;height:16px;transition:transform .3s var(--ds-e)}
 @media (hover:hover){.wtw-by:hover span{background-size:100% 1px}
 .wtw-by:hover svg{transform:translateX(4px)}}
+/* A: the sheets */
+.wa:nth-child(1){--t:#EAF0FF}
+.wa:nth-child(2){--t:#DAE5FF}
+.wa:nth-child(3){--t:#C9D9FF}
+.wa:nth-child(4){--t:#B7CCFF}
+.wa button{border:0;background:none;text-align:left;color:#172C50;cursor:pointer}
+.wa h3 span{font:500 20px/1.3 var(--ds-s);letter-spacing:-.02em}
+.wa .wa-k{font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
+.wa .wa-q{font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
+.wa .wa-w{font:500 52px/1.1 var(--ds-s);letter-spacing:-.04em;color:#143DB2}
+.wa .wa-s{font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.wa-d{position:relative}
 @media (min-width:981px){
-.wtw-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-.wtw-d li{border-bottom:1px solid var(--ln)}
-.wtw-d h3{font:500 20px/1.3 var(--ds-s);letter-spacing:-.02em}
-.wtw-d h3 button{display:flex;justify-content:space-between;gap:24px;align-items:baseline;width:100%;padding:24px 0;border:0;background:none;font:inherit;letter-spacing:inherit;text-align:left;color:#172C50;cursor:pointer}
-.wtw-d h3 span{transition:transform .3s var(--ds-e),color .3s}
-.wtw-d h3 small{flex:none;font:400 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
-.wtw-d li.on h3 button{color:#143DB2;cursor:default}
-.wtw-d .wtw-p{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0}
-.wtw-d .wtw-p>div{min-height:0;overflow:clip}
-.wtw-d .wtw-p>div>div{min-height:130px}
-.wtw-d .on>.wtw-p{grid-template-rows:1fr;visibility:visible;opacity:1}}
-@media (min-width:981px) and (hover:hover){.wtw-d li:not(.on) h3 button:hover{color:#143DB2}
-.wtw-d li:not(.on) h3 button:hover span{transform:translateX(6px)}}
-@media (min-width:981px) and (max-width:1180px){.wtw-d{--name:124px;gap:32px}
-.wtw-d .wtw-g{padding:24px}
-.wtw-d .wtw-p>div>div{min-height:154px}}
+.wtw-a{--c:168px;--o:calc(100% - 3*var(--c));position:relative;height:528px;overflow:clip;box-shadow:var(--ds-c)}
+/* every sheet is as wide as the open one and lies over the one before it, so only its place changes */
+.wa{--ow:calc(1080px - 504px);position:absolute;inset:0 auto 0 0;width:var(--ow);background:var(--t);transform:translateX(calc(var(--x)*var(--c) + var(--w)*var(--ow)))}
+.wa h3{position:absolute;inset:0 auto 0 0;width:var(--c)}
+.wa h3 button{display:flex;flex-direction:column;gap:12px;width:100%;height:100%;padding:32px 24px}
+.wa.on h3{opacity:0;visibility:hidden}
+.wa-p{position:absolute;inset:0;background:#fff;opacity:0;visibility:hidden}
+.wa.on .wa-p{opacity:1;visibility:visible}
+.wa-c{display:flex;flex-direction:column;height:100%}
+.wa-t{padding:32px 32px 0}
+.wa .wa-q{margin-top:8px}
+.wa .wa-w{margin-top:24px}
+.wa .wa-s{max-width:440px;margin-top:12px}
+.wa .wtw-by{margin-top:12px}
+.wa-d{margin-top:auto;padding:0 32px 32px}
+.wa-d .wtw-dr{height:168px}
+.wa-d small{position:absolute;right:32px;top:-26px}}
+@media (min-width:981px) and (hover:hover){.wa h3 span{transition:transform .3s var(--ds-e),color .3s}
+.wa:not(.on) h3 button:hover span{color:#143DB2;transform:translateX(6px)}}
+@media (min-width:981px) and (max-width:1160px){.wa{--ow:calc(100vw - 80px - 480px)}
+.wtw-a{--c:160px;width:calc(100vw - 80px);max-width:1080px}}
 @media (max-width:980px){
-.wtw-m{--pile:80px;--mid:36px;--read:123px;--name:124px;background:#fff;box-shadow:var(--ds-c)}
-.wtw-m .wtw-g{padding:0 24px 20px;box-shadow:none}
-/* on a small screen the pile is only seen; a record says its name when it is read */
-.wtw-m .wtw-r:not(.on)>span{opacity:0}
-.wtw-m .wtw-r:not(.on) .wtw-s{grid-column:1/-1}
-.wtw-m .wtw-mid{padding-top:10px}
-.wtw-m .wtw-t .wtw-w{min-height:0}
-.wtw-m .wtw-t .wtw-w:not(.on){display:none}
-.wtw-m .wtw-t{margin-left:0}
-.wtw-m .wtw-t .cols{gap:4px;margin-left:var(--name)}
-.wtw-m .wtw-t .cols b{white-space:nowrap}
-.wtw-m .wtw-t :is(.start,.end){flex:none;width:calc(var(--name)*(1 - var(--n)) + 100%*var(--n));padding:0;text-align:right}
-.wtw-n{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--ln)}
-.wtw-n::-webkit-scrollbar{display:none}
-.wtw-n button{position:relative;flex:1 0 auto;min-height:52px;padding:0 16px;border:0;background:none;font:500 16px/1.2 var(--ds-s);letter-spacing:-.01em;color:#4A5872}
-.wtw-n button::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--ds-a);opacity:0}
-.wtw-n .on{color:#172C50}
-.wtw-n .on::after{opacity:1}
-.wtw-m .wtw-p{display:none;padding:20px 24px}
-.wtw-m .wtw-p.on{display:block}
-.wtw-m h3{margin-bottom:12px;font:500 22px/1.25 var(--ds-s);letter-spacing:-.02em;color:#172C50;text-wrap:balance}}
+.wtw-a{box-shadow:var(--ds-c)}
+.wa{background:var(--t)}
+.wa.on{background:#fff}
+.wa h3 button{display:grid;gap:4px;width:100%;padding:12px 24px}
+.wa.on h3 small{color:#143DB2}
+.wa-p{display:grid;grid-template-rows:0fr;background:#fff;visibility:hidden}
+.wa.on .wa-p{grid-template-rows:1fr;visibility:visible}
+.wa-c{min-height:0;overflow:clip}
+.wa-t{padding:4px 24px 0}
+.wa :is(.wa-k,.wa-q){display:none}
+.wa .wa-w{font-size:40px}
+.wa .wa-s{margin-top:8px}
+.wa .wtw-by{min-height:44px;margin-top:0}
+.wa-d{padding:8px 24px 20px}
+.wtw .wtw-l{font-size:22px}
+.wa-d .wtw-dr{height:88px}
+.wa-d small{display:none}}
+/* B: one switch, four cells */
+.wtw-b{background:#fff;box-shadow:var(--ds-c)}
+.wb-n{position:relative;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ln)}
+.wb-n button{position:relative;padding:28px 24px;border:0;background:none;font:500 36px/1.15 var(--ds-s);letter-spacing:-.04em;text-align:left;color:#4A5872;cursor:pointer}
+.wb-n button+button{border-left:1px solid var(--ln)}
+.wb-n .on{color:#172C50}
+.wtw-b.twin .wb-n .on{color:#143DB2}
+.wb-n::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ds-a);clip-path:inset(0 50% 0 0)}
+.twin .wb-n::after{clip-path:inset(0 0 0 50%)}
+.wb-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none}
+.wb-g li{padding:32px 24px}
+.wb-g li+li{border-left:1px solid var(--ln)}
+.wb-g h3{font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
+.wb-v{display:grid;overflow:clip;overflow-clip-margin:2px}
+.wb-s{grid-area:1/1;padding-top:24px;opacity:0;visibility:hidden}
+.wb-s.on{opacity:1;visibility:visible}
+.wtw .wb-h{margin-top:28px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
+.wtw .wb-x{margin-top:12px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+@media (hover:hover){.wb-n button:not(.on):hover{background:#F1F6FF;color:#143DB2}}
+@media (max-width:980px){
+.wb-n button{padding:16px;font-size:20px;letter-spacing:-.02em}
+.wb-g{grid-template-columns:1fr 1fr}
+.wb-g li{padding:24px}
+.wb-g li:nth-child(3){border-left:0}
+.wb-g li:nth-child(n+3){border-top:1px solid var(--ln)}
+.wtw .wb-h{font-size:22px}}
+@media (max-width:640px){
+.wb-g{grid-template-columns:1fr}
+.wb-g li{padding:12px 20px}
+.wb-g li+li{border-left:0;border-top:1px solid var(--ln)}
+.wb-s{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 20px;padding-top:0}
+.wb-s .wtw-dr{grid-area:1/2;height:48px;margin-top:4px}
+.wtw .wb-h{margin-top:0;font-size:20px}
+.wtw .wb-x{grid-column:1/-1;margin-top:4px}
+.wb-n button{padding:12px 20px}}
 @media (prefers-reduced-motion:no-preference){
-.wtw-r{transition:transform .85s var(--ds-e)}
-.wtw-r :is(span,svg){transition:opacity .3s,color .3s}
-.wtw-d .wtw-p{transition:grid-template-rows .56s cubic-bezier(.25,.2,.15,1),opacity .3s,visibility .56s}
-.wtw-m .wtw-p.on{animation:wtw-in .5s var(--ds-e)}
-.wtw-t .wtw-w.on{animation:wtw-in .5s var(--ds-e) .9s backwards}
-.wtw-band{transition:none}
-.wtw-w.on .wtw-band{animation:wtw-in .5s var(--ds-e) .7s backwards}
-.wtw-w.on .wtw-line{animation:wtw-line 1.1s var(--ds-e) .35s backwards}
-.wtw-r.on .wtw-l{animation:wtw-draw 1.1s var(--ds-e) .35s backwards}
-.wtw:not(.seen) :is(.wtw-l,.wtw-line,.wtw-band,.wtw-t .wtw-w){animation-play-state:paused!important}}
-@keyframes wtw-draw{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px 0 -4px 0)}}
-@keyframes wtw-line{from{transform:translateX(-100%)}}
-@keyframes wtw-in{from{opacity:0}}
-html.v-m body #signs .wtw-m+.dst{margin-top:40px}
+.wa{transition:transform .85s var(--ds-e)}
+.wa-p{transition:opacity .5s,visibility .5s}
+.wa h3{transition:opacity .3s .3s,visibility 0s .3s}
+.wa.on h3{transition:none}
+.wa.on .wa-t>*{animation:wtw-up .85s var(--ds-e) .15s backwards}
+.wa.on .wa-t>.wa-w{animation-delay:.25s}
+.wa.on .wa-t>.wa-w~*{animation-delay:.35s}
+.wa.on .wtw-dr{animation:wtw-draw 1.1s var(--ds-e) .35s backwards}
+.wb-n::after{transition:clip-path .5s var(--ds-e)}
+.wb-n button{transition:color .3s,background-color .3s}
+.wb-s{transform:translateY(24px);transition:opacity .2s,visibility 0s .2s,transform 0s .2s}
+.wb-s.on{transform:none;transition:opacity .5s calc(var(--i)*.09s + .15s),transform .85s var(--ds-e) calc(var(--i)*.09s + .15s)}
+.wb-s:not(.on){transition-delay:calc(var(--i)*.09s)}
+.twin .wb-s.on .wtw-dr{animation:wtw-draw 1.1s var(--ds-e) calc(var(--i)*.09s + .25s) backwards}}
+@media (prefers-reduced-motion:no-preference) and (max-width:980px){.wa-p{transition:grid-template-rows .56s cubic-bezier(.25,.2,.15,1),visibility .56s}
+.wa h3{transition:none}}
+@keyframes wtw-draw{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px -4px -4px 0)}}
+@keyframes wtw-up{from{opacity:0;transform:translateY(20px)}}
+html.v-m body #signs .wtw+.dst{margin-top:40px}

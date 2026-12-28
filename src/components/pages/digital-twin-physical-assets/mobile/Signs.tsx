@@ -16,7 +16,7 @@ export default function Signs() {
           <p className="ld rv st-lead">{c.signs.everyPLCMeterAnd}
           </p>
         </div>{" "}
-        <Asks v="m" />{" "}
+        <Asks />{" "}
         <div className="dst rv">
           <div>
             <b>

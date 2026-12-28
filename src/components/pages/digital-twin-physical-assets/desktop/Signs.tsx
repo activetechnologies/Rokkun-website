@@ -19,7 +19,7 @@ export default function Signs() {
           <p className="st-lead" data-rv="">{c.signs.everyPLCMeterAnd}
           </p>
         </div>{" "}
-        <Asks v="d" />{" "}
+        <Asks />{" "}
         <div className="rk-stats dts" data-rv="">
           <div className="rk-cell">
             <b>

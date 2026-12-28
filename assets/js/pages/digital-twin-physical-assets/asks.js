@@ -1,34 +1,16 @@
-/* Why a twin: choosing a question brings its records out of the pile (src/components/pages/digital-twin-physical-assets/sections/Asks.tsx).
-   The idea of a chosen path that lights up and a line that stops at a reading comes from Agent Relay and Activity Ribbon of React Bits; no code of theirs is used.
-   Computer: a click, or the arrow keys left and right. Phone and tablet: a tap, or the sideways swipe of ds/st-fold.js. */
-document.querySelectorAll('.wtw').forEach((box) => {
-  const calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const all = (q) => [...box.querySelectorAll(q)];
-  const asks = all('[data-wtw]'), buttons = asks.map((a) => (a.matches('button') ? a : a.querySelector('button')));
-  const panels = all('.wtw-p'), rows = all('.wtw-r').map((el) => ({ el, at: JSON.parse(el.dataset.at) })), layers = [all('.wtw-o>.wtw-w'), all('.wtw-t>.wtw-w')];
-  const tabs = box.classList.contains('wtw-m');
-  const open = (k) => {
-    asks.forEach((a, i) => {
-      a.classList.toggle('on', i === k);
-      panels[i].classList.toggle('on', i === k);
-      buttons[i].setAttribute(tabs ? 'aria-selected' : 'aria-expanded', String(i === k));
-      if (tabs) buttons[i].tabIndex = i === k ? 0 : -1;
-      layers.forEach((l) => l[i].classList.toggle('on', i === k));
-    });
-    rows.forEach(({ el, at }) => {
-      // a name fades while its record changes places, so that names never pass over each other
-      if (!calm.matches && el.classList.contains('on') !== (at[k][0] === 1)) el.firstElementChild.animate({ opacity: [1, 0, 0, 1], offset: [0, 0.1, 0.55, 1] }, 700);
-      el.style.setProperty('--a', at[k][0]);
-      el.style.setProperty('--b', at[k][1]);
-      el.classList.toggle('on', at[k][0] === 1);
-    });
-    if (tabs) {
-      const list = buttons[k].parentElement;
-      list.scrollTo({ left: buttons[k].offsetLeft - (list.clientWidth - buttons[k].offsetWidth) / 2, behavior: calm.matches ? 'instant' : 'smooth' });
-    }
-  };
+/* Why a twin, two concepts (src/components/pages/digital-twin-physical-assets/sections/Asks.tsx). Ideas from React Bits, no code of theirs:
+   A from Accordion Gallery (panels that open), B from Squish Switch and Rubber Segment (one switch, a thumb that glides). */
+document.querySelectorAll('[data-sheets]').forEach((box) => {
+  const sheets = [...box.children], buttons = sheets.map((s) => s.querySelector('button'));
+  const open = (k) => sheets.forEach((s, i) => {
+    s.classList.toggle('on', i === k);
+    // a sheet stands behind i closed ones, or behind the open one and the closed ones before it
+    s.style.setProperty('--x', i > k ? i - 1 : i);
+    s.style.setProperty('--w', i > k ? 1 : 0);
+    buttons[i].setAttribute('aria-expanded', String(i === k));
+  });
   buttons.forEach((b, i) => {
-    b.addEventListener('click', () => { if (!asks[i].classList.contains('on')) open(i); });
+    b.addEventListener('click', () => open(i));
     b.addEventListener('keydown', (e) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!step) return;
@@ -37,15 +19,16 @@ document.querySelectorAll('.wtw').forEach((box) => {
       buttons[k].focus({ preventScroll: true });
     });
   });
-  // "Answered by Predict" opens that job in the section it leads to
-  all('.wtw-by').forEach((a) => a.addEventListener('click', () => {
-    const job = a.dataset.job, tab = [...document.querySelectorAll('#twin [role=tab]')].find((t) => t.offsetWidth && t.textContent.includes(job));
+  box.querySelectorAll('.wtw-by').forEach((a) => a.addEventListener('click', () => {
+    const tab = [...document.querySelectorAll('#twin [role=tab]')].find((t) => t.offsetWidth && t.textContent.includes(a.dataset.job));
     if (tab) tab.click();
   }));
-  // the first answer plays once, when the drawing is seen
-  new IntersectionObserver((seen, eye) => {
-    if (!seen.some((e) => e.isIntersecting)) return;
-    box.classList.add('seen');
-    eye.disconnect();
-  }, { threshold: 0.35 }).observe(box.querySelector('.wtw-g'));
+});
+document.querySelectorAll('[data-turn]').forEach((box) => {
+  const buttons = [...box.querySelectorAll('.wb-n button')];
+  buttons.forEach((b, k) => b.addEventListener('click', () => {
+    box.classList.toggle('twin', k === 1);
+    buttons.forEach((x, i) => { x.classList.toggle('on', i === k); x.setAttribute('aria-pressed', String(i === k)); });
+    box.querySelectorAll('.wb-v').forEach((v) => [...v.children].forEach((s, i) => { s.classList.toggle('on', i === k); s.setAttribute('aria-hidden', String(i !== k)); }));
+  }));
 });
