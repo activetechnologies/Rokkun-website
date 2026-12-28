@@ -80,10 +80,6 @@ export default function Ai() {
             </span>
           </div>{" "}
         </div>{" "}
-        <p className="qpull" data-rv="" data-in="">{c.ai.yourBusinessIsntBuilding}{" "}
-          <span>{c.ai.oursIs}
-          </span>
-        </p>{" "}
       </div>{" "}
     </section>
   );
