@@ -136,7 +136,7 @@ export const content = {
       caseStudies: "Case studies",
       whatChanged: "Results our clients",
       afterWeShipped: "can measure.",
-      realSystemsJudgedBy: "In manufacturing, financial services and recruitment.",
+      realSystemsJudgedBy: "Selected work across industries, with the numbers to prove it.",
       seeAllCaseStudies: "See all case studies",
       manufacturing: "Manufacturing",
       pressesThatShowStaff: "Spot contamination before it spoils parts.",
