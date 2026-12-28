@@ -68,6 +68,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
 | `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |
 | `.claude/skills/homepage-audit/`, `.claude/skills/copy-editing/` | Two copy reviewers from GitHub (MIT), added 26 Dec 2026 at Akshay's request. For reviewing words only. Never invent facts to fill a gap they find, and keep the design rules in docs/STYLE.md |
+| `.claude/skills/react-bits/` | The guide of React Bits (MIT + Commons Clause), a library of animated React components, from its GitHub at `7b3b7c2`, added 28 Dec 2026 at Akshay's request. A source of ideas for movement: no React runs on our pages, so an effect is rebuilt in plain CSS or script, and docs/STYLE.md wins. The library itself is not in this repo. The note at the top of `SKILL.md` is ours: keep it when updating |
 | `source/approved-pages/` | Snapshots of the pages as they were on 21 Dec 2026, in the design before this one. A record only: never design from them |
 
 ## How a page works
