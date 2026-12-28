@@ -71,7 +71,7 @@ What each part must look like and do is in STYLE.md; here is only which file doe
 
 **Headlines, lines and sizes.** `ds/st-sep.css` draws the dashed line above every section, so a new section needs nothing; the homepage draws the same line in `homepage/02-home.css`.
 `ds/st-fit.css` holds the sizes that make a section fit one screen: sizes only, never a colour, because the dark theme does not read it. `ds/st-size.css` evens out the font sizes of the older pages.
-`text-wrap: pretty` in `ds/st-theme.css` fills the second line of a text. `ds/st-list.js` keeps the names of a list beside a picture and opens one part.
+`text-wrap: pretty` in `ds/st-theme.css` keeps a single word off the last line of a text, on every screen. `ds/st-list.js` keeps the names of a list beside a picture and opens one part.
 
 **Choices.** The next button is `.st-nx` in `ds/st-theme.css`. Phases: `ds/st-phases.css` and `.js`; a link with `data-ph="2"` opens the third phase. Picker: `ds/st-picker.css` and `.js`. Page numbers: `ds/st-pages.css` and `.js`.
 The mark under an open tab is as wide as the whole row and cut with `clip-path`, because a narrow mark that is moved steps out by part of a pixel (`tests/edges.spec.ts`).

@@ -304,6 +304,8 @@ details>div{padding:0 14px 20px}}
 .B .hero h1{font-size:clamp(44px,min(6.6vw,10.4vh),92px);letter-spacing:-.03em;margin:0 0 clamp(24px,4.4vh,48px)}
 .hrow{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:40px;align-items:end;padding-top:28px;border-top:1px solid rgba(255,255,255,.28)}
 .B .rate{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;margin:0}
+/* the ribs are brightest behind the rating: a light deep blue veil from the bottom edge keeps its white words at 4.5:1 or more */
+.B .hero::after{content:"";position:absolute;inset:auto 0 0;z-index:-1;height:50%;background:linear-gradient(to top,rgba(22,47,122,.32),rgba(22,47,122,.28) 45%,rgba(22,47,122,0));pointer-events:none}
 .rate .r1{font:500 24px/1 var(--sg)}
 .B .rate .r1 b{font:600 24px/1 var(--sg)}
 .rate .st{margin-left:6px;font-size:20px;letter-spacing:2px}
