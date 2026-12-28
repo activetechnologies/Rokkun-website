@@ -16,7 +16,7 @@ for (const [width, tall] of [[320, 640], [390, 844], [430, 932]] as const) {
     await expect(open.locator('h3')).toHaveText('Prove the value of AI.');
     await expect(steps.nth(2)).toHaveAttribute('aria-current', 'true');
     await page.locator('.mwx').click();
-    await expect(open.locator('h3')).toHaveText('Scale the impact.');
+    await expect(open.locator('h3')).toHaveText('Roll it out, team by team.');
     await expect(page.locator('.mwx')).toContainText('Back to Measure');
 
     for (const k of [2, 1, 0]) {
@@ -30,7 +30,7 @@ for (const [width, tall] of [[320, 640], [390, 844], [430, 932]] as const) {
     const tabs = page.locator('#work .pg'), story = page.locator('#work .fr');
     expect((await tabs.boundingBox())!.y).toBeLessThan((await story.boundingBox())!.y);
     await tabs.locator('button').nth(1).click();
-    await expect(page.locator('#work .se.vis h3')).toHaveText('From rented CRM to owned technology.');
+    await expect(page.locator('#work .se.vis h3')).toHaveText('The whole debt case on one screen.');
     await expect(page.locator('#work .se.vis')).toHaveCount(1);
 
     expect(await height(page), 'nothing below a choice may move').toBe(start);
