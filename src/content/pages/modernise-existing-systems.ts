@@ -130,7 +130,7 @@ export const content = {
       whatsStillNeeded: "What's still needed moves across; the rest is archived",
       youEndUpWithOne: "You end up with one system to run, and lower running cost",
       fourOptions: "Four options",
-      notEveryOldSystem: "We recommend the smallest change that fixes the problem.",
+      notEveryOldSystem: "Know which systems to keep, modernise, replace or retire.",
       weLookAtEach: "We look at each system in turn. Some only need a secure connection, so your budget goes to the ones that hold you back.",
       fourModernisationOptions: "Four modernisation options",
       leaveTheSystemAs: "Leave the system as it is and add secure APIs, so AI and other systems can use it.",
