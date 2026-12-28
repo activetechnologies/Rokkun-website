@@ -434,7 +434,7 @@ The page never moves sideways. Two-finger zoom stays on, because people with wea
 
 ## Phones held sideways
 
-A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage, the MOVE pages and the For tech startups pages have a layout of their own there; the other pages follow.
+A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage, the MOVE pages, the For tech startups pages, the industry pages, About, Careers, Contact and the guides have a layout of their own there; the other pages follow.
 
 - **Files of its own, never the main ones.** No other file gets a rule for this screen, and these never change another one. Which file does what: [THEME-FILES.md](THEME-FILES.md).
 - **The upright phone page is the model,** with its pictures, swipes and movement. What a section can do upright, it can do sideways.
@@ -465,6 +465,20 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - Technologies: ten small tiles at most, five in a row; each opens its sheet.
   - Rows that open upright (attacks, what breaks, requests, legacy work): the names on the left, the chosen answer on the right, one always open.
   - A product in layers, the hours of a day, a cloud bill, a map of customers: the whole drawing is seen at once, its choices beside or above it.
+- **The parts of the industry pages:**
+  - Who we work with: the teams as a large headline, the chosen one's day today pointing into the blue answer.
+  - Use cases: the kinds on top, all cases of the kind as open tiles. What we build: as on the For tech startups pages.
+  - The inbox: messages on the left, the open one on the right. The systems we connect: a map with three systems on each side of Rokkun.
+  - MOVE: four letters over four columns, all open; a switch changes the example. Where to start: a pile of cards with the drawing beside the words.
+  - All industries: eight tiles, four in a row. Startup or enterprise: tabs, a blue answer, the links beside it.
+- **The parts of About, Careers and Contact:**
+  - How we work: a pile of cards; the word MOVE beside the open step; four names on top; the dial beside the meeting; pairs of people in rows; checks beside what each one does; five bars beside their words.
+  - Our story: a receipt beside the figures; the curve beside its words; the layers beside the chapter, where a tap on a layer goes to its chapter; people in one row; six beliefs open in two rows; two cards; two seals beside the laws.
+  - Life at Rokkun: the wheel of names; the days of a week; one wall of photos; six tiles.
+  - Trust and security: six stops on one line; standards under three tabs; the questionnaire as names and answers; the documents to tick beside the request.
+  - Careers: roles in two columns; three names of benefits over one card; the hiring steps on a line; the slider beside what you will have done.
+  - Contact: the two questions of the form beside each other; the map beside the chosen office.
+- **The guides:** the banner has its answer on the left, the button and who wrote it on the right. A calculator or a checklist has its blue answer beside it, and that answer stays in view while the list scrolls. Prices are low rows with their bar. Steps stand on one line. A table, a price list or a list of questions is there to be read, so it may be longer than a screen; a table then keeps the names of its columns in view. The list of guides stands three across, its four filters in one row.
 - **A headline never stands in a narrow column.** It takes two lines at most.
 - **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
 - **The side is 20px,** or the camera's edge when the page runs under it. The strip beside the camera takes the colour of the section in view.
