@@ -90,7 +90,8 @@ for (const [width, height, inset] of [[667, 325, 0], [744, 340, 0], [874, 334, 6
       if (document.documentElement.scrollWidth > innerWidth) out.push('the page moves sideways');
       if (button && button.getBoundingClientRect().bottom + scrollY > innerHeight) out.push('the button is out of view');
       const facts = document.querySelector('.ks-id'); if (facts && facts.getBoundingClientRect().bottom + scrollY > innerHeight) out.push('the facts are out of view');
-      const within = (e: Element, box: Element) => { const range = document.createRange(); range.selectNodeContents(e); const a = range.getBoundingClientRect(), b = box.getBoundingClientRect(); return a.top >= b.top - 1 && a.bottom <= b.bottom + 1 && a.right <= b.right + 1; };
+      const within = (e: Element, box: Element) => { const range = document.createRange(); range.selectNodeContents(e); const a = range.getBoundingClientRect(), b = box.getBoundingClientRect(); return !a.width || a.top >= b.top - 1 && a.bottom <= b.bottom + 1 && a.right <= b.right + 1; };
+      for (const c of document.querySelectorAll('.ks-g .ks-c')) for (const e of c.querySelectorAll('.ks-b>*')) if (!within(e, c)) out.push(`cut in the list: ${e.textContent!.slice(0, 30)}`);
       const list = document.querySelector('.ks-rows');
       if (list) for (const name of list.querySelectorAll('button')) {
         name.click(); await new Promise((r) => setTimeout(r, 60));

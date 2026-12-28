@@ -192,16 +192,16 @@
 #main#main#main .ks-now p{font-size:17px}
 #main#main#main .ks-g{display:flex;gap:16px;margin:12px 0 0;padding:4px var(--side) 28px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none}
 #main#main#main .ks-g::-webkit-scrollbar{display:none}
-#main#main#main .ks-g .ks-c{flex:0 0 calc(100% - 40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;align-items:stretch;height:264px;background:var(--sw-card);box-shadow:var(--lift);scroll-snap-align:start}
+#main#main#main .ks-g .ks-c{flex:0 0 calc(100% - 40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr);gap:0;align-items:stretch;height:264px;background:var(--sw-card);box-shadow:var(--lift);scroll-snap-align:start}
 #main#main#main .ks-g .flip .ks-pic{order:0}
 #main#main#main .ks-g .ks-pic{height:100%}
-#main#main#main .ks-g .ks-b{min-width:0;padding:14px 20px 10px}
+#main#main#main .ks-g .ks-b{min-width:0;padding:8px 20px}
 #main#main#main .ks-g h3{margin:4px 0;font-size:20px}
 #main#main#main .ks-g .ks-b p:not(.ks-m){font-size:14px;line-height:1.35}
-#main#main#main .ks-r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;margin-top:8px;padding:6px 0}
+#main#main#main .ks-r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;margin-top:4px;padding:4px 0}
 #main#main#main .ks-r b{margin:0;font-size:22px}
 #main#main#main .ks-r p{font-size:13px!important}
-#main#main#main .ks-e{margin:0;padding:6px 0;border-bottom:0}
+#main#main#main .ks-e{margin:0;padding:4px 0;border-bottom:0}
 #main#main#main .ks-e small{display:none}
 #main#main#main .ks-e ul{gap:4px}
 #main#main#main .ks-e li{padding:4px 8px;font-size:12px}
