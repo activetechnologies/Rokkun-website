@@ -68,6 +68,7 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
 | `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |
 | `.claude/skills/homepage-audit/`, `.claude/skills/copy-editing/` | Two copy reviewers from GitHub (MIT), added 26 Dec 2026 at Akshay's request. For reviewing words only. Never invent facts to fill a gap they find, and keep the design rules in docs/STYLE.md |
+| `.claude/skills/impeccable/`, `.claude/skills/design-taste-frontend/` | Impeccable 4.13.21 (Apache 2.0) and Taste Skill 2.6.0 (MIT), two design helpers from GitHub, added 28 Dec 2026 at Akshay's request. A second opinion only: docs/STYLE.md wins, and neither may add rules of its own (no `PRODUCT.md` or `DESIGN.md`). The note at the top of each `SKILL.md` is ours: keep it when updating. No hooks are installed. Settings: `.impeccable/config.json` |
 | `source/approved-pages/` | Snapshots of the pages as they were on 21 Dec 2026, in the design before this one. A record only: never design from them |
 
 ## How a page works
