@@ -44,7 +44,7 @@ for (const { name, width, height, sizes, banner } of SCREENS) {
 
 /** The large items: the white paper, a figure in a guide, the next story. */
 const LARGE = '.stp-t > b, .gd-stats dt, .ks-door-b > h3';
-const NAMES = '.stb-c > h4, .rkc-b > h3, .rkh-v h3, .fk h4, .ks-tech dt, .gd-by h3, .gd-rng b';
+const NAMES = '.stb-c > h4, .rkc-b > h3, .rkh-v h3, .fk h4, .ks-tech dt, .gd-by h3, .gd-rng b, #rokkun .rcp-i > li b, #rokkun .trk-h > b';
 const PHONE: typeof DESKTOP = [['a name on a card', NAMES, 22], ['a large item', LARGE, 28]];
 
 /** What stands on a computer: the elements of one job, and their size. */
