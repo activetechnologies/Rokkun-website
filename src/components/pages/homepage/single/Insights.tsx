@@ -19,20 +19,12 @@ export default function Insights() {
         <div className="st-side">
           <p className="lead st-lead">{c.insights.shortPapersOnWhat}
           </p>
-          <div className="lk-row">
-            <a className="lk" href={href('white-papers')}>
-              <span>{c.insights.allWhitePapers}
-              </span>
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-            <a className="lk" href={href('guides')}>
-              <span>{c.insights.allGuides}
-              </span>
-              <b aria-hidden="true">{"→"}
-              </b>
-            </a>
-          </div>
+          <a className="lk" href={href('white-papers')}>
+            <span>{c.insights.allWhitePapers}
+            </span>
+            <b aria-hidden="true">{"→"}
+            </b>
+          </a>
         </div>
       </div>{" "}
       <div className="inp">

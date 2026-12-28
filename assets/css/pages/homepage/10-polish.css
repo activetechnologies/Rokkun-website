@@ -73,5 +73,3 @@ html .B .sx{--gaps:12px}
 html .B .csh{--gaps:-8px}
 html .B .ins .top{--gaps:48px}
 html .B .st-side a.lk{margin-top:16px}}
-/* Insights: two links side by side under the lead line */
-.st-side .lk-row{display:flex;flex-wrap:wrap;column-gap:28px}

@@ -7,9 +7,12 @@
 .wyl li:first-child{padding-top:0}
 .wyl li:last-child{padding-bottom:0}
 .wyl li+li::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ln);transform-origin:0 50%;transition:transform 1s var(--E) calc(var(--n)*.12s)}
+/* the reason being read is blue */
 .B .wyl h3{margin:0;font:500 24px/1.25 var(--sg);letter-spacing:-.035em;color:var(--ink);transition:color .4s}
 .B .wyl p{margin:8px 0 0;max-width:none;font:400 16px/1.5 Inter,Arial,sans-serif;color:var(--body);text-wrap:pretty;transition:color .4s}
 .wyl h3 span{display:inline-block}
+.wyl .now h3{color:#143DB2}
+.B .wyl .now p{color:var(--ink)}
 .wyl li>*{transition:color .4s,opacity .7s calc(var(--n)*.12s + .1s),transform .9s var(--E) calc(var(--n)*.12s + .1s)!important}
 .wyl.wait li>*{opacity:0;transform:translateY(22px)}
 .wyl.wait li::after{transform:scaleX(0)}
