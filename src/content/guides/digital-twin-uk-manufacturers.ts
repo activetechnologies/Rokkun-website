@@ -95,6 +95,7 @@ export const guide: GuideContent = {
         { cells: ['Names in the data', 'Operator names and logins are personal data. Remove them, or use a transfer contract approved under UK data protection law before anyone abroad can see them.'] },
         { cells: ['Ownership', 'Your data stays yours. The twin is licensed to you.'] },
       ],
+      note: 'For AI outside the plant, such as orders or customer questions, see what an [AI consultancy in the UK](guide-ai-consultancy-uk) costs.',
     },
     {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'Two more guides: the data you have, and the cost in detail', lead: 'Check your machine data before you ask for quotes, because it decides how many sensors you pay for. Then compare each line of a quote with the prices in the cost guide.',
