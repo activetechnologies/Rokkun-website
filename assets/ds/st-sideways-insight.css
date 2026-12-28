@@ -36,10 +36,11 @@
 #main#main#main .ks-txt-o{font-size:18px;line-height:1.35}
 #main#main#main .ks-txt-i{grid-area:2/1;padding:12px 0 0;border-top:1px solid var(--sw-line);font-size:14px;line-height:1.4}
 #main#main#main .ks-rows{position:relative;grid-area:1/2/3/3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:68px;height:264px;border:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main :is(.ks-rows,.ks-play){touch-action:pan-y pinch-zoom}
 #main#main#main .ks-rows li{border:0;border-bottom:1px solid var(--sw-line)}
 #main#main#main .ks-rows li+li{border-left:1px solid var(--sw-line)}
 #main#main#main .ks-rows h3{height:100%}
-#main#main#main .ks-rows button{height:100%;min-height:0;padding:0 12px;font-size:14px;line-height:1.2;color:var(--sw-ink)}
+#main#main#main .ks-rows button{height:100%;min-height:0;padding:0 8px;font-size:14px;line-height:1.2;color:var(--sw-ink)}
 #main#main#main .ks-rows button i{display:none}
 #main#main#main .ks-rows .on button{background:var(--G);color:#fff}
 #main#main#main .ks-rows li>div{position:absolute;inset:69px 0 0;display:none;visibility:visible;padding:12px 16px}
@@ -143,7 +144,7 @@
 #main#main#main .ks-offers b{font-size:18px}
 #main#main#main .ks-offers a span{font-size:14px;line-height:1.35}
 #main#main#main .ks-offers a small{margin:0}
-#main#main#main .ks-tech>div{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;padding:10px 0}
+#main#main#main .ks-tech>div{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;padding:8px 0}
 #main#main#main .ks-tech dt{font-size:18px}
 #main#main#main .ks-tech small{margin:0;font-size:13px}
 #main#main#main .ks-tech ul{gap:6px}
@@ -203,7 +204,7 @@
 #main#main#main .ks-e{margin:0;padding:6px 0;border-bottom:0}
 #main#main#main .ks-e small{display:none}
 #main#main#main .ks-e ul{gap:4px}
-#main#main#main .ks-e li{padding:3px 8px;font-size:12px}
+#main#main#main .ks-e li{padding:4px 8px;font-size:12px}
 #main#main#main .ks-b>.ks-l{margin-top:auto;font-size:15px}
 #main#main#main .ks-pages .st-pages{flex-direction:row;align-items:center;margin-top:0}
 #main#main#main .st-pages .st-pages-n{padding:0 16px;white-space:nowrap}
@@ -214,6 +215,7 @@
 #main#main#main .wp-stand h1{margin-top:12px;font-size:clamp(44px,15vh,60px);line-height:1.02}
 /* the latest paper beside its short version */
 #main#main#main .wp-wall{gap:24px 20px}
+#main#main#main .wp-m h2{font-size:28px}
 #main#main#main .wp-new{grid-template-columns:184px minmax(0,1fr);gap:0 32px;padding-bottom:32px}
 #main#main#main .wp-more{grid-column:2}
 #main#main#main .wp-more .eb{margin:0 0 8px}
@@ -246,5 +248,8 @@
 #main#main#main .ks-rows li>div p{font-size:14px}
 #main#main#main .ks-txt-o{font-size:17px}
 #main#main#main .ks-steps b{font-size:16px}
+#main#main#main .ks-tech>div{padding:6px 0}
 #main#main#main .ks-g h3{font-size:18px}
-#main#main#main .ks-g .ks-b{padding-inline:16px}}
+#main#main#main .ks-g .ks-b{padding:8px 16px}
+#main#main#main .ks-g .ks-b p:not(.ks-m){font-size:13px}
+#main#main#main .ks-r{margin-top:4px;padding:4px 0}}
