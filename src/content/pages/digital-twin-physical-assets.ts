@@ -39,7 +39,7 @@ export const content = {
       oneMachineOneMonth: "Machine 3, one month",
       limit: "Limit",
       dragTheDay: "Drag the day",
-      changed: "Bearing changed",
+      changed: "New bearing",
       stopped: "Stopped",
       allRun: "All machines run.",
       nothingToDo: "There is nothing to do.",
