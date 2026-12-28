@@ -1,130 +1,79 @@
-/* Why a twin, two concepts (sections/Asks.tsx, docs/STYLE.md). The labels "Concept A" and "Concept B" are for the preview only. */
+/* Why a twin, without and with a twin in two looks (sections/Asks.tsx, docs/STYLE.md). The labels "Look 1" and "Look 2" are for the preview only. */
 .wtw :is(p,ul,h3){margin:0;padding:0}
-.wtw .wtw-l{margin-bottom:24px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
-.wtw *+.wtw-l{margin-top:96px}
-.wtw small{font:400 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#3D4C68}
-/* the drawings */
-.wtw-dr{display:block;width:100%;height:96px;overflow:visible;fill:none;stroke-width:2;stroke-linejoin:round}
-.wtw-dr path{vector-effect:non-scaling-stroke}
-.wtw-dr .blue{stroke:#386AF8}
-.wtw-dr .warn{stroke:#FFC44D}
-.wtw-dr .mark{stroke:#143DB2}
-.wtw-dr .fill{fill:#386AF8}
-.wtw-dr .fillPale{fill:#C9D9FF}
-.wtw-dr .fillWarn{fill:#FFC44D}
-.wtw-dr .f1{opacity:.7}
-.wtw-dr .f2{opacity:.45}
-.wtw-dr .f3{opacity:.25}
-.wtw-dr .f4{opacity:.1}
-.wtw .wtw-by{display:inline-flex;gap:8px;align-items:center;font:500 16px/1.5 Inter,Arial,sans-serif;color:#143DB2;text-decoration:none}
-.wtw-by span{background:var(--st-line) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ds-e)}
-.wtw-by svg{flex:none;width:16px;height:16px;transition:transform .3s var(--ds-e)}
-@media (hover:hover){.wtw-by:hover span{background-size:100% 1px}
-.wtw-by:hover svg{transform:translateX(4px)}}
-/* A: the sheets */
-.wa:nth-child(1){--t:#EAF0FF}
-.wa:nth-child(2){--t:#DAE5FF}
-.wa:nth-child(3){--t:#C9D9FF}
-.wa:nth-child(4){--t:#B7CCFF}
-.wa button{border:0;background:none;text-align:left;color:#172C50;cursor:pointer}
-.wa h3 span{font:500 20px/1.3 var(--ds-s);letter-spacing:-.02em}
-.wa .wa-k{font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
-.wa .wa-q{font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
-.wa .wa-w{font:500 52px/1.1 var(--ds-s);letter-spacing:-.04em;color:#143DB2}
-.wa .wa-s{font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-.wa-d{position:relative}
-@media (min-width:981px){
-.wtw-a{--c:168px;--o:calc(100% - 3*var(--c));position:relative;height:528px;overflow:clip;box-shadow:var(--ds-c)}
-/* every sheet is as wide as the open one and lies over the one before it, so only its place changes */
-.wa{--ow:calc(1080px - 504px);position:absolute;inset:0 auto 0 0;width:var(--ow);background:var(--t);transform:translateX(calc(var(--x)*var(--c) + var(--w)*var(--ow)))}
-.wa h3{position:absolute;inset:0 auto 0 0;width:var(--c)}
-.wa h3 button{display:flex;flex-direction:column;gap:12px;width:100%;height:100%;padding:32px 24px}
-.wa.on h3{opacity:0;visibility:hidden}
-.wa-p{position:absolute;inset:0;background:#fff;opacity:0;visibility:hidden}
-.wa.on .wa-p{opacity:1;visibility:visible}
-.wa-c{display:flex;flex-direction:column;height:100%}
-.wa-t{padding:32px 32px 0}
-.wa .wa-q{margin-top:8px}
-.wa .wa-w{margin-top:24px}
-.wa .wa-s{max-width:440px;margin-top:12px}
-.wa .wtw-by{margin-top:12px}
-.wa-d{margin-top:auto;padding:0 32px 32px}
-.wa-d .wtw-dr{height:168px}
-.wa-d small{position:absolute;right:32px;top:-26px}}
-@media (min-width:981px) and (hover:hover){.wa h3 span{transition:transform .3s var(--ds-e),color .3s}
-.wa:not(.on) h3 button:hover span{color:#143DB2;transform:translateX(6px)}}
-@media (min-width:981px) and (max-width:1160px){.wa{--ow:calc(100vw - 80px - 480px)}
-.wtw-a{--c:160px;width:calc(100vw - 80px);max-width:1080px}}
+.wtw .wtw-l{margin-bottom:48px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
+.wtw *+.wtw-l{margin:96px 0 24px}
+.wtw small{display:block;font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#4A5872}
+/* look 1: two sheets, the blue one stands out above and below */
+.ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ws>div:not(.wm-n){padding:0 40px}
+.ws-a{background:#fff;box-shadow:var(--ds-c)}
+.ws-b{position:relative;margin:-24px 0;background:linear-gradient(112deg,#1D4CD0,#3565F2);box-shadow:0 24px 48px -16px rgba(23,44,80,.16)}
+.ws h3{padding:32px 0 24px;font:500 36px/1.15 var(--ds-s);letter-spacing:-.04em;color:#4A5872}
+.ws>.ws-b:not(.wm-n){padding-block:24px}
+.ws .ws-b :is(h3,b){color:#fff}
+.ws ul{list-style:none}
+.ws li{padding:20px 0;border-top:1px solid var(--ln)}
+.ws .ws-b li{border-color:rgba(255,255,255,.2)}
+.ws b{display:block;margin-top:4px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
+.ws li p{margin-top:4px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+.ws .ws-b :is(small,p){color:#EAF0FF}
+/* look 2: a month of four weeks */
+.wm{background:#fff;box-shadow:var(--ds-c)}
+.wm-h{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:32px 32px 24px}
+.wm-h>p{font:500 13px/1.4 Inter,Arial,sans-serif;color:#172C50}
+.wm-h>p span{margin-left:12px;font-weight:400;color:#4A5872}
+.wm-n{position:relative;display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 1px var(--ln)}
+.wm-n::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--ds-a);clip-path:inset(0 50% 0 0)}
+.with .wm-n::after{clip-path:inset(0 0 0 50%)}
+.ws>.wm-n{display:none}
+.wm-n button{position:relative;z-index:1;min-height:56px;padding:0 28px;border:0;background:none;font:500 20px/1.2 var(--ds-s);letter-spacing:-.02em;white-space:nowrap;color:#4A5872;cursor:pointer}
+.wm-n .on{color:#172C50}
+.wm-c{padding:0 32px 32px;container-type:inline-size}
+.wm-d{display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:8px;font:400 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.wm-g{--w:calc((100cqw + 4px)/7);--h:100px;position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:calc(var(--h) - 4px);gap:4px}
+.wm-g i{background:#F7F8FB}
+.wm-g i.end{background:#F1F6FF}
+.wtw .wm-e{position:absolute;top:0;left:0;width:calc(var(--w)*var(--n) - 4px);height:calc(var(--h) - 4px);padding:16px;background:#FFDC94;font:500 16px/1.35 Inter,Arial,sans-serif;color:#172C50;opacity:0;visibility:hidden;transform:translate(calc(var(--w)*(var(--d) + var(--dd))),calc(var(--h)*(var(--k) + var(--dk))))}
+.wtw .wm-e.twin{background:linear-gradient(112deg,#1D4CD0,#3565F2);color:#fff}
+.wtw .wm-e.on{opacity:1;visibility:visible;transform:translate(calc(var(--w)*var(--d)),calc(var(--h)*var(--k)))}
+@media (hover:hover){.wm-n button:not(.on):hover{color:#143DB2}}
+@media (min-width:981px) and (max-width:1180px){.ws>div:not(.wm-n){padding-inline:32px}}
 @media (max-width:980px){
-.wtw-a{box-shadow:var(--ds-c)}
-.wa{background:var(--t)}
-.wa.on{background:#fff}
-.wa h3 button{display:grid;gap:4px;width:100%;padding:12px 24px}
-.wa.on h3 small{color:#143DB2}
-.wa-p{display:grid;grid-template-rows:0fr;background:#fff;visibility:hidden}
-.wa.on .wa-p{grid-template-rows:1fr;visibility:visible}
-.wa-c{min-height:0;overflow:clip}
-.wa-t{padding:4px 24px 0}
-.wa :is(.wa-k,.wa-q){display:none}
-.wa .wa-w{font-size:40px}
-.wa .wa-s{margin-top:8px}
-.wa .wtw-by{min-height:44px;margin-top:0}
-.wa-d{padding:8px 24px 20px}
-.wtw .wtw-l{font-size:22px}
-.wa-d .wtw-dr{height:88px}
-.wa-d small{display:none}}
-/* B: one switch, four cells */
-.wtw-b{background:#fff;box-shadow:var(--ds-c)}
-.wb-n{position:relative;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ln)}
-.wb-n button{position:relative;padding:28px 24px;border:0;background:none;font:500 36px/1.15 var(--ds-s);letter-spacing:-.04em;text-align:left;color:#4A5872;cursor:pointer}
-.wb-n button+button{border-left:1px solid var(--ln)}
-.wb-n .on{color:#172C50}
-.wtw-b.twin .wb-n .on{color:#143DB2}
-.wb-n::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--ds-a);clip-path:inset(0 50% 0 0)}
-.twin .wb-n::after{clip-path:inset(0 0 0 50%)}
-.wb-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none}
-.wb-g li{padding:32px 24px}
-.wb-g li+li{border-left:1px solid var(--ln)}
-.wb-g h3{font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
-.wb-v{display:grid;overflow:clip;overflow-clip-margin:2px}
-.wb-s{grid-area:1/1;padding-top:24px;opacity:0;visibility:hidden}
-.wb-s.on{opacity:1;visibility:visible}
-.wtw .wb-h{margin-top:28px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
-.wtw .wb-x{margin-top:12px;font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-@media (hover:hover){.wb-n button:not(.on):hover{background:#F1F6FF;color:#143DB2}}
-@media (max-width:980px){
-.wb-n button{padding:16px;font-size:20px;letter-spacing:-.02em}
-.wb-g{grid-template-columns:1fr 1fr}
-.wb-g li{padding:24px}
-.wb-g li:nth-child(3){border-left:0}
-.wb-g li:nth-child(n+3){border-top:1px solid var(--ln)}
-.wtw .wb-h{font-size:22px}}
+.wtw .wtw-l{margin-bottom:24px;font-size:22px}
+.wtw *+.wtw-l{margin-top:64px}
+.ws h3{font-size:32px}
+.ws b{font-size:22px}
+.wm-g{--h:80px}
+.wm-e span{position:absolute}
+.wm-h{padding:24px}
+.wm-c{padding:0 24px 24px}
+.wtw .wm-e{height:28px;padding:0;background-clip:border-box;color:#172C50}
+.wtw .wm-e.twin{color:#143DB2}
+.wm-e span{top:36px;left:0;font-size:13px;white-space:nowrap}
+.wm-e.end span{left:auto;right:0}}
+/* on a phone the blue sheet slides over the white one */
 @media (max-width:640px){
-.wb-g{grid-template-columns:1fr}
-.wb-g li{padding:12px 20px}
-.wb-g li+li{border-left:0;border-top:1px solid var(--ln)}
-.wb-s{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 20px;padding-top:0}
-.wb-s .wtw-dr{grid-area:1/2;height:48px;margin-top:4px}
-.wtw .wb-h{margin-top:0;font-size:20px}
-.wtw .wb-x{grid-column:1/-1;margin-top:4px}
-.wb-n button{padding:16px;white-space:nowrap}}
+.ws{grid-template-columns:minmax(0,1fr);overflow:clip;overflow-clip-margin:48px;clip-path:inset(0 0 -48px);box-shadow:var(--ds-c)}
+.ws>.wm-n{display:grid;background:#fff}
+.ws>div:not(.wm-n):not(#_){grid-area:2/1;padding:4px 24px 8px}
+.ws .ws-a{box-shadow:none}
+.ws .ws-b{margin:0;visibility:hidden;transform:translateX(100%)}
+.ws.with .ws-b{visibility:visible;transform:none}
+.ws h3{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.ws li{padding:16px 0}
+.ws li:first-child{border-top:0}
+.ws b{font-size:22px}
+.wm-h{flex-direction:column-reverse;align-items:stretch;gap:16px}
+.wm-h>p{display:flex;justify-content:space-between}
+.wm-n button{min-height:52px;padding:0 8px;font-size:18px}}
 @media (prefers-reduced-motion:no-preference){
-.wa{transition:transform .85s var(--ds-e)}
-.wa-p{transition:opacity .5s,visibility .5s}
-.wa h3{transition:opacity .3s .3s,visibility 0s .3s}
-.wa.on h3{transition:none}
-.wa.on .wa-t>*{animation:wtw-up .85s var(--ds-e) .15s backwards}
-.wa.on .wa-t>.wa-w{animation-delay:.25s}
-.wa.on .wa-t>.wa-w~*{animation-delay:.35s}
-.wa.on .wtw-dr{animation:wtw-draw 1.1s var(--ds-e) .35s backwards}
-.wb-n::after{transition:clip-path .5s var(--ds-e)}
-.wb-n button{transition:color .3s,background-color .3s}
-.wb-s{transform:translateY(24px);transition:opacity .2s,visibility 0s .2s,transform 0s .2s}
-.wb-s.on{transform:none;transition:opacity .5s calc(var(--i)*.09s + .15s),transform .85s var(--ds-e) calc(var(--i)*.09s + .15s)}
-.wb-s:not(.on){transition-delay:calc(var(--i)*.09s)}
-.twin .wb-s.on .wtw-dr{animation:wtw-draw 1.1s var(--ds-e) calc(var(--i)*.09s + .25s) backwards}}
-@media (prefers-reduced-motion:no-preference) and (max-width:980px){.wa-p{transition:grid-template-rows .56s cubic-bezier(.25,.2,.15,1),visibility .56s}
-.wa h3{transition:none}}
-@keyframes wtw-draw{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px -4px -4px 0)}}
-@keyframes wtw-up{from{opacity:0;transform:translateY(20px)}}
+.ws-b{transition:transform .85s var(--ds-e),opacity .5s}
+.ws-b li{transition:opacity .5s calc(var(--i)*.09s + .35s)}
+@media (max-width:640px){.ws-b{transition:transform .64s cubic-bezier(.25,.2,.15,1),visibility .64s}}
+.ws.wait .ws-b{opacity:0;transform:translateY(40px)}
+.ws.wait .ws-b li{opacity:0}
+.wm-e{transition:transform .85s var(--ds-e) calc(var(--i)*.06s),opacity .35s calc(var(--i)*.06s),visibility 0s calc(var(--i)*.06s + .35s)}
+.wm-e.on{transition:transform .85s var(--ds-e) calc(var(--i)*.06s),opacity .5s calc(var(--i)*.06s + .1s)}
+.wm-n :is(button){transition:color .3s}
+.wm-n::after{transition:clip-path .5s var(--ds-e)}}
 html.v-m body #signs .wtw+.dst{margin-top:40px}
