@@ -134,8 +134,8 @@ export const content = {
     },
     work: {
       caseStudies: "Case studies",
-      whatChanged: "Lower running costs",
-      afterWeShipped: "and fewer faulty parts.",
+      whatChanged: "Results our clients",
+      afterWeShipped: "can measure.",
       seeAllCaseStudies: "See all case studies",
       manufacturing: "Manufacturing",
       pressesThatShowStaff: "Spot contamination before it spoils parts.",
