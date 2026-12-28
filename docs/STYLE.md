@@ -46,7 +46,7 @@ Never bring these back, not even as an option to choose from.
 | Colour | navy buttons, tabs, tags or cards; a chosen tab filled with blue (the Picker is the one exception); green or orange for a state |
 | Guides page | a grid of small charts and figures, one per guide, with a text link "Read the guide" that gets lost between them |
 | Page numbers | bare figures under a thin line, with Previous and Next far away at the edges |
-| Layout | the lead line beside the headline (the homepage has three exceptions, see "Lead lines"), a headline across the top of a graphic, an empty left column, large outlined numbers |
+| Layout | the lead line beside the headline (the homepage has three exceptions, see "Lead lines"), a headline across the top of a graphic, an empty left column, large outlined numbers, a bento whose boxes with pictures are pressed into narrow columns to fit one screen |
 | Movement | tabs that change by themselves or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
 | Next step | bars, 3D scenes or line drawings behind the card, extra links in it, long words: a headline of two lines, one sentence and a short note are enough |
 | Menu | a tint, an arrow or a line on top on hover, icons, a preview panel, a separate "All industries" item |
