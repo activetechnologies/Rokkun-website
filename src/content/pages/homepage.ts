@@ -83,7 +83,7 @@ export const content = {
     startups: {
       forTechStartups: "For tech startups",
       theEngineeringTeamBehind: "Build AI products that scale.",
-      aIFirstEngineering: "We take on the whole product, or join the team you already have.",
+      aIFirstEngineering: "A senior AI and product team from day one, so you ship without waiting to hire.",
       trustedByBayArea: "Trusted by Bay Area founders, bootstrapped and funded, up to Series D.",
       aIProductEngineering: "Product engineering",
       youHaveAProduct: "Launch, grow or rebuild your product.",
