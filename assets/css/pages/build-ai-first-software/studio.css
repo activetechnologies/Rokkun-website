@@ -73,7 +73,7 @@ html body .stb-v .g2-card em{padding:2px 4px}
 @media (max-width:980px){
 html.v-m body :is(.tn5 li,.vs5,.ly5-ui){background:#fff;box-shadow:var(--ds-c)}
 html.v-m body :is(.tn5,.ly5,.fd5,.vs5) :is(p,s,li,.t,.q):not(small,b){font-family:Inter,Arial,sans-serif}
-html.v-m body :is(.tn5 li>p,.tn5-o s,.ly5-d p,.ly5-fl li,.fd5-g p,.vs5-o p,.vs5-r p,.vs5-n){font-size:16px;line-height:1.5}
+html.v-m body :is(.tn5 li>p,.tn5-o s,.ly5-d p,.ly5-fl li,.fd5-g p,.vs5-o p,.vs5-r p){font-size:16px;line-height:1.5}
 html.v-m body :is(.tn5 li>p,.ly5-d p,.fd5-g p,.vs5-o p){color:#4A5872}
 html.v-m body :is(.tn5 small,.tn5-v i,.ly5-b small,.fd5-h em,.vs5-q,.vs5-hd span:first-child,.fd5-t>span){color:#4A5872}
 html.v-m body .ly5-b span{color:#4A5872}
@@ -91,7 +91,6 @@ html.v-m body .fd5-t{border-top:1px solid var(--ln)}
 html.v-m body .fd5-t li{padding:8px 12px;background:#EAF0FF;box-shadow:none}
 html.v-m body .vs5-sg{background:#EAF0FF}
 html.v-m body .vs5-sg>i::after{background:var(--ds-a)}
-html.v-m body .vs5-n{color:#4A5872}
 }
 /* the smallest phones: no broken words under the order steps */
 @media (max-width:359px){html body .stb-v .g1-st{grid-template-columns:auto auto 40px auto;column-gap:6px}html body section:not(#_) .stb-v .g1-st li{font-size:12px;overflow-wrap:normal;word-break:normal}}

@@ -280,8 +280,6 @@ export const content = {
       officeHours: "Office hours",
       contractedPricedForThe: "Contracted, priced for the Fortune 500",
       sLAsAgreedPerSystem: "SLAs agreed per system, in your time zone, round-the-clock if needed",
-      yourBusinessIsntBuilding: "Your business isn't building software.",
-      oursIs: "Ours is.",
       writingCodeIsEasy: "Writing the code is easy now. Keeping it running is harder.",
       theRiskIsWhat: "Anyone can now produce code quickly. The risk is in what happens when it breaks, and in 19 years we have learned how to prevent failures and how to recover from them fast.",
       compareRokkunWith: "Compare Rokkun with",
