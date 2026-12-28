@@ -4,6 +4,7 @@ import { guide as plc } from './digital-twin-existing-plc-data';
 import { guide as uk } from './digital-twin-uk-manufacturers';
 import { guide as costIndia } from './ai-implementation-cost-india';
 import { guide as australia } from './ai-consulting-australia';
+import { guide as consultancyUk } from './ai-consultancy-uk';
 import { guide as gulf } from './ai-consulting-uae-saudi-arabia-oman';
 import { guide as pilots } from './ai-pilots-to-production';
 import { guide as twinTypes } from './digital-twin-in-manufacturing';
@@ -21,6 +22,7 @@ export const guides: Record<string, GuideContent> = {
   'digital-twin-uk-manufacturers': uk,
   'ai-implementation-cost-india': costIndia,
   'ai-consulting-australia': australia,
+  'ai-consultancy-uk': consultancyUk,
   'ai-consulting-uae-saudi-arabia-oman': gulf,
   'ai-pilots-to-production': pilots,
   'digital-twin-in-manufacturing': twinTypes,
@@ -86,6 +88,7 @@ export const overview = {
     { slug: 'rag-vs-fine-tuning', topic: 'language', ask: 'choose how cost', industry: '', country: 'in', peek: 'compare', title: 'RAG vs fine-tuning', text: 'Which problem each one solves, what they cost, and how to repair bad answers.', has: 'Readiness check' },
     { slug: 'predictive-maintenance-in-manufacturing', topic: 'maintenance', ask: 'cost how', industry: 'manufacturing', country: 'in', peek: 'sensors', title: 'Predictive maintenance in manufacturing', text: 'Which machines suit it, which sensor sees which fault, and what it costs.', has: 'Payback calculator' },
     { slug: 'ai-consulting-australia', topic: 'projects', ask: 'cost choose', industry: '', country: 'au', peek: 'price', title: 'AI consulting in Australia', text: 'Prices in Australian dollars, the new privacy rule, and how to choose a consultant.', has: 'Payback calculator' },
+    { slug: 'ai-consultancy-uk', topic: 'projects', ask: 'cost choose', industry: '', country: 'uk', peek: 'price', title: 'AI consultancy in the UK', text: 'Prices by project and by day, whether you need one at all, and free support in London and Manchester.', has: 'Quick check' },
     { slug: 'ai-consulting-uae-saudi-arabia-oman', topic: 'projects', ask: 'cost choose', industry: '', country: 'ae', peek: 'price', title: 'AI consulting in the UAE, Saudi Arabia and Oman', text: 'Prices in dirhams, where your data may go, and what differs between Dubai, Abu Dhabi, Riyadh and Muscat.', has: 'Payback calculator' },
     { slug: 'ai-for-recruitment-agencies', topic: 'agents', ask: 'cost how start', industry: 'recruitment', country: 'uk au', peek: 'uses', title: 'AI for recruitment agencies', text: 'Which agents help consultants and the back office, prices from £300 a month, and the new rules.', has: 'Payback calculator' },
     { slug: 'ai-for-existing-cctv-cameras', topic: 'vision', ask: 'cost how start', industry: 'manufacturing hospitality healthcare retail realestate', country: 'in', peek: 'uses', title: 'AI CCTV with the cameras you already have', text: 'What video analytics can see in restaurants, factories, shops and hospitals, what it costs, and how to respect privacy.', has: 'Camera check' },
