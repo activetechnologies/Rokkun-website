@@ -60,4 +60,84 @@
 .fk-d{transition:transform .85s var(--ds-e)}
 .fk-n button{transition:color .3s}
 .drag :is(.fk-p,.fk-d){transition:none}}
-html.v-m body #signs .fk+.dst{margin-top:40px}
+html.v-m body #signs .wtw+.dst{margin-top:40px}
+/* the bento: four questions; the switch turns every answer and its picture. The labels over the two ideas are for the preview only. */
+.wtw .wtw-l{margin:0 0 24px;font:500 24px/1.25 var(--ds-s);letter-spacing:-.03em;color:#172C50}
+.wtw *+.wtw-l{margin-top:96px}
+.twb p{margin:0}
+.twb-n{display:grid;grid-template-columns:1fr 1fr;width:400px;margin-bottom:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+.twb-n button{position:relative;min-height:56px;padding:0 8px;border:0;background:none;font:500 20px/1.2 var(--ds-s);letter-spacing:-.02em;color:#4A5872;cursor:pointer}
+.twb-n button::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--ds-a);opacity:0}
+.twb-n .on{color:#172C50}
+.twb-n .on::after{opacity:1}
+@media (hover:hover){.twb-n button:not(.on):hover{color:#143DB2}}
+.twb-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:288px;gap:16px}
+.twb-c{position:relative;display:flex;flex-direction:column;grid-column:span 3;overflow:hidden;padding:28px 32px;background:#fff;box-shadow:var(--ds-c)}
+.twb-c1{grid-column:span 4}.twb-c2{grid-column:span 2}
+.twb-c1::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#1D4CD0,#3565F2);opacity:0}
+.with .twb-c1::before{opacity:1}
+.twb-c>*{position:relative}
+.twb .twb-q{font:400 16px/1.45 Inter,Arial,sans-serif;color:#4A5872}
+.twb-q span{float:right;font-size:13px}
+.twb-a{display:grid;margin-top:4px}
+.twb-a b{grid-area:1/1;font:500 28px/1.2 var(--ds-s);letter-spacing:-.03em;color:#172C50}
+.twb-c1 .twb-a b{font-size:40px;line-height:1.15;letter-spacing:-.04em}
+.with .twb-c1 .twb-a b{color:#fff}
+.with .twb-c1 .twb-q{color:#EAF0FF}
+.twb .twb-t,.twb.with .twb-w{opacity:0;visibility:hidden}
+.twb .twb-w,.twb.with .twb-t{opacity:1;visibility:visible}
+.twb-v{display:grid;flex:1;min-height:0;margin-top:20px}
+.twb-v>*{grid-area:1/1;min-width:0;min-height:0}
+/* 1: the line of the machine, off the edges of the box */
+.twb-c1 .twb-v{margin:12px -32px -28px}
+.twb-v svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:#172C50;stroke-width:3}
+.twb-v path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.twb-v svg.twb-t{stroke:#fff}
+.twb-t .fk-o{stroke:rgba(255,255,255,.4);stroke-width:2;stroke-dasharray:5 6}
+.twb-v>.twb-m{align-self:start;justify-self:start;margin:8px 0 0 calc(81.5% + 12px);padding:4px 10px;background:#FFDC94;font:500 13px/1.4 Inter,Arial,sans-serif;color:#172C50}
+.twb-v>.twb-m.twb-t{align-self:end;margin:0 0 12px calc(48.1% + 12px);padding:0;background:none;color:#fff}
+/* 2: a week of power for every unit */
+.twb-d{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end}
+.twb-d span{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font:400 13px/1 Inter,Arial,sans-serif;text-align:center;color:#4A5872}
+.twb-d i{height:calc((100% - 21px)*var(--h));margin-bottom:8px;background:#EAF0FF}
+.twb-d.twb-t .hi i{background:#FFDC94}
+/* 3: three settings */
+.twb-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.twb-s span{display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:#F1F6FF;font:400 13px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.twb-s b{font:500 36px/1 var(--ds-s);color:#172C50}
+.twb-s.twb-w b{color:#4A5872;opacity:.6}
+.twb-s .hi{background:linear-gradient(112deg,#1D4CD0,#3565F2);color:#fff}
+.twb-s .hi b{color:#fff}
+/* 4: the rules of the technician */
+.twb-r{display:grid;grid-template-rows:1fr 1fr;gap:8px}
+.twb-r span{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 20px;background:#EAF0FF;font:400 16px/1.4 Inter,Arial,sans-serif;color:#4A5872}
+.twb-r b{font-weight:500;color:#143DB2}
+.twb-r.twb-w span{background:none;box-shadow:inset 0 0 0 1px var(--ln)}
+.twb-r.twb-w b{width:40%;height:2px;background:#B7CCFF}
+@media (min-width:641px) and (max-width:1180px){.twb-c{padding:24px}.twb-c1 .twb-v{margin-inline:-24px;margin-bottom:-24px}.twb-c1 .twb-a b{font-size:36px}.twb-a b{font-size:24px}.twb-r span{padding-inline:12px;font-size:13px}}
+@media (max-width:980px){.wtw .wtw-l{font-size:22px}.wtw *+.wtw-l{margin-top:64px}.twb-c1 .twb-a b{font-size:32px}.twb-a b{font-size:22px}.twb-s b{font-size:32px}}
+@media (max-width:640px){
+.twb-n{width:auto;margin-bottom:8px}
+.twb-n button{min-height:48px;font-size:18px}
+.twb-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:212px 196px 168px;gap:8px}
+.twb-c{grid-column:auto;padding:16px}
+.twb-c1,.twb-c4{grid-column:1/-1}
+.twb .twb-q{font-size:13px;line-height:1.4}
+.twb-a{margin-top:2px}
+.twb-a b{font-size:18px;letter-spacing:-.02em}
+.twb-c1 .twb-a b{font-size:28px;letter-spacing:-.03em}
+.twb-v{margin-top:12px}
+.twb-c1 .twb-v{margin:8px -16px -16px}
+.twb-v>.twb-m{margin-left:calc(81.5% + 4px);padding-inline:4px}
+.twb-d{gap:4px}
+.twb-s{gap:4px}
+.twb-s span{justify-content:center;align-items:center;padding:4px;font-size:0}
+.twb-s b{font-size:20px}
+.twb-r{gap:4px}
+.twb-r span{padding:4px 12px;font-size:13px}}
+@media (prefers-reduced-motion:no-preference){
+.twb :is(.twb-w,.twb-t){transition:opacity .45s,visibility .45s}
+.twb-c1::before{transition:opacity .45s}
+.twb :is(.twb-q,.twb-a b){transition:opacity .45s,visibility .45s,color .45s}
+.twb-n button{transition:color .3s}
+.twb-n button::after{transition:opacity .3s}}

@@ -2,11 +2,12 @@
    up to the stop without a twin, back to normal with one. Dragging the day changes what the plant knows above and below the line.
    Behaviour: js/pages/digital-twin-physical-assets/asks.js. */
 import type { CSSProperties } from 'react';
+import Bento from './Bento';
+import { after, at, before, DAYS, STOP, TURN, without } from './line';
 import { content } from '@/content/pages/digital-twin-physical-assets';
 
 const { signs: s, top } = content.sections;
-const DAYS = 28, TURN = 14, STOP = 23, OPEN = 1;
-const at = (day: number) => (day - 1) / (DAYS - 1);
+const OPEN = 1;
 const place = (day: number) => ({ '--at': at(day) }) as CSSProperties;
 
 type Known = [words: string, more: string];
@@ -17,18 +18,6 @@ const moments: { day: number; without: Known; twin: Known }[] = [
   { day: 18, without: [s.canWe, s.tryOnLine], twin: [s.settingB, s.triedFirst] },
   { day: 23, without: [s.hasStopped, s.retired], twin: [s.allRun, s.changedOn14] },
 ];
-
-/* the sample line, four readings a day: height 0 is the limit, 100 the ground */
-const shake = (i: number) => Math.sin(i * 2.7) * 2.4 + Math.sin(i * 1.13 + 1) * 1.8;
-const level = (day: number) => 74 - 62 * Math.max(0, (day - 4) / (STOP - 4)) ** 1.7;
-const path = (from: number, to: number, height: (day: number) => number) =>
-  Array.from({ length: (to - from) * 4 + 1 }, (_, i) => {
-    const day = from + i / 4;
-    return `${i ? 'L' : 'M'}${(at(day) * 1000).toFixed(1)} ${(height(day) + shake(day * 4)).toFixed(1)}`;
-  }).join('');
-const before = path(1, TURN, level);
-const without = `${path(TURN, STOP, level)}L${(at(STOP) * 1000 + 3).toFixed(1)} 96L1000 96`;
-const after = path(TURN, DAYS, (day) => 74 - (74 - level(TURN)) * Math.max(0, 1 - (day - TURN) * 1.6));
 
 const Line = ({ past = false }) => (
   <svg className={past ? 'fk-p' : 'fk-w'} viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
@@ -48,8 +37,7 @@ const Lane = ({ twin = false }) => (
   </div>
 );
 
-export default function Asks() {
-  return (
+const Month = () => (
     <div className="fk" data-month={DAYS} style={{ '--x': at(moments[OPEN].day) } as CSSProperties}>
       <Lane />
       <div className="fk-c">
@@ -68,6 +56,17 @@ export default function Asks() {
         </div>
       </div>
       <Lane twin />
+    </div>
+);
+
+/** Two ideas to choose from, on the preview only. */
+export default function Asks() {
+  return (
+    <div className="wtw">
+      <p className="wtw-l">{s.ideaBento}</p>
+      <Bento />
+      <p className="wtw-l">{s.ideaMonth}</p>
+      <Month />
     </div>
   );
 }

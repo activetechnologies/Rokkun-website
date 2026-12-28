@@ -27,3 +27,11 @@ document.querySelectorAll('.fk[data-month]').forEach((box) => {
   field.addEventListener('pointerup', (e) => { if (held) follow(e); end(); });
   field.addEventListener('pointercancel', end);
 });
+/* The bento: one switch turns the answer and the picture of every box (sections/Bento.tsx). */
+document.querySelectorAll('.twb[data-turn]').forEach((box) => {
+  const buttons = [...box.querySelectorAll('.twb-n button')];
+  buttons.forEach((b, k) => b.addEventListener('click', () => {
+    box.classList.toggle('with', k === 1);
+    buttons.forEach((x, i) => { x.classList.toggle('on', i === k); x.setAttribute('aria-pressed', String(i === k)); });
+  }));
+});
