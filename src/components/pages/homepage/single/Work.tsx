@@ -37,8 +37,6 @@ export default function Work() {
           </h2>
         </div>
         <div className="st-side">
-          <p className="lead st-lead">{c.work.realSystemsJudgedBy}
-          </p>
           <a className="lk" href={href('case-studies')}>
             <span>{c.work.seeAllCaseStudies}
             </span>
