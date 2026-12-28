@@ -1,1 +1,250 @@
-/* insight */
+/* The case studies (the list and every story) and the white papers on a phone held sideways (docs/STYLE.md, "Phones held sideways"): the parts that only they have.
+   Only Sideways.tsx links it, for a low, wide phone screen, so no rule here reaches another screen. st-sideways-inner.css and .js come first and hold what these pages share with the other inner pages. Script: st-sideways-insight.js.
+   `#main` stands three times because the upright styles of these pages use !important themselves. */
+#main#main#main.ks{--px:var(--side)}
+#main#main#main .ks-w{width:auto;margin-inline:var(--side)}
+#main#main#main section.ks-top{display:flex;box-sizing:border-box;min-height:100vh;min-height:100svh;padding-block:52px 12px!important}
+#main#main#main .ks-top-w{padding-block:0}
+#main#main#main .ks-top h1{margin-top:12px;font-size:clamp(40px,14vh,56px);line-height:1.02;text-wrap:initial}
+#main#main#main .ks-top h1 span{display:block}
+#main#main#main .ks-top .st-lead{max-width:none;margin:12px 0 0!important;font-size:17px!important;line-height:1.4!important}
+#main#main#main#main#main#main .ks-top .st-lead{margin:12px 0 0!important}
+#main#main#main .ks-top .btn{margin-top:clamp(12px,5vh,20px)!important}
+
+/* ---------------- a story's banner: the words, and the project's record beside them ---------------- */
+#main#main#main .ks-story .ks-top-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(296px,44%);gap:0 32px;align-items:center;align-content:center}
+#main#main#main .ks-story h1{font-size:clamp(28px,4.5vw,34px);line-height:1.08}
+#main#main#main#main#main#main .ks-story .st-lead{font-size:15px!important}
+#main#main#main .ks-id{position:relative;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .ks-id>p{position:absolute;top:0;left:16px;padding:0;line-height:32px}
+#main#main#main .ks-id .ks-ask{justify-content:flex-end;gap:12px;height:32px;padding:0 16px}
+#main#main#main .ks-id .ks-bar i{width:56px;height:14px}
+#main#main#main .ks-id .ks-bar i+i{width:36px}
+#main#main#main .ks-id .ks-ask-t{padding:0;font-size:14px}
+#main#main#main .ks-id dl>div{grid-template-columns:80px minmax(0,1fr);gap:8px;padding:4px 16px}
+/* industry, region and company side by side, each under its name */
+#main#main#main .ks-id dl{display:grid;grid-template-columns:5fr 5fr 4fr}
+#main#main#main .ks-id dl>div{grid-column:1/-1}
+#main#main#main .ks-id dl:has(>div:nth-child(5))>div:nth-child(-n+3){display:block;grid-column:auto;padding-right:0}
+#main#main#main .ks-id dt{font-size:12px;line-height:1.35}
+#main#main#main .ks-id dd{font-size:12px;line-height:1.35}
+#main#main#main .ks-id dd li{display:inline;margin:0}
+#main#main#main .ks-id dd li+li::before{content:", "}
+
+/* ---------------- the project in short: the start and the idea on the left; the other three as names with the chosen text under them ---------------- */
+#main#main#main .ks-txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;gap:16px 32px}
+#main#main#main .ks-txt-o{font-size:18px;line-height:1.35}
+#main#main#main .ks-txt-i{grid-area:2/1;padding:12px 0 0;border-top:1px solid var(--sw-line);font-size:14px;line-height:1.4}
+#main#main#main .ks-rows{position:relative;grid-area:1/2/3/3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:68px;height:264px;border:0;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .ks-rows li{border:0;border-bottom:1px solid var(--sw-line)}
+#main#main#main .ks-rows li+li{border-left:1px solid var(--sw-line)}
+#main#main#main .ks-rows h3{height:100%}
+#main#main#main .ks-rows button{height:100%;min-height:0;padding:0 12px;font-size:14px;line-height:1.2;color:var(--sw-ink)}
+#main#main#main .ks-rows button i{display:none}
+#main#main#main .ks-rows .on button{background:var(--G);color:#fff}
+#main#main#main .ks-rows li>div{position:absolute;inset:69px 0 0;display:none;visibility:visible;padding:12px 16px}
+#main#main#main .ks-rows li.on>div{display:block;animation:sw-in .5s var(--E) backwards}
+#main#main#main .ks-rows li>div p{padding:0;font-size:14px;line-height:1.45}
+#main#main#main .ks-rows li>div p::after{display:none}
+
+/* ---------------- the result: the figures in one line, then before and now as one table ---------------- */
+#main#main#main .ks-nums{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:48px}
+#main#main#main .ks-nums[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#main#main#main .ks-nums>div{padding:12px 16px}
+#main#main#main .ks-nums>div:first-child{padding-left:0}
+#main#main#main .ks-nums dt{font-size:32px}
+#main#main#main .ks-nums dd{margin:0;font-size:14px;line-height:1.35}
+#main#main#main .ks-ch{background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .ks-ch-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#main#main#main .ks-ch-h span{padding:8px 20px}
+#main#main#main .ks-ch li{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#main#main#main .ks-ch li p{display:flex;align-items:center;min-height:56px;padding:8px 20px;font-size:14px;line-height:1.35}
+#main#main#main .ks-ch li p+p{font-size:18px;line-height:1.25}
+#main#main#main .ks-ch-l{display:none}
+
+/* ---------------- how it works: the steps beside the product ---------------- */
+#main#main#main .ks-how{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 24px;align-items:stretch}
+#main#main#main .ks-how>ol>li{grid-template-columns:32px minmax(0,1fr);gap:2px 0;padding:6px 0}
+#main#main#main .ks-how>ol small{padding-top:2px}
+#main#main#main .ks-how h3{font-size:18px}
+#main#main#main .ks-how h3 span{padding:2px 8px}
+#main#main#main .ks-how>ol p{font-size:13px;line-height:1.35}
+#main#main#main .ks-how figure{order:0;display:flex;flex-direction:column}
+#main#main#main .ks-how .ks-pic{flex:1;height:auto;min-height:240px}
+#main#main#main .ks-how figcaption{margin-top:4px}
+#main#main#main :is(.ks-how,.ks-door,.ks-g) .shot{zoom:.8}
+#main#main#main .shot :is(.shot-w,.shot-phone),#main#main#main .shot:is(.shot-w,.shot-phone){margin-top:24px}
+
+/* steps with a picture that follows them */
+#main#main#main .ks-play{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:264px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .ks-steps{border-top:0;border-right:1px solid var(--sw-line)}
+#main#main#main .ks-steps button{grid-template-columns:28px minmax(0,1fr);gap:2px 0;padding:4px 16px}
+#main#main#main .ks-steps small{padding-top:1px}
+#main#main#main .ks-steps b{font-size:17px;line-height:1.2}
+#main#main#main .ks-steps span{font-size:13px;line-height:1.35}
+#main#main#main .ks-steps button:nth-last-child(n+4) span,#main#main#main .ks-steps button:nth-last-child(n+4)~button span{font-size:12px;line-height:1.3}
+#main#main#main .ks-steps [aria-selected=true]{background:var(--G)}
+#main#main#main .ks-steps [aria-selected=true] :is(b,small,span){color:#fff}
+#main#main#main #ks-view{order:0;height:264px;overflow:hidden}
+/* the monitoring screen */
+#main#main#main .ks-scr-h{height:36px;padding:0 16px!important}
+#main#main#main .ks-scr-m{grid-template-columns:minmax(0,1fr) 116px;min-height:0}
+#main#main#main .ks-scr-m ul{border-top:0;border-left:1px solid var(--sw-line);grid-template-columns:1fr}
+#main#main#main .ks-scr-m li{padding:2px 12px;border-left:0;font-size:12px;line-height:1.3}
+#main#main#main .ks-cam{min-height:0}
+#main#main#main .ks-stop{left:8px;right:8px;bottom:8px;padding:6px 10px}
+#main#main#main .ks-scan{left:8px;top:8px}
+#main#main#main .ks-zones p{padding:2px 0 4px 10px;font-size:12px}
+#main#main#main .ks-zones b{font-size:18px;line-height:1.2}
+/* the dental app: its phone is held sideways too. The photo first, the report beside it at the end */
+#main#main#main .ks-app #ks-view{display:grid;grid-template-columns:minmax(0,1fr);padding:16px}
+#main#main#main .ks-ph-w{width:100%}
+#main#main#main .ks-ph{width:100%;max-width:372px;margin:0 auto;height:232px;padding:8px}
+#main#main#main .ks-ph-v{width:100%;height:100%;transition:width .7s var(--E)}
+#main#main#main .ks-app[data-s="2"] .ks-ph-v{width:42%;height:100%}
+#main#main#main .ks-app[data-s="2"] .ks-ph-v svg{top:0;height:100%}
+#main#main#main .ks-ph-r{left:auto;right:8px;top:8px;bottom:8px;width:55%;height:auto;padding:4px 10px 0;transform:translateX(110%)}
+#main#main#main .ks-app[data-s="2"] .ks-ph-r{transform:none}
+#main#main#main .ks-ph-r p b{font-size:20px}
+#main#main#main .ks-ph-r li{padding:4px 0;font-size:12px}
+#main#main#main .ks-ph-r small{margin-top:4px}
+#main#main#main .ks-ph-c{bottom:12px;left:36%}
+#main#main#main .ks-ph-k{bottom:12px}
+#main#main#main .ks-ph-b{left:auto;right:24px;bottom:50%;margin:0 0 -24px}
+
+/* ---------------- one hundred parts: the words, and the parts in five rows beside them ---------------- */
+#main#main#main .ks-two{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 32px;align-items:center}
+#main#main#main .ks-two .rk-sh.st-head{margin-bottom:16px!important}
+#main#main#main .ks-two .h2.h2{font-size:28px!important}
+#main#main#main .ks-kv>div{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:8px 0}
+#main#main#main .ks-kv dt{font-size:18px}
+#main#main#main .ks-kv dd{font-size:13px;line-height:1.35}
+#main#main#main .ks-kv+.ks-note{margin-top:8px}
+#main#main#main .ks-stage{padding:16px;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .ks-sw button{height:40px}
+#main#main#main .ks-100{grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:16px 0}
+#main#main#main .ks-100 i{aspect-ratio:.72}
+#main#main#main .ks-sum p{padding-top:12px}
+#main#main#main .ks-sum b{font-size:32px}
+
+/* ---------------- the build: five columns, each on the one before ---------------- */
+#main#main#main .ks-lay{grid-template-columns:repeat(5,minmax(0,1fr));background:none!important;box-shadow:none!important}
+#main#main#main .ks-lay li{display:flex;flex-direction:column;padding:0 12px 0 0;border:0}
+#main#main#main .ks-lay-g{height:116px;margin:0 -12px 8px 0;border-bottom:1px solid var(--sw-line);background:none}
+#main#main#main .ks-lay-g i{flex:none;height:22px;min-height:0;margin-top:1px;padding:0 8px;border:0;font-size:12px;white-space:nowrap}
+#main#main#main .ks-lay small{padding:0}
+#main#main#main .ks-lay h3{margin:0 0 4px;font-size:15px;line-height:1.2}
+#main#main#main .ks-lay p{padding:0;font-size:13px;line-height:1.35}
+
+/* ---------------- what we engineered, the technologies, the choices, the parts ---------------- */
+#main#main#main .ks-offers{display:block}
+#main#main#main .ks-offers ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+#main#main#main .ks-offers a{height:100%;box-sizing:border-box;padding:12px 0}
+#main#main#main .ks-offers b{font-size:18px}
+#main#main#main .ks-offers a span{font-size:14px;line-height:1.35}
+#main#main#main .ks-offers a small{margin:0}
+#main#main#main .ks-tech>div{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;padding:10px 0}
+#main#main#main .ks-tech dt{font-size:18px}
+#main#main#main .ks-tech small{margin:0;font-size:13px}
+#main#main#main .ks-tech ul{gap:6px}
+#main#main#main .ks-tech li{padding:4px 8px;font-size:13px}
+#main#main#main .ks-calls li{grid-template-columns:5fr 4fr 4fr;gap:20px;align-items:baseline;padding:10px 0}
+#main#main#main .ks-calls li+li small{display:none}
+#main#main#main .ks-calls h3{margin:0;font-size:18px}
+#main#main#main .ks-calls li:first-child :is(h3,p){margin-top:4px}
+#main#main#main .ks-calls p{margin:0;font-size:15px;line-height:1.35}
+#main#main#main .ks-3{grid-template-columns:repeat(3,minmax(0,1fr));background-color:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .ks-3>*{padding:16px}
+#main#main#main .ks-3>*+*{border-top:0;border-left:1px solid var(--sw-line)}
+#main#main#main .ks-3 h3{margin:4px 0;font-size:18px;line-height:1.2}
+#main#main#main .ks-3 :is(p,li){font-size:14px;line-height:1.4}
+#main#main#main .ks-live li{padding:8px 0}
+#main#main#main .ks-honest{max-width:none;margin-top:16px}
+/* who decides: a table again */
+#main#main#main .ks-tab{display:table;background:var(--sw-card);box-shadow:var(--lift)}
+#main#main#main .ks-tab thead{display:table-header-group}
+#main#main#main .ks-tab tbody{display:table-row-group}
+#main#main#main .ks-tab tr{display:table-row}
+#main#main#main .ks-tab :is(th,td){display:table-cell;margin:0;padding:8px 16px!important;border-bottom:1px solid var(--sw-line)!important;font-size:14px;line-height:1.35}
+#main#main#main .ks-tab thead th{border-top:0;font-size:13px}
+#main#main#main .ks-tab tbody th{font-size:16px}
+#main#main#main .ks-say{max-width:none;margin-top:24px;font-size:20px}
+
+/* ---------------- the name request and the way to the next story ---------------- */
+#main#main#main section.ks-who{padding-block:32px!important}
+#main#main#main .ks-who h2{font-size:22px}
+#main#main#main .ks-who .ks-w{flex-direction:row;align-items:center}
+#main#main#main section.ks-door{padding-block:24px 0!important}
+#main#main#main .ks-door .ks-w{grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:24px}
+#main#main#main .ks-next-h{margin-bottom:16px}
+#main#main#main .ks-door-b{padding-bottom:24px}
+#main#main#main .ks-door h3{margin-top:8px!important;font-size:28px!important}
+#main#main#main .ks-door-t{margin:12px 0 16px;font-size:15px;line-height:1.4}
+#main#main#main .ks-door .ks-pic{height:216px}
+
+/* ---------------- the list: the filters in one line, then one project after the other, to swipe. The next one shows at the edge ---------------- */
+#main#main#main .ks-pick-b{height:56px;padding:0 16px;gap:0 12px}
+#main#main#main .ks-pick-b small{font-size:12px}
+#main#main#main .ks-pick-b b{font-size:17px}
+#main#main#main .ks-pick-p{max-height:200px;overflow-y:auto;overscroll-behavior:contain}
+#main#main#main .ks-now{margin-top:16px}
+#main#main#main .ks-now p{font-size:17px}
+#main#main#main .ks-g{display:flex;gap:16px;margin:12px 0 0;padding:4px var(--side) 28px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--side);scrollbar-width:none}
+#main#main#main .ks-g::-webkit-scrollbar{display:none}
+#main#main#main .ks-g .ks-c{flex:0 0 calc(100% - 40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;align-items:stretch;height:264px;background:var(--sw-card);box-shadow:var(--lift);scroll-snap-align:start}
+#main#main#main .ks-g .flip .ks-pic{order:0}
+#main#main#main .ks-g .ks-pic{height:100%}
+#main#main#main .ks-g .ks-b{min-width:0;padding:14px 20px 10px}
+#main#main#main .ks-g h3{margin:4px 0;font-size:20px}
+#main#main#main .ks-g .ks-b p:not(.ks-m){font-size:14px;line-height:1.35}
+#main#main#main .ks-r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;margin-top:8px;padding:6px 0}
+#main#main#main .ks-r b{margin:0;font-size:22px}
+#main#main#main .ks-r p{font-size:13px!important}
+#main#main#main .ks-e{margin:0;padding:6px 0;border-bottom:0}
+#main#main#main .ks-e small{display:none}
+#main#main#main .ks-e ul{gap:4px}
+#main#main#main .ks-e li{padding:3px 8px;font-size:12px}
+#main#main#main .ks-b>.ks-l{margin-top:auto;font-size:15px}
+#main#main#main .ks-pages .st-pages{flex-direction:row;align-items:center;margin-top:0}
+#main#main#main .st-pages .st-pages-n{padding:0 16px;white-space:nowrap}
+
+/* ---------------- White papers ---------------- */
+#main#main#main section.wp-stand{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:100vh;min-height:100svh;padding-block:52px 12px!important}
+#main#main#main .wp-stand .ab-w{width:auto;margin:0}
+#main#main#main .wp-stand h1{margin-top:12px;font-size:clamp(44px,15vh,60px);line-height:1.02}
+/* the latest paper beside its short version */
+#main#main#main .wp-wall{gap:24px 20px}
+#main#main#main .wp-new{grid-template-columns:184px minmax(0,1fr);gap:0 32px;padding-bottom:32px}
+#main#main#main .wp-more{grid-column:2}
+#main#main#main .wp-more .eb{margin:0 0 8px}
+#main#main#main .wp-say.wp-say{max-width:none;font-size:15px!important;line-height:1.4!important}
+#main#main#main .wp-more .wp-fig{max-width:none;margin:12px 0;padding:10px 0;gap:16px}
+#main#main#main .wp-fig b{font-size:28px}
+#main#main#main .wp-fig p{font-size:14px;line-height:1.35}
+/* the others: covers turned sideways, the title beside its picture */
+#main#main#main .wp-wall li:not(.wp-new) .wp-cv{display:grid;grid-template-columns:minmax(0,1fr) 38%;grid-template-rows:auto 1fr;aspect-ratio:auto;height:112px}
+#main#main#main .wp-wall li:not(.wp-new) .wp-cv-t{padding:10px 0 0 12px}
+#main#main#main .wp-wall li:not(.wp-new) .wp-cv-t small{display:none}
+#main#main#main .wp-wall li:not(.wp-new) .fz-logo{width:52px}
+#main#main#main .wp-wall li:not(.wp-new) .wp-cv>b{margin:8px 4px 0 12px;font-size:16px;line-height:1.15}
+#main#main#main .wp-wall li:not(.wp-new) .wp-cv-l{display:none}
+#main#main#main .wp-wall li:not(.wp-new) .wp-cv-a{grid-area:1/2/3/3;height:auto;margin:0;padding:12px 8px 0}
+#main#main#main .wp-wall li:not(.wp-new) .wp-cap{flex-direction:column;gap:0;margin-top:8px;font-size:13px;line-height:1.35}
+#main#main#main .wp-wall li:not(.wp-new) .ab-lk{font-size:13px}
+
+@media (max-width:700px){
+#main#main#main#main#main#main .ks-story .st-lead{font-size:14px!important}
+#main#main#main .ks-id dl>div{padding:4px 12px}
+#main#main#main .ks-story h1{font-size:26px}
+#main#main#main .ks-ph-r{width:60%}
+#main#main#main .ks-app[data-s="2"] .ks-ph-v{width:37%}
+#main#main#main .ks-ph-r :is(p,li){letter-spacing:-.03em;white-space:nowrap}
+#main#main#main .ks-ph-r small{display:none}
+#main#main#main .ks-id .ks-ask{padding:0 12px}
+#main#main#main .ks-rows button{padding:0 8px;font-size:13px}
+#main#main#main .ks-rows li>div{padding:12px 16px}
+#main#main#main .ks-rows li>div p{font-size:14px}
+#main#main#main .ks-txt-o{font-size:17px}
+#main#main#main .ks-steps b{font-size:16px}
+#main#main#main .ks-g h3{font-size:18px}
+#main#main#main .ks-g .ks-b{padding-inline:16px}}
