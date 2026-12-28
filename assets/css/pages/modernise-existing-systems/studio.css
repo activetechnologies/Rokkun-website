@@ -113,6 +113,27 @@ html.v-m body .dt6-r .ck svg{stroke:#143DB2}
 html.v-m body .rg8-h b{font-weight:500;letter-spacing:-.02em}
 html.v-m body .rg8-ck{border-radius:0;background:#EAF0FF}
 html.v-m body .rg8-ck svg{stroke:#143DB2}
+/* compare the risk: a label stands close to its own answer, and the groups stand clear of each other */
+html.v-m body .rg8-h{margin-bottom:12px}
+html.v-m body .rg8-r{padding:24px 0 20px}
+html.v-m body .rg8-rk{margin-top:16px}
+html.v-m body .rg8-rk em{margin-bottom:4px;line-height:20px}
+html.v-m body .rg8-ck{margin-top:0}
+html.v-m body .rg8-tg{min-height:44px;margin-top:12px}
+html.v-m body .rg8-tg .pm{transform-origin:100% 50%}
+html.v-m body .rg8-tg[aria-expanded=true] .pm::after{transform:rotate(0)}
+html.v-m body .rg8-o dl{gap:0;margin:8px 0 4px}
+html.v-m body .rg8-o dt{margin-bottom:4px}
+html.v-m body .rg8-o dd+dt{margin-top:20px}
+}
+/* on a phone everything in a row starts on one left edge, across the full width */
+@media (max-width:640px){
+html.v-m body .rg8-h{flex-direction:row-reverse;align-items:baseline;justify-content:space-between}
+html.v-m body .rg8-r{grid-template-columns:minmax(0,1fr);gap:8px}
+html.v-m body .rg8-n{margin:0}
+html.v-m body .rg8-rk{position:relative;max-width:19em}
+html.v-m body .rg8-ck{position:absolute;top:0;left:0}
+html.v-m body .rg8-rk em{padding-left:28px}
 }
 /* the first option's drawing has three parts and must stay on one line */
 html.v-d body #ready .ql-ui:has(.api){padding:20px 12px}
