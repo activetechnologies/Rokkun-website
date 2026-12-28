@@ -115,7 +115,7 @@ test('cards to swipe say where you are', async ({ browser }) => {
 });
 
 /* Akshay, 26 Dec 2026: the shadow of the cards ended in a straight line behind "1 of 4" and the arrows, as if two sections met there */
-const swipes = ['/tech-startups/ai-engineering', '/tech-startups/cybersecurity-and-ai-security', '/ai-first-software/build', '/ai-first-software/modernise', '/digital-twins/operations', '/industries/education', '/about/our-story', '/about/life-at-rokkun'];
+const swipes = ['/tech-startups/ai-engineering', '/tech-startups/cybersecurity-and-ai-security', '/ai-first-software/build', '/ai-first-software/modernise', '/digital-twins/physical-assets', '/digital-twins/operations', '/industries/education', '/about/our-story', '/about/life-at-rokkun'];
 for (const path of swipes) for (const colorScheme of ['light', 'dark'] as const) {
   test(`${path}, ${colorScheme}: the row under the swipe cards stands on one plain background`, async ({ browser }) => {
     for (const width of [390, 820]) {

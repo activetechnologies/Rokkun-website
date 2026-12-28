@@ -1,5 +1,4 @@
 /* digital-twin-physical-assets · mobile · section "signs". Words live in src/content/pages/digital-twin-physical-assets.ts. */
-import Asks from '../sections/Asks';
 import { content } from '@/content/pages/digital-twin-physical-assets';
 
 const c = content.sections;
@@ -16,7 +15,108 @@ export default function Signs() {
           <p className="ld rv st-lead">{c.signs.everyPLCMeterAnd}
           </p>
         </div>{" "}
-        <Asks />{" "}
+        <div className="wg-stk" id="wgStk">
+          <article className="wg-c" style={{ "--i": "0" }}>
+            <div className="wg-t">
+              <small className="wg-n">{c.signs.s0104}
+              </small>
+            </div>
+            <p className="wg-l">{c.signs.breakdowns}
+            </p>
+            <h3>{c.signs.willAnyMachineStop}
+            </h3>
+            <p className="wg-a">
+              <span>{c.signs.theTwinsAnswer}
+              </span>{c.signs.machine3sBearingIs}
+            </p>
+            <p className="wg-r">{c.signs.readsVibrationSensorRun}
+            </p>
+            <a className="wg-f" href="#twin">
+              <span>{c.signs.answeredBy}
+              </span>
+              <b>{c.signs.predict}
+              </b>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </a>
+          </article>
+          <article className="wg-c" style={{ "--i": "1" }}>
+            <div className="wg-t">
+              <small className="wg-n">{c.signs.s0204}
+              </small>
+            </div>
+            <p className="wg-l">{c.signs.risingCosts}
+            </p>
+            <h3>{c.signs.whyIsOurCost}
+            </h3>
+            <p className="wg-a">
+              <span>{c.signs.theTwinsAnswer}
+              </span>{c.signs.machine3HasUsed}
+            </p>
+            <p className="wg-r">{c.signs.readsEnergyMeterProduction}
+            </p>
+            <a className="wg-f" href="#twin">
+              <span>{c.signs.answeredBy}
+              </span>
+              <b>{c.signs.mirror}
+              </b>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </a>
+          </article>
+          <article className="wg-c" style={{ "--i": "2" }}>
+            <div className="wg-t">
+              <small className="wg-n">{c.signs.s0304}
+              </small>
+            </div>
+            <p className="wg-l">{c.signs.newOrders}
+            </p>
+            <h3>{c.signs.canThisLineTake}
+            </h3>
+            <p className="wg-a">
+              <span>{c.signs.theTwinsAnswer}
+              </span>{c.signs.yesAtSettingB}
+            </p>
+            <p className="wg-r">{c.signs.readsHowPastRuns}
+            </p>
+            <a className="wg-f" href="#twin">
+              <span>{c.signs.answeredBy}
+              </span>
+              <b>{c.signs.test}
+              </b>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </a>
+          </article>
+          <article className="wg-c" style={{ "--i": "3" }}>
+            <div className="wg-t">
+              <small className="wg-n">{c.signs.s0404}
+              </small>
+            </div>
+            <p className="wg-l">{c.signs.knowHow}
+            </p>
+            <h3>{c.signs.whatHappensWhenOur}
+            </h3>
+            <p className="wg-a">
+              <span>{c.signs.theTwinsAnswer}
+              </span>{c.signs.theirChecksLiveOn}
+            </p>
+            <p className="wg-r">{c.signs.readsChecksWrittenDown}
+            </p>
+            <a className="wg-f" href="#twin">
+              <span>{c.signs.answeredBy}
+              </span>
+              <b>{c.signs.suggest}
+              </b>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </a>
+          </article>
+        </div>{" "}
         <div className="dst rv">
           <div>
             <b>
