@@ -1,72 +1,81 @@
-/* digital-twin-physical-assets · Why a twin: without and with a twin, in two looks for Akshay to choose from, on the preview only.
-   Look 1: two sheets side by side, a row for each topic. Look 2: the same month twice; one switch moves its events to where the twin puts them.
+/* digital-twin-physical-assets · Why a twin: without and with a twin, in two ideas for Akshay to choose from, on the preview only.
+   Idea 1: the messages in the plant beside the one answer of the twin. Idea 2: four questions; the blue sheet with the twin's answers is pulled across.
    Behaviour: js/pages/digital-twin-physical-assets/asks.js. */
 import type { CSSProperties } from 'react';
 import { content } from '@/content/pages/digital-twin-physical-assets';
 
 const { signs: s, top } = content.sections;
-const vars = (v: Record<string, string | number>) => v as CSSProperties;
+const order = (i: number) => ({ '--i': i }) as CSSProperties;
 
-/** In the month: week and weekday from 0, days, words. */
-type Event = [number, number, number, string];
-const topics: { name: string; now: [string, string]; twin: [string, string]; month: [Event, Event] }[] = [
-  { name: s.breakdowns, now: [s.machineDecides, s.aWornBearing], twin: [s.youDecide, s.bearingChanged], month: [[1, 2, 3, s.monthBreaksDown], [0, 6, 1, s.monthBearing]] },
-  { name: s.risingCosts, now: [s.seenOnTheBill, s.costIsUp], twin: [s.seeTheDay, s.morePowerSince], month: [[3, 4, 1, s.monthBill], [0, 1, 1, s.monthPower]] },
-  { name: s.newOrders, now: [s.findOutOnTheLine, s.everySettingCosts], twin: [s.knowBefore, s.settingBKeeps], month: [[2, 0, 4, s.monthTrials], [2, 0, 1, s.monthStarts]] },
-  { name: s.knowHow, now: [s.retiresWith, s.whatTheyKnow], twin: [s.staysWith, s.checksLiveOn], month: [[3, 0, 2, s.monthExpert], [3, 0, 1, s.monthRules]] },
+type Message = [who: string, time: string, words: string];
+const talks: { name: string; question: string; messages: Message[]; at: string; answer: string; reads: string }[] = [
+  { name: s.breakdowns, question: s.willAnyMachineStop, at: '06:00', answer: s.twinBearing, reads: s.readsVibrationSensorRun,
+    messages: [[s.operator, '09:12', s.hasStopped], [s.shiftLead, '09:20', s.whyStopped], [s.maintenance, '11:45', s.noSpare]] },
+  { name: s.risingCosts, question: s.whyIsOurCost, at: '06:00', answer: s.twinPower, reads: s.readsEnergyMeterProduction,
+    messages: [[s.finance, '10:05', s.billUp], [s.production, '10:40', s.notUs], [s.maintenance, '14:15', s.runFine]] },
+  { name: s.newOrders, question: s.canThisLineTake, at: '09:31', answer: s.twinSetting, reads: s.readsHowPastRuns,
+    messages: [[s.sales, '09:30', s.needsYes], [s.production, '09:50', s.tryOnLine], [s.quality, '16:20', s.trialScrap]] },
+  { name: s.knowHow, question: s.whatHappensWhenOur, at: '06:11', answer: s.twinRule, reads: s.readsChecksWrittenDown,
+    messages: [[s.operator, '06:10', s.rattles], [s.shiftLead, '06:25', s.whoKnows], [s.operator, '06:30', s.retiredInMarch]] },
 ];
 
-const Turn = () => (
-  <div className="wm-n" role="group" aria-label={s.whyATwin}>
-    <button type="button" className="on" aria-pressed="true">{s.withoutATwin}</button>
-    <button type="button" aria-pressed="false">{s.withATwin}</button>
-  </div>
-);
-
-const Sheet = ({ v }: { v: 'now' | 'twin' }) => (
-  <div className={v === 'twin' ? 'ws-b st-on-blue' : 'ws-a'}>
-    <h3>{v === 'twin' ? s.withATwin : s.withoutATwin}</h3>
-    <ul>
-      {topics.map((t, i) => (
-        <li key={t.name} style={vars({ '--i': i })}>
-          <small>{t.name}</small>
-          <b>{t[v][0]}</b>
-          <p>{t[v][1]}</p>
-        </li>
+const Talks = () => (
+  <div className="pt" data-talks="">
+    <div className="pt-n" role="group" aria-label={s.whyATwin}>
+      {talks.map((t, i) => <button key={t.name} type="button" className={i ? undefined : 'on'} aria-pressed={!i}>{t.name}</button>)}
+    </div>
+    <div className="pt-b" aria-live="polite">
+      {talks.map((t, i) => (
+        <div key={t.name} className={`pt-p${i ? '' : ' on'}`} aria-hidden={i > 0}>
+          <h3>{t.question}</h3>
+          <div className="pt-l">
+            <p className="pt-k">{s.withoutATwin} <span>{top.sample}</span></p>
+            <ul>
+              {t.messages.map(([who, time, words], m) => (
+                <li key={time} style={order(m)}><small>{who} <time>{time}</time></small><p>{words}</p></li>
+              ))}
+            </ul>
+          </div>
+          <div className="pt-r st-on-blue" style={order(3)}>
+            <p className="pt-k">{s.withATwin}</p>
+            <div><small>{s.machineTwin} <time>{t.at}</time></small><b>{t.answer}</b></div>
+            <p className="pt-s">{t.reads}</p>
+          </div>
+        </div>
       ))}
-    </ul>
+    </div>
   </div>
 );
 
-const Month = () => (
-  <div className="wm" data-turn="">
-    <div className="wm-h">
-      <Turn />
-      <p>{s.theSameMonth} <span>{top.sample}</span></p>
+const pairs = [[s.qStop, s.aBreaks, s.aSunday], [s.qCost, s.aThree, s.aPower], [s.qProduct, s.aTry, s.aSetting], [s.qRattle, s.aRetired, s.aBelt]];
+
+const Sheet = ({ twin = false }) => (
+  <dl className={twin ? 'pq-b st-on-blue' : 'pq-a'}>
+    {pairs.map(([question, now, then]) => <div key={question}><dt>{question}</dt><dd>{twin ? then : now}</dd></div>)}
+  </dl>
+);
+
+const Pull = () => (
+  <div className="pq shut" data-pull="">
+    <div className="pq-n" role="group" aria-label={s.whyATwin}>
+      <button type="button" className="on" aria-pressed="true">{s.withoutATwin}</button>
+      <button type="button" aria-pressed="false">{s.withATwin}</button>
     </div>
-    <div className="wm-c">
-      <div className="wm-d" aria-hidden="true">{s.weekdays.split(' ').map((d) => <span key={d}>{d}</span>)}</div>
-      <div className="wm-g">
-        {Array.from({ length: 28 }, (_, i) => <i key={i} className={i % 7 > 4 ? 'end' : undefined} />)}
-        {topics.map((t, i) => t.month.map(([week, day, days, words], side) => {
-          const [toWeek, toDay] = t.month[1 - side];
-          return (
-            <p key={words} className={`wm-e${side ? ' twin' : ' on'}${day > 3 ? ' end' : ''}`} aria-hidden={side === 1}
-              style={vars({ '--i': i, '--k': week, '--d': day, '--n': days, '--dk': toWeek - week, '--dd': toDay - day })}><span>{words}</span></p>
-          );
-        }))}
-      </div>
+    <div className="pq-s">
+      <Sheet /><Sheet twin />
+      <span className="pq-g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg></span>
     </div>
+    <p className="pq-f">{s.dragAcross} <span>{top.sample}</span></p>
   </div>
 );
 
 export default function Asks() {
   return (
     <div className="wtw">
-      <p className="wtw-l">{s.look1}</p>
-      <div className="ws" data-turn=""><Turn /><Sheet v="now" /><Sheet v="twin" /></div>
-      <p className="wtw-l">{s.look2}</p>
-      <Month />
+      <p className="wtw-l">{s.idea1}</p>
+      <Talks />
+      <p className="wtw-l">{s.idea2}</p>
+      <Pull />
     </div>
   );
 }
