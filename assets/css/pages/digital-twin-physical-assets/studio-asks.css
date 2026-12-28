@@ -107,7 +107,7 @@
 .wb-s .wtw-dr{grid-area:1/2;height:48px;margin-top:4px}
 .wtw .wb-h{margin-top:0;font-size:20px}
 .wtw .wb-x{grid-column:1/-1;margin-top:4px}
-.wb-n button{padding:12px 20px}}
+.wb-n button{padding:16px;white-space:nowrap}}
 @media (prefers-reduced-motion:no-preference){
 .wa{transition:transform .85s var(--ds-e)}
 .wa-p{transition:opacity .5s,visibility .5s}
