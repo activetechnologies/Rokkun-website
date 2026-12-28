@@ -1,5 +1,6 @@
 /* modernise-existing-systems · mobile · section "ai". Words live in src/content/pages/modernise-existing-systems.ts. */
 import { content } from '@/content/pages/modernise-existing-systems';
+import Compare from '@/components/shared/Compare';
 
 const c = content.sections;
 
@@ -13,9 +14,6 @@ const risks = [
 ];
 const others = [c.ai.freelancer, c.ai.yourOwnTeam, c.ai.consultancy];
 
-/** A word with a hyphen never breaks at the end of a line. */
-const whole = (text: string) => text.split(/(\S+-\S+)/).map((t, i) => (i % 2 ? <span className="rg8-w" key={i}>{t}</span> : t));
-
 export default function Ai() {
   return (
     <section className="s wh" id="ai" data-ch="Lower risk">{" "}
@@ -28,34 +26,7 @@ export default function Ai() {
           <p className="ld rv st-lead">{c.ai.aFailedCutoverOn2}
           </p>
         </div>{" "}
-        <div className="rg8 rv" id="rg8" data-unique="">{" "}
-          <ol className="rg8-l">
-            {risks.map((r, i) => (
-              <li className="rg8-r" key={r.name}>
-                <h3>
-                  <button type="button" className="rg8-tg" aria-expanded={i === 0} aria-controls={`rg8-${i}`}>
-                    <span>{r.name}</span>
-                    <i className="pm" aria-hidden="true" />
-                  </button>
-                </h3>
-                <dl className="rg8-t us">
-                  <div>
-                    <dt>{c.ai.rokkun}</dt>
-                    <dd>{whole(r.us)}</dd>
-                  </div>
-                </dl>
-                <dl className="rg8-t" id={`rg8-${i}`} hidden={i !== 0}>
-                  {others.map((who, n) => (
-                    <div key={who}>
-                      <dt>{who}</dt>
-                      <dd>{whole(r.others[n])}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </li>
-            ))}
-          </ol>{" "}
-        </div>{" "}
+        <Compare rows={risks} us={c.ai.rokkun} others={others} />{" "}
         <p className="wh6-n rv">
           <b>{c.ai.weStayToSupport}
           </b>{" "}{c.ai.whatWeChange}

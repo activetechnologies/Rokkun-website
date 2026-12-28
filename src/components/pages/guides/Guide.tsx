@@ -63,11 +63,13 @@ function Rows({ c, sep }: { c: Table; sep?: boolean }) {
         <tbody>
           {c.rows.map(({ cells: [name, ...rest], sources }) => (
             <tr key={name}>
-              <th scope="row" data-h={c.even ? c.head[0] : undefined}>{name}</th>
+              <th scope="row" data-h={c.even ? c.head[0] : undefined}><div>{name}</div></th>
               {rest.map((t, i) => (
                 <td key={c.head[i + 1]} data-h={c.head[i + 1]}>
-                  {c.strong === i + 1 ? <strong>{t}</strong> : t}
-                  {i === rest.length - 1 && sources?.map((n) => <Src key={n} n={n} />)}
+                  <div>
+                    {c.strong === i + 1 ? <strong>{t}</strong> : t}
+                    {i === rest.length - 1 && sources?.map((n) => <Src key={n} n={n} />)}
+                  </div>
                 </td>
               ))}
             </tr>
