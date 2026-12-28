@@ -43,5 +43,6 @@
     x.scrollIntoView({ block: 'center', behavior: 'instant' });
   };
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#faq-"]'); if (a && a.hash === location.hash) ask(); });
-  addEventListener('hashchange', ask); setTimeout(ask, 300);
+  addEventListener('hashchange', ask);
+  if (location.hash) setTimeout(ask, 300); /* only for an address the page was opened with: a question tapped before then would open again after it was closed */
 })();
