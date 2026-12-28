@@ -65,3 +65,52 @@ dark theme by itself. Never write a dark rule for something the map can do: corr
    A page that the browser kept (Back in Safari) and other open tabs follow the visitor's newest choice (`follow` in `ds/st-dark.js`).
    Navy lines in a picture turn pale blue by themselves (`CANVAS` in `PageShell.tsx`). A picture made for a white page is dimmed in the page's `dark.css`.
 
+## How the shared parts work inside
+
+What each part must look like and do is in STYLE.md; here is only which file does it, and what went wrong before.
+
+**Headlines, lines and sizes.** `ds/st-sep.css` draws the dashed line above every section, so a new section needs nothing; the homepage draws the same line in `homepage/02-home.css`.
+`ds/st-fit.css` holds the sizes that make a section fit one screen: sizes only, never a colour, because the dark theme does not read it. `ds/st-size.css` evens out the font sizes of the older pages.
+`text-wrap: pretty` in `ds/st-theme.css` fills the second line of a text. `ds/st-list.js` keeps the names of a list beside a picture and opens one part.
+
+**Choices.** The next button is `.st-nx` in `ds/st-theme.css`. Phases: `ds/st-phases.css` and `.js`; a link with `data-ph="2"` opens the third phase. Picker: `ds/st-picker.css` and `.js`. Page numbers: `ds/st-pages.css` and `.js`.
+The mark under an open tab is as wide as the whole row and cut with `clip-path`, because a narrow mark that is moved steps out by part of a pixel (`tests/edges.spec.ts`).
+
+**Sections.** The words of the four MOVE steps stand once, in `src/content/site/move-steps.ts`; `MoveCard` in `phone/kit.tsx` shows them on phones, `ds/st-move.js` fills the letters. The outcome-based pricing link after the MOVE panels is `.obl`.
+What we build: `ds/st-bento.js`, on phones its "pick". Next step: `ds/st-mosaic.js` (data mosaic), `ds/st-twin-field.js` (digital twins). ONICX graphic: `ds/st-graphic.css`. The arrows of the case studies band: `ds/st-arrows.css`.
+The guides overview is `Overview.tsx` and `Peek.tsx` in `pages/guides`; the author is `By` in `Guide.tsx`; a link in a guide's text is written `[words](route id)` in the content file (`Words` in `guides/parts.tsx`). Exchange rates: `src/content/guides/currencies.ts`.
+
+**Questions.** `Faq.tsx`, `ds/st-faq.css` and `ds/st-faq.js`. No other file styles `.faq`.
+
+**Forms.** Enquiry form: `ds/st-ask.css` and `.js`. Phone field: `ds/st-tel.css` and `.js`; the country comes from the browser's time zone, or from the connection when the browser cannot tell.
+Typing on a phone: `ds/st-type.js`. In a drawer, long notes and extras step aside (`data-nokeys`) and the row with the button (`data-go`) follows the last field. The field glides in .68s with the curve of the accordions; .46s with the drawer's curve felt like a jerk.
+Only positions are animated, because a phone that is opening its keyboard stutters on anything else. The next step of a form opens without a chosen field, because a phone opens no keyboard for it. Following the keyboard does not work on an iPhone.
+
+**Menu, pop-ups, cookie question.** `ds/st-menu.js`; the pop-up frame is `RK.pop`; `Visits.tsx` with `ds/st-visits.css`.
+
+**Phones.** A page either has a `Phone.tsx` (the MOVE pages: `src/components/phone/kit.tsx` with `Deck`, `Sheets`, `Rows`, `Drawers`, `Sheet`, `Swipe`, and `ds/st-phone.css` and `.js`; a phone loads none of the page's other styles or scripts),
+or it keeps its `mobile/` or single layout and one shared layer shortens it: `ds/st-fold.css` and `ds/st-fold.js`, words in `src/content/site/fold.ts`, tested in `tests/fold-phone.spec.ts`. That script moves the page's own parts, never copies them; a new section is added in its list "where each one stands".
+The homepage: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js`, and the phone part of the case studies in `12-page.js`.
+
+- *Bars:* `Dock` (the end of `ds/st-fold.css`; on the MOVE pages `ds/st-phone.css`), `TouchBar.tsx` (Get in touch alone), `QuietTouch.tsx` (homepage).
+- *Next page:* `ds/st-next.js`, order in `src/config/next-page.ts`. Our AI in its drawer: `ds/st-next-ai.js`, its light `ds/st-next-light.js`. The glow is made of shadows and gradients, never of a blur filter, which Safari cuts off at a hard edge. Pages for a topic: `src/content/site/find-page.ts`.
+  `npx tsx tools/checks/ask-guide.ts <address>` asks a running site about 150 questions and counts the right answers; run it after every change of that list or of the prompt. How it works: `docs/superpowers/specs/2026-12-27-ai-search-design.md`.
+- *Swipes:* `ds/st-swipe.js`. One element has one swipe: a page's own handler on a block that has the shared one moves two steps at once.
+- *Accordions:* `ds/st-rows.js` moves every one. A row is a button with `aria-expanded` or a `<summary>`. A page's own script only says open or closed; it never sets a height, scrolls or closes the other rows. Only `translate`, `transform` and `opacity` are animated, never a height or `clip-path`,
+  because an iPhone stops every other movement while the page is busy. The new places are set at once, then everything glides there. On a computer, a new accordion is added to the list `WIDE` in that file; tabs and steps beside a picture are not accordions.
+- *Drawers:* the arrow up and the top edge are in `ds/st-drawer.css`.
+- *Taps:* `ds/st-tap.css`, also the empty layer that makes a small thing easy to tap. Write hover styles as always: `tools/build/touch.ts` keeps every `:hover` and `:active` rule for devices with a pointer when the site is built.
+- *Sideways movement and zoom:* `ds/st-lock.css` on every page; bars hide with `html.zoomed` (`js/site/site.js`).
+
+**What an iPhone needs.**
+
+- Heights: the banner and Who we are use `100lvh`, the screen with Safari's bars folded away; with `100svh` the next section showed about 80px early. Chrome on an iPhone can keep the old height after a turn; `js/site/turned.js` notices it and gives the banner the window's height. It is not even fetched before the first turn (`tests/turned.spec.ts`).
+- Movement with the finger is CSS `animation-timeline`; browsers without it stand still. A script moves the banner's words, because the CSS effect could stay at its end and leave them faded at the top.
+- Logos: never one long moving strip, which is larger than a phone keeps in memory, so logos jerked and disappeared. The banner's moving picture rests while the logos are in view. A touch counts as a hover, which stopped them for good.
+- The end of the page: while the footer is in view, `html` and `body` have its colour. Safari takes the body's plain colour first, Chrome the one of `html`.
+- Safari can darken a site by itself (Adaptive Dark Mode, Safari 27.3). `PageShell` tells it not to. Plain `color-scheme:light` does not stop it, only `light only` does.
+
+**Phones held sideways.** `ds/st-sideways.css` and `.js` for the side, the header and the footer of every such page; `ds/st-sideways-home`, `ds/st-sideways-move` and `ds/st-sideways-startup` for the page's own parts. `Sideways.tsx` loads them. The stylesheets apply to that screen only, the scripts are fetched only when the phone is held that way.
+The dark theme does not read these stylesheets: their colours stand at the top of the file, light and dark. Chrome on an iPhone keeps the strip beside the camera free itself.
+
+**Dark theme, two special cases.** A part in its own shadow root (the sample screens of What we build) gets its dark styles in the browser, from `ds/st-dark.js`. An animation between colours is repeated under its own name in the dark stylesheet, which is switched off in the light theme.
