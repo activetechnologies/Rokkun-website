@@ -205,6 +205,17 @@ function visit(request: Request): Response {
   return Response.json({ ask: !known || ASK.has(country), currency: ofCountry(known ? country : '') }, { headers: { 'Cache-Control': 'private, max-age=86400', 'X-Robots-Tag': 'noindex' } });
 }
 
+/** A file of the site, else the 404 page. That page is never kept: the headers of /_assets/ would give it a year, and a browser that asks for a new
+ *  stylesheet in the first minutes of a release would go on without it. So `not_found_handling` stays out of wrangler.jsonc: it answers before this does. */
+async function file(request: Request, env: Env) {
+  const found = await env.ASSETS.fetch(request);
+  if (found.status !== 404) return found;
+  const page = await env.ASSETS.fetch(new Request(new URL('/404', request.url)));
+  const headers = new Headers(page.headers);
+  headers.set('Cache-Control', 'no-store');
+  return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
+}
+
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -215,7 +226,7 @@ const worker = {
     }
     if (url.pathname === '/api/visit' && request.method === 'GET') return visit(request);
     const handler = { '/api/enquiry/read': read, '/api/enquiry/check': check, '/api/enquiry': send, '/api/paper': paper, '/api/guide': guide, '/api/visit': visited }[url.pathname];
-    if (!handler && url.pathname !== '/api/find') return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : env.ASSETS.fetch(request);
+    if (!handler && url.pathname !== '/api/find') return url.pathname.startsWith('/api/') ? reply({ error: 'not_found' }, 404) : file(request, env);
     if (request.method !== 'POST') return reply({ error: 'method' }, 405);
     if (request.headers.get('Origin') !== url.origin) return reply({ error: 'origin' }, 403);
     if (Number(request.headers.get('Content-Length') ?? MAX_BODY + 1) > MAX_BODY) return reply({ error: 'too_large' }, 413);

@@ -71,6 +71,39 @@ for (const [look, start] of LOOKS) {
     await expect(second).toHaveAttribute('aria-expanded', 'true');
   });
 
+  test(`a click on a menu name keeps the menu that pointing at it has opened, ${look}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await go(page, start);
+    const names = page.locator('#rk-hd button.tr');
+    for (let i = 0; i < await names.count(); i++) {
+      const tr = await openPanel(page, i);
+      for (let k = 0; k < 2; k++) {
+        await tr.click();
+        await page.waitForTimeout(400); // longer than the menu waits before it closes
+        await expect(tr).toHaveAttribute('aria-expanded', 'true');
+      }
+    }
+    await page.mouse.move(720, 890);
+    await expect(page.locator('#rk-hd button.tr[aria-expanded=true]'), 'moving away closes it').toHaveCount(0);
+  });
+
+  test(`Enter on a menu name opens and closes the menu, ${look}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await go(page, start);
+    const tr = page.locator('#rk-hd button.tr').first();
+    await tr.focus();
+    for (const open of ['true', 'false']) { await page.keyboard.press('Enter'); await expect(tr).toHaveAttribute('aria-expanded', open); }
+  });
+
+  test(`a second tap on a menu name closes the menu on a wide touch screen, ${look}`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1366, height: 1024 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await go(page, start);
+    const tr = page.locator('#rk-hd button.tr').first();
+    for (const open of ['true', 'false']) { await tr.tap(); await page.waitForTimeout(400); await expect(tr).toHaveAttribute('aria-expanded', open); }
+    await context.close();
+  });
+
   test(`keyboard focus leaving the menu closes it, ${look}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await go(page, start);
