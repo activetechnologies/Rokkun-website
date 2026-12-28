@@ -11,7 +11,7 @@
     sunrise: ['#FFCF5C', '#FFE59F', '#FFF9E9', '#D3E0FF', '#EEF3FF'],
   };
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-  const FS = `precision highp float;uniform vec2 r;uniform float t,n,m,z,q,g;uniform vec3 b;uniform vec3 c[5];
+  const FS = `precision highp float;uniform vec2 r;uniform float t,n,m,z,q,g,d;uniform vec3 b;uniform vec3 c[5];
   float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   vec3 pal(float x){x=clamp(x,0.,1.)*4.;vec3 a=mix(c[0],c[1],smoothstep(0.,1.,x));a=mix(a,c[2],smoothstep(1.,2.,x));a=mix(a,c[3],smoothstep(2.,3.,x));return mix(a,c[4],smoothstep(3.,4.,x));}
   /* the other shapes: 1 square tiles on the page's frame, 2 rings */
@@ -26,7 +26,10 @@
   vec2 u=gl_FragCoord.xy/r;float f=fract(u.x*n),k=(f-.5)*q;
   float x=u.x+k*.11+m*.05,y=u.y;
   float w=x*1.05+.22*sin(y*3.1+t*.32+x*2.2)+.13*sin(x*5.2-y*2.3-t*.24)+.10*(y-.5);
-  float s=w+k*.04;vec3 o=pal(s*.95+z);
+  float s=(w+k*.04)*.95+z;
+  /* data-low: near the bottom edge the colours stop at this point of the palette, so that small white words there stay readable while the field moves */
+  if(d>0.&&s>.35){float e=d-.35;s=mix(.35+e*(1.-exp((.35-s)/e)),s,smoothstep(.24,.8,y));}
+  vec3 o=pal(s);
   o*=1.+.03*k;o+=.022*q*smoothstep(.92,1.,f);
   o+=(h(gl_FragCoord.xy)-.5)*.022;gl_FragColor=vec4(o,1.);}`;
   const make = box => {
@@ -39,6 +42,7 @@
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
     gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(p, 'a'), 2, gl.FLOAT, false, 0, 0);
     const U = k => gl.getUniformLocation(p, k), R = U('r'), T = U('t'), N = U('n'), M = U('m'); gl.uniform1f(U('z'), box.dataset.field === 'deep' ? -0.14 : -0.02);
+    gl.uniform1f(U('d'), +box.dataset.low || 0);
     const shape = ['', 'tiles', 'rings'].indexOf(box.dataset.shape || ''), B = U('b'); gl.uniform1f(U('g'), shape); gl.uniform1f(U('q'), 'flow' in box.dataset ? 0 : 1); const C = U('c'); let col = PAL[key()].flatMap(rgb), name = key(); gl.uniform3fv(C, col); box.prepend(cv);
     let on = false, slow = false, tries = 0, best = 99, m = 0, mt = 0, last = 0, off = +box.dataset.t || 0;
     /* a box that changes its data-field blends to the new colours */

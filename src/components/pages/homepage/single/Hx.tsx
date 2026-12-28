@@ -6,7 +6,7 @@ const c = content.sections;
 
 export default function Hx() {
   return (
-    <section className="hero fld f-deep" id="hx" data-field="deep" data-rib="84">
+    <section className="hero fld f-deep" id="hx" data-field="deep" data-rib="84" data-low="0.6">
       <div className="w">{" "}
         <h1>
           <span>{c.hx.enterpriseAIThatScales}
