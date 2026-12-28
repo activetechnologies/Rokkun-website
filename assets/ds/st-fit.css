@@ -171,8 +171,8 @@ html body #industries .ic-t:not(#_) span{padding-block:4px;line-height:1.3}
 html body #industries .ic-n:not(#_)>div{padding-block:16px}
 
 /* Digital twins */
-html body #signs :has(>.wtw)+.dts:not(#_){margin-top:48px}
-html body #signs :has(>.wtw)+.dts:not(#_) .rk-cell{padding-block:16px}
+html body #signs :has(>.fk) .dts:not(#_){margin-top:48px}
+html body #signs :has(>.fk) .dts:not(#_) .rk-cell{padding-block:16px}
 html body #signs .dt-call:not(#_){margin-top:20px}
 html body #twin .t3-hd:not(#_){padding-block:12px}
 html body #twin .t3-segw:not(#_){padding-block:8px}
