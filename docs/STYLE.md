@@ -236,7 +236,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Chips** are for short names in a row, such as the tools under "Built with": 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **On phones and tablets** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
-- **Comparisons and labelled facts on phones (`Compare.tsx`, the tables of the guides):** a small table, never two narrow columns of sentences and never a label stacked on every answer. The label stands left in 13px, the answer right in 16px, 24px a line, a hairline between the rows. Our own row stands on pale blue `#EAF0FF`, comes first and is always visible; the others open under the question's name. No ticks, crosses, numbers or second heading. (Akshay, 28 Dec 2026)
+- **Comparisons and labelled facts on phones (`Compare.tsx`, the tables of the guides):** a small table, never two narrow columns of sentences and never a label stacked on every answer. The label stands left in 13px, the answer right in 16px, 24px a line, a hairline between the rows. Our own row stands on pale blue `#EAF0FF`, comes first and is always visible; the others open under the question's name. No ticks, crosses, numbers or second heading.
 
 ### Buttons, tabs and choices
 
