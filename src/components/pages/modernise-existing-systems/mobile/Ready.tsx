@@ -5,7 +5,7 @@ const c = content.sections;
 
 export default function Ready() {
   return (
-    <section className="s wh" id="ready" data-ch="Your options">{" "}
+    <section className="s wh" id="ready" data-ch="System by system">{" "}
       <div className="w">{" "}
         <div className="hd">
           <span className="eb rv">{c.ready.fourOptions}
