@@ -129,7 +129,7 @@ export const content = {
       fitsWhenAnother: "Fits when another system already does the same job",
       whatsStillNeeded: "What's still needed moves across; the rest is archived",
       youEndUpWithOne: "You end up with one system to run, and lower running cost",
-      fourOptions: "Four options",
+      fourOptions: "Your options",
       notEveryOldSystem: "Know which systems to keep, modernise, replace or retire.",
       weLookAtEach: "We look at each system in turn. Some only need a secure connection, so your budget goes to the ones that hold you back.",
       fourModernisationOptions: "Four modernisation options",
@@ -348,7 +348,7 @@ export const content = {
     },
     ai: {
       lowerRisk: "Lower risk",
-      bigEnoughToCarry: "We rehearse the way back before your business switches over.",
+      bigEnoughToCarry: "The team you choose decides how safely you modernise.",
       aFailedCutoverOn: "A failed cutover can stop orders, invoices and pay. In 19 years we have modernised many complex systems, so we know where these projects go wrong.",
       whosThereWhenIt: "Who you choose",
       whosThereWhenIt2: "Who you choose",
