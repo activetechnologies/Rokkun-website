@@ -17,7 +17,7 @@ function Parts() {
           <thead><tr>{p.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
           <tbody>
             {p.rows.map((r) => (
-              <tr key={r.name}><th scope="row">{r.name}</th><td>{r.text}</td><td data-h={p.head[2]}><strong>{r.price}</strong>{r.sources.map((n) => <Src key={n} n={n} />)}</td></tr>
+              <tr key={r.name}><th scope="row">{r.name}</th><td>{r.text}</td><td data-h={p.head[2]}><div><strong>{r.price}</strong>{r.sources.map((n) => <Src key={n} n={n} />)}</div></td></tr>
             ))}
           </tbody>
         </table>
@@ -41,7 +41,7 @@ function Drivers() {
         <Head c={d} />
         <table className="gd-t gd-t3 gd-lm">
           <thead><tr>{d.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-          <tbody>{d.rows.map((r) => <tr key={r.name}><th scope="row">{r.name}</th><td data-h={d.head[1]}>{r.less}</td><td data-h={d.head[2]}>{r.more}</td></tr>)}</tbody>
+          <tbody>{d.rows.map((r) => <tr key={r.name}><th scope="row">{r.name}</th><td data-h={d.head[1]}><div>{r.less}</div></td><td data-h={d.head[2]}><div>{r.more}</div></td></tr>)}</tbody>
         </table>
       </div>
     </section>
