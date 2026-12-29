@@ -139,3 +139,17 @@ test('a tap and a swipe open the next entry, one is always open, and another fil
   await page.locator('.ks-g').evaluate((l) => { l.scrollLeft = 900; }); expect(await page.locator('.ks-g').evaluate((l) => l.scrollLeft)).toBeGreaterThan(300);
   await context.close();
 });
+
+test('forward deployment: what each customer has fits inside its own box', async ({ browser }) => {
+  for (const [width, height] of [[667, 325], [744, 340], [874, 334]] as const) {
+    const context = await browser.newContext({ ...phone, viewport: { width, height } }), page = await context.newPage();
+    await open(page, '/tech-startups/forward-deployment-engineering'); await turned(page);
+    const names = page.locator('#fit .rk-row>summary'); await expect(names).toHaveCount(5);
+    for (let k = 0; k < 5; k++) {
+      await names.nth(k).evaluate((b: HTMLElement) => b.click()); await page.waitForTimeout(150);
+      const boxes = page.locator('#fit .rk-row[open] .fxm-r'); await expect(boxes).toHaveCount(6);
+      expect(await boxes.evaluateAll((l) => l.filter((b) => b.scrollHeight > b.clientHeight || b.scrollWidth > b.clientWidth).map((b) => (b as HTMLElement).innerText)), `${width}, customer ${k + 1}`).toEqual([]);
+    }
+    await context.close();
+  }
+});
