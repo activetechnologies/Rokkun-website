@@ -390,7 +390,7 @@ Designed for phones (640px and below), not the desktop layout made narrow. Table
 
 - **Sheets and cards** keep their 20px margin. No statement runs from edge to edge.
 - **Who we are:** as tall as the screen below the header and never held in place: the sentence stands in the middle at its usual size, the facts at the bottom of the screen. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. On every screen size the blue drifts slowly through the words while the section is in view.
-  - *Words:* one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for growing enterprises and startups." The first fact reads "19+ years of client success", never "years of experience"; the same words stand after the 19 years in Why Rokkun, in Our story and in the guides' fact rows. Sentences that say what the years were spent on keep their own words.
+  - *Words:* one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for growing enterprises and startups." The first fact reads "19+ years of client success", never "years of experience"; the same words stand after the 19 years in Why Rokkun, in Our story and in the guides' fact rows. The last fact reads "3,500+ AI agents built". Sentences that say what the years were spent on keep their own words.
   - *Background:* the sunrise field on every screen in the light theme, with the same sunrise as a still gradient under it (yellow `#FFC44D` from the bottom right, pale blue `#DCE8FF` from the top), never grey.
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun.
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
@@ -519,7 +519,7 @@ The order and the look of every stage page. AI strategy is the example. A page l
 - What they mean: Rokkun MOVE™ is the method, the journey in four steps. Rokkun ONICX™ is the AI engineering stack we build on, from data to governance and assurance. Never mix the two.
 - Private AI runs in the client's own cloud. Sovereign AI runs on the client's own premises. Use the two words only in this sense.
 - The enterprise pages never talk about IP or who owns it. Say that the code, and every output, is the client's. The pages for tech startups keep their IP lines.
-- Company facts come from `src/content/site/company.ts`: founded in 2008, 19 years, 100+ engineers. Never type a fact from memory.
+- Company facts come from `src/content/site/company.ts`: founded in 2008, 19 years, 100+ engineers, 3,500+ AI agents built (never "live"). Never type a fact from memory.
 - When a page is restyled, its sections, graphics and full text stay. Shorten only what the rules for lead lines and small text name, or what Akshay asks for.
   The open text in a list you pick from is one short sentence, two at most; what stands beside a label is two to six words.
 
