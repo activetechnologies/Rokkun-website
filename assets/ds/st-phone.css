@@ -90,6 +90,9 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 /* the button under the choices: the site's one button (.st-nx in st-theme.css) */
 .pk-nb{padding:0 24px 24px;background:var(--p)}
 .pk-ps:has(+.pk-nb)>.pk-p{padding-bottom:20px}
+/* a card whose bodies take the room they need: only the open one has a place, the others stand on top of it (st-room.js moves what follows). Not on a phone held sideways */
+@media (max-width:640px),(min-height:501px){.fit>.pk-ps{position:relative}
+.fit>.pk-ps>.pk-p:not(.on){position:absolute;inset:0 0 auto}}
 /* looks of the choices */
 .pk-dk.tint .pk-ts{box-shadow:inset 0 1px var(--ln)}
 .pk-dk.tint .pk-ts::before{background:linear-gradient(90deg,#143DB2,#386AF8) 0 0/calc(100%/var(--n)) 2px repeat-x,var(--p)}
@@ -383,6 +386,14 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-m .ph-fx{margin-top:auto;padding-top:20px}
 .ph-fx .pk-go{margin-left:4px}
 .ph-sm{margin:-24px -24px 24px;padding:20px 24px 18px;background:var(--near);border-bottom:1px solid var(--ln);font-size:13px;line-height:1.4;color:var(--lead);min-height:300px;display:flex;flex-direction:column}
+.ph-sm.end{min-height:0;margin:24px -24px -20px;border-top:1px solid var(--ln)} /* the sample after its words, straight above the button */
+@media (min-width:641px){.ph-sm.end{margin-inline:-32px;padding-inline:32px}}
+.ph-sm.end .rk>li>i{width:36%;margin-left:auto}
+.ph-sm.end .rk b{width:20px;text-align:right}
+.ph-sm .op .v{display:flex;align-items:center;gap:8px}
+.ph-sm .op .v b{width:32px;font-variant-numeric:tabular-nums}
+.ph-sm .op .v i{flex:1;width:auto}
+.pk-ps:has(.ph-sm.end)+.pk-nb{padding-top:24px}
 .ph-sm.flat{margin:0;padding:0;background:none;border:0;min-height:0}
 .ph-sm>:is(ul,ol){margin-top:12px}
 .ph-sm.flat>:is(ul,ol):first-child{margin-top:0}

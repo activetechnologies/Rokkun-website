@@ -1,6 +1,6 @@
 /* The MOVE pages on phones and upright tablets (980px and below). Markup: src/components/phone/kit.tsx. Styles: st-phone.css.
-   Only position, opacity and clipping move, so scrolling never waits. A choice never changes the height of the page; a row that opens
-   lets everything below it glide. What follows the finger is in the CSS (animation-timeline). */
+   Only position, opacity and clipping move, so scrolling never waits. A choice never changes the height of the page, except on a card with the class `fit`
+   (st-room.js); a row that opens lets everything below it glide. What follows the finger is in the CSS (animation-timeline). */
 (() => {
   const main = document.querySelector('main.pk-m'); if (!main) return;
   const all = (q, c = main) => [...c.querySelectorAll(q)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, ease = 'cubic-bezier(.22,1,.36,1)';
@@ -47,7 +47,7 @@
         const by = el.style.getPropertyValue('--dx'); el.style.removeProperty('--dx');
         const go = step && tabs[to];
         if (!calm) [...el.children].forEach(x => x.animate([{ transform: `translate3d(${by},0,0)` }, { transform: go ? `translate3d(${-step * 60 + parseFloat(by)}px,0,0)` : 'none' }], { duration: go ? 140 : 320, easing: ease }));
-        if (go) show(to);
+        if (go) { if (d.classList.contains('fit')) RK.room?.(tabs[to]); show(to); }
       },
     });
   });

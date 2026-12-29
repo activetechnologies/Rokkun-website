@@ -316,7 +316,7 @@ export const movePlace: MovePlace = {
   link: { label: "See how it runs", to: "#method" },
 };
 
-/** Inside Measure: the four phases and their samples (src/components/pages/ai-strategy/MeasurePhases.tsx) */
+/** Inside Measure: the four phases and their samples. The samples follow one example, invoice processing, from tab to tab (src/components/pages/ai-strategy/MeasurePhases.tsx) */
 export const measurePhases = {
   label: 'The four phases of Measure',
   outputLabel: 'You get',
@@ -324,16 +324,16 @@ export const measurePhases = {
   last: { label: 'See what you leave with', href: '#outcomes' },
   tag: 'Sample',
   phases: [
-    { name: 'Frame', title: 'Define what success means.', text: 'Agree the outcomes that matter, map how the work runs today, and measure its time, cost and errors.', output: 'Objectives, baseline metrics and a readiness assessment' },
-    { name: 'Find', title: 'Find where value is at stake.', text: 'Score every opportunity on value, feasibility, risk and time to ROI, and settle where its AI may run: in the cloud, in your private cloud or on your own premises.', output: 'A ranked use-case portfolio, including what not to build' },
-    { name: 'Test', title: 'Test before you commit.', text: 'Run AI options on a sample of your real cases to compare accuracy, speed, privacy and cost.', output: 'Results on your own data, a tested design and architecture' },
-    { name: 'Fund', title: 'Build the investment case.', text: 'Bring the evidence into one business case, with a staged, costed roadmap and the rules AI must follow, and present it to your leadership.', output: 'A board-ready case, a rollout plan and a pilot-ready brief' },
+    { name: 'Frame', title: 'Define what success means.', text: 'We agree with you which results matter, look at how the work runs today, and measure its time, cost and errors.', output: "Clear goals, today's figures and a readiness check" },
+    { name: 'Find', title: 'Find where AI pays back.', text: 'We score each idea on value, feasibility, risk and payback time, and settle if its AI runs in the cloud or on your premises.', output: 'A ranked list of use cases, including what not to build' },
+    { name: 'Test', title: 'Test before you commit.', text: 'We try a few AI models on your sample data, and compare accuracy, speed, privacy and cost.', output: 'Results on your own data, and a tested design to build from' },
+    { name: 'Fund', title: 'Build the investment case.', text: 'We put the results into one business case, with the cost of each stage and the rules AI must follow, and present it to your leadership.', output: 'A business case for your board, a rollout plan and a pilot brief' },
   ],
   samples: [
-    { title: 'Baseline: invoice processing', rows: [['Average handling time', '14 min'], ['Error rate', '6.2%'], ['Cases needing rework', '1 in 9'], ['Invoices per month', '12,400']], note: 'Measured today, so the return can be proven later.' },
-    { title: 'Use-case portfolio', ranking: [['Customer enquiry triage', 92], ['Invoice processing', 84], ['Sales forecasting', 61], ['Contract review', 48], ['Chatbot for HR policy', 22]], note: "Struck from the list: anything the data can't support." },
-    { title: 'Tested on 200 of your past cases', heads: ['Accuracy', 'Cost per correct result'], options: [['Business rules', 55, 20], ['ML model', 78, 30], ['Small LLM', 86, 40], ['Frontier LLM', 91, 95]], note: 'Routine cases go to a small model, hard cases to a frontier model or a person.' },
-    { title: 'One decision for the board', rows: [['Priority use case', 'Enquiry triage'], ['Investment and return', 'Costed per stage'], ['Payback window', 'Against baseline'], ['Decision', 'Fund the pilot']], note: 'What to fund first, and in what sequence.' },
+    { title: 'Example: your invoices today', rows: [['Time per invoice', '14 min'], ['Invoices with errors', '6.2%'], ['Invoices per month', '12,400']], note: 'The starting point for every later result.' },
+    { title: 'Your ideas, scored out of 100', ranking: [['Invoice processing', 92], ['Customer enquiries', 84], ['Sales forecasting', 61], ['Contract review', 48], ['HR policy chatbot', 22]], note: 'Invoices come first. The HR chatbot is struck off: its data is not good enough.' },
+    { title: 'Tested on your sample invoices', heads: ['Read correctly', 'Cost each'], options: [['Rules, no AI', 55, 20], ['Classic AI', 78, 30], ['Small AI model', 86, 40], ['Large AI model', 91, 95]], note: 'Routine invoices: small model. Hard ones: large model or a person.' },
+    { title: 'The decision for your board', rows: [['Fund first', 'Invoice processing'], ['Evidence', 'Tested on your own data'], ['Must beat', '14 min per invoice'], ['Budget', 'Released stage by stage'], ['Next step', 'Start the pilot']], note: 'What to fund first, and why, on one page.' },
   ],
 } as const;
 
