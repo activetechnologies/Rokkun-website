@@ -243,3 +243,16 @@ for (const [width, height] of [[390, 664], [430, 739], [820, 1180], [1366, 650],
     }
   });
 }
+
+test('inner pages: the case studies on a computer change on a click only, never by themselves', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  await page.goto('/ai-first-software/build');
+  const tabs = page.locator('[data-rkc] .rkc-tb [role=tab]');
+  await tabs.first().evaluate((e) => e.closest('section')!.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await page.waitForTimeout(9500); // they used to change after 8 seconds
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('[data-rkc] .rkc-p.on')).toHaveCount(1);
+  await page.close();
+});

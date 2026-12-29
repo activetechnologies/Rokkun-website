@@ -35,7 +35,7 @@ html body section .rkc-cv.rkc-sh::after{display:none}
 .rkc .rkc-r a span{padding-bottom:2px;background:linear-gradient(90deg,#143DB2,#386AF8) no-repeat 0 100%/0 1.5px;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
 .rkc .rkc-r a b{font-weight:500;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .rkc .rkc-r a:is(:hover,:focus-visible) span{background-size:100% 1.5px}.rkc .rkc-r a:is(:hover,:focus-visible) b{transform:translateX(4px)}
-/* tabs: a quiet strip, the open story lifts out white with the gradient line filling as a timer */
+/* tabs: a quiet strip, the open story lifts out white with the gradient line */
 .rkc .rkc-tb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;overflow:hidden;border:1px solid rgba(23,44,80,.08);border-radius:0 0 20px 20px;box-shadow:0 8px 24px rgba(23,44,80,.06);background:rgba(23,44,80,.08)}
 .rkc .rkc-tb button{position:relative;display:block;margin:0;padding:20px 24px 22px;border:0;border-radius:0;background:#F7F8FB;text-align:left;cursor:pointer;transition:background .25s cubic-bezier(.22,1,.36,1)}
 .rkc .rkc-tb small{display:block;font:500 13px/1 Inter,Arial,sans-serif;color:#56627A}
@@ -47,9 +47,6 @@ html body section .rkc-cv.rkc-sh::after{display:none}
 .rkc .rkc-tb [aria-selected=true] small{color:#143DB2}
 .rkc .rkc-tb i{position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8);transform:scaleX(0);transform-origin:left}
 .rkc .rkc-tb [aria-selected=true] i{transform:none;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.rkc .play .rkc-tb [aria-selected=true] i{transform:scaleX(0);animation:rkc-t 8s linear forwards;transition:none}
-.rkc .play.hold .rkc-tb [aria-selected=true] i{animation-play-state:paused}
-@keyframes rkc-t{to{transform:none}}
 .rkc button:focus-visible{outline:2px solid #386AF8;outline-offset:-3px}
 /* phone and tablet: one story at a time under tabs. All stories share one place, so choosing another moves nothing below them */
 .rkc .rkc-a{margin-top:32px}
@@ -77,7 +74,7 @@ html body section .rkc-a .rkc-cv.rkc-sh{flex:none;height:260px;min-height:0;bord
 .rkc .rkc-a .rkc-b{flex:1;padding:20px 24px 24px}
 .rkc .rkc-a .rkc-b h3{margin-top:16px;font-size:22px;letter-spacing:-.4px}
 .rkc .rkc-a :is(blockquote,.rkc-ch){margin-top:20px}
-@media (prefers-reduced-motion:reduce){.rkc *,.rkc *::before,.rkc *::after{animation:none!important;transition:none!important}.rkc .play .rkc-tb [aria-selected=true] i{transform:none}}
+@media (prefers-reduced-motion:reduce){.rkc *,.rkc *::before,.rkc *::after{animation:none!important;transition:none!important}}
 
 /* one screen (Akshay, 25 Dec 2026): from the headline to the end of the card the section fits under the header. The picture takes the
    height that is left; the words keep their size. A very low window runs on */

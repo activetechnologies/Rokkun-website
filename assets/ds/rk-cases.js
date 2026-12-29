@@ -1,4 +1,4 @@
-/* Case studies (23 Dec 2026). Desktop: tabs, which play in turn until the visitor picks one. Phone: one story at a time under tabs. */
+/* Case studies (23 Dec 2026). Desktop: tabs, which change on a click or the arrow keys only, never by themselves. Phone: one story at a time under tabs. */
 (function () {
   /* phone: one story at a time. A swipe on the card comes from st-fold.js, which taps the tab beside it */
   document.querySelectorAll('[data-rkc-m]').forEach(function (card) {
@@ -40,7 +40,6 @@
     var panels = [].slice.call(root.querySelectorAll('.rkc-p'));
     if (tabs.length < 2) return;
     var current = 0;
-    var stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function show(k, focus) {
       current = k;
@@ -48,27 +47,15 @@
       panels.forEach(function (p, i) { p.classList.toggle('on', i === k); p.setAttribute('aria-hidden', String(i !== k)); });
       if (focus) tabs[k].focus();
     }
-    function stop() { stopped = true; root.classList.remove('play'); }
 
     tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { stop(); show(i); });
+      tab.addEventListener('click', function () { show(i); });
       tab.addEventListener('keydown', function (e) {
         var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!step) return;
         e.preventDefault();
-        stop();
         show((i + step + tabs.length) % tabs.length, true);
       });
-      tab.querySelector('i').addEventListener('animationend', function () { if (!stopped) show((current + 1) % tabs.length); });
     });
-    root.addEventListener('mouseenter', function () { root.classList.add('hold'); });
-    root.addEventListener('mouseleave', function () { root.classList.remove('hold'); });
-    root.addEventListener('focusin', stop);
-    if (stopped || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (es) {
-      if (stopped) return;
-      root.classList.toggle('hold', !es[0].isIntersecting);
-      if (es[0].isIntersecting) root.classList.add('play');
-    }, { threshold: 0.4 }).observe(root.firstElementChild);
   });
 })();

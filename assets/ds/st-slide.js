@@ -27,8 +27,6 @@
     const t = a.effect.target;
     if ((t === item || t.parentElement === item) && (a.animationName || /background|shadow|transform/.test(a.transitionProperty)) && a.effect.getComputedTiming().endTime <= 1000) a.finish();
   });
-  /* the case studies on a computer play in turn until the visitor chooses: there the line is a clock, which fills by itself */
-  const ticks = item => item.getAnimations({ subtree: true }).some(a => a.animationName && a.effect.getComputedTiming().endTime > 1000);
   const hold = (el, look, pseudoElement) => el.animate([look, look], { duration: TIME, fill: 'forwards', ...(pseudoElement && { pseudoElement }) });
 
   function watch(row) {
@@ -37,7 +35,7 @@
 
     function slide(from, to) {
       const start = stop && stop(); // still on its way: go on from where it is
-      if (calm.matches || !from || !from.isConnected || ticks(to) || (row.matches('.stb') && !wide.matches)) return; // on phones What we do is rows, not tabs
+      if (calm.matches || !from || !from.isConnected || (row.matches('.stb') && !wide.matches)) return; // on phones What we do is rows, not tabs
       const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
       if (!a.width || !b.width) return;
       settle(from); settle(to);
