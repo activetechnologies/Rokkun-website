@@ -68,8 +68,8 @@
 .rgx-d p{margin:0 0 10px;font:400 16px/1.55 Inter,Arial,sans-serif;color:var(--body)}
 .rgx-d>div>p:first-child{margin-top:-4px}
 .rgx-d>div>p:last-child{margin-bottom:20px}
-.rgx-w{display:grid;grid-template-columns:142px minmax(0,1fr);gap:8px;font-size:16px!important}
-.rgx-w span:last-child{color:var(--ink)}
+/* who does what: one line on the pale panel for words that are only read */
+.rgx-d p.rgx-w{padding:10px 16px;background:#F1F6FF;color:var(--ink)}
 .rgx-k{font:500 13px/1.55 Inter,Arial,sans-serif;color:#56627A}
 
 .rgx-stage{background:#F7F8FB;border-radius:20px;padding:24px}
@@ -135,7 +135,6 @@
 /* narrower desktop widths */
 @media (max-width:1180px){
  .rgx{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px}
- .rgx-w{grid-template-columns:1fr;gap:0}
 }
 @media (prefers-reduced-motion:reduce){
  .rgx *{transition:none!important;animation:none!important}

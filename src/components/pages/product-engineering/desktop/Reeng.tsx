@@ -34,17 +34,7 @@ export default function Reeng() {
                 <div>
                   <p>{c.reeng.weReadTheCode}
                   </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k ai">{c.reeng.aISpeedsUp}
-                    </span>
-                    <span>{c.reeng.mapsDependenciesAndDead}
-                    </span>
-                  </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k en">{c.reeng.ourEngineerDecides}
-                    </span>
-                    <span>{c.reeng.picksWhatToFix}
-                    </span>
+                  <p className="rgx-w">{c.reeng.who1}
                   </p>
                 </div>
               </div>
@@ -60,17 +50,7 @@ export default function Reeng() {
                 <div>
                   <p>{c.reeng.beforeAnythingMovesWe}
                   </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k ai">{c.reeng.aISpeedsUp}
-                    </span>
-                    <span>{c.reeng.writesTestsFromCurrent}
-                    </span>
-                  </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k en">{c.reeng.ourEngineerDecides}
-                    </span>
-                    <span>{c.reeng.setsWhatMustNever}
-                    </span>
+                  <p className="rgx-w">{c.reeng.who2}
                   </p>
                 </div>
               </div>
@@ -86,17 +66,7 @@ export default function Reeng() {
                 <div>
                   <p>{c.reeng.eachPainfulModuleIs}
                   </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k ai">{c.reeng.aISpeedsUp}
-                    </span>
-                    <span>{c.reeng.draftsTheNewCode}
-                    </span>
-                  </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k en">{c.reeng.ourEngineerDecides}
-                    </span>
-                    <span>{c.reeng.reviewsEveryChangeRuns}
-                    </span>
+                  <p className="rgx-w">{c.reeng.who3}
                   </p>
                 </div>
               </div>
@@ -112,17 +82,7 @@ export default function Reeng() {
                 <div>
                   <p>{c.reeng.onceTheNewPart}
                   </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k ai">{c.reeng.aISpeedsUp}
-                    </span>
-                    <span>{c.reeng.findsCodeNobodyCalls}
-                    </span>
-                  </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k en">{c.reeng.ourEngineerDecides}
-                    </span>
-                    <span>{c.reeng.signsOffEachRemoval}
-                    </span>
+                  <p className="rgx-w">{c.reeng.who4}
                   </p>
                 </div>
               </div>
@@ -308,24 +268,18 @@ export default function Reeng() {
           </p>
           <ol className="rgx-og" data-stagger="">
             <li>
-              <small>{"01"}
-              </small>
               <h3>{c.reeng.refactorInPlace}
               </h3>
               <p>{c.reeng.theDesignHoldsAnd}
               </p>
             </li>
             <li>
-              <small>{"02"}
-              </small>
               <h3>{c.reeng.rePlatform}
               </h3>
               <p>{c.reeng.theCodeIsFine}
               </p>
             </li>
             <li>
-              <small>{"03"}
-              </small>
               <h3>{c.reeng.rebuildAModule}
               </h3>
               <p>{c.reeng.onePartBlocksEverything}

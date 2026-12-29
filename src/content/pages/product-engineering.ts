@@ -318,6 +318,10 @@ export const content = {
       riskyPartsCoveredBy: "Risky parts covered by tests",
       trafficMovingToThe: "Traffic moving to the new modules",
       oldCodeRetiredFeatures: "Old code retired, features shipped throughout",
+      who1: "AI maps the code. Our engineer decides what to fix first.",
+      who2: "AI writes the tests. Our engineer decides what can’t break.",
+      who3: "AI drafts the new code. Our engineer decides when to switch.",
+      who4: "AI finds unused code. Our engineer decides what to remove.",
     },
     tech: {
       technologies: "Technologies",

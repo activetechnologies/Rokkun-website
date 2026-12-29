@@ -103,6 +103,11 @@ export const content = {
       aUserComplaintOr: "A user complaint, or a buyer’s accessibility review",
       theTestThatCatches6: "The test that catches it: an evaluation set of real questions with the right answers, scored whenever a prompt, model or document changes.",
       aScreenshotACustomer: "A screenshot a customer shares",
+      who1: "AI writes cases from your pricing rules. Our engineer adds the rules that cost money.",
+      who2: "AI runs the journey across devices. Our engineer picks the devices your users have.",
+      who3: "AI builds realistic test data. Our engineer sets the limit to meet.",
+      who4: "AI flags issues on every screen. Our engineer tests by hand what tools miss.",
+      who5: "AI scores every answer. Our engineer decides what counts as right.",
     },
     covlant: {
       endToEndTesting: "End-to-end testing with Covlant",

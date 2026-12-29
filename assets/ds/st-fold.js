@@ -20,7 +20,7 @@
   function shell(from, top) {
     let outer = null, inner = null;
     for (let p = from; p && p !== top; p = p.parentElement) {
-      const c = p.cloneNode(false); c.removeAttribute('id'); c.classList.add('sf-un'); c.classList.remove('rv', 'scb'); c.removeAttribute('style');
+      const c = p.matches('details') ? el('div', p.className) : p.cloneNode(false); c.removeAttribute('id'); c.classList.add('sf-un'); c.classList.remove('rv', 'scb'); c.removeAttribute('style');
       if (outer) c.append(outer); else inner = c;
       outer = c;
     }
@@ -124,6 +124,13 @@
   // For tech startups
   rows($$('#design .dsn-l>li'), 'h3', { open: 0 });
   $$('#reeng .rgo').forEach(r => { const p = r.querySelector('.rgo-h'); drawer([r.querySelector('ol')], W.modernise); p.remove(); });
+  // a row that opens says it in words; its sample stands in a drawer. A phone held sideways has room beside the names, so there it stands open
+  const low = matchMedia('(orientation:landscape) and (max-height:500px)');
+  $$(':is(#catch,#reeng,#redteam,#fit) .rk-row-p>.rk-ct-s').forEach(s => {
+    const home = s.parentElement, { row } = drawer([s], s.querySelector('.rk-ct-ttl').textContent.trim()), slot = s.parentElement;
+    const place = () => { (low.matches ? home : slot).append(s); row.hidden = low.matches; s[low.matches ? 'setAttribute' : 'removeAttribute']('aria-hidden', 'true'); };
+    place(); low.addEventListener('change', place);
+  });
   $$('#exposure .tw-rl').forEach(l => drawer([l], W.threatworx));
   $$('#covlant .cv-fx').forEach(l => drawer([l], W.covlant));
   // industries

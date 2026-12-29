@@ -25,141 +25,61 @@ export default function Catch() {
                 </i>
                 <li className="ct-i on">
                   <button type="button" role="tab" id="ctt0" aria-selected="true" tabIndex={0} aria-controls="ctp" data-k="0">
-                    <small>{"01"}
-                    </small>
                     <b>{c.catch.aDiscountCodeIs}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.hospitality}
+                      <p className="ct-w">{c.catch.who1}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.writesTheCasesFrom}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.addsTheRulesThat}
-                          </dd>
-                        </div>
-                      </dl>
                     </div>
                   </div>
                 </li>
                 <li className="ct-i">
                   <button type="button" role="tab" id="ctt1" aria-selected="false" tabIndex={-1} aria-controls="ctp" data-k="1">
-                    <small>{"02"}
-                    </small>
                     <b>{c.catch.loginFailsAfterAn}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.healthAndFitness}
+                      <p className="ct-w">{c.catch.who2}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.runsTheJourneyAcross}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.picksTheDevicesYour}
-                          </dd>
-                        </div>
-                      </dl>
                     </div>
                   </div>
                 </li>
                 <li className="ct-i">
                   <button type="button" role="tab" id="ctt2" aria-selected="false" tabIndex={-1} aria-controls="ctp" data-k="2">
-                    <small>{"03"}
-                    </small>
                     <b>{c.catch.theDashboardTimesOut}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.logisticsAndSupplyChain}
+                      <p className="ct-w">{c.catch.who3}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.buildsRealisticTestData}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.setsTheLimitThe}
-                          </dd>
-                        </div>
-                      </dl>
                     </div>
                   </div>
                 </li>
                 <li className="ct-i">
                   <button type="button" role="tab" id="ctt3" aria-selected="false" tabIndex={-1} aria-controls="ctp" data-k="3">
-                    <small>{"04"}
-                    </small>
                     <b>{c.catch.aScreenReaderCant}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.fintech}
+                      <p className="ct-w">{c.catch.who4}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.flagsIssuesOnEvery}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.testsByHandWhat}
-                          </dd>
-                        </div>
-                      </dl>
                     </div>
                   </div>
                 </li>
                 <li className="ct-i">
                   <button type="button" role="tab" id="ctt4" aria-selected="false" tabIndex={-1} aria-controls="ctp" data-k="4">
-                    <small>{"05"}
-                    </small>
                     <b>{c.catch.theAIAssistantQuotes}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.realEstate}
+                      <p className="ct-w">{c.catch.who5}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.scoresEveryAnswer}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.decidesWhatCountsAs}
-                          </dd>
-                        </div>
-                      </dl>
                     </div>
                   </div>
                 </li>
