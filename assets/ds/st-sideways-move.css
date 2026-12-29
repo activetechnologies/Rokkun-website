@@ -103,6 +103,7 @@ html .pk-m .names .pk-cap{white-space:nowrap;letter-spacing:-.01em}
 html .pk-m .names .ph-sm>:is(ul,ol){margin-top:4px}
 html .pk-m .names .ph-sm>ul>li{min-height:28px}
 html .pk-m .names .ph-sm>.op>li{grid-template-columns:auto 54px minmax(0,1fr);gap:0 8px}
+html .pk-m .names .ph-sm.end>.op>li{grid-template-columns:auto 92px minmax(0,1fr)}
 html .pk-m .names .ph-sm>.op>li>:first-child{width:7em;white-space:nowrap}
 html .pk-m .names .ph-sm .rk>li>i{width:36%}
 html .pk-m .names .ph-sm>p{padding-top:6px}
