@@ -141,4 +141,4 @@ html.v-m body #sh .sh-x{background:#EAF0FF}
 html.v-m body #sh .sh-x::before,html.v-m body #sh .sh-x::after{background:#143DB2}}
 /* rows of a numbered list: room for the tint on both sides. They are text, not boxes: no blue line (Akshay, 24 Dec 2026) */
 @media (min-width:981px){html.v-d body section :is(.dsn-l,.tw-rl,.tch-l)>li:not(#_):not(#_){padding-inline:16px;transition:background-color .3s}}
-@media (hover:hover) and (min-width:981px){html.v-d body section :is(.dsn-l,.tw-rl)>li:not(#_):not(#_):hover{background-color:#F1F6FF}}
+@media (hover:hover) and (min-width:981px){html.v-d body section :is(.dsn-l,.tw-rl)>li:not(.on):not(#_):not(#_):hover{background-color:#F1F6FF}}

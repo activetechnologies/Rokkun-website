@@ -19,8 +19,6 @@ export default function Design() {
             <div data-rv="">
               <ol className="dsn-l">
                 <li>
-                  <span className="dsn-n">{"01"}
-                  </span>
                   <div>
                     <h3>{c.design.discoveryAndUXResearch}
                     </h3>
@@ -33,8 +31,6 @@ export default function Design() {
                   </div>
                 </li>
                 <li>
-                  <span className="dsn-n">{"02"}
-                  </span>
                   <div>
                     <h3>{c.design.uXAndUIDesign}
                     </h3>
@@ -47,8 +43,6 @@ export default function Design() {
                   </div>
                 </li>
                 <li>
-                  <span className="dsn-n">{"03"}
-                  </span>
                   <div>
                     <h3>{c.design.designSystems}
                     </h3>
@@ -61,8 +55,6 @@ export default function Design() {
                   </div>
                 </li>
                 <li>
-                  <span className="dsn-n">{"04"}
-                  </span>
                   <div>
                     <h3>{c.design.designingAIFeatures}
                     </h3>
@@ -75,8 +67,6 @@ export default function Design() {
                   </div>
                 </li>
                 <li>
-                  <span className="dsn-n">{"05"}
-                  </span>
                   <div>
                     <h3>{c.design.accessibility}
                     </h3>
@@ -89,8 +79,6 @@ export default function Design() {
                   </div>
                 </li>
                 <li>
-                  <span className="dsn-n">{"06"}
-                  </span>
                   <div>
                     <h3>{c.design.uXAuditsAndConversion}
                     </h3>

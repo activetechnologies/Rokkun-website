@@ -3,7 +3,7 @@
 html.v-d body #build .pw-i:hover .pw-n{color:#143DB2}
 /* Design and UX: rows tint across their full width */
 html.v-d body #design .dsn-l{border-color:var(--ln)}
-html.v-d body #design .dsn-l li{padding:20px 16px;border-color:var(--ln);transition:background-color .3s}
+html.v-d body #design .dsn-l li{padding:0 16px;border-color:var(--ln);transition:background-color .3s}
 html.v-d body #design :is(.dsn-w,.rgx-c){box-shadow:var(--ds-c)}
 /* Re-engineering: the stages, the module map, three ways to modernise */
 html.v-d body #reeng .rgx-l{padding-left:0}
