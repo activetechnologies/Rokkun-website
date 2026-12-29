@@ -608,6 +608,13 @@ html body .st-lead{font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01
 .pk-m .ph-top>.ph-csr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:0;padding:14px 24px;line-height:1.4}
 .ph-csr b{font-size:28px;white-space:nowrap}
 .ph-cs>a{min-height:44px;padding-top:0}}
+/* a low phone screen: a lower picture, seen whole, and the result on one line, so the story still fits one screen */
+@media (max-width:640px) and (max-height:780px){.ph-top>.ph-shot{flex-basis:112px;min-height:112px}
+.ph-top .shot{zoom:.5}
+.ph-top .shot>*{margin-top:20px}
+.ph-top{margin-bottom:12px}
+.pk-m .ph-top>.ph-csr{padding-block:8px}
+.ph-cs h3+p{margin-top:4px}}
 @media (max-width:359px){.ph-shot{margin-inline:-20px}.ph-cd>.pk-ts .pk-t{padding-inline:0;font-size:13px}}
 
 /* Run and scale */
