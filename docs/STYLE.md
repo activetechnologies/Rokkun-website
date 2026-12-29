@@ -485,7 +485,7 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
 - **The guides:** the banner has its answer on the left, the button and who wrote it on the right. A calculator or a checklist has its blue answer beside it, and that answer stays in view while the list scrolls. Prices are low rows with their bar. Steps stand on one line. A table, a price list or a list of questions is there to be read, so it may be longer than a screen; a table then keeps the names of its columns in view. The list of guides stands three across, its four filters in one row.
 - **The parts of AI-first software, digital twins and private AI:** What we do, How we work, Why Rokkun and the questions are as on the For tech startups pages. Their own parts:
   - Doors side by side, one open and wide; five signs in one row; the layers as names beside the open layer.
-  - A comparison as a table with a switch on top, so ours stands beside the other choice.
+  - The comparison as one table: the switch over what the other choice gives, ours beside it on pale blue, line by line.
   - The system to modernise as a map beside what happens to the chosen part; the check of old against new beside its table.
   - A signal, a simulation or an answer with its controls: the drawing on the left, the words and the choices on the right.
   - All use cases to pick from stand in view, in as many rows as they need.

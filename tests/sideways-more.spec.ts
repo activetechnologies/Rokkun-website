@@ -7,8 +7,8 @@ type Parts = readonly (readonly [part: string, names?: string])[];
 const SHARED: Parts = [['.stb', '.stb-t button'], ['.rkh-c', '.rkh-v h3'], ['.rcp-i', 'li>div>b']];
 const STORY: Parts = [['.ks-id'], ['.ks-rows', 'button']];
 const PAGES: Record<string, Parts> = {
-  '/ai-first-software/build': [...SHARED, ['.tn5'], ['.ly5', '.ly5-b'], ['.fd5-g'], ['.vs5', 'button']],
-  '/ai-first-software/modernise': [...SHARED, ['.ms6-stk', '.ms6-l'], ['.bn6', '.bn6-t'], ['.rc8', 'button']],
+  '/ai-first-software/build': [...SHARED, ['.tn5'], ['.ly5', '.ly5-b'], ['.fd5-g'], ['.rg8-c', '.rg8-sw button']],
+  '/ai-first-software/modernise': [...SHARED, ['.ms6-stk', '.ms6-l'], ['.bn6', '.bn6-t'], ['.rc8', 'button'], ['.rg8-c', '.rg8-sw button']],
   '/digital-twins/operations': [...SHARED, ['.msg'], ['.dst'], ['.se', '.se-chips button'], ['.aq-stg'], ['.uhw-r', '.uh2-n']],
   '/digital-twins/physical-assets': [...SHARED, ['.wg-stk', '.wg-l'], ['.rk-rows', 'summary'], ['.uh', '.uh-tb'], ['.pb', '.sf-b']],
   '/ai-transformation/private-and-sovereign-ai': [...SHARED, ['#value .rk-rows', 'summary']],

@@ -60,16 +60,23 @@
 #m#m#m .fd5-g p{grid-column:1/3;font-size:14px;line-height:1.35}
 #m#m#m .fd5-t{margin-top:16px;padding:0;border:0!important}
 
-/* Build: help when it fails. One table: the question, the others, Rokkun */
-#m#m#m .vs5{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;padding:12px 20px 4px;border-radius:0}
-#m#m#m .vs5-sg{margin:0;padding:0;background:none!important}
-#m#m#m .vs5-sg>i{top:0;bottom:0;left:0;width:33.334%;border-radius:0}
-#m#m#m .vs5-sg button{min-height:44px;font-size:14px}
-#m#m#m .vs5-hd{grid-column:1/3;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px;margin:8px 0 0;padding:0 0 4px 124px}
-#m#m#m .vs5-l{grid-column:1/3}
-#m#m#m .vs5-l>li{display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;align-items:center;box-sizing:border-box;min-height:42px;padding:4px 0}
-#m#m#m .vs5-c{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px;align-items:center;margin:0}
-#m#m#m :is(.vs5-o,.vs5-r) p{font-size:14px!important;line-height:1.3!important}
+/* Rokkun beside the others (shared/Compare.tsx), on Build and Modernise. One table: the question, what the chosen one gives, what we give, line by line */
+#m#m#m .rg8-c{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);grid-template-rows:48px 216px;padding:0;background:var(--sw-card);box-shadow:var(--lift)}
+#m#m#m .rg8-sw{align-self:center;margin:0 12px 0 20px;padding:0}
+#m#m#m .rg8-sw>i{top:0;bottom:0;left:0;width:33.334%}
+#m#m#m .rg8-sw button{min-height:40px;font-size:14px}
+#m#m#m .rg8-f{grid-area:2/1;padding:0 12px 0 20px}
+#m#m#m :is(.rg8-f,.rg8-us ul){display:grid;grid-auto-rows:minmax(0,1fr);gap:0;height:216px;margin:0}
+#m#m#m .rg8-f>div{grid-template-columns:108px minmax(0,1fr);gap:12px;align-items:center;box-sizing:border-box;padding:0;border-top:1px solid var(--sw-line)}
+#m#m#m .rg8-o{align-items:center}
+#m#m#m .rg8-w{white-space:normal}
+#m#m#m .rg8-f dt{padding:0;font-size:13px;line-height:1.3}
+#m#m#m .rg8-f dd{font-size:14px;line-height:1.3}
+#m#m#m .rg8-us{grid-area:1/2/3/3;padding:0 16px}
+#m#m#m .rg8-us h3{margin:0;font-size:18px;line-height:48px}
+#m#m#m .rg8-us ul{grid-template-columns:minmax(0,1fr)}
+#m#m#m .rg8-us li{align-items:center;box-sizing:border-box;border-top:1px solid var(--sw-line);font-size:14px;line-height:1.3}
+#m#m#m .rg8-us .rk-tick{margin:0}
 
 /* ---------------- Modernise and Twins of machines: four questions as doors. The open one is wide and blue ---------------- */
 #m#m#m :is(.ms6-stk,.wg-stk){--n:92px;position:relative;display:flex!important;gap:8px;height:264px!important;margin:0!important;padding:0!important;overflow:visible!important;container-type:inline-size}
@@ -123,19 +130,6 @@
 #m#m#m .rc8-stamp{top:84px;left:188px;right:auto;width:84px;height:84px}
 #m#m#m .rc8-stamp :is(b,i){text-align:center}
 #m#m#m #scope :is(.rc8-res,.dt6-r){margin:16px 0 0}
-
-/* Modernise: two risks beside each other, with how others handle them in view */
-#m#m#m .rg8-h{display:none}
-#m#m#m .rg8-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;margin:0;padding:0;border:0}
-#m#m#m .rg8-r{display:block;margin:0;padding:16px 20px 8px;border:0;background:var(--sw-card);box-shadow:var(--lift)}
-#m#m#m .rg8-r::before{display:none}
-#m#m#m .rg8-n{display:none}
-#m#m#m .rg8-b h3{font-size:20px}
-#m#m#m .rg8-tg{display:none}
-#m#m#m .rg8-o{display:block!important;margin-top:12px}
-#m#m#m .rg8-o dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;margin:0;padding:0;background:none}
-#m#m#m .rg8-o :is(dt,dd){margin:0;padding:6px 0;border-top:1px solid var(--sw-line);font-size:13px;line-height:1.35}
-#m#m#m .rg8-l>.sf-row{grid-column:1/3;margin-top:12px}
 
 /* ---------------- Twin of operations ---------------- */
 /* four signs on one line */
@@ -362,9 +356,14 @@
 /* ---------------- the smallest phones: under 700px wide ---------------- */
 @media (max-width:700px){
 #m#m#m .rkh-v{height:252px}
-#m#m#m :is(.vs5-o,.vs5-r) p{font-size:13px!important}
-#m#m#m .vs5{padding-top:8px}
-#m#m#m .vs5-hd :is(p,b,span,small){font-size:12px!important;letter-spacing:-.02em}
+#m#m#m :is(.rg8-f dt,.rg8-f dd,.rg8-us li){font-size:13px}
+#m#m#m .rg8-c{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#m#m#m .rg8-f>div{grid-template-columns:92px minmax(0,1fr);gap:8px}
+#m#m#m .rg8-f{padding:0 8px 0 12px}
+#m#m#m .rg8-sw{margin:0 8px 0 12px}
+#m#m#m .rg8-us{padding:0 12px}
+#m#m#m .rg8-us li{gap:8px;text-wrap:wrap}
+#m#m#m .rg8-sw button{font-size:13px}
 #m#m#m .rkh-v .rkh-two p,#m#m#m .rkh-v .rkh-own{font-size:13px!important}
 #m#m#m .rkh-v .rkh-t{font-size:16px!important}
 #m#m#m .bn6-ct{font-size:12px;letter-spacing:-.03em;white-space:nowrap}
