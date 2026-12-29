@@ -123,15 +123,14 @@ html.v-d body #loop .sx-s.on::before{transform:none}
 html.v-d body #loop .sx-b{gap:16px;min-height:72px;align-items:center;padding:16px 0}
 html.v-d body #loop .sx-b small{color:#143DB2}
 html.v-d body #loop .sx-b h3{letter-spacing:-.03em;color:#4A5872}
-html.v-d body #loop .sx-s.on .sx-b h3{color:#172C50}
+html.v-d body #loop .sx-s.on .sx-b h3{color:#143DB2}
 html.v-d body #loop .sx-d{display:block;height:0;overflow:hidden;visibility:hidden;transition:height .45s var(--ds-e),visibility 0s .45s}
 html.v-d body #loop .sx-s.on .sx-d{height:var(--sx,auto);visibility:visible;transition:height .45s var(--ds-e)}
 html.v-d body #loop .sx-d>div{padding-bottom:16px}
-html.v-d body #loop :is(.sx-sh,.sx-r){display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;margin:0;padding:12px 0;border-top:1px solid var(--pw-h)}
-html.v-d body #loop :is(.sx-sh,.sx-r) span{padding:0;font:400 13px/24px var(--pw-i);color:#3D4C68}
-html.v-d body #loop .sx-sh b{margin:0;font:500 16px/1.5 var(--pw-i);letter-spacing:0}
-html.v-d body #loop .sx-r p{font:400 16px/1.5 var(--pw-i)}
-html.v-d body #loop .sx-r p svg{width:16px;height:16px;margin-right:8px;color:#143DB2}
+html.v-d body #loop .sx-is{margin:0;font:400 16px/1.6 var(--pw-i);color:#4A5872}
+/* what people do: one line on the pale panel for words that are only read */
+html.v-d body #loop .sx-who{display:flex;gap:12px;margin:12px 0 0;padding:10px 16px;background:#F1F6FF;font:400 16px/26px var(--pw-i);color:#172C50}
+html.v-d body #loop .sx-who b{flex:none;font:600 13px/26px var(--pw-i);color:#143DB2}
 html.v-d body #loop .sx-c{display:flex;flex-direction:column;padding:32px;background:#fff;box-shadow:var(--ds-c)}
 html.v-d body #loop .sx-k{font:500 16px/1.4 var(--pw-i);color:#172C50}
 html.v-d body #loop .sx-k b{font-weight:500}

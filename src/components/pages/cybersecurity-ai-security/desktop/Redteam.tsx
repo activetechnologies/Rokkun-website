@@ -30,11 +30,9 @@ export default function Redteam() {
                   </button>
                   <div className="rt-ib">
                     <div>
-                      <p className="rt-r">{c.redteam.promptInjection}
-                      </p>
-                      <p className="rt-k">{c.redteam.whatWePutIn}
-                      </p>
                       <p className="rt-w">{c.redteam.contentFromFilesAnd}
+                      </p>
+                      <p className="rt-r"><b>{c.redteam.risk}</b> {c.redteam.promptInjection}
                       </p>
                     </div>
                   </div>
@@ -48,11 +46,9 @@ export default function Redteam() {
                   </button>
                   <div className="rt-ib">
                     <div>
-                      <p className="rt-r">{c.redteam.sensitiveInformationDisclosure}
-                      </p>
-                      <p className="rt-k">{c.redteam.whatWePutIn}
-                      </p>
                       <p className="rt-w">{c.redteam.permissionsAreEnforcedIn}
+                      </p>
+                      <p className="rt-r"><b>{c.redteam.risk}</b> {c.redteam.sensitiveInformationDisclosure}
                       </p>
                     </div>
                   </div>
@@ -66,11 +62,9 @@ export default function Redteam() {
                   </button>
                   <div className="rt-ib">
                     <div>
-                      <p className="rt-r">{c.redteam.excessiveAgency}
-                      </p>
-                      <p className="rt-k">{c.redteam.whatWePutIn}
-                      </p>
                       <p className="rt-w">{c.redteam.eachAgentGetsOnly}
+                      </p>
+                      <p className="rt-r"><b>{c.redteam.risk}</b> {c.redteam.excessiveAgency}
                       </p>
                     </div>
                   </div>
@@ -84,11 +78,9 @@ export default function Redteam() {
                   </button>
                   <div className="rt-ib">
                     <div>
-                      <p className="rt-r">{c.redteam.hiddenContextExposure}
-                      </p>
-                      <p className="rt-k">{c.redteam.whatWePutIn}
-                      </p>
                       <p className="rt-w">{c.redteam.secretsNeverGoInto}
+                      </p>
+                      <p className="rt-r"><b>{c.redteam.risk}</b> {c.redteam.hiddenContextExposure}
                       </p>
                     </div>
                   </div>

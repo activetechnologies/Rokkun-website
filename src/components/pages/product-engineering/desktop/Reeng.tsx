@@ -32,19 +32,9 @@ export default function Reeng() {
               </button>{" "}
               <div className="rgx-d">
                 <div>
-                  <p>{c.reeng.weReadTheCode}
+                  <p>{c.reeng.weReadTheCode} {c.reeng.ai1}
                   </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k ai">{c.reeng.aISpeedsUp}
-                    </span>
-                    <span>{c.reeng.mapsDependenciesAndDead}
-                    </span>
-                  </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k en">{c.reeng.ourEngineerDecides}
-                    </span>
-                    <span>{c.reeng.picksWhatToFix}
-                    </span>
+                  <p className="rgx-w"><b>{c.reeng.engineer}</b> {c.reeng.eng1}
                   </p>
                 </div>
               </div>
@@ -58,19 +48,9 @@ export default function Reeng() {
               </button>{" "}
               <div className="rgx-d">
                 <div>
-                  <p>{c.reeng.beforeAnythingMovesWe}
+                  <p>{c.reeng.beforeAnythingMovesWe} {c.reeng.ai2}
                   </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k ai">{c.reeng.aISpeedsUp}
-                    </span>
-                    <span>{c.reeng.writesTestsFromCurrent}
-                    </span>
-                  </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k en">{c.reeng.ourEngineerDecides}
-                    </span>
-                    <span>{c.reeng.setsWhatMustNever}
-                    </span>
+                  <p className="rgx-w"><b>{c.reeng.engineer}</b> {c.reeng.eng2}
                   </p>
                 </div>
               </div>
@@ -84,19 +64,9 @@ export default function Reeng() {
               </button>{" "}
               <div className="rgx-d">
                 <div>
-                  <p>{c.reeng.eachPainfulModuleIs}
+                  <p>{c.reeng.eachPainfulModuleIs} {c.reeng.ai3}
                   </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k ai">{c.reeng.aISpeedsUp}
-                    </span>
-                    <span>{c.reeng.draftsTheNewCode}
-                    </span>
-                  </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k en">{c.reeng.ourEngineerDecides}
-                    </span>
-                    <span>{c.reeng.reviewsEveryChangeRuns}
-                    </span>
+                  <p className="rgx-w"><b>{c.reeng.engineer}</b> {c.reeng.eng3}
                   </p>
                 </div>
               </div>
@@ -110,19 +80,9 @@ export default function Reeng() {
               </button>{" "}
               <div className="rgx-d">
                 <div>
-                  <p>{c.reeng.onceTheNewPart}
+                  <p>{c.reeng.onceTheNewPart} {c.reeng.ai4}
                   </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k ai">{c.reeng.aISpeedsUp}
-                    </span>
-                    <span>{c.reeng.findsCodeNobodyCalls}
-                    </span>
-                  </p>
-                  <p className="rgx-w">
-                    <span className="rgx-k en">{c.reeng.ourEngineerDecides}
-                    </span>
-                    <span>{c.reeng.signsOffEachRemoval}
-                    </span>
+                  <p className="rgx-w"><b>{c.reeng.engineer}</b> {c.reeng.eng4}
                   </p>
                 </div>
               </div>

@@ -113,6 +113,7 @@ export const content = {
       s9Of9: "9 of 9",
     },
     redteam: {
+      risk: "Risk",
       aIRedTeaming: "AI red teaming",
       whatYourAIDoes: "What your AI does when someone tries to break it.",
       weAttackYourAI: "We attack your AI features the way a user with bad intent would, before release and on every release after.",

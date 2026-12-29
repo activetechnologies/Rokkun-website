@@ -3,6 +3,9 @@
 
 /* a closed row that opens a drawer */
 .sfon .sf-row{display:block;box-sizing:border-box;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;padding:0;border:0;background:none;list-style:none}
+.sfon .sf-row[hidden]{display:none}
+.sf-pop .rk-ct-bar :is(.rk-ct-dots,.rk-ct-ttl){display:none}/* the drawer has the name */
+.sf-pop .rk-ct-bar{justify-content:flex-end}
 .sfon .sf-row::before,.sfon .sf-row::after{content:none}
 .sfon .sf-row>button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0;padding:12px 0;border:solid rgba(23,44,80,.12);border-width:1px 0;border-radius:0;background:none;color:#172C50;font:500 18px/1.3 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
 .sfon .sf-row>button:active{color:#143DB2}
