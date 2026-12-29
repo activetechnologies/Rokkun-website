@@ -253,10 +253,9 @@ html body #run .notes:not(#_){margin-top:16px;gap:16px 40px}
 
 /* For tech startups */
 html body #design .dsn-i:not(#_){margin-top:20px}
-html body #design .dsn-l:not(#_) li{grid-template-columns:40px minmax(0,1fr);align-items:baseline;padding:0}
-html body #design .dsn-l:not(#_) .st-b{min-height:52px}
+html body #design .dsn-l:not(#_) .st-b{min-height:56px}
 html body #design .dsn-l:not(#_) h3{margin:0}
-html body #design .dsn-l:not(#_) .st-x>div::after{content:"";display:block;height:16px}
+html body #design .dsn-l:not(#_) .st-x>div::after{content:"";display:block;height:20px}
 html body #reeng .rgx-stage:not(#_){padding:16px}
 html body #reeng .rgx-c:not(#_){padding-block:16px 12px}
 html body #reeng .rgx-o:not(#_){margin-top:32px}
