@@ -326,14 +326,14 @@ export const measurePhases = {
   phases: [
     { name: 'Frame', title: 'Define what success means.', text: 'We agree with you which results matter, look at how the work runs today, and measure its time, cost and errors.', output: "Clear goals, today's figures and a readiness check" },
     { name: 'Find', title: 'Find where AI pays back.', text: 'We score each idea on value, feasibility, risk and payback time, and settle if its AI runs in the cloud or on your premises.', output: 'A ranked list of use cases, including what not to build' },
-    { name: 'Test', title: 'Test before you commit.', text: 'We try a few AI models on your past work, such as 200 invoices, and compare accuracy, speed, privacy and cost.', output: 'Results on your own data, and a tested design to build from' },
+    { name: 'Test', title: 'Test before you commit.', text: 'We try a few AI models on your sample data, and compare accuracy, speed, privacy and cost.', output: 'Results on your own data, and a tested design to build from' },
     { name: 'Fund', title: 'Build the investment case.', text: 'We put the results into one business case, with the cost of each stage and the rules AI must follow, and present it to your leadership.', output: 'A business case for your board, a rollout plan and a pilot brief' },
   ],
   samples: [
     { title: 'Example: your invoices today', rows: [['Time per invoice', '14 min'], ['Invoices with errors', '6.2%'], ['Invoices per month', '12,400']], note: 'The starting point for every later result.' },
     { title: 'Your ideas, scored out of 100', ranking: [['Invoice processing', 92], ['Customer enquiries', 84], ['Sales forecasting', 61], ['Contract review', 48], ['HR policy chatbot', 22]], note: 'Invoices come first. The HR chatbot is struck off: its data is not good enough.' },
-    { title: 'Tested on 200 past invoices', heads: ['Read correctly', 'Cost each'], options: [['Rules, no AI', 55, 20], ['Classic AI', 78, 30], ['Small AI model', 86, 40], ['Large AI model', 91, 95]], note: 'Routine invoices: small model. Hard ones: large model or a person.' },
-    { title: 'The decision for your board', rows: [['Fund first', 'Invoice processing'], ['Evidence', '200 invoices tested'], ['Must beat', '14 min per invoice'], ['Budget', 'Released stage by stage'], ['Next step', 'Start the pilot']], note: 'What to fund first, and why, on one page.' },
+    { title: 'Tested on your sample invoices', heads: ['Read correctly', 'Cost each'], options: [['Rules, no AI', 55, 20], ['Classic AI', 78, 30], ['Small AI model', 86, 40], ['Large AI model', 91, 95]], note: 'Routine invoices: small model. Hard ones: large model or a person.' },
+    { title: 'The decision for your board', rows: [['Fund first', 'Invoice processing'], ['Evidence', 'Tested on your own data'], ['Must beat', '14 min per invoice'], ['Budget', 'Released stage by stage'], ['Next step', 'Start the pilot']], note: 'What to fund first, and why, on one page.' },
   ],
 } as const;
 
