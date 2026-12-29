@@ -330,9 +330,9 @@ export const measurePhases = {
     { name: 'Fund', title: 'Build the investment case.', text: 'Bring the evidence into one business case, with a staged, costed roadmap and the rules AI must follow, and present it to your leadership.', output: 'A board-ready case, a rollout plan and a pilot-ready brief' },
   ],
   samples: [
-    { title: 'Example: your invoices today', rows: [['Time per invoice', '14 min'], ['Invoices with errors', '6.2%'], ['Invoices per month', '12,400']], note: 'Your starting point. Every later result is compared with it.' },
+    { title: 'Example: your invoices today', rows: [['Time per invoice', '14 min'], ['Invoices with errors', '6.2%'], ['Invoices per month', '12,400']], note: 'The starting point for every later result.' },
     { title: 'Your ideas, scored out of 100', ranking: [['Invoice processing', 92], ['Customer enquiries', 84], ['Sales forecasting', 61], ['Contract review', 48], ['HR policy chatbot', 22]], note: 'Invoices come first. The HR chatbot is struck off: its data is not good enough.' },
-    { title: 'Tested on 200 past invoices', heads: ['Read correctly', 'Cost each'], options: [['Fixed rules', 55, 20], ['Classic ML', 78, 30], ['Small AI model', 86, 40], ['Large AI model', 91, 95]], note: 'The small model takes routine invoices. Hard ones go to the large model or a person.' },
+    { title: 'Tested on 200 past invoices', heads: ['Read correctly', 'Cost each'], options: [['Fixed rules', 55, 20], ['Classic ML', 78, 30], ['Small AI model', 86, 40], ['Large AI model', 91, 95]], note: 'Routine invoices: small model. Hard ones: large model or a person.' },
     { title: 'The decision for your board', rows: [['Fund first', 'Invoice processing'], ['Evidence', '200 invoices tested'], ['Must beat', '14 min per invoice'], ['Budget', 'Released stage by stage'], ['Next step', 'Start the pilot']], note: 'What to fund first, and why, on one page.' },
   ],
 } as const;
