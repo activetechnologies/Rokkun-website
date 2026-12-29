@@ -407,7 +407,8 @@ Designed for phones (640px and below), not the desktop layout made narrow. Table
 The four pages have one layout for phones and upright tablets, after the homepage. An upright tablet gets the same page in one column of at most 720px, with more air. The words and the order of the sections are those of the computer. `tests/move-phone.spec.ts` checks it.
 
 - **Banner:** the small title, the headline, one sentence and the button, with room around them, and the next section showing below. No large letter, no step line, no row of the four stages: each made it crowded.
-- **One card, one choice:** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list.
+- **One card, one choice:** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list. A row in it is one line: a name and one short answer. What repeats from row to row is said once, above them.
+- **One card leads a section.** Comparisons and notes under it stand in a row or a drawer, and Rokkun ONICX™ is a small picture that opens the full stack.
 - **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
 - **What we do:** three sheets on top of each other, one open: the question, the answer, and what the client gets, the tools and the sample in one drawer.
 - **The page holds still, on these four pages only:** all bodies of a card share one height. Only a row that opens makes room.
@@ -453,8 +454,8 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - Signs to tick: the count on the left, the five signs on the right. What ready means: five large numbers, the evidence beside the words.
   - A switch with a picture or a board (next use case, who runs it): the switch stands at the left, what it changes beside it. The demo and the first week live stand open beside each other, because both fit.
   - Workflow steps and the trace: rows on the left, what the chosen row does on the right.
-  - Go live: the forty cases beside the words. The scorecard: five measures beside what must be true. The reviews: the map beside its list.
-  - The ONICX stack: each group is one band with its name on the left, so the whole stack is seen at once.
+  - Go live: the forty cases beside the words. The scorecard: a switch over five measures and what must be true. The reviews: the map beside its list.
+  - The ONICX stack: the small picture, as upright; it opens the full stack in a drawer.
   - What each leader gets: one large answer over the row of people. Questions: the two lists of who we fit stand open beside each other.
   - No button names the next choice, because all choices are in view and a swipe goes on.
   - Chapters and Get in touch stand in the header. The next page comes out under the header as one thin row.

@@ -66,8 +66,8 @@ export type DeckItem = {
  */
 export function Deck({ label, items, look, tone = 'white', next = true, start = 0, last, top, children, className = '', id }: {
   label: string; items: readonly DeckItem[];
-  /** letters: MOVE. figures: large numbers. names: short words. nums: 01, 02. seg: a switch. scroll: a row of names that moves sideways. rows: a list. side: names down the left, the body beside them (3 to 5 names of one to three words). */
-  look: 'letters' | 'figures' | 'names' | 'nums' | 'seg' | 'scroll' | 'rows' | 'side';
+  /** letters: MOVE. figures: large numbers. names: short words. nums: 01, 02. seg: a switch. scroll: a row of names that moves sideways. rows: a list. */
+  look: 'letters' | 'figures' | 'names' | 'nums' | 'seg' | 'scroll' | 'rows';
   tone?: 'white' | 'tint' | 'bare'; next?: boolean; /** The choice that is open at first. */ start?: number;
   /** Replaces "Back to" at the end with a way on. */ last?: { label: string; href: string };
   /** Between the choices and the bodies: a graphic that follows the choice through `data-step`. */ top?: ReactNode;
