@@ -413,7 +413,8 @@ The four pages have one layout for phones and upright tablets, after the homepag
 - **One card leads a section.** Comparisons and notes under it stand in a row or a drawer, and Rokkun ONICX™ is a small picture that opens the full stack.
 - **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
 - **What we do:** three sheets on top of each other, one open: the question, the answer, and what the client gets, the tools and the sample in one drawer.
-- **The page holds still, on these four pages only:** all bodies of a card share one height. Only a row that opens makes room.
+- **Choices of one height share it, others take the room they need.** Where the choices of a card are about equally tall, all share one height and the page holds still. Where they differ, as in the phases of AI strategy, each is only as tall as its own words, as on every other page, and never stands over an empty space.
+- **The words first, then the sample.** A tab says what it means, then "You get", then its sample, then the button. A sample explains itself: a title in plain words, a figure beside every bar, no jargon such as "LLM", and one example that runs through all tabs of the section. The example stays in the samples; the sentences beside them name no use case and no number.
 - **Motion:** headlines come word by word, cards rise once, figures count up; the banner follows the finger.
 
 ## Accordions, drawers and taps
