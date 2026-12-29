@@ -74,8 +74,9 @@ main h3{font:500 20px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em
 .gd-cur>div{display:flex;grid-row:span 2;align-self:center;box-shadow:inset 0 -1px rgba(23,44,80,.12)}
 .gd-cur label{position:relative;cursor:pointer}
 .gd-cur input{position:absolute;inset:0;height:100%;padding:0;border:0;opacity:0;cursor:pointer}
-.gd-cur label span{display:block;padding:0 12px;border-bottom:2px solid transparent;font:500 16px/46px Inter,Arial,sans-serif;color:#4A5872;transition:color .3s,border-color .3s}
-.gd-cur input:checked+span{border-bottom-color:#143DB2;color:#172C50}
+.gd-cur label span{display:block;padding:0 12px;border-bottom:2px solid transparent;font:500 16px/46px Inter,Arial,sans-serif;color:#4A5872;transition:color .3s}
+.gd-cur label:has(:checked)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#143DB2} /* slides: ds/st-slide.js */
+.gd-cur input:checked+span{color:#172C50}
 .gd-cur input:focus-visible+span{outline:2px solid #143DB2;outline-offset:2px}
 @media (hover:hover) and (min-width:981px){.gd-cur label:hover span{color:#143DB2}}
 .gd-out{display:flex;flex-direction:column;padding:40px;background:linear-gradient(160deg,#1D4CD0,#143DB2);color:#fff}
@@ -131,13 +132,19 @@ main h3{font:500 20px/1.3 "Space Grotesk",Arial,sans-serif;letter-spacing:-.02em
 .gd-by>p{grid-column:1/3;margin:0;padding:20px 24px 24px}
 .gd-ask li{padding:20px 0 20px 32px}
 .gd-ask li::before{left:0;top:20px}
-/* each table row becomes a short block, with the column's name over its text */
+/* each table row becomes a small table of its own: the column's name left, its text right */
 .gd-t :is(tbody,tr,th,td){display:block;width:auto!important}
 .gd-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .gd-t tbody tr{padding:20px 0}
 .gd-t :is(tbody th,td){padding:0}
 .gd-t td{margin-top:8px}
-.gd-t td[data-h]::before{content:attr(data-h);display:block;margin-top:12px;font-size:13px;line-height:1.5;color:#4A5872}
+.gd-t [data-h]{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;margin-top:0;padding:12px 0}
+.gd-t:not(.gd-even) tbody th+td{margin-top:8px}
+.gd-t.gd-even th{padding-top:0}
+.gd-t td+td[data-h],.gd-t.gd-even th+td{border-top:1px solid var(--ln)}
+.gd-t td:not([data-h]){padding-bottom:12px}
+.gd-t td:last-child{padding-bottom:0}
+.gd-t [data-h]::before{content:attr(data-h);margin-top:2px;font-size:13px;line-height:20px;color:#4A5872}
 .gd-years{gap:8px;padding:20px}
 .gd-years em{padding:8px 4px;font-size:12px}
 .gd-form,.gd-out{padding:24px 20px}
@@ -230,6 +237,5 @@ html body main #enquiry .gd-enq h2{margin-top:16px;font:500 52px/1.1 "Space Grot
 .gd-links a{grid-template-columns:minmax(0,1fr) 24px;gap:8px 16px;padding:20px 0}
 .gd-links p{grid-row:2}
 .gd-ticks{padding:8px 20px}
-.gd-t.gd-even th[data-h]::before{content:attr(data-h);display:block;font-size:13px;line-height:1.5;color:#4A5872}
 .gd-check .gd-big{font-size:32px}
 }

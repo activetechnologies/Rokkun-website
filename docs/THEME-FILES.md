@@ -49,6 +49,9 @@ What the eight For tech startups pages share:
   (`.rk-pick`), the switch (`.st-sw`, the one of Run and scale) and pictures of a phone (`.st-ph`: white frame, thin line).
 - Only what one page needs is in its own `studio.css`.
 
+**Switches that slide** (`ds/st-slide.js`, on every page): it watches each row in its list and, when another choice is on, lets a copy of the slab and the line glide there, then removes it. A page's own script and styles need nothing for it.
+A switch with a class of its own is added to the list ROWS in that file.
+
 ## How the dark theme is made
 
 `tools/build/dark.ts` reads a page's own stylesheets at build time and writes a dark copy of every colour rule, using the one

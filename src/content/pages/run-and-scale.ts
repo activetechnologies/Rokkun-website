@@ -564,3 +564,6 @@ export const movePlace: MovePlace = {
   lead: "One use case has proved its return. Now it reaches more teams, on the same foundation.",
   link: { label: "See what this step adds", to: "#layer" },
 };
+
+/** Phones: names of the parts that open (src/components/pages/run-and-scale/Phone.tsx). */
+export const phoneSteps = { harder: 'What gets harder', rails: 'What the shared layers cover', parts: '5 parts', loop: 'Improvement loop' } as const;

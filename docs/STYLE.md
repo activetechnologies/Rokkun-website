@@ -236,10 +236,12 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Chips** are for short names in a row, such as the tools under "Built with": 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
 - **Facts row:** three equal cells between two lines. The same on every page.
 - **On phones and tablets** what belongs together stands on one white card with hairlines between its parts, the same line and shadow as on the computer; no row of blue tints and no side bars.
+- **Comparisons and labelled facts on phones (the tables of the guides):** a small table, never two narrow columns of sentences and never a label stacked on every answer. The label stands left in 13px, the answer right in 16px, 24px a line, a hairline between the rows. No ticks, crosses, numbers or second heading there. Rokkun beside a freelancer, an own team and a consultancy is one white card (`Compare.tsx`): a switcher on top, which is a tray in `#EAF0FF` standing inside the card, 20px from its edges, with a white slab that slides to the chosen name (16px; 13px on phones, so that three names fit on one line), never tabs joined to the edge of the card; the facts of the chosen one under it, and at the foot one panel in `#EAF0FF` with our name (22px) and our answers in navy, each with a blue tick on white. Never the button blue: a large surface in it reads as a button. Only the facts change; the card keeps its height and our panel never moves.
 
 ### Buttons, tabs and choices
 
 - **Button:** one label, one arrow square. Blue; white on a strong blue surface, such as the hero of the homepage and the result of a calculator. There is no second kind: the button that opens the next step, story or box ("Next: Fix what matters") is this same button, as wide as its card, and says "Back to ..." with the arrow turned at the end. On the first step there is no greyed out back arrow beside it. Never a pale row, a white box with a line, or an arrow without its square. Use `NextButton.tsx`. `tests/buttons.spec.ts` checks it.
+- **Every switch slides:** when a visitor picks another choice, the white slab and the blue line glide from the old choice to the new one in half a second, on every screen and in both themes; nothing fades out in one place and in again in another. The names stand still. Only bars that show an amount, drawings and lists you pick from (their names turn blue) have nothing that slides. A new switch uses `.st-sw`, `.rk-sw` or `.rk-jt`, which `ds/st-slide.js` moves by itself. `tests/slide.spec.ts` checks every page.
 - **Tabs of every kind:** names in Space Grotesk 500, 20px, `#4A5872` until chosen, then navy. The first is open. A tab row on top of a panel is only for What we do.
 - **What we do (`StudioTabs.tsx`; on the startup pages `StartupOffer.tsx`):** a row of joined tabs over one white panel on the sky gradient. The open tab has a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to edge, or a list of names on near-white, one open at a time. On phones and tablets the tabs become rows that open; on the MOVE pages three sheets.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
@@ -389,7 +391,7 @@ Designed for phones (640px and below), not the desktop layout made narrow. Table
 
 - **Sheets and cards** keep their 20px margin. No statement runs from edge to edge.
 - **Who we are:** as tall as the screen below the header and never held in place: the sentence stands in the middle at its usual size, the facts at the bottom of the screen. While it passes, the words rise, the blue runs through them, the picture moves and the figures count up. On every screen size the blue drifts slowly through the words while the section is in view.
-  - *Words:* one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for growing enterprises and startups." The first fact reads "19+ years of client success", never "years of experience"; the same words stand after the 19 years in Why Rokkun, in Our story and in the guides' fact rows. Sentences that say what the years were spent on keep their own words.
+  - *Words:* one sentence in one size, with no second line: "Rokkun is an outcome-driven applied AI engineering studio for growing enterprises and startups." The first fact reads "19+ years of client success", never "years of experience"; the same words stand after the 19 years in Why Rokkun, in Our story and in the guides' fact rows. The last fact reads "3,500+ AI agents built". Sentences that say what the years were spent on keep their own words.
   - *Background:* the sunrise field on every screen in the light theme, with the same sunrise as a still gradient under it (yellow `#FFC44D` from the bottom right, pale blue `#DCE8FF` from the top), never grey.
 - **Facts:** three in one row, 26px over 13px, the same in Who we are and Why Rokkun.
 - **Rokkun MOVE™:** the four letters on top, one step at a time on one card, and a button under it that names the next step.
@@ -407,7 +409,8 @@ Designed for phones (640px and below), not the desktop layout made narrow. Table
 The four pages have one layout for phones and upright tablets, after the homepage. An upright tablet gets the same page in one column of at most 720px, with more air. The words and the order of the sections are those of the computer. `tests/move-phone.spec.ts` checks it.
 
 - **Banner:** the small title, the headline, one sentence and the button, with room around them, and the next section showing below. No large letter, no step line, no row of the four stages: each made it crowded.
-- **One card, one choice:** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list.
+- **One card, one choice:** the choices on top, one body open, and a button under it that names the next one. Looks: letters, figures, names, numbers, a switch, a row of names, a list. A row in it is one line: a name and one short answer. What repeats from row to row is said once, above them.
+- **One card leads a section.** Comparisons and notes under it stand in a row or a drawer, and Rokkun ONICX™ is a small picture that opens the full stack.
 - **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
 - **What we do:** three sheets on top of each other, one open: the question, the answer, and what the client gets, the tools and the sample in one drawer.
 - **The page holds still, on these four pages only:** all bodies of a card share one height. Only a row that opens makes room.
@@ -422,6 +425,7 @@ The four pages have one layout for phones and upright tablets, after the homepag
   - Short texts of one card (the reasons in Why Rokkun) take the same room, so nothing below the list moves.
 - **What the sign says:** a plus or minus means it opens here. **An arrow up in its square: a drawer comes up.** Never a plus on something that opens a drawer.
   - That arrow is one component, `Up.tsx`: a 9px corner turned to point up, line 1.6px, `#143DB2`, in a square of 36px, `#EAF0FF`, white on a pale card, 28px in the chapter bar and on small tiles. Never a bare arrow, an arrow to the side or a round button. Get in touch keeps the arrow of a button. `tests/drawer-arrows.spec.ts` checks it on every page.
+- **A drawer inside an open row belongs to that row,** and must never look like the next one (What we do on phones and upright tablets). It stands inside the text, on a `#EAF0FF` panel as wide as the text, with its name in 16px Inter 500 and the arrow in a white square. No lines above or below it, and never the type of the row names. Two drawers in one row share one panel, with one line between them. `tests/drawer-arrows.spec.ts` checks it on every page.
 - **Every drawer has the same top edge:** a 2px line from `#143DB2` to `#386AF8` across its whole width, then the small grey bar to pull it down, the title and the close button. A page never draws its own.
 - **Taps.** A phone has no hover.
   - *Answers a tap:* a link, a button, a tab, a row that opens, a card that leads somewhere. It dims to 60% for as long as the finger is on it. Nothing moves, grows or changes colour. One exception: the quiet Get in touch on the homepage turns blue.
@@ -453,8 +457,8 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - Signs to tick: the count on the left, the five signs on the right. What ready means: five large numbers, the evidence beside the words.
   - A switch with a picture or a board (next use case, who runs it): the switch stands at the left, what it changes beside it. The demo and the first week live stand open beside each other, because both fit.
   - Workflow steps and the trace: rows on the left, what the chosen row does on the right.
-  - Go live: the forty cases beside the words. The scorecard: five measures beside what must be true. The reviews: the map beside its list.
-  - The ONICX stack: each group is one band with its name on the left, so the whole stack is seen at once.
+  - Go live: the forty cases beside the words. The scorecard: a switch over five measures and what must be true. The reviews: the map beside its list.
+  - The ONICX stack: the small picture, as upright; it opens the full stack in a drawer.
   - What each leader gets: one large answer over the row of people. Questions: the two lists of who we fit stand open beside each other.
   - No button names the next choice, because all choices are in view and a swipe goes on.
   - Chapters and Get in touch stand in the header. The next page comes out under the header as one thin row.
@@ -529,7 +533,7 @@ The order and the look of every stage page. AI strategy is the example. A page l
 - What they mean: Rokkun MOVE™ is the method, the journey in four steps. Rokkun ONICX™ is the AI engineering stack we build on, from data to governance and assurance. Never mix the two.
 - Private AI runs in the client's own cloud. Sovereign AI runs on the client's own premises. Use the two words only in this sense.
 - The enterprise pages never talk about IP or who owns it. Say that the code, and every output, is the client's. The pages for tech startups keep their IP lines.
-- Company facts come from `src/content/site/company.ts`: founded in 2008, 19 years, 100+ engineers. Never type a fact from memory.
+- Company facts come from `src/content/site/company.ts`: founded in 2008, 19 years, 100+ engineers, 3,500+ AI agents built (never "live"). Never type a fact from memory.
 - When a page is restyled, its sections, graphics and full text stay. Shorten only what the rules for lead lines and small text name, or what Akshay asks for.
   The open text in a list you pick from is one short sentence, two at most; what stands beside a label is two to six words.
 

@@ -121,7 +121,6 @@
   $$('#lyzr .lzm-c').forEach(c => { const p = c.querySelector('.lzm-h'); drawer([c.querySelector('ul')], p.textContent.trim()); p.remove(); });
   // AI-first software
   $$('#scope .rc8-sh').forEach(h => { drawer([h.nextElementSibling], h.textContent.trim(), { before: h }); h.remove(); });
-  $$('#ai .rg8-l').forEach(l => keep(l, 2, W.moreRisks));
   // For tech startups
   rows($$('#design .dsn-l>li'), 'h3', { open: 0 });
   $$('#reeng .rgo').forEach(r => { const p = r.querySelector('.rgo-h'); drawer([r.querySelector('ol')], W.modernise); p.remove(); });

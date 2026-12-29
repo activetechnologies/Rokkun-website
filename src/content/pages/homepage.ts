@@ -38,9 +38,9 @@ export const content = {
       s92: "9.2",
       s10: "/10",
       cSATScore: "CSAT score",
-      s100Engineers: "100+ engineers",
-      s100: "100",
-      engineers: "engineers",
+      s3500AIAgentsBuilt: "3,500+ AI agents built",
+      s3500: "3,500",
+      aIAgentsBuilt: "AI agents built",
     },
     enterprise: {
       forEnterprises: "For enterprises",

@@ -936,38 +936,14 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 @media (max-width:359px){.fd5-g{grid-template-columns:1fr}}
 
 /* 7 · lower risk: two columns with a toggle; Rokkun beside the chosen alternative on every row */
-.vs5{padding:20px;border-radius:20px;background:#fff;box-shadow:var(--sh)}
-.vs5-h{font:500 20px/1.3 var(--sg);color:var(--ink)}
-.vs5-sg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding:4px;border-radius:8px;background:#F2F4F7;isolation:isolate}
-.vs5-sg button{position:relative;z-index:1;min-height:40px;padding:0 4px;border-radius:6px;font:500 13px/1.2 var(--in);color:var(--mu2);transition:color .3s var(--ease)}
-.vs5-sg button[aria-selected=true]{color:var(--ink)}
-.vs5-sg>i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:6px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.08);transform:translateX(calc(var(--k,0)*100%));transition:transform .45s var(--ease)}
-.vs5-sg>i::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#F2C894,#7FD0D8,#386AF8)}
-.vs5-hd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;padding-bottom:8px;border-bottom:1px solid var(--hl)}
-.vs5-hd span{font:500 13px/1.3 var(--in);color:var(--mu2)}
-.vs5-hd span+span{color:#143DB2}
-.vs5-l{list-style:none;margin:0;padding:0}
-.vs5-l li{padding:14px 0}
-.vs5-l li+li{border-top:1px solid var(--hl2)}
-.vs5-q{font:500 13px/1.3 var(--in);color:var(--mu2)}
-.vs5-c{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.vs5-o,.vs5-r{display:flex;gap:8px;align-items:flex-start}
-.vs5-o p{font:400 15px/1.45 var(--in);color:var(--bd)}
-.vs5-o p span{display:block;animation:ly5in .35s var(--ease)}
-.vs5-r p{font:500 15px/1.45 var(--in);color:var(--ink)}
-.vs5 .xk{flex:none;display:grid;place-items:center;width:16px;height:16px;margin-top:2px;border-radius:2px;background:#F2F4F7;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08)}
-.vs5 .xk svg{stroke:#6B7790}
-.vs5 .ck{flex:none;width:16px;height:16px;margin-top:2px;border-radius:2px;background:#E9EFFE}
-.vs5 .ck svg{stroke:#143DB2}
-@media (max-width:359px){.vs5-c{grid-template-columns:1fr;gap:8px}.vs5-hd{display:none}}
 
 /* tablet (600-980): phone parts, tablet spacing */
 @media (min-width:600px){
  .fd5-g{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){.tn5 *,.ly5 *,.sc5 *,.fd5 *,.vs5 *{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.tn5 *,.ly5 *,.sc5 *,.fd5 *{transition:none!important;animation:none!important}}
 /* hidden panels stay hidden even where a rule sets display */
-.vs5-o p span[hidden],.sc5-p[hidden]{display:none}
+.sc5-p[hidden]{display:none}
 .ly5-d .ly5-ui p{padding:0}
 .ly5-p{margin:0 0 20px;background:#F7F8FB;border-radius:20px;overflow:hidden}
 .ly5-art{padding:20px 20px 0}
@@ -995,7 +971,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 /* 16 Dec 2026: desktop content restored on phone */
 
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-@media (max-width:389px){.vs5-sg{grid-template-columns:1fr}.vs5-sg button{min-height:36px}.vs5-sg>i{bottom:auto;width:calc(100% - 8px);height:36px;transform:translateY(calc(var(--k,0)*100%))}}
 
 /* What we do declutter (16 Dec 2026, standard from page 3): tab shows the name only, question is the title, no Built with */
 #offer .fold b{display:none}
