@@ -67,7 +67,7 @@
 #m#m#m .rg8-sw button{min-height:40px;font-size:14px}
 #m#m#m .rg8-f{grid-area:2/1;padding:0 12px 0 20px}
 #m#m#m :is(.rg8-f,.rg8-us ul){display:grid;grid-auto-rows:minmax(0,1fr);gap:0;height:216px;margin:0}
-#m#m#m .rg8-f>div{grid-template-columns:108px minmax(0,1fr);gap:12px;align-items:center;box-sizing:border-box;padding:0;border-top:1px solid var(--sw-line)}
+#m#m#m .rg8-f>div{grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;box-sizing:border-box;padding:0;border-top:1px solid var(--sw-line)}
 #m#m#m .rg8-o{align-items:center}
 #m#m#m .rg8-w{white-space:normal}
 #m#m#m .rg8-f dt{padding:0;font-size:13px;line-height:1.3}
