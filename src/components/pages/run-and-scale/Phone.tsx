@@ -1,5 +1,5 @@
 /* run-and-scale: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/run-and-scale.ts. */
-import { connectedSystems, content, reviews, traceSteps, traceWords, movePlace } from '@/content/pages/run-and-scale';
+import { connectedSystems, content, phoneSteps, reviews, traceSteps, traceWords, movePlace } from '@/content/pages/run-and-scale';
 import { Deck, Dock, Drawers, Go, Head, Hero, MoveCard, Named, Offer, Onicx, Rows, Section, Sheets, Swap, Ticks, Why } from '@/components/phone/kit';
 import Faq from './Faq';
 import PaperFeature from '@/components/shared/PaperFeature';
@@ -55,9 +55,13 @@ function Gap() {
               </svg>
               <figcaption><p><b><Swap of={['3', '44']} /></b>{g.directConnections}</p><p>{g.teams} <b><Swap of={['1', '4']} /></b></p></figcaption>
             </figure>
-            <dl className="ph-cm">{rows.map(([k, one, many, from], i) => <div key={k} style={{ '--i': i }}><dt>{k}<em>{from}</em></dt><dd><Swap of={[one, many]} /></dd></div>)}</dl>
           </>
         )} />
+      <Drawers items={[{ q: phoneSteps.harder, hint: rows.map(([k]) => k).join(' · '), a: (
+        <ul className="pk-nm ph-hd">{rows.map(([k, one, many, from]) => (
+          <li key={k}><p className="pk-cap"><b>{k}</b><span>{from}</span></p><dl><dt>{g.s1UseCase}</dt><dd>{one}</dd><dt>{g.s20UseCases}</dt><dd>{many}</dd></dl></li>
+        ))}</ul>
+      ) }]} />
       <Deck look="figures" tone="tint" className="ph-fg" next={false} label={g.whyScalingStalls} items={facts.map(([n, text, source, url]) => ({
         name: n, tab: n, body: <><p className="in">{text}</p><p className="pk-src in"><a href={url}>{source}</a></p></>,
       }))} />
@@ -71,15 +75,14 @@ function Layer() {
   return (
     <Section id="layer" tone="pale">
       <Head eyebrow={l.theApproach} title={l.everyAgentWeBuild} lead={l.theSixLayersYou} />
-      <Onicx key4={[['built', l.addedHere], ['before', l.builtEarlier]]}
+      <Onicx small key4={[['built', l.addedHere], ['before', l.builtEarlier]]}
         outcome={[l.outcomeLayer, l.everyAgentAgainstIts, 'built']}
         groups={[
           { name: l.theWork, stage: l.putAIToWork, plates: [[l.decisionLayer, l.bestMethodPerStep, 'before'], [l.agentsAndWorkflows, l.whoDoesWhichStep, 'before'], [l.applications, l.wherePeopleUseAI, 'before']] },
           { name: l.foundation, stage: l.getAIReady, plates: [[l.contextAndKnowledge, l.documentsAndRules, 'before'], [l.dataAndOntology, l.oneGovernedPlatform, 'before'], [l.integrations, l.cRMERPFilesAPIs, 'before']] },
         ]}
         rails={{ name: l.threeRails, plates: [[l.govern, l.whatAIMayDo, 'built'], [l.assure, l.proofItWorks, 'built'], [l.run, l.liveAndAffordable, 'built']] }} />
-      <ul className="pk-ul ph-41">{[l.governAndAssureSecurity, l.runAndAssureObservability].map((t) => <li key={t}><span>{t}</span></li>)}</ul>
-      <p className="pk-tx">{l.theGovernRailCovers}</p>
+      <Rows items={[{ q: phoneSteps.rails, a: <><ul className="pk-ul">{[l.governAndAssureSecurity, l.runAndAssureObservability].map((t) => <li key={t}><span>{t}</span></li>)}</ul><p>{l.theGovernRailCovers}</p></> }]} />
     </Section>
   );
 }
@@ -99,12 +102,11 @@ function OfferSection() {
       <Head eyebrow={b.whatWeDo} title={o.takeAIFromOne} lead={o.scalingAIBreaksIn} />
       <Sheets items={items.map((x) => ({ name: x.name, body: (
         <Offer title={x.title} text={x.text} label={o.youGet} points={x.get} chips={[[b.builtWith, x.tools.split(' · ')]]} link={x.link}>
-          <Drawers items={[{ q: b.whatWeBuild, hint: x.build.map(([name]) => name).join(' · '), a: <Named items={x.build as [string, string][]} /> }]} />
+          <Drawers items={[{ q: b.whatWeBuild, hint: phoneSteps.parts, a: <Named items={x.build as [string, string][]} /> }]} />
         </Offer>
       ) }))} />
+      <Rows items={[[b.sizedToWhereYou, b.mostClientsStartWith], [b.modelNeutral, b.weWorkWithOpenAI]].map(([q, a]) => ({ q: q.replace(/\.$/, ''), a: <p>{a}</p> }))} />
       <div className="pk-tx ph-lk">
-        <p><b>{b.sizedToWhereYou}</b> {b.mostClientsStartWith}</p>
-        <p><b>{b.modelNeutral}</b> {b.weWorkWithOpenAI}</p>
         <p>{b.dataCantLeaveYour}<br /><Go to={href('private-and-sovereign-ai')}>{b.privateAndSovereignAI}</Go></p>
         <p>{b.runningPhysicalAssets}<br /><Go to={href('digital-twin-physical-assets')}>{b.digitalTwins}</Go></p>
       </div>
@@ -133,7 +135,7 @@ function Portfolio() {
             <ul>{reviews.cases.map((u, k) => (
               <li key={u.name}><i className={`u${k}`} aria-hidden="true" /><b>{u.name}</b>
                 <Swap className="r" of={u.cost.map((v, r) => (r ? <><Down />{100 - v}%<small> {reviews.lower}</small></> : p.baseline))} />
-                <Swap of={u.tier.map((t) => tiers[t])} /></li>
+                <Swap className="pk-vh" of={u.tier.map((t) => tiers[t])} /></li>
             ))}</ul>
           </figure>
         )} />
@@ -159,13 +161,17 @@ function Trace() {
             <p className="pk-cap in"><b>{c.top.rUN30418}</b><span>{t.invoiceProcessingFinance}</span></p>
             <Deck look="rows" tone="bare" className="in ph-wt" next={false} label={t.exampleTrace} items={rows.map(([name, kind, time], i) => ({
               name,
-              tab: <><span>{name}{i === 4 && <em>{t.s1Correction}</em>}</span><small>{time || kind}</small><i aria-hidden="true"><i className={i === 4 ? 'pk-gr y' : 'pk-gr'} style={{ '--i': i * 2, left: `${traceSteps[i].start}%`, width: `${traceSteps[i].end - traceSteps[i].start}%` }} /></i></>,
-              body: <><dl className="ph-cm in"><div><dt>{traceWords.in}</dt><dd>{traceSteps[i].came}</dd></div><div><dt>{traceWords.out}</dt><dd>{traceSteps[i].left}</dd></div></dl><p className="in">{traceSteps[i].why}</p></>,
-            }))} />
-            <p className="pk-cap ph-tot in">{t.s6Steps48s}</p>
+              tab: <><span>{name}</span><small>{i === 4 ? <em>{t.s1Correction}</em> : `${kind} · ${time}`}</small></>,
+              body: <>{i === 4 && <p className="pk-lb in">{kind}</p>}<dl className="ph-cm in"><div><dt>{traceWords.in}</dt><dd>{traceSteps[i].came}</dd></div><div><dt>{traceWords.out}</dt><dd>{traceSteps[i].left}</dd></div></dl><p className="in">{traceSteps[i].why}</p></>,
+            }))} top={(
+              <div className="ph-tl">
+                <p className="pk-cap"><span>{t.s6Steps48s}</span></p>
+                <i aria-hidden="true">{traceSteps.map((x, i) => <i key={x.start} className={i === 4 ? 'y' : undefined} style={{ left: `${x.start}%`, width: `${x.end - x.start}%` }} />)}</i>
+              </div>
+            )} />
           </>
         ) },
-        { name: t.theImprovementLoop, tab: t.theImprovementLoop, body: (
+        { name: phoneSteps.loop, tab: phoneSteps.loop, body: (
           <>
             <p className="pk-cap in"><b>{t.howThatCorrectionShips}</b><span>{t.v13} → {t.v14}</span></p>
             <ol className="ph-lp">{loop.map(([k, text]) => <li className="in" key={k}><h3>{k.split(' · ')[1]}</h3><p>{text}</p></li>)}</ol>

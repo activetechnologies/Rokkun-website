@@ -408,10 +408,5 @@ html body #loop .rqm-who:not(#_) li{padding-block:8px;gap:0}
 html body #trust .tm:not(#_){gap:20px}
 
 /* the MOVE pages */
-html body .ph-nw .ph-cm:not(#_)>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:baseline;padding-block:8px}
-html body .ph-nw .ph-cm:not(#_) dd{margin:0}
-html body #prove .ph-sc:not(#_)>ol>li{gap:8px 12px;padding-block:8px}
-html body #prove .ph-ok:not(#_){padding-block:16px}
-html body #prove .ph-ok:not(#_) li{padding-block:8px}
-html body #run .ph-who:not(#_) .jb li{padding-block:8px}
+html body #prove .ph-sc:not(#_) ol>li{gap:8px 12px;padding-block:12px}
 }

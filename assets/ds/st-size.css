@@ -48,6 +48,7 @@ html body:not(#_) :is(.dk,.abd,.pk-dock) .btn:not(#_){gap:6px;padding-left:10px}
 html body :is(#how ol>li>h3>b,.ks-tech dt,.gd-rng b,.ks-txt-o,.sc>h3,.hv h3,#start ol>li h3,.gd-by h3,.stb-c>h4,.pk-sn>button,.rkc-b>h3,.rkh-v h3,.ic-b>h3,.ic-n h3,.fk h4,.wg-c>h3,.ms6-c>h3,.hm-dk h3,.ks-calls h3,.xp3 b,.sm-cl>h3,.r1,.r1 b,.pk-ink,.pk-sgt,.pk-om button,.pk-om button span,figure>h3 .pk-sw span,.dcl,.dcl span,.lvm-c>h3,.uh-h>h3,.pwm-tx>h3,.tm-ring>b,.hm-say,#ways article h3 button,#ways article h3 span,.hm-ow h3,.la-care-t>h3,.cr-pn-t,.cr-hp-p h3,.ct-top>h2,.ct-oh h3,.sp-h>h3,.ks-zones b,.rc-big>em,.gp strong):not(#_):not(#_):not(#_):not(#_){font-size:22px}
 /* the open step on the MOVE pages 26, figures in a list 26 */
 html body :is(.pk-p>h3.in,.pk-out>h3,.ph-cs>h3,.abm-st b,.abm-st b span,.ks-kv dt,.tm-q .n b,#work .cr>b):not(#_):not(#_):not(#_):not(#_){font-size:26px}
+@media (max-width:640px) and (max-height:780px){html body .ph-cs>h3:not(#_):not(#_):not(#_):not(#_):not(#_){font-size:22px}}
 /* white paper, open panel, a figure with words in a guide: 28 here, 32 on tablets */
 html body :is(.stp-t>b,.wh>button,article.on>h3:is(.sm-cs *,.hm-st *),.gd-stats dt,.gd-big:not(.gd-calc *)):not(#_):not(#_):not(#_):not(#_){font-size:28px}
 @media (max-width:640px){html body :is(.xf-kpi span):not(#_):not(#_):not(#_):not(#_){font-size:32px}}
@@ -58,7 +59,7 @@ html body :is(.pk-dk.seg .pk-t,#proof .names .pk-t,.rcp-i span,.sf-x span,.pk-og
 html body #proof .names .pk-t:not(#_):not(#_){padding-inline:0;letter-spacing:-.02em}
 @media (max-width:359px){html body #proof .names .pk-t:not(#_):not(#_):not(#_):not(#_):not(#_){font-size:13px}}
 /* labels, notes, the four letters of MOVE 13 */
-html body :is(.pk-fx small,.pk-dk.letters .pk-t,.mwn button,.rkc-v>span,.ph-csr>span,.rkc-e p,.rkc-e b,.ph-did p,.ph-did b,.jb li>b,#scope figure>ul b,#scope figure>ul b .pk-sw span,.pk-dk.nums .pk-t span,.rc8-tb button):not(#_):not(#_):not(#_):not(#_){font-size:13px}
+html body :is(.pk-fx small,.pk-dk.letters .pk-t,.mwn button,.rkc-v>span,.ph-csr>span,.rkc-e p,.rkc-e b,.ph-did p,.ph-did b,.pk-dk.nums .pk-t span,.rc8-tb button):not(#_):not(#_):not(#_):not(#_){font-size:13px}
 html body :is(.ph-f2 b,.ph-f2 b span,.ph-1 b,.ph-1 b span):not(#_):not(#_):not(#_):not(#_){font-size:40px}
 }
 @media (min-width:641px) and (max-width:980px) and (min-height:501px){
