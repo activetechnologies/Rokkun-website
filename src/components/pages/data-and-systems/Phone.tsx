@@ -119,7 +119,15 @@ function Scope() {
           </figure>
         )} />
       <p className="pk-tx">{s.theSecondUseCase}</p>
-      <div className="ph-oh" id="onicx"><Head eyebrow={s.rokkunONICX} title={s.theFoundationEveryAgent} lead={s.whatWeBuildHere} /></div>
+    </Section>
+  );
+}
+
+function Stack() {
+  const s = c.scope;
+  return (
+    <Section id="onicx">
+      <Head eyebrow={s.rokkunONICX} title={s.theFoundationEveryAgent} lead={s.whatWeBuildHere} />
       <Onicx small key4={[['built', s.builtHere], ['later', s.comesInPutAI], ['later', s.comesInRunAnd]]}
         outcome={[s.outcomeLayer, s.comesInRunAnd, 'later']}
         groups={[
@@ -137,9 +145,9 @@ function Run() {
   return (
     <Section id="run">
       <Head eyebrow={r.howItRuns} title={r.fourStepsFromMap} lead={r.eachStepLeavesYou2} />
-      <Deck look="side" className="ph-run" label={r.howItRuns} items={steps.map(([name, text, own], i) => ({
+      <Deck look="nums" className="ph-rd ph-run" label={r.howItRuns} items={steps.map(([name, text, own], i) => ({
         name,
-        tab: name,
+        tab: <><span>{`0${i + 1}`}</span><Tick /></>,
         body: (
           <>
             {i === 0 && <p className="ph-tag in">{r.startHereFixedScope}</p>}
@@ -160,7 +168,7 @@ function Run() {
 
 /** The page's sections for the chapter bar, named by their small titles. */
 const chapters = [
-  ['signs', c.signs.theReadinessGap], ['move', moveWords.eyebrow], ['ready', c.ready.whatReadyMeans], ['offer', c.offer.whatWeDo], ['scope', c.scope.howWeScopeIt], ['run', c.run.howItRuns], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
+  ['signs', c.signs.theReadinessGap], ['move', moveWords.eyebrow], ['ready', c.ready.whatReadyMeans], ['offer', c.offer.whatWeDo], ['scope', c.scope.howWeScopeIt], ['onicx', c.scope.rokkunONICX], ['run', c.run.howItRuns], ['paper', phoneWords.whitePaper], ['rokkun', c.rokkun.whyRokkun], ['faq', c.faq.questionsLeadersAsk],
 ] as const;
 
 export function PhonePage() {
@@ -173,6 +181,7 @@ export function PhonePage() {
       <Ready />
       <OfferSection />
       <Scope />
+      <Stack />
       <Run />
       <Section id="paper"><PaperFeature page="data-and-systems" /></Section>
       <Why c={r} title={r.wePrepareDataFor} lead={r.dataWorkAndAI} end={[r.shapedFor, r.howAIReadsAnd]}

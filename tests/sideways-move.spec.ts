@@ -30,9 +30,9 @@ for (const slug of PAGES) test(`${slug}: no other screen uses the files, and tur
 const SHEETS = [['.letters', '.pk-t', 4, 20], ['.pk-sh', '.pk-sn button', 3, 30], ['.pk-cs', 'h3', 4, 30]] as const;
 const PARTS: Record<(typeof PAGES)[number], readonly (readonly [part: string, choice: string, count: number, x: number])[]> = {
   'ai-strategy': [...SHEETS, ['.figures', '.pk-t', 3, 30], ['.ph-st', '.pk-t', 3, 30], ['.names', '.pk-t', 4, 20], ['.ph-ld', '.pk-t', 5, 30]],
-  'prepare-your-data-and-systems': [...SHEETS, ['.ph-sg', 'label', 5, 30], ['.ph-rd', '.pk-t', 5, 30], ['.ph-sp', '.pk-t', 2, 30], ['.ph-run', '.pk-t', 4, 30]],
-  'put-ai-to-work': [...SHEETS, ['.ph-dl', '', 1, 0], ['.ph-wf', ':scope>.pk-ts .pk-t', 4, 30], ['.ph-wf', '.pk-p.on .rows .pk-t', 5, 30], ['.ph-go', '.pk-t', 4, 20], ['.ph-sc', '', 1, 0], ['.ph-cd', '.pk-t', 3, 30]],
-  'run-and-scale': [...SHEETS, ['.ph-nw', '.pk-t', 2, 30], ['.figures', '.pk-t', 3, 30], ['.pk-ox', '', 1, 0], ['.ph-rm6', '.pk-t', 6, 30], ['.ph-tr', '.ph-wt .pk-t', 6, 30], ['.ph-tr', ':scope>.pk-ts .pk-t', 2, 30], ['.ph-who', '.pk-t', 3, 30]],
+  'prepare-your-data-and-systems': [...SHEETS, ['.ph-sg', 'label', 5, 30], ['.ph-rd:not(.ph-run)', '.pk-t', 5, 30], ['.ph-sp', '.pk-t', 2, 30], ['.ph-run', '.pk-t', 4, 30]],
+  'put-ai-to-work': [...SHEETS, ['.ph-dl', '', 1, 0], ['.ph-wf', ':scope>.pk-ts .pk-t', 4, 30], ['.ph-wf', '.pk-p.on .rows .pk-t', 5, 30], ['.ph-go', '.pk-t', 4, 20], ['.ph-sc', '.pk-t', 2, 30], ['.ph-cd', '.pk-t', 3, 30]],
+  'run-and-scale': [...SHEETS, ['.ph-nw', '.pk-t', 2, 30], ['.figures', '.pk-t', 3, 30], ['.pk-om', '', 1, 0], ['.ph-rm6', '.pk-t', 6, 30], ['.ph-tr', '.ph-wt .pk-t', 6, 30], ['.ph-tr', ':scope>.pk-ts .pk-t', 2, 30], ['.ph-who', '.pk-t', 3, 30]],
 };
 for (const slug of PAGES) for (const [width, height] of [[667, 325], [744, 340], [874, 334], [874, 402]]) test(`${slug}, ${width} by ${height}: the banner fits, the bar stands in the header, every part fits under it and every choice shows all of its words`, async ({ browser }) => {
   const context = await browser.newContext({ ...phone, viewport: upright, reducedMotion: 'reduce' }), page = await context.newPage();

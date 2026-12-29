@@ -483,3 +483,6 @@ export const movePlace: MovePlace = {
   lead: "Your data is ready. Now AI does real work, and you decide on the results whether it grows.",
   link: { label: "See what we build", to: "#offer" },
 };
+
+/** Phones: names of the parts that open (src/components/pages/put-ai-to-work/Phone.tsx). */
+export const phoneNames = { choose: 'How we choose the technique', scorecard: 'Scorecard', decision: 'The decision', lower: 'Lower is better' } as const;
