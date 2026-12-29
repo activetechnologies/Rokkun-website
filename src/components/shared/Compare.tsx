@@ -1,7 +1,7 @@
 /**
  * One small comparison per question, on phones and tablets (Akshay, 28 Dec 2026).
  * Our answer always stands there on pale blue; the others open under it. The first is open.
- * `CompareSwitch` shows one of the others at a time, chosen on a switcher, beside our answer to every question.
+ * `CompareSwitch` is one white card: a switcher, what the chosen one gives you, and on blue below it what we give.
  * Styles: assets/ds/st-sections.css, "one small comparison". The page's own script opens and closes `.rg8-tg` and moves `.rg8-sw`.
  */
 export type CompareRow = { name: string; us: string; others: string[] };
@@ -44,33 +44,33 @@ export default function Compare({ rows, us, others }: { rows: CompareRow[]; us: 
 
 export function CompareSwitch({ rows, us, others, label }: { rows: CompareRow[]; us: string; others: string[]; label: string }) {
   return (
-    <div className="rg8 rv" id="rg8" data-unique="">
+    <div className="rg8 rg8-c rv" id="rg8" data-unique="">
       <div className="rg8-sw" role="group" aria-label={label}>
         {others.map((who, n) => <button type="button" key={who} aria-pressed={n === 0}>{who}</button>)}
         <i aria-hidden="true" />
       </div>
-      <ol className="rg8-l">
+      <dl className="rg8-f">
         {rows.map((r) => (
-          <li className="rg8-r" key={r.name}>
-            <h3>{r.name}</h3>
-            <dl className="rg8-t us">
-              <div>
-                <dt>{us}</dt>
-                <dd>{whole(r.us)}</dd>
-              </div>
-            </dl>
-            {/* all three answers share one place, so the page keeps its height when another one is chosen */}
-            <dl className="rg8-t rg8-o">
-              {others.map((who, n) => (
-                <div key={who} data-off={n === 0 ? undefined : ''}>
-                  <dt>{who}</dt>
-                  <dd>{whole(r.others[n])}</dd>
-                </div>
-              ))}
-            </dl>
-          </li>
+          <div key={r.name}>
+            <dt>{r.name}</dt>
+            {/* all three answers share one place, so the card keeps its height when another one is chosen */}
+            <dd className="rg8-o">
+              {others.map((who, n) => <span key={who} data-off={n === 0 ? undefined : ''}>{whole(r.others[n])}</span>)}
+            </dd>
+          </div>
         ))}
-      </ol>
+      </dl>
+      <div className="rg8-us st-on-blue">
+        <h3>{us}</h3>
+        <ul>
+          {rows.map((r) => (
+            <li key={r.name}>
+              <span className="rk-tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.6 6.2l2.2 2.2 4.6-4.9" /></svg></span>
+              <span>{whole(r.us)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
