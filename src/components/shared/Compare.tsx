@@ -1,7 +1,7 @@
 /**
  * One small comparison per question, on phones and tablets (Akshay, 28 Dec 2026).
  * Our answer always stands there on pale blue; the others open under it. The first is open.
- * `CompareSwitch` is one white card: a switcher, what the chosen one gives you, and on blue below it what we give.
+ * `CompareSwitch` is one white card: a switcher, what the chosen one gives you, and on pale blue below it what we give.
  * Styles: assets/ds/st-sections.css, "one small comparison". The page's own script opens and closes `.rg8-tg` and moves `.rg8-sw`.
  */
 export type CompareRow = { name: string; us: string; others: string[] };
@@ -60,7 +60,7 @@ export function CompareSwitch({ rows, us, others, label }: { rows: CompareRow[];
           </div>
         ))}
       </dl>
-      <div className="rg8-us st-on-blue">
+      <div className="rg8-us">
         <h3>{us}</h3>
         <ul>
           {rows.map((r) => (

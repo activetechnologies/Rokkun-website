@@ -48,7 +48,7 @@ html.v-m body .rg8-w{white-space:nowrap}
 html.v-m body .rg8-t.us dt{color:#143DB2}
 html.v-m body .rg8-t.us dd{color:#172C50}
 @media (min-width:641px) and (max-width:980px){html.v-m body .rg8-t>div{grid-template-columns:184px minmax(0,1fr)}}
-/* or one white card (CompareSwitch): a switcher, the facts of the chosen one, and what we give on blue under them */
+/* or one white card (CompareSwitch): a switcher, the facts of the chosen one, and what we give on pale blue under them */
 html.v-m body .rg8-c{background:#fff;box-shadow:var(--ds-c)}
 html.v-m body .rg8-sw{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#EAF0FF}
 html.v-m body .rg8-sw button{position:relative;z-index:1;min-height:56px;padding:0;border:0;background:none;font:500 16px/20px Inter,Arial,sans-serif;color:#3D4C68;cursor:pointer;transition:color .3s}
@@ -62,12 +62,12 @@ html.v-m body .rg8-f dd{margin:0;text-wrap:pretty;font:400 16px/24px Inter,Arial
 html.v-m body .rg8-o{display:grid}
 html.v-m body .rg8-o>span{grid-area:1/1;transition:opacity .3s}
 html.v-m body .rg8-o>[data-off]{visibility:hidden;opacity:0}
-html.v-m body .rg8-us{padding:24px 20px;background:var(--ds-d);color:#fff}
-html.v-m body .rg8-us h3{margin:0 0 16px;font:500 22px/1.25 var(--ds-s);letter-spacing:-.02em;color:#fff}
+html.v-m body .rg8-us{padding:24px 20px;background:#EAF0FF;color:#172C50}
+html.v-m body .rg8-us h3{margin:0 0 16px;font:500 22px/1.25 var(--ds-s);letter-spacing:-.02em;color:#172C50}
 html.v-m body .rg8-us ul{display:grid;gap:12px;list-style:none;margin:0;padding:0}
-html.v-m body .rg8-us li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;margin:0;padding:0;text-wrap:pretty;font:400 16px/24px Inter,Arial,sans-serif;color:#fff}
-html.v-m body .rg8-us .rk-tick{display:grid;place-items:center;width:16px;height:16px;margin-top:4px;border-radius:2px;background:rgba(255,255,255,.2)}
-html.v-m body .rg8-us .rk-tick svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.v-m body .rg8-us li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;margin:0;padding:0;text-wrap:pretty;font:400 16px/24px Inter,Arial,sans-serif;color:#172C50}
+html.v-m body .rg8-us .rk-tick{display:grid;place-items:center;width:16px;height:16px;margin-top:4px;border-radius:2px;background:#fff}
+html.v-m body .rg8-us .rk-tick svg{width:10px;height:10px;fill:none;stroke:#143DB2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:641px) and (max-width:980px){html.v-m body .rg8-f{padding:12px 32px}html.v-m body .rg8-f>div{grid-template-columns:184px minmax(0,1fr)}html.v-m body .rg8-us{padding:32px}html.v-m body .rg8-us ul{grid-template-columns:1fr 1fr;gap:16px 32px}}
 @media (max-width:359px){html.v-m body .rg8-sw button{font-size:14px}html.v-m body .rg8-f,html.v-m body .rg8-us{padding-left:16px;padding-right:16px}}
 @media (prefers-reduced-motion:reduce){html.v-m body :is(.rg8-sw>i,.rg8-o>span){transition:none}}
