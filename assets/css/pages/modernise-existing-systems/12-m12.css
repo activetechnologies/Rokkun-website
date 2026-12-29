@@ -1091,10 +1091,6 @@ a.rk-il svg{display:inline;width:11px;height:11px;vertical-align:-1px;margin-lef
 .rc8-hi small{color:#143DB2}
 
 /* 7 · Risk register */
-.rg8-l{list-style:none;margin:0;padding:0;border-top:2px solid #172C50}
-.rg8-r{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--hl)}
-.rg8-tg{margin-top:8px;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;padding:0;border:0;background:none;font:500 13px/1 var(--in);color:var(--mu2);cursor:pointer;text-align:left}
-.rg8-tg .pm{flex:none;transform:scale(.8)}
 
 /* 8 · Before/after: no outer box, the comparison stands alone */
 

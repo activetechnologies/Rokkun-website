@@ -10,7 +10,6 @@ export const fold = {
   itSignsOff: 'What your IT team signs off',
   levelDetails: 'Compare in detail',
   modernise: 'Three ways to modernise',
-  moreRisks: '{n} more risks we cover',
   morePairs: '{n} more pairs',
   moreIndustries: '{n} more industries',
   threatworx: 'How we work with ThreatWorx',

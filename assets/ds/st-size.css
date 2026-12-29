@@ -23,7 +23,6 @@ html body .rkh-k>a>span:not(#_):not(#_),html body #why .fx>li>em:not(#_):not(#_)
 
 @media (max-width:980px){
 /* names on a card are Space Grotesk */
-html body .vs5>.vs5-h:not(#_):not(#_){font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em}
 }
 
 /* the chapter bar on phones up to 400px wide: its button, 16px like every other, stands 8px from the end of the bar */
