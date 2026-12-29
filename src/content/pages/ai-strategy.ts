@@ -324,10 +324,10 @@ export const measurePhases = {
   last: { label: 'See what you leave with', href: '#outcomes' },
   tag: 'Sample',
   phases: [
-    { name: 'Frame', title: 'Define what success means.', text: 'We agree with you which results matter, look at how the work runs today, and measure its time, cost and errors.', output: "Clear goals, today's figures and a check of how ready you are" },
-    { name: 'Find', title: 'Find where AI pays back.', text: 'We score every idea on value, feasibility, risk and payback time, and settle whether its AI may run in the cloud or on your own premises.', output: 'A ranked list of use cases, including what not to build' },
-    { name: 'Test', title: 'Test before you commit.', text: 'We try a few AI models on your past work, such as 200 invoices, and compare how accurate, fast, private and costly each one is.', output: 'Results on your own data, and a tested design to build from' },
-    { name: 'Fund', title: 'Build the investment case.', text: 'We put the results into one business case, with the cost of each stage and the rules AI must follow, and present it to your leadership.', output: 'A business case for your board, a rollout plan and a brief for the pilot' },
+    { name: 'Frame', title: 'Define what success means.', text: 'We agree with you which results matter, look at how the work runs today, and measure its time, cost and errors.', output: "Clear goals, today's figures and a readiness check" },
+    { name: 'Find', title: 'Find where AI pays back.', text: 'We score each idea on value, feasibility, risk and payback time, and settle if its AI runs in the cloud or on your premises.', output: 'A ranked list of use cases, including what not to build' },
+    { name: 'Test', title: 'Test before you commit.', text: 'We try a few AI models on your past work, such as 200 invoices, and compare accuracy, speed, privacy and cost.', output: 'Results on your own data, and a tested design to build from' },
+    { name: 'Fund', title: 'Build the investment case.', text: 'We put the results into one business case, with the cost of each stage and the rules AI must follow, and present it to your leadership.', output: 'A business case for your board, a rollout plan and a pilot brief' },
   ],
   samples: [
     { title: 'Example: your invoices today', rows: [['Time per invoice', '14 min'], ['Invoices with errors', '6.2%'], ['Invoices per month', '12,400']], note: 'The starting point for every later result.' },
