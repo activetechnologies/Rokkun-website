@@ -38,7 +38,7 @@ html body #rokkun .rcp{margin-top:32px;padding:0;background:none;box-shadow:none
 html body #rokkun .rcp-p{background:#fff}
 html body #rokkun .rcp-h{border-color:var(--ln);font:500 13px/1.4 Inter,Arial,sans-serif;letter-spacing:0;color:#143DB2}
 html body #rokkun .rcp-i li div span{font-size:16px;line-height:1.5}
-html body #rokkun .trk-h b{font-size:20px}
+html body #rokkun :is(.rcp-i b,.trk-h b){font-size:22px;line-height:1.25;letter-spacing:-.02em}
 html body #rokkun .trk-g b{font-size:32px}
 html body #rokkun .trk-g em{font-size:16px}
 html body #rokkun :is(.trk-iso b,.rcp-t b){font-size:16px}
