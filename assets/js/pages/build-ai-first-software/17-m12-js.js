@@ -172,8 +172,10 @@ var VZ={};
  if(RM){set(li.length);return}
  var last=-1;job(b,function(r){var k=Math.round(pr(r,.85,.3)*li.length);if(k!==last){last=k;set(k);if(k)buzz(3)}})})();
 
-/* lower risk: each question opens what the others do; our answer always stands there */
-$$('.rg8-tg').forEach(function(b){var o=document.getElementById(b.getAttribute('aria-controls'));b.addEventListener('click',function(){var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on?'true':'false');o.hidden=!on})});
+/* lower risk: the switcher chooses who stands beside us; our answers never move */
+(function(){var b=$('.rg8-sw');if(!b)return;var tb=$$('button',b),rows=$$('.rg8-o');
+ tb.forEach(function(x,k){x.addEventListener('click',function(){b.style.setProperty('--k',k);tb.forEach(function(y,i){y.setAttribute('aria-pressed',i===k)});
+  rows.forEach(function(r){[].forEach.call(r.children,function(d,i){d.toggleAttribute('data-off',i!==k)})})})})})();
 
 /* Next step: data mosaic behind the card (same as page 2 desktop) */
 (function(){var sec=$('#contact'),cv=$('#mosaic');if(!cv||!cv.getContext)return;var cx=cv.getContext('2d');

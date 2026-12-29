@@ -283,7 +283,8 @@ export const content = {
       writingCodeIsEasy: "Writing the code is easy now. Keeping it running is harder.",
       theRiskIsWhat: "Anyone can now produce code quickly. The risk is in what happens when it breaks, and in 19 years we have learned how to prevent failures and how to recover from them fast.",
       freelancer: "Freelancer",
-      yourOwnTeam: "Your own team",
+      compareRokkunWith: "Compare Rokkun with",
+      ownTeam: "Own team",
       consultancy: "Consultancy",
     },
     proof: {

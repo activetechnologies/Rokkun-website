@@ -48,3 +48,16 @@ html.v-m body .rg8-w{white-space:nowrap}
 html.v-m body .rg8-t.us dt{color:#143DB2}
 html.v-m body .rg8-t.us dd{color:#172C50}
 @media (min-width:641px) and (max-width:980px){html.v-m body .rg8-t>div{grid-template-columns:184px minmax(0,1fr)}}
+/* the switcher over it (CompareSwitch): a pale tray, a white slab with the blue line slides to the chosen one */
+html.v-m body .rg8-sw{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:#EAF0FF}
+html.v-m body .rg8-sw button{position:relative;z-index:1;min-height:48px;padding:0;border:0;background:none;font:500 16px/20px Inter,Arial,sans-serif;color:#3D4C68;cursor:pointer;transition:color .3s}
+html.v-m body .rg8-sw button[aria-pressed=true]{color:#172C50}
+html.v-m body .rg8-sw>i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:#fff;box-shadow:inset 0 2px 0 #143DB2;transform:translateX(calc(var(--k,0)*100%));transition:transform .4s var(--ds-e)}
+html.v-m body .rg8-sw+.rg8-l{border-top:0}
+html.v-m body .rg8-sw+.rg8-l .rg8-r{padding:24px 0 12px}
+html.v-m body .rg8-sw+.rg8-l .us>div{margin-top:12px}
+html.v-m body .rg8-o{display:grid}
+html.v-m body .rg8-o>div{grid-area:1/1;border-bottom:0;transition:opacity .3s}
+html.v-m body .rg8-o>[data-off]{visibility:hidden;opacity:0}
+@media (max-width:359px){html.v-m body .rg8-sw button{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html.v-m body :is(.rg8-sw>i,.rg8-o>div){transition:none}}
