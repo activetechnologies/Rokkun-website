@@ -1,18 +1,18 @@
 /* modernise-existing-systems · mobile · section "ai". Words live in src/content/pages/modernise-existing-systems.ts. */
 import { content } from '@/content/pages/modernise-existing-systems';
-import Compare from '@/components/shared/Compare';
+import CompareSwitch from '@/components/shared/Compare';
 
 const c = content.sections;
 
-/** Each risk is one small comparison: our answer always stands there, the others open under it. The first is open. */
+/** Who you choose: the switcher shows one of the others at a time, our answers stay under it. */
 const risks = [
-  { name: c.ai.reEngineeringExperience, us: c.ai.manyComplexSystemsRe, others: [c.ai.oftenTheirFirstSystem, c.ai.builtTheSystemRarely, c.ai.deepPricedForThe] },
-  { name: c.ai.knowingTheOldSystem, us: c.ai.capturedInTestsAnd, others: [c.ai.learnedAsTheyGo, c.ai.heldByOneOr, c.ai.aLargeTeamAt] },
-  { name: c.ai.ifCutoverGoesWrong, us: c.ai.aRollbackRehearsedBefore, others: [c.ai.noTestedPlanOne, c.ai.fixedUnderPressure, c.ai.aFormalPlanSized] },
-  { name: c.ai.backupsAndRecovery, us: c.ai.testedBeforeGoLive, others: [c.ai.rarelyPlanned, c.ai.testedAfterTheFirst, c.ai.formalAndCostly] },
-  { name: c.ai.supportAfterGoLive, us: c.ai.sLAsAgreedPerSystem, others: [c.ai.bestEffortIfTheyre, c.ai.officeHours, c.ai.contractedPricedForThe] },
+  { name: c.ai.reEngineeringExperience, us: c.ai.manyComplexSystemsRe, others: [c.ai.oftenTheirFirst, c.ai.builtTheSystemRarely, c.ai.deepPricedForThe] },
+  { name: c.ai.knowingTheOldSystem, us: c.ai.theOldSystemCaptured, others: [c.ai.learnedAsTheyGo, c.ai.heldByOneOr, c.ai.aLargeTeamAt] },
+  { name: c.ai.ifCutoverGoesWrong, us: c.ai.aRollbackRehearsedBefore, others: [c.ai.onePersonNoTested, c.ai.fixedUnderPressure, c.ai.aFormalPlanSized] },
+  { name: c.ai.backupsAndRecovery, us: c.ai.backupsTestedBefore, others: [c.ai.rarelyPlanned, c.ai.testedAfterTheFirst, c.ai.formalAndCostly] },
+  { name: c.ai.supportAfterGoLive, us: c.ai.sLAsAgreedIn, others: [c.ai.bestEffortIfTheyre, c.ai.officeHours, c.ai.contractedPricedForThe] },
 ];
-const others = [c.ai.freelancer, c.ai.yourOwnTeam, c.ai.consultancy];
+const others = [c.ai.freelancer, c.ai.ownTeam, c.ai.consultancy];
 
 export default function Ai() {
   return (
@@ -26,7 +26,7 @@ export default function Ai() {
           <p className="ld rv st-lead">{c.ai.aFailedCutoverOn2}
           </p>
         </div>{" "}
-        <Compare rows={risks} us={c.ai.rokkun} others={others} />{" "}
+        <CompareSwitch rows={risks} us={c.ai.rokkun} others={others} label={c.ai.compareRokkunWith} />{" "}
         <p className="wh6-n rv">
           <b>{c.ai.weStayToSupport}
           </b>{" "}{c.ai.whatWeChange}

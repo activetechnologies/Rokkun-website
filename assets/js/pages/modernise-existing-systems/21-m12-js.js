@@ -225,9 +225,10 @@ function pin8(root,N,onP){if(!root)return;var st=root.firstElementChild;
  if(RM){auto=false;go(2)}else onView(R,function(){go(0)},.35)})();
 
 
-/* 7 · Risk register: ticks land in turn; each row opens how others handle it */
-(function(){var R=$('#rg8');if(!R)return;if(RM)R.classList.add('in');else onView(R,function(){R.classList.add('in')},.2);
- $$('.rg8-tg',R).forEach(function(b){var o=document.getElementById(b.getAttribute('aria-controls'));b.addEventListener('click',function(){var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on?'true':'false');o.hidden=!on})})})();
+/* 7 · who you choose: the switcher chooses who stands beside us; our answers never move */
+(function(){var b=$('.rg8-sw');if(!b)return;var tb=$$('button',b),rows=$$('.rg8-o');
+ tb.forEach(function(x,k){x.addEventListener('click',function(){b.style.setProperty('--k',k);tb.forEach(function(y,i){y.setAttribute('aria-pressed',i===k)});
+  rows.forEach(function(r){[].forEach.call(r.children,function(d,i){d.toggleAttribute('data-off',i!==k)})})})})})();
 
 /* 2 · Why modernise now: each exchange plays like a chat (typing, then the message), then its sign lands */
 (function(){var R=$('#cv9');if(!R)return;var xs=$$('.cv9-x',R);

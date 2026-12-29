@@ -1,6 +1,6 @@
 /* build-ai-first-software · mobile · section "ai". Words live in src/content/pages/build-ai-first-software.ts. */
 import { content } from '@/content/pages/build-ai-first-software';
-import { CompareSwitch } from '@/components/shared/Compare';
+import CompareSwitch from '@/components/shared/Compare';
 
 const c = content.sections;
 
