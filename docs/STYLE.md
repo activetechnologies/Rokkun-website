@@ -29,7 +29,7 @@ beside it. Write no history, no date and no name: Git keeps that. How a file wor
 5. **Two typefaces.** Space Grotesk 500 for headlines and names, Inter for everything read as a sentence. Only the sizes in the table under "Type".
 6. **A dashed line starts every section**, and there are 96px above and below it, 64px on phones and tablets.
 7. **The headline first, the lead line under it** on the same left edge. Words left, graphic right.
-8. **Tabs change on a click only.** On a computer nothing on the page moves when one is chosen; on phones and tablets a choice takes the room it needs.
+8. **Tabs change on a click only** (one exception: the case studies of the inner pages on a computer). On a computer nothing on the page moves when one is chosen; on phones and tablets a choice takes the room it needs.
 9. **What can be used answers to the pointer in one way; what is only read stays still.** On a phone, what does nothing shows nothing.
 10. **Every rule holds in both themes and on every screen**: light and dark, computer, tablet and phone.
 
@@ -47,7 +47,7 @@ Never bring these back, not even as an option to choose from.
 | Guides page | a grid of small charts and figures, one per guide, with a text link "Read the guide" that gets lost between them |
 | Page numbers | bare figures under a thin line, with Previous and Next far away at the edges |
 | Layout | the lead line beside the headline (the homepage has three exceptions, see "Lead lines"), a headline across the top of a graphic, an empty left column, large outlined numbers, a bento whose boxes with pictures are pressed into narrow columns to fit one screen |
-| Movement | tabs that change by themselves or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
+| Movement | tabs that change by themselves (one exception: the case studies of the inner pages on a computer, see "Hover and motion") or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
 | Next step | bars, 3D scenes or line drawings behind the card, extra links in it, long words: a headline of two lines, one sentence and a short note are enough |
 | Menu | a tint, an arrow or a line on top on hover, icons, a preview panel, a separate "All industries" item |
 | Phones | a row of cards that runs off the screen, except the shared swipe cards; tablet or desktop parts made narrow; a closing next step section where the bar or the homepage's button has Get in touch |
@@ -205,6 +205,7 @@ Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500
 - **What is only read stays still:** small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list), chips, sentences, figures and headlines.
 - Only a link is clickable, not the block around it. The exceptions are the white paper panel and the cards of the case studies and the use cases. Links open in the same window.
 - **Choosing never moves the page on a computer:** everything that opens in one place has the height of the tallest. On phones and tablets a choice takes only the room it needs, see "Every other page on phones". Tabs, phases and choices change on a click or the arrow keys, never by scrolling and never by themselves.
+- **The one exception, the case studies of the inner pages on a computer:** they move on by themselves every 8 seconds while they are in view, and the blue line fills as a clock. They wait while the pointer is on them and stop for good once the visitor picks a story. For people who ask for less motion they stand still.
 - **No scene holds the scroll,** on any screen.
 - Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row.
 - Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Accordions have a softer curve of their own, see "Accordions, drawers and taps". Movement starts after the page has loaded.
