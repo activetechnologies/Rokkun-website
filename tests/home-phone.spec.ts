@@ -68,8 +68,11 @@ test('Who we are scrolls freely and its figures end on their real value', async 
   const who = page.locator('#who'), figures = who.locator('.fc b');
   await expect(figures.nth(2)).toHaveText(/^0\s*\+$/);
   expect(await who.evaluate((s: HTMLElement) => s.offsetHeight), 'no scene that holds the page').toBeLessThan(844);
+  // half way up, the thousands count too: a figure with a comma is still a number
+  await who.locator('ul').evaluate((u) => scrollTo({ top: u.getBoundingClientRect().top + scrollY - innerHeight * .85, behavior: 'instant' }));
+  await expect(figures.nth(2)).toHaveText(/^[12],\d{3}\s*\+$/);
   await who.locator('ul').evaluate((u) => scrollTo({ top: u.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
-  await expect(figures).toHaveText([/^19\s*\+$/, /^9\.2\s*\/10$/, /^100\s*\+$/]);
+  await expect(figures).toHaveText([/^19\s*\+$/, /^9\.2\s*\/10$/, /^3,500\s*\+$/]);
   await page.close();
 });
 
