@@ -7,6 +7,7 @@ export interface Fact<T> { value: T; open?: boolean; note?: string }
 export const facts = {
   foundedYear: { value: 2008, open: false, note: '"Since 2008" everywhere, and "19+ years" or "19 years" where a number is given (Akshay, 25 Dec 2026).' } as Fact<number>,
   teamSize: { value: '100+', open: false } as Fact<string>,
+  agentsBuilt: { value: '3,500+', open: false, note: 'Always "AI agents built", the wording Akshay chose over "live" and "in production" (29 Dec 2026).' } as Fact<string>,
   officeAddresses: { value: 'India, United Kingdom, United States', open: false } as Fact<string>,
   jobOpenings: { value: 'Kept in Deskmate', open: false, note: 'The roles on Careers are written and closed in Deskmate, Jobs (docs/CAREERS.md).' } as Fact<string>,
   legalText: { value: 'Published', open: false, note: 'Akshay approved publishing the privacy policy and terms without a lawyer\'s review (25 Dec 2026). A review is still advised.' } as Fact<string>,
