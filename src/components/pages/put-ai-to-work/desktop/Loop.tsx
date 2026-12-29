@@ -33,28 +33,12 @@ export default function Loop() {
                 </button>{" "}
                 <div className="sx-d">
                   <div>
-                    <p className="sx-sh">
-                      <span>{c.loop.aIHandles}
-                      </span>
-                      <b>{c.loop.noneOfTheReal}
-                      </b>
+                    <p className="sx-is">{c.loop.step1Is}
                     </p>
-                    <div className="sx-r">
-                      <span>{c.loop.aIDoes}
-                      </span>
-                      <p>{c.loop.scoredAgainstHundredsOf}
-                      </p>
-                    </div>
-                    <div className="sx-r">
-                      <span>{c.loop.peopleDo}
-                      </span>
-                      <p>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-                          <circle cx="8" cy="5" r="2.6" />
-                          <path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" />
-                        </svg>{c.loop.yourExpertsReviewThe}
-                      </p>
-                    </div>
+                    <p className="sx-who">
+                      <b>{c.loop.people}
+                      </b>{c.loop.yourExpertsReviewThe}
+                    </p>
                   </div>
                 </div>
               </li>
@@ -67,28 +51,12 @@ export default function Loop() {
                 </button>{" "}
                 <div className="sx-d">
                   <div>
-                    <p className="sx-sh">
-                      <span>{c.loop.aIHandles}
-                      </span>
-                      <b>{c.loop.noneItRunsIn}
-                      </b>
+                    <p className="sx-is">{c.loop.step2Is}
                     </p>
-                    <div className="sx-r">
-                      <span>{c.loop.aIDoes}
-                      </span>
-                      <p>{c.loop.runsAlongsideYourTeam}
-                      </p>
-                    </div>
-                    <div className="sx-r">
-                      <span>{c.loop.peopleDo}
-                      </span>
-                      <p>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-                          <circle cx="8" cy="5" r="2.6" />
-                          <path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" />
-                        </svg>{c.loop.yourTeamDoesAll}
-                      </p>
-                    </div>
+                    <p className="sx-who">
+                      <b>{c.loop.people}
+                      </b>{c.loop.yourTeamDoesAll}
+                    </p>
                   </div>
                 </div>
               </li>
@@ -101,28 +69,12 @@ export default function Loop() {
                 </button>{" "}
                 <div className="sx-d">
                   <div>
-                    <p className="sx-sh">
-                      <span>{c.loop.aIHandles}
-                      </span>
-                      <b>{c.loop.draftsForEveryCase}
-                      </b>
+                    <p className="sx-is">{c.loop.step3Is}
                     </p>
-                    <div className="sx-r">
-                      <span>{c.loop.aIDoes}
-                      </span>
-                      <p>{c.loop.aSmallPilotGroup}
-                      </p>
-                    </div>
-                    <div className="sx-r">
-                      <span>{c.loop.peopleDo}
-                      </span>
-                      <p>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-                          <circle cx="8" cy="5" r="2.6" />
-                          <path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" />
-                        </svg>{c.loop.staffCheckAndApprove}
-                      </p>
-                    </div>
+                    <p className="sx-who">
+                      <b>{c.loop.people}
+                      </b>{c.loop.step3People}
+                    </p>
                   </div>
                 </div>
               </li>
@@ -135,28 +87,12 @@ export default function Loop() {
                 </button>{" "}
                 <div className="sx-d">
                   <div>
-                    <p className="sx-sh">
-                      <span>{c.loop.aIHandles}
-                      </span>
-                      <b>{c.loop.routineCasesEndTo}
-                      </b>
+                    <p className="sx-is">{c.loop.step4Is}
                     </p>
-                    <div className="sx-r">
-                      <span>{c.loop.aIDoes}
-                      </span>
-                      <p>{c.loop.routineCasesWithinYour}
-                      </p>
-                    </div>
-                    <div className="sx-r">
-                      <span>{c.loop.peopleDo}
-                      </span>
-                      <p>
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-                          <circle cx="8" cy="5" r="2.6" />
-                          <path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" />
-                        </svg>{c.loop.staffApproveExceptionsAnd}
-                      </p>
-                    </div>
+                    <p className="sx-who">
+                      <b>{c.loop.people}
+                      </b>{c.loop.staffApproveExceptionsAnd}
+                    </p>
                   </div>
                 </div>
               </li>
