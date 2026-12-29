@@ -25,6 +25,14 @@ for (const { path } of pages) {
         if (![28, 36].includes(Math.round(box.width)) || Math.round(box.width) !== Math.round(box.height)) bad.push(`${name}: the square is ${box.width} by ${box.height}`);
         if (look.borderRadius !== '0px' || !/^rgb\((234, 240, 255|247, 248, 251|255, 255, 255)\)$/.test(look.backgroundColor)) bad.push(`${name}: the square is ${look.backgroundColor}, corners ${look.borderRadius}`);
       }
+      /* inside an open row (What we do): on a pale panel within the text, in the type of a label, so that it never looks like the next row */
+      for (const button of document.querySelectorAll<HTMLElement>('.stb-p.on .stb-c>.sf-row>button, .pk-s.on .pk-sc .pk-do')) {
+        const panel = button.closest<HTMLElement>('.sf-row, .pk-dr')!, text = getComputedStyle(button);
+        const name = button.innerText.trim().slice(0, 40);
+        if (getComputedStyle(panel).backgroundColor !== 'rgb(234, 240, 255)') bad.push(`${name}: not on the pale panel`);
+        if (panel.previousElementSibling?.matches('.pk-dr') && getComputedStyle(panel).borderTopWidth !== '1px') bad.push(`${name}: no line between two drawers`);
+        if (text.fontSize !== '16px' || !text.fontFamily.startsWith('Inter')) bad.push(`${name}: looks like the name of a row (${text.fontSize} ${text.fontFamily})`);
+      }
       /* the top edge: the shared line, the whole width of the panel */
       for (const panel of document.querySelectorAll<HTMLElement>('.rk-pop-p, .sh-p, .ct-pick')) {
         const line = getComputedStyle(panel, '::after');
