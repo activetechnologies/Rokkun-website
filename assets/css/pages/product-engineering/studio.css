@@ -13,3 +13,23 @@ html.v-d body #reeng .rgx-d>div{padding-left:52px}
 @media (hover:hover) and (min-width:981px){html.v-d body section .rgx-s>button:hover{background-color:#F1F6FF}
 html.v-d body section :is(.dsn-l li:hover h3,.rgx-s>button:hover b){color:#143DB2}}
 @media (min-width:600px) and (max-width:980px){html.v-m body :is(#build .pwm,#design .dsn-w){max-width:none}}
+/* Re-engineering on an upright phone or tablet: who does what is a small table, and the drawing has air between its parts */
+@media (max-width:980px) and (min-height:501px){
+html.v-m body #reeng .rgw{margin-top:16px;padding:0;border-top:1px solid var(--ln)}
+html.v-m body #reeng .rgw p{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;margin:0;padding:12px 0;border-bottom:1px solid var(--ln)}
+html.v-m body #reeng .rgw span{font:500 13px/24px Inter,Arial,sans-serif;color:#4A5872}
+html.v-m body #reeng .rgw b{font:400 16px/24px Inter,Arial,sans-serif;color:#172C50}
+html.v-m body #reeng .rk-ct-s{margin-top:24px}
+html.v-m body #reeng .rk-ct-cv{padding:16px}
+html.v-m body #reeng .rgm-fr{gap:16px}
+html.v-m body #reeng :is(.rgm-old,.rgm-new){padding:0;border:0}
+html.v-m body #reeng :is(.rgm-old,.rgm-new)>p{margin-bottom:8px}
+html.v-m body #reeng .rgm-g{gap:8px}
+html.v-m body #reeng .rgm-tr{margin-top:12px}
+html.v-m body #reeng .rgm-key{margin-top:16px}
+html.v-m body #reeng .rgm-rel{margin-top:16px;padding-top:16px;border-color:var(--ln)}
+html.v-m body #reeng .rgm-rel>span{flex-basis:100%;margin-bottom:4px}
+html.v-m body #reeng .rgm-rel ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%}
+html.v-m body #reeng .rgm-rel li{padding:6px 4px;text-align:center}
+html.v-m body #reeng .rgm-st{margin-top:16px;padding-top:16px;border-top:1px solid var(--ln)}
+}

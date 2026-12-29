@@ -84,7 +84,7 @@ html.v-m body :is(.bn6-tx small,.op9-b small,.bn6-ai,.op9-t,.op9-ring,.op9-arc){
 html.v-m body :is(.bn6-tx b,.op9-b b){font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
 html.v-m body :is(.op9-t.nw9,.op9[data-m=repl] .op9-t){background:var(--ds-d);border-color:transparent}
 html.v-m body .op9-b[aria-selected=true]{border-color:#386AF8;box-shadow:inset 0 0 0 1px #386AF8}
-html.v-m body :is(.rc8,.rg8-l){border-top:1px solid var(--ln)}
+html.v-m body .rc8{border-top:1px solid var(--ln)}
 html.v-m body .rc8-lh{border-color:var(--ln)}
 html.v-m body .rc8-r{border-bottom:1px solid var(--ln)}
 html.v-m body .rc8-tk{background:#143DB2}
@@ -110,24 +110,7 @@ html.v-m body .dg7 b{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
 html.v-m body .dt6-r{background:#EAF0FF}
 html.v-m body .dt6-r .ck{background:#fff}
 html.v-m body .dt6-r .ck svg{stroke:#143DB2}
-/* each risk is one small comparison: who on the left, the answer on the right, ours on pale blue */
-html.v-m body .rg8-r{display:block;padding:12px 0 24px}
-html.v-m body .rg8-r h3{margin:0;font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
-html.v-m body .rg8-tg{margin:0;min-height:52px;gap:16px;font:inherit;letter-spacing:inherit;color:var(--ink)}
-html.v-m body .rg8-tg .pm{transform:none}
-html.v-m body .rg8-tg[aria-expanded=true] .pm::after{transform:rotate(0)}
-html.v-m body .rg8-t{margin:0}
-html.v-m body .rg8-t[hidden]{display:none}
-html.v-m body .rg8-t>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px;border-bottom:1px solid var(--ln)}
-html.v-m body .rg8-t:not(.us)>div:last-child{border-bottom:0;padding-bottom:0}
-html.v-m body .rg8-t.us>div{margin-top:4px;border:0;background:#EAF0FF}
-html.v-m body .rg8-t dt{white-space:nowrap;font:500 13px/24px Inter,Arial,sans-serif;color:#4A5872}
-html.v-m body .rg8-t dd{margin:0;text-wrap:pretty;font:400 16px/24px Inter,Arial,sans-serif;color:#4A5872}
-html.v-m body .rg8-w{white-space:nowrap}
-html.v-m body .rg8-t.us dt{color:#143DB2}
-html.v-m body .rg8-t.us dd{color:#172C50}
 }
-@media (min-width:641px) and (max-width:980px){html.v-m body .rg8-t>div{grid-template-columns:184px minmax(0,1fr)}}
 /* the first option's drawing has three parts and must stay on one line */
 html.v-d body #ready .ql-ui:has(.api){padding:20px 12px}
 html.v-d body #ready .mo:has(.api){gap:4px}
