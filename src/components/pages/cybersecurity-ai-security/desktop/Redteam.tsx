@@ -23,56 +23,64 @@ export default function Redteam() {
                 </i>
                 <li className="rt-i on">
                   <button type="button" role="tab" id="rtt0" aria-selected="true" tabIndex={0} aria-controls="rtp" data-k="0">
+                    <small>{"01"}
+                    </small>
                     <b>{c.redteam.instructionsHiddenInA}
                     </b>
                   </button>
                   <div className="rt-ib">
                     <div>
-                      <p className="rt-r">{c.redteam.promptInjection}
-                      </p>
                       <p className="rt-w">{c.redteam.contentFromFilesAnd}
+                      </p>
+                      <p className="rt-r"><b>{c.redteam.risk}</b> {c.redteam.promptInjection}
                       </p>
                     </div>
                   </div>
                 </li>
                 <li className="rt-i">
                   <button type="button" role="tab" id="rtt1" aria-selected="false" tabIndex={-1} aria-controls="rtp" data-k="1">
+                    <small>{"02"}
+                    </small>
                     <b>{c.redteam.anotherCustomersData}
                     </b>
                   </button>
                   <div className="rt-ib">
                     <div>
-                      <p className="rt-r">{c.redteam.sensitiveInformationDisclosure}
-                      </p>
                       <p className="rt-w">{c.redteam.permissionsAreEnforcedIn}
+                      </p>
+                      <p className="rt-r"><b>{c.redteam.risk}</b> {c.redteam.sensitiveInformationDisclosure}
                       </p>
                     </div>
                   </div>
                 </li>
                 <li className="rt-i">
                   <button type="button" role="tab" id="rtt2" aria-selected="false" tabIndex={-1} aria-controls="rtp" data-k="2">
+                    <small>{"03"}
+                    </small>
                     <b>{c.redteam.anAgentThatDoes}
                     </b>
                   </button>
                   <div className="rt-ib">
                     <div>
-                      <p className="rt-r">{c.redteam.excessiveAgency}
-                      </p>
                       <p className="rt-w">{c.redteam.eachAgentGetsOnly}
+                      </p>
+                      <p className="rt-r"><b>{c.redteam.risk}</b> {c.redteam.excessiveAgency}
                       </p>
                     </div>
                   </div>
                 </li>
                 <li className="rt-i">
                   <button type="button" role="tab" id="rtt3" aria-selected="false" tabIndex={-1} aria-controls="rtp" data-k="3">
+                    <small>{"04"}
+                    </small>
                     <b>{c.redteam.talkedOutOfIts}
                     </b>
                   </button>
                   <div className="rt-ib">
                     <div>
-                      <p className="rt-r">{c.redteam.hiddenContextExposure}
-                      </p>
                       <p className="rt-w">{c.redteam.secretsNeverGoInto}
+                      </p>
+                      <p className="rt-r"><b>{c.redteam.risk}</b> {c.redteam.hiddenContextExposure}
                       </p>
                     </div>
                   </div>

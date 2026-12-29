@@ -155,10 +155,12 @@
 .rt-i.on small{color:#143DB2}
 .rt-i.on b{color:var(--ink)}
 .rt-ib{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--E)}
-.rt-ib>div{overflow:hidden;padding:0 16px 0 20px}
+.rt-ib>div{overflow:hidden;padding:0 16px 0 52px}
 .rt-i.on .rt-ib{grid-template-rows:1fr}
-.rt-r{margin:0 0 8px;font:400 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
-.rt-w{margin:0 0 20px;font:400 16px/1.55 Inter,Arial,sans-serif;color:var(--body)}
+/* one short line on the pale panel for words that are only read */
+.rt-r{display:flex;gap:12px;margin:0 0 20px;padding:10px 16px;background:#F1F6FF;font:400 16px/26px Inter,Arial,sans-serif;color:#172C50}
+.rt-i .rt-ib .rt-r b{flex:none;font:600 13px/26px Inter,Arial,sans-serif;color:#143DB2}
+.rt-w{margin:0 0 12px;font:400 16px/1.55 Inter,Arial,sans-serif;color:var(--body)}
 .rt-card{border-radius:20px;background:#F7F8FB;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(23,44,80,.06)}
 .rt-hd{display:flex;align-items:center;padding:16px 24px 0}
 .rt-swb{padding:14px 24px 16px;border-bottom:1px solid rgba(23,44,80,.08)}

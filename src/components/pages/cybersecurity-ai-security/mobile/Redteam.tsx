@@ -17,7 +17,7 @@ export default function Redteam() {
           </p>
         </div>{" "}
         <OpenRows>
-<OpenRow group="redteam-1" title={c.redteam.instructionsHiddenInA} tag={c.redteam.promptInjection} open>
+<OpenRow group="redteam-1" n="01" title={c.redteam.instructionsHiddenInA} tag={c.redteam.promptInjection} open>
 <p className="rk-ct-d">{c.redteam.contentFromFilesAnd}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -100,7 +100,7 @@ export default function Redteam() {
                   </div>
                 </div>
               </div></OpenRow>
-<OpenRow group="redteam-1" title={c.redteam.anotherCustomersData} tag={c.redteam.sensitiveInformationDisclosure}>
+<OpenRow group="redteam-1" n="02" title={c.redteam.anotherCustomersData} tag={c.redteam.sensitiveInformationDisclosure}>
 <p className="rk-ct-d">{c.redteam.permissionsAreEnforcedIn}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -173,7 +173,7 @@ export default function Redteam() {
                   </div>
                 </div>
               </div></OpenRow>
-<OpenRow group="redteam-1" title={c.redteam.anAgentThatDoes} tag={c.redteam.excessiveAgency}>
+<OpenRow group="redteam-1" n="03" title={c.redteam.anAgentThatDoes} tag={c.redteam.excessiveAgency}>
 <p className="rk-ct-d">{c.redteam.eachAgentGetsOnly}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -246,7 +246,7 @@ export default function Redteam() {
                   </div>
                 </div>
               </div></OpenRow>
-<OpenRow group="redteam-1" title={c.redteam.talkedOutOfIts} tag={c.redteam.hiddenContextExposure}>
+<OpenRow group="redteam-1" n="04" title={c.redteam.talkedOutOfIts} tag={c.redteam.hiddenContextExposure}>
 <p className="rk-ct-d">{c.redteam.secretsNeverGoInto}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">

@@ -25,60 +25,80 @@ export default function Catch() {
                 </i>
                 <li className="ct-i on">
                   <button type="button" role="tab" id="ctt0" aria-selected="true" tabIndex={0} aria-controls="ctp" data-k="0">
+                    <small>{"01"}
+                    </small>
                     <b>{c.catch.aDiscountCodeIs}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-w">{c.catch.who1}
+                      <p className="ct-w">{c.catch.ai1}
+                      </p>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng1}
                       </p>
                     </div>
                   </div>
                 </li>
                 <li className="ct-i">
                   <button type="button" role="tab" id="ctt1" aria-selected="false" tabIndex={-1} aria-controls="ctp" data-k="1">
+                    <small>{"02"}
+                    </small>
                     <b>{c.catch.loginFailsAfterAn}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-w">{c.catch.who2}
+                      <p className="ct-w">{c.catch.ai2}
+                      </p>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng2}
                       </p>
                     </div>
                   </div>
                 </li>
                 <li className="ct-i">
                   <button type="button" role="tab" id="ctt2" aria-selected="false" tabIndex={-1} aria-controls="ctp" data-k="2">
+                    <small>{"03"}
+                    </small>
                     <b>{c.catch.theDashboardTimesOut}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-w">{c.catch.who3}
+                      <p className="ct-w">{c.catch.ai3}
+                      </p>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng3}
                       </p>
                     </div>
                   </div>
                 </li>
                 <li className="ct-i">
                   <button type="button" role="tab" id="ctt3" aria-selected="false" tabIndex={-1} aria-controls="ctp" data-k="3">
+                    <small>{"04"}
+                    </small>
                     <b>{c.catch.aScreenReaderCant}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-w">{c.catch.who4}
+                      <p className="ct-w">{c.catch.ai4}
+                      </p>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng4}
                       </p>
                     </div>
                   </div>
                 </li>
                 <li className="ct-i">
                   <button type="button" role="tab" id="ctt4" aria-selected="false" tabIndex={-1} aria-controls="ctp" data-k="4">
+                    <small>{"05"}
+                    </small>
                     <b>{c.catch.theAIAssistantQuotes}
                     </b>
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-w">{c.catch.who5}
+                      <p className="ct-w">{c.catch.ai5}
+                      </p>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng5}
                       </p>
                     </div>
                   </div>

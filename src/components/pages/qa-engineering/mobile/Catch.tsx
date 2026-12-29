@@ -15,7 +15,7 @@ export default function Catch() {
           </h2>
         </div>{" "}
         <OpenRows>
-<OpenRow group="catch-1" title={c.catch.aDiscountCodeIs} tag={c.catch.hospitality} open>
+<OpenRow group="catch-1" n="01" title={c.catch.aDiscountCodeIs} tag={c.catch.hospitality} open>
 <p className="rk-ct-d">{c.catch.theTestThatCatches2}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -112,7 +112,7 @@ export default function Catch() {
                   </div>
                 </div>
               </div></OpenRow>
-<OpenRow group="catch-1" title={c.catch.loginFailsAfterAn} tag={c.catch.healthAndFitness}>
+<OpenRow group="catch-1" n="02" title={c.catch.loginFailsAfterAn} tag={c.catch.healthAndFitness}>
 <p className="rk-ct-d">{c.catch.theTestThatCatches3}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -209,7 +209,7 @@ export default function Catch() {
                   </div>
                 </div>
               </div></OpenRow>
-<OpenRow group="catch-1" title={c.catch.theDashboardTimesOut} tag={c.catch.logisticsAndSupplyChain}>
+<OpenRow group="catch-1" n="03" title={c.catch.theDashboardTimesOut} tag={c.catch.logisticsAndSupplyChain}>
 <p className="rk-ct-d">{c.catch.theTestThatCatches4}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -306,7 +306,7 @@ export default function Catch() {
                   </div>
                 </div>
               </div></OpenRow>
-<OpenRow group="catch-1" title={c.catch.aScreenReaderCant} tag={c.catch.fintech}>
+<OpenRow group="catch-1" n="04" title={c.catch.aScreenReaderCant} tag={c.catch.fintech}>
 <p className="rk-ct-d">{c.catch.theTestThatCatches5}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -403,7 +403,7 @@ export default function Catch() {
                   </div>
                 </div>
               </div></OpenRow>
-<OpenRow group="catch-1" title={c.catch.theAIAssistantQuotes} tag={c.catch.realEstate}>
+<OpenRow group="catch-1" n="05" title={c.catch.theAIAssistantQuotes} tag={c.catch.realEstate}>
 <p className="rk-ct-d">{c.catch.theTestThatCatches6}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">

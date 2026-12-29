@@ -17,7 +17,7 @@ export default function Fit() {
           </p>
         </div>{" "}
         <OpenRows>
-<OpenRow group="fit-1" title={c.fit.aHospitalNetwork} tag={c.fit.healthAndFitness} open>
+<OpenRow group="fit-1" n="01" title={c.fit.aHospitalNetwork} tag={c.fit.healthAndFitness} open>
 <p className="rk-ct-d">{c.fit.theirOwnAzureSubscription2}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -145,7 +145,7 @@ export default function Fit() {
                   </ul>
                 </div>
               </div></OpenRow>
-<OpenRow group="fit-1" title={c.fit.aRegionalBank} tag={c.fit.fintech}>
+<OpenRow group="fit-1" n="02" title={c.fit.aRegionalBank} tag={c.fit.fintech}>
 <p className="rk-ct-d">{c.fit.theirAWSAccountPrivate}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -273,7 +273,7 @@ export default function Fit() {
                   </ul>
                 </div>
               </div></OpenRow>
-<OpenRow group="fit-1" title={c.fit.aFreightForwarder} tag={c.fit.logisticsAndSupplyChain}>
+<OpenRow group="fit-1" n="03" title={c.fit.aFreightForwarder} tag={c.fit.logisticsAndSupplyChain}>
 <p className="rk-ct-d">{c.fit.aDedicatedInstanceIn}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -401,7 +401,7 @@ export default function Fit() {
                   </ul>
                 </div>
               </div></OpenRow>
-<OpenRow group="fit-1" title={c.fit.aHotelGroup} tag={c.fit.hospitality}>
+<OpenRow group="fit-1" n="04" title={c.fit.aHotelGroup} tag={c.fit.hospitality}>
 <p className="rk-ct-d">{c.fit.theirGoogleCloudProject}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">
@@ -529,7 +529,7 @@ export default function Fit() {
                   </ul>
                 </div>
               </div></OpenRow>
-<OpenRow group="fit-1" title={c.fit.aPropertyManager} tag={c.fit.realEstate}>
+<OpenRow group="fit-1" n="05" title={c.fit.aPropertyManager} tag={c.fit.realEstate}>
 <p className="rk-ct-d">{c.fit.theirOwnServersOn}
                 </p>
 <div className="rk-ct-s" aria-hidden="true">

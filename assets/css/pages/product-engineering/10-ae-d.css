@@ -51,7 +51,7 @@
 /* ---------- 4 · what we build: product map (v2 below) ---------- */
 
 /* ---------- 5 · re-engineering: stages beside the module map ---------- */
-.rgx{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:start}
+.rgx{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,13fr);gap:64px;align-items:start}
 .rgx-l{position:relative;list-style:none;margin:0;padding:0 0 0 24px}
 .rgx-s{border-top:1px solid rgba(23,44,80,.08)}
 .rgx-s:last-child{border-bottom:1px solid rgba(23,44,80,.08)}
@@ -69,7 +69,8 @@
 .rgx-d>div>p:first-child{margin-top:-4px}
 .rgx-d>div>p:last-child{margin-bottom:20px}
 /* who does what: one line on the pale panel for words that are only read */
-.rgx-d p.rgx-w{padding:10px 16px;background:#F1F6FF;color:var(--ink)}
+.rgx-d p.rgx-w{display:flex;gap:12px;padding:10px 16px;background:#F1F6FF;font-size:16px;line-height:26px;color:#172C50}
+.rgx-d .rgx-w b{flex:none;font:600 13px/26px Inter,Arial,sans-serif;color:#143DB2}
 .rgx-k{font:500 13px/1.55 Inter,Arial,sans-serif;color:#56627A}
 
 .rgx-stage{background:#F7F8FB;border-radius:20px;padding:24px}

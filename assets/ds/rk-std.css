@@ -80,7 +80,6 @@ html body :is(#outcome .pl-n,#edge .wk-n){font-size:13px}
 .rk-rows{margin-top:28px;border-top:1px solid rgba(23,44,80,.12)}
 .rk-row{position:relative;border-bottom:1px solid rgba(23,44,80,.12)}
 .rk-row>summary{display:grid;grid-template-columns:28px minmax(0,1fr) 36px;gap:8px;align-items:center;min-height:68px;padding:16px 0;box-sizing:border-box;color:#172C50;cursor:pointer;list-style:none}
-.rk-row>summary:not(:has(>small)){grid-template-columns:minmax(0,1fr) 36px}
 .rk-row>summary::-webkit-details-marker{display:none}
 .rk-row>summary:focus-visible{outline:2px solid #386AF8;outline-offset:3px;border-radius:4px}
 .rk-row>summary>small{font:500 13px/1 "Space Grotesk",Arial,sans-serif;color:#143DB2}

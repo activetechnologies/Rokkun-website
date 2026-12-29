@@ -32,9 +32,9 @@ export default function Reeng() {
               </button>{" "}
               <div className="rgx-d">
                 <div>
-                  <p>{c.reeng.weReadTheCode}
+                  <p>{c.reeng.weReadTheCode} {c.reeng.ai1}
                   </p>
-                  <p className="rgx-w">{c.reeng.who1}
+                  <p className="rgx-w"><b>{c.reeng.engineer}</b> {c.reeng.eng1}
                   </p>
                 </div>
               </div>
@@ -48,9 +48,9 @@ export default function Reeng() {
               </button>{" "}
               <div className="rgx-d">
                 <div>
-                  <p>{c.reeng.beforeAnythingMovesWe}
+                  <p>{c.reeng.beforeAnythingMovesWe} {c.reeng.ai2}
                   </p>
-                  <p className="rgx-w">{c.reeng.who2}
+                  <p className="rgx-w"><b>{c.reeng.engineer}</b> {c.reeng.eng2}
                   </p>
                 </div>
               </div>
@@ -64,9 +64,9 @@ export default function Reeng() {
               </button>{" "}
               <div className="rgx-d">
                 <div>
-                  <p>{c.reeng.eachPainfulModuleIs}
+                  <p>{c.reeng.eachPainfulModuleIs} {c.reeng.ai3}
                   </p>
-                  <p className="rgx-w">{c.reeng.who3}
+                  <p className="rgx-w"><b>{c.reeng.engineer}</b> {c.reeng.eng3}
                   </p>
                 </div>
               </div>
@@ -80,9 +80,9 @@ export default function Reeng() {
               </button>{" "}
               <div className="rgx-d">
                 <div>
-                  <p>{c.reeng.onceTheNewPart}
+                  <p>{c.reeng.onceTheNewPart} {c.reeng.ai4}
                   </p>
-                  <p className="rgx-w">{c.reeng.who4}
+                  <p className="rgx-w"><b>{c.reeng.engineer}</b> {c.reeng.eng4}
                   </p>
                 </div>
               </div>
@@ -268,18 +268,24 @@ export default function Reeng() {
           </p>
           <ol className="rgx-og" data-stagger="">
             <li>
+              <small>{"01"}
+              </small>
               <h3>{c.reeng.refactorInPlace}
               </h3>
               <p>{c.reeng.theDesignHoldsAnd}
               </p>
             </li>
             <li>
+              <small>{"02"}
+              </small>
               <h3>{c.reeng.rePlatform}
               </h3>
               <p>{c.reeng.theCodeIsFine}
               </p>
             </li>
             <li>
+              <small>{"03"}
+              </small>
               <h3>{c.reeng.rebuildAModule}
               </h3>
               <p>{c.reeng.onePartBlocksEverything}
