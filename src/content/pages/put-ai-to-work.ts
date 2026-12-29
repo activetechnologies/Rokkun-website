@@ -185,6 +185,12 @@ export const content = {
       test: "Test",
       act: "Act",
       aIHandles2: "AI handles:",
+      people: "People",
+      step1Is: "AI is scored against hundreds of your past cases, in a test environment. It does none of the real work yet.",
+      step2Is: "AI runs alongside your team on live cases, with no effect on the work. We compare its answers with theirs.",
+      step3Is: "AI drafts every case for a small pilot group, which gets short training first.",
+      step3People: "Staff check every case. Their corrections feed the next release.",
+      step4Is: "AI handles routine cases from end to end, within the limits you set.",
     },
     score: {
       prove: "Prove",

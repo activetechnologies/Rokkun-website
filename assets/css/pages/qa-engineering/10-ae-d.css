@@ -50,7 +50,7 @@
 
 /* ---------- 5 · where bugs get caught (refined 21 Dec): hairline list with the picked bug opening (left);
    one bug report card with two lanes over five stages and the test in a strip at the bottom (right) ---------- */
-.ct{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:start}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:start}
 .ct-l{position:relative;list-style:none;margin:0;padding:0;border-top:1px solid rgba(23,44,80,.1)}
 .ct-i{position:relative;border-bottom:1px solid rgba(23,44,80,.1)}
 .ct-i>button{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;width:100%;padding:16px 12px 16px 0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;transition:background .25s var(--E)}
@@ -65,12 +65,12 @@
 .ct-i.on small{color:#143DB2}
 .ct-i.on b{color:var(--ink)}
 .ct-ib{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--E)}
-.ct-ib>div{overflow:hidden;padding:0 20px 0 54px}
+.ct-ib>div{overflow:hidden;padding:0 16px 0 52px}
+/* one short line on the pale panel for words that are only read */
+.ct-e{display:flex;gap:12px;margin:0 0 20px;padding:10px 16px;background:#F1F6FF;font:400 16px/26px Inter,Arial,sans-serif;color:#172C50}
+.ct-i .ct-ib .ct-e b{flex:none;font:600 13px/26px Inter,Arial,sans-serif;color:#143DB2}
+.ct-w{margin:0 0 12px;font:400 16px/1.6 Inter,Arial,sans-serif;color:var(--body)}
 .ct-i.on .ct-ib{grid-template-rows:1fr}
-.ct-r{display:inline-block;margin:0 0 14px;padding:4px 8px;border-radius:4px;background:#EAF0FF;font:500 13px/1.2 Inter,Arial,sans-serif;color:#143DB2}
-.ct-who{display:grid;gap:10px;margin:0 0 20px}
-.ct-who dt{margin:0 0 2px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
-.ct-who dd{margin:0;font:400 16px/1.5 Inter,Arial,sans-serif;color:var(--body)}
 
 .ct-card{display:flex;flex-direction:column;border-radius:20px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(23,44,80,.08),0 1px 2px rgba(23,44,80,.04),0 8px 24px rgba(23,44,80,.06)}
 .ct-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid rgba(23,44,80,.08)}
@@ -85,19 +85,21 @@
 .ct-t{margin:0 0 32px;font:500 24px/1.3 "Space Grotesk",Inter,sans-serif;letter-spacing:-.3px;color:var(--ink);text-wrap:balance}
 .ct-iw .ct-t{margin-bottom:28px}
 .ct-map{display:flex;flex-direction:column}
-.ct-stg,.ct-ln{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;align-items:center}
+/* who finds it stands above its track, so both have the full width of the card */
+.ct-stg>span{display:none}
+.ct-ln{display:grid;gap:12px}
 .ct-sl{position:relative;height:18px;margin:0 36px}
 .ct-sl span{position:absolute;left:var(--x);top:0;transform:translateX(-50%);white-space:nowrap;font:500 13px/18px Inter,Arial,sans-serif;color:#56627A}
 .ct-stg{padding:0 0 10px}
 .ct-ln{padding:16px 0;border-top:1px solid rgba(23,44,80,.08)}
-.ct-lh{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.ct-lh{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center}
 .ct-li{display:grid;place-items:center;width:32px;height:32px;border-radius:8px}
 .ct-li svg{width:16px;height:16px;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ct-today .ct-li{background:#FFF1CF;box-shadow:inset 0 0 0 1px #FFDC94}.ct-today .ct-li svg{stroke:#172C50}
 .ct-us .ct-li{background:#EAF0FF}.ct-us .ct-li svg{stroke:#143DB2}
-.ct-lh p{margin:0;display:flex;flex-direction:column;gap:2px}
-.ct-lh b{font:600 13px/1.3 Inter,Arial,sans-serif;color:var(--ink)}
-.ct-lh small{margin-top:4px;font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
+.ct-lh p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.ct-lh b{flex:0 0 100%;font:500 16px/1.4 Inter,Arial,sans-serif;color:var(--ink)}
+.ct-lh small{font:500 13px/1.3 Inter,Arial,sans-serif;color:#56627A}
 .ct-lh span{font:500 13px/1.4 Inter,Arial,sans-serif;color:var(--ink)}
 .ct-today .ct-lh span{color:#172C50}
 .ct-us .ct-lh span{color:#143DB2}
@@ -125,7 +127,7 @@
 .ct-cg b{font:600 13px/1.4 Inter,Arial,sans-serif;color:var(--ink)}
 .ct-cg span{font:400 16px/1.5 Inter,Arial,sans-serif;color:var(--body);transition:opacity .22s var(--E)}
 .ct-cg.sw span{opacity:0}
-@media (max-width:1180px){.ct{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px}.ct-i b{font-size:18px}.ct-stg,.ct-ln{grid-template-columns:172px minmax(0,1fr);gap:12px}.ct-lh{grid-template-columns:28px minmax(0,1fr);gap:10px}.ct-li{width:28px;height:28px}.ct-sl,.ct-tr{margin:0 32px}}
+@media (max-width:1180px){.ct{gap:40px}.ct-sl,.ct-tr{margin:0 32px}}
 
 /* ---------- 6 · end-to-end testing with Covlant: pull request walkthrough (card) and the partner side ---------- */
 .cv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
