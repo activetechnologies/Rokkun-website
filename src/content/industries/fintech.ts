@@ -429,6 +429,7 @@ export const fintech: IndustryContent = {
               'Handles everyday HR and IT requests, such as leave or access to a system',
               'Says so when the policy is unclear, and passes the question to its owner',
             ],
+            more: { label: 'Read the guide to an AI knowledge base', route: 'guide-ai-knowledge-base-for-company-documents' },
             sample: {
               kind: 'chat',
               title: 'Staff assistant',

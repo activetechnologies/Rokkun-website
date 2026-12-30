@@ -809,7 +809,7 @@ export const manufacturing: IndustryContent = {
       {
         q: 'What if the camera rejects good parts?',
         a: 'At first it will reject some. That is why it runs beside your inspectors for several weeks, and they correct it. You decide how strict it should be: a safety part and a hidden cover don’t need the same limit. You see both numbers, defects missed and good parts rejected.',
-        link: { label: 'See what AI does and what people decide', hash: 'decides' },
+        link: { label: 'Read our white paper on camera AI', route: 'white-papers', hash: 'camera-ai' },
       },
       {
         q: 'We make many products in small batches. Can AI work?',

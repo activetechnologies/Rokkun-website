@@ -80,6 +80,25 @@ export interface Paper {
 
 export const papers: readonly Paper[] = [
   {
+    id: 'camera-ai',
+    file: 'Rokkun_White-Paper_Camera-AI-That-People-Act-On_Full.pdf',
+    topic: 'Manufacturing',
+    title: 'Camera AI that people act on',
+    line: 'From a good picture to fewer bad parts',
+    summary: 'Where to point a camera, how many alerts a team can handle, and what fewer defects are worth, with an example from our own work.',
+    readers: 'For plant managers, quality heads and operations directors',
+    issued: '2026-12',
+    short: 'A camera that finds a fault changes nothing by itself. The gain comes when someone acts in time. Where the camera looks, how often it speaks up and who may stop the machine decide more than the choice of model.',
+    figure: '93%',
+    figureText: 'of defects found by factory workers when AI marked the area, against 82% without the mark',
+    source: 'Scientific Reports, December 2024',
+    sourceUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11681242/',
+    steps: ['Sort your last 100 defects by cause, and point the camera at the cause.', 'Work out the number of alerts from your own defect rate before you buy.', 'Give one person per shift the right to stop the machine.'],
+    topics: ['What people miss, and what AI misses', 'Getting the picture right', 'How many alerts a team can handle', 'Who decides, and who looks after it', 'What fewer defects are worth', 'Our own example on moulding presses'],
+    pages: [],
+    tone: 'aqua',
+  },
+  {
     id: 'beyond-tool-calling',
     file: 'Rokkun_White-Paper_Beyond-Tool-Calling_Full.pdf',
     topic: 'Architecture',
