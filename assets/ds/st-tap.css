@@ -45,4 +45,6 @@ html body .rc8-tb button{min-height:44px}
 html body .src:not(#_):has(>.rk-src){display:flex;flex-wrap:wrap;gap:8px 24px}
 html body #clients .cw-in ul{row-gap:22px}
 html body .pk-ts .pk-t{min-width:44px}
+/* the cross that closes a window: the square stays 36px, a clear edge around it answers too */
+html body .rk-pop:not(#_,.pk-pop) .rk-pop-x{box-sizing:border-box;width:44px;height:44px;margin:-4px -4px -4px auto;border:4px solid transparent;background-clip:padding-box}
 }
