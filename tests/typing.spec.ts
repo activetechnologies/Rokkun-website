@@ -9,7 +9,7 @@ const drawer = (q: string) => (page: Page) => page.evaluate((x) => { (window as 
 
 const FORMS: [string, string, ((page: Page) => Promise<unknown>) | null, string[], string | null][] = [
   ['the name request of a case study', '/insights/case-studies/nurse-shift-booking', drawer('#ks-n'), ['#ks-n', '#ks-e', '#ks-q'], '.ks-send .btn'],
-  ['a white paper', '/insights/white-papers', drawer('.wp-d input'), ['.wp-d.on input[type=email]'], '.wp-d.on form .btn'],
+  ['a white paper', '/insights/white-papers', drawer('.wp-d input'), ['.wp-d.on input[name=name]', '.wp-d.on input[name=company]', '.wp-d.on input[type=email]'], '.wp-d.on form .btn'],
   ['Find your fit on Careers', '/careers', drawer('#crTa'), ['#crTa'], '#crGo'],
   ['the search on Careers', '/careers', null, ['#crQ'], null],
   ['Contact', '/contact', null, ['#ctMsg'], '#ctNext'],
