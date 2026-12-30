@@ -4,7 +4,7 @@ import type { GuideContent } from './types';
 export const guide: GuideContent = {
   meta: {
     title: 'AI transformation and consulting company in India | Rokkun',
-    description: 'Rokkun is an AI transformation and consulting company with offices in Bengaluru, London and Fremont. We find where AI pays back, prove it, build it and run it.',
+    description: 'AI transformation and consulting by engineers in Bengaluru. We find where AI pays back, prove it on your own cases, build it and keep it running.',
   },
   need: 'AI',
   hero: {
@@ -12,7 +12,7 @@ export const guide: GuideContent = {
     title: 'AI transformation company in India',
     lead: 'We help growing companies move from trying AI to using it in daily work. Our engineers in Bengaluru find where it pays back, prove it on your own cases, connect it to your systems and keep it running.',
     button: 'Discuss your project',
-    facts: ['Offices in Bengaluru, London and Fremont', 'ISO 9001 and ISO 27001 certified', 'Your code and IP are yours'],
+    facts: ['100+ engineers and project managers', 'ISO 9001 and ISO 27001 certified', 'Your code and IP are yours'],
   },
   blocks: [
     {
@@ -89,7 +89,7 @@ export const guide: GuideContent = {
       { q: 'What does it cost?', a: 'It depends on the task, your data and the systems it connects to. Our cost guide shows the usual ranges in India. With us, a project with a fixed price starts at ₹10 lakh in India, and smaller work is billed by the hour.', link: { label: 'See the usual ranges', to: 'guide-ai-implementation-cost-india' } },
       { q: 'How soon will we see a result?', a: 'An AI strategy takes about 4 to 6 weeks. A first use is then built and tested over a few weeks to a few months, depending on scope. You see results on your own cases before it goes live.' },
       { q: 'Is our data safe with you?', a: 'We are ISO 27001 certified and can sign an NDA before you share anything. We can work inside your own cloud account, and AI can run on your own servers when data may not leave.', link: { label: 'See how we protect data', to: 'trust-and-security' } },
-      { q: 'Do you work with companies outside India?', a: 'Yes. We work remotely with clients in several countries, with planned visits where they help. We have three offices, in Bengaluru, London and Fremont.' },
+      { q: 'Do you work with companies outside India?', a: 'Yes. We work remotely with clients in several countries, with planned visits where they help. You can also meet us in London and the San Francisco Bay Area.' },
     ],
   },
   enquiry: {

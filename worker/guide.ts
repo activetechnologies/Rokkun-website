@@ -28,7 +28,7 @@ type Look = Awaited<ReturnType<typeof look>>;
 /** One line or less was asked for (Akshay, 27 Dec 2026); this is the most a phone shows in three. */
 const SENT = 8, LINE = 130;
 const { people } = story.sections;
-const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.teamSize.value} engineers and project managers. ${people.founderAndChiefExecutive}: ${people.akshayAgarwal}. Three offices, none of them called the headquarters: Bengaluru, India, London, United Kingdom, and Fremont, California, United States. Phone ${company.phoneDisplay}.`;
+const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.teamSize.value} engineers and project managers. ${people.founderAndChiefExecutive}: ${people.akshayAgarwal}. Offices: Fremont in the San Francisco Bay Area, United States; London, United Kingdom; and Bengaluru, India (none is called the headquarters). Phone ${company.phoneDisplay}.`;
 
 /** What we charge, in the visitor's currency. A question about money brings it to Claude, as a section of the page that explains it. */
 const MONEY = `${COST}|pay|paid|billing|billed|bills?|invoices?|retainers?|hourly|per hour|an hour|minimum|smallest|small project|day rate`;

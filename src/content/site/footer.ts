@@ -12,7 +12,7 @@ const menu = (key: 'stages' | 'sov' | 'twins' | 'soft' | 'eng' | 'ways' | 'ins' 
 };
 
 export const footer = {
-  tagline: 'Applied AI engineering for growing enterprises and startups.',
+  tagline: 'AI and software development company',
   social: {
     whatsapp: { href: company.whatsapp, label: 'WhatsApp Rokkun' },
     linkedin: { href: company.linkedin, label: 'Rokkun on LinkedIn' },
@@ -55,5 +55,5 @@ export const footer = {
   copyright: `${company.copyrightYear} © ${company.legalName}.`,
   rights: 'All rights reserved.',
   legal: { label: 'Legal', links: [{ label: 'Privacy Policy', route: 'privacy' }, { label: 'Terms & Conditions', route: 'terms' }] },
-  office: { label: 'Offices', value: 'Bengaluru, London and Fremont' },
+  office: { label: 'Offices', value: 'Bay Area, London and Bengaluru' },
 };

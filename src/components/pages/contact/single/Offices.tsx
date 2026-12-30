@@ -1,4 +1,4 @@
-/* contact · section "offices": the three offices on a dot map, with addresses and local times below.
+/* contact · section "offices": the offices on a dot map, with addresses and local times below.
    On phones the map is larger than the screen: choosing an office glides the map to it and shows its card. */
 import { content, offices } from '@/content/pages/contact';
 import { company } from '@/content/site/company';

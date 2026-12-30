@@ -8,21 +8,21 @@ import type { PageContent, Question } from '@/content/types';
 export const content = {
   meta: {
     title: "Our story · Rokkun",
-    description: "Rokkun is a boutique AI-first engineering studio, founded in 2008, with offices in Bengaluru, London and Fremont. Meet the people and see what we believe.",
+    description: "Founded in 2008, Rokkun is a boutique AI-first engineering studio operating out of the San Francisco Bay Area, London and Bengaluru. Meet the people behind it.",
   },
   sections: {
     top: {
       ourStory: "Our story",
       engineersSince2008Applied: "Engineers since 2008. Applied AI",
       today: "today.",
-      aBoutiqueEngineeringStudio: "A boutique engineering studio with three offices, trusted by tech startups and growing companies worldwide.",
+      aBoutiqueEngineeringStudio: "A boutique engineering studio operating out of the San Francisco Bay Area, London and Bengaluru.",
       discussYourProject: "Discuss your project",
     },
     numbers: {
       inNumbers: "In numbers",
       aRecordBuiltOne: "A record that we have built with care, one client at a time.",
       since2008: "Since 2008",
-      bengaluruIndia: "Three offices",
+      bengaluruIndia: "Bay Area, London, Bengaluru",
       s19: "19",
       yearsOf: "years of",
       engineering: "client success",
@@ -222,7 +222,7 @@ export const content = {
 
 /** The questions and answers, drawn by src/components/shared/FaqList.tsx. */
 export const questions: Question[] = [
-  { q: 'Where is Rokkun based?', a: 'We have three offices: Bengaluru in India, London in the United Kingdom, and Fremont in California. Partners in the United Kingdom, Australia and India work close to our clients there.' },
+  { q: 'Where is Rokkun based?', a: 'We operate out of Fremont in the San Francisco Bay Area, London and Bengaluru. Partners in the United Kingdom, Australia and India work close to our clients there.' },
   { q: 'When was Rokkun founded, and how big is the team?', a: 'Rokkun was founded in 2008 and was called Tech Active before. Today we are a team of 100+ engineers and project managers, and more than 40 of them work in AI and ML.' },
   { q: 'Do you work with startups or with larger companies?', a: 'Both. Tech startups bring us in for AI and product engineering, remote teams and forward deployment. Growing companies and enterprises work with us on AI transformation, data, cloud and modernising older systems. The standards are the same; where we start is different.', link: { label: 'For tech startups', to: 'ai-engineering' } },
   { q: 'Who will work on our project?', a: 'Senior people lead every engagement. Before the work starts, we tell you who is on each part of it.', link: { label: 'Meet the leadership', to: '#people' } },
