@@ -145,7 +145,7 @@ function Run() {
   return (
     <Section id="run">
       <Head eyebrow={r.howItRuns} title={r.fourStepsFromMap} lead={r.eachStepLeavesYou2} />
-      <Deck look="nums" className="ph-rd ph-run" label={r.howItRuns} items={steps.map(([name, text, own], i) => ({
+      <Deck look="nums" className="ph-rd ph-run fit" label={r.howItRuns} items={steps.map(([name, text, own], i) => ({
         name,
         tab: <><span>{`0${i + 1}`}</span><Tick /></>,
         body: (

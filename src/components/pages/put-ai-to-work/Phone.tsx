@@ -1,7 +1,7 @@
 /* put-ai-to-work: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/put-ai-to-work.ts. */
 import type { ReactNode } from 'react';
-import { agentRun, content, phoneNames, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows, movePlace } from '@/content/pages/put-ai-to-work';
-import { Deck, Dock, Drawers, Go, Head, Hero, MoveCard, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
+import { agentRun, content, phoneNames, goLiveCaption, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows, movePlace } from '@/content/pages/put-ai-to-work';
+import { Deck, Dock, Drawers, Go, Head, Hero, MoveCard, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Swap, Tick, Ticks, Why } from '@/components/phone/kit';
 import Faq from './Faq';
 import Shot from '@/components/pages/case-studies/Shot';
 import { storiesFor } from '@/components/shared/caseStories';
@@ -89,13 +89,13 @@ function Flow() {
   return (
     <Section id="flow">
       <Head eyebrow={f.design} title={f.notEverythingNeedsAn} lead={f.weSplitTheWork} />
-      <Deck look="scroll" className="ph-wf" next={false} label={f.exampleWorkflows} items={workflows.map((w) => ({
+      <Deck look="scroll" className="ph-wf fit" next={false} label={f.exampleWorkflows} items={workflows.map((w) => ({
         name: w.name,
         tab: w.tab,
         body: (
           <>
             <p className="pk-cap in"><b>{w.id}</b><span>{w.industry} · {f.illustration}</span></p>
-            <Deck look="rows" tone="bare" className="in" next={false} label={w.name} items={w.steps.map(([name, technique, out, who]) => ({
+            <Deck look="rows" tone="bare" className="in fit" next={false} label={w.name} items={w.steps.map(([name, technique, out, who]) => ({
               name,
               tab: <><i className={who ? 'ag' : undefined} aria-hidden="true" /><span>{name}</span><small>{technique}</small></>,
               body: <><p className="in">{out}</p>{who && <p className="ph-ap in"><Tick />{who}</p>}</>,
@@ -136,21 +136,25 @@ function Loop() {
   return (
     <Section id="loop">
       <Head eyebrow={l.goLive} title={l.aIEarnsMoreOf} lead={l.eachStepMovesForward} />
-      <Deck look="names" className="ph-go" label={l.goLiveSteps}
-        top={<div className="ph-40" aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <i key={i} className={ask.includes(i) ? 'ask' : undefined} style={{ '--i': (i % 10) + Math.floor(i / 10) }}><b /></i>)}</div>}
-        items={steps.map(([tab, name, handles, ai, people], i) => ({
+      <Deck look="names" className="ph-go fit" label={l.goLiveSteps}
+        items={steps.map(([tab, name, handles, ai, people]) => ({
           name,
           tab,
           body: (
             <>
-              <ul className="ph-ky in">{goLiveKey[i].map(([k, t]) => <li key={k}><i className={k} aria-hidden="true" />{t}</li>)}</ul>
               <h3 className="in">{name}</h3>
               <p className="in">{l.aIHandles2} <b>{handles}</b></p>
               <div className="ph-2 in"><p className="pk-lb">{l.aIDoes}</p><p>{ai}</p></div>
               <div className="ph-2 in"><p className="pk-lb">{l.peopleDo}</p><p>{people}</p></div>
             </>
           ),
-        }))} />
+        }))}>
+        <div className="ph-gd">
+          <p className="pk-cap"><b>{goLiveCaption[0]}</b><span>{goLiveCaption[1]}</span></p>
+          <div className="ph-40" aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <i key={i} className={ask.includes(i) ? 'ask' : undefined} style={{ '--i': (i % 10) + Math.floor(i / 10) }}><b /></i>)}</div>
+          <Swap className="ph-ky" of={goLiveKey.map((rows) => rows.map(([k, t]) => <span key={k}><i className={k} aria-hidden="true" />{t}</span>))} />
+        </div>
+      </Deck>
       <p className="pk-tx">{l.aPilotRunsFrom}</p>
       <Drawers items={[{ q: l.atEveryStep, a: <Ticks items={[l.aISeesOnlyWhat, l.sensitiveFieldsMasked, l.approvalAboveASet, c.top.everyActionLogged, l.manualFallbackAtAny]} /> }]} />
     </Section>

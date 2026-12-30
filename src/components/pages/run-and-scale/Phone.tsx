@@ -155,11 +155,11 @@ function Trace() {
   return (
     <Section id="trace">
       <Head eyebrow={c.build.continuousImprovement} title={t.everyRunRecordedEvery} lead={t.tracingStartsInThe2} />
-      <Deck look="seg" className="ph-tr" next={false} label={t.everyRunRecordedEvery} items={[
+      <Deck look="seg" className="ph-tr fit" next={false} label={t.everyRunRecordedEvery} items={[
         { name: t.exampleTrace, tab: t.exampleTrace, body: (
           <>
             <p className="pk-cap in"><b>{c.top.rUN30418}</b><span>{t.invoiceProcessingFinance}</span></p>
-            <Deck look="rows" tone="bare" className="in ph-wt" next={false} label={t.exampleTrace} items={rows.map(([name, kind, time], i) => ({
+            <Deck look="rows" tone="bare" className="in ph-wt fit" next={false} label={t.exampleTrace} items={rows.map(([name, kind, time], i) => ({
               name,
               tab: <><span>{name}</span><small>{i === 4 ? <em>{t.s1Correction}</em> : `${kind} · ${time}`}</small></>,
               body: <>{i === 4 && <p className="pk-lb in">{kind}</p>}<dl className="ph-cm in"><div><dt>{traceWords.in}</dt><dd>{traceSteps[i].came}</dd></div><div><dt>{traceWords.out}</dt><dd>{traceSteps[i].left}</dd></div></dl><p className="in">{traceSteps[i].why}</p></>,
