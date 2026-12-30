@@ -60,6 +60,7 @@ html .B .ent .mwf .mwt{color:#3D4C68}
 /* lead lines: ds/st-lead.css. The hero stands on deep blue, so its own is white; type and size are the same */
 html .B .hero .hx-lead{margin:0 0 28px;max-width:none;font:500 18px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01em;color:#fff;text-wrap:pretty}
 html .B .hero .hx-lead b{font:inherit;color:inherit}
+@media (min-width:981px){html .B .hero .hx-lead{margin-bottom:clamp(28px,5.7vh,56px)}}
 /* the link of a section stands below its lead line, on the same left edge */
 html .B :is(.csh,.wyh,.ins .top) a.lk{display:flex;width:max-content;margin-top:32px;font:500 16px/1.5 Inter,Arial,sans-serif;letter-spacing:0}
 html .B .nx .nxr p{margin:-4px 0 24px;max-width:none}
