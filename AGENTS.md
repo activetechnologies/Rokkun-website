@@ -98,7 +98,7 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 - **Add, change or close a job**: in Deskmate, Jobs, never here. How Careers gets them: [docs/CAREERS.md](docs/CAREERS.md).
 - **Add a case study**: see [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md). Never name a client anywhere in this repo.
 - **Add a white paper**: add it to `papers` in `src/content/pages/white-papers.ts` and draw its cover in
-  `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Name
+  `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Make the picture of its email with `tools/images/paper-email.ts`. Name
   the pages it fits in `pages`; each of those pages shows it with `<PaperLink page="<route-id>" />` after its questions.
 - **Write a guide** (`/insights/guides`): add a content file made of blocks in `src/content/guides/` (shapes in `types.ts`), list it in `index.ts` there and in `src/config/routes.ts` as `guide-<slug>`. The page, its card, its calculator and its tests follow from that. Name sources in plain text, never link to another website (tested), and never name a competitor.
 - **Fix a review batch**: see docs/REVIEW.md.

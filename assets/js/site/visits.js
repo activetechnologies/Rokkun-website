@@ -58,7 +58,7 @@
   }
 
   function answer(ok, note) {
-    try { localStorage.setItem(KEY, JSON.stringify({ ok: ok, note: note, back: note, at: Date.now() })); } catch (e) { /* storage is off: asked again on the next page */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ ok: ok, note: note, back: note, paper: note, at: Date.now() })); } catch (e) { /* storage is off: asked again on the next page */ }
     close();
     if (ok) start(); else stop();
     if (note) keep(); else forget();
@@ -124,9 +124,10 @@
       write(x);
     });
   });
-  window.rkVisit = function () {
-    var n = noting && read();
-    if (!n || n.forget) return null;
+  /* a yes to the question before 30 Dec 2026 was for enquiries only (no `paper`): a white paper request then goes without the note */
+  window.rkVisit = function (what) {
+    var n = noting && read(), a = saved();
+    if (!n || n.forget || (what === 'paper' && a && !a.paper)) return null;
     n = page(n); n.sent = !!n.id; n.told = n.pages.length; write(n);
     return { id: n.id, at: new Date(n.at).toISOString(), since: new Date(n.since).toISOString(), visits: n.visits, found: n.found, first: n.first, pages: n.before.concat(n.pages).filter(function (p, i, l) { return l.lastIndexOf(p) === i; }).slice(-20) };
   };

@@ -5,10 +5,6 @@
 import { expect, test } from '@playwright/test';
 import { pages } from './pages';
 
-/** Built or decided elsewhere; each line goes when that part is done. */
-const later = [
-  /\.fk-[px]\b/, /\.pl-p\b/, // industry pages: the arrows and Play of the use cases, redesigned in their own pull request
-];
 /** Pages that keep their eleven sections (Akshay, 27 December 2026): the limit of ten is for new pages. */
 const LONG: Record<string, number> = { '/ai-transformation/put-ai-to-work': 11, '/tech-startups/product-and-software-engineering': 11 };
 
@@ -37,7 +33,7 @@ test.describe('phone', () => {
         }
         return out;
       });
-      expect(small.filter((s) => !later.some((l) => l.test(s)))).toEqual([]);
+      expect(small).toEqual([]);
     });
   }
 });
