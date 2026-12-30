@@ -12,7 +12,7 @@ const menu = (key: 'stages' | 'sov' | 'twins' | 'soft' | 'eng' | 'ways' | 'ins' 
 };
 
 export const footer = {
-  tagline: 'Global engineering from three offices.',
+  tagline: 'Applied AI engineering for growing enterprises and startups.',
   social: {
     whatsapp: { href: company.whatsapp, label: 'WhatsApp Rokkun' },
     linkedin: { href: company.linkedin, label: 'Rokkun on LinkedIn' },
