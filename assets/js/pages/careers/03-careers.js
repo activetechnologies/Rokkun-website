@@ -87,7 +87,7 @@ function aiCtl(){
  b.addEventListener('click',function(){
   w.innerHTML='';var bz=el('span','cr-busy');bz.innerHTML='<i aria-hidden="true"></i>';bz.appendChild(document.createTextNode('Reading your profile against the roles\u2026'));w.appendChild(bz);
   var brief=R.map(function(r){return {id:r.id,title:r.title,level:r.level,years:r.years?r.years[0]+'+':'',needs:r.bring,bonus:r.nice}});
-  var prompt='You help candidates find the right job at Rokkun, an AI-first software engineering company in Bengaluru. Read the candidate profile and the open roles, then pick the three best-fitting roles.\n'+
+  var prompt='You help candidates find the right job at Rokkun, an AI-first software engineering company with offices in Bengaluru, London and Fremont. Read the candidate profile and the open roles, then pick the three best-fitting roles.\n'+
   'Be honest and specific; use only facts in the profile; never invent experience. Write to the candidate as "you", in plain British English, short sentences.\n'+
   'Return JSON only: {"summary":"one or two sentences on where they fit best","matches":[{"id":"role id","fit":0-100,"why":"one sentence on why it fits","prepare":"one sentence on what to brush up on before interviews"}]}\n\n'+
   'ROLES:\n'+JSON.stringify(brief)+'\n\nPROFILE:\n'+state.profile.slice(0,6000);

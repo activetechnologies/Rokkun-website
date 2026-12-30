@@ -12,7 +12,7 @@ const menu = (key: 'stages' | 'sov' | 'twins' | 'soft' | 'eng' | 'ways' | 'ins' 
 };
 
 export const footer = {
-  tagline: 'Global engineering, built in Bengaluru.',
+  tagline: 'Global engineering from three offices.',
   social: {
     whatsapp: { href: company.whatsapp, label: 'WhatsApp Rokkun' },
     linkedin: { href: company.linkedin, label: 'Rokkun on LinkedIn' },
@@ -55,5 +55,5 @@ export const footer = {
   copyright: `${company.copyrightYear} © ${company.legalName}.`,
   rights: 'All rights reserved.',
   legal: { label: 'Legal', links: [{ label: 'Privacy Policy', route: 'privacy' }, { label: 'Terms & Conditions', route: 'terms' }] },
-  office: { label: 'Office', value: 'Bengaluru, India' },
+  office: { label: 'Offices', value: 'Bengaluru, London and Fremont' },
 };
