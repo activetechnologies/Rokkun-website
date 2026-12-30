@@ -13,11 +13,11 @@ export const privacy: LegalDoc = {
   },
   title: 'Privacy policy',
   lead: 'What we collect when you use this website, what we do with it, and the choices you have.',
-  updated: '2026-12-27',
+  updated: '2026-12-30',
   short: [
     'We collect what you choose to send us, such as an enquiry, a white paper request or a job application.',
     'We use it to reply to you, to discuss your project or to consider you for a role.',
-    'We count visits with Google Analytics. Where you allow it, your browser keeps a note of the pages you read, which comes with your enquiry.',
+    'We count visits with Google Analytics. Where you allow it, your browser keeps a note of the pages you read, which comes with your enquiry or white paper request.',
     'When you enquire, we may look up public information about you and your company.',
     'We do not sell personal data or show adverts.',
     'You can ask to see, correct or delete your data at any time.',
@@ -35,15 +35,15 @@ export const privacy: LegalDoc = {
         { rows: [
           { title: 'Enquiries', what: 'Your message, any file you attach, your name and email address and, if you give them, your phone number, company and country. We also keep the topic, industry and timing taken from your message, and your answer to our follow-up question. With it we save your approximate location (city, region and country) and local time, which our hosting provider estimates from your internet connection. If your browser keeps our visit note, we also get how you found us, the pages you read and how often you came. If you come back later, we add those visits.', why: 'To understand what you need, reply to you at a good time of day and prepare a proposal.', keep: 'Up to 24 months after our last contact. If you become a client, for as long as our contract and the law require.' },
           { title: 'Public information about you and your company', what: 'Your job title, professional profile and city, and your company’s name, website, industry, size, location and general phone number. They come from public sources, such as your company’s website, LinkedIn and news.', why: 'To know who we are talking to and prepare our reply. We do not look for your private phone number.', keep: 'The same as for enquiries.' },
-          { title: 'White paper requests', what: 'Your work email address, the paper you asked for and whether you want to hear about new papers.', why: 'To email you the paper and, only if you ticked the box, to tell you when we publish a new one.', keep: 'Up to 12 months. If you asked to hear about new papers, until you tell us to stop.' },
+          { title: 'White paper requests', what: 'Your name, company name and work email address, the papers you asked for and whether you want to hear about new ones. With them we save your approximate location (city, region and country) and local time, which our hosting provider estimates from your internet connection. We do not save your IP address with them. If your browser keeps our visit note, we also get how you found us, the pages you read and how often you came, and later visits.', why: 'To email you the paper, to know which companies our papers interest, and to write to you about the subject of the paper if we think we can help. You can tell us to stop at any time. We email you about new papers only if you ticked the box.', keep: 'Up to 24 months after our last contact. If you asked to hear about new papers, until you tell us to stop.' },
           { title: 'Job applications', what: 'Your name, email address, phone number, profile link, CV and anything else you send us.', why: 'To consider you for a role and tell you the outcome.', keep: 'Up to 6 months after the decision, or up to 12 months if you ask us to keep your profile for future roles. If we have not decided, up to 12 months after you applied.' },
           { title: 'Calls and messages', what: 'Your contact details and what you tell us by phone, WhatsApp, LinkedIn or email.', why: 'To answer you and keep a record of what we agreed.', keep: 'The same as for enquiries.' },
           { title: 'Visits', what: 'The pages you open and how far you read them, the links and files you choose, the website you came from, your approximate location, and your browser, device and language. A cookie with a random number tells one visitor from another.', why: 'To see which pages are useful and improve them.', keep: 'The cookies up to 13 months. In Google Analytics, the details of a visit 2 months, and what is linked to your cookie’s number up to 14 months after your last visit. After that we keep totals only.' },
-          { title: 'Technical data', what: 'Your IP address, the country it suggests, browser type and the pages requested.', why: 'To deliver the website, suggest your country in the form, add an approximate location to an enquiry you send, limit repeated requests and block abuse.', keep: 'For the short time our hosting provider keeps its security logs. We do not use this data to build a profile of you.' },
-          { title: 'Visit note', what: 'How you found us, the pages you read, the dates and number of your visits, and a random number. It stays in your browser until you send an enquiry.', why: 'To answer with what you have read in mind, and to notice when you come back.', keep: 'In your browser, and in our customer system for later visits, up to 12 months after your last visit. What came with an enquiry, as long as the enquiry.' },
+          { title: 'Technical data', what: 'Your IP address, the country it suggests, browser type and the pages requested.', why: 'To deliver the website, suggest your country in the form, add an approximate location to an enquiry or white paper request you send, limit repeated requests and block abuse.', keep: 'For the short time our hosting provider keeps its security logs. We do not use this data to build a profile of you.' },
+          { title: 'Visit note', what: 'How you found us, the pages you read, the dates and number of your visits, and a random number. It stays in your browser until you send an enquiry or ask for a white paper.', why: 'To answer with what you have read in mind, and to notice when you come back.', keep: 'In your browser, and in our customer system for later visits, up to 12 months after your last visit. What came with an enquiry or a white paper request, as long as that request.' },
         ] },
         'Please leave out sensitive information, such as health, financial account or identity document details, unless we have asked for it.',
-        'You do not have to give us any personal data to read this website. We need a name and an email address to reply to an enquiry, and a work email address to send you a white paper.',
+        'You do not have to give us any personal data to read this website. We need a name and an email address to reply to an enquiry, and your name, company name and work email address to send you a white paper.',
       ],
     },
     {
@@ -60,6 +60,11 @@ export const privacy: LegalDoc = {
       ],
     },
     {
+      id: 'white-papers', title: 'How white paper requests work', blocks: [
+        'When you ask for a white paper, we check that your email address can receive mail and that your name and company name are not random letters. We compare the company name with the part of your address after the @. If they differ, you still get the paper, and one of us checks the company. Your request goes to our internal customer system and by email to our team. We do not search the web for you automatically because of it.',
+      ],
+    },
+    {
       id: 'careers', title: 'How Careers works', blocks: [
         'The tool on our [Careers](careers) page that matches your CV to open roles runs in your own browser. The text or file you add to it is not sent to us. We receive your details only when you send us your application. If you used the tool, your application includes the fit it showed for that role.',
         'If you start on the contact page and we send you to Careers, what you wrote is carried over inside your browser and removed as soon as the page has read it. If you had already pressed Continue, the contact form’s AI may have read your message, as described above.',
@@ -68,11 +73,11 @@ export const privacy: LegalDoc = {
     {
       id: 'cookies', title: 'Cookies and similar storage', blocks: [
         'We use Google Analytics to count visits. It sets cookies whose names start with “_ga”. We have switched off its advertising features, and we set no advertising cookies.',
-        'The visit note is our own and is not shared with Google. It is kept in your browser’s storage. We receive it only if you send an enquiry. After that, your browser tells us when you visit again and which pages you read, and we add this to your enquiry.',
+        'The visit note is our own and is not shared with Google. It is kept in your browser’s storage. We receive it only if you send an enquiry or ask for a white paper. After that, your browser tells us when you visit again and which pages you read, and we add this to your details.',
         { list: [
           '**In the European Economic Area, the UK and Switzerland,** we ask you first, and you can accept one and not the other. Nothing from Google Analytics loads and no note is kept unless you accept, and the website works the same if you decline.',
           '**In other countries,** counting and the note start when you visit. If your browser sends the Global Privacy Control signal, we do neither.',
-          '**You can change your answer at any time** with “Cookie settings” at the foot of every page. If you decline there, counting stops and its cookies are removed. The note is deleted from your browser, and later visits from our customer system. What came with an enquiry stays with it, and you can ask us to delete that too.',
+          '**You can change your answer at any time** with “Cookie settings” at the foot of every page. If you decline there, counting stops and its cookies are removed. The note is deleted from your browser, and later visits from our customer system. What came with an enquiry or a white paper request stays with it, and you can ask us to delete that too.',
         ] },
         'Your answer is kept in your browser for 12 months, so that we do not ask on every page. Our hosting provider may set a cookie that is strictly needed for security.',
         'Some pages keep a small note in your browser, for example that you have already seen a tip, which service you asked about, or which pages you have read, so that we can suggest one you have not. It stays on your device and is cleared when you close the tab.',
@@ -103,7 +108,7 @@ export const privacy: LegalDoc = {
       id: 'legal-grounds', title: 'Our legal grounds', blocks: [
         { list: [
           '**In India,** we use data that you give us voluntarily for the purpose you gave it, or with your consent.',
-          '**In the UK and the European Union,** we rely on steps you ask us to take before a contract, on our legitimate interests in answering enquiries, knowing who we are dealing with, sending the papers people ask for, hiring and keeping the website secure, on our legal duties, and on your consent where we ask for it.',
+          '**In the UK and the European Union,** we rely on steps you ask us to take before a contract, on our legitimate interests in answering enquiries, knowing who we are dealing with, sending the papers people ask for and writing to them about the same subject, hiring and keeping the website secure, on our legal duties, and on your consent where we ask for it.',
         ] },
         'Where we rely on consent, you can withdraw it at any time. This does not affect what we did before you withdrew it.',
       ],

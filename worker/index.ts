@@ -14,8 +14,9 @@
  * This Worker holds one secret, the key it shows Deskmate. It is set in Cloudflare, never in this repository or in the page: see docs/CONTACT-FORM.md.
  */
 import { form } from '../src/content/pages/contact';
-import { papers } from '../src/content/pages/white-papers';
+import { issuedText, papers } from '../src/content/pages/white-papers';
 import { routes } from '../src/config/routes';
+import { realCompany, realName } from '../src/lib/real-company';
 import { deskmate, type Env } from './deskmate';
 import { answer } from './guide';
 import { pagesFor } from './pages';
@@ -59,6 +60,11 @@ function placeOf(request: Request): Place {
 /** The visitor's clock when they sent the enquiry, so that a call back comes at a good hour. */
 function clock(zone: string): string {
   try { return zone && `${new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date())} (${zone})`; } catch { return ''; }
+}
+/** The place and the clock for the lead in our CRM. The IP address itself goes nowhere. */
+function nearOf(request: Request) {
+  const place = placeOf(request);
+  return { location: [...new Set([place.city, place.region, place.country])].filter(Boolean).join(', '), local_time: clock(place.zone) };
 }
 
 async function read(body: Record<string, unknown>, env: Env) {
@@ -168,9 +174,9 @@ async function send(body: Record<string, unknown>, env: Env, request: Request) {
     // Staging without the key shows the last screen and says that nothing was sent. Production reports the failure.
     return env.SITE_ENV === 'staging' ? reply({ sent: false, preview: true }) : reply({ error: 'unavailable' }, 503);
   }
-  const need = line(body.need, 60), place = placeOf(request);
+  const need = line(body.need, 60);
   // always an estimate, so it never stands in for the country the visitor chose. A job application carries neither
-  const near = need === 'Job application' ? {} : { location: [...new Set([place.city, place.region, place.country])].filter(Boolean).join(', '), local_time: clock(place.zone) };
+  const near = need === 'Job application' ? {} : nearOf(request);
   const r = await deskmate(env, 'enquiry', {
     ...(need === 'Job application' && env.CAREERS_INBOX ? { to: env.CAREERS_INBOX } : {}), // set here, never by the page
     ...(need === 'Job application' ? { application: application(body.application) } : {}),
@@ -183,14 +189,20 @@ async function send(body: Record<string, unknown>, env: Env, request: Request) {
 }
 
 /** Emails a white paper. The visitor names a paper on our own list; its title and file come from that list, never from the request. */
-async function paper(body: Record<string, unknown>, env: Env) {
+async function paper(body: Record<string, unknown>, env: Env, request: Request) {
   if (line(body.website, 10)) return reply({ sent: true }); // hidden field: only bots fill it in
   const email = line(body.email, 200), p = papers.find((x) => x.id === body.paper);
   if (!p || !ADDRESS.test(email)) return reply({ error: 'invalid' }, 400);
+  // The live page before the release of 30 Dec 2026 asks for the address only, and its forms reach this Worker too: no name, and the paper still goes out.
+  const old = body.name === undefined && body.company === undefined, name = line(body.name, 100), company = line(body.company, 120);
+  if (!old && !realName(name)) return reply({ error: 'name' }, 400);
   if (personal(email)) return reply({ error: 'work_only' }, 400);
+  if (!old && !realCompany(company, email)) return reply({ error: 'company' }, 400);
   if ((await takesMail(email)) === false) return reply({ error: 'email_domain' }, 400);
   if (!env.DESKMATE_URL || !env.DESKMATE_KEY) return env.SITE_ENV === 'staging' ? reply({ sent: false, preview: true }) : reply({ error: 'unavailable' }, 503);
-  const r = await deskmate(env, 'paper', { file: p.file, title: p.title.replace(/‑/g, '-'), email, updates: body.updates === true }, 20000);
+  const r = await deskmate(env, 'paper', { file: p.file, title: p.title.replace(/‑/g, '-'), email, updates: body.updates === true,
+    ...(old ? {} : { name, company, ...nearOf(request), visit: visitNote(body.visit),
+      line: p.line, short: p.short, issued: issuedText(p), topics: p.topics, picture: new URL(`/images/pages/white-papers/${p.id}.jpg`, request.url).href }) }, 20000);
   if (r?.ok && r.body.sent === true) return reply({ sent: true });
   return r?.body.error === 'not_ready' ? reply({ error: 'not_ready' }, 409) : reply({ error: 'unavailable' }, 502);
 }

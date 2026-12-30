@@ -59,9 +59,12 @@ Change the Privacy page in the same pull request as anything here.
 
 ## White papers
 
-The forms on `/insights/white-papers` use the same Worker, key and Deskmate connection: `POST /api/paper` with the paper's `id`, the address and the
-tick box. The Worker accepts work addresses only (the same `personal` list as below), checks that the domain takes mail, and passes the paper's
-`file` and `title` from `src/content/pages/white-papers.ts` to Deskmate, which emails the PDF.
+The forms on `/insights/white-papers` use the same Worker, key and Deskmate connection: `POST /api/paper` with the paper's `id`, name, company, address and the
+tick box; the first three are required (Akshay, 30 Dec 2026). `src/lib/real-company.ts` refuses plain junk, such as "test" or "asdf"; a company that doesn't fit the address
+still gets the paper, and Deskmate tags the lead "Check company". The approximate place, local time and visit note go along as with an enquiry, never the IP address.
+The lead is marked "White paper download" in the CRM. The Worker accepts work addresses only (the same `personal` list as below), checks that the domain takes mail, and passes the paper's
+`file`, `title` and the words about it from `src/content/pages/white-papers.ts` to Deskmate, which emails the PDF (`apps/deskmate/src/paper-email.js`). The email's
+picture is `public/images/pages/white-papers/<id>.jpg`: make it for a new paper with `tools/images/paper-email.ts`.
 
 The PDFs live in Deskmate, Documents, in the top folder **White papers**. This repository is public, so never add them here. To add a paper, upload it
 to that folder, mark it "Shareable with customers", and put the name of the uploaded file in the paper's `file`. A paper that is missing or not marked is not sent,
