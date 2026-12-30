@@ -2354,6 +2354,43 @@
     "faq": [64,64,62,83],
     "sources": [64,64,64,92]
   },
+  "/insights/guides/ai-companies-bangalore desktop": {
+    "top": [176,80,176,83],
+    "kinds": [96,96,96,100],
+    "price": [96,96,96,100],
+    "agents": [96,96,96,100],
+    "visit": [96,96,96,124],
+    "hire": [96,96,96,100],
+    "rokkun": [96,96,96,119],
+    "next": [96,96,96,123],
+    "faq": [96,96,94,121],
+    "sources": [96,96,96,137],
+    "enquiry": [96,96,160,164]
+  },
+  "/insights/guides/ai-companies-bangalore phone": {
+    "top": [136,56,136,59],
+    "kinds": [64,64,64,68],
+    "price": [64,64,64,68],
+    "agents": [64,64,64,68],
+    "visit": [64,64,64,88],
+    "hire": [64,64,64,68],
+    "rokkun": [64,64,64,105],
+    "next": [64,64,64,89],
+    "faq": [64,64,62,81],
+    "sources": [64,64,64,92]
+  },
+  "/insights/guides/ai-companies-bangalore tablet": {
+    "top": [136,56,136,59],
+    "kinds": [64,64,64,68],
+    "price": [64,64,64,68],
+    "agents": [64,64,64,68],
+    "visit": [64,64,64,92],
+    "hire": [64,64,64,68],
+    "rokkun": [64,64,64,87],
+    "next": [64,64,64,93],
+    "faq": [64,64,62,83],
+    "sources": [64,64,64,93]
+  },
   "/insights/guides/ai-consultancy-uk desktop": {
     "top": [176,80,176,83],
     "price": [96,96,96,100],
