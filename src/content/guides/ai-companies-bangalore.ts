@@ -1,4 +1,4 @@
-/** Guide "AI companies in Bangalore". The phrases (AI companies, AI development company, AI agent development company in Bangalore) were chosen by Akshay on 30 Dec 2026. To check the figures again: clutch.co/in/developers/artificial-intelligence/bengaluru (pages 4, 5 and 6 of the list, and the page for generative AI: 131 different companies without us; 102 show a rate, 24 under US$25, 49 at US$25 to 49, 19 at US$50 to 99, 10 at US$100 or more; 111 show a smallest project, 37 at US$1,000, 68 up to US$5,000, 88 up to US$10,000), yourstory.com on the Bengaluru Innovation Report 2026 and on the report on capability centres (November 2026), kaam.work/blog/india-tech-salary-report and atr-blog.pages.dev/ai-engineer-hiring-bangalore-2026 (pay, days to hire), codingclave.com/guides/ai-voice-agent-development-india-2026 (voice agents), and the guide "AI development cost in India". Our own prices: src/content/site/prices.ts. Never call Bengaluru our headquarters: we have three offices (Akshay, 30 Dec 2026). */
+/** Guide "AI companies in Bangalore". The phrases (AI companies, AI development company, AI agent development company in Bangalore) were chosen by Akshay on 30 Dec 2026. To check the figures again: clutch.co/in/developers/artificial-intelligence/bengaluru (pages 4, 5 and 6 of the list, and the page for generative AI: 131 different companies without us; 102 show a rate, 24 under US$25, 49 at US$25 to 49, 19 at US$50 to 99, 10 at US$100 or more; 111 show a smallest project, 37 at US$1,000, 68 up to US$5,000, 88 up to US$10,000), yourstory.com on the Bengaluru Innovation Report 2026 and on the report on capability centres (November 2026), kaam.work/blog/india-tech-salary-report and atr-blog.pages.dev/ai-engineer-hiring-bangalore-2026 (pay, days to hire), codingclave.com/guides/ai-voice-agent-development-india-2026 (voice agents), and the guide "AI development cost in India". Our own prices: src/content/site/prices.ts. Never call Bengaluru our headquarters, and do not say "three offices" on every page (Akshay, 30 Dec 2026). */
 import type { GuideContent } from './types';
 
 export const guide: GuideContent = {
@@ -81,7 +81,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'table', id: 'rokkun', chapter: 'Where we fit', eyebrow: 'Rokkun in Bangalore', title: 'When Rokkun is the right AI company for you, and when not',
-      lead: 'We build AI agents, software and digital twins for growing companies. Our offices are in Bengaluru, London and Fremont, and you can meet our engineers in Bengaluru.',
+      lead: 'We build AI agents, software and digital twins for growing companies. You can meet our engineers in Bengaluru, and we also work out of London and the San Francisco Bay Area.',
       head: ['Talk to us when', 'Look elsewhere when'], even: true,
       rows: [
         { cells: ['You have 50 to 1,000 people and one costly task', 'You want the lowest hourly rate in the city'] },
