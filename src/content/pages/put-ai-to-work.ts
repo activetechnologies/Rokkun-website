@@ -475,6 +475,7 @@ export const workflowNote = ['4 of 5 steps use no agent.', 'The agent step has a
 export const agentRun = [['Read the claim', 'Done'], ['Query the policy system', 'Done'], ['Draft the reply', 'Done'], ['Payment above the limit', 'Waiting for approver'], ['Finance approves the payment', 'Approved']] as const;
 export const releaseGate = [['Version 14', '418 / 420 cases', 'Blocked'], ['Version 15', '420 / 420 cases', 'Released']] as const;
 export const releaseTraffic = '10% on v15 · 90% on v13';
+export const goLiveCaption = ['Each square is one case', 'Sample'] as const;
 export const goLiveKey = [
   [['past', 'Past cases, replayed in a test environment']],
   [['team', 'Live cases, handled by your team'], ['side', 'AI answers alongside, to compare']],
