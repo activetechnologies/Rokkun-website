@@ -300,9 +300,9 @@ details>div{padding:0 14px 20px}}
 /* hero, as on the staging homepage: headline low on the screen, then the text with the button and the rating */
 @supports (height:100lvh){.B .hero.hero{--bars:calc(100lvh - 100svh)}}
 /* --bars: the height of the browser's bars, so the words stay above them on arrival; 0 on a computer */
-.B .hero{--bars:0px;align-items:end;padding:calc(var(--hd) + clamp(24px,5vh,72px)) 0 calc(clamp(40px,11vh,120px) + var(--bars));background-image:linear-gradient(115deg,#172C50,#143DB2 45%,#386AF8 80%,#7FD0D8)}
+.B .hero{--bars:0px;align-items:end;padding:calc(var(--hd) + clamp(24px,5vh,72px)) 0 calc(clamp(40px,11vh,120px) + 20px + var(--bars));background-image:linear-gradient(115deg,#172C50,#143DB2 45%,#386AF8 80%,#7FD0D8)}
 .B .hero h1{font-size:clamp(44px,min(6.6vw,10.4vh),92px);letter-spacing:-.03em;margin:0 0 clamp(24px,4.4vh,48px)}
-.hrow{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:40px;align-items:end;padding-top:28px}
+.hrow{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:40px;align-items:end;padding-top:8px}
 .B .rate{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;margin:0}
 .rate .r1{font:500 24px/1 var(--sg)}
 .B .rate .r1 b{font:600 24px/1 var(--sg)}
@@ -311,6 +311,7 @@ details>div{padding:0 14px 20px}}
 .B .rate .r2 b{font:600 15px/1.6 Inter,Arial,sans-serif;letter-spacing:0}
 .B .hero .rate span{letter-spacing:0}
 .B .hero .rate .st{letter-spacing:2px}
+@media (min-width:981px){.B .hero h1{margin-bottom:clamp(24px,4.15vh,48px)}.hrow{padding-top:0}}
 @media (max-width:980px){.B .hero h1{font-size:min(7.4vw,56px)}
 .hrow .btn{margin-bottom:32px}}
 @media (max-width:900px){.hrow{grid-template-columns:minmax(0,1fr);gap:14px}
