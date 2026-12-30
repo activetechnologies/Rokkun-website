@@ -132,7 +132,7 @@ export const guide: GuideContent = {
   faq: {
     eyebrow: 'Questions', title: 'Questions companies in the Gulf ask',
     items: [
-      { q: 'Do you have an office in Dubai or Riyadh?', a: 'No. Our engineers work in Bengaluru, and we have offices in London and Fremont. We work by video and inside your own systems, and plan a visit when the work needs people in one room. If you need someone on site every week, a local firm suits you better.' },
+      { q: 'Do you have an office in Dubai or Riyadh?', a: 'No. Our engineers work in Bengaluru, and you can also meet us in London and the San Francisco Bay Area. We work by video and inside your own systems, and plan a visit when the work needs people in one room. If you need someone on site every week, a local firm suits you better.' },
       { q: 'Does our data have to stay in the country?', a: 'It depends on the country, your sector and whether the data is about people. Oman asks for consent before personal data leaves. Saudi Arabia allows it with safeguards today and has proposed storage inside the country. Settle this before you choose a cloud or a model.' },
       { q: 'Can the AI run on our own servers?', a: 'Yes. Open models can run in your own data centre or in a cloud region in the country. They need more hardware and care than a model you rent, so it makes sense when the data may not leave.', link: { label: 'See private and sovereign AI', to: 'private-and-sovereign-ai' } },
       { q: 'How well does AI work in Arabic?', a: 'Formal Arabic works well in the leading models. Dialects, Arabic written in Latin letters and messages that mix Arabic and English go wrong more often. Collect 200 real messages and measure it before you decide.' },
