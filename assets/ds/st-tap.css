@@ -2,6 +2,8 @@
      Answers a tap: a link, a button, a row that opens, a card that leads somewhere. It dims for as long as the finger is on it. Nothing moves or grows.
      Does not:      figures, lists, cards with only words, pictures. They look the same before and after.
    Hover styles never reach a finger: tools/build/touch.ts keeps them for a mouse. The header and What we build repeat this rule from st-rows.js. */
+/* the blue ring of the keyboard stays away after a click or a tap, until Tab or an arrow key moves on (js/site/site.js) */
+html.by-mouse :focus-visible:not(input,textarea,select){outline:0!important}
 @media (hover:none){
 html{-webkit-tap-highlight-color:transparent}
 html body :is(a[href],button,summary,[role=button],[role=tab],label:has(input)):not(:disabled):active{opacity:.6!important;transition:opacity 0s!important}

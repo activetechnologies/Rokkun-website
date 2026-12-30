@@ -1,15 +1,15 @@
 /* ai-strategy · Inside Measure, the same on every screen size. Words live in src/content/pages/ai-strategy.ts. */
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import Phases, { Sample } from '@/components/shared/Phases';
 import { measurePhases as m } from '@/content/pages/ai-strategy';
 
 const w = (n: number) => ({ '--w': `${n}%` }) as CSSProperties;
 const [frame, find, test, fund] = m.samples;
 
-export default function MeasurePhases({ id, lead }: { id: string; lead: ReactNode }) {
+export default function MeasurePhases({ id }: { id: string }) {
   return (
-    <Phases id={id} label={m.label} phases={m.phases} outputLabel={m.outputLabel} nextLabel={m.nextLabel} last={m.last} lead={lead} samples={[
-      <Sample key="frame" tag={m.tag} {...frame} />,
+    <Phases id={id} label={m.label} phases={m.phases} outputLabel={m.outputLabel} nextLabel={m.nextLabel} last={m.last} samples={[
+      <Sample key="frame" tag={m.tag} big {...frame} />,
       <Sample key="find" tag={m.tag} title={find.title} note={find.note}>
         <ol className="phz-rk">{find.ranking.map(([name, value], i) => <li key={name}><small>{i + 1}</small><span>{name}</span><i style={w(value)} /><b>{value}</b></li>)}</ol>
       </Sample>,
