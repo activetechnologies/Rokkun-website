@@ -67,7 +67,7 @@ A graphic is there only when it explains something better than words.
 | Button | 32px under the lead line, on every screen. Lists (White papers, Guides) and legal pages have none |
 | Height | exactly one screen on service, industry and About pages, on phones too (`100svh`). Lists, guides, case studies and legal pages start with their content |
 | Dark theme | flat `#162F7A`, turning to `#1B3C9C` |
-| Homepage | the one exception: deep ribbed blue with white words and a white button. Its height is the screen with the browser's bars folded away (`100lvh`), so the next section never shows under it, also after the phone is turned; the words stay above the bars |
+| Homepage | the one exception: deep ribbed blue with white words and a white button. Its height is the screen with the browser's bars folded away (`100lvh`), so the next section never shows under it, also after the phone is turned; the words stay above the bars. No line under the headline: open space stands there instead, 52 to 76px on a computer (it follows the height of the window) and more than the usual 16px on phones and tablets |
 
 The colour of the browser's bar follows the banner while it is at the top (`ds/st-dark.js`). `tests/standards.spec.ts` checks the banner of every page.
 

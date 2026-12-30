@@ -17,7 +17,7 @@ html body:not(#_) a.qt.on:not(#_):not(#_){opacity:1;transition-delay:0s}
 /* ---------------- the banner: one screen, with its button and the rating ---------------- */
 html body main.B:not(#_) #hx{min-height:100vh!important;min-height:100svh!important;padding-block:60px 12px!important}
 html body main.B.B:not(#_) #hx h1:not(#_):not(#_){margin:0 0 12px!important;font-size:44px!important;line-height:1.06!important}
-html body main.B:not(#_) .hrow{grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;padding-top:4px}
+html body main.B:not(#_) .hrow{grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;padding-top:16px}
 html body main.B:not(#_) .hrow>div:first-child{display:contents}
 html body main.B:not(#_) .hrow .hx-lead{grid-column:1/-1;max-width:none;margin:0}
 html body main.B:not(#_) .hrow .hx-lead br{display:none}
