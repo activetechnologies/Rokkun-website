@@ -302,6 +302,7 @@ export const legal: IndustryContent = {
               'Shows the best three, who wrote them and how the matter ended',
               'Keeps ethical walls: nobody sees a matter that is closed to them',
             ],
+            more: { label: 'Read the guide to an AI knowledge base', route: 'guide-ai-knowledge-base-for-company-documents' },
             sample: {
               kind: 'chat',
               title: 'Search',

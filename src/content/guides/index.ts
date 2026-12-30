@@ -14,6 +14,7 @@ import { guide as agents } from './ai-agents-for-business';
 import { guide as rag } from './rag-vs-fine-tuning';
 import { guide as cameras } from './ai-for-existing-cctv-cameras';
 import { guide as recruitmentAgencies } from './ai-for-recruitment-agencies';
+import { guide as knowledge } from './ai-knowledge-base-for-company-documents';
 import { guide as rates } from './software-development-rates';
 import { guide as fde } from './forward-deployed-engineer';
 
@@ -32,6 +33,7 @@ export const guides: Record<string, GuideContent> = {
   'rag-vs-fine-tuning': rag,
   'ai-for-existing-cctv-cameras': cameras,
   'ai-for-recruitment-agencies': recruitmentAgencies,
+  'ai-knowledge-base-for-company-documents': knowledge,
   'software-development-rates': rates,
   'forward-deployed-engineer': fde,
 };
@@ -90,6 +92,7 @@ export const overview = {
     { slug: 'ai-consulting-australia', topic: 'projects', ask: 'cost choose', industry: '', country: 'au', peek: 'price', title: 'AI consulting in Australia', text: 'Prices in Australian dollars, the new privacy rule, and how to choose a consultant.', has: 'Payback calculator' },
     { slug: 'ai-consultancy-uk', topic: 'projects', ask: 'cost choose', industry: '', country: 'uk', peek: 'price', title: 'AI consultancy in the UK', text: 'Prices by project and by day, whether you need one at all, and free support in London and Manchester.', has: 'Quick check' },
     { slug: 'ai-consulting-uae-saudi-arabia-oman', topic: 'projects', ask: 'cost choose', industry: '', country: 'ae', peek: 'price', title: 'AI consulting in the UAE, Saudi Arabia and Oman', text: 'Prices in dirhams, where your data may go, and what differs between Dubai, Abu Dhabi, Riyadh and Muscat.', has: 'Payback calculator' },
+    { slug: 'ai-knowledge-base-for-company-documents', topic: 'language', ask: 'cost start choose', industry: '', country: 'uk', peek: 'uses', title: 'AI knowledge base for company documents', text: 'Answers for staff from your own files: uses by team, access rights, buy or build, and prices in pounds.', has: 'Payback calculator' },
     { slug: 'ai-for-recruitment-agencies', topic: 'agents', ask: 'cost how start', industry: 'recruitment', country: 'uk au', peek: 'uses', title: 'AI for recruitment agencies', text: 'Which agents help consultants and the back office, prices from £300 a month, and the new rules.', has: 'Payback calculator' },
     { slug: 'ai-for-existing-cctv-cameras', topic: 'vision', ask: 'cost how start', industry: 'manufacturing hospitality healthcare retail realestate', country: 'in', peek: 'uses', title: 'AI CCTV with the cameras you already have', text: 'What video analytics can see in restaurants, factories, shops and hospitals, what it costs, and how to respect privacy.', has: 'Camera check' },
     { slug: 'ai-in-manufacturing', topic: 'vision maintenance projects', ask: 'start cost', industry: 'manufacturing', country: 'in', peek: 'uses', title: 'AI in manufacturing', text: 'Eight uses, the data each one needs, prices, and how to choose the first.', has: 'First project check' },
