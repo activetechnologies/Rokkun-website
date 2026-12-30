@@ -6,9 +6,14 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & { [data: `data-${string}`]: string | undefined | false; words: ReactNode; name?: ReactNode; nameId?: string };
 
-export const NextButton = ({ className = '', words, name, nameId, ...rest }: Props) => (
-  <button type="button" className={`btn st-nx ${className}`} {...rest}>
+/** What stands inside the button; also for a link that looks like it, such as the last phase of Inside Measure. */
+export const NextWords = ({ words, name, nameId }: Pick<Props, 'words' | 'name' | 'nameId'>) => (
+  <>
     <span className="btn-lb"><span>{words}</span> <em id={nameId}>{name}</em></span>
     <i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></i>
-  </button>
+  </>
+);
+
+export const NextButton = ({ className = '', words, name, nameId, ...rest }: Props) => (
+  <button type="button" className={`btn st-nx ${className}`} {...rest}><NextWords words={words} name={name} nameId={nameId} /></button>
 );
