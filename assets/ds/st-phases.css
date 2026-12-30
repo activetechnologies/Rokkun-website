@@ -1,18 +1,15 @@
-/* Studio theme: the phases of an engagement (src/components/shared/Phases.tsx, docs/STYLE.md) */
-.phz{--E:cubic-bezier(.22,1,.36,1);--sg:'Space Grotesk',Arial,sans-serif;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;color:#172C50;font:400 16px/1.5 Inter,Arial,sans-serif}
+/* Studio theme: the phases of an engagement (src/components/shared/Phases.tsx, docs/STYLE.md). On computers only: phones and tablets have their own page. */
+.phz{--E:cubic-bezier(.22,1,.36,1);--sg:'Space Grotesk',Arial,sans-serif;display:grid;margin-top:48px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;color:#172C50;font:400 16px/1.5 Inter,Arial,sans-serif}
 .phz *{box-sizing:border-box}
 .phz :is(h3,p,ul,ol,figure){margin:0;padding:0;list-style:none}
 .phz small{font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
-.phz button{padding:0;border:0;background:none;cursor:pointer}
+.phz-n button{padding:0;border:0;background:none;cursor:pointer}
 .phz button:focus-visible{outline:2px solid #386AF8;outline-offset:4px}
-/* the section's headline in words, for screen readers and search */
-.phz-h{position:absolute!important;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* the names are the headline; the lead line stands under them, below the line */
+/* the names are tabs under the section's headline and lead line */
 .phz-n{grid-column:1/-1;grid-row:1;display:flex;gap:36px}
-.phz-n button{white-space:nowrap;color:#8590A4;font:500 52px/1.12 var(--sg);letter-spacing:-.03em;transition:color .3s}
+.phz-n button{white-space:nowrap;color:#4A5872;font:500 20px/1.4 var(--sg);transition:color .3s}
 .phz-n [aria-selected=true]{color:#172C50}
-.phz-l{grid-column:1/-1;grid-row:3;max-width:760px;margin-bottom:48px}
-.phz-k{position:relative;grid-column:1/-1;height:2px;margin:16px 0 24px}
+.phz-k{position:relative;grid-column:1/-1;height:2px;margin:12px 0 32px}
 .phz-k::before{content:"";position:absolute;inset:1px 0 0;background:var(--ln)}
 .phz-k i{position:absolute;top:0;left:0;width:var(--w,0);height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:translateX(var(--x,0));transition:transform .5s var(--E),width .5s var(--E)}
 /* the four phases share one place, so the tallest sets the height and nothing below ever moves */
@@ -24,17 +21,18 @@
 .phz-b h3+p{margin:16px 0 24px;color:#4A5872;text-wrap:pretty}
 .phz-o{width:100%;padding-top:20px;border-top:1px solid var(--ln)}
 .phz-o p{margin-top:4px;font-weight:500;text-wrap:pretty}
-.phz .phz-x{margin-top:20px;color:#143DB2;text-decoration:none;font:500 16px/1.5 Inter,Arial,sans-serif}
-.phz-x span{padding-bottom:2px;background:linear-gradient(#386AF8,#386AF8) no-repeat 0 100%/0 1.5px;transition:background-size .4s var(--E)}
-.phz-x i{display:inline-block;margin-left:6px;font-style:normal;transition:transform .3s var(--E)}
-/* the samples change in one place, each on a white card on the light blue of the white paper card */
-.phz-v{min-height:440px;padding:32px;background:#EAF0FF}
-.phz-c{display:flex;align-items:center}
-.phz .phz-s{width:100%;padding:24px;background:#fff;box-shadow:0 1px 2px rgba(23,44,80,.05),0 20px 50px rgba(23,44,80,.1)}
+.phz .phz-x{--nx-m:24px 0 0}
+.phz .phz-x.down svg{rotate:90deg}
+/* the samples change in one place, each on one white card that starts level with the words */
+.phz-c{display:grid}
+.phz .phz-s{display:flex;flex-direction:column;padding:32px;background:#fff;box-shadow:0 0 0 1px rgba(23,44,80,.08),0 24px 48px -16px rgba(23,44,80,.16)}
 .phz-s figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:16px;font:500 16px/1.5 var(--sg)}
 .phz-s :is(figcaption b,.phz-kv b){font-weight:500}
 .phz-s li{border-top:1px solid var(--ln)}
 .phz-kv li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0}
+.phz-s :is(ul,ol,.phz-ts){flex:1;display:grid;align-content:stretch}
+.phz-kv.big b{font-size:40px;line-height:1;letter-spacing:-.03em}
+.phz-kv.big li{align-items:center}
 .phz-kv span{color:#4A5872}
 .phz-kv b{font-family:var(--sg);text-align:right}
 .phz-rk li{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) 96px 36px;align-items:center;padding:12px 0;background:#fff}
@@ -51,30 +49,5 @@
 .phz-ts p:first-child{align-items:end;font-size:13px;color:#56627A}
 .phz-ts i:last-child::after{background:#FFC44D}
 .phz-s>p{padding-top:16px;border-top:1px solid var(--ln);font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
-@media (hover:hover){.phz-n [aria-selected=false]:hover{color:#143DB2}
-.phz-x:hover span{background-size:100% 1.5px}
-.phz-x:hover i{transform:translateX(4px)}}
-@media (min-width:981px) and (max-width:1180px){.phz-n{gap:24px}
-.phz-n button{font-size:40px}}
-@media (max-width:980px){.phz{display:flex;flex-direction:column}
-.phz-n{gap:32px}
-.phz-n button{padding-top:8px;font-size:40px}
-.phz-k{order:1;margin:12px 0 16px}
-.phz-l{order:2;align-self:stretch;margin-bottom:32px}
-.phz .phz-l :is(.hd,.ld){max-width:none;margin:0!important}
-.phz-b h3{font-size:24px;line-height:1.25;letter-spacing:-.03em}
-.phz-b h3+p{margin-top:12px}
-.phz-w{order:3}
-.phz-v{order:4;min-height:0;margin-top:32px;padding:24px}}
-@media (max-width:599px){.phz-n{justify-content:space-between;gap:8px}
-.phz .phz-n button{padding:8px 0;font-size:32px}
-.phz-k{margin-top:0}
-.phz-v{padding:16px}
-.phz .phz-s{padding:20px 16px}
-.phz-rk li{grid-template-columns:24px minmax(0,1fr) 64px 36px}
-.phz-ts p{grid-template-columns:96px 36px minmax(0,1fr) minmax(0,1fr);gap:12px}}
-@media (max-width:389px){.phz .phz-n button{font-size:28px}}
-@media (max-width:359px){.phz .phz-n button{font-size:24px}}
+@media (hover:hover){.phz-n [aria-selected=false]:hover{color:#143DB2}}
 @media (prefers-reduced-motion:reduce){.phz *{transition:none!important}}
-/* the link to the next phase: easy to tap, same place */
-@media (max-width:980px){.phz .phz-x{min-height:40px;margin-top:12px;margin-bottom:-8px}}

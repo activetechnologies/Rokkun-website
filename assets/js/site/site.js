@@ -21,6 +21,10 @@
   // Two-finger zoom: bars that float over the page step aside until the page is back at its own size (ds/st-lock.css).
   var vv = window.visualViewport;
   if (vv) vv.addEventListener('resize', function () { document.documentElement.classList.toggle('zoomed', vv.scale > 1.05); });
+  // The blue ring is for the keyboard (ds/st-tap.css). After a click a browser shows it at the next key of any kind, also the keys for a screenshot. It waits for a key that moves on the page.
+  var root = document.documentElement;
+  addEventListener('pointerdown', function () { root.classList.add('by-mouse'); }, true);
+  addEventListener('keydown', function (e) { if (/^(Tab|F6)$/.test(e.key) || (e.defaultPrevented && /^(Arrow|Home|End)/.test(e.key))) root.classList.remove('by-mouse'); });
 })();
 
 /* What a page needs only after a phone is turned stands in a file of its own (js/site/turned.js). It is not even fetched before the first turn;

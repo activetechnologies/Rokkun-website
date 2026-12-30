@@ -292,7 +292,7 @@ for (const w of widths) {
             if (Math.round(b.top - a.bottom) !== 20) add('lead-gap', t, `${Math.round(b.top - a.bottom)}px below the headline, should be 20px`);
             continue;
           }
-          const h = t.closest('section')!.querySelector('h1, h2:not(.phz-h)') ?? t.closest('.phz')?.querySelector('.phz-n button');
+          const h = t.closest('section')!.querySelector('h1, h2');
           if (!h || (!phone && t.closest('#contact')) || !(h.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
           const a = h.getBoundingClientRect(), b = t.getBoundingClientRect();
           if (Math.abs(a.left - b.left) > 1.5) add('lead-edge', t, `starts at ${Math.round(b.left)}px, the headline at ${Math.round(a.left)}px`);
