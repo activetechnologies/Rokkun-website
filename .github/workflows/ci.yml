@@ -1,7 +1,7 @@
 # Checks, sized to save GitHub Actions minutes (private repos: 2,000 free minutes a month).
 #   Every push to main and every pull request: the quick checks (about 2 minutes).
 #   Pull requests, and on demand (Actions > CI > Run workflow): also the browser tests (about 10 minutes, in parallel).
-# A pull request that changes only docs or Markdown skips them all; "All checks passed" still answers, because GitHub lets nothing into main without it. Cloudflare builds and hosts the site itself.
+# A pull request that changes only docs or Markdown runs the quick checks alone (they read the rule book too). "All checks passed" always answers, because GitHub lets nothing into main without it. Cloudflare builds and hosts the site itself.
 name: CI
 
 on:
@@ -37,8 +37,6 @@ jobs:
 
   checks:
     name: Build and checks
-    needs: changes
-    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -78,6 +76,8 @@ jobs:
           - { name: 'Behaviour on every page, 1 of 3', run: 'npm run test:site -- --shard=1/3' }
           - { name: 'Behaviour on every page, 2 of 3', run: 'npm run test:site -- --shard=2/3' }
           - { name: 'Behaviour on every page, 3 of 3', run: 'npm run test:site -- --shard=3/3' }
+          - { name: 'Phones held sideways, 1 of 2', run: 'npm run test:sideways -- --shard=1/2' }
+          - { name: 'Phones held sideways, 2 of 2', run: 'npm run test:sideways -- --shard=2/2' }
           - { name: 'Site standards', run: 'npm run test:standards' } # sizes, switches, swipes, cut text and section spacing, measured on every page
           - { name: 'Accessibility and pictures', run: 'npx playwright test tests/a11y.spec.ts tests/visual.spec.ts' } # WCAG 2.2 AA, visual regression
           # The first page on a machine that has just started measures slower than it is, so one page warms it up before the scores count.
@@ -122,5 +122,5 @@ jobs:
       - run: |
           echo "what changed: $CHANGES (code: $CODE), quick checks: $CHECKS, browser tests: $BROWSER"
           [ "$CHANGES" = success ] || exit 1
-          [ "$CODE" = false ] && exit 0
-          [ "$CHECKS" = success ] && [ "$BROWSER" = success ]
+          [ "$CHECKS" = success ] || exit 1
+          [ "$CODE" = false ] || [ "$BROWSER" = success ]

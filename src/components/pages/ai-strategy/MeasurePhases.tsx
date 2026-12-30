@@ -11,12 +11,12 @@ export default function MeasurePhases({ id, lead }: { id: string; lead: ReactNod
     <Phases id={id} label={m.label} phases={m.phases} outputLabel={m.outputLabel} nextLabel={m.nextLabel} last={m.last} lead={lead} samples={[
       <Sample key="frame" tag={m.tag} {...frame} />,
       <Sample key="find" tag={m.tag} title={find.title} note={find.note}>
-        <ol className="phz-rk">{find.ranking.map(([name, value], i) => <li key={name}><small>{i + 1}</small><span>{name}</span><i style={w(value)} /></li>)}</ol>
+        <ol className="phz-rk">{find.ranking.map(([name, value], i) => <li key={name}><small>{i + 1}</small><span>{name}</span><i style={w(value)} /><b>{value}</b></li>)}</ol>
       </Sample>,
       <Sample key="test" tag={m.tag} title={test.title} note={test.note}>
         <div className="phz-ts">
-          <p><span /><span>{test.heads[0]}</span><span>{test.heads[1]}</span></p>
-          {test.options.map(([name, accuracy, cost]) => <p key={name}><span>{name}</span><i style={w(accuracy)} /><i style={w(cost)} /></p>)}
+          <p><span /><span className="n">{test.heads[0]}</span><span>{test.heads[1]}</span></p>
+          {test.options.map(([name, accuracy, cost]) => <p key={name}><span>{name}</span><b>{accuracy}%</b><i style={w(accuracy)} /><i style={w(cost)} /></p>)}
         </div>
       </Sample>,
       <Sample key="fund" tag={m.tag} {...fund} />,

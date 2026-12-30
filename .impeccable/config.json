@@ -1,0 +1,12 @@
+{
+  "telemetry": false,
+  "updateCheck": false,
+  "hook": { "enabled": false },
+  "detector": {
+    "ignoreRules": ["kicker-above-heading", "hero-eyebrow-chip"],
+    "ignoreValues": [
+      { "rule": "overused-font", "value": "inter", "reason": "docs/STYLE.md: Inter for everything read as a sentence" },
+      { "rule": "overused-font", "value": "space grotesk", "reason": "docs/STYLE.md: Space Grotesk 500 for headlines and names" }
+    ]
+  }
+}

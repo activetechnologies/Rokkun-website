@@ -1,5 +1,5 @@
 /**
- * Studio theme: What we do on inner pages (docs/STYLE.md, "Startup tabs"). A row of joined tabs over one white panel; on phones and
+ * Studio theme: What we do on inner pages (docs/STYLE.md, "What we do"). A row of joined tabs over one white panel; on phones and
  * tablets the tabs become rows that open. Left: headline, one sentence, three points, a link. Right: the page's own picture.
  * Styles: assets/ds/st-tabs.css. Behaviour: assets/ds/st-tabs.js. A link to #offer-2 opens the second tab.
  */

@@ -1,6 +1,6 @@
 /* put-ai-to-work: the phone layout (640px and below). Section order is the page order. Words live in src/content/pages/put-ai-to-work.ts. */
 import type { ReactNode } from 'react';
-import { agentRun, content, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows, movePlace } from '@/content/pages/put-ai-to-work';
+import { agentRun, content, phoneNames, goLiveKey, releaseGate, releaseTraffic, workflowNote, workflows, movePlace } from '@/content/pages/put-ai-to-work';
 import { Deck, Dock, Drawers, Go, Head, Hero, MoveCard, Named, Offer, Onicx, Paragraph, Rows, Section, Sheets, Tick, Ticks, Why } from '@/components/phone/kit';
 import Faq from './Faq';
 import Shot from '@/components/pages/case-studies/Shot';
@@ -104,8 +104,7 @@ function Flow() {
         ),
       }))} />
       <p className="pk-tx"><b>{workflowNote[0]}</b> {workflowNote[1]}</p>
-      <ul className="pk-ul ph-rm">{[[f.rules, f.whereTheDecisionIs], [f.models, f.whereTheInputIs], [f.agents, f.onlyWhereTheNext]].map(([k, t]) => <li key={k}><span><b>{k}</b> {t}</span></li>)}</ul>
-      <p className="pk-tx">{f.everyBuildStartsFrom2}</p>
+      <Rows items={[{ q: phoneNames.choose, a: <><ul className="pk-ul">{[[f.rules, f.whereTheDecisionIs], [f.models, f.whereTheInputIs], [f.agents, f.onlyWhereTheNext]].map(([k, t]) => <li key={k}><span><b>{k}</b> {t}</span></li>)}</ul><p>{f.everyBuildStartsFrom2}</p></> }]} />
     </Section>
   );
 }
@@ -164,33 +163,36 @@ function Prove() {
   return (
     <Section id="prove">
       <Head eyebrow={p.proveAndDecide} title={s.judgedOnCostPer} lead={p.targetsAreSetBefore} />
-      <figure className="pk-card ph-sc">
-        <figcaption>
-          <p className="pk-cap"><span><b>{s.pilotScorecard}</b> {p.example}</span><span>{c.flow.illustration}</span></p>
-          <ul><li><i />{s.baseline}</li><li><i className="p" />{s.pilot}</li><li><i className="t" />{s.target}</li></ul>
-        </figcaption>
-        <ol>{rows.map(([name, better, pilot, target], i) => (
-          <li key={name}>
-            <p><b>{name}</b><small>{better}</small></p><em><Tick />{s.met}</em>
-            <div aria-hidden="true"><i style={{ width: i === 4 ? '8%' : '100%' }} /><i className="p pk-gr" style={{ '--i': i * 2, width: `${pilot}%` }} /><i className="t" style={{ left: `${target}%` }} /></div>
-          </li>
-        ))}</ol>
-        <div className="ph-ok">
-          <p><b>{s.beforeItScalesFour}</b></p>
-          <Ticks items={[s.agreedTargetsMet, s.controlsSignedOff, s.costPerCorrectOutcome2]} />
-          <p className="ph-ro"><Tick />{s.rOIProven}</p>
-        </div>
-      </figure>
+      <Deck look="seg" className="ph-sc" next={false} label={p.proveAndDecide} items={[
+        { name: phoneNames.scorecard, tab: phoneNames.scorecard, body: (
+          <figure>
+            <figcaption>
+              <p className="pk-cap"><b>{phoneNames.lower}</b><span>{c.flow.illustration}</span></p>
+              <ul><li><i />{s.baseline}</li><li><i className="p" />{s.pilot}</li><li><i className="t" />{s.target}</li></ul>
+            </figcaption>
+            <ol>{rows.map(([name, better, pilot, target], i) => (
+              <li key={name}>
+                <p><b>{name}</b>{i === 4 && <small>{better}</small>}</p><em><Tick />{s.met}</em>
+                <div aria-hidden="true"><i style={{ width: i === 4 ? '8%' : '100%' }} /><i className="p pk-gr" style={{ '--i': i * 2, width: `${pilot}%` }} /><i className="t" style={{ left: `${target}%` }} /></div>
+              </li>
+            ))}</ol>
+          </figure>
+        ) },
+        { name: phoneNames.decision, tab: phoneNames.decision, body: (
+          <div className="ph-ok">
+            <p className="in"><b>{s.beforeItScalesFour}</b></p>
+            <Ticks className="in" items={[s.agreedTargetsMet, s.controlsSignedOff, s.costPerCorrectOutcome2, <b key="roi">{s.rOIProven}</b>]} />
+            <p className="in">{d.onceTargetsAreMet}</p>
+            <Go to={href('run-and-scale')}>{d.runAndScale}</Go>
+          </div>
+        ) },
+      ]} />
       <Drawers items={[
         { q: p.atTheEndOf, a: (
-          <>
-            <ul className="pk-nm">
-              <li><p className="pk-lb">{d.targetsMet}</p><h3>{d.scaleIt}</h3><p>{d.takeTheUseCase}</p></li>
-              <li><p className="pk-lb">{d.targetsMissed}</p><h3>{d.seeExactlyWhy}</h3><p>{d.theDataTheModel}</p></li>
-            </ul>
-            <p>{d.onceTargetsAreMet}</p>
-            <Go to={href('run-and-scale')}>{d.runAndScale}</Go>
-          </>
+          <ul className="pk-nm">
+            <li><p className="pk-lb">{d.targetsMet}</p><h3>{d.scaleIt}</h3><p>{d.takeTheUseCase}</p></li>
+            <li><p className="pk-lb">{d.targetsMissed}</p><h3>{d.seeExactlyWhy}</h3><p>{d.theDataTheModel}</p></li>
+          </ul>
         ) },
         { q: c.top.whatYouOwn, a: <Ticks items={[d.testSetFromYour, d.testResults, d.shadowComparisonAIAnd, d.codeAndVersionedPrompts, d.deploymentPipeline, d.pilotDashboard, d.runbooks, d.pilotReport]} /> },
       ]} />

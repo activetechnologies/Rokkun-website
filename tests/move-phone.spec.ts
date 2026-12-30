@@ -1,4 +1,4 @@
-/** The four MOVE pages on phones: every choice opens in place, the page never moves by itself, and upright tablets share it. */
+/** The four MOVE pages on phones: every choice opens in place, only a card with the class `fit` changes its height, and upright tablets share it. */
 import { expect, test, type Page } from '@playwright/test';
 
 const paths = ['ai-strategy', 'prepare-your-data-and-systems', 'put-ai-to-work', 'run-and-scale'].map((p) => `/ai-transformation/${p}`);
@@ -20,7 +20,11 @@ for (const path of paths) {
           [...tabs].map((t, k) => ({ t, k })).reverse().forEach(({ t, k }) => {
             t.click();
             if (t.getAttribute('aria-current') !== 'true' || !panels[k].classList.contains('on') || deck.querySelectorAll(':scope > .pk-ps > .on').length !== 1) out.push(`deck ${d}, choice ${k + 1} does not open`);
-            if (document.documentElement.scrollHeight !== tall) out.push(`deck ${d}, choice ${k + 1} moves the page`);
+            if (deck.classList.contains('fit')) { // as tall as its own words, without an empty space in it
+              const on = panels[k] as HTMLElement; let end = on.getBoundingClientRect().top;
+              if (on.parentElement!.offsetHeight !== on.offsetHeight) out.push(`deck ${d}, choice ${k + 1} is not as tall as its words`);
+              for (const part of on.children) { const b = part.getBoundingClientRect(); if (b.top - end > 32) out.push(`deck ${d}, choice ${k + 1}: ${Math.round(b.top - end)}px empty`); end = b.bottom; }
+            } else if (document.documentElement.scrollHeight !== tall) out.push(`deck ${d}, choice ${k + 1} moves the page`);
           });
         });
         return out;

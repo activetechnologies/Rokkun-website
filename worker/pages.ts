@@ -58,7 +58,7 @@ const COSTS = 'guide-ai-implementation-cost-india';
 export const fitsMarket = (id: string, local?: string) => !local || id !== COSTS;
 /** Pages for one market. Elsewhere the general page goes first, and they come up only when nothing else says it as well. */
 const MARKET: Record<string, Currency> = {
-  'ai-transformation-india': 'INR', 'digital-twin-india': 'INR', [COSTS]: 'INR', 'guide-digital-twin-uk-manufacturers': 'GBP', 'guide-ai-consulting-australia': 'AUD', 'guide-ai-consulting-uae-saudi-arabia-oman': 'AED',
+  'ai-transformation-india': 'INR', 'digital-twin-india': 'INR', [COSTS]: 'INR', 'guide-digital-twin-uk-manufacturers': 'GBP', 'guide-ai-consultancy-uk': 'GBP', 'guide-ai-consulting-australia': 'AUD', 'guide-ai-consulting-uae-saudi-arabia-oman': 'AED',
 };
 /** What a visitor in this country should be shown when they ask for a price. */
 function market(text: string, country: string) {

@@ -17,7 +17,7 @@ export const guide: GuideContent = {
   blocks: [
     {
       type: 'table', id: 'services', chapter: 'What we do', eyebrow: 'What we do', title: 'Four kinds of AI work, for wherever your company is today',
-      lead: 'Find your situation in the first column and start there. Few companies need all of it at once, and each kind of work gives you a result that is useful without the next one.',
+      lead: 'Find your situation and start there. Few companies need all of it at once, and each kind of work gives you a result that is useful without the next one.',
       head: ['Where you are', 'What we do', 'What you have at the end'], strong: 1,
       rows: [
         { cells: ['Many ideas, no plan', 'AI strategy and readiness assessment', 'A ranked list of uses, a costed plan and a clear “not now” list'] },
@@ -60,7 +60,7 @@ export const guide: GuideContent = {
     },
     {
       type: 'table', id: 'fit', chapter: 'Are we a fit?', eyebrow: 'The right fit', title: 'When we are the right AI company for you, and when we are not',
-      lead: 'If the right column sounds like you, we will say so in the first call too. It is better for both of us to know that early than to find out in the middle of a long project.',
+      lead: 'If a reason to look elsewhere sounds like you, we will say so in the first call too. It is better for both of us to know that early than to find out in the middle of a long project.',
       head: ['We fit well when', 'Look elsewhere when'], even: true,
       rows: [
         { cells: ['One person in the business owns the result', 'AI is the goal, whatever it is used for'] },

@@ -67,9 +67,9 @@ html body .stb-v .m3-f b{color:#172C50;font-weight:500}
 html.v-m body :is(.ms6-c,.dt6){border:0;background:#fff;box-shadow:var(--ds-c)}
 html.v-m body .ms6-c h3{letter-spacing:-.03em}
 html.v-m body .ms6-c::after{background:#fff}
-html.v-m body :is(.ms6-in,.ms6-a,.ms6-r,.bn6-hint,.bn6-sd,.op9-d p,.rc8-res,.rc8-s p,.rg8-rk,.rg8-o dd,.dt6-r p,.dg7 p){font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
-html.v-m body :is(.ms6-a span,.ms6-st,.ms6-nt,.bn6-ct,.bn6-st,.op9-ft,.rc8-lh,.rc8-tl,.rg8-n,.rg8-o dt,.dg7 small){font-size:13px;color:#4A5872}
-html.v-m body :is(.ms6-r span,.rg8-rk){color:#172C50}
+html.v-m body :is(.ms6-in,.ms6-a,.ms6-r,.bn6-hint,.bn6-sd,.op9-d p,.rc8-res,.rc8-s p,.dt6-r p,.dg7 p){font:400 16px/1.5 Inter,Arial,sans-serif;color:#4A5872}
+html.v-m body :is(.ms6-a span,.ms6-st,.ms6-nt,.bn6-ct,.bn6-st,.op9-ft,.rc8-lh,.rc8-tl,.dg7 small){font-size:13px;color:#4A5872}
+html.v-m body .ms6-r span{color:#172C50}
 html.v-m body .ms6-st{border-top:1px solid var(--ln)}
 html.v-m body .ms6-f{background:#EAF0FF}
 html.v-m body .ms6-f svg{color:#143DB2}
@@ -84,7 +84,7 @@ html.v-m body :is(.bn6-tx small,.op9-b small,.bn6-ai,.op9-t,.op9-ring,.op9-arc){
 html.v-m body :is(.bn6-tx b,.op9-b b){font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
 html.v-m body :is(.op9-t.nw9,.op9[data-m=repl] .op9-t){background:var(--ds-d);border-color:transparent}
 html.v-m body .op9-b[aria-selected=true]{border-color:#386AF8;box-shadow:inset 0 0 0 1px #386AF8}
-html.v-m body :is(.rc8,.rg8-l){border-top:1px solid var(--ln)}
+html.v-m body .rc8{border-top:1px solid var(--ln)}
 html.v-m body .rc8-lh{border-color:var(--ln)}
 html.v-m body .rc8-r{border-bottom:1px solid var(--ln)}
 html.v-m body .rc8-tk{background:#143DB2}
@@ -106,13 +106,10 @@ html.v-m body .rc8-stamp{border-color:#143DB2;color:#143DB2}
 html.v-m body .rc8-sh{font-weight:500;letter-spacing:-.02em}
 html.v-m body .rc8-res b{font-weight:500}
 html.v-m body .rc8-s b{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
-html.v-m body :is(.dg7 b,.rg8-b h3){font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
+html.v-m body .dg7 b{font:500 20px/1.25 var(--ds-s);letter-spacing:-.02em}
 html.v-m body .dt6-r{background:#EAF0FF}
 html.v-m body .dt6-r .ck{background:#fff}
 html.v-m body .dt6-r .ck svg{stroke:#143DB2}
-html.v-m body .rg8-h b{font-weight:500;letter-spacing:-.02em}
-html.v-m body .rg8-ck{border-radius:0;background:#EAF0FF}
-html.v-m body .rg8-ck svg{stroke:#143DB2}
 }
 /* the first option's drawing has three parts and must stay on one line */
 html.v-d body #ready .ql-ui:has(.api){padding:20px 12px}

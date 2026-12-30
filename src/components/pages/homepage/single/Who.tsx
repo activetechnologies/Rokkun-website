@@ -52,14 +52,14 @@ export default function Who() {
               </span>
             </li>
             <li>
-              <span className="vh">{c.who.s100Engineers}
+              <span className="vh">{c.who.s3500AIAgentsBuilt}
               </span>
               <span className="fc" aria-hidden="true">
-                <b>{c.who.s100}
+                <b>{c.who.s3500}
                   <small>{"+"}
                   </small>
                 </b>
-                <em>{c.who.engineers}
+                <em>{c.who.aIAgentsBuilt}
                 </em>
               </span>
             </li>

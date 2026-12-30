@@ -97,7 +97,8 @@ const later=()=>{clearTimeout(tOpen);clearTimeout(tClose);tClose=setTimeout(hide
 trs.forEach(b=>{
  b.addEventListener('mouseenter',()=>{if(!hover.matches)return;clearTimeout(tClose);clearTimeout(tOpen);pillTo(b);tOpen=setTimeout(()=>show(b.dataset.m),open?160:90)});
  b.addEventListener('mouseleave',()=>{if(hover.matches)later()});
- b.addEventListener('click',()=>{clearTimeout(tOpen);open===b.dataset.m?hide():show(b.dataset.m)});
+ /* a mouse click keeps the menu that pointing has opened; a tap or the keyboard (detail 0) opens and closes it */
+ b.addEventListener('click',e=>{clearTimeout(tOpen);const mouse=hover.matches&&e.detail>0&&e.pointerType!=='touch';open===b.dataset.m&&!mouse?hide():show(b.dataset.m)});
  b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();show(b.dataset.m);setTimeout(()=>{const a=pns[idx(b.dataset.m)].querySelector('a.s,a.it,a');a&&a.focus()},60)}});
 });
 nv.addEventListener('mouseleave',()=>{if(!open)pill.style.opacity=0});

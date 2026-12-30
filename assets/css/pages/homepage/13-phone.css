@@ -18,6 +18,7 @@ html .B .why .fx{margin-top:32px;border-top:0}
 html .B :is(.say .gr>ul,.why .fx)>li{display:block;padding:16px 8px 16px 12px;border:0}
 html .B :is(.say .gr>ul,.why .fx)>li:first-child{padding-left:0}
 html .B :is(.say .gr>ul,.why .fx)>li+li{border-left:1px solid var(--ln)}
+@media (max-width:340px){html .B :is(.say .gr>ul,.why .fx)>li+li{padding-inline:8px 0}} /* room for "3,500+" on the narrowest phones */
 .say ul::before,.say li+li::before{display:none}
 .B :is(.say,.why) .fc{display:block}
 html .B :is(.say .fc,.why .fx) b{display:block;min-width:0;font-size:26px;line-height:1.15}

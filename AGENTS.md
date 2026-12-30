@@ -68,6 +68,8 @@ scripts, kept exactly as approved. Read this file before changing anything.
 | `tools/import/import-pages.ts` | One-off importer from an approved artifact (see "Adding a page") |
 | `tests/` | Browser tests: behaviour, accessibility (WCAG 2.2 AA), visual |
 | `.claude/skills/homepage-audit/`, `.claude/skills/copy-editing/` | Two copy reviewers from GitHub (MIT), added 26 Dec 2026 at Akshay's request. For reviewing words only. Never invent facts to fill a gap they find, and keep the design rules in docs/STYLE.md |
+| `.claude/skills/impeccable/`, `.claude/skills/design-taste-frontend/` | Impeccable 4.13.21 (Apache 2.0) and Taste Skill 2.6.0 (MIT), two design helpers from GitHub, added 28 Dec 2026 at Akshay's request. A second opinion only: docs/STYLE.md wins, and neither may add rules of its own (no `PRODUCT.md` or `DESIGN.md`). The note at the top of each `SKILL.md` is ours: keep it when updating. No hooks are installed. Settings: `.impeccable/config.json` |
+| `.claude/skills/react-bits/` | The guide of React Bits (MIT + Commons Clause), a library of animated React components, from its GitHub at `7b3b7c2`, added 28 Dec 2026 at Akshay's request. A source of ideas for movement: no React runs on our pages, so an effect is rebuilt in plain CSS or script, and docs/STYLE.md wins. The library itself is not in this repo. The note at the top of `SKILL.md` is ours: keep it when updating |
 | `source/approved-pages/` | Snapshots of the pages as they were on 21 Dec 2026, in the design before this one. A record only: never design from them |
 
 ## How a page works
@@ -96,7 +98,7 @@ therefore be pure markup: no state, no effects, no event handlers. Behaviour goe
 - **Add, change or close a job**: in Deskmate, Jobs, never here. How Careers gets them: [docs/CAREERS.md](docs/CAREERS.md).
 - **Add a case study**: see [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md). Never name a client anywhere in this repo.
 - **Add a white paper**: add it to `papers` in `src/content/pages/white-papers.ts` and draw its cover in
-  `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Name
+  `src/components/shared/PaperArt.tsx`. The White papers page and the homepage (latest three) follow by themselves. Make the picture of its email with `tools/images/paper-email.ts`. Name
   the pages it fits in `pages`; each of those pages shows it with `<PaperLink page="<route-id>" />` after its questions.
 - **Write a guide** (`/insights/guides`): add a content file made of blocks in `src/content/guides/` (shapes in `types.ts`), list it in `index.ts` there and in `src/config/routes.ts` as `guide-<slug>`. The page, its card, its calculator and its tests follow from that. Name sources in plain text, never link to another website (tested), and never name a competitor.
 - **Fix a review batch**: see docs/REVIEW.md.
@@ -117,6 +119,7 @@ Read docs/STYLE.md first, and use the shared parts it names. Build and approve t
 ```
 npm run check          # types, ESLint + Stylelint, design rules, build, links, SEO
 npm run test:site      # every page: no script errors, right layout, one h1, no sideways scroll, menus, review tool
+npm run test:sideways  # the pages with a layout of their own on a phone held sideways
 npm run test:spacing   # space around every section on every page, desktop, tablet, phone and short windows (also part of test:standards); on purpose? npm run test:spacing:baseline
 npm run test:a11y      # axe-core, WCAG 2.2 AA, desktop and phone
 npm run test:standards # the 15 style choices measured on every page: sizes, switches, tabs, phone swipes, cut text, column guides; tabs never move the page

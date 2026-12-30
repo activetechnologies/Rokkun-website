@@ -172,14 +172,10 @@ var VZ={};
  if(RM){set(li.length);return}
  var last=-1;job(b,function(r){var k=Math.round(pr(r,.85,.3)*li.length);if(k!==last){last=k;set(k);if(k)buzz(3)}})})();
 
-/* lower risk: pick who to compare with; Rokkun stays beside it. Steps through the three once on screen, until someone taps */
-(function(){var b=$('#vs5');if(!b)return;var tb=$$('.vs5-sg button',b),pill=$('.vs5-sg>i',b),w=$('#vs5w'),cur=0,T,auto=true,vis=false;
- function set(k){cur=k;tb.forEach(function(x,i){x.setAttribute('aria-selected',i===k)});pill.style.setProperty('--k',k);w.textContent=tb[k].getAttribute('aria-label');
-  $$('.vs5-o p span',b).forEach(function(s){s.hidden=+s.dataset.k!==k})}
- function loop(){clearTimeout(T);if(!auto||!vis||RM||cur>=tb.length-1)return;T=setTimeout(function(){set(cur+1);loop()},3800)}
- tb.forEach(function(x,i){x.addEventListener('click',function(){auto=false;clearTimeout(T);set(i);buzz(5)})});
- set(0);vis5(b,function(v){vis=v;loop()})})();
-
+/* lower risk: the switcher chooses who stands beside us; our answers never move */
+(function(){var b=$('.rg8-sw');if(!b)return;var tb=$$('button',b),rows=$$('.rg8-o');
+ tb.forEach(function(x,k){x.addEventListener('click',function(){b.style.setProperty('--k',k);tb.forEach(function(y,i){y.setAttribute('aria-pressed',i===k)});
+  rows.forEach(function(r){[].forEach.call(r.children,function(d,i){d.toggleAttribute('data-off',i!==k)})})})})})();
 
 /* Next step: data mosaic behind the card (same as page 2 desktop) */
 (function(){var sec=$('#contact'),cv=$('#mosaic');if(!cv||!cv.getContext)return;var cx=cv.getContext('2d');

@@ -32,22 +32,10 @@ export default function Catch() {
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.hospitality}
+                      <p className="ct-w">{c.catch.ai1}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.writesTheCasesFrom}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.addsTheRulesThat}
-                          </dd>
-                        </div>
-                      </dl>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng1}
+                      </p>
                     </div>
                   </div>
                 </li>
@@ -60,22 +48,10 @@ export default function Catch() {
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.healthAndFitness}
+                      <p className="ct-w">{c.catch.ai2}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.runsTheJourneyAcross}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.picksTheDevicesYour}
-                          </dd>
-                        </div>
-                      </dl>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng2}
+                      </p>
                     </div>
                   </div>
                 </li>
@@ -88,22 +64,10 @@ export default function Catch() {
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.logisticsAndSupplyChain}
+                      <p className="ct-w">{c.catch.ai3}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.buildsRealisticTestData}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.setsTheLimitThe}
-                          </dd>
-                        </div>
-                      </dl>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng3}
+                      </p>
                     </div>
                   </div>
                 </li>
@@ -116,22 +80,10 @@ export default function Catch() {
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.fintech}
+                      <p className="ct-w">{c.catch.ai4}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.flagsIssuesOnEvery}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.testsByHandWhat}
-                          </dd>
-                        </div>
-                      </dl>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng4}
+                      </p>
                     </div>
                   </div>
                 </li>
@@ -144,22 +96,10 @@ export default function Catch() {
                   </button>
                   <div className="ct-ib">
                     <div>
-                      <p className="ct-r">{c.catch.realEstate}
+                      <p className="ct-w">{c.catch.ai5}
                       </p>
-                      <dl className="ct-who">
-                        <div>
-                          <dt>{c.catch.aIDrafts}
-                          </dt>
-                          <dd>{c.catch.scoresEveryAnswer}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{c.catch.engineerDecides}
-                          </dt>
-                          <dd>{c.catch.decidesWhatCountsAs}
-                          </dd>
-                        </div>
-                      </dl>
+                      <p className="ct-e"><b>{c.catch.engineer}</b> {c.catch.eng5}
+                      </p>
                     </div>
                   </div>
                 </li>

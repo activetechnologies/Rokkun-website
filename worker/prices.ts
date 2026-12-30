@@ -14,7 +14,7 @@ const NAMED: [RegExp, Currency][] = [
 export const currencyFor = (text: string, country: string): Currency => NAMED.find(([re]) => re.test(text))?.[1] ?? ofCountry(country);
 
 /** Our own guide with the prices of that market. The rupee prices of AI work are left out there, because a converted one would be far too low. */
-export const localGuide: Partial<Record<Currency, string>> = { AUD: 'guide-ai-consulting-australia', AED: 'guide-ai-consulting-uae-saudi-arabia-oman' };
+export const localGuide: Partial<Record<Currency, string>> = { AUD: 'guide-ai-consulting-australia', GBP: 'guide-ai-consultancy-uk', AED: 'guide-ai-consulting-uae-saudi-arabia-oman' };
 
 /** ₹3 lakh becomes US$3,200: two figures are enough for a range. */
 function inCurrency(rupees: number, to: Currency) {

@@ -92,14 +92,14 @@ function Engagement() {
 function sample(i: number) {
   const s = mp.samples[i];
   return (
-    <figure className="ph-sm in">
+    <figure className="ph-sm end in">
       <figcaption className="pk-cap"><b>{s.title}</b><span>{mp.tag}</span></figcaption>
       {'rows' in s && <ul>{s.rows.map(([k, v]) => <li key={k}><span>{k}</span><b>{v}</b></li>)}</ul>}
-      {'ranking' in s && <ul className="rk">{s.ranking.map(([k, v], n) => <li key={k} className={v < 30 ? 'cut' : undefined}><span>{k}</span><i><i className="pk-gr" style={{ '--i': n, width: `${v}%` }} /></i></li>)}</ul>}
+      {'ranking' in s && <ul className="rk">{s.ranking.map(([k, v], n) => <li key={k} className={v < 30 ? 'cut' : undefined}><span>{k}</span><i><i className="pk-gr" style={{ '--i': n, width: `${v}%` }} /></i><b>{v}</b></li>)}</ul>}
       {'options' in s && (
         <ul className="op">
           <li className="hd"><span /><span>{s.heads[0]}</span><span>{s.heads[1]}</span></li>
-          {s.options.map(([k, a, b], n) => <li key={k}><span>{k}</span><i><i className="pk-gr" style={{ '--i': n, width: `${a}%` }} /></i><i><i className="pk-gr y" style={{ '--i': n + 1, width: `${b}%` }} /></i></li>)}
+          {s.options.map(([k, a, b], n) => <li key={k}><span>{k}</span><span className="v"><b>{a}%</b><i><i className="pk-gr" style={{ '--i': n, width: `${a}%` }} /></i></span><i><i className="pk-gr y" style={{ '--i': n + 1, width: `${b}%` }} /></i></li>)}
         </ul>
       )}
       <p>{s.note}</p>
@@ -111,15 +111,15 @@ function Method() {
   return (
     <Section id="method">
       <Head eyebrow={c.method.ourMethod} title={c.method.headline} lead={c.method.mostAIStrategiesStop} />
-      <Deck look="names" label={mp.label} last={mp.last} items={mp.phases.map((p, i) => ({
+      <Deck look="names" className="fit" label={mp.label} last={mp.last} items={mp.phases.map((p, i) => ({
         name: p.name,
         tab: p.name,
         body: (
           <>
-            {sample(i)}
             <h3 className="in">{p.title}</h3>
             <p className="in">{p.text}</p>
             <div className="pk-out in"><p className="pk-lb">{mp.outputLabel}</p><p>{p.output}</p></div>
+            {sample(i)}
           </>
         ),
       }))} />

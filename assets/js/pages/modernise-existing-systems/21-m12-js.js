@@ -170,7 +170,7 @@ function pin8(root,N,onP){if(!root)return;var st=root.firstElementChild;
  if(isList&&isList())cs.forEach(function(c){c.classList.add('on')});else show(0);
  $$('.xr8-f a',R).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=$('#op9');if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});if(window.OP9)OP9.open(+a.dataset.op,true)})})})();
 
-/* 3 · Four options: one system morphs to show each option; the picker is a 2x2 grid; it advances by itself until someone taps */
+/* 3 · System by system: one system morphs to show each option; the picker is a 2x2 grid; it advances by itself until someone taps */
 (function(){var R=$('#op9');if(!R)return;var bs=$$('.op9-b',R),ds=$$('.op9-d',R),ts=$$('.op9-t',R),st=$('.op9-st',R),cn=$('.op9-cnt b',R),
  M=['keep','stage','repl','ret'],ST=['Stays as it is, wrapped in APIs','Moves to the new build a part at a time','Rebuilt as your own software','Switched off, with the data archived'],
  cur=0,user=false,vis=false,tk=0,n=0;
@@ -225,9 +225,10 @@ function pin8(root,N,onP){if(!root)return;var st=root.firstElementChild;
  if(RM){auto=false;go(2)}else onView(R,function(){go(0)},.35)})();
 
 
-/* 7 · Risk register: ticks land in turn; each row opens how others handle it */
-(function(){var R=$('#rg8');if(!R)return;if(RM)R.classList.add('in');else onView(R,function(){R.classList.add('in')},.2);
- $$('.rg8-tg',R).forEach(function(b){var o=document.getElementById(b.getAttribute('aria-controls'));b.addEventListener('click',function(){var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on?'true':'false');o.hidden=!on})})})();
+/* 7 · who you choose: the switcher chooses who stands beside us; our answers never move */
+(function(){var b=$('.rg8-sw');if(!b)return;var tb=$$('button',b),rows=$$('.rg8-o');
+ tb.forEach(function(x,k){x.addEventListener('click',function(){b.style.setProperty('--k',k);tb.forEach(function(y,i){y.setAttribute('aria-pressed',i===k)});
+  rows.forEach(function(r){[].forEach.call(r.children,function(d,i){d.toggleAttribute('data-off',i!==k)})})})})})();
 
 /* 2 · Why modernise now: each exchange plays like a chat (typing, then the message), then its sign lands */
 (function(){var R=$('#cv9');if(!R)return;var xs=$$('.cv9-x',R);
@@ -268,7 +269,7 @@ function pin8(root,N,onP){if(!root)return;var st=root.firstElementChild;
  function run(){q=false;if(innerWidth>=720||innerHeight<540)return;var H=innerHeight;for(var i=0;i<N-1;i++){var d=0;for(var j=i+1;j<N;j++){var t=cs[j].getBoundingClientRect().top,stick=88+j*14;d+=CL((H*.85-t)/(H*.85-stick))}cs[i].style.setProperty('--s',(1-d*.05).toFixed(4));cs[i].style.setProperty('--dk',(d*.04).toFixed(3))}}
  addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run()})();
 
-/* 3 · Four options: a decision path. Answers light the path; the option it reaches opens; any end can be opened directly */
+/* 3 · System by system: a decision path. Answers light the path; the option it reaches opens; any end can be opened directly */
 (function(){var R=$('#dp6');if(!R)return;var ns=$$('.dp6-n',R),os=$$('.dp6-o',R),lf=$$('.dp6-lf',R),rs=$('.dp6-rs',R),user=false,demo=[],tk=null,cur=-1;
  var YN={y:'Yes',n:'No'};
  function sketch(o){clearInterval(tk);var sk=$('.dp6-sk',o),ts=$$('.op9-t',sk),cn=$('.op9-cnt b',sk),m=sk.dataset.m,n=0;ts.forEach(function(t){t.classList.remove('nw9','gone')});
@@ -289,7 +290,7 @@ function pin8(root,N,onP){if(!root)return;var st=root.firstElementChild;
  if(!RM)onView(R,function(){if(user)return;var t=900;ns.forEach(function(n,k){demo.push(setTimeout(function(){if(user)return;var b=$('.dp6-a button',n);answer(k,'y',b.dataset.go)},t));t+=1300})},.45);
  window.OP9={open:function(k){stop();open(k)}}})();
 
-/* 3 · Four options: living bento. Visuals run only while in view; a tap opens the option in the kit sheet */
+/* 3 · System by system: living bento. Visuals run only while in view; a tap opens the option in the kit sheet */
 (function(){var R=$('#bn6');if(!R)return;var ts=$$('.bn6-t',R),tk=null;
  new IntersectionObserver(function(es){R.classList.toggle('go',es[0].isIntersecting&&!RM)},{threshold:.15}).observe(R);
  if(RM)R.classList.add('in');else onView(R,function(){R.classList.add('in')},.15);

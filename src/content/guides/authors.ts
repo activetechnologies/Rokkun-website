@@ -14,6 +14,7 @@ export const authorOf: Record<string, Author> = {
   'guide-digital-twin-cost': akshay,
   'guide-ai-implementation-cost-india': akshay,
   'guide-ai-consulting-australia': akshay,
+  'guide-ai-consultancy-uk': akshay,
   'guide-ai-consulting-uae-saudi-arabia-oman': akshay,
   'guide-digital-twin-uk-manufacturers': akshay,
   'guide-ai-pilots-to-production': akshay,

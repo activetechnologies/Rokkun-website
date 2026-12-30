@@ -1,4 +1,4 @@
-/* One pop-up per paper (a drawer on phones and tablets): the short version, what the full paper covers, and the form that asks for it by email. */
+/* One pop-up per paper (a drawer on phones and tablets): the short version, what the full paper covers, and the form that asks for it by email. All three fields are required. */
 import { content, issuedText, papers } from '@/content/pages/white-papers';
 import { href } from '@/lib/href';
 import Arrow from '@/components/pages/contact/single/Arrow';
@@ -31,11 +31,15 @@ export default function Papers() {
           <Cover paper={p} />
           <form noValidate>
             <h3>{c.formTitle}</h3>
+            <label htmlFor={`f-${p.id}`}>{c.name}</label>
+            <input id={`f-${p.id}`} name="name" type="text" autoComplete="name" maxLength={100} required aria-describedby={`m-${p.id}`} />
+            <label htmlFor={`c-${p.id}`}>{c.company}</label>
+            <input id={`c-${p.id}`} name="company" type="text" autoComplete="organization" maxLength={120} required aria-describedby={`m-${p.id}`} />
             <label htmlFor={`e-${p.id}`}>{c.email}</label>
             <input id={`e-${p.id}`} name="email" type="email" autoComplete="email" placeholder={c.placeholder} required aria-describedby={`m-${p.id}`} />
             <label className="wp-ck"><input id={`n-${p.id}`} name="updates" type="checkbox" /><span>{c.optIn}</span></label>
             <input className="wp-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <p className="wp-msg" id={`m-${p.id}`} role="status" data-bad={c.invalid} data-own={c.workOnly} data-sending={c.sending} data-done={c.done} data-failed={c.failed} data-wait={c.notReady} data-nomail={c.noMail} data-preview={c.previewDone} />
+            <p className="wp-msg" id={`m-${p.id}`} role="status" data-name={c.noName} data-company={c.noCompany} data-bad={c.invalid} data-own={c.workOnly} data-sending={c.sending} data-done={c.done} data-failed={c.failed} data-wait={c.notReady} data-nomail={c.noMail} data-preview={c.previewDone} />
             <button type="submit" className="btn"><span className="btn-lb">{c.send}</span><Arrow /></button>
             <p className="ab-note">{c.note} <a href={href('privacy')}>{c.privacy}</a></p>
           </form>

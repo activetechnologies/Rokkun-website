@@ -182,6 +182,8 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {phone && body({ kind: 'run' }, -2)}
       {phone && <script type="text/rk-p" src={asset('ds/st-swipe.js')} />}
       {phone && body({ kind: 'run' }, -3)}
+      {phone && <script type="text/rk-p" src={asset('ds/st-room.js')} />}
+      {phone && body({ kind: 'run' }, -4)}
       {phone && <script type="text/rk-p" src={asset('ds/st-phone.js')} />}
       {phone && body({ kind: 'run' }, -1)}
       {!phone && !hasPop && <script src={asset('ds/rk-pop.js')} />}
@@ -189,6 +191,7 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       {chapters && <script src={asset('ds/rk-about-m.js')} />}
       {touch && (touch === 'quiet' ? <QuietTouch /> : <TouchBar />)}
       {!phone && <script src={asset('ds/st-fold.js')} />}
+      {!phone && <script src={asset('ds/st-room.js')} />}
       <NextPage id={routeId} phone={!!phone} />
       <script src={asset('ds/st-next.js')} />
       {ask && <AskDrawer route={route} ask={ask} from={enquiry?.from} phone={!!phone} />}
@@ -201,10 +204,14 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
       <script src={asset('ds/st-faq.js')} />
       <script src={asset('ds/st-list.js')} />
       <script src={asset('ds/st-rows.js')} />
+      <script src={asset('ds/st-slide.js')} />
       <script src={asset('js/site/site.js')} data-turned={asset('js/site/turned.js')} />
       {routeId === 'home' && <Sideways page="home" />}
       {phone && <Sideways page="move" />}
       {route.path.startsWith('/tech-startups/') && <Sideways page="startup" />}
+      {/^\/industries(\/|$)/.test(route.path) && <Sideways page="industry" />}
+      {/^\/(about\/|careers$|contact$)/.test(route.path) && <Sideways page="about" />}
+      {/^\/insights\/guides(\/|$)/.test(route.path) && <Sideways page="guide" />}
       <Visits />
       {!IS_PRODUCTION && <script src={asset('js/site/review.js')} defer />}
     </>

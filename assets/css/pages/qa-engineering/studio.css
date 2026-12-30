@@ -5,3 +5,18 @@ html.v-d body section .cv-side li{transition:background-color .3s}
 @media (hover:hover) and (min-width:981px){html.v-d body section :is(.ct-i>button:hover b,.cv-t:hover b){color:#143DB2}}
 @media (min-width:981px) and (max-width:1180px){html.v-d body section .ct-stg{padding-bottom:20px}
 html.v-d body section .ct-sl span{width:64px;text-align:center;white-space:normal;line-height:16px}}
+/* the bug report on an upright phone or tablet: one white panel, the stages on top, then who found it and who does what, label left and answer right */
+@media (max-width:980px) and (min-height:501px){
+html.v-m body #catch .rk-ct-cv{padding:0;background:#fff}
+html.v-m body #catch .ctm{gap:0}
+html.v-m body #catch .ctm-t{box-shadow:none}
+html.v-m body #catch .ctm-t li{min-height:36px;padding:0 16px;border-color:var(--ln)}
+html.v-m body #catch .ctm-w{display:block}
+html.v-m body #catch :is(.ctm-r,.ctm-w div){display:grid;grid-template-columns:124px minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--ln);background:none;box-shadow:none}
+html.v-m body #catch :is(.ctm-r small,.ctm-w dt){margin:0;font:500 13px/24px Inter,Arial,sans-serif;color:#4A5872}
+html.v-m body #catch :is(.ctm-r span,.ctm-w dd){margin:0;text-wrap:pretty;font:400 16px/24px Inter,Arial,sans-serif;color:#4A5872}
+html.v-m body #catch .ctm-r.ok{border-color:transparent;background:#EAF0FF}
+html.v-m body #catch .ctm-r.ok+.ctm-w div:first-child{border-color:transparent}
+html.v-m body #catch .ctm-r.ok small{color:#143DB2}
+html.v-m body #catch .ctm-r.ok span{color:#172C50}
+}
