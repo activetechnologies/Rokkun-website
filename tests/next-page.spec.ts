@@ -497,6 +497,14 @@ test.describe('the server behind it', () => {
     from('Phone', 'Call +91 98868 73001.'); expect((await guide('what is your phone number')).ids).toEqual(['contact']);
     claude({ asks: 'topic', gap: true }); expect((await guide('ONICX')).ids).toContain('ai-strategy');
   });
+  test('no place is ever called our headquarters, whatever Claude writes; a rule about headquarters stays', async () => {
+    const cities = 'We work out of the San Francisco Bay Area, London and Bengaluru.';
+    for (const line of ['No, Rokkun is headquartered in Fremont, California, with offices in London and Bengaluru.', 'Fremont, London and Bengaluru; headquarters is Fremont in the San Francisco Bay Area.', 'Rokkun has no headquarters; offices are in Fremont, London and Bengaluru.', 'Based in Fremont, with offices in London and Bengaluru.']) {
+      from('founded in 2008', line); const { body } = await guide('Is Rokkun headquartered in Bengaluru?');
+      expect(body.answer, line).toBe(cities); expect(body.pages.map((p) => p.path), line).toEqual(['/contact#offices']);
+    }
+    for (const line of ['Fremont in the San Francisco Bay Area, London and Bengaluru.', 'Saudi Arabia asks foreign firms for a regional headquarters before large government contracts.']) { from('founded in 2008', line); expect((await guide('Where are you based?')).body.answer, line).toBe(line); }
+  });
   test('a guide for one market comes after the general page, and higher for a visitor who is there', async () => {
     claude({});
     const market = routeById('guide-ai-consulting-uae-saudi-arabia-oman').path, general = routeById('private-and-sovereign-ai').path;
