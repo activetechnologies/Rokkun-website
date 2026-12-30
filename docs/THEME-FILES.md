@@ -104,6 +104,7 @@ The homepage: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js`
   because an iPhone stops every other movement while the page is busy. The new places are set at once, then everything glides there. On a computer, a new accordion is added to the list `WIDE` in that file; tabs and steps beside a picture are not accordions.
 - *Drawers:* the arrow up and the top edge are in `ds/st-drawer.css`.
 - *Taps:* `ds/st-tap.css`, also the empty layer that makes a small thing easy to tap. Write hover styles as always: `tools/build/touch.ts` keeps every `:hover` and `:active` rule for devices with a pointer when the site is built.
+- *The blue ring of the keyboard:* `html.by-mouse` (`js/site/site.js`, `ds/st-tap.css`) keeps it away after a click until Tab or an arrow key moves on.
 - *Sideways movement and zoom:* `ds/st-lock.css` on every page; bars hide with `html.zoomed` (`js/site/site.js`).
 
 **What an iPhone needs.**
