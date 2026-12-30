@@ -64,7 +64,7 @@ export function guideMarkdown(id: string, site: string): string {
   return [
     `# ${g.hero.title}`,
     `> ${g.meta.description}`,
-    `Web page: ${link(id)}  \n${byline(authorOf[id]!)}. Published by [Rokkun](${site}/), an applied AI engineering studio in Bengaluru, India. ${g.hero.facts.map((f) => `${f}.`).join(' ')}`,
+    `Web page: ${link(id)}  \n${byline(authorOf[id]!)}. Published by [Rokkun](${site}/), an applied AI engineering studio in the San Francisco Bay Area, London and Bengaluru. ${g.hero.facts.map((f) => `${f}.`).join(' ')}`,
     g.hero.lead + src(g.hero.leadSource),
     ...g.blocks.flatMap((b) => [`## ${b.title}`, b.lead + src(b.leadSource), ...body(b, link)]),
     `## ${g.faq.title}`,

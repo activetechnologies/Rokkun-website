@@ -2,6 +2,7 @@
 import type { RouteDef } from '@/config/routes';
 import { routeById } from '@/config/routes';
 import { authorOf } from '@/content/guides/authors';
+import { offices } from '@/content/pages/contact';
 import { company, facts } from '@/content/site/company';
 import { SITE_URL } from '@/lib/env';
 
@@ -24,7 +25,7 @@ export function organization() {
     description: company.description,
     ...(facts.foundedYear.open ? {} : { foundingDate: String(facts.foundedYear.value) }),
     ...(facts.teamSize.open ? {} : { numberOfEmployees: { '@type': 'QuantitativeValue', minValue: parseInt(facts.teamSize.value, 10) } }),
-    address: { '@type': 'PostalAddress', addressLocality: company.city, addressCountry: company.country },
+    address: offices.map((o) => ({ '@type': 'PostalAddress', addressLocality: o.city, addressCountry: o.code })),
     sameAs: [company.linkedin],
   };
 }

@@ -2,13 +2,13 @@
 
 > Applied AI engineering for growing enterprises and tech startups: AI strategy, data, AI in production, digital twins and AI-first software.
 
-Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 98868 73001.
+Rokkun operates out of the San Francisco Bay Area, London and Bengaluru. Contact: https://rokkun.io/contact or +91 98868 73001.
 
 ## Company facts
 
 - Founded: 2008
 - Team: 100+ engineers and project managers
-- Offices: Bengaluru, India (headquarters), London, United Kingdom, and Fremont, California, United States
+- Offices: Fremont in the San Francisco Bay Area, United States; London, United Kingdom; and Bengaluru, India
 - Legal name: Rokkun Systems Private Limited
 - Former name: Tech Active
 
@@ -129,7 +129,7 @@ Rokkun is based in Bengaluru, India. Contact: https://rokkun.io/contact or +91 9
 
 ## About Rokkun
 
-- [Our story](https://rokkun.io/about/our-story): Who Rokkun is: an applied AI engineering studio in Bengaluru.
+- [Our story](https://rokkun.io/about/our-story): Who Rokkun is: a boutique applied AI engineering studio operating out of the San Francisco Bay Area, London and Bengaluru.
 - [How we work](https://rokkun.io/about/how-we-work): What it is like to work with Rokkun, week by week.
 - [Trust and security](https://rokkun.io/about/trust-and-security): How Rokkun keeps client data and systems safe.
 - [Life at Rokkun](https://rokkun.io/about/life-at-rokkun): What the team is like day to day.
