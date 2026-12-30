@@ -10,10 +10,8 @@ export default function Method() {
       <span className="sep" aria-hidden="true" />
       <div className="wrap">
         <p className="eb" data-rv="">{c.ourMethod}</p>
-        <div className="qhead st-head">
-          <h2 className="h2" data-rv="">{c.headline}</h2>
-          <p className="rk-lead st-lead" data-rv="">{c.mostAIStrategiesStop}</p>
-        </div>
+        <h2 className="h2 phz-h">{c.headline}</h2>
+        <p className="rk-lead st-lead phz-l" data-rv="">{c.mostAIStrategiesStop}</p>
         <div data-rv=""><MeasurePhases id="mpd" /></div>
       </div>
     </section>

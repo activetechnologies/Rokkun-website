@@ -1,15 +1,18 @@
 /* Studio theme: the phases of an engagement (src/components/shared/Phases.tsx, docs/STYLE.md). On computers only: phones and tablets have their own page. */
-.phz{--E:cubic-bezier(.22,1,.36,1);--sg:'Space Grotesk',Arial,sans-serif;display:grid;margin-top:48px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;color:#172C50;font:400 16px/1.5 Inter,Arial,sans-serif}
+.phz{--E:cubic-bezier(.22,1,.36,1);--sg:'Space Grotesk',Arial,sans-serif;display:grid;margin-top:40px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;color:#172C50;font:400 16px/1.5 Inter,Arial,sans-serif}
 .phz *{box-sizing:border-box}
 .phz :is(h3,p,ul,ol,figure){margin:0;padding:0;list-style:none}
 .phz small{font:500 13px/1.4 Inter,Arial,sans-serif;color:#56627A}
 .phz-n button{padding:0;border:0;background:none;cursor:pointer}
 .phz button:focus-visible{outline:2px solid #386AF8;outline-offset:4px}
-/* the names are tabs under the section's headline and lead line */
+/* the section's headline in words, for screen readers and search */
+.phz-h{position:absolute!important;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the lead line speaks for all phases, so it stands above the names; the names are the headline */
+.wrap>.phz-l{max-width:760px}
 .phz-n{grid-column:1/-1;grid-row:1;display:flex;gap:36px}
-.phz-n button{white-space:nowrap;color:#4A5872;font:500 20px/1.4 var(--sg);transition:color .3s}
+.phz-n button{white-space:nowrap;color:#8590A4;font:500 52px/1.12 var(--sg);letter-spacing:-.03em;transition:color .3s}
 .phz-n [aria-selected=true]{color:#172C50}
-.phz-k{position:relative;grid-column:1/-1;height:2px;margin:12px 0 32px}
+.phz-k{position:relative;grid-column:1/-1;height:2px;margin:16px 0 40px}
 .phz-k::before{content:"";position:absolute;inset:1px 0 0;background:var(--ln)}
 .phz-k i{position:absolute;top:0;left:0;width:var(--w,0);height:2px;background:linear-gradient(90deg,#143DB2,#386AF8);transform:translateX(var(--x,0));transition:transform .5s var(--E),width .5s var(--E)}
 /* the four phases share one place, so the tallest sets the height and nothing below ever moves */
@@ -50,4 +53,6 @@
 .phz-ts i:last-child::after{background:#FFC44D}
 .phz-s>p{padding-top:16px;border-top:1px solid var(--ln);font:500 13px/1.4 Inter,Arial,sans-serif;color:#143DB2}
 @media (hover:hover){.phz-n [aria-selected=false]:hover{color:#143DB2}}
+@media (max-width:1180px){.phz-n{gap:24px}
+.phz-n button{font-size:40px}}
 @media (prefers-reduced-motion:reduce){.phz *{transition:none!important}}

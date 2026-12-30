@@ -1,6 +1,6 @@
 /**
- * Studio theme: the phases of an engagement (docs/STYLE.md, "Phases"). The names are tabs under the headline and lead line of the section; the
- * blue line sits under the chosen one. Below: its words on the left, its sample on a white card on the right, both from the same top edge.
+ * Studio theme: the phases of an engagement (docs/STYLE.md, "Phases"). The names themselves are the headline, in large words under the lead line of
+ * the section; the blue line sits under the chosen one. Below: its words on the left, its sample on a white card on the right, both from the same top edge.
  * Every phase keeps the same height, so choosing one never moves the page. A click only: assets/ds/st-phases.js. Styles: assets/ds/st-phases.css. The words and samples come from the page.
  */
 import type { ReactNode } from 'react';
@@ -14,7 +14,7 @@ export default function Phases({ id, label, phases, outputLabel, nextLabel, last
     <div className="phz">
       <div className="phz-n" role="tablist" aria-label={label}>
         {phases.map((p, i) => (
-          <button key={p.name} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={!i} tabIndex={i ? -1 : 0}>{p.name}</button>
+          <button key={p.name} type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={!i} tabIndex={i ? -1 : 0}>{p.name}.</button>
         ))}
       </div>
       <div className="phz-k" aria-hidden="true"><i /></div>

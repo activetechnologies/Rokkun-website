@@ -88,8 +88,8 @@ export const content = {
     },
     method: {
       ourMethod: "Inside Measure",
-      headline: "You see proof on your own data before you put money into AI.",
-      mostAIStrategiesStop: "We test your top use cases first, so you know which to build and which can wait.",
+      headline: "You see the evidence before you fund anything.",
+      mostAIStrategiesStop: "We test your top use cases on your own data before you fund them, so you know which to build and which can wait.",
     },
     offer: {
       whatWeDo: "What we do",
