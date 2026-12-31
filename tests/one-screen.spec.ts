@@ -15,7 +15,7 @@ const screens = [
 /** Main parts of sections that stand on one page: page, section and part. */
 const single = {
   desktop: [
-    ['/about/our-story', '#story', ''], ['/about/our-story', '#people', ''], ['/about/our-story', '#clients', '.cw'], ['/about/how-we-work', '#move', '#mvx'], ['/about/how-we-work', '#ways', '#wcx'], ['/about/how-we-work', '#ways', '#obp'],
+    ['/about/our-story', '#story', ''], ['/about/our-story', '#clients', '.cw'], ['/about/how-we-work', '#move', '#mvx'], ['/about/how-we-work', '#ways', '#wcx'], ['/about/how-we-work', '#ways', '#obp'],
     ['/about/trust-and-security', '#data', '#tsJ'], ['/about/trust-and-security', '#certs', '#tsBoard'], ['/about/life-at-rokkun', '#habits', '.la-hb-r'], ['/about/life-at-rokkun', '#moments', ''], ['/about/life-at-rokkun', '#care', ''],
     ['/contact', '#offices', '.ct-map'], ['/contact', '#offices', '.ct-ofs'], ['/industries', '#industries', '.ig'],
     ['/digital-twins/physical-assets', '#signs', '#dqb'], ['/digital-twins/physical-assets', '#twin', '#t3'], ['/digital-twins/physical-assets', '#uses', '#pbd'], ['/digital-twins/operations', '#see', '.se'],

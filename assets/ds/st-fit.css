@@ -94,12 +94,6 @@ html body #story .as-c:not(#_) .st-b{gap:8px;min-height:52px}
 html body #story .as-c:not(#_) .st-x{grid-column:2}
 html body #story .as-c:not(#_) .as-d{margin-top:0}
 html body #story .as-c:not(#_) .as-r{margin-block:16px 20px}
-html body #people .ap-gr:not(#_){grid-template-columns:minmax(0,1fr);gap:12px;padding-block:24px}
-html body #people .ap-gr:not(#_) .ap-c:has(.ap-ph){flex-direction:row;align-items:center;gap:16px}
-html body #people .ap-gr:not(#_) .ap-cn{aspect-ratio:auto;padding:8px 12px;gap:4px;justify-content:center}
-html body #people .ap-gr:not(#_) .ap-cn span{line-height:1.4}
-html body #people .ap-gr:not(#_) .ap-ph{flex:none;width:112px}
-html body #people .ap-gr:not(#_) .ap-tx{margin:0;padding:0}
 html body #clients .cw:not(#_){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
 html body #clients .cw-r:not(#_){grid-template-columns:minmax(0,1fr);align-content:space-between;gap:20px;padding-block:24px 8px;border-bottom-width:0}
 html body #clients .cw-r:not(#_) .cw-lk{padding-top:12px}
