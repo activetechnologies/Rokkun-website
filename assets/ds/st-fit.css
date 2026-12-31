@@ -94,11 +94,19 @@ html body #story .as-c:not(#_) .st-b{gap:8px;min-height:52px}
 html body #story .as-c:not(#_) .st-x{grid-column:2}
 html body #story .as-c:not(#_) .as-d{margin-top:0}
 html body #story .as-c:not(#_) .as-r{margin-block:16px 20px}
+/* the Catalyst Council stands as a box of the same size as the photos beside it */
+html body #people .ap-cn:not(#_){flex:none;box-sizing:border-box;padding:16px;justify-content:flex-start}
+html body #people .ap-cn:not(#_) span{line-height:1.4}
 html body #clients .cw:not(#_){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
-html body #clients .cw-r:not(#_){grid-template-columns:minmax(0,1fr);align-content:space-between;gap:20px;padding-block:24px 8px;border-bottom-width:0}
+/* both halves share their rows, so the two links and the two sets of logos stand on one line */
+html body #clients .cw-r:not(#_){grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;gap:20px;padding-block:24px 8px;border-bottom-width:0}
 html body #clients .cw-r:not(#_) .cw-lk{padding-top:12px}
 html body #clients .cw-r:not(#_) .cw-c{height:80px}
-html body #clients .cw-in:not(#_){grid-column:1/-1;padding-block:20px}
+/* the industries: one row from edge to edge of the logos above it */
+html body #clients .cw-in:not(#_){grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:baseline;padding-block:20px}
+html body #clients .cw-in:not(#_) ul{justify-content:space-between;align-items:baseline;gap:12px 16px}
+html body #clients .cw-in:not(#_) li{align-items:baseline}
+html body #clients .cw-in:not(#_) li::before{align-self:center}
 html body #move .mvx-t:not(#_){padding-block:16px;gap:8px}
 html body #move .mvx-ph:not(#_){padding-block:20px 16px}
 html body #move .mvx-c:not(#_){padding-block:20px;gap:8px}
@@ -283,6 +291,7 @@ html body #trust .tm-n:not(#_){margin-top:16px;padding-top:12px}
 
 /* narrow computer windows: a smaller picture beside the name of an industry */
 @media (min-width:981px) and (max-width:1199px){
+html body #people .ap-gr:not(#_){grid-template-columns:minmax(0,1fr);gap:16px}
 html body #industries .ic-p:not(#_){width:80px;height:44px}
 html body #industries .ic-b:not(#_)>:is(h3,.ic-w){padding-right:92px}
 }
