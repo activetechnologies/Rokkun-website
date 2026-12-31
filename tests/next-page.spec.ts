@@ -499,11 +499,12 @@ test.describe('the server behind it', () => {
   });
   test('no place is ever called our headquarters, whatever Claude writes; a rule about headquarters stays', async () => {
     const cities = 'We work out of the San Francisco Bay Area, London and Bengaluru.';
-    for (const line of ['No, Rokkun is headquartered in Fremont, California, with offices in London and Bengaluru.', 'Fremont, London and Bengaluru; headquarters is Fremont in the San Francisco Bay Area.', 'Rokkun has no headquarters; offices are in Fremont, London and Bengaluru.', 'Based in Fremont, with offices in London and Bengaluru.']) {
+    for (const line of ['No, Rokkun is headquartered in Fremont, California, with offices in London and Bengaluru.', 'Fremont, London and Bengaluru; headquarters is Fremont in the San Francisco Bay Area.', 'Rokkun has no headquarters; offices are in Fremont, London and Bengaluru.', 'Based in Fremont, with offices in London and Bengaluru.',
+      'In Fremont, London and Bengaluru, with Bengaluru the main base.', 'Yes, Rokkun is based in Bengaluru, India, with offices also in Fremont and London.', 'Fremont, London and Bengaluru, but primarily Bengaluru.', 'Bengaluru is our home base; we also work in London and Fremont.', 'Yes, Rokkun is based in Bengaluru, India.', 'Our main location is Bengaluru.']) {
       from('founded in 2008', line); const { body } = await guide('Is Rokkun headquartered in Bengaluru?');
       expect(body.answer, line).toBe(cities); expect(body.pages.map((p) => p.path), line).toEqual(['/contact#offices']);
     }
-    for (const line of ['Fremont in the San Francisco Bay Area, London and Bengaluru.', 'Saudi Arabia asks foreign firms for a regional headquarters before large government contracts.']) { from('founded in 2008', line); expect((await guide('Where are you based?')).body.answer, line).toBe(line); }
+    for (const line of ['Fremont in the San Francisco Bay Area, London and Bengaluru.', 'Saudi Arabia asks foreign firms for a regional headquarters before large government contracts.', 'Our engineers work in Bengaluru, mostly with your hours.', 'Most roles are based in Bengaluru.', 'Yes, we have an office in London, on City Road.', 'Rokkun works with companies in more than eight countries.']) { from('founded in 2008', line); expect((await guide('Where are you based?')).body.answer, line).toBe(line); }
   });
   test('a guide for one market comes after the general page, and higher for a visitor who is there', async () => {
     claude({});
