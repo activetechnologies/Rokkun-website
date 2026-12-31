@@ -8,14 +8,14 @@ import type { PageContent, Question } from '@/content/types';
 export const content = {
   meta: {
     title: "Life at Rokkun",
-    description: "What it is like to work at Rokkun: an engineering studio in Bengaluru, the habits every team shares, a sample week, research time, mentors and cricket nights.",
+    description: "What it is like to work at Rokkun: our engineering office in Bengaluru, the habits every team shares, a sample week, research time, mentors and cricket nights.",
   },
   sections: {
     top: {
       lifeAtRokkun: "Life at Rokkun",
       curiousEngineers: "Curious engineers,",
       shippingRealAI: "shipping real AI.",
-      aBengaluruStudioWhere: "A Bengaluru studio where engineers research, build and run AI that people use every day.",
+      aBengaluruStudioWhere: "A studio where engineers research, build and run AI that people use every day.",
       seeOpenRoles: "See open roles",
     },
     studio: {

@@ -6,7 +6,7 @@ import type { PageContent } from '../types';
 export const content = {
   meta: {
     title: 'Contact us · Rokkun',
-    description: 'Discuss an AI, software or data project with a Rokkun specialist. Offices in Bengaluru, London and Fremont.',
+    description: 'Discuss an AI, software or data project with a Rokkun specialist, by video or in person in the San Francisco Bay Area, London or Bengaluru.',
   },
   sections: {
     hero: {
@@ -42,9 +42,8 @@ export const content = {
     },
     offices: {
       eyebrow: 'Our offices',
-      title: 'You can meet our team in Bengaluru, London and Fremont.',
-      lead: 'Our headquarters are in Bengaluru, India, and we also have offices in London and in Fremont. From these three we work with clients in more than eight countries worldwide.',
-      hq: 'Headquarters',
+      title: 'You can meet our team in the Bay Area, London and Bengaluru.',
+      lead: 'Choose the city closest to you, or talk to us by video. We work with clients in more than eight countries worldwide.',
       day: 'Day',
       night: 'Night',
       map: 'View on map',
@@ -60,11 +59,11 @@ export const content = {
   },
 } as const satisfies PageContent;
 
-/** Offices. `at` is latitude and longitude for the map. */
+/** Our offices; none is called the headquarters. `at` is latitude and longitude for the map, `phone` shows our number on the card. The first one is open on phones. */
 export const offices = [
-  { id: 'in', short: 'India', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', hq: true, at: [12.9, 77.6] },
-  { id: 'uk', short: 'UK', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', hq: false, at: [51.5, -0.1] },
-  { id: 'us', short: 'US', country: 'United States', city: 'Fremont', lines: ['38803 Altura Street', 'Fremont, CA 94536'], tz: 'America/Los_Angeles', hq: false, at: [37.55, -121.99] },
+  { id: 'in', code: 'IN', short: 'India', country: 'India', city: 'Bengaluru', lines: ['23 Siva Arcade, 2nd floor', 'Above Bank of Baroda, 29th Main', 'BTM 1st Stage, Bengaluru 560068', 'Karnataka'], tz: 'Asia/Kolkata', phone: true, at: [12.9, 77.6] },
+  { id: 'uk', code: 'GB', short: 'UK', country: 'United Kingdom', city: 'London', lines: ['160 City Road', 'London EC1V 2NX'], tz: 'Europe/London', phone: false, at: [51.5, -0.1] },
+  { id: 'us', code: 'US', short: 'US', country: 'Bay Area, United States', city: 'Fremont', lines: ['38803 Altura Street', 'Fremont, CA 94536'], tz: 'America/Los_Angeles', phone: false, at: [37.55, -121.99] },
 ];
 
 /** Careers, partners and investors. `need` opens the form on that choice, so no email address is shown; without it the row opens the open roles.

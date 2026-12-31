@@ -108,6 +108,7 @@ export const guide: GuideContent = {
       type: 'links', id: 'next', chapter: 'Read next', eyebrow: 'Read next', title: 'How we build it, and what to plan for the months afterwards',
       lead: 'If AI goes into your own product, begin with AI engineering. If it is for your staff, set the budget first. If your documents may not leave your servers, start with private AI.',
       items: [
+        { name: 'AI knowledge base for company documents', text: 'Uses by team, access rights, and whether to buy or build.', to: 'guide-ai-knowledge-base-for-company-documents' },
         { name: 'AI engineering', text: 'RAG, fine-tuning, agents and testing for product teams.', to: 'ai-engineering' },
         { name: 'AI development cost in India', text: 'Price ranges, monthly costs and a payback calculator.', to: 'guide-ai-implementation-cost-india' },
         { name: 'Private and sovereign AI', text: 'Models that run where your data has to stay.', to: 'private-and-sovereign-ai' },

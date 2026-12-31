@@ -1,7 +1,9 @@
 /** White papers: the pop-up for each paper, its form, and the paper linked from other pages. */
+import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { papers } from '../src/content/pages/white-papers';
 import { routes } from '../src/config/routes';
+import { realCompany, realName } from '../src/lib/real-company';
 import worker, { type Env } from '../worker/index';
 
 const PAGE = '/insights/white-papers';
@@ -43,9 +45,35 @@ test('every paper is sent as the full version, and the form says so', async ({ p
   expect(labels).toEqual(papers.map(() => 'Email me the full paper'));
 });
 
+test('every paper has the picture for its email', () => {
+  for (const p of papers) expect(existsSync(`public/images/pages/white-papers/${p.id}.jpg`), `make it with tools/images/paper-email.ts: ${p.id}`).toBe(true);
+});
+
+test('name, company and email are all required, each asked for in its own field', async ({ page }) => {
+  await page.goto(`${PAGE}#cost-per-outcome`);
+  const form = page.locator('.wp-d.on form'), said = form.locator('.wp-msg');
+  for (const [field, text, value] of [['name', 'your own name', 'Priya Iyer'], ['company', 'company you work for', 'Acme'], ['email', 'email address', 'priya@example.com']] as const) {
+    await form.locator('button').click();
+    await expect(said).toContainText(text);
+    await expect(form.locator(`[name=${field}]`)).toBeFocused();
+    await expect(form.locator('[aria-invalid=true]')).toHaveCount(1);
+    await form.locator(`[name=${field}]`).fill(value);
+  }
+});
+
+test('junk is refused, and odd but real names are not', () => {
+  for (const n of ['test', 'Test Test', 'asdf', 'asdasd', 'qwerty', 'xxxx', 'sdkfjhg', 'a', '1234', 'n/a', 'me@x.com', 'www.spam.example']) expect(realName(n), n).toBe(false);
+  for (const n of ['Priya Iyer', 'Ng', 'Jo', 'Krzysztof', 'O’Brien', 'José', 'Mary-Ann van der Berg', 'आशा राव', '李娜', 'Bob']) expect(realName(n), n).toBe(true);
+  for (const c of ['test', 'Test company', 'asdfgh', 'none', 'aaaa', '123', 'xyz', 'my company', 'qwe']) expect(realCompany(c, 'a@acme.com'), c).toBe(false);
+  for (const c of ['ITC', 'BMW', 'KPMG', 'HSBC', '7-Eleven', 'P&G', 'ABC Ltd', 'HDFC', 'Test Triangle', 'Testo', 'Booking.com', 'Name.com']) expect(realCompany(c, 'a@acme.com'), c).toBe(true);
+  expect(realCompany('XYZ', 'a@xyz.com')).toBe(true); // its own domain speaks for it
+});
+
 test('the form takes work email addresses only', async ({ page }) => {
   await page.goto(`${PAGE}#cost-per-outcome`);
   const form = page.locator('.wp-d.on form');
+  await form.locator('[name=name]').fill('Priya Iyer');
+  await form.locator('[name=company]').fill('Acme');
   await form.locator('[type=email]').fill('someone@gmail.com');
   await form.locator('button').click();
   await expect(form.locator('.wp-msg')).toContainText('work email');
@@ -58,13 +86,16 @@ test('the form asks the server for this paper, and says what became of it', asyn
   await page.route('**/api/paper', (r) => { asked.push(r.request().postDataJSON()); return r.fulfill({ status, json: answer }); });
   await page.goto(`${PAGE}#cost-per-outcome`);
   const form = page.locator('.wp-d.on form'), said = form.locator('.wp-msg');
+  await form.locator('[name=name]').fill('Priya Iyer');
+  await form.locator('[name=company]').fill('Acme');
   await form.locator('[type=email]').fill('priya@example.com');
   await form.locator('.wp-ck').click();
   const press = () => form.locator('button').click();
   await press();
   await expect(said).toContainText('on its way to priya@example.com');
-  expect(asked).toEqual([{ paper: 'cost-per-outcome', email: 'priya@example.com', updates: true, website: '' }]);
-  for (const [s, a, text] of [[200, { sent: false, preview: true }, 'nothing was sent'], [409, { error: 'not_ready' }, 'not available by email yet'], [502, { error: 'unavailable' }, '98868 73001'], [400, { error: 'work_only' }, 'work email'], [400, { error: 'email_domain' }, 'cannot receive email']] as const) {
+  expect(asked).toEqual([{ paper: 'cost-per-outcome', name: 'Priya Iyer', company: 'Acme', email: 'priya@example.com', updates: true, website: '', visit: null }]);
+  await expect(page.locator('#built-with-ai [name=company]')).toHaveValue('Acme'); // the next paper needs no typing
+  for (const [s, a, text] of [[200, { sent: false, preview: true }, 'nothing was sent'], [409, { error: 'not_ready' }, 'not available by email yet'], [502, { error: 'unavailable' }, '98868 73001'], [400, { error: 'work_only' }, 'work email'], [400, { error: 'name' }, 'your own name'], [400, { error: 'company' }, 'company you work for'], [400, { error: 'email_domain' }, 'cannot receive email']] as const) {
     status = s; answer = a;
     await press();
     await expect(said).toContainText(text);
@@ -85,17 +116,26 @@ test.describe('the server', () => {
   });
   test.afterEach(() => { globalThis.fetch = real; });
   const post = (body: object, env: Partial<Env> = { DESKMATE_URL: 'https://deskmate.test', DESKMATE_KEY: 'shared-key', SITE_ENV: 'staging' }) => {
-    const s = JSON.stringify({ paper: 'built-with-ai', email: 'priya@example.com', updates: true, ...body });
-    return worker.fetch(new Request('https://site.test/api/paper', { method: 'POST', body: s, headers: { Origin: 'https://site.test', 'Content-Length': String(s.length) } }), env as Env);
+    const s = JSON.stringify({ paper: 'built-with-ai', name: 'Priya Iyer', company: 'Acme', email: 'priya@example.com', updates: true, ...body });
+    return worker.fetch(new Request('https://site.test/api/paper', { method: 'POST', body: s, headers: { Origin: 'https://site.test', 'Content-Length': String(s.length), 'X-Visitor-Place': encodeURIComponent(JSON.stringify({ country: 'IN', region: 'Maharashtra', city: 'Pune', zone: 'Asia/Kolkata' })) } }), env as Env);
   };
 
   test('asks Deskmate for the paper from our own list', async () => {
     const r = await post({ file: 'Secret.pdf', title: 'Mine' });
     expect(await r.json()).toEqual({ sent: true });
-    expect(calls).toEqual([{ url: 'https://deskmate.test/api/website/paper', body: { file: 'Rokkun_White-Paper_Built-with-AI-Built-for-AI_Full.pdf', title: 'Built with AI, Built for AI', email: 'priya@example.com', updates: true } }]);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe('https://deskmate.test/api/website/paper');
+    const p = papers.find((x) => x.id === 'built-with-ai')!;
+    expect(calls[0].body).toMatchObject({ file: 'Rokkun_White-Paper_Built-with-AI-Built-for-AI_Full.pdf', title: 'Built with AI, Built for AI', email: 'priya@example.com', updates: true,
+      name: 'Priya Iyer', company: 'Acme', location: 'Pune, Maharashtra, India', short: p.short, topics: p.topics, picture: 'https://site.test/images/pages/white-papers/built-with-ai.jpg' });
+    expect(JSON.stringify(calls[0].body)).not.toMatch(/"ip"/i);
+  });
+  test('the live page before the release, which asks for the address only, still gets its paper', async () => {
+    expect((await post({ name: undefined, company: undefined })).status).toBe(200);
+    expect(Object.keys(calls[0].body).sort()).toEqual(['email', 'file', 'title', 'updates']);
   });
   test('refuses personal addresses, dead domains, unknown papers and bots', async () => {
-    for (const [body, error] of [[{ email: 'someone@gmail.com' }, 'work_only'], [{ email: 'a@nowhere.test' }, 'email_domain'], [{ paper: 'made-up' }, 'invalid'], [{ email: 'a@b.co, c@d.co' }, 'invalid']] as const) {
+    for (const [body, error] of [[{ email: 'someone@gmail.com' }, 'work_only'], [{ email: 'a@nowhere.test' }, 'email_domain'], [{ paper: 'made-up' }, 'invalid'], [{ name: 'asdf' }, 'name'], [{ name: '' }, 'name'], [{ company: 'test' }, 'company'], [{ company: undefined }, 'company'], [{ email: 'a@b.co, c@d.co' }, 'invalid']] as const) {
       const r = await post(body);
       expect(r.status).toBe(400);
       expect((await r.json()).error).toBe(error);

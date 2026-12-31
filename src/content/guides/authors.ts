@@ -15,6 +15,7 @@ export const authorOf: Record<string, Author> = {
   'guide-ai-implementation-cost-india': akshay,
   'guide-ai-consulting-australia': akshay,
   'guide-ai-consultancy-uk': akshay,
+  'guide-ai-companies-bangalore': akshay,
   'guide-ai-consulting-uae-saudi-arabia-oman': akshay,
   'guide-digital-twin-uk-manufacturers': akshay,
   'guide-ai-pilots-to-production': akshay,
@@ -27,6 +28,7 @@ export const authorOf: Record<string, Author> = {
   'guide-ai-in-manufacturing': sreeraj,
   'guide-rag-vs-fine-tuning': sreeraj,
   'guide-ai-for-existing-cctv-cameras': sreeraj,
+  'guide-ai-knowledge-base-for-company-documents': sreeraj,
   'guide-forward-deployed-engineer': sreeraj,
 };
 

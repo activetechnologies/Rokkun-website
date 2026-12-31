@@ -4,7 +4,7 @@ import type { GuideContent } from './types';
 export const guide: GuideContent = {
   meta: {
     title: 'Digital twin company in India, UAE and Saudi Arabia | Rokkun',
-    description: 'Rokkun is a digital twin company in Bengaluru, India. We build twins and predictive maintenance for manufacturers in India, the UAE and Saudi Arabia.',
+    description: 'Digital twins and predictive maintenance for manufacturers in India, the UAE and Saudi Arabia, built by engineers in Bengaluru, starting with one machine.',
   },
   need: 'Digital twin',
   hero: {
@@ -12,7 +12,7 @@ export const guide: GuideContent = {
     title: 'Digital twin company in India',
     lead: 'We are engineers in Bengaluru who build digital twins of machines, lines and business operations. We start with one machine or one process, prove the twin on your past records, and grow from there. We also take on projects in the UAE and Saudi Arabia.',
     button: 'Discuss a first twin',
-    facts: ['Bengaluru, India', 'ISO 9001 and ISO 27001 certified', 'First twin of one machine from ₹15 lakh'],
+    facts: ['Engineering since 2008', 'ISO 9001 and ISO 27001 certified', 'First twin of one machine from ₹15 lakh'],
   },
   blocks: [
     {

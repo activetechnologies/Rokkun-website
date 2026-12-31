@@ -95,6 +95,7 @@ Only positions are animated, because a phone that is opening its keyboard stutte
 or it keeps its `mobile/` or single layout and one shared layer shortens it: `ds/st-fold.css` and `ds/st-fold.js`, words in `src/content/site/fold.ts`, tested in `tests/fold-phone.spec.ts`. That script moves the page's own parts, never copies them; a new section is added in its list "where each one stands".
 The homepage: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js`, and the phone part of the case studies in `12-page.js`.
 
+- *A choice takes the room it needs:* `ds/st-room.js`, on every page. It sees a click by itself; a script that changes a panel after a swipe calls `RK.room(by)` first. On the MOVE pages a `Deck` with the class `fit` does this, every other `Deck` keeps one height.
 - *Bars:* `Dock` (the end of `ds/st-fold.css`; on the MOVE pages `ds/st-phone.css`), `TouchBar.tsx` (Get in touch alone), `QuietTouch.tsx` (homepage).
 - *Next page:* `ds/st-next.js`, order in `src/config/next-page.ts`. Our AI in its drawer: `ds/st-next-ai.js`, its light `ds/st-next-light.js`. The glow is made of shadows and gradients, never of a blur filter, which Safari cuts off at a hard edge. Pages for a topic: `src/content/site/find-page.ts`.
   `npx tsx tools/checks/ask-guide.ts <address>` asks a running site about 150 questions and counts the right answers; run it after every change of that list or of the prompt. How it works: `docs/superpowers/specs/2026-12-27-ai-search-design.md`.
@@ -103,6 +104,7 @@ The homepage: `css/pages/homepage/13-phone.css`, `js/pages/homepage/18-phone.js`
   because an iPhone stops every other movement while the page is busy. The new places are set at once, then everything glides there. On a computer, a new accordion is added to the list `WIDE` in that file; tabs and steps beside a picture are not accordions.
 - *Drawers:* the arrow up and the top edge are in `ds/st-drawer.css`.
 - *Taps:* `ds/st-tap.css`, also the empty layer that makes a small thing easy to tap. Write hover styles as always: `tools/build/touch.ts` keeps every `:hover` and `:active` rule for devices with a pointer when the site is built.
+- *The blue ring of the keyboard:* `html.by-mouse` (`js/site/site.js`, `ds/st-tap.css`) keeps it away after a click until Tab or an arrow key moves on.
 - *Sideways movement and zoom:* `ds/st-lock.css` on every page; bars hide with `html.zoomed` (`js/site/site.js`).
 
 **What an iPhone needs.**

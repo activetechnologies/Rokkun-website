@@ -29,7 +29,7 @@ beside it. Write no history, no date and no name: Git keeps that. How a file wor
 5. **Two typefaces.** Space Grotesk 500 for headlines and names, Inter for everything read as a sentence. Only the sizes in the table under "Type".
 6. **A dashed line starts every section**, and there are 96px above and below it, 64px on phones and tablets.
 7. **The headline first, the lead line under it** on the same left edge. Words left, graphic right.
-8. **Tabs change on a click only.** On a computer nothing on the page moves when one is chosen; on phones and tablets a choice takes the room it needs.
+8. **Tabs change on a click only** (one exception: the case studies of the inner pages on a computer). On a computer nothing on the page moves when one is chosen; on phones and tablets a choice takes the room it needs.
 9. **What can be used answers to the pointer in one way; what is only read stays still.** On a phone, what does nothing shows nothing.
 10. **Every rule holds in both themes and on every screen**: light and dark, computer, tablet and phone.
 
@@ -47,7 +47,7 @@ Never bring these back, not even as an option to choose from.
 | Guides page | a grid of small charts and figures, one per guide, with a text link "Read the guide" that gets lost between them |
 | Page numbers | bare figures under a thin line, with Previous and Next far away at the edges |
 | Layout | the lead line beside the headline (the homepage has three exceptions, see "Lead lines"), a headline across the top of a graphic, an empty left column, large outlined numbers, a bento whose boxes with pictures are pressed into narrow columns to fit one screen |
-| Movement | tabs that change by themselves or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
+| Movement | tabs that change by themselves (one exception: the case studies of the inner pages on a computer, see "Hover and motion") or on scroll, a scene that holds the scroll, How it runs as a wave or in many colours |
 | Next step | bars, 3D scenes or line drawings behind the card, extra links in it, long words: a headline of two lines, one sentence and a short note are enough |
 | Menu | a tint, an arrow or a line on top on hover, icons, a preview panel, a separate "All industries" item |
 | Phones | a row of cards that runs off the screen, except the shared swipe cards; tablet or desktop parts made narrow; a closing next step section where the bar or the homepage's button has Get in touch |
@@ -67,7 +67,7 @@ A graphic is there only when it explains something better than words.
 | Button | 32px under the lead line, on every screen. Lists (White papers, Guides) and legal pages have none |
 | Height | exactly one screen on service, industry and About pages, on phones too (`100svh`). Lists, guides, case studies and legal pages start with their content |
 | Dark theme | flat `#162F7A`, turning to `#1B3C9C` |
-| Homepage | the one exception: deep ribbed blue with white words and a white button. Its height is the screen with the browser's bars folded away (`100lvh`), so the next section never shows under it, also after the phone is turned; the words stay above the bars |
+| Homepage | the one exception: deep ribbed blue with white words and a white button. Its height is the screen with the browser's bars folded away (`100lvh`), so the next section never shows under it, also after the phone is turned; the words stay above the bars. No line under the headline, only open space, which follows the height of the window. On a computer 24 to 48px from the headline to the lead line and 28 to 56px from there to the button (37 and 51px in a window 900px high); on phones and tablets 32 to 56px and 28px; on a phone held sideways 28 and 22px |
 
 The colour of the browser's bar follows the banner while it is at the top (`ds/st-dark.js`). `tests/standards.spec.ts` checks the banner of every page.
 
@@ -205,6 +205,7 @@ Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500
 - **What is only read stays still:** small rows inside a graphic, a sample or a panel ("We deliver", a bill, a check list), chips, sentences, figures and headlines.
 - Only a link is clickable, not the block around it. The exceptions are the white paper panel and the cards of the case studies and the use cases. Links open in the same window.
 - **Choosing never moves the page on a computer:** everything that opens in one place has the height of the tallest. On phones and tablets a choice takes only the room it needs, see "Every other page on phones". Tabs, phases and choices change on a click or the arrow keys, never by scrolling and never by themselves.
+- **The one exception, the case studies of the inner pages on a computer:** they move on by themselves every 8 seconds while they are in view, and the blue line fills as a clock. They wait while the pointer is on them and stop for good once the visitor picks a story. For people who ask for less motion they stand still.
 - **No scene holds the scroll,** on any screen.
 - Samples play once when they are opened: a list sorts itself, bars grow, figures come in row by row.
 - Curve `cubic-bezier(.22,1,.36,1)`; hovers .3s, lines .5s, entrances .85s. Accordions have a softer curve of their own, see "Accordions, drawers and taps". Movement starts after the page has loaded.
@@ -245,7 +246,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Tabs of every kind:** names in Space Grotesk 500, 20px, `#4A5872` until chosen, then navy. The first is open. A tab row on top of a panel is only for What we do.
 - **What we do (`StudioTabs.tsx`; on the startup pages `StartupOffer.tsx`):** a row of joined tabs over one white panel on the sky gradient. The open tab has a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to edge, or a list of names on near-white, one open at a time. On phones and tablets the tabs become rows that open; on the MOVE pages three sheets.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
-- **Phases (`Phases.tsx`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), with the blue line under the chosen one, exactly as wide as the name. Below: a title, one sentence, "You get" and the next step on the left; one white sample on the right. The sample slides in and plays once. On phones it stands below the words.
+- **Phases (`Phases.tsx`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), in 52px, with the blue line under the chosen one, exactly as wide as the name. The lead line speaks for all of them, so it stands above the names, never below. Below: a title in 36px, one sentence, "You get" and the button for the next step on the left; one white sample card on the right. Both start at the same height, all samples are equally tall, and nothing blue stands behind the card. The sample slides in and plays once. On phones it stands below the words.
 - **Steps (How it runs, `HowWeWork.tsx`):** one straight 2px line on top that draws from left to right, `#B7CCFF` to `#386AF8` to `#143DB2`, and white columns with hairlines between them. On phones one step at a time, with a button that names the next.
 - **Picker (`Picker.tsx`):** one short answer for each of three to five short names, such as what the CEO, CFO, CMO, CTO and COO each get; anything longer is Phases or rows. The answer stands on a `#EAF0FF` panel: a 13px label, then one sentence of about ten words in 24px (20 on phones). The choices are joined in one row under it, on white with hairlines, in 20px (16 on phones). The chosen one is solid button blue with white words, and the blue slides from one to the next.
 - **A filter row** (Trust and security): the question, the choices and the result are one line, so all are 16px Inter; the question in navy 500, the result in 400.
@@ -308,7 +309,7 @@ These rules hold for every new page, and for a page when it is changed.
 6. **Forms forgive.** They accept spaces and any way of writing a phone number, say how to fix a mistake, and keep what was typed until it is sent, in the visitor's own tab only.
 7. **A good ending.** After sending, the visitor reads what happens next, by when, and gets one useful page to read. We reply within 1 business day; the words are in `src/content/pages/contact.ts`.
 8. **One action, one name.** The contact button in banners and sections is "Discuss your project" on every page. In the header and in the bar at the bottom of phones it is "Get in touch".
-9. **Readable for everyone.** Text has a contrast of at least 4.5 to 1 in both themes, also text that waits for its turn. The item chosen with the keyboard has a visible blue outline. `tests/a11y.spec.ts` measures it.
+9. **Readable for everyone.** Text has a contrast of at least 4.5 to 1 in both themes, also text that waits for its turn. The item chosen with the keyboard has a visible blue outline; after a click there is none. `tests/a11y.spec.ts` measures it.
 
 ## Dark theme
 
@@ -413,7 +414,8 @@ The four pages have one layout for phones and upright tablets, after the homepag
 - **One card leads a section.** Comparisons and notes under it stand in a row or a drawer, and Rokkun ONICX™ is a small picture that opens the full stack.
 - **A graphic follows its choice:** the same parts change where they stand (the 40 cases, the review map, who runs what, one or twenty use cases). It is never a new picture.
 - **What we do:** three sheets on top of each other, one open: the question, the answer, and what the client gets, the tools and the sample in one drawer.
-- **The page holds still, on these four pages only:** all bodies of a card share one height. Only a row that opens makes room.
+- **Choices of one height share it, others take the room they need.** Where the choices of a card are about equally tall, all share one height and the page holds still. Where they differ, as in the phases of AI strategy, each is only as tall as its own words, as on every other page, and never stands over an empty space.
+- **The words first, then the sample.** A tab says what it means, then "You get", then its sample, then the button. A sample explains itself: a title in plain words, a figure beside every bar, no jargon such as "LLM", and one example that runs through all tabs of the section. The example stays in the samples; the sentences beside them name no use case and no number.
 - **Motion:** headlines come word by word, cards rise once, figures count up; the banner follows the finger.
 
 ## Accordions, drawers and taps

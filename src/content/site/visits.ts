@@ -7,11 +7,11 @@ export const visits = {
   /** The web stream "rokkun.io website" in Google Analytics, account TechActive. Only the live site uses it. Not a secret. */
   measurementId: 'G-T7LW13DEK3',
   title: 'May we remember your visit?',
-  text: 'Google Analytics cookies count visits. A note in your browser keeps the pages you read. We see it only if you send us an enquiry, and then also when you come back.',
+  text: 'Google Analytics cookies count visits. A note in your browser keeps the pages you read. We see it only if you send us an enquiry or ask for a white paper, and then also when you come back.',
   policy: 'Read the privacy policy',
   /** Opens the two choices one by one. A yes has to be possible for each purpose alone. */
   choose: 'Choose',
-  choices: { count: 'Count my visits with Google Analytics', note: 'Keep a note of my visits for my enquiry' },
+  choices: { count: 'Count my visits with Google Analytics', note: 'Keep a note of my visits for my enquiry or white paper request' },
   save: 'Save',
   no: 'Decline',
   yes: 'Accept',

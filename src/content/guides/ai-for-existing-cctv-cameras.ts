@@ -145,6 +145,7 @@ export const guide: GuideContent = {
         { name: 'Factories', text: 'Inspection, assembly steps, loading and safety.', to: 'industry-manufacturing#use-cases' },
         { name: 'AI consulting in the UAE, Saudi Arabia and Oman', text: 'Project prices in dirhams, and where your data may go.', to: 'guide-ai-consulting-uae-saudi-arabia-oman' },
         { name: 'AI consulting in Australia', text: 'Project prices in Australian dollars.', to: 'guide-ai-consulting-australia' },
+        { name: 'White paper: camera AI that people act on', text: 'For factories: alerts, who may stop the machine, and what fewer defects are worth.', to: 'white-papers#camera-ai' },
         { name: 'Case study: camera AI on moulding presses', text: 'Defective parts fell from 15% to 11% within six months.', to: 'case-press-monitoring' },
       ],
     },

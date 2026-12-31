@@ -103,6 +103,7 @@ html .pk-m .names .pk-cap{white-space:nowrap;letter-spacing:-.01em}
 html .pk-m .names .ph-sm>:is(ul,ol){margin-top:4px}
 html .pk-m .names .ph-sm>ul>li{min-height:28px}
 html .pk-m .names .ph-sm>.op>li{grid-template-columns:auto 54px minmax(0,1fr);gap:0 8px}
+html .pk-m .names .ph-sm.end>.op>li{grid-template-columns:auto 92px minmax(0,1fr)}
 html .pk-m .names .ph-sm>.op>li>:first-child{width:7em;white-space:nowrap}
 html .pk-m .names .ph-sm .rk>li>i{width:36%}
 html .pk-m .names .ph-sm>p{padding-top:6px}
@@ -238,10 +239,11 @@ html .pk-m .pk-p>.pk-dk.rows .pk-p{padding:16px 20px}
 /* go live: the forty cases beside the words */
 html .pk-m .ph-go{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 html .pk-m .ph-go>.pk-ts{grid-column:1/-1}
-html .pk-m .ph-40{align-content:center;padding:20px;background:var(--near)}
+html .pk-m .ph-gd{grid-area:2/1;display:flex;flex-direction:column;justify-content:center;padding:14px 20px;border:0;border-right:1px solid var(--ln)}
+html .pk-m .ph-go>.pk-ps{grid-area:2/2}
+html .pk-m .ph-gd :is(.pk-cap,.ph-ky){font-size:12px}
+html .pk-m .ph-40{gap:4px;margin:10px 0}
 html .pk-m .ph-go .pk-p{display:flex;padding:12px 20px 10px}
-html .pk-m .ph-go .ph-ky{display:flex;flex-wrap:wrap;gap:2px 16px;min-height:38px;font-size:12px}
-html .pk-m .ph-go .ph-ky+h3{margin-top:4px}
 html .pk-m .ph-go h3+p{margin-top:4px;font-size:14px}
 html .pk-m .ph-go .ph-2{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 12px;margin-top:8px;padding-top:8px;font-size:13px;line-height:1.4}
 html .pk-m .ph-go .ph-2>p{margin:0}
@@ -383,9 +385,8 @@ html .pk-m .ph-lp h3{font-size:15px}
 html .pk-m .ph-lp h3+p{font-size:12px}
 html .pk-m .ph-go .pk-p{padding:8px 16px}
 html .pk-m .ph-go .ph-2{margin-top:6px;padding-top:6px}
-html .pk-m .ph-go .ph-ky{min-height:36px}
 html .pk-m .ph-go h3{font-size:18px}
-html .pk-m .ph-40{padding:14px}
+html .pk-m .ph-gd{padding:10px 14px}
 html .pk-m .ph-who>.pk-ps .pk-p>p{font-size:14px;line-height:1.45}
 html .pk-m .ph-rm6 figure{gap:0 20px;padding-inline:16px}
 html .pk-m .ph-rm6 li{column-gap:8px}

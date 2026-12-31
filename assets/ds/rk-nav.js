@@ -52,7 +52,7 @@ ins:`<div class="zA up" style="--u:0">${gh('Industries')}<div class="c4">${D.ind
 abt:`<div class="zA c3 up" style="--u:0">
   <div>${gh('Company')}${D.co.map(r=>it(r)).join('')}</div>
   <div>${gh('People')}${D.ppl.map(r=>it(r)).join('')}</div>
-  <div><span class="gh">Rokkun</span><div style="padding:8px 10px 0"><div class="big">2008</div><p style="margin:10px 0 0;font-size:14px;color:var(--body)">Applied AI engineering for growing enterprises, since 2008.</p><div class="fx"><i>ISO 27001</i><i>ISO 9001</i><i>Bengaluru studio</i></div></div></div>
+  <div><span class="gh">Rokkun</span><div style="padding:8px 10px 0"><div class="big">2008</div><p style="margin:10px 0 0;font-size:14px;color:var(--body)">Applied AI engineering for growing enterprises, since 2008.</p><div class="fx"><i>ISO 27001</i><i>ISO 9001</i><i>Bay Area, London, Bengaluru</i></div></div></div>
  </div>`};
 const nv=$('nv'),dd=$('dd'),ddc=$('ddc'),pill=$('pill'),cur=$('cur'),hd=$('hd');
 nv.insertAdjacentHTML('beforeend',S.map(s=>`<button class="tr" data-m="${s.id}" aria-expanded="false" aria-controls="dd">${s.t}${CH}</button>`).join(''));
@@ -112,7 +112,7 @@ const shl=$('shl'),shr=$('shr'),sh=$('sh'),mb=$('mb'),ph=$('ph');
 const SEG=['#F2C894,#A5CDC1','#A5CDC1,#7FD0D8 50%,#67AEE3','#67AEE3,#386AF8'];
 const mgroup=g=>g.num?`<div class="sg"><span class="gh">${g.h}</span><div class="vp">${g.it.map((r,i)=>`<a class="vs" href="${r[4]}" style="--seg:linear-gradient(180deg,${SEG[i]||SEG[2]});--vd:${.15+i*.12}s"><span class="vn">0${i+1}</span><span><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span></span>${AR}</a>`).join('')}</div>${g.solo.map(r=>`<a class="msv" href="${r[4]}"><span class="it-t">${r[0]}</span><span class="it-q">${r[1]}</span>${go('Explore private and sovereign AI')}</a>`).join('')}</div>`
  :`<div class="sg">${gh(g.h)}<div${g.two?' class="m2"':''}>${g.it.map((r,i)=>g.feat&&!i?cf(r):it(r)).join('')}</div></div>`;
-const MX={abt:`<div class="sg"><span class="gh">Rokkun</span><div class="mx"><div class="big">2008</div><small>Applied AI engineering for growing enterprises, since 2008.</small><div class="fx"><i>ISO 27001</i><i>ISO 9001</i><i>Bengaluru studio</i></div></div></div>`};
+const MX={abt:`<div class="sg"><span class="gh">Rokkun</span><div class="mx"><div class="big">2008</div><small>Applied AI engineering for growing enterprises, since 2008.</small><div class="fx"><i>ISO 27001</i><i>ISO 9001</i><i>Bay Area, London, Bengaluru</i></div></div></div>`};
 const body=s=>{const n=MX[s.id]?s.g.length:1,A=s.g.slice(0,n).map(mgroup).join(''),
  B=s.g.slice(n).map(mgroup).join('')+(MX[s.id]||'');
  return `<div class="mz"><div class="mc">${A}</div></div><div class="mz g"><div class="mc">${B}</div></div>`};

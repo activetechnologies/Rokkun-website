@@ -28,7 +28,11 @@ type Look = Awaited<ReturnType<typeof look>>;
 /** One line or less was asked for (Akshay, 27 Dec 2026); this is the most a phone shows in three. */
 const SENT = 8, LINE = 130;
 const { people } = story.sections;
-const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.teamSize.value} engineers and project managers. ${people.founderAndChiefExecutive}: ${people.akshayAgarwal}. Offices: Bengaluru, India (headquarters), London, United Kingdom, and Fremont, California, United States. Phone ${company.phoneDisplay}.`;
+const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.teamSize.value} engineers and project managers. ${people.founderAndChiefExecutive}: ${people.akshayAgarwal}. Offices: Fremont in the San Francisco Bay Area, United States; London, United Kingdom; and Bengaluru, India (none is called the headquarters). Phone ${company.phoneDisplay}.`;
+
+/** We never call one place our headquarters (Akshay, 30 Dec 2026), but Claude at times picks one of the three. A line that does so gives way to this one. */
+const PLACES = 'We work out of the San Francisco Bay Area, London and Bengaluru.';
+const picksOnePlace = (said: string) => /\b(headquarter\w*|hq|(head|main) office|with (other )?offices in)\b/i.test(said) && /\b(rokkun|we|our|fremont|bay area|london|bengaluru|bangalore)\b/i.test(said);
 
 /** What we charge, in the visitor's currency. A question about money brings it to Claude, as a section of the page that explains it. */
 const MONEY = `${COST}|pay|paid|billing|billed|bills?|invoices?|retainers?|hourly|per hour|an hour|minimum|smallest|small project|day rate`;
@@ -116,6 +120,7 @@ export async function answer(text: string, env: Env, country: string, check = fa
   // nothing answers it, and Deskmate has kept it for a person: only a page that is about it, else Get in touch. "Who are you" has no word of its own to doubt our list by
   if (o.gap === true) return { ai: true, ...told, answer: '', pages: cards(question && words(text).length ? from : [...picked, ...from], question ? 1 : 4) };
   if (away) return { ai: true, ...told, answer: '', pages: [] };
+  if (sound && picksOnePlace(said)) return { ai: true, ...told, answer: PLACES, pages: cards([{ id: 'contact', at: 'offices' }], 1) };
   // a question leads to the one page that answers it; a topic to every page that fits (Akshay, 27 Dec 2026)
   return { ai: true, ...told, answer: sound ? said : '', pages: question ? cards(sound ? [...from, ...picked] : [...picked, ...from], 1) : cards([...picked, ...from], 4) };
 }

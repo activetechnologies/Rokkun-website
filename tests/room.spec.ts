@@ -1,6 +1,6 @@
 /**
  * Phones and upright tablets: a choice takes the room it needs (docs/STYLE.md, "Every other page on phones").
- * No choice leaves an empty space at the end of its section or card, and what was tapped stays under the finger. Behaviour: assets/ds/st-fold.js.
+ * No choice leaves an empty space at the end of its section or card, and what was tapped stays under the finger. Behaviour: assets/ds/st-room.js.
  */
 import { expect, test } from '@playwright/test';
 import { pages } from './pages';
