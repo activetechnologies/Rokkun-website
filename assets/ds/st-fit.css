@@ -102,9 +102,9 @@ html body #clients .cw:not(#_){display:grid;grid-template-columns:repeat(2,minma
 html body #clients .cw-r:not(#_){grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;gap:20px;padding-block:24px 8px;border-bottom-width:0}
 html body #clients .cw-r:not(#_) .cw-lk{padding-top:12px}
 html body #clients .cw-r:not(#_) .cw-c{height:80px}
-/* the industries: one row from edge to edge of the logos above it */
-html body #clients .cw-in:not(#_){grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:baseline;padding-block:20px}
-html body #clients .cw-in:not(#_) ul{justify-content:space-between;align-items:baseline;gap:12px 16px}
+/* the industries: one row, the names close together right after their label */
+html body #clients .cw-in:not(#_){grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:baseline;padding-block:20px}
+html body #clients .cw-in:not(#_) ul{align-items:baseline;gap:12px 24px}
 html body #clients .cw-in:not(#_) li{align-items:baseline}
 html body #clients .cw-in:not(#_) li::before{align-self:center}
 html body #move .mvx-t:not(#_){padding-block:16px;gap:8px}
