@@ -47,7 +47,7 @@ export const content = {
       measureTheOutcome: "Measure the outcome",
       o: "O",
       stage02Readiness: "02 · Prepare your data and systems",
-      organiseYourDataAnd: "Organise your data and systems",
+      organiseYourDataAnd: "Organise your data",
       v: "V",
       stage03PutAI: "03 · Put AI to work",
       validateOnRealWork: "Validate on real work",

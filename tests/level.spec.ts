@@ -42,3 +42,12 @@ test('a name in a column stays on the edge of its words under the pointer', asyn
     expect((await e.boundingBox())!.x, column).toBeCloseTo(before, 0);
   }
 });
+
+test('the four tabs of Rokkun MOVE take one line each: label and name', async ({ page }) => {
+  for (const width of [1440, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/about/how-we-work');
+    const lines = await page.locator('.mvx-t :is(small, b)').evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))));
+    expect(lines, `${width}px`).toEqual(Array(8).fill(1));
+  }
+});
