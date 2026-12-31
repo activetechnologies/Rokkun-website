@@ -28,7 +28,7 @@ export default function Trust() {
             <span className="zs-r" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="56" className="o" />
-                <circle cx="60" cy="60" r="47" className="i" />
+                <circle cx="60" cy="60" r="50" className="i" />
               </svg>
             </span>
             <span className="zs-t">
@@ -46,7 +46,7 @@ export default function Trust() {
             <span className="zs-r" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="56" className="o" />
-                <circle cx="60" cy="60" r="47" className="i" />
+                <circle cx="60" cy="60" r="50" className="i" />
               </svg>
             </span>
             <span className="zs-t">
@@ -64,7 +64,7 @@ export default function Trust() {
             <span className="zs-r" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="56" className="o" />
-                <circle cx="60" cy="60" r="47" className="i" />
+                <circle cx="60" cy="60" r="50" className="i" />
               </svg>
             </span>
             <span className="zs-t">
@@ -82,7 +82,7 @@ export default function Trust() {
             <span className="zs-r" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="56" className="o" />
-                <circle cx="60" cy="60" r="47" className="i" />
+                <circle cx="60" cy="60" r="50" className="i" />
               </svg>
             </span>
             <span className="zs-t">
@@ -100,7 +100,7 @@ export default function Trust() {
             <span className="zs-r" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="56" className="o" />
-                <circle cx="60" cy="60" r="47" className="i" />
+                <circle cx="60" cy="60" r="50" className="i" />
               </svg>
             </span>
             <span className="zs-t">
@@ -118,7 +118,7 @@ export default function Trust() {
             <span className="zs-r" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="56" className="o" />
-                <circle cx="60" cy="60" r="47" className="i" />
+                <circle cx="60" cy="60" r="50" className="i" />
               </svg>
             </span>
             <span className="zs-t">
@@ -136,7 +136,7 @@ export default function Trust() {
             <span className="zs-r" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="56" className="o" />
-                <circle cx="60" cy="60" r="47" className="i" />
+                <circle cx="60" cy="60" r="50" className="i" />
               </svg>
             </span>
             <span className="zs-t">
@@ -154,7 +154,7 @@ export default function Trust() {
             <span className="zs-r" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="56" className="o" />
-                <circle cx="60" cy="60" r="47" className="i" />
+                <circle cx="60" cy="60" r="50" className="i" />
               </svg>
             </span>
             <span className="zs-t">
