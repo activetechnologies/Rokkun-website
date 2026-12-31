@@ -137,7 +137,8 @@ Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500
 | Large item: the open panel, the white paper, the next step, the next story, a figure or an answer with words in a guide | 36 | 32 | 28 |
 | Medium item: a step or a case on the homepage, the open step on the MOVE pages | 28 | 26 | 26 |
 | **Names** | | | |
-| A name in a row of three or four columns, on a card, in the steps of how we work; a closing line under a section | 24 | 22 | 22 |
+| A name in columns, on a card, in the steps of how we work (on the homepage 24 on a computer) | 20 | 22 | 22 |
+| The name on an open panel, or beside the picture of a case study; a closing line under a section | 24 | 22 | 22 |
 | A name in five narrow columns, or on a card with its own picture | 20 | 20 | 20 |
 | A tab, or a name in a list you pick from | 20 | 16 to 20 | 16 to 20 |
 | A question in the questions and answers | 20 | 17 | 17 |
@@ -197,7 +198,8 @@ Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500
 | Text link | a blue line draws under the words from the left, the arrow moves 4px. When the link takes two lines, the arrow follows the last word, never alone at the right |
 | Fact, logo, table cell, box | pale sky `#F1F6FF` and a 2px blue line drawn along the top, over the full width |
 | White card | the shadow deepens; the card stays where it is |
-| Name in a list, row or cell | turns `#143DB2` and slides 6px to the right |
+| Name in a list or row, alone on its line | turns `#143DB2` and slides 6px to the right |
+| Name with other words above or under it, such as in a column, a card or a tab | turns `#143DB2` and stays where it is, on the left edge of its words |
 | A step on a line (a square with a number and a name) | its square turns pale blue with a blue edge and the name turns blue; no tint around them |
 | A row of plain text, such as a numbered list | the tint only, no line |
 
@@ -229,6 +231,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 - **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, then a figure, list or link if there is one. The right column holds the graphic. Two equal columns 64px apart (10 to 13 for a wide table); the shorter column is centred on the taller one. The headline never runs above the graphic, because that leaves the left column empty. A list you pick from belongs to the left column too, never to a narrow one of 360 to 400px.
 - **Words stay with the words they belong to.** "You get", "Built with", a result, a figure or a link stands in the same column as its text, directly under it, not at the bottom of the column. The column of a graphic holds the graphic and its own caption, nothing else. When a section is too tall, tighten the space or shorten the words; never move words under the graphic. On phones the words come first and the graphic after them.
 - **Nothing runs over anything else, also while the page is scrolled.** A headline that stays in view stops where its own column ends. Between a headline and what follows it are at least 28px, and no part of a section may be missing or stand outside it. `tests/belongs.spec.ts` checks this and the rule above on every page.
+- **Columns side by side stand level:** number, name, sentence, line and link start at the same height in every column, also when one name or link takes two lines, and every column has the same space at its left. `ds/st-level.css` does it; add a new row of columns there. `tests/level.spec.ts` checks it.
 - **Behind a graphic:** no colour. Every graphic stands on one white card with the line and shadow under "Shape and depth", 32px inside. Groups inside it, and the sample beside a list, use the near-white `#F7F8FB`. Blue stays for the one thing that matters: the active block, the ticks, the thin line. A picture that fills its own sample screen stands on the pale sky `#F1F5FF` to `#C3D5FF`, never on solid blue. It never looks like an app: no title bar, tabs, boxed or selected rows, or checkboxes, because visitors click them.
   - *The one exception, `/insights/case-studies` only:* each project's picture stands on a flat colour that belongs to its sector: `#D5E1FE`, `#D9F0DC`, `#FBE1BD` or `#CDEDF0`; in dark
     `#24489A`, `#155463`, `#4A6BB8` and `#155463`, in the same order. The projects follow one by one, and the picture and the words change sides from row to row.

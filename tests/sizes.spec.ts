@@ -49,7 +49,7 @@ const PHONE: typeof DESKTOP = [['a name on a card', NAMES, 22], ['a large item',
 
 /** What stands on a computer: the elements of one job, and their size. */
 const DESKTOP: [job: string, where: string, size: number][] = [
-  ['a name in a row of columns', '.rkh-l > li > h3, .hwh-c > h3, .wcx-h > h3, .rgx-og > li > h3, #believe li > div > h3, .qc > h3, .pb-c > h3, .vg-c > h3, #rokkun .rkw li > h3', 24],
+  ['a name in a row of columns', '.rkh-l > li > h3, .hwh-c > h3, .wcx-h > h3, .rgx-og > li > h3, #believe li > div > h3, .qc > h3, .pb-c > h3, .vg-c > h3, .lw > li > h3, .aw-pts > li > b, .ks-3 h3, .ks-tech dt, #rokkun .rkw li > h3', 20],
   ['a tab, or a name in a list you pick from', '.stb-t button, .st-list .st-b, .pbd-gb > b, .ak-s > b', 20],
   ['a key figure', '.stat > b, .rkw-c > b, .rk-cell > b:not(#checks *)', 40],
   ['the figure of a case study', '.rkc-r > p > b', 36],
