@@ -180,7 +180,7 @@ Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500
 - **One screen per section.** On inner pages a section's main part, such as a panel, a table or a set of boxes, is seen at once: at most 771px on a computer (a window of 900 less the header and the chapter bar), about 660px on a phone. Notes and links under it may stand below the screen. `tests/one-screen.spec.ts` measures it.
   - *When it is too tall,* in this order: put equal parts side by side; tighten the inside of cards and rows; for a list beside a picture, keep the names and open one part (on computers); on a phone, let equal cards move sideways or stand behind a row that opens a drawer.
   - *Words* keep their size and are never cut. Outside the case studies none is hidden to save height: what does not stand open is one tap away.
-  - *Exempt* is long reading: guides, case stories, Privacy, Terms, the questions, and lists people search, such as the technologies and open jobs.
+  - *Exempt* is long reading: guides, case stories, Privacy, Terms, the questions, lists people search, such as the technologies and open jobs, and the people on Our story on a computer: large portraits, the name and the role under each.
 - **The case studies fit one screen on every page and every screen,** from the small title to the choices. The picture takes the height that is left; on a very short window the section runs on. On inner pages the lead line gives way first: phones and laptop windows up to 860px high leave it out, never with a filler line in its place. "What we engineered" is left out on phones and in windows up to 740px high. A new headline takes three lines at most on a phone. `tests/case-studies.spec.ts` measures it.
 
 ## Shape and depth
