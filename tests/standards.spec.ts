@@ -170,7 +170,7 @@ const SIZES = {
 const CASES = routes.filter((r) => r.id === 'case-studies' || r.parent === 'case-studies').map((r) => r.path);
 /** The About menu, moved on 24 Dec 2026. */
 const ABOUT = ['/about/our-story', '/about/how-we-work', '/about/trust-and-security', '/about/life-at-rokkun', '/careers', '/contact'];
-/** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). Larger headlines and one size for sentences: 16px. */
+/** Pages in the studio theme (docs/STYLE.md, 24 Dec 2026). On a computer the headlines are 44 (52 on the homepage). */
 const STUDIO = new Set(['/', '/ai-transformation/ai-strategy', '/ai-transformation/prepare-your-data-and-systems',
   '/ai-transformation/put-ai-to-work', '/ai-transformation/run-and-scale', '/ai-transformation/private-and-sovereign-ai',
   '/digital-twins/physical-assets', '/digital-twins/operations',
@@ -189,7 +189,7 @@ const INTER_LEAD = new Set(['/', '/ai-transformation/prepare-your-data-and-syste
   '/ai-first-software/build', '/ai-first-software/modernise', '/privacy', '/terms',
   ...ABOUT, ...CASES]);
 const STUDIO_SIZES = {
-  desktop: { headline: 52, intro: 20, closing: 36 },
+  desktop: { headline: 44, intro: 20, closing: 36 },
   phone: { headline: 32, intro: 18, closing: 28 },
 };
 /** The pages of the Insights menu: White papers, the guides, the Industries overview and the eight industries. */
@@ -278,7 +278,8 @@ for (const w of widths) {
                 rows.set(key, [Math.min(row[0], q.left), Math.max(row[1], q.right)]);
               }
               const share = Math.max(...[...rows.values()].map(([l, right]) => right - l)) / width;
-              if (rows.size !== 2 || share < 0.6 || share > 0.8) add('two-lines', e, `${rows.size} lines, ${Math.round(share * 100)}% of the width: write it for two lines of about 70%`);
+              const least = location.pathname === '/' ? 0.6 : 0.5; // the headline is larger on the homepage
+              if (rows.size !== 2 || share < least || share > least + 0.2) add('two-lines', e, `${rows.size} lines, ${Math.round(share * 100)}% of the width: write it for two lines of about ${(least + 0.1) * 100}%`);
             }
           }
         }
@@ -348,14 +349,14 @@ for (const w of widths) {
           if (other && !e.matches(':hover') && getComputedStyle(other).backgroundColor !== getComputedStyle(e).backgroundColor) add('tab-fill', e, `${getComputedStyle(e).backgroundColor}, the other tabs are ${getComputedStyle(other).backgroundColor}`);
         }
 
-        // lists you pick from: the picked name is blue, no line beside it (Akshay, 26 Dec 2026), no fill, names 20px in the studio theme, 18px before it
+        // lists you pick from: the picked name is blue, no line beside it (Akshay, 26 Dec 2026), no fill, names 18px, 20px on the homepage
         for (const e of phone ? [] : document.querySelectorAll('.rk-pick [aria-selected="true"]')) {
           if (!shown(e)) continue;
           const row = e.parentElement!.matches('li') ? e.parentElement! : e;
           for (const x of [row, e]) for (const q of ['::before', '::after'] as const) { const c = getComputedStyle(x, q); if (c.content !== 'none' && c.display !== 'none' && c.width === '2px') add('list-line', x, `an upright line (${q})`); }
           if (!row.matches(':hover') && [row, e].some((x) => getComputedStyle(x).backgroundColor !== 'rgba(0, 0, 0, 0)')) add('list-fill', e, 'the picked row has a background');
           const b = e.querySelector('b, .t');
-          const name = studio ? 20 : 18;
+          const name = location.pathname === '/' ? 20 : 18;
           if (b && getComputedStyle(b).color !== 'rgb(20, 61, 178)') add('list-name', e, `${getComputedStyle(b).color}, should be blue`);
           if (b && px(b) !== name) add('list-name', e, `${px(b)}px, should be ${name}px`);
         }
@@ -410,7 +411,7 @@ for (const w of widths) {
           }
         }
         return out;
-      }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path) });
+      }, { size: { ...(STUDIO.has(p.path) ? STUDIO_SIZES : SIZES)[w.name as 'desktop' | 'phone'], ...(INTER_LEAD.has(p.path) && { intro: 18 }), ...(p.path === '/' && w.name === 'desktop' && { headline: 52 }) }, phone: w.name === 'phone', studio: STUDIO.has(p.path) });
 
       const found = await measure();
       const guides = w.name === 'desktop' ? [...await sectionsWithoutGuides(page), ...await wrongSeparators(page)] : await undashedLines(page);

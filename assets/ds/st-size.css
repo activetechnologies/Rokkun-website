@@ -5,8 +5,8 @@
 html body .btn:not(#_):not(#_):not(#_),html body .btn:not(#_):not(#_):not(#_) .btn-lb{font-size:16px}
 
 @media (min-width:981px){
-/* names in a row of three or four columns: 24 */
-html body :is(.rkh-l>li,.hwh-c,.wcx-h,.rgx-og>li,#believe li>div)>h3:not(#_):not(#_),html body :is(#why .aw-pts,#data .ts-inc ol)>li>b:not(#_):not(#_){font-size:24px;line-height:1.25;letter-spacing:-.03em}
+/* names in columns, on cards and in steps: 20 (important, because some pages set their own size so) */
+html body :is(.rkh-l>li>h3,.hwh-c>h3,.wcx-h>h3,.rgx-og>li>h3,.os-pr h3,.qc>h3,.pb-c>h3,.vg-c>h3,.rkw-cols>li>h3,.lw>li>h3,.aw-pts>li>b,.ts-inc>ol>li>b,.ts-col-h>h3,.ts-it.big>h4,.la-care-t>h3,.la-hp>h3,.ic-b>h3,.ic-n h3,.ct-oh h3,.ks-3 h3,.ks-calls h3,.ks-tech dt,.ks-offers a>b,#how ol>li>h3>b,.sx-b>h3,.df-o h3,#move .stm h3,.way .nm,#levels thead th>b,.xp3-b>b,.ug-w>b,.cs8-sp>li>b,.gd-by h3,.ckx-iso>.rk-cell>b,.fx-who>b):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:20px!important;line-height:1.3!important;letter-spacing:-.02em}
 /* the name on an open panel: 24 */
 html body .rv-in>.rv-h:not(#_):not(#_){font-size:24px;line-height:1.25}
 /* a name in a list you pick from: 20 */

@@ -32,7 +32,15 @@ const FACTS = `${company.name}: founded in ${facts.foundedYear.value}. ${facts.t
 
 /** We never call one place our headquarters (Akshay, 30 Dec 2026), but Claude at times picks one of the three. A line that does so gives way to this one. */
 const PLACES = 'We work out of the San Francisco Bay Area, London and Bengaluru.';
-const picksOnePlace = (said: string) => /\b(headquarter\w*|hq|(head|main) office|with (other )?offices in)\b/i.test(said) && /\b(rokkun|we|our|fremont|bay area|london|bengaluru|bangalore)\b/i.test(said);
+const OURS = ['fremont|bay area', 'london', 'bengaluru|bangalore'];
+const picksOnePlace = (said: string) => {
+  const named = OURS.filter((city) => has(city, said)).length;
+  if (has('headquarter\\w*|hqs?|(head|main|primary|principal|central) offices?', said)) return named > 0 || has('rokkun|we|our', said);
+  // where our engineers work and where the jobs are may be one city
+  if (!named || has('engineers?|roles?|jobs?|hiring', said)) return false;
+  return has('(main|home|primary|principal|central) (base|location|hub|site|studio)|primarily|mainly|mostly|with (\\w+ ){0,2}offices( \\w+)? in', said)
+    || (named < OURS.length && has('(based|located|operates?|operating|works?) (in|from|out of)', said));
+};
 
 /** What we charge, in the visitor's currency. A question about money brings it to Claude, as a section of the page that explains it. */
 const MONEY = `${COST}|pay|paid|billing|billed|bills?|invoices?|retainers?|hourly|per hour|an hour|minimum|smallest|small project|day rate`;
