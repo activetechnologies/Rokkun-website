@@ -45,7 +45,7 @@ export const content = {
     enterprise: {
       forEnterprises: "For enterprises",
       fromFirstUseCase: "Become an",
-      toAnAIFirst: "AI‑first enterprise.",
+      toAnAIFirst: "AI‑Native enterprise.",
       rokkunMOVE: "Rokkun MOVE™",
       takesYouThereIn: "proves the return on your first use case before you scale.",
       stagesOfRokkunMOVE: "Stages of Rokkun MOVE™",
