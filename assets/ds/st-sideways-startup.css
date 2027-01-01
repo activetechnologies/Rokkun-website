@@ -447,6 +447,10 @@ html body #dk#dk#dk .nxp .nxp-m{margin-left:16px;padding-left:16px}
 html body #sh#sh#sh .sh-p{max-height:calc(100svh - 52px)!important}
 
 @media (max-width:820px){
+#m#m#m #fit .rk-row-p{grid-template-columns:112px minmax(0,1fr);gap:12px;padding-inline:12px}
+#m#m#m #fit .fxm>.fxm-r{gap:0 4px;padding:4px 8px}
+#m#m#m #fit .fxm-r>:is(.fxm-lb,.fxm-tg){line-height:18px;letter-spacing:-.02em;white-space:nowrap}
+#m#m#m #fit .fxm-r>.fxm-v{font-size:13px;line-height:1.2}
 #m#m#m #attack .rk-ct-d{font-size:15px!important}
 #m#m#m .pwm-tx :is(#mB,#mA){font-size:13px}
 #m#m#m #catch .ctm-t *{font-size:12px}
@@ -473,6 +477,7 @@ html body #sh#sh#sh .sh-p{max-height:calc(100svh - 52px)!important}
 
 /* ---------------- the smallest phones: under 700px wide ---------------- */
 @media (max-width:700px){
+#m#m#m #fit .fxm-r>:is(.fxm-lb,.fxm-tg){letter-spacing:-.04em}
 #m#m#m #stk{--n:92px;height:260px}
 #m#m#m #stk>.sc{padding-inline:10px}
 #m#m#m #stk>.sc h3{font-size:15px}
@@ -532,10 +537,7 @@ html body #sh#sh#sh .sh-p{max-height:calc(100svh - 52px)!important}
 #m#m#m .sg-iw>.sg-now{top:50px;width:calc(52% - 24px)}
 #m#m#m :is(.sg-now li,.sg-two p){line-height:1.25!important;letter-spacing:-.02em}
 #m#m#m #fit .rk-row>summary h3{font-size:14px}
-#m#m#m #fit .rk-row-p{grid-template-columns:112px minmax(0,1fr);gap:12px;padding-inline:12px}
 #m#m#m #fit .rk-ct-d{font-size:13px!important}
-#m#m#m #fit .fxm>.fxm-r{padding:6px 8px}
-#m#m#m #fit .fxm-r>.fxm-v{font-size:13px;line-height:1.25}
 #m#m#m #loop .rk-rows{--l:38%}
 #m#m#m #loop .rk-row>summary{padding-inline:12px 8px}
 #m#m#m #loop .rk-row>summary h3{font-size:13px}

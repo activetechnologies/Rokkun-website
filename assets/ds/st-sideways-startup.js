@@ -1,5 +1,5 @@
-/* The For tech startups pages on a phone held sideways: what CSS alone cannot do. Sideways.tsx fetches this file the first time the phone is held that way, never on another screen.
-   Styles: st-sideways-startup.css. What is added here (.pick, the buttons, an opened row) goes again when the phone is turned upright. */
+/* The For tech startups pages, and the For enterprises pages without MOVE, on a phone held sideways: what CSS alone cannot do. Sideways.tsx fetches this file the first time the phone is held that way, never on another screen.
+   Styles: st-sideways-startup.css, st-sideways-enterprise.css. What is added here (.pick, the buttons, an opened row) goes again when the phone is turned upright. */
 (() => {
   const low = matchMedia('(min-width:641px) and (max-width:980px) and (max-height:500px) and (hover:none)');
   const main = document.getElementById('m'), $ = q => main.querySelector(q), $$ = (q, c = main) => [...c.querySelectorAll(q)];
@@ -29,6 +29,8 @@
     turns.push(on => { list.scrollLeft = 0; if (row) list.classList.toggle('sf-sw', !on); if (on) show(); else { list.style.removeProperty('--k'); items.forEach(x => x.classList.remove('pick')); } });
   };
   picks($('#stk'), $$('#stk>.sc'), $$('#stk>.sc h3'));
+  picks($('.ms6-stk'), $$('.ms6-c'), $$('.ms6-l'));
+  picks($('.wg-stk'), $$('.wg-c'), $$('.wg-l'));
   picks($('.rcp-i'), $$('.rcp-i>li'), $$('.rcp-i>li>div>b'));
 
   /* How we work: rk-how.js keeps the step, its two buttons move it */
@@ -38,7 +40,7 @@
   });
 
   /* What we do, and lists of rows: one entry is always open. The upright page moves its rows itself (st-rows.js, st-tabs.js), so a tap is taken before it gets there */
-  const lists = [...$$('.stb').map(box => ({ box, heads: $$('.stb-t', box), panels: $$('.stb-p', box) })), ...$$('.rk-rows').map(box => ({ box, heads: $$('.rk-row>summary', box) })), ...$$('.dsn-l').map(box => ({ box, heads: $$('.sf-b', box), rows: [...box.children] }))];
+  const lists = [...$$('.stb').map(box => ({ box, heads: $$('.stb-t', box), panels: $$('.stb-p', box) })), ...$$('.rk-rows').map(box => ({ box, heads: $$('.rk-row>summary', box) })), ...$$('.dsn-l,.pb').map(box => ({ box, heads: $$('.sf-b', box), rows: [...box.children] }))];
   lists.forEach(l => {
     l.open = k => l.heads.forEach((h, i) => {
       if (l.rows) { l.rows[i].classList.toggle('sf-on', i === k); h.setAttribute('aria-expanded', i === k); document.getElementById(h.getAttribute('aria-controls')).inert = i !== k; return; }
@@ -52,7 +54,7 @@
   });
   addEventListener('click', e => {
     if (!low.matches || !e.target.closest) return;
-    const h = e.target.closest('.stb-t,.rk-row>summary,.dsn-l .sf-b'), l = h && lists.find(x => x.heads.includes(h));
+    const h = e.target.closest('.stb-t,.rk-row>summary,:is(.dsn-l,.pb) .sf-b'), l = h && lists.find(x => x.heads.includes(h));
     if (l) { e.preventDefault(); e.stopImmediatePropagation(); l.open(l.heads.indexOf(h)); }
   }, true);
 
@@ -69,6 +71,12 @@
 .pick .nb.nb{display:none}
 .pick .bg.bg>.t:nth-child(n){min-height:172px}.pick .bg.bg>.t:nth-child(n) .t-tx{padding:8px 12px!important;gap:4px 8px}.pick .bg.bg>.t :is(.t-o,.t-s){font-size:14px;line-height:1.4}.pick .bg.bg>.t .t-b{margin-top:6px;padding-top:6px;font-size:12px}.pick .nm.nm button{font-size:13px;padding-inline:8px}}`; root.append(s);
   }
+
+  /* parts whose own scripts open an entry: a swipe goes to the next name */
+  [['.ly5', '.ly5-b'], ['.xp3s', '.xp3-b']].forEach(([box, names]) => {
+    const list = $(box), heads = $$(`${box} ${names}`);
+    if (list) RK.swipe(list, { move() {}, end: step => { const to = heads.findIndex(h => h.getAttribute('aria-expanded') === 'true') + step; if (low.matches && step && heads[to]) heads[to].click(); } });
+  });
 
   const turn = () => turns.forEach(f => f(low.matches));
   low.addEventListener('change', turn); turn();

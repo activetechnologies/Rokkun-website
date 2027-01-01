@@ -447,7 +447,7 @@ The page never moves sideways. Two-finger zoom stays on, because people with wea
 
 ## Phones held sideways
 
-A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. The homepage, the MOVE pages, the For tech startups pages, the industry pages, About, Careers, Contact and the guides have a layout of their own there; the other pages follow.
+A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, about 290px of it under the header. Every page has a layout of its own there, except the legal pages and the page for a wrong address, which are plain text.
 
 - **Files of its own, never the main ones.** No other file gets a rule for this screen, and these never change another one. Which file does what: [THEME-FILES.md](THEME-FILES.md).
 - **The upright phone page is the model,** with its pictures, swipes and movement. What a section can do upright, it can do sideways.
@@ -492,6 +492,20 @@ A phone held sideways is wide and low: 641 to 980px wide, at most 500px high, ab
   - Careers: roles in two columns; three names of benefits over one card; the hiring steps on a line; the slider beside what you will have done.
   - Contact: the two questions of the form beside each other; the map beside the chosen office.
 - **The guides:** the banner has its answer on the left, the button and who wrote it on the right. A calculator or a checklist has its blue answer beside it, and that answer stays in view while the list scrolls. Prices are low rows with their bar. Steps stand on one line. A table, a price list or a list of questions is there to be read, so it may be longer than a screen; a table then keeps the names of its columns in view. The list of guides stands three across, its four filters in one row.
+- **The parts of AI-first software, digital twins and private AI:** What we do, How we work, Why Rokkun and the questions are as on the For tech startups pages. Their own parts:
+  - Doors side by side, one open and wide; five signs in one row; the layers as names beside the open layer.
+  - The comparison as one table: the switch over what the other choice gives, ours beside it on pale blue, line by line.
+  - The system to modernise as a map beside what happens to the chosen part; the check of old against new beside its table.
+  - A signal, a simulation or an answer with its controls: the drawing on the left, the words and the choices on the right.
+  - All use cases to pick from stand in view, in as many rows as they need.
+- **The case studies and the white papers:**
+  - A story opens with its headline and button on the left, the facts about the project on the right, both in the first screen. Industry, region and company stand side by side.
+  - The project in short: three names, one always open, beside the idea behind it.
+  - A sample screen stands beside its steps, a tap or a swipe goes to the next step. Its lower edge may be cut, as upright.
+  - Figures, offerings, technologies and the parts of a build use the width: columns, never one under the other.
+  - The list of stories is a row to swipe, one project whole at a time and the next at its edge; another filter starts at the first project.
+  - White papers: the newest with its cover beside its words, the others three across with a low cover.
+- **Turning the phone leaves the page where it is.** An entry that opens by itself never scrolls the page.
 - **A headline never stands in a narrow column.** It takes two lines at most.
 - **The header is 52px high** and holds Get in touch, so nothing floats over the page. The banner fits the screen with its button and the rating.
 - **The side is 20px,** or the camera's edge when the page runs under it. The strip beside the camera takes the colour of the section in view.
