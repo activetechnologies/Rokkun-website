@@ -171,7 +171,9 @@ export default function PageShell({ routeId, meta, plan: approved, desktop, mobi
         <link rel="stylesheet" href={asset('ds/st-fit.css')} />
         <link rel="stylesheet" href={asset('ds/st-tap.css')} />
         <link rel="stylesheet" href={asset('ds/st-size.css')} />
+        <link rel="stylesheet" href={asset('ds/st-level.css')} />
         <link rel="stylesheet" href={asset('ds/st-arrows.css')} />
+        {!['home', 'privacy', 'terms'].includes(routeId) && <link rel="stylesheet" href={asset('ds/st-text.css')} media={NOT_PHONE} />}
         {plan.dark && <script dangerouslySetInnerHTML={{ __html: DARK(asset(`css/dark/${plan.dark}.css`)) + CANVAS }} />}
       </Head>
       <JsonLd route={route} description={description} title={meta.title} />

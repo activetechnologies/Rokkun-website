@@ -127,41 +127,45 @@ Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500
 
 **The whole list of sizes.** Find the job of the text in the first column and take its size. Computer is 981px and wider, tablet 641 to 980, phone up to 640. A text without a row here takes the size of the job closest to it; a new row needs Akshay's yes.
 
+The sizes on a computer are for every inner page. The homepage is larger there: banner up to 92, section headline 52, names in columns and closing lines 24, tabs and questions 20, sentences 16 everywhere.
+
 | The job of the text | Computer | Tablet | Phone |
 |---|---|---|---|
 | **Headlines** | | | |
-| Banner of a page | up to 92 | 48 to 72 | 35 to 44, so that the longest line fits |
+| Banner of a page | up to 76 | 48 to 72 | 35 to 44, so that the longest line fits |
 | Banner of a guide | 76 | 48 | 43 |
 | Banner of a case study story, Contact | 60 to 62 | 40 to 56 | 40 |
-| Section headline, two lines at most | 52 | 40 | 32 |
+| Section headline, two lines at most | 44 | 40 | 32 |
 | Large item: the open panel, the white paper, the next step, the next story, a figure or an answer with words in a guide | 36 | 32 | 28 |
 | Medium item: a step or a case on the homepage, the open step on the MOVE pages | 28 | 26 | 26 |
 | **Names** | | | |
-| A name in a row of three or four columns, on a card, in the steps of how we work; a closing line under a section | 24 | 22 | 22 |
-| A name in five narrow columns, or on a card with its own picture | 20 | 20 | 20 |
-| A tab, or a name in a list you pick from | 20 | 16 to 20 | 16 to 20 |
-| A question in the questions and answers | 20 | 17 | 17 |
+| A name in columns, on a card, in the steps of how we work | 18 | 22 | 22 |
+| The name on an open panel, or beside the picture of a case study; a closing line under a section | 20 | 22 | 22 |
+| A name in five narrow columns, or on a card with its own picture | 18 | 20 | 20 |
+| A tab, or a name in a list you pick from | 18 | 16 to 20 | 16 to 20 |
+| A question in the questions and answers | 18 | 17 | 17 |
 | **Reading** | | | |
 | Lead line | 18 | 18 | 18 |
-| Sentences, list points, links, the section links under the header | 16 | 16 | 16 |
+| A sentence or link that stands alone: under a headline or a section, an answer in the questions and answers, a note under a table; the section links under the header | 16 | 16 | 16 |
+| Sentences, list points and links inside columns, cards, panels, steps, tables and graphics | 14 | 16 | 16 |
 | The label of a button, a choice in a form or a tray | 16 | 16 | 16 |
 | **Figures** | | | |
 | A key figure, also in a graphic | 40 | 40 | 26 to 32 in a row or list, 40 alone |
 | The figure of a case study beside its picture | 36 | 32 | 28 |
-| The result of a calculator | 52 | 40 | 40 |
-| The words under a figure | 16 | 16 | 13 |
+| The result of a calculator | 44 | 40 | 40 |
+| The words under a figure | 14 | 16 | 13 |
 | **Small text** | | | |
-| A name inside a graphic | 16 | 16 | 16 |
+| A name inside a graphic (the word of a gate that is passed, "Approved": 16) | 14 | 16 | 16 |
 | Labels, notes, captions, numbers of a list, everything else inside a graphic, the four letters of MOVE | 13 | 13 | 13 |
 | Eyebrow, capitals, weight 600, 2px letter spacing | 12 | 12 | 12 |
 
-- **Only these sizes.** Computer: 12, 13, 16, 18, 20, 24, 28, 36, 40, 52. Tablet: 12, 13, 16, 17, 18, 20, 22, 26, 32, 40. Phone: 12, 13, 16, 17, 18, 20, 22, 26, 28, 32, 40. Nothing in between (never 14 or 15), nothing under 12, nothing that grows with the screen except the banner. A page has ten sizes at most on a computer and nine on a phone.
+- **Only these sizes.** Computer: 12, 13, 14, 16, 18, 20, 28, 36, 40, 44; the homepage 12, 13, 16, 18, 20, 24, 28, 36, 40, 52. Tablet: 12, 13, 16, 17, 18, 20, 22, 26, 32, 40. Phone: 12, 13, 16, 17, 18, 20, 22, 26, 28, 32, 40. Nothing in between (never 15, and 14 only on a computer), nothing under 12, nothing that grows with the screen except the banner. A page has ten sizes at most on a computer and nine on a phone.
 - **Same job, same size.** Every headline with an eyebrow above it is a section headline, also a second one inside a section, such as Rokkun ONICX™. Two texts of the same kind in one section never differ, also when one of them is open or chosen: that shows in colour.
 - **A bigger text stands above a smaller one.** Headline, then name, then sentence, then label; a name is never larger than the headline of its section, and a sentence never larger than the lead line.
 - **When the words don't fit,** shorten the words or give them more room. Never make the text smaller.
 - **Five exceptions, and no others:** the footer (links and labels 14), Privacy and Terms (a document: headlines 28, names 20, text 17, side list and tables 14 and 15), the picture of a product's screen or of a white paper's cover (it is a picture), one figure or word that is itself the picture of a section ("19" on Our story, "Week 1" on Careers), and a phone held sideways, where a section may use 14, 15 and 21 because the screen is only 290px high.
 - **For a new section or page:** use the shared parts (Components); their sizes are right. Write a size only for a text that no shared part has, take it from the table, and look at it at 1440, 820 and 390px. Never copy a size from an older page.
-- **How it is checked:** `tests/sizes.spec.ts` opens every page, new ones too, at 1440, 820 and 390px, and measures every visible text against the list of sizes. For buttons, columns, tabs and figures it also checks the job. What it can't see is a listed size on the wrong job in a new kind of section: look that up in the table yourself. `ds/st-size.css` evens out the older pages.
+- **How it is checked:** `tests/sizes.spec.ts` opens every page, new ones too, at 1440, 820 and 390px, and measures every visible text against the list of sizes. For buttons, columns, tabs and figures it also checks the job. What it can't see is a listed size on the wrong job in a new kind of section: look that up in the table yourself. `ds/st-size.css` evens out the older pages, and `ds/st-text.css` sets the smaller text of the inner pages on a computer.
 
 ## Spacing
 
@@ -197,7 +201,8 @@ Space Grotesk 500 for headlines, names and figures. Inter 400 for sentences, 500
 | Text link | a blue line draws under the words from the left, the arrow moves 4px. When the link takes two lines, the arrow follows the last word, never alone at the right |
 | Fact, logo, table cell, box | pale sky `#F1F6FF` and a 2px blue line drawn along the top, over the full width |
 | White card | the shadow deepens; the card stays where it is |
-| Name in a list, row or cell | turns `#143DB2` and slides 6px to the right |
+| Name in a list or row, alone on its line | turns `#143DB2` and slides 6px to the right |
+| Name with other words above or under it, such as in a column, a card or a tab | turns `#143DB2` and stays where it is, on the left edge of its words |
 | A step on a line (a square with a number and a name) | its square turns pale blue with a blue edge and the name turns blue; no tint around them |
 | A row of plain text, such as a numbered list | the tint only, no line |
 
@@ -225,14 +230,15 @@ Use the shared part. Change a part in its own file, for every page at once, neve
   - *Position:* always below the headline, on its left edge, at the distances under "Spacing". On a computer, above a full-width block (`.st-head`), the headline is at most 840px wide and the lead line 780px; in a column beside a graphic 760px. The next step card, which has two columns, keeps it above the button.
   - *The homepage's three exceptions:* in For tech startups, Case studies and Insights the lead line and its link stand on the right (`.st-side`), on the left edge of the block's last column and level with the headline's last line, because the right side was empty. Below 981px they stand under it. The hero's lead line is white. For tech startups closes with one small line on the Bay Area founders, 16px and weight 400, 24px under the three tiles and outside them (`.st-trust`).
   - *A second, smaller sentence* never stands right under a lead line. It goes 32px below, between two hairlines, 16px, where a figure or a list would stand.
-- **Line breaks:** on a computer, above a full-width block, the headline takes two even lines, and the longer one fills about 70% of the 1080px (60% to 80% pass the test): about 54 to 62 characters, using only what the page already says. Where Akshay asks for a shorter head, that wish wins: mark that `.st-head` with `data-short` (so far only headlines on the MOVE pages that he approved one by one). Small text (card names, lists, steps, tables, questions) that spills over by a word or two is shortened too. Text that needs two lines has two full ones. Facts, official names and certificates are never shortened.
+- **Line breaks:** on a computer, above a full-width block, the headline takes two even lines, and the longer one fills about 60% of the 1080px (50% to 70% pass the test; on the homepage, with its larger headline, 60% to 80%): about 54 to 62 characters, using only what the page already says. Where Akshay asks for a shorter head, that wish wins: mark that `.st-head` with `data-short` (so far only headlines on the MOVE pages that he approved one by one). Small text (card names, lists, steps, tables, questions) that spills over by a word or two is shortened too. Text that needs two lines has two full ones. Facts, official names and certificates are never shortened.
 - **Side by side (words left, graphic right):** the left column holds everything: eyebrow, headline, lead line, then a figure, list or link if there is one. The right column holds the graphic. Two equal columns 64px apart (10 to 13 for a wide table); the shorter column is centred on the taller one. The headline never runs above the graphic, because that leaves the left column empty. A list you pick from belongs to the left column too, never to a narrow one of 360 to 400px.
 - **Words stay with the words they belong to.** "You get", "Built with", a result, a figure or a link stands in the same column as its text, directly under it, not at the bottom of the column. The column of a graphic holds the graphic and its own caption, nothing else. When a section is too tall, tighten the space or shorten the words; never move words under the graphic. On phones the words come first and the graphic after them.
 - **Nothing runs over anything else, also while the page is scrolled.** A headline that stays in view stops where its own column ends. Between a headline and what follows it are at least 28px, and no part of a section may be missing or stand outside it. `tests/belongs.spec.ts` checks this and the rule above on every page.
+- **Columns side by side stand level:** number, name, sentence, line and link start at the same height in every column, also when one name or link takes two lines, and every column has the same space at its left. `ds/st-level.css` does it; add a new row of columns there. `tests/level.spec.ts` checks it.
 - **Behind a graphic:** no colour. Every graphic stands on one white card with the line and shadow under "Shape and depth", 32px inside. Groups inside it, and the sample beside a list, use the near-white `#F7F8FB`. Blue stays for the one thing that matters: the active block, the ticks, the thin line. A picture that fills its own sample screen stands on the pale sky `#F1F5FF` to `#C3D5FF`, never on solid blue. It never looks like an app: no title bar, tabs, boxed or selected rows, or checkboxes, because visitors click them.
   - *The one exception, `/insights/case-studies` only:* each project's picture stands on a flat colour that belongs to its sector: `#D5E1FE`, `#D9F0DC`, `#FBE1BD` or `#CDEDF0`; in dark
     `#24489A`, `#155463`, `#4A6BB8` and `#155463`, in the same order. The projects follow one by one, and the picture and the words change sides from row to row.
-- **Text inside a graphic:** names 16px, everything else 13px, icons 16px in 28px tiles, lines 1px. The key beside or above a graphic belongs to it and has the same sizes. In a graphic with many rows the label stands above its answer. Notes beside it are plain names with a thin line for the score.
+- **Text inside a graphic:** names 14px on a computer (16 on the homepage, phones and tablets), everything else 13px, icons 16px in 28px tiles, lines 1px. The key beside or above a graphic belongs to it and has the same sizes. In a graphic with many rows the label stands above its answer. Notes beside it are plain names with a thin line for the score.
 - **Rokkun ONICX™ graphic:** flat, on the white card. Layers of an earlier step are light blue, layers this step starts are white with a blue edge.
 - **Chips** are for short names in a row, such as the tools under "Built with": 13px Inter 500 in navy, near-white `#F7F8FB`, thin line, square corners, 6px by 10px inside, 8px apart. They are read, not pressed: no hover, no blue fill. Sentences and results ("You get") stay as text.
 - **Facts row:** three equal cells between two lines. The same on every page.
@@ -243,12 +249,12 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 
 - **Button:** one label, one arrow square. Blue; white on a strong blue surface, such as the hero of the homepage and the result of a calculator. There is no second kind: the button that opens the next step, story or box ("Next: Fix what matters") is this same button, as wide as its card, and says "Back to ..." with the arrow turned at the end. On the first step there is no greyed out back arrow beside it. Never a pale row, a white box with a line, or an arrow without its square. Use `NextButton.tsx`. `tests/buttons.spec.ts` checks it.
 - **Every switch slides:** when a visitor picks another choice, the white slab and the blue line glide from the old choice to the new one in half a second, on every screen and in both themes; nothing fades out in one place and in again in another. The names stand still. Only bars that show an amount, drawings and lists you pick from (their names turn blue) have nothing that slides. A new switch uses `.st-sw`, `.rk-sw` or `.rk-jt`, which `ds/st-slide.js` moves by itself. `tests/slide.spec.ts` checks every page.
-- **Tabs of every kind:** names in Space Grotesk 500, 20px, `#4A5872` until chosen, then navy. The first is open. A tab row on top of a panel is only for What we do.
+- **Tabs of every kind:** names in Space Grotesk 500, 18px (20 on the homepage), `#4A5872` until chosen, then navy. The first is open. A tab row on top of a panel is only for What we do.
 - **What we do (`StudioTabs.tsx`; on the startup pages `StartupOffer.tsx`):** a row of joined tabs over one white panel on the sky gradient. The open tab has a 2px blue line and navy words. Left: headline, one sentence, three points, a link. Right: a tinted picture, edge to edge, or a list of names on near-white, one open at a time. On phones and tablets the tabs become rows that open; on the MOVE pages three sheets.
 - **Trading places** (homepage, For tech startups): one large open panel and two smaller ones; a chosen one swaps places with the open one.
-- **Phases (`Phases.tsx`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), in 52px, with the blue line under the chosen one, exactly as wide as the name. The lead line speaks for all of them, so it stands above the names, never below. Below: a title in 36px, one sentence, "You get" and the button for the next step on the left; one white sample card on the right. Both start at the same height, all samples are equally tall, and nothing blue stands behind the card. The sample slides in and plays once. On phones it stands below the words.
+- **Phases (`Phases.tsx`):** how one stage runs. The names themselves are the headline (Frame. Find. Test. Fund.), in 44px, with the blue line under the chosen one, exactly as wide as the name. The lead line speaks for all of them, so it stands above the names, never below. Below: a title in 36px, one sentence, "You get" and the button for the next step on the left; one white sample card on the right. Both start at the same height, all samples are equally tall, and nothing blue stands behind the card. The sample slides in and plays once. On phones it stands below the words.
 - **Steps (How it runs, `HowWeWork.tsx`):** one straight 2px line on top that draws from left to right, `#B7CCFF` to `#386AF8` to `#143DB2`, and white columns with hairlines between them. On phones one step at a time, with a button that names the next.
-- **Picker (`Picker.tsx`):** one short answer for each of three to five short names, such as what the CEO, CFO, CMO, CTO and COO each get; anything longer is Phases or rows. The answer stands on a `#EAF0FF` panel: a 13px label, then one sentence of about ten words in 24px (20 on phones). The choices are joined in one row under it, on white with hairlines, in 20px (16 on phones). The chosen one is solid button blue with white words, and the blue slides from one to the next.
+- **Picker (`Picker.tsx`):** one short answer for each of three to five short names, such as what the CEO, CFO, CMO, CTO and COO each get; anything longer is Phases or rows. The answer stands on a `#EAF0FF` panel: a 13px label, then one sentence of about ten words in 20px. The choices are joined in one row under it, on white with hairlines, in 20px (16 on phones). The chosen one is solid button blue with white words, and the blue slides from one to the next.
 - **A filter row** (Trust and security): the question, the choices and the result are one line, so all are 16px Inter; the question in navy 500, the result in 400.
 - **Page numbers (`Pages.tsx`):** the one way to split a long list: guides and case studies today. Six entries a page, and no "Show more" button. On the left "Guides 7 to 12 of 40"; on the right one joined bar in the look of the filters with Previous, the numbers and Next. The open page is solid blue; at the first and last page Previous or Next turns grey but stays. Phones have two arrows with "Page 2 of 7" between them. A new page starts at the top of the list, a filter starts on page 1, and the address keeps both. A list that fits on one page has no bar.
 
@@ -271,7 +277,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 ### Questions and forms
 
 - **Questions: one component, `Faq.tsx`, on every page.** A page gives it only its words: small title, headline, questions, and the two "right fit" lists if it has them. No page has question rows, styles or a script of its own. `npm run check` stops a page that builds its own, and `tests/faq.spec.ts` compares every page with the first one.
-  - *A row:* the question in Space Grotesk, 400 and 20px on a computer, 500 and 17px on phones and upright tablets; a hairline under it; a plus that becomes a minus. The open question is `#143DB2`; no line stands beside it. On phones the number (13px) stands in front and the plus is plain; on a computer the plus stands in its pale square. The answer is 16px.
+  - *A row:* the question in Space Grotesk, 400 and 18px on a computer (20 on the homepage), 500 and 17px on phones and upright tablets; a hairline under it; a plus that becomes a minus. The open question is `#143DB2`; no line stands beside it. On phones the number (13px) stands in front and the plus is plain; on a computer the plus stands in its pale square. The answer is 16px.
   - *Computer:* the headline and the link stay in place, 176px from the top, while the questions pass beside them. That column holds nothing else, because it must be at least 200px shorter than the questions or nothing moves. The "right fit" card stands under both, in two columns.
   - *Phone and upright tablet:* headline, the "right fit" card with its switch (it takes the room of the open list; on the MOVE pages that of the longer one), the rows, the link. Up to seven rows stand there; of a longer list five, and a drawer.
 - **Enquiry form (`AskForm.tsx`):** one question written for the page, in 16px Inter 500, and one large field with an example; then what our AI understood, one question back with answers to tap, and name, work email and phone (optional). Never a longer form: place and time come from the connection ([CONTACT-FORM.md](CONTACT-FORM.md)). It stands at the end of a guide and in the next step of the For enterprises and For tech startups pages; on phones and upright tablets a drawer takes its place on every page and asks the page's own question.
@@ -287,7 +293,7 @@ Use the shared part. Change a part in its own file, for every page at once, neve
 ### Guides
 
 - **Guides page:** one guide per row: label, name 36, one sentence and the button "Read guide" on the left; on the right a piece of the guide itself on the pale sky. The button always stands beside or under the picture, never in it. Above the list four filters in the look of the case studies: topic (the technology), your question, industry, and the country of the prices; below it the page numbers.
-- **Who wrote a guide:** under the sources, 64px below them (48 on phones), a flat `#F1F6FF` panel with the author's photo from Our story on the left, 160px wide and 4:5. Beside it "Written by" in 13px, the name in 24 (22 on phones), the role, and one sentence on experience. On phones the photo is 96px and the sentence runs below. It is only read, so it has no hover and no link.
+- **Who wrote a guide:** under the sources, 64px below them (48 on phones), a flat `#F1F6FF` panel with the author's photo from Our story on the left, 160px wide and 4:5. Beside it "Written by" in 13px, the name in 18 (22 on phones), the role, and one sentence on experience. On phones the photo is 96px and the sentence runs below. It is only read, so it has no hover and no link.
 - **Links inside a guide's text:** blue with a thin line that always shows, so they can be told from the text without a mouse. One to three in a guide, in a lead, a note or the text under a chart, and only where the other page answers the reader's next question. The words of the link name what that page is about. Never "click here", and never to another website.
 - **Currency of a calculator (`Payback.tsx`):** the first row of the form, INR, USD, AUD and EUR as joined names in 16px Inter 500, the chosen one navy over a 2px blue line. A guide in another currency offers its own first. The calculator of any other guide starts in the currency of the visitor's country; GBP and AED then take the place of AUD, so four stay in the row. Choosing one converts every amount; the page shows no date for the rates.
 
@@ -499,14 +505,14 @@ The order and the look of every stage page. AI strategy is the example. A page l
 | Section | Desktop | Phone and tablet |
 |---|---|---|
 | Banner | flat pale cream that turns slowly to pale apricot, navy words, the lead line, one button | the same |
-| The problem | three cells between hairlines (number 13, name 24, sentence 16), then a row of facts (40, words 16), then one closing line in 24 without a side bar | one white card, its three parts between hairlines; facts in two columns at 32 |
-| Where leaders start | rows with one hairline each: number, name 24, sentence 16 | rows that open, then the matching way to start on a white card |
+| The problem | three cells between hairlines (number 13, name 18, sentence 14), then a row of facts (40, words 16), then one closing line in 24 without a side bar | one white card, its three parts between hairlines; facts in two columns at 32 |
+| Where leaders start | rows with one hairline each: number, name 18, sentence 14 | rows that open, then the matching way to start on a white card |
 | MOVE steps | four letters in a row, this page's step in blue | the same, stacked |
-| The engagement | headline and lead line across the full width; below them the words on the left and a quiet `#F1F6FF` panel with the questions on the right, both ending on one line. The questions are plain 16px sentences, never bold | the words, then the same quiet panel |
+| The engagement | headline and lead line across the full width; below them the words on the left and a quiet `#F1F6FF` panel with the questions on the right, both ending on one line. The questions are plain 14px sentences (16 on phones), never bold | the words, then the same quiet panel |
 | How it runs | Phases, or on pages with named steps the four columns under one line (Steps) | Phases, with the sample below; steps one at a time on a white card |
 | Words with a graphic | side by side: words left, the graphic on a white card right | the words, then the graphic |
 | What we do | tabs on the sky gradient, the page's one core section | rows that open |
-| Ways to start | one white card, three columns between hairlines, the top row on `#F7F8FB`; names 24 | part of "Where leaders start" |
+| Ways to start | one white card, three columns between hairlines, the top row on `#F7F8FB`; names 18 | part of "Where leaders start" |
 | Outcomes | the sample on its white card, what the client leaves with as rows; then the Picker across the full width | the same, stacked |
 | White paper | one wide panel, straight before Why Rokkun | the same, stacked |
 | Why Rokkun | pale blue, four reasons and the facts row; lead line below the headline | the same pale blue; the reasons as swipe cards on phones and rows that open on tablets, then the facts |
