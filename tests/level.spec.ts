@@ -51,3 +51,28 @@ test('the four tabs of Rokkun MOVE take one line each: label and name', async ({
     expect(lines, `${width}px`).toEqual(Array(8).fill(1));
   }
 });
+
+/** The link under the questions: when it takes two lines, its arrow follows the last word (docs/STYLE.md). */
+for (const width of [390, 1024, 1160]) {
+  test(`the arrow under the questions follows the last word at ${width}px`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width, height: 800 });
+    const apart: string[] = [];
+    let seen = 0;
+    for (const p of pages) {
+      await page.goto(p.path);
+      await page.evaluate(() => document.fonts.ready);
+      const gaps = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.faq-go')].filter((a) => a.checkVisibility() && a.querySelector('span') && a.querySelector('b')).map((a) => {
+        const words = document.createRange();
+        words.selectNodeContents(a.querySelector('span')!);
+        const last = [...words.getClientRects()].pop()!;
+        const arrow = a.querySelector('b')!.getBoundingClientRect();
+        return { gap: Math.round(arrow.left - last.right), off: Math.round((arrow.top + arrow.bottom - last.top - last.bottom) / 2) };
+      }));
+      seen += gaps.length;
+      for (const g of gaps) if (g.gap < 4 || g.gap > 14 || Math.abs(g.off) > 5) apart.push(`${p.path}: ${g.gap}px after the last word, ${g.off}px lower`);
+    }
+    expect(seen).toBeGreaterThan(0);
+    expect(apart).toEqual([]);
+  });
+}
