@@ -2,13 +2,13 @@
   "/ desktop": {
     "hx": [117,119,388,123],
     "clients": [96,96,94,548],
-    "who": [0,0,96,467],
+    "who": [0,0,96,469],
     "enterprise": [0,96,96,100],
     "startups": [96,96,96,98],
-    "why": [0,96,95,128],
+    "why": [0,96,95,127],
     "work": [96,96,96,126],
     "insights": [96,0,96,-146],
-    "contact": [126,126,189,205]
+    "contact": [126,126,189,195]
   },
   "/ phone": {
     "hx": [114,113,243,116],
@@ -31,16 +31,16 @@
     "insights": [64,0,64,-144]
   },
   "/about/how-we-work desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "problem": [96,96,94,96],
     "move": [96,96,94,98],
     "ways": [96,96,94,100],
     "rhythm": [96,96,94,100],
-    "people": [96,96,94,100],
+    "people": [96,96,94,99],
     "checks": [96,96,94,100],
     "own": [96,96,94,100],
     "rokkun": [96,96,94,137],
-    "faq": [96,96,94,130],
+    "faq": [96,96,94,132],
     "contact": [96,96,194,199]
   },
   "/about/how-we-work phone": {
@@ -66,14 +66,14 @@
     "faq": [64,64,62,66]
   },
   "/about/life-at-rokkun desktop": {
-    "top": [120,72,300,269],
+    "top": [120,72,316,285],
     "studio": [96,96,94,126],
     "habits": [96,96,94,118],
     "week": [96,96,94,99],
-    "grow": [96,96,94,133],
+    "grow": [96,96,94,132],
     "moments": [96,96,94,672],
     "care": [96,96,94,100],
-    "faq": [96,96,94,130],
+    "faq": [96,96,94,132],
     "contact": [96,96,222,227]
   },
   "/about/life-at-rokkun phone": {
@@ -97,15 +97,15 @@
     "faq": [64,64,62,66]
   },
   "/about/our-story desktop": {
-    "top": [120,72,286,255],
+    "top": [120,72,302,271],
     "numbers": [96,96,94,121],
-    "why": [96,96,94,99],
-    "story": [96,96,94,114],
+    "why": [96,96,111,99],
+    "story": [96,96,94,123],
     "people": [96,96,94,104],
-    "believe": [96,96,94,137],
+    "believe": [96,96,94,136],
     "clients": [96,96,94,119],
-    "trust": [96,96,94,97],
-    "faq": [96,96,94,130],
+    "trust": [96,96,94,98],
+    "faq": [96,96,94,132],
     "contact": [96,96,225,242]
   },
   "/about/our-story phone": {
@@ -131,12 +131,12 @@
     "faq": [64,64,62,66]
   },
   "/about/trust-and-security desktop": {
-    "top": [120,72,286,255],
+    "top": [120,72,302,271],
     "data": [96,96,94,108],
     "certs": [96,96,94,100],
     "answers": [96,96,94,100],
     "review": [96,96,94,100],
-    "faq": [96,96,94,130],
+    "faq": [96,96,94,132],
     "contact": [96,96,225,242]
   },
   "/about/trust-and-security phone": {
@@ -156,15 +156,15 @@
     "faq": [64,64,62,66]
   },
   "/ai-first-software/build desktop": {
-    "top": [72,0,310,255],
+    "top": [72,0,326,271],
     "signs": [96,96,94,126],
     "ready": [96,96,94,122],
     "offer": [96,96,94,98],
     "scope": [96,96,94,119],
     "ai": [96,96,94,118],
     "run": [96,96,94,98],
-    "proof": [96,96,94,113],
-    "paper": [96,96,135,138],
+    "proof": [96,96,94,114],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -196,15 +196,15 @@
     "faq": [64,64,62,66]
   },
   "/ai-first-software/modernise desktop": {
-    "top": [72,0,310,255],
-    "signs": [96,96,94,127],
+    "top": [72,0,326,271],
+    "signs": [96,96,94,126],
     "ready": [96,96,94,122],
     "offer": [96,96,94,98],
     "scope": [96,96,94,119],
     "ai": [96,96,94,98],
     "run": [96,96,94,98],
-    "proof": [96,96,94,113],
-    "paper": [96,96,135,138],
+    "proof": [96,96,94,114],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -236,16 +236,16 @@
     "faq": [64,64,62,66]
   },
   "/ai-transformation/ai-strategy desktop": {
-    "top": [72,0,308,253],
+    "top": [72,0,324,269],
     "gap": [96,96,94,99],
     "ways": [96,96,94,139],
-    "move": [96,96,94,127],
+    "move": [96,96,94,128],
     "engagement": [96,96,94,111],
     "method": [96,96,94,129],
     "offer": [96,96,94,98],
-    "outcomes": [96,96,94,117],
-    "paper": [96,96,135,138],
-    "rokkun": [96,96,94,-392],
+    "outcomes": [96,96,94,118],
+    "paper": [96,96,135,139],
+    "rokkun": [96,96,94,-360],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
   },
@@ -277,13 +277,13 @@
   },
   "/ai-transformation/company-in-india desktop": {
     "top": [176,80,176,83],
-    "services": [96,96,96,119],
-    "move": [96,96,96,100],
+    "services": [96,96,96,117],
+    "move": [96,96,96,99],
     "examples": [96,96,96,117],
-    "why": [96,96,96,120],
+    "why": [96,96,96,119],
     "fit": [96,96,96,119],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
     "enquiry": [96,96,162,175]
   },
   "/ai-transformation/company-in-india phone": {
@@ -307,14 +307,14 @@
     "faq": [64,64,62,83]
   },
   "/ai-transformation/prepare-your-data-and-systems desktop": {
-    "top": [72,0,296,241],
-    "signs": [96,96,120,123],
-    "move": [96,96,94,127],
-    "ready": [96,96,125,117],
+    "top": [72,0,312,257],
+    "signs": [96,96,131,124],
+    "move": [96,96,94,128],
+    "ready": [96,96,125,118],
     "offer": [96,96,94,98],
     "scope": [96,96,129,133],
     "run": [96,96,94,98],
-    "paper": [96,96,135,138],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,128],
     "contact": [96,96,184,201]
@@ -346,13 +346,13 @@
     "faq": [64,64,62,66]
   },
   "/ai-transformation/private-and-sovereign-ai desktop": {
-    "top": [72,0,310,255],
+    "top": [72,0,326,271],
     "value": [96,96,94,97],
     "levels": [96,96,94,118],
     "journey": [96,96,94,98],
     "offer": [96,96,94,98],
-    "lyzr": [96,96,94,100],
-    "cases": [96,96,94,229],
+    "lyzr": [96,96,94,101],
+    "cases": [96,96,94,243],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -380,16 +380,16 @@
     "faq": [64,64,62,66]
   },
   "/ai-transformation/put-ai-to-work desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "gap": [96,96,94,127],
-    "move": [96,96,94,127],
+    "move": [96,96,94,128],
     "offer": [96,96,94,98],
     "flow": [96,96,94,98],
     "stack": [96,96,94,133],
     "loop": [96,96,94,98],
     "score": [96,96,94,121],
-    "proof": [96,96,94,113],
-    "paper": [96,96,135,138],
+    "proof": [96,96,94,114],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -423,15 +423,15 @@
     "faq": [64,64,62,66]
   },
   "/ai-transformation/run-and-scale desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "gap": [96,96,94,97],
-    "move": [96,96,94,127],
+    "move": [96,96,94,128],
     "layer": [96,96,94,98],
     "build": [96,96,94,98],
-    "portfolio": [96,96,94,98],
+    "portfolio": [96,96,94,105],
     "trace": [96,96,94,98],
     "run": [96,96,94,98],
-    "paper": [96,96,135,138],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -463,12 +463,12 @@
     "faq": [64,64,62,66]
   },
   "/careers desktop": {
-    "top": [120,72,286,255],
+    "top": [120,72,302,271],
     "roles": [96,96,94,124],
     "join": [96,96,94,130],
     "hire": [96,96,94,102],
     "grow": [96,96,94,101],
-    "faq": [96,96,94,130],
+    "faq": [96,96,94,132],
     "contact": [96,96,208,213]
   },
   "/careers phone": {
@@ -488,8 +488,8 @@
     "faq": [64,64,62,66]
   },
   "/contact desktop": {
-    "contact": [120,72,167,130],
-    "offices": [96,96,94,106],
+    "contact": [120,72,169,132],
+    "offices": [96,96,94,109],
     "others": [96,96,94,115]
   },
   "/contact phone": {
@@ -505,14 +505,14 @@
   "/digital-twins/company-in-india desktop": {
     "top": [176,80,176,83],
     "build": [96,96,96,119],
-    "work": [96,96,96,100],
-    "price": [96,96,96,100],
-    "gulf": [96,96,96,119],
-    "why": [96,96,96,120],
-    "choose": [96,96,96,124],
+    "work": [96,96,96,99],
+    "price": [96,96,96,99],
+    "gulf": [96,96,96,117],
+    "why": [96,96,96,119],
+    "choose": [96,96,96,123],
     "next": [96,96,96,121],
-    "faq": [96,96,94,130],
-    "enquiry": [96,96,160,164]
+    "faq": [96,96,94,132],
+    "enquiry": [96,96,162,175]
   },
   "/digital-twins/company-in-india phone": {
     "top": [136,56,136,59],
@@ -537,13 +537,13 @@
     "faq": [64,64,62,83]
   },
   "/digital-twins/operations desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "signs": [96,96,94,99],
     "what": [96,96,127,130],
     "see": [96,96,94,99],
-    "act": [96,96,120,-32],
+    "act": [96,96,121,-29],
     "offer": [96,96,94,98],
-    "hood": [96,96,122,139],
+    "hood": [96,96,141,148],
     "run": [96,96,94,98],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
@@ -574,13 +574,13 @@
     "faq": [64,64,62,66]
   },
   "/digital-twins/physical-assets desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "signs": [96,96,94,97],
     "twin": [96,96,94,117],
     "value": [96,96,94,99],
     "offer": [96,96,94,98],
-    "hood": [96,96,94,129],
-    "size": [96,96,106,135],
+    "hood": [96,96,94,130],
+    "size": [96,96,124,146],
     "uses": [96,96,94,99],
     "run": [96,96,94,98],
     "rokkun": [96,96,94,115],
@@ -614,7 +614,7 @@
     "faq": [64,64,62,66]
   },
   "/industries desktop": {
-    "top": [72,0,295,238],
+    "top": [72,0,311,254],
     "industries": [96,96,96,114],
     "problems": [96,96,96,100],
     "rokkun": [96,96,96,115],
@@ -633,9 +633,9 @@
     "rokkun": [64,64,64,89]
   },
   "/industries/education desktop": {
-    "top": [72,0,295,238],
+    "top": [72,0,311,254],
     "gap": [96,96,96,128],
-    "use-cases": [96,96,96,131],
+    "use-cases": [96,96,96,134],
     "software": [96,96,96,100],
     "decides": [96,96,96,99],
     "systems": [96,96,96,100],
@@ -670,9 +670,9 @@
     "faq": [64,64,62,72]
   },
   "/industries/fintech desktop": {
-    "top": [72,0,295,238],
+    "top": [72,0,311,254],
     "gap": [96,96,96,128],
-    "use-cases": [96,96,96,131],
+    "use-cases": [96,96,96,134],
     "software": [96,96,96,100],
     "decides": [96,96,96,99],
     "systems": [96,96,96,100],
@@ -707,9 +707,9 @@
     "faq": [64,64,62,72]
   },
   "/industries/healthcare desktop": {
-    "top": [72,0,295,238],
+    "top": [72,0,311,254],
     "gap": [96,96,96,128],
-    "use-cases": [96,96,96,114],
+    "use-cases": [96,96,96,122],
     "software": [96,96,96,100],
     "decides": [96,96,96,99],
     "systems": [96,96,96,100],
@@ -744,7 +744,7 @@
     "faq": [64,64,62,72]
   },
   "/industries/hospitality desktop": {
-    "top": [72,0,295,238],
+    "top": [72,0,311,254],
     "gap": [96,96,96,128],
     "use-cases": [96,96,96,114],
     "software": [96,96,96,100],
@@ -781,9 +781,9 @@
     "faq": [64,64,62,72]
   },
   "/industries/legal desktop": {
-    "top": [72,0,295,238],
+    "top": [72,0,311,254],
     "gap": [96,96,96,128],
-    "use-cases": [96,96,96,131],
+    "use-cases": [96,96,96,134],
     "software": [96,96,96,100],
     "decides": [96,96,96,99],
     "systems": [96,96,96,100],
@@ -818,9 +818,9 @@
     "faq": [64,64,62,72]
   },
   "/industries/manufacturing desktop": {
-    "top": [72,0,309,252],
+    "top": [72,0,325,267],
     "gap": [96,96,96,128],
-    "use-cases": [96,96,96,131],
+    "use-cases": [96,96,96,134],
     "software": [96,96,96,100],
     "decides": [96,96,96,99],
     "systems": [96,96,96,100],
@@ -852,9 +852,9 @@
     "faq": [64,64,62,72]
   },
   "/industries/real-estate desktop": {
-    "top": [72,0,295,238],
+    "top": [72,0,311,254],
     "gap": [96,96,96,128],
-    "use-cases": [96,96,96,119],
+    "use-cases": [96,96,96,122],
     "software": [96,96,96,100],
     "decides": [96,96,96,99],
     "systems": [96,96,96,100],
@@ -889,9 +889,9 @@
     "faq": [64,64,62,72]
   },
   "/industries/recruitment desktop": {
-    "top": [72,0,295,238],
+    "top": [72,0,311,254],
     "gap": [96,96,96,128],
-    "use-cases": [96,96,96,119],
+    "use-cases": [96,96,96,122],
     "software": [96,96,96,100],
     "decides": [96,96,96,99],
     "systems": [96,96,96,100],
@@ -939,15 +939,15 @@
     "projects": [64,64,64,82]
   },
   "/insights/case-studies/ai-astrology-app desktop": {
-    "top": [72,0,193,115],
-    "project": [96,96,96,124],
+    "top": [72,0,232,154],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/ai-astrology-app phone": {
@@ -973,15 +973,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/ai-cloud-platform desktop": {
-    "top": [72,0,155,77],
-    "project": [96,96,96,102],
+    "top": [72,0,208,131],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,133],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/ai-cloud-platform phone": {
@@ -1007,15 +1007,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/ai-property-manager desktop": {
-    "top": [72,0,234,157],
-    "project": [96,96,96,102],
+    "top": [72,0,259,182],
+    "project": [96,96,96,124],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/ai-property-manager phone": {
@@ -1041,15 +1041,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/ai-strength-coach desktop": {
-    "top": [72,0,234,157],
-    "project": [96,96,96,124],
+    "top": [72,0,259,182],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/ai-strength-coach phone": {
@@ -1075,15 +1075,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/ai-supply-chain-planner desktop": {
-    "top": [72,0,234,157],
-    "project": [96,96,96,102],
+    "top": [72,0,269,192],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/ai-supply-chain-planner phone": {
@@ -1109,15 +1109,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/ai-workspace desktop": {
-    "top": [72,0,208,130],
-    "project": [96,96,96,102],
+    "top": [72,0,246,168],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/ai-workspace phone": {
@@ -1143,15 +1143,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/audit-platform-team desktop": {
-    "top": [72,0,245,167],
-    "project": [96,96,96,102],
+    "top": [72,0,270,193],
+    "project": [96,96,96,124],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/audit-platform-team phone": {
@@ -1177,15 +1177,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/background-checks desktop": {
-    "top": [72,0,234,157],
-    "project": [96,96,96,124],
+    "top": [72,0,259,182],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/background-checks phone": {
@@ -1211,15 +1211,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/business-payments desktop": {
-    "top": [72,0,234,157],
-    "project": [96,96,96,102],
+    "top": [72,0,259,182],
+    "project": [96,96,96,124],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/business-payments phone": {
@@ -1245,15 +1245,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/car-care-bookings desktop": {
-    "top": [72,0,223,145],
-    "project": [96,96,96,124],
+    "top": [72,0,259,182],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/car-care-bookings phone": {
@@ -1279,15 +1279,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/care-team-platform desktop": {
-    "top": [72,0,238,161],
-    "project": [96,96,96,102],
+    "top": [72,0,273,196],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/care-team-platform phone": {
@@ -1313,15 +1313,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/clinical-ai desktop": {
-    "top": [72,0,271,194],
-    "project": [96,96,96,124],
+    "top": [72,0,294,216],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/clinical-ai phone": {
@@ -1347,15 +1347,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/coal-trading-platform desktop": {
-    "top": [72,0,208,130],
-    "project": [96,96,96,102],
+    "top": [72,0,246,168],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/coal-trading-platform phone": {
@@ -1381,15 +1381,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/custom-fit-clothing desktop": {
-    "top": [72,0,302,224],
-    "project": [96,96,96,102],
+    "top": [72,0,311,234],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/custom-fit-clothing phone": {
@@ -1415,15 +1415,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/cv-matching desktop": {
-    "top": [72,0,257,179],
-    "project": [96,96,96,102],
+    "top": [72,0,269,192],
+    "project": [96,96,96,124],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/cv-matching phone": {
@@ -1449,15 +1449,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/deal-introductions desktop": {
-    "top": [72,0,245,168],
-    "project": [96,96,96,102],
+    "top": [72,0,259,182],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/deal-introductions phone": {
@@ -1483,15 +1483,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/debt-management-crm desktop": {
-    "top": [72,0,208,130],
-    "project": [96,96,96,124],
+    "top": [72,0,246,168],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/debt-management-crm phone": {
@@ -1517,15 +1517,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/demand-forecasting-team desktop": {
-    "top": [72,0,282,205],
-    "project": [96,96,96,102],
+    "top": [72,0,294,216],
+    "project": [96,96,96,124],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/demand-forecasting-team phone": {
@@ -1551,16 +1551,16 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/dental-screening desktop": {
-    "top": [72,0,208,130],
-    "project": [96,96,96,102],
-    "product": [96,96,96,162],
+    "top": [72,0,236,158],
+    "project": [96,96,96,126],
+    "product": [96,96,96,170],
     "build": [96,96,118,98],
     "offerings": [96,96,96,118],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "decisions": [96,96,96,123],
     "today": [96,96,96,131],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/dental-screening phone": {
@@ -1588,15 +1588,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/digital-rent-payments desktop": {
-    "top": [72,0,197,119],
-    "project": [96,96,96,102],
+    "top": [72,0,246,168],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/digital-rent-payments phone": {
@@ -1622,15 +1622,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/donor-crm desktop": {
-    "top": [72,0,222,145],
-    "project": [96,96,96,124],
+    "top": [72,0,270,193],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/donor-crm phone": {
@@ -1656,15 +1656,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/email-advertising desktop": {
-    "top": [72,0,245,168],
-    "project": [96,96,96,124],
+    "top": [72,0,259,182],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/email-advertising phone": {
@@ -1690,15 +1690,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/emergency-medical-profile desktop": {
-    "top": [72,0,208,130],
-    "project": [96,96,96,102],
+    "top": [72,0,246,168],
+    "project": [96,96,96,124],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/emergency-medical-profile phone": {
@@ -1724,15 +1724,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/hotel-operations desktop": {
-    "top": [72,0,245,168],
-    "project": [96,96,96,102],
+    "top": [72,0,259,182],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/hotel-operations phone": {
@@ -1758,15 +1758,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/insurance-verification desktop": {
-    "top": [72,0,261,183],
-    "project": [96,96,96,102],
+    "top": [72,0,273,196],
+    "project": [96,96,96,126],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/insurance-verification phone": {
@@ -1792,15 +1792,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/invoice-data-extraction desktop": {
-    "top": [72,0,261,183],
-    "project": [96,96,96,102],
+    "top": [72,0,293,215],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/invoice-data-extraction phone": {
@@ -1826,15 +1826,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/music-licensing desktop": {
-    "top": [72,0,275,198],
-    "project": [96,96,96,102],
+    "top": [72,0,307,230],
+    "project": [96,96,96,124],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/music-licensing phone": {
@@ -1860,15 +1860,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/nurse-shift-booking desktop": {
-    "top": [72,0,302,224],
-    "project": [96,96,96,124],
+    "top": [72,0,311,234],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/nurse-shift-booking phone": {
@@ -1894,15 +1894,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/outdoor-advertising desktop": {
-    "top": [72,0,282,205],
-    "project": [96,96,96,102],
+    "top": [72,0,294,216],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/outdoor-advertising phone": {
@@ -1928,15 +1928,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/patient-app desktop": {
-    "top": [72,0,234,157],
-    "project": [96,96,96,102],
+    "top": [72,0,250,172],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/patient-app phone": {
@@ -1962,16 +1962,16 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/press-monitoring desktop": {
-    "top": [72,0,234,157],
-    "project": [96,96,96,124],
-    "result": [96,96,141,179],
-    "how": [96,96,96,118],
+    "top": [72,0,259,182],
+    "project": [96,96,96,126],
+    "result": [96,96,141,196],
+    "how": [96,96,96,120],
     "control": [96,96,96,97],
     "offerings": [96,96,96,118],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "rollout": [96,96,96,98],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/press-monitoring phone": {
@@ -1999,15 +1999,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/property-cash-flow desktop": {
-    "top": [72,0,245,167],
-    "project": [96,96,96,102],
+    "top": [72,0,280,202],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/property-cash-flow phone": {
@@ -2033,15 +2033,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/property-lead-agents desktop": {
-    "top": [72,0,297,219],
-    "project": [96,96,96,124],
+    "top": [72,0,308,231],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,228,243]
   },
   "/insights/case-studies/property-lead-agents phone": {
@@ -2067,15 +2067,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/recruitment-platform desktop": {
-    "top": [72,0,208,130],
-    "project": [96,96,96,102],
+    "top": [72,0,246,168],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/recruitment-platform phone": {
@@ -2101,15 +2101,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/repeat-orders desktop": {
-    "top": [72,0,276,198],
-    "project": [96,96,96,102],
+    "top": [72,0,287,210],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/repeat-orders phone": {
@@ -2135,15 +2135,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/ride-hailing desktop": {
-    "top": [72,0,260,182],
+    "top": [72,0,274,197],
     "project": [96,96,96,102],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/ride-hailing phone": {
@@ -2169,15 +2169,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/smart-parking desktop": {
-    "top": [72,0,245,168],
-    "project": [96,96,96,102],
+    "top": [72,0,259,182],
+    "project": [96,96,96,124],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/smart-parking phone": {
@@ -2203,15 +2203,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/student-job-portal desktop": {
-    "top": [72,0,230,153],
-    "project": [96,96,96,102],
+    "top": [72,0,246,168],
+    "project": [96,96,96,126],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/student-job-portal phone": {
@@ -2237,15 +2237,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/supplier-marketplace desktop": {
-    "top": [72,0,260,182],
-    "project": [96,96,96,102],
+    "top": [72,0,284,206],
+    "project": [96,96,96,124],
     "how": [96,96,96,97],
     "result": [96,96,96,120],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/supplier-marketplace phone": {
@@ -2271,15 +2271,15 @@
     "next": [48,0,50,315]
   },
   "/insights/case-studies/university-analytics desktop": {
-    "top": [72,0,234,157],
-    "project": [96,96,96,102],
+    "top": [72,0,269,192],
+    "project": [96,96,96,124],
     "result": [96,96,96,120],
     "how": [96,96,96,97],
     "offerings": [96,96,96,118],
     "built": [96,96,96,131],
-    "technologies": [96,96,96,122],
+    "technologies": [96,96,96,123],
     "sec": [72,72,69,74],
-    "next": [72,0,74,166],
+    "next": [72,0,74,174],
     "contact": [96,96,242,257]
   },
   "/insights/case-studies/university-analytics phone": {
@@ -2307,7 +2307,7 @@
   "/insights/guides desktop": {
     "top": [176,80,176,116],
     "all": [96,96,96,114],
-    "enquiry": [96,96,160,164]
+    "enquiry": [96,96,162,175]
   },
   "/insights/guides phone": {
     "top": [136,56,136,92],
@@ -2322,12 +2322,12 @@
     "agent": [96,96,96,100],
     "uses": [96,96,96,100],
     "steps": [96,96,96,100],
-    "cancelled": [96,96,96,124],
-    "price": [96,96,96,100],
+    "cancelled": [96,96,96,123],
+    "price": [96,96,96,99],
     "payback": [96,96,96,139],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
     "enquiry": [96,96,162,175]
   },
   "/insights/guides/ai-agents-for-business phone": {
@@ -2357,15 +2357,15 @@
   "/insights/guides/ai-companies-bangalore desktop": {
     "top": [176,80,176,83],
     "kinds": [96,96,96,100],
-    "price": [96,96,96,100],
+    "price": [96,96,96,99],
     "agents": [96,96,96,100],
-    "visit": [96,96,96,124],
+    "visit": [96,96,96,123],
     "hire": [96,96,96,100],
     "rokkun": [96,96,96,119],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,121],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/ai-companies-bangalore phone": {
     "top": [136,56,136,59],
@@ -2393,17 +2393,17 @@
   },
   "/insights/guides/ai-consultancy-uk desktop": {
     "top": [176,80,176,83],
-    "price": [96,96,96,100],
+    "price": [96,96,96,99],
     "rates": [96,96,96,100],
     "ready": [96,96,96,139],
-    "where": [96,96,96,120],
+    "where": [96,96,96,119],
     "cities": [96,96,96,100],
     "rules": [96,96,96,100],
     "team": [96,96,96,100],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/ai-consultancy-uk phone": {
     "top": [136,56,136,59],
@@ -2433,18 +2433,18 @@
   },
   "/insights/guides/ai-consulting-australia desktop": {
     "top": [176,80,176,83],
-    "price": [96,96,96,100],
-    "where": [96,96,96,120],
+    "price": [96,96,96,99],
+    "where": [96,96,96,119],
     "need": [96,96,96,100],
     "rules": [96,96,96,100],
     "payback": [96,96,96,139],
     "team": [96,96,96,100],
     "cities": [96,96,96,100],
-    "quote": [96,96,96,124],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "quote": [96,96,96,123],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/ai-consulting-australia phone": {
     "top": [136,56,136,59],
@@ -2476,17 +2476,17 @@
   },
   "/insights/guides/ai-consulting-uae-saudi-arabia-oman desktop": {
     "top": [176,80,176,83],
-    "price": [96,96,96,100],
-    "where": [96,96,96,120],
+    "price": [96,96,96,99],
+    "where": [96,96,96,119],
     "cities": [96,96,96,100],
     "rules": [96,96,96,100],
     "need": [96,96,96,100],
     "payback": [96,96,96,139],
     "team": [96,96,96,119],
-    "quote": [96,96,96,124],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
+    "quote": [96,96,96,123],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-consulting-uae-saudi-arabia-oman phone": {
@@ -2522,15 +2522,15 @@
     "uses": [96,96,96,117],
     "picture": [96,96,96,100],
     "limits": [96,96,96,119],
-    "result": [96,96,96,120],
-    "price": [96,96,96,100],
+    "result": [96,96,96,119],
+    "price": [96,96,96,99],
     "cameras": [96,96,96,131],
-    "privacy": [96,96,96,124],
+    "privacy": [96,96,96,123],
     "rules": [96,96,96,119],
     "plan": [96,96,96,99],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-for-existing-cctv-cameras phone": {
@@ -2567,17 +2567,17 @@
     "top": [176,80,176,83],
     "uses": [96,96,96,117],
     "office": [96,96,96,100],
-    "today": [96,96,96,120],
-    "price": [96,96,96,100],
+    "today": [96,96,96,119],
+    "price": [96,96,96,99],
     "plan": [96,96,96,99],
     "payback": [96,96,96,139],
     "rules": [96,96,96,100],
     "ready": [96,96,96,139],
-    "supplier": [96,96,96,124],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "supplier": [96,96,96,123],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,170]
   },
   "/insights/guides/ai-for-recruitment-agencies phone": {
     "top": [136,56,136,59],
@@ -2611,16 +2611,16 @@
   },
   "/insights/guides/ai-implementation-cost-india desktop": {
     "top": [176,80,176,83],
-    "price": [96,96,96,100],
+    "price": [96,96,96,99],
     "parts": [96,96,96,100],
     "running": [96,96,96,119],
     "payback": [96,96,96,139],
     "drivers": [96,96,96,100],
-    "quote": [96,96,96,124],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "quote": [96,96,96,123],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/ai-implementation-cost-india phone": {
     "top": [136,56,136,59],
@@ -2649,15 +2649,15 @@
   "/insights/guides/ai-in-manufacturing desktop": {
     "top": [176,80,176,83],
     "uses": [96,96,96,119],
-    "adoption": [96,96,96,100],
-    "inspection": [96,96,96,120],
-    "price": [96,96,96,100],
+    "adoption": [96,96,96,99],
+    "inspection": [96,96,96,119],
+    "price": [96,96,96,99],
     "first": [96,96,96,131],
     "plan": [96,96,96,99],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/ai-in-manufacturing phone": {
     "top": [136,56,136,59],
@@ -2686,17 +2686,17 @@
   "/insights/guides/ai-knowledge-base-for-company-documents desktop": {
     "top": [176,80,176,83],
     "uses": [96,96,96,100],
-    "today": [96,96,96,120],
+    "today": [96,96,96,119],
     "access": [96,96,96,100],
     "buy": [96,96,96,119],
     "where": [96,96,96,100],
-    "price": [96,96,96,100],
+    "price": [96,96,96,99],
     "payback": [96,96,96,139],
-    "test": [96,96,96,124],
+    "test": [96,96,96,123],
     "plan": [96,96,96,100],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/ai-knowledge-base-for-company-documents phone": {
@@ -2731,16 +2731,16 @@
   },
   "/insights/guides/ai-pilots-to-production desktop": {
     "top": [176,80,176,83],
-    "numbers": [96,96,96,100],
+    "numbers": [96,96,96,99],
     "causes": [96,96,96,100],
     "gap": [96,96,96,100],
     "ready": [96,96,96,131],
     "decide": [96,96,96,100],
-    "next-pilot": [96,96,96,124],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "next-pilot": [96,96,96,123],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/ai-pilots-to-production phone": {
     "top": [136,56,136,59],
@@ -2768,15 +2768,15 @@
   },
   "/insights/guides/digital-twin-cost desktop": {
     "top": [176,80,176,83],
-    "price": [96,96,96,100],
-    "parts": [96,96,96,173],
+    "price": [96,96,96,99],
+    "parts": [96,96,96,190],
     "drivers": [96,96,96,119],
     "need": [96,96,96,100],
     "payback": [96,96,96,139],
-    "quote": [96,96,96,124],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "quote": [96,96,96,123],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/digital-twin-cost phone": {
     "top": [136,56,136,59],
@@ -2804,15 +2804,15 @@
     "top": [176,80,176,83],
     "have": [96,96,96,100],
     "speed": [96,96,96,100],
-    "connect": [96,96,96,117],
+    "connect": [96,96,96,119],
     "path": [96,96,96,100],
     "ready": [96,96,96,131],
-    "safe": [96,96,96,124],
+    "safe": [96,96,96,123],
     "plan": [96,96,96,99],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,175]
   },
   "/insights/guides/digital-twin-existing-plc-data phone": {
     "top": [136,56,136,59],
@@ -2845,12 +2845,12 @@
     "is": [96,96,96,100],
     "types": [96,96,96,100],
     "examples": [96,96,96,100],
-    "uses": [96,96,96,119],
+    "uses": [96,96,96,117],
     "need": [96,96,96,139],
-    "price": [96,96,96,100],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
+    "price": [96,96,96,99],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
     "enquiry": [96,96,160,164]
   },
   "/insights/guides/digital-twin-in-manufacturing phone": {
@@ -2879,16 +2879,16 @@
   },
   "/insights/guides/digital-twin-uk-manufacturers desktop": {
     "top": [176,80,176,83],
-    "price": [96,96,96,100],
+    "price": [96,96,96,99],
     "fit": [96,96,96,100],
     "funding": [96,96,96,100],
     "payback": [96,96,96,139],
-    "security": [96,96,96,124],
+    "security": [96,96,96,123],
     "abroad": [96,96,96,100],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/digital-twin-uk-manufacturers phone": {
     "top": [136,56,136,59],
@@ -2918,15 +2918,15 @@
     "top": [176,80,176,83],
     "week": [96,96,96,119],
     "roles": [96,96,96,117],
-    "market": [96,96,96,120],
-    "salary": [96,96,96,100],
+    "market": [96,96,96,119],
+    "salary": [96,96,96,99],
     "need": [96,96,96,139],
     "options": [96,96,96,100],
-    "rules": [96,96,96,124],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "rules": [96,96,96,123],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/forward-deployed-engineer phone": {
     "top": [136,56,136,59],
@@ -2957,16 +2957,16 @@
   "/insights/guides/predictive-maintenance-in-manufacturing desktop": {
     "top": [176,80,176,83],
     "types": [96,96,96,100],
-    "numbers": [96,96,96,120],
+    "numbers": [96,96,96,119],
     "choose": [96,96,96,117],
     "sensors": [96,96,96,100],
-    "price": [96,96,96,100],
+    "price": [96,96,96,99],
     "payback": [96,96,96,139],
     "plan": [96,96,96,99],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/predictive-maintenance-in-manufacturing phone": {
     "top": [136,56,136,59],
@@ -2998,14 +2998,14 @@
     "top": [176,80,176,83],
     "compare": [96,96,96,117],
     "choose": [96,96,96,100],
-    "how": [96,96,96,100],
-    "price": [96,96,96,100],
+    "how": [96,96,96,99],
+    "price": [96,96,96,99],
     "ready": [96,96,96,139],
     "repair": [96,96,96,100],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/rag-vs-fine-tuning phone": {
     "top": [136,56,136,59],
@@ -3035,15 +3035,15 @@
     "top": [176,80,176,83],
     "price": [96,96,96,100],
     "bill": [96,96,96,100],
-    "market": [96,96,96,100],
+    "market": [96,96,96,99],
     "compare": [96,96,96,100],
     "outcome": [96,96,96,100],
     "fit": [96,96,96,139],
-    "questions": [96,96,96,124],
-    "next": [96,96,96,123],
-    "faq": [96,96,94,130],
-    "sources": [96,96,96,137],
-    "enquiry": [96,96,160,164]
+    "questions": [96,96,96,123],
+    "next": [96,96,96,122],
+    "faq": [96,96,94,132],
+    "sources": [96,96,96,141],
+    "enquiry": [96,96,162,172]
   },
   "/insights/guides/software-development-rates phone": {
     "top": [136,56,136,59],
@@ -3143,14 +3143,14 @@
     "changes": [0,0,24,23]
   },
   "/tech-startups/ai-engineering desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "problem": [96,96,94,97],
     "offer": [96,96,94,98],
     "capabilities": [96,96,94,602],
     "tech": [96,96,94,111],
     "feature": [96,96,94,98],
-    "cases": [96,96,94,113],
-    "paper": [96,96,135,138],
+    "cases": [96,96,94,114],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -3180,15 +3180,15 @@
     "faq": [64,64,62,66]
   },
   "/tech-startups/cybersecurity-and-ai-security desktop": {
-    "top": [72,0,310,255],
+    "top": [72,0,326,271],
     "problem": [96,96,94,97],
     "offer": [96,96,94,98],
-    "attack": [96,96,94,164],
-    "redteam": [96,96,99,34],
+    "attack": [96,96,94,162],
+    "redteam": [96,96,94,32],
     "partners": [96,96,94,113],
     "feature": [96,96,94,98],
-    "cases": [96,96,94,113],
-    "paper": [96,96,135,138],
+    "cases": [96,96,94,114],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -3220,15 +3220,15 @@
     "faq": [64,64,62,66]
   },
   "/tech-startups/data-engineering desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "problem": [96,96,94,97],
     "offer": [96,96,94,98],
     "build": [96,96,94,602],
-    "stage": [96,96,94,163],
+    "stage": [96,96,94,165],
     "tech": [96,96,94,111],
     "feature": [96,96,94,98],
-    "cases": [96,96,94,113],
-    "paper": [96,96,135,138],
+    "cases": [96,96,94,114],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -3260,14 +3260,14 @@
     "faq": [64,64,62,66]
   },
   "/tech-startups/devops-and-cloud-engineering desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "problem": [96,96,94,97],
     "offer": [96,96,94,98],
     "build": [96,96,94,602],
     "bill": [96,96,94,99],
     "tech": [96,96,94,111],
     "feature": [96,96,94,98],
-    "cases": [96,96,94,113],
+    "cases": [96,96,94,114],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -3297,7 +3297,7 @@
     "faq": [64,64,62,66]
   },
   "/tech-startups/forward-deployment-engineering desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "problem": [96,96,94,97],
     "offer": [96,96,94,98],
     "build": [96,96,94,602],
@@ -3331,16 +3331,16 @@
     "faq": [64,64,62,66]
   },
   "/tech-startups/product-and-software-engineering desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "problem": [96,96,94,97],
     "offer": [96,96,94,98],
-    "build": [96,96,94,128],
-    "design": [96,96,94,112],
+    "build": [96,96,94,127],
+    "design": [96,96,94,114],
     "reeng": [96,96,94,112],
     "tech": [96,96,94,111],
     "feature": [96,96,94,98],
-    "cases": [96,96,94,113],
-    "paper": [96,96,135,138],
+    "cases": [96,96,94,114],
+    "paper": [96,96,135,139],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -3374,14 +3374,14 @@
     "faq": [64,64,62,66]
   },
   "/tech-startups/qa-engineering desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "problem": [96,96,94,97],
     "offer": [96,96,94,98],
     "build": [96,96,94,602],
     "catch": [96,96,94,114],
-    "covlant": [96,96,94,100],
+    "covlant": [96,96,94,101],
     "feature": [96,96,94,98],
-    "cases": [96,96,94,113],
+    "cases": [96,96,94,114],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]
@@ -3411,14 +3411,14 @@
     "faq": [64,64,62,66]
   },
   "/tech-startups/remote-engineering-teams desktop": {
-    "top": [72,0,296,241],
+    "top": [72,0,312,257],
     "problem": [96,96,94,97],
     "offer": [96,96,94,98],
     "build": [96,96,94,602],
     "team": [96,96,94,100],
     "hours": [96,96,94,100],
     "feature": [96,96,94,98],
-    "cases": [96,96,94,113],
+    "cases": [96,96,94,114],
     "rokkun": [96,96,94,115],
     "faq": [96,96,94,131],
     "contact": [96,96,184,201]

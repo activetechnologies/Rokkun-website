@@ -10,8 +10,8 @@ html body main :is(
 ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:44px!important}
 /* the name on an open panel, a closing line under a section: 20 */
 html body main :is(
-.gd-rng b,.stb h4,.ks-txt-o,.rkc h3,.t3-m em,.gp strong,.rk-call,.pbd-q,.wp-s h3,.os-rec em,.hwy b,.pkr p,.sp h3,.ks-zones b,.cw h3,.ks-kv dt,.dc-h,.s0 b,.rv-h,.lz-rk,
-.lz-wm,.s0 h3,.tmx-q,.obp h3,.sv-end,.ks-say,.rq-ask,.dt-call,.mvx-q b,.cs8-h b,.sg-need,.ts-inc-h,.cr-no h3,.cr-none h3,.tm div>b,.ct-top h2,.la-wd1:not(.on) .la-wk-t,.ks-ch p+p
+.gd-rng b,.stb h4,.ks-txt-o,.rkc h3,.t3-m em,.gp strong,.rk-call,.pbd-q,.wp-s h3,.os-rec em,.hwy b,.pkr p,.sp h3,.ks-zones b,.cw h3,.ks-kv dt,.dc-h,.cr-fy-c b,.rv-h,.lz-rk,
+.lz-wm,.cr-fy-now h3,.tmx-q,.obp h3,.sv-end,.ks-say,.rq-ask,.dt-call,.mvx-q b,.cs8-h b,.sg-need,.ts-inc-h,.cr-no h3,.cr-none h3,.tm div>b,.ct-top h2,.la-wd1:not(.on) .la-wk-t,.ks-ch p+p
 ):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:20px!important}
 /* names in columns, on cards and in steps, tabs, questions: 18 */
 html body main :is(
