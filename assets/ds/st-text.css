@@ -1,0 +1,62 @@
+/* The smaller text of the inner pages on a computer (Akshay, 1 Jan 2027; docs/STYLE.md, "Type"). Every page but the homepage links this file, last.
+   It only sets sizes. Phones and tablets keep theirs. A new part needs no line here: write the size of the table in its own styles.
+   tests/sizes.spec.ts checks every page against the table. */
+@media (min-width:981px){
+/* the banner of a page: up to 76 */
+html body main :is(.hero,.ab-hero:not(.ct-hero),.wp-stand,.ks-cover) h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(44px,min(5.4vw,10.4vh),76px)!important}
+/* a section headline, the result of a calculator: 44 */
+html body main :is(
+.h2,#enquiry h2,.xf b>span,.gd-out>.gd-big,.phz-n button,.oxs-h3,.h2 span,.la-wd1.on .la-wk-t
+):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:44px!important}
+/* the name on an open panel, a closing line under a section: 20 */
+html body main :is(
+.gd-rng b,.stb h4,.ks-txt-o,.rkc h3,.t3-m em,.gp strong,.rk-call,.pbd-q,.wp-s h3,.os-rec em,.hwy b,.pkr p,.sp h3,.ks-zones b,.cw h3,.ks-kv dt,.dc-h,.s0 b,.rv-h,.lz-rk,
+.lz-wm,.s0 h3,.tmx-q,.obp h3,.sv-end,.ks-say,.rq-ask,.dt-call,.mvx-q b,.cs8-h b,.sg-need,.ts-inc-h,.cr-no h3,.cr-none h3,.tm div>b,.ct-top h2,.la-wd1:not(.on) .la-wk-t,.ks-ch p+p
+):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:20px!important}
+/* names in columns, on cards and in steps, tabs, questions: 18 */
+html body main :is(
+.stb-t button,.gd-c3 th>div,.ug-w b,.ks-w li>a>b,.ks-w li>a>i,.ks-w h3>b,.ab-w ol>li>h3,.ks-3 h3,.ks-tech dt,.ks-txt span,.rkw h3,.qc h3,.ab-w a>h3,.gd-sizes h3,
+.st-p h3,.rkh h3,.stb-t span,.ug-t b,.gd-two h3,.tch h3,.fn h3,.lw h3,.gd-c4 th>div,.rkc-tb b,.wp-m h3,.rk-pick span>b,.ts-q h4,.gd-by h3,.stm h3,.bd span,.la-wk dd,
+.ab-w li>span>b,.st-b,.dz h3,#decides b,.rk-pick button>b,.ab-paper span>b,.ab-band li>div>h3,.ig h3,.gd-t3 tbody>tr>th,.pbd-f p,.gd-c2 th>div,.sg-t,.vg h3,
+.ks-w div>button>b,.aq li>b,.stv-b li,.rv-b span,.stv b,.bmd h3,.ak-s b,.cr-hp i,.ab-band ol>li>b,.notes h4,.pkr span,.sp-t span,.ks-lay h3,.ts-q button,.sx h3,.dqb-n,
+.dqb-h,.t3 h3,.uhd-q,.hwh h3,.wcx h3,.hwy h3,.la-hb a,.mvx-n b,.la-hp h3,.cs8-sp b,.bmd-t span,.gl-pick-b b,.gd-t2 strong,.nm,.lv b,.wt b,.gd-t2 tbody>tr>th,.xp3 h3,
+.sg-s b,.pb-c h3,.xp3-b b,.uh-v3 b,.tw-fn b,.one li>b,.ct-oh h3,.pbd-gb b,.rgx-o h3,.la-spec p,.ts-col h3,.ks-calls h3,.ks-w tbody>tr>th,.twp-t,.pwr h3,.tiers-h,.df-o h3,
+.ts-it>h4,.ckx-iso b,.dv-t span,.dnotes h4,.ct-card h3,.pf button>b,.g1-t,.sc-gt,.ts-q-t,.m3-h p,.g2-h p,.ds-w i,.rgx-oh,.ts-j-cv,.t3-dd b,.ckx-dn b,.owx-dt b,.po-top b,
+.ks-now p,.gl-now p,.fx-who b,.ctls span,.ppx p>span,.vhead span,.gd-five h3,.ak-nw .ak-t,.ts-pk-n span,.ts-j-s>span.t,.m2-card p.t,.xp3.on .xp3-b>em
+):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:18px!important}
+/* text inside columns, cards, panels, steps, tables and graphics: 14 */
+html body main :is(
+.gd-t td>div,.ug-w span,.ks-w dd>ul>li,.ks-w dd,.ug-o,.stb-c li,.ks-w li>a>span,.rkh-r,.rkw-c span,.ks-3 p,.qc p,.ks-rows p,.rcp b,.ks-tech small,.rkw li>p,
+.rcp span,.gd-ask p,.gd-sources b,.gd-t div>strong,.dt td,.sts li>span,.gp b,.ab-w a>p,.ab-w li>a>b,.gd-calc b,.wp-m li,.gd-sizes p,.st-p div>p,.rkh-t,.rkc-r span,
+.qt span,.sg h3,.ks-t,.qc b,.ks-r p,.ug-t span,.ic span,.gd-two p,.ks-b a>b,.st-quiet li,.tch-w,.fn p,.fn b,.trk em,.ks-b a>span,.sp-p span,.fn span,
+.gd-stats dd,.dt tbody>tr>th,.tch a>span,.rkc-t,.ae-mg i,.rkc-d b,.rk-pick p,.cmp td,.rkc-r a>b,.rkc-d span,.pbd-r p,.ab-w .gd-l,.sw-f b,.ks-pick-p b,.gd-out dt,
+.gd-out dd,.lv td,.sw-f span,.xf-c b,.wp-m p,.sg-c li,.ql ol>li,.xf-cap p,.st-list p,.wp-s label,.ab-w li>button>b,.gl-t,.of li,.ts-qq p,.uhw b,.ab-band li,.stm b,.sy-f b,
+.tq span,.stm span,.bd-a p,.sy-f span,.cr-hp p,.la-wk dt,.t3-src b,.wp-cap span,.os-band ul>li>span,.ct-of span,.t3-g div>b,.svs li>b,.t3-src span,.pw-n,.pwm-p,
+.rk-cell>span,.dz-r p,.xp3 li,.ig b,.gd-even div,.phz li>span,.stv span,.ab-band li>p,.ts-it div>h4,.sz b,.stp-s,.stp i,.ppx b,.ds-g li>b,.gd-why,.sg li>span,.rgx-g span,
+.cr-hp b,.ox-r3,.rcp-h,.pbd-p,.stp-l span,.stb-c b,.twp-l b,.pbd-f b,.ks-3 li,.n3 p,.sx p,.vg-b,.ug-a span,.ql em,.lv th,.stb-c span,.pbd-t span,.ts-d b,.wcx-r p,.phz-b p,
+.pbd-f a>span,.wp-cap b,#score li,.ap-c span,.pb-body p,.wp-ck span,.st-quiet li>span,.gd-t td,.rm-l,.sc b,.fx-v,.gd-two p>a,.n3 li,.se-mn,.tws-c,.se-w p,.ks-steps span,
+.os-pr p,.w-sit p,.leave b,.chk span,.uh2-cp p,.uh-ac li,.la-care p,.rv-p span,.rk-pk span,.uhw-l span,.ks-calls p,#ways div>b,.n3 a,.xf-kpi>span,.sp p,.leave p>span,
+.obp p,.doc-c,.dv li,.bmd-o,.aq-pb,.ctls p,.aq-r b,.la-wk-d,.po-b li,.t3-srcn,.hrx p>b,.phz-rk b,.ks-lay p,.gp-calc div>span,.mvx-p span,.cv-side span,#portfolio div>b,
+.cw a,.of i,.lv a,.hwh p,.wcx-d,.hwy-i,.uhd-a,.uhd-e,.pod b,#work li>p,#path li>p,.qrow p,.dqb em,.t3-d p,.gd-t p,.tmx-fc,.la-hp-l,.hwy-p p,.phz p>b,.ak span,
+.cr-hp button>span,.dqb-nh b,.lv-all li,.hwh-l span,.wcx-l span,.rkh-k span,.pwm-t span,.cs8-sp span,.aq-left span,.dqb-ans span,.dv ul>li>span,.w-d,.dz b,.of p,
+.phz figcaption>b,.xp3-d,.xp3-t,.sg-sh,.tmx-m,.p5-l b,.p5-l p,.pb-f b,.pb-f i,.pbd-gl,.sm-r b,.cv-t b,.ds-w li,.th span,.cr-pn-s,.wt-pt p,.ks-w td,.rt-rt p,.ts-col-m,
+.ds-g a>b,.ks-tab b,.rgx-og p,.of-d span,.cv-d span,.ts-ck span,.aw-lg span,.po-b small,.rm-m small,.lv th>span,.ct-ck time,.rq li>span,#move li>p,.aw-pts span,
+.rt div>span,.hrx-ev span,#engagement b,#engagement .wrap>div>div>div>p:not(.eb),.ct-tabs button,.ct-ot span>span,.ap-k,.cw-d,.cw b,.dz-n,.pf-y,.mvx-d,.pwr a,.rc-y b,.mvx dd,.rhx dd,.stat p,.stat a,.df-o p,
+.pf-m b,.sg-p b,.ft-n b,.ts-rg p,.lg-x em,.notes p,.ct-lh b,.fw-pg p,.qproof p,.qproof a,.ppx-tl b,.ppx-tl p,.ab-w .vh,.pwm .pqk,.cw-r span,.of-p li>b,.cs8 div>b,
+.rt-rt p>b,.pf-m span,.pqlk span,.fi-tx span,.ds-g a>span,.dqb-ru span,.ks-play .vh,.tmx-wh span,.dc-n,.wt-n,.sz-n,.rv-c,.rc-yl,.obp b,.st-in,.mtext,.doc b,.cs8-n,.rk-pk,
+.bmd-f,.sc-ok,.ucs-l,.t3-pt,.sg-nx,.rv-tt,.hrx-k,.ts-j-w,.ts-q b,.ckx-dl,.ds-f p,.cs8-rp,.sx-k b,.df-o b,.head i,.aq p>b,.ic-n p,.tm p>b,.cv p>b,.cv a>b,.ts-j-cn,.mq-note,
+.dz span,.mvx-s b,.rhx-q b,.tiers-n,.bmd-f b,.sx span,.rkw a>b,.cr-rh b,.cr-gone,.cr-fy-d,.wt-an p,.fx-bd b,.sg-skip,.rv-dh b,.rgx-c b,.ckx-ch b,.ckx-dw b,.owx-dt p,
+.dnotes p,.lv-all p,.ks-w>.vh,.wp-fig p,.ts-q-pr p,.of-n span,.cr-none p,.ic-n span,.ks-stop b,.rhx-q span,.rkw a>span,.cr-up span,.cr-dd span,.wp-new a>b,.rt-c1 span,
+.rq-dd span,.sg-nm span,.ct-cg span,.rgx p>span,.df-o a>span,.ks-now span,.gl-now span,.ak-bf .ak-t,.tmx-ai span,.rkw button>b,.wp-more span,.rkw button>span,.ks-how li>p,
+.ks-ch li>p:not(p+p),.stb-c dd:not(.stb-k),.gd-flow li>p:not(.gd-n),.stb-c>p:not(.stb-pl),.lw li>p:not(.hc-lbl),.dn>p:not(.gt),.tq-b p:not(.tq-e),.st-cell>div>p:not(.stm-w),.ug-a .lk b,.phz-kv:not(.big) li>b,
+.t3-ddm li:not(.t3-ddh),.aq-sg p:not(.aq-why),.xp3:not(.on) .xp3-b>em,.pwm-tx>p:not(.pw-l),.ql-ui p.t,.rt-set span:not(.rt-sl),.phz-ts p:not(:first-child)>span,.pf-b>p:not(.pf-w),.pw-c p:not(.pqk),.pw-ai p:not(.pqk),.gd-five p:not(.gd-n),.wrap.row .card>p:not(.lb),.wrap>.row>div>p:not(.eb)
+):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px!important}
+/* the word of a gate that is passed: 16 */
+html body main .mvx-gt b:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:16px!important}
+/* the tick of a list stands level with its first line */
+html body main .stb-c li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before{margin-top:-1.5px}
+html body main .mvx-gt>i:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:2px}
+/* the lines of two columns side by side, and of two parts of a card, never come close together */
+html body #build .stb-c ul:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:30px}
+html body #bill .rv-q:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:48px}
+}

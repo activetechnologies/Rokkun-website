@@ -7,10 +7,12 @@ import { pages, widths } from './pages';
 
 /** Every size a text may have (docs/STYLE.md, "Type"). */
 const SCREENS = [
-  { name: 'computer', width: 1440, height: 900, sizes: [12, 13, 16, 18, 20, 24, 28, 36, 40, 52], banner: [60, 92] },
+  { name: 'computer', width: 1440, height: 900, sizes: [12, 13, 14, 16, 18, 20, 28, 36, 40, 44], banner: [60, 76] },
   { name: 'tablet', width: 820, height: 1180, sizes: [12, 13, 16, 17, 18, 20, 22, 26, 32, 40], banner: [40, 72] },
   { name: 'phone', width: 390, height: 844, sizes: [12, 13, 16, 17, 18, 20, 22, 26, 28, 32, 40], banner: [35, 44] },
 ];
+/** The homepage is larger on a computer. */
+const HOME = { sizes: [12, 13, 16, 18, 20, 24, 28, 36, 40, 52], banner: [60, 92] };
 /** The exceptions of the rule book: a picture of a screen or a cover, and one figure or word that is the picture of its section. */
 const PICTURES = '.shot, .wp-cv, .ks-ph, .dsn-ph, .rc-big > span, .cr-fy-when';
 
@@ -35,7 +37,7 @@ for (const { name, width, height, sizes, banner } of SCREENS) {
             out.add(`${px}px: #${e.closest('section')?.id} ${e.tagName.toLowerCase()}.${e.className} "${words.slice(0, 30)}"`);
           }
           return [...out];
-        }, { sizes, banner, pictures: PICTURES });
+        }, { sizes, banner, pictures: PICTURES, ...(path === '/' && name === 'computer' ? HOME : {}) });
         expect(wrong, 'take the size of its job from docs/STYLE.md, "Type"').toEqual([]);
       });
     }
@@ -49,12 +51,13 @@ const PHONE: typeof DESKTOP = [['a name on a card', NAMES, 22], ['a large item',
 
 /** What stands on a computer: the elements of one job, and their size. */
 const DESKTOP: [job: string, where: string, size: number][] = [
-  ['a name in a row of columns', '.rkh-l > li > h3, .hwh-c > h3, .wcx-h > h3, .rgx-og > li > h3, #believe li > div > h3, .qc > h3, .pb-c > h3, .vg-c > h3, .lw > li > h3, .aw-pts > li > b, .ks-3 h3, .ks-tech dt, #rokkun .rkw li > h3', 20],
-  ['a tab, or a name in a list you pick from', '.stb-t button, .st-list .st-b, .pbd-gb > b, .ak-s > b', 20],
+  ['a name in a row of columns', '.rkh-l > li > h3, .hwh-c > h3, .wcx-h > h3, .rgx-og > li > h3, #believe li > div > h3, .qc > h3, .pb-c > h3, .vg-c > h3, .lw > li > h3, .aw-pts > li > b, .ks-3 h3, .ks-tech dt, #rokkun .rkw li > h3', 18],
+  ['a tab, or a name in a list you pick from', '.stb-t button, .st-list .st-b, .pbd-gb > b, .ak-s > b', 18],
   ['a key figure', '.stat > b, .rkw-c > b, .rk-cell > b:not(#checks *)', 40],
   ['the figure of a case study', '.rkc-r > p > b', 36],
   ['a large item', LARGE, 36],
-  ['a point in a list', '.stb-c li', 16],
+  ['a point in a list', '.stb-c li', 14],
+  ['the word of a gate that is passed', '.mvx-gt > b', 16],
 ];
 
 for (const { name, width, height } of widths) {
