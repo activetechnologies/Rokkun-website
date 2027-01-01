@@ -58,7 +58,7 @@ html.v-d body #gap .rk-call{max-width:none;padding:0;font:500 24px/1.35 var(--ds
 .bd-i button>i{height:12px;background:linear-gradient(#143DB2,#143DB2) 50%/12px 2px no-repeat,linear-gradient(#143DB2,#143DB2) 50%/2px 12px no-repeat;transition:background-size .3s}
 .bd-i.on button>i{background-size:12px 2px,2px 0}
 .bd-a{height:0;overflow:hidden;visibility:hidden;transition:height .45s var(--ds-e),visibility .45s}
-.bd-i.on .bd-a{height:var(--h,auto);visibility:visible}
+.bd-i.on .bd-a{height:var(--h,auto);visibility:inherit}
 .bd-a>div{padding:0 0 20px 36px}
 .bd-a p{color:#4A5872}
 .bd-a ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px!important}

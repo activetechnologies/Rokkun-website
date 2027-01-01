@@ -56,7 +56,6 @@ html body main .mvx-gt b:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)
 /* the tick of a list stands level with its first line */
 html body main .stb-c li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before{margin-top:-1.5px}
 html body main .mvx-gt>i:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:2px}
-/* the lines of two columns side by side, and of two parts of a card, never come close together */
-html body #build .stb-c ul:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:30px}
-html body #bill .rv-q:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:48px}
+/* the two parts of the cloud bill: no two lines close together */
+html body #bill .rv-q:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:56px}
 }
